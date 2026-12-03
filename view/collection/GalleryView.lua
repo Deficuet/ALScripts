@@ -378,15 +378,32 @@ function var_0_0.getPicInfoForShowByIndex(arg_37_0, arg_37_1)
 end
 
 function var_0_0.sortPicInfoListForShow(arg_38_0)
-	local function var_38_0(arg_39_0, arg_39_1)
-		if arg_38_0.curPicSortValue == GalleryConst.Sort_Order_Up then
+	local var_38_0 = arg_38_0.curPicSortValue == GalleryConst.Sort_Order_Up
+
+	local function var_38_1(arg_39_0, arg_39_1)
+		local var_39_0 = GalleryConst.isUnlocked(arg_39_0.id)
+		local var_39_1 = GalleryConst.isUnlocked(arg_39_1.id)
+
+		if var_39_0 ~= var_39_1 then
+			if var_38_0 then
+				return var_39_0
+			else
+				return var_39_1
+			end
+		end
+
+		if arg_39_0.id == arg_39_1.id then
+			return false
+		end
+
+		if var_38_0 then
 			return arg_39_0.id < arg_39_1.id
-		elseif arg_38_0.curPicSortValue == GalleryConst.Sort_Order_Down then
-			return arg_39_0.id >= arg_39_1.id
+		else
+			return arg_39_0.id > arg_39_1.id
 		end
 	end
 
-	table.sort(arg_38_0.picInfoListForShow, var_38_0)
+	table.sort(arg_38_0.picInfoListForShow, var_38_1)
 end
 
 function var_0_0.filterPicInfoForShow(arg_40_0)
@@ -395,10 +412,14 @@ function var_0_0.filterPicInfoForShow(arg_40_0)
 	arg_40_0.hasMissingGalleryPic = false
 
 	for iter_40_0, iter_40_1 in ipairs(pg.gallery_config.all) do
-		if arg_40_0.appreciateProxy:getPicExistStateByID(iter_40_1) then
-			var_40_0[#var_40_0 + 1] = AppreciatePicConst.createPicInfo(AppreciatePicConst.TYPE_GALLERY, iter_40_1)
-		else
-			arg_40_0.hasMissingGalleryPic = true
+		if not GalleryConst.isHidden(iter_40_1) then
+			local var_40_1 = GalleryConst.isUnlocked(iter_40_1)
+
+			if arg_40_0.appreciateProxy:getPicExistStateByID(iter_40_1) or not var_40_1 then
+				var_40_0[#var_40_0 + 1] = AppreciatePicConst.createPicInfo(AppreciatePicConst.TYPE_GALLERY, iter_40_1)
+			else
+				arg_40_0.hasMissingGalleryPic = true
+			end
 		end
 	end
 

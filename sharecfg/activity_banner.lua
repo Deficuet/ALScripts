@@ -56,10 +56,12 @@ pg.activity_banner.all = {
 	1068
 }
 pg.activity_banner.get_id_list_by_type = {
-	[2] = {
+	{
+		3
+	},
+	{
 		1,
 		2,
-		3,
 		4,
 		5,
 		6,
@@ -126,6 +128,7 @@ pg.base.activity_banner = {}
 ;(function()
 	pg.base.activity_banner[1] = {
 		id = 1,
+		platform = "",
 		pic = "temp1",
 		type = 2,
 		param = {
@@ -136,8 +139,8 @@ pg.base.activity_banner = {}
 			{
 				{
 					2026,
-					11,
-					24
+					12,
+					3
 				},
 				{
 					0,
@@ -148,8 +151,8 @@ pg.base.activity_banner = {}
 			{
 				{
 					2026,
-					11,
-					29
+					12,
+					9
 				},
 				{
 					23,
@@ -160,59 +163,30 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[2] = {
+		platform = "",
+		time = "stop",
+		type = 2,
 		id = 2,
 		pic = "temp2",
-		type = 2,
 		param = {
 			"scene get boat",
 			{
 				projectName = "new",
 				page = 1
 			}
-		},
-		time = {
-			{
-				{
-					2026,
-					11,
-					24
-				},
-				{
-					0,
-					0,
-					0
-				}
-			},
-			{
-				{
-					2026,
-					12,
-					10
-				},
-				{
-					12,
-					0,
-					0
-				}
-			}
 		}
 	}
 	pg.base.activity_banner[3] = {
+		param = "https://game.bilibili.com/blhx/2026ndfyyjqx?source=yybn",
 		id = 3,
 		pic = "temp3",
-		type = 2,
-		param = {
-			"scene charge",
-			{
-				wrap = 4
-			}
-		},
+		type = 1,
 		time = {
 			{
 				{
 					2026,
-					11,
-					24
+					12,
+					3
 				},
 				{
 					0,
@@ -224,55 +198,35 @@ pg.base.activity_banner = {}
 				{
 					2026,
 					12,
-					10
+					11
 				},
 				{
-					12,
+					19,
 					0,
 					0
 				}
 			}
+		},
+		platform = {
+			11
 		}
 	}
 	pg.base.activity_banner[4] = {
+		platform = "",
+		time = "stop",
+		type = 2,
 		id = 4,
 		pic = "temp4",
-		type = 2,
 		param = {
 			"scene core activity",
 			{
 				coreName = "VeritasAcademyCoreActivityUI"
 			}
-		},
-		time = {
-			{
-				{
-					2026,
-					11,
-					24
-				},
-				{
-					0,
-					0,
-					0
-				}
-			},
-			{
-				{
-					2026,
-					12,
-					10
-				},
-				{
-					12,
-					0,
-					0
-				}
-			}
 		}
 	}
 	pg.base.activity_banner[5] = {
 		id = 5,
+		platform = "",
 		pic = "temp5",
 		type = 2,
 		param = {
@@ -285,8 +239,8 @@ pg.base.activity_banner = {}
 			{
 				{
 					2026,
-					11,
-					24
+					12,
+					3
 				},
 				{
 					0,
@@ -310,17 +264,22 @@ pg.base.activity_banner = {}
 	}
 	pg.base.activity_banner[6] = {
 		id = 6,
+		platform = "",
 		pic = "temp6",
 		type = 2,
 		param = {
-			"scene court yard"
+			"scene equip",
+			{
+				designPage = 2,
+				warp = "WARP_TO_DESIGN"
+			}
 		},
 		time = {
 			{
 				{
 					2026,
-					11,
-					24
+					12,
+					3
 				},
 				{
 					0,
@@ -332,32 +291,30 @@ pg.base.activity_banner = {}
 				{
 					2026,
 					12,
-					9
+					10
 				},
 				{
-					23,
-					59,
-					59
+					12,
+					0,
+					0
 				}
 			}
 		}
 	}
 	pg.base.activity_banner[7] = {
 		id = 7,
+		platform = "",
 		pic = "temp7",
 		type = 2,
 		param = {
-			"scene shop",
-			{
-				warp = "shopstreet"
-			}
+			"scene dailylevel"
 		},
 		time = {
 			{
 				{
 					2026,
-					11,
-					24
+					12,
+					3
 				},
 				{
 					0,
@@ -381,6 +338,7 @@ pg.base.activity_banner = {}
 	}
 	pg.base.activity_banner[8] = {
 		id = 8,
+		platform = "",
 		pic = "temp8",
 		type = 2,
 		param = {
@@ -415,21 +373,22 @@ pg.base.activity_banner = {}
 	}
 	pg.base.activity_banner[9] = {
 		id = 9,
+		platform = "",
 		pic = "temp9",
 		type = 2,
 		param = {
 			"scene level",
 			{
 				open_remaster = true,
-				isEX = true
+				isSP = true
 			}
 		},
 		time = {
 			{
 				{
 					2026,
-					11,
-					19
+					12,
+					3
 				},
 				{
 					0,
@@ -440,8 +399,8 @@ pg.base.activity_banner = {}
 			{
 				{
 					2026,
-					11,
-					24
+					12,
+					10
 				},
 				{
 					12,
@@ -453,6 +412,7 @@ pg.base.activity_banner = {}
 	}
 	pg.base.activity_banner[90] = {
 		param = "",
+		platform = "",
 		time = "stop",
 		type = 9,
 		id = 90,
@@ -460,6 +420,7 @@ pg.base.activity_banner = {}
 	}
 	pg.base.activity_banner[91] = {
 		param = "",
+		platform = "",
 		time = "stop",
 		type = 9,
 		id = 91,
@@ -467,6 +428,7 @@ pg.base.activity_banner = {}
 	}
 	pg.base.activity_banner[95] = {
 		param = "",
+		platform = "",
 		time = "stop",
 		type = 11,
 		id = 95,
@@ -474,6 +436,7 @@ pg.base.activity_banner = {}
 	}
 	pg.base.activity_banner[99] = {
 		param = "",
+		platform = "",
 		time = "stop",
 		type = 12,
 		id = 99,
@@ -481,6 +444,7 @@ pg.base.activity_banner = {}
 	}
 	pg.base.activity_banner[100] = {
 		param = "饺子|广受欢迎的传统特色食物！<color=#6dd329>（提高经验加成5%，持续60分钟）</color>",
+		platform = "",
 		time = "stop",
 		type = 10,
 		id = 100,
@@ -488,9 +452,10 @@ pg.base.activity_banner = {}
 	}
 	pg.base.activity_banner[101] = {
 		param = "桂花糕|用相传从月宫里摘下来的桂花制成的糕点，香甜可口！<color=#6dd329>（提高经验加成5%，持续60分钟）</color>",
+		platform = "",
+		type = 10,
 		id = 101,
 		pic = "guihuagao",
-		type = 10,
 		time = {
 			{
 				{
@@ -520,6 +485,7 @@ pg.base.activity_banner = {}
 	}
 	pg.base.activity_banner[102] = {
 		param = "拐杖糖|据说最原始的拐杖糖是白色的呢。<color=#6dd329>（提高经验加成5%，持续60分钟）</color>",
+		platform = "",
 		time = "stop",
 		type = 10,
 		id = 102,
@@ -527,6 +493,7 @@ pg.base.activity_banner = {}
 	}
 	pg.base.activity_banner[200] = {
 		param = "",
+		platform = "",
 		time = "always",
 		type = 13,
 		id = 200,
@@ -534,6 +501,7 @@ pg.base.activity_banner = {}
 	}
 	pg.base.activity_banner[201] = {
 		param = "",
+		platform = "",
 		time = "stop",
 		type = 13,
 		id = 201,
@@ -541,16 +509,18 @@ pg.base.activity_banner = {}
 	}
 	pg.base.activity_banner[202] = {
 		param = "",
+		platform = "",
 		time = "stop",
 		type = 13,
 		id = 202,
 		pic = "winter"
 	}
 	pg.base.activity_banner[1001] = {
-		id = 1001,
-		pic = "temp1001",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1001,
+		pic = "temp1001",
 		param = {
 			"scene get boat",
 			{
@@ -560,10 +530,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1002] = {
-		id = 1002,
-		pic = "temp998",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1002,
+		pic = "temp998",
 		param = {
 			"scene charge",
 			{
@@ -572,10 +543,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1003] = {
-		id = 1003,
-		pic = "temp1002",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1003,
+		pic = "temp1002",
 		param = {
 			"scene core activity",
 			{
@@ -584,10 +556,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1004] = {
-		id = 1004,
-		pic = "temp1003",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1004,
+		pic = "temp1003",
 		param = {
 			"scene shop",
 			{
@@ -596,10 +569,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1011] = {
-		id = 1011,
-		pic = "temp1011",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1011,
+		pic = "temp1011",
 		param = {
 			"scene get boat",
 			{
@@ -609,10 +583,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1012] = {
-		id = 1012,
-		pic = "temp998",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1012,
+		pic = "temp998",
 		param = {
 			"scene charge",
 			{
@@ -621,10 +596,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1013] = {
-		id = 1013,
-		pic = "temp1012",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1013,
+		pic = "temp1012",
 		param = {
 			"scene core activity",
 			{
@@ -633,10 +609,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1014] = {
-		id = 1014,
-		pic = "temp1013",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1014,
+		pic = "temp1013",
 		param = {
 			"scene shop",
 			{
@@ -645,10 +622,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1021] = {
-		id = 1021,
-		pic = "temp1021",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1021,
+		pic = "temp1021",
 		param = {
 			"scene get boat",
 			{
@@ -658,10 +636,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1022] = {
-		id = 1022,
-		pic = "temp998",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1022,
+		pic = "temp998",
 		param = {
 			"scene charge",
 			{
@@ -670,10 +649,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1023] = {
-		id = 1023,
-		pic = "temp1022",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1023,
+		pic = "temp1022",
 		param = {
 			"scene core activity",
 			{
@@ -682,10 +662,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1024] = {
-		id = 1024,
-		pic = "temp1023",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1024,
+		pic = "temp1023",
 		param = {
 			"scene shop",
 			{
@@ -694,10 +675,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1031] = {
-		id = 1031,
-		pic = "temp1031",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1031,
+		pic = "temp1031",
 		param = {
 			"scene get boat",
 			{
@@ -707,10 +689,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1032] = {
-		id = 1032,
-		pic = "temp998",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1032,
+		pic = "temp998",
 		param = {
 			"scene charge",
 			{
@@ -719,10 +702,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1033] = {
-		id = 1033,
-		pic = "temp1032",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1033,
+		pic = "temp1032",
 		param = {
 			"scene core activity",
 			{
@@ -731,10 +715,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1034] = {
-		id = 1034,
-		pic = "temp1033",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1034,
+		pic = "temp1033",
 		param = {
 			"scene shop",
 			{
@@ -743,10 +728,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1041] = {
-		id = 1041,
-		pic = "temp1041",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1041,
+		pic = "temp1041",
 		param = {
 			"scene get boat",
 			{
@@ -756,10 +742,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1042] = {
-		id = 1042,
-		pic = "temp998",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1042,
+		pic = "temp998",
 		param = {
 			"scene charge",
 			{
@@ -768,10 +755,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1043] = {
-		id = 1043,
-		pic = "temp1042",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1043,
+		pic = "temp1042",
 		param = {
 			"scene core activity",
 			{
@@ -780,10 +768,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1044] = {
-		id = 1044,
-		pic = "temp1043",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1044,
+		pic = "temp1043",
 		param = {
 			"scene shop",
 			{
@@ -792,10 +781,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1051] = {
-		id = 1051,
-		pic = "temp1051",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1051,
+		pic = "temp1051",
 		param = {
 			"scene get boat",
 			{
@@ -805,10 +795,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1052] = {
-		id = 1052,
-		pic = "temp998",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1052,
+		pic = "temp998",
 		param = {
 			"scene charge",
 			{
@@ -817,10 +808,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1053] = {
-		id = 1053,
-		pic = "temp1052",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1053,
+		pic = "temp1052",
 		param = {
 			"scene core activity",
 			{
@@ -829,10 +821,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1054] = {
-		id = 1054,
-		pic = "temp1053",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1054,
+		pic = "temp1053",
 		param = {
 			"scene shop",
 			{
@@ -841,10 +834,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1061] = {
-		id = 1061,
-		pic = "temp1061",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1061,
+		pic = "temp1061",
 		param = {
 			"scene get boat",
 			{
@@ -854,10 +848,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1062] = {
-		id = 1062,
-		pic = "temp998",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1062,
+		pic = "temp998",
 		param = {
 			"scene charge",
 			{
@@ -866,10 +861,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1063] = {
-		id = 1063,
-		pic = "temp1062",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1063,
+		pic = "temp1062",
 		param = {
 			"scene core activity",
 			{
@@ -878,10 +874,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1064] = {
-		id = 1064,
-		pic = "temp1063",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1064,
+		pic = "temp1063",
 		param = {
 			"scene shop",
 			{
@@ -890,10 +887,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1065] = {
-		id = 1065,
-		pic = "temp1065",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1065,
+		pic = "temp1065",
 		param = {
 			"scene get boat",
 			{
@@ -903,10 +901,11 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1066] = {
-		id = 1066,
-		pic = "temp998",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1066,
+		pic = "temp998",
 		param = {
 			"scene charge",
 			{
@@ -915,22 +914,24 @@ pg.base.activity_banner = {}
 		}
 	}
 	pg.base.activity_banner[1067] = {
-		id = 1067,
-		pic = "temp1066",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1067,
+		pic = "temp1066",
 		param = {
 			"scene core activity",
 			{
-				coreName = "TianYuTianYuanCoreActivityReUI"
+				coreName = "ActivityRemasterCoreActivityAdaptUI"
 			}
 		}
 	}
 	pg.base.activity_banner[1068] = {
-		id = 1068,
-		pic = "temp1067",
+		platform = "",
 		time = "stop",
 		type = 2,
+		id = 1068,
+		pic = "temp1067",
 		param = {
 			"scene shop",
 			{

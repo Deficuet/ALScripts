@@ -4,6 +4,8 @@ var_0_0.Sign = 1
 var_0_0.Task = 2
 var_0_0.PT = 3
 var_0_0.Shop = 4
+var_0_0.Summary = 5
+var_0_0.Guide = 6
 
 function var_0_0.getUIName(arg_1_0)
 	return "RefluxUI"
@@ -54,8 +56,6 @@ function var_0_0.onBackPressed(arg_5_0)
 	if arg_5_0.letterView and arg_5_0.letterView:isShowing() then
 		arg_5_0.letterView:Hide()
 
-		arg_5_0.letterView = nil
-
 		return
 	end
 
@@ -65,25 +65,37 @@ end
 function var_0_0.findUI(arg_6_0)
 	arg_6_0.letterContainer = arg_6_0._tf:Find("PanelLetter")
 	arg_6_0.panelContainer = arg_6_0._tf:Find("PanelContainer")
+	arg_6_0.timeTF = arg_6_0._tf:Find("left/time")
+	arg_6_0.remindTF = arg_6_0._tf:Find("left/remind")
+
+	setText(arg_6_0.remindTF:Find("Text"), i18n("manuals_dont_remind_today"))
+
+	arg_6_0.remindToggle = arg_6_0.remindTF:Find("toggle")
 
 	local var_6_0 = arg_6_0._tf:Find("left/left_bar")
 
 	arg_6_0.letterBtn = var_6_0:Find("letter")
-	arg_6_0.signToggle = var_6_0:Find("tabs/sign")
-	arg_6_0.taskToggle = var_6_0:Find("tabs/task")
-	arg_6_0.ptToggle = var_6_0:Find("tabs/pt")
-	arg_6_0.shopToggle = var_6_0:Find("tabs/shop")
+	arg_6_0.signToggle = var_6_0:Find("view/tabs/sign")
+	arg_6_0.taskToggle = var_6_0:Find("view/tabs/task")
+	arg_6_0.ptToggle = var_6_0:Find("view/tabs/pt")
+	arg_6_0.shopToggle = var_6_0:Find("view/tabs/shop")
+	arg_6_0.summaryToggle = var_6_0:Find("view/tabs/summary")
+	arg_6_0.guideToggle = var_6_0:Find("view/tabs/guide")
 	arg_6_0.toggleList = {
 		[var_0_0.Sign] = arg_6_0.signToggle,
 		[var_0_0.Task] = arg_6_0.taskToggle,
 		[var_0_0.PT] = arg_6_0.ptToggle,
-		[var_0_0.Shop] = arg_6_0.shopToggle
+		[var_0_0.Shop] = arg_6_0.shopToggle,
+		[var_0_0.Summary] = arg_6_0.summaryToggle,
+		[var_0_0.Guide] = arg_6_0.guideToggle
 	}
 	arg_6_0.redPotList = {
 		[var_0_0.Sign] = arg_6_0.signToggle:Find("Red"),
 		[var_0_0.Task] = arg_6_0.taskToggle:Find("Red"),
 		[var_0_0.PT] = arg_6_0.ptToggle:Find("Red"),
-		[var_0_0.Shop] = arg_6_0.shopToggle:Find("Red")
+		[var_0_0.Shop] = arg_6_0.shopToggle:Find("Red"),
+		[var_0_0.Summary] = arg_6_0.summaryToggle:Find("Red"),
+		[var_0_0.Guide] = arg_6_0.guideToggle:Find("Red")
 	}
 	arg_6_0.backBtn = var_6_0:Find("back")
 	arg_6_0.dayText = arg_6_0._tf:Find("left/time/text")
@@ -99,6 +111,8 @@ end
 
 function var_0_0.initData(arg_7_0)
 	arg_7_0.curViewIndex = 0
+	arg_7_0.summaryView = RefluxSummaryView.New(arg_7_0.panelContainer, arg_7_0.event, arg_7_0.contextData)
+	arg_7_0.guideView = RefluxGuideView.New(arg_7_0.panelContainer, arg_7_0.event, arg_7_0.contextData)
 	arg_7_0.letterView = RefluxAnimationPlayer.New(pg.UIMgr.GetInstance().OverlayUITop)
 	arg_7_0.signView = RefluxSignView.New(arg_7_0.panelContainer, arg_7_0.event, arg_7_0.contextData)
 	arg_7_0.taskView = RefluxTaskView.New(arg_7_0.panelContainer, arg_7_0.event, arg_7_0.contextData)
@@ -108,95 +122,126 @@ function var_0_0.initData(arg_7_0)
 		[var_0_0.Sign] = arg_7_0.signView,
 		[var_0_0.Task] = arg_7_0.taskView,
 		[var_0_0.PT] = arg_7_0.ptView,
-		[var_0_0.Shop] = arg_7_0.shopView
+		[var_0_0.Shop] = arg_7_0.shopView,
+		[var_0_0.Summary] = arg_7_0.summaryView,
+		[var_0_0.Guide] = arg_7_0.guideView
 	}
 end
 
 function var_0_0.addListener(arg_8_0)
+	onToggle(arg_8_0, arg_8_0.remindToggle, function(arg_9_0)
+		getProxy(RefluxProxy):SetStopRemind(arg_9_0)
+	end)
+	triggerToggle(arg_8_0.remindToggle, getProxy(RefluxProxy):GetStopRemind())
 	onButton(arg_8_0, arg_8_0.backBtn, function()
 		arg_8_0:onBackPressed()
 	end, SFX_CANCEL)
 	onButton(arg_8_0, arg_8_0.letterBtn, function()
 		arg_8_0:switchLetter()
 	end, SFX_PANEL)
-	onToggle(arg_8_0, arg_8_0.signToggle, function(arg_11_0)
-		if arg_11_0 == true then
+	onToggle(arg_8_0, arg_8_0.signToggle, function(arg_12_0)
+		if arg_12_0 == true then
 			arg_8_0:switchPage(var_0_0.Sign)
 		end
 	end, SFX_PANEL)
-	onToggle(arg_8_0, arg_8_0.taskToggle, function(arg_12_0)
-		if arg_12_0 == true then
+	onToggle(arg_8_0, arg_8_0.taskToggle, function(arg_13_0)
+		if arg_13_0 == true then
 			arg_8_0:switchPage(var_0_0.Task)
 		end
 	end, SFX_PANEL)
-	onToggle(arg_8_0, arg_8_0.ptToggle, function(arg_13_0)
-		if arg_13_0 == true then
+	onToggle(arg_8_0, arg_8_0.ptToggle, function(arg_14_0)
+		if arg_14_0 == true then
 			arg_8_0:switchPage(var_0_0.PT)
 		end
 	end, SFX_PANEL)
-	onToggle(arg_8_0, arg_8_0.shopToggle, function(arg_14_0)
-		if arg_14_0 == true then
+	onToggle(arg_8_0, arg_8_0.shopToggle, function(arg_15_0)
+		if arg_15_0 == true then
 			arg_8_0:switchPage(var_0_0.Shop)
 			arg_8_0:updateRedPotList()
 		end
 	end, SFX_PANEL)
+	onToggle(arg_8_0, arg_8_0.summaryToggle, function(arg_16_0)
+		if arg_16_0 == true then
+			arg_8_0:switchPage(var_0_0.Summary)
+		end
+	end, SFX_PANEL)
+	onToggle(arg_8_0, arg_8_0.guideToggle, function(arg_17_0)
+		if arg_17_0 == true then
+			arg_8_0:switchPage(var_0_0.Guide)
+		end
+	end, SFX_PANEL)
 end
 
-function var_0_0.tryOpenLetterView(arg_15_0)
+function var_0_0.tryOpenLetterView(arg_18_0)
 	return false
 end
 
-function var_0_0.switchPage(arg_16_0, arg_16_1)
-	if arg_16_0.curViewIndex ~= arg_16_1 then
-		local var_16_0 = arg_16_0.viewList[arg_16_1]
+function var_0_0.TriggerToggle(arg_19_0, arg_19_1)
+	triggerToggle(arg_19_0.toggleList[arg_19_1], true)
+end
 
-		var_16_0:Load()
-		var_16_0:ActionInvoke("Show")
-		var_16_0:ActionInvoke("updateOutline")
+function var_0_0.IsManualsView(arg_20_0, arg_20_1)
+	return arg_20_1 == var_0_0.Summary or arg_20_1 == var_0_0.Guide
+end
 
-		if arg_16_0.curViewIndex > 0 then
-			arg_16_0.viewList[arg_16_0.curViewIndex]:Hide()
+function var_0_0.switchPage(arg_21_0, arg_21_1)
+	local var_21_0 = arg_21_0:IsManualsView(arg_21_1)
+
+	setActive(arg_21_0.timeTF, not var_21_0)
+	setActive(arg_21_0.remindTF, var_21_0)
+
+	if arg_21_0.curViewIndex ~= arg_21_1 then
+		local var_21_1 = arg_21_0.viewList[arg_21_1]
+
+		var_21_1:Load()
+		var_21_1:ActionInvoke("Show")
+		var_21_1:ActionInvoke("updateOutline")
+
+		if arg_21_0.curViewIndex > 0 then
+			arg_21_0.viewList[arg_21_0.curViewIndex]:Hide()
 		end
 
-		arg_16_0.curViewIndex = arg_16_1
-		arg_16_0.contextData.lastViewIndex = arg_16_1
+		arg_21_0.curViewIndex = arg_21_1
+		arg_21_0.contextData.lastViewIndex = arg_21_1
 	end
 end
 
-function var_0_0.tryAutoOpenLastView(arg_17_0)
-	if arg_17_0.contextData.lastViewIndex then
-		triggerToggle(arg_17_0.toggleList[arg_17_0.contextData.lastViewIndex], true)
+function var_0_0.tryAutoOpenLastView(arg_22_0)
+	if arg_22_0.contextData.lastViewIndex then
+		triggerToggle(arg_22_0.toggleList[arg_22_0.contextData.lastViewIndex], true)
+	elseif getProxy(RefluxProxy):isCanSign() then
+		triggerToggle(arg_22_0.toggleList[var_0_0.Sign], true)
 	else
-		triggerToggle(arg_17_0.toggleList[var_0_0.Sign], true)
+		triggerToggle(arg_22_0.toggleList[var_0_0.Summary], true)
 	end
 end
 
-function var_0_0.switchLetter(arg_18_0)
-	local var_18_0 = getProxy(RefluxProxy):GetRefluxBgs()
+function var_0_0.switchLetter(arg_23_0)
+	local var_23_0 = getProxy(RefluxProxy):GetRefluxBgs()
 
-	arg_18_0.letterView:ExecuteAction("Play4Review", var_18_0, function()
-		arg_18_0.letterView:Hide()
+	arg_23_0.letterView:ExecuteAction("Play4Review", var_23_0, function()
+		arg_23_0.letterView:Hide()
 	end)
 end
 
-function var_0_0.updateRedPotList(arg_20_0)
-	local var_20_0 = RefluxTaskView.isAnyTaskCanGetAward()
-	local var_20_1 = RefluxPTView.isAnyPTCanGetAward()
-	local var_20_2 = RefluxShopView.isShowRedPot()
+function var_0_0.updateRedPotList(arg_25_0)
+	local var_25_0 = RefluxTaskView.isAnyTaskCanGetAward()
+	local var_25_1 = RefluxPTView.isAnyPTCanGetAward()
+	local var_25_2 = RefluxShopView.isShowRedPot()
 
-	setActive(arg_20_0.redPotList[var_0_0.Sign], false)
-	setActive(arg_20_0.redPotList[var_0_0.Task], var_20_0)
-	setActive(arg_20_0.redPotList[var_0_0.PT], var_20_1)
-	setActive(arg_20_0.redPotList[var_0_0.Shop], var_20_2)
+	setActive(arg_25_0.redPotList[var_0_0.Sign], false)
+	setActive(arg_25_0.redPotList[var_0_0.Task], var_25_0)
+	setActive(arg_25_0.redPotList[var_0_0.PT], var_25_1)
+	setActive(arg_25_0.redPotList[var_0_0.Shop], var_25_2)
 end
 
-function var_0_0.updateDay(arg_21_0)
-	local var_21_0 = getProxy(RefluxProxy)
-	local var_21_1 = pg.TimeMgr.GetInstance()
-	local var_21_2 = #pg.return_sign_template.all
-	local var_21_3 = math.clamp(var_21_1:DiffDay(var_21_0.returnTimestamp, var_21_1:GetServerTime()), 0, var_21_2 - 1)
+function var_0_0.updateDay(arg_26_0)
+	local var_26_0 = getProxy(RefluxProxy)
+	local var_26_1 = pg.TimeMgr.GetInstance()
+	local var_26_2 = #pg.return_sign_template.all
+	local var_26_3 = math.clamp(var_26_1:DiffDay(var_26_0.returnTimestamp, var_26_1:GetServerTime()), 0, var_26_2 - 1)
 
-	setText(arg_21_0.dayText, var_21_2 - var_21_3)
+	setText(arg_26_0.dayText, var_26_2 - var_26_3)
 end
 
 return var_0_0

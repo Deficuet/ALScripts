@@ -382,7 +382,8 @@ pg.expedition_data_by_map.all = {
 	2200180,
 	2200181,
 	2200190,
-	2200191
+	2200191,
+	2200200
 }
 pg.expedition_data_by_map.get_id_list_by_type = {
 	{
@@ -577,7 +578,8 @@ pg.expedition_data_by_map.get_id_list_by_type = {
 		2200180,
 		2200181,
 		2200190,
-		2200191
+		2200191,
+		2200200
 	},
 	{
 		1080010,
@@ -14077,7 +14079,7 @@ end)()
 		cloud_suffix = "",
 		bgm = "theme-weimu",
 		default_bgm = "battle-eagleunion",
-		on_activity = 50281,
+		on_activity = 1000143,
 		uifx = "",
 		ui_type = 10,
 		bg = "Map_1990001",
@@ -14168,7 +14170,7 @@ end)()
 		cloud_suffix = "",
 		bgm = "story-weimu-link",
 		default_bgm = "battle-eagleunion",
-		on_activity = 50281,
+		on_activity = 1000143,
 		uifx = "",
 		ui_type = 10,
 		bg = "Map_1990002",
@@ -14259,7 +14261,7 @@ end)()
 		cloud_suffix = "",
 		bgm = "theme-weimu",
 		default_bgm = "battle-eagleunion",
-		on_activity = 50281,
+		on_activity = 1000143,
 		uifx = "",
 		ui_type = 10,
 		bg = "Map_1990001",
@@ -14350,7 +14352,7 @@ end)()
 		cloud_suffix = "",
 		bgm = "story-weimu-link",
 		default_bgm = "battle-eagleunion",
-		on_activity = 50281,
+		on_activity = 1000143,
 		uifx = "",
 		ui_type = 10,
 		bg = "Map_1990002",
@@ -14441,7 +14443,7 @@ end)()
 		cloud_suffix = "",
 		bgm = "theme-uc",
 		default_bgm = "battle-eagleunion",
-		on_activity = 50281,
+		on_activity = 1000143,
 		uifx = "",
 		ui_type = 10,
 		bg = "Map_1990003",
@@ -14523,7 +14525,7 @@ end)()
 		cloud_suffix = "",
 		bgm = "theme-objectX-spread",
 		default_bgm = "battle-eagleunion",
-		on_activity = 50281,
+		on_activity = 1000143,
 		uifx = "",
 		ui_type = 10,
 		bg = "Map_1780005",
@@ -26140,6 +26142,67 @@ end)()
 			},
 			{
 				2200196
+			}
+		}
+	}
+	pg.base.expedition_data_by_map[2200200] = {
+		map = 2200200,
+		name = "埋葬于彼岸之花|| ||CHAPTER EX||E.X.",
+		pos_type = 0,
+		type = 4,
+		anchor = "",
+		title = "EX",
+		drop_by_map_display = "",
+		level_limit = 1,
+		enter_story = "",
+		ani_name = "Map_1840001",
+		guide_id = "",
+		ani_controller = "",
+		map_name = "levelscene_mapselect_normal",
+		default_background = "",
+		cloud_suffix = "",
+		bgm = "story-nailuo-theme",
+		default_bgm = "",
+		on_activity = 0,
+		uifx = "",
+		ui_type = 10,
+		bg = "Map_1840001",
+		story_id = "",
+		destory_icon_suffix = "blue",
+		story_inactive_color = "",
+		animtor = 1,
+		bind_map = 0,
+		clouds_pos = {
+			{
+				332,
+				271
+			},
+			{
+				896,
+				110
+			},
+			{
+				-280,
+				0
+			},
+			{
+				990,
+				-90
+			},
+			{
+				0,
+				-465
+			}
+		},
+		chapterGroups = {
+			{
+				2200201
+			},
+			{
+				2200202
+			},
+			{
+				2200203
 			}
 		}
 	}

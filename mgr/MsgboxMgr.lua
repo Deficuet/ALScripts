@@ -436,8 +436,15 @@ local function var_0_9(arg_17_0, arg_17_1)
 	SetActive(var_17_10, var_17_12 == nil)
 
 	local var_17_13 = arg_17_1.name or var_17_0:getConfig("name") or ""
+	local var_17_14 = ""
 
-	setText(arg_17_0._sigleItemPanel:Find("display_panel/name_container/name/Text"), var_17_13)
+	if var_17_0.type == DROP_TYPE_ICON_FRAME then
+		var_17_14 = i18n("icon_frame_prefix") .. "-"
+	elseif var_17_0.type == DROP_TYPE_CHAT_FRAME then
+		var_17_14 = i18n("chat_frame_prefix") .. "-"
+	end
+
+	setText(arg_17_0._sigleItemPanel:Find("display_panel/name_container/name/Text"), var_17_14 .. var_17_13)
 	UpdateOwnDisplay(arg_17_0._sigleItemPanel:Find("left/own"), var_17_0)
 	RegisterDetailButton(arg_17_0, arg_17_0._sigleItemPanel:Find("left/detail"), var_17_0)
 
@@ -456,10 +463,10 @@ local function var_0_9(arg_17_0, arg_17_1)
 	setText(var_17_11, arg_17_1.subIntro or arg_17_1.extendDesc or "")
 
 	if arg_17_1.enabelYesBtn ~= nil then
-		local var_17_14 = arg_17_0._btnContainer:GetChild(1)
+		local var_17_15 = arg_17_0._btnContainer:GetChild(1)
 
-		setButtonEnabled(var_17_14, arg_17_1.enabelYesBtn)
-		eachChild(var_17_14, function(arg_22_0)
+		setButtonEnabled(var_17_15, arg_17_1.enabelYesBtn)
+		eachChild(var_17_15, function(arg_22_0)
 			local var_22_0 = arg_17_1.enabelYesBtn and 1 or 0.3
 
 			GetOrAddComponent(arg_22_0, typeof(CanvasGroup)).alpha = var_22_0

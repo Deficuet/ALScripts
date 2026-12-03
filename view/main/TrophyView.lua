@@ -13,6 +13,7 @@ function var_0_0.Ctor(arg_1_0, arg_1_1)
 	arg_1_0._trophyCountBG = findTF(arg_1_0._tf, "frame/trophyCount")
 	arg_1_0._trophyCount = findTF(arg_1_0._tf, "frame/trophyCount/Text"):GetComponent(typeof(Text))
 	arg_1_0._progressBar = findTF(arg_1_0._tf, "frame/trophy_progress/Fill"):GetComponent(typeof(Slider))
+	arg_1_0._tip = findTF(arg_1_0._tf, "frame/tip")
 	arg_1_0._reminder = findTF(arg_1_0._tf, "frame/reminder")
 end
 
@@ -73,7 +74,10 @@ function var_0_0.updateProgressView(arg_7_0, arg_7_1)
 	arg_7_0._progressTrophy = arg_7_1
 	arg_7_0._progressBar.value = arg_7_1:getProgressRate()
 
-	setActive(arg_7_0._reminder, arg_7_0._progressTrophy:canClaimed() and not arg_7_0._progressTrophy:isClaimed())
+	local var_7_0 = arg_7_0._progressTrophy:canClaimed() and not arg_7_0._progressTrophy:isClaimed()
+
+	setActive(arg_7_0._reminder, var_7_0)
+	setActive(arg_7_0._tip, var_7_0)
 end
 
 function var_0_0.GetTrophyClaimTipsID(arg_8_0)
@@ -96,6 +100,7 @@ function var_0_0.PlayClaimAnima(arg_10_0, arg_10_1, arg_10_2, arg_10_3)
 	arg_10_0._isPlaying = true
 
 	setActive(arg_10_0._reminder, false)
+	setActive(arg_10_0._tip, false)
 
 	local var_10_0 = arg_10_0._tf:GetComponent(typeof(Animator))
 
@@ -103,7 +108,11 @@ function var_0_0.PlayClaimAnima(arg_10_0, arg_10_1, arg_10_2, arg_10_3)
 
 	arg_10_0._tf:GetComponent(typeof(DftAniEvent)):SetEndEvent(function(arg_11_0)
 		arg_10_3()
-		setActive(arg_10_0._reminder, arg_10_0._progressTrophy:canClaimed() and not arg_10_0._progressTrophy:isClaimed())
+
+		local var_11_0 = arg_10_0._progressTrophy:canClaimed() and not arg_10_0._progressTrophy:isClaimed()
+
+		setActive(arg_10_0._reminder, var_11_0)
+		setActive(arg_10_0._tip, var_11_0)
 	end)
 	var_10_0:Play("trophy_upper", -1, 0)
 	setActive(arg_10_2, true)

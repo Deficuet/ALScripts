@@ -184,27 +184,28 @@ SCENE = {
 	HOLOLIVE_MEDAL = "hololive medal",
 	MUSIC_FESTIVAL2 = "music festival 2",
 	IDOL_MEDAL_COLLECTION_SCENE3 = "IDOL_MEDAL_COLLECTION_SCENE3",
-	DOA2_MEDAL_COLLECTION_SCENE = "scene doa2 medal collection",
+	MANUALS = "MANUALS",
 	SUMMER_FEAST = "summer feast",
+	DOA2_MEDAL_COLLECTION_SCENE = "scene doa2 medal collection",
 	CARD_TOWER_CHARACTER_SELECT = "CARD_TOWER_CHARACTER_SELECT",
-	DOALINK_ISLAND = "scene DOALink Island",
 	REDPACKEY = "scene RED PACKEY",
-	GAME_HALL = "game hall",
+	DOALINK_ISLAND = "scene DOALink Island",
 	LAUNCH_BALL_TASK = "LAUNCH_BALL_TASK",
 	SSSS_ACADEMY = "SSSS ACADEMY",
-	WORLDINPICTURE = "world in picture",
+	GAME_HALL = "game hall",
 	BIANDUI = "scene biandui",
+	WORLDINPICTURE = "world in picture",
 	SIXTH_ANNIVERSARY_JP_DARK = "SIXTH_ANNIVERSARY_JP_DARK",
 	WORLD = "scene world",
 	DEPOTSCENE = "scene depot scene",
-	BACKHILL_CAMPUSFESTIVAL_2022 = "BACKHILL_CAMPUSFESTIVAL_2022",
 	SIXTH_ANNIVERSARY_JP = "SIXTH_ANNIVERSARY_JP",
 	COMMANDER_MANUAL = "commander manual",
-	ISLAND_WORLD_MAP = "island world map",
+	BACKHILL_CAMPUSFESTIVAL_2022 = "BACKHILL_CAMPUSFESTIVAL_2022",
 	COLORING = "scene coloring",
 	SENRANKAGURA_BACKHILL = "SENRANKAGURA_BACKHILL",
 	PUBLIC_GUILD = "public guild",
 	ACT_BOSS_BATTLE = "act boss battle",
+	ISLAND_WORLD_MAP = "island world map",
 	NEW_SERVER_CARNIVAL = "new server carnival",
 	CARD_PAIRS = "card pairs",
 	SCULPTURE = "sculpture",
@@ -1257,212 +1258,216 @@ local var_0_0 = {
 	[SCENE.REVERSE_PACMAN_HOME] = function(arg_221_0, arg_221_1)
 		arg_221_0.mediator = ReversePacmanHomeMediator
 		arg_221_0.viewComponent = ReversePacmanHomeScene
+	end,
+	[SCENE.MANUALS] = function(arg_222_0, arg_222_1)
+		arg_222_0.mediator = ManualsMediator
+		arg_222_0.viewComponent = ManualsScene
 	end
 }
 
-function SCENE.SetSceneInfo(arg_222_0, arg_222_1)
-	assert(arg_222_0.class == Context, "class error")
-	switch(arg_222_1, var_0_0, nil, arg_222_0, arg_222_1)
+function SCENE.SetSceneInfo(arg_223_0, arg_223_1)
+	assert(arg_223_0.class == Context, "class error")
+	switch(arg_223_1, var_0_0, nil, arg_223_0, arg_223_1)
 
-	arg_222_0.scene = arg_222_1
+	arg_223_0.scene = arg_223_1
 end
 
-function SCENE.GetInvitationPage(arg_223_0)
-	local var_223_0 = arg_223_0:getConfig("open_ui")[1]
-	local var_223_1
+function SCENE.GetInvitationPage(arg_224_0)
+	local var_224_0 = arg_224_0:getConfig("open_ui")[1]
+	local var_224_1
 
-	if var_223_0 == "login_year" then
-		var_223_1 = AssignedShipScene
-	elseif var_223_0 == "login_santa" then
-		var_223_1 = AssignedShipForChristmasScene
-	elseif var_223_0 == "shrine_year" then
-		var_223_1 = AssignedShipForShrineScene
-	elseif var_223_0 == "shrine_year_winterfestival_2025" then
-		var_223_1 = AssignedShipForWinterFestival2025Scene
-	elseif var_223_0 == "greeting_year" then
-		var_223_1 = AssignedShipForGreetingScene
-	elseif var_223_0 == "build_ur" then
-		var_223_1 = AssignedShipForBuildURScene
+	if var_224_0 == "login_year" then
+		var_224_1 = AssignedShipScene
+	elseif var_224_0 == "login_santa" then
+		var_224_1 = AssignedShipForChristmasScene
+	elseif var_224_0 == "shrine_year" then
+		var_224_1 = AssignedShipForShrineScene
+	elseif var_224_0 == "shrine_year_winterfestival_2025" then
+		var_224_1 = AssignedShipForWinterFestival2025Scene
+	elseif var_224_0 == "greeting_year" then
+		var_224_1 = AssignedShipForGreetingScene
+	elseif var_224_0 == "build_ur" then
+		var_224_1 = AssignedShipForBuildURScene
 	end
 
-	assert(var_223_1, var_223_0)
+	assert(var_224_1, var_224_0)
 
 	return {
 		mediator = AssignedShipMediator,
-		viewComponent = var_223_1
+		viewComponent = var_224_1
 	}
 end
 
 local var_0_1 = {
-	WorldMediator = function(arg_224_0, arg_224_1)
-		local var_224_0 = getProxy(WorldProxy)
+	WorldMediator = function(arg_225_0, arg_225_1)
+		local var_225_0 = getProxy(WorldProxy)
 
-		if var_224_0.isProtoLock then
+		if var_225_0.isProtoLock then
 			pg.TipsMgr.GetInstance():ShowTips(i18n("world_close"))
 
 			return
 		end
 
-		local var_224_1 = {}
+		local var_225_1 = {}
 
-		if not arg_224_0.context.data.inSave then
+		if not arg_225_0.context.data.inSave then
 			if not WorldConst.WorldStoryPaintingList then
 				WorldConst.WorldStoryPaintingList = {}
 
-				for iter_224_0, iter_224_1 in ipairs(pg.painting_filte_world.all) do
-					local var_224_2 = pg.painting_filte_world[iter_224_1].name
+				for iter_225_0, iter_225_1 in ipairs(pg.painting_filte_world.all) do
+					local var_225_2 = pg.painting_filte_world[iter_225_1].name
 
-					for iter_224_2, iter_224_3 in ipairs(pg.painting_filte_map[var_224_2].res_list) do
-						table.insert(WorldConst.WorldStoryPaintingList, iter_224_3)
+					for iter_225_2, iter_225_3 in ipairs(pg.painting_filte_map[var_225_2].res_list) do
+						table.insert(WorldConst.WorldStoryPaintingList, iter_225_3)
 					end
 				end
 			end
 
-			table.insert(var_224_1, function(arg_225_0)
-				local var_225_0 = {
+			table.insert(var_225_1, function(arg_226_0)
+				local var_226_0 = {
 					isShowBox = true,
 					paintingNameList = WorldConst.WorldStoryPaintingList,
-					finishFunc = arg_225_0
+					finishFunc = arg_226_0
 				}
 
-				PaintingGroupConst.PaintingDownload(var_225_0)
+				PaintingGroupConst.PaintingDownload(var_226_0)
 			end)
-			table.insert(var_224_1, function(arg_226_0)
-				WorldConst.ReqWorldCheck(arg_226_0)
+			table.insert(var_225_1, function(arg_227_0)
+				WorldConst.ReqWorldCheck(arg_227_0)
 			end)
-			table.insert(var_224_1, function(arg_227_0)
+			table.insert(var_225_1, function(arg_228_0)
 				if nowWorld():CheckReset() and getProxy(ChapterAutoProxy):HasTypeCommission(ChapterAutoProxy.TYPE.WORLD) then
 					pg.m02:sendNotification(GAME.END_CHAPTER_AUTO, {
 						isReset = true,
-						callback = arg_227_0
+						callback = arg_228_0
 					})
-				else
-					arg_227_0()
-				end
-			end)
-			table.insert(var_224_1, function(arg_228_0)
-				local var_228_0 = nowWorld()
-
-				if var_228_0:CheckReset(true) then
-					pg.ConnectionMgr.GetInstance():Send(33112, {
-						type = 1
-					}, 33113, function(arg_229_0)
-						if arg_229_0.result == 0 then
-							if arg_229_0.time == 0 then
-								var_228_0:TransDefaultFleets()
-								var_224_0:BuildWorld(World.TypeFull, true)
-								nowWorld():CheckResetAward(PlayerConst.addTranDrop(arg_229_0.drop_list))
-								pg.TipsMgr.GetInstance():ShowTips(i18n("world_reset_success"))
-							else
-								var_228_0.expiredTime = arg_229_0.time
-							end
-
-							arg_228_0()
-						else
-							pg.TipsMgr.GetInstance():ShowTips(errorTip("world_reset_error_", arg_229_0.result))
-						end
-					end)
-				elseif var_228_0:CheckResetProgress() then
-					pg.ConnectionMgr.GetInstance():Send(33112, {
-						type = 2
-					}, 33113, function(arg_230_0)
-						if arg_230_0.result == 0 then
-							var_224_0:NetUpdateWorldSairenChapter(arg_230_0.sairen_chapter)
-							arg_228_0()
-						else
-							pg.TipsMgr.GetInstance():ShowTips(errorTip("world_reset_error_", arg_230_0.result))
-						end
-					end)
 				else
 					arg_228_0()
 				end
 			end)
-			table.insert(var_224_1, function(arg_231_0)
-				local var_231_0 = pg.gameset.world_starting_story.description[1]
+			table.insert(var_225_1, function(arg_229_0)
+				local var_229_0 = nowWorld()
 
-				pg.NewStoryMgr.GetInstance():Play(var_231_0, arg_231_0)
+				if var_229_0:CheckReset(true) then
+					pg.ConnectionMgr.GetInstance():Send(33112, {
+						type = 1
+					}, 33113, function(arg_230_0)
+						if arg_230_0.result == 0 then
+							if arg_230_0.time == 0 then
+								var_229_0:TransDefaultFleets()
+								var_225_0:BuildWorld(World.TypeFull, true)
+								nowWorld():CheckResetAward(PlayerConst.addTranDrop(arg_230_0.drop_list))
+								pg.TipsMgr.GetInstance():ShowTips(i18n("world_reset_success"))
+							else
+								var_229_0.expiredTime = arg_230_0.time
+							end
+
+							arg_229_0()
+						else
+							pg.TipsMgr.GetInstance():ShowTips(errorTip("world_reset_error_", arg_230_0.result))
+						end
+					end)
+				elseif var_229_0:CheckResetProgress() then
+					pg.ConnectionMgr.GetInstance():Send(33112, {
+						type = 2
+					}, 33113, function(arg_231_0)
+						if arg_231_0.result == 0 then
+							var_225_0:NetUpdateWorldSairenChapter(arg_231_0.sairen_chapter)
+							arg_229_0()
+						else
+							pg.TipsMgr.GetInstance():ShowTips(errorTip("world_reset_error_", arg_231_0.result))
+						end
+					end)
+				else
+					arg_229_0()
+				end
 			end)
-			table.insert(var_224_1, function(arg_232_0)
-				local var_232_0 = nowWorld()
+			table.insert(var_225_1, function(arg_232_0)
+				local var_232_0 = pg.gameset.world_starting_story.description[1]
 
-				if not var_232_0:IsActivate() then
-					local var_232_1, var_232_2 = var_232_0:BuildFormationIds()
-					local var_232_3
-					local var_232_4
+				pg.NewStoryMgr.GetInstance():Play(var_232_0, arg_232_0)
+			end)
+			table.insert(var_225_1, function(arg_233_0)
+				local var_233_0 = nowWorld()
 
-					if var_232_0:IsRookie() then
-						var_232_3, var_232_4 = WorldConst.GetRealmRookieId(var_232_0:GetRealm())
+				if not var_233_0:IsActivate() then
+					local var_233_1, var_233_2 = var_233_0:BuildFormationIds()
+					local var_233_3
+					local var_233_4
+
+					if var_233_0:IsRookie() then
+						var_233_3, var_233_4 = WorldConst.GetRealmRookieId(var_233_0:GetRealm())
 					else
-						var_232_3, var_232_4 = 2, 2
+						var_233_3, var_233_4 = 2, 2
 					end
 
 					pg.m02:sendNotification(GAME.GO_SCENE, SCENE.WORLD_FLEET_SELECT, {
-						type = var_232_1,
-						fleets = var_232_2,
-						mapId = var_232_3,
-						entranceId = var_232_4
+						type = var_233_1,
+						fleets = var_233_2,
+						mapId = var_233_3,
+						entranceId = var_233_4
 					})
-				elseif var_232_0:IsSystemOpen(WorldConst.SystemDailyTask) then
-					var_232_0:GetTaskProxy():checkDailyTask(arg_232_0)
+				elseif var_233_0:IsSystemOpen(WorldConst.SystemDailyTask) then
+					var_233_0:GetTaskProxy():checkDailyTask(arg_233_0)
 				else
-					arg_232_0()
+					arg_233_0()
 				end
 			end)
 		end
 
-		seriesAsync(var_224_1, arg_224_1)
+		seriesAsync(var_225_1, arg_225_1)
 	end,
-	WorldMediaCollectionMediator = function(arg_233_0, arg_233_1)
-		WorldConst.ReqWorldCheck(arg_233_1)
+	WorldMediaCollectionMediator = function(arg_234_0, arg_234_1)
+		WorldConst.ReqWorldCheck(arg_234_1)
 	end,
-	MailMediator = function(arg_234_0, arg_234_1)
-		local var_234_0 = {}
+	MailMediator = function(arg_235_0, arg_235_1)
+		local var_235_0 = {}
 
-		table.insert(var_234_0, function(arg_235_0)
-			WorldConst.ReqWorldCheck(arg_235_0)
+		table.insert(var_235_0, function(arg_236_0)
+			WorldConst.ReqWorldCheck(arg_236_0)
 		end)
 
 		if getProxy(MailProxy):IsDirty() then
-			table.insert(var_234_0, function(arg_236_0)
+			table.insert(var_235_0, function(arg_237_0)
 				pg.m02:sendNotification(GAME.GET_MAIL_LIST, {
 					cmd = "new",
-					callback = arg_236_0
+					callback = arg_237_0
 				})
 			end)
 		end
 
-		seriesAsync(var_234_0, arg_234_1)
+		seriesAsync(var_235_0, arg_235_1)
 	end,
-	CompensateMediator = function(arg_237_0, arg_237_1)
-		local var_237_0 = {}
+	CompensateMediator = function(arg_238_0, arg_238_1)
+		local var_238_0 = {}
 
-		table.insert(var_237_0, function(arg_238_0)
-			WorldConst.ReqWorldCheck(arg_238_0)
+		table.insert(var_238_0, function(arg_239_0)
+			WorldConst.ReqWorldCheck(arg_239_0)
 		end)
 
-		local var_237_1 = getProxy(CompensateProxy)
+		local var_238_1 = getProxy(CompensateProxy)
 
-		if var_237_1:IsDirty() then
-			table.insert(var_237_0, function(arg_239_0)
+		if var_238_1:IsDirty() then
+			table.insert(var_238_0, function(arg_240_0)
 				pg.m02:sendNotification(GAME.GET_COMPENSATE_LIST, {
-					callback = arg_239_0
+					callback = arg_240_0
 				})
-				var_237_1:SetDirty(false)
+				var_238_1:SetDirty(false)
 			end)
 		end
 
-		seriesAsync(var_237_0, arg_237_1)
+		seriesAsync(var_238_0, arg_238_1)
 	end,
-	HolidayVillaMapMediator = function(arg_240_0, arg_240_1)
-		local var_240_0 = getProxy(ActivityProxy):getActivityById(ActivityConst.HOLIDAY_ACT_PRE_ID)
+	HolidayVillaMapMediator = function(arg_241_0, arg_241_1)
+		local var_241_0 = getProxy(ActivityProxy):getActivityById(ActivityConst.HOLIDAY_ACT_PRE_ID)
 
-		if var_240_0.data3 >= 5 then
-			local var_240_1 = underscore.flatten(var_240_0:getConfig("config_data"))
-			local var_240_2 = getProxy(TaskProxy)
-			local var_240_3 = var_240_1[var_240_0.data3]
+		if var_241_0.data3 >= 5 then
+			local var_241_1 = underscore.flatten(var_241_0:getConfig("config_data"))
+			local var_241_2 = getProxy(TaskProxy)
+			local var_241_3 = var_241_1[var_241_0.data3]
 
-			if var_240_2:getTaskVO(var_240_3):getTaskStatus() == 2 then
-				arg_240_1()
+			if var_241_2:getTaskVO(var_241_3):getTaskStatus() == 2 then
+				arg_241_1()
 			else
 				pg.TipsMgr.GetInstance():ShowTips(i18n("holiday_villa_locked"))
 			end
@@ -1470,471 +1475,471 @@ local var_0_1 = {
 			pg.TipsMgr.GetInstance():ShowTips(i18n("holiday_villa_locked"))
 		end
 	end,
-	SixthAnniversaryIslandMediator = function(arg_241_0, arg_241_1)
-		local var_241_0 = getProxy(ActivityProxy):getActivityByType(ActivityConst.ACTIVITY_TYPE_ISLAND)
+	SixthAnniversaryIslandMediator = function(arg_242_0, arg_242_1)
+		local var_242_0 = getProxy(ActivityProxy):getActivityByType(ActivityConst.ACTIVITY_TYPE_ISLAND)
 
-		if not var_241_0 or var_241_0:isEnd() then
+		if not var_242_0 or var_242_0:isEnd() then
 			pg.TipsMgr.GetInstance():ShowTips(i18n("common_activity_end"))
 
 			return
 		end
 
-		AnniversaryIsland2023Mediator.CheckPreloadData(arg_241_0)
-		getProxy(SixthAnniversaryIslandProxy):CheckAndRequest(arg_241_1)
+		AnniversaryIsland2023Mediator.CheckPreloadData(arg_242_0)
+		getProxy(SixthAnniversaryIslandProxy):CheckAndRequest(arg_242_1)
 	end,
-	NewShopsMediator = function(arg_242_0, arg_242_1)
+	NewShopsMediator = function(arg_243_0, arg_243_1)
 		pg.m02:sendNotification(GAME.GET_OPEN_SHOPS, {
-			callback = function(arg_243_0)
-				arg_242_0.context:extendData({
-					shops = arg_243_0
+			callback = function(arg_244_0)
+				arg_243_0.context:extendData({
+					shops = arg_244_0
 				})
-				arg_242_1()
+				arg_243_1()
 			end
 		})
 	end,
-	NewShopMainMediator = function(arg_244_0, arg_244_1)
-		local var_244_0 = {}
+	NewShopMainMediator = function(arg_245_0, arg_245_1)
+		local var_245_0 = {}
 
-		table.insert(var_244_0, function(arg_245_0)
+		table.insert(var_245_0, function(arg_246_0)
 			pg.m02:sendNotification(GAME.GET_OPEN_SHOPS, {
-				callback = function(arg_246_0)
-					arg_244_0.context:extendData({
-						supplyShopList = arg_246_0
+				callback = function(arg_247_0)
+					arg_245_0.context:extendData({
+						supplyShopList = arg_247_0
 					})
-					arg_245_0()
+					arg_246_0()
 				end
 			})
 		end)
-		table.insert(var_244_0, function(arg_247_0)
+		table.insert(var_245_0, function(arg_248_0)
 			if getProxy(ShopsProxy):ShouldRefreshChargeList() then
 				pg.m02:sendNotification(GAME.GET_CHARGE_LIST, {
-					callback = arg_247_0
+					callback = arg_248_0
 				})
 			else
-				arg_247_0()
+				arg_248_0()
 			end
 		end)
-		seriesAsync(var_244_0, arg_244_1)
+		seriesAsync(var_245_0, arg_245_1)
 	end,
-	SixthAnniversaryIslandShopMediator = function(arg_248_0, arg_248_1)
-		local var_248_0 = underscore.detect(getProxy(ActivityProxy):getActivitiesByType(ActivityConst.ACTIVITY_TYPE_SHOP), function(arg_249_0)
-			return arg_249_0:getConfig("config_id") == 3
+	SixthAnniversaryIslandShopMediator = function(arg_249_0, arg_249_1)
+		local var_249_0 = underscore.detect(getProxy(ActivityProxy):getActivitiesByType(ActivityConst.ACTIVITY_TYPE_SHOP), function(arg_250_0)
+			return arg_250_0:getConfig("config_id") == 3
 		end)
 
-		if var_248_0 then
-			local var_248_1 = IslandShop.New(var_248_0)
+		if var_249_0 then
+			local var_249_1 = IslandShop.New(var_249_0)
 
-			arg_248_0.context:extendData({
-				shop = var_248_1
+			arg_249_0.context:extendData({
+				shop = var_249_1
 			})
-			arg_248_1()
+			arg_249_1()
 		else
 			pg.TipsMgr.GetInstance():ShowTips(i18n("common_activity_end"))
 		end
 	end,
-	HolidayVillaShopMediator = function(arg_250_0, arg_250_1)
-		local var_250_0 = underscore.detect(getProxy(ActivityProxy):getActivitiesByType(ActivityConst.ACTIVITY_TYPE_SHOP), function(arg_251_0)
-			return arg_251_0:getConfig("config_id") == 3
+	HolidayVillaShopMediator = function(arg_251_0, arg_251_1)
+		local var_251_0 = underscore.detect(getProxy(ActivityProxy):getActivitiesByType(ActivityConst.ACTIVITY_TYPE_SHOP), function(arg_252_0)
+			return arg_252_0:getConfig("config_id") == 3
 		end)
 
-		if var_250_0 then
-			local var_250_1 = IslandShop.New(var_250_0)
+		if var_251_0 then
+			local var_251_1 = IslandShop.New(var_251_0)
 
-			arg_250_0.context:extendData({
-				shop = var_250_1
+			arg_251_0.context:extendData({
+				shop = var_251_1
 			})
-			arg_250_1()
+			arg_251_1()
 		else
 			pg.TipsMgr.GetInstance():ShowTips(i18n("common_activity_end"))
 		end
 	end,
-	AnniversaryIslandComposite2023Mediator = function(arg_252_0, arg_252_1)
-		AnniversaryIsland2023Mediator.CheckPreloadData(arg_252_0)
-		arg_252_1()
-	end,
-	SculptureMediator = function(arg_253_0, arg_253_1)
+	AnniversaryIslandComposite2023Mediator = function(arg_253_0, arg_253_1)
 		AnniversaryIsland2023Mediator.CheckPreloadData(arg_253_0)
 		arg_253_1()
 	end,
-	AnniversaryIsland2023Mediator = function(arg_254_0, arg_254_1)
+	SculptureMediator = function(arg_254_0, arg_254_1)
+		AnniversaryIsland2023Mediator.CheckPreloadData(arg_254_0)
+		arg_254_1()
+	end,
+	AnniversaryIsland2023Mediator = function(arg_255_0, arg_255_1)
 		if getProxy(ContextProxy):getContextByMediator(AnniversaryIsland2023Mediator) then
-			local var_254_0 = getProxy(ContextProxy):getCurrentContext()
+			local var_255_0 = getProxy(ContextProxy):getCurrentContext()
 
-			arg_254_0.prevContext = arg_254_0.prevContext or var_254_0
+			arg_255_0.prevContext = arg_255_0.prevContext or var_255_0
 
 			getProxy(ContextProxy):CleanUntilMediator(AnniversaryIsland2023Mediator)
 			getProxy(ContextProxy):popContext()
 		end
 
-		local var_254_1 = "HAIDAORICHANG2"
+		local var_255_1 = "HAIDAORICHANG2"
 
-		if pg.NewStoryMgr.GetInstance():IsPlayed(var_254_1) then
-			return arg_254_1()
+		if pg.NewStoryMgr.GetInstance():IsPlayed(var_255_1) then
+			return arg_255_1()
 		end
 
-		if arg_254_0.context.data.fromMediatorName then
-			return arg_254_1()
+		if arg_255_0.context.data.fromMediatorName then
+			return arg_255_1()
 		end
 
 		pg.m02:sendNotification(GAME.GO_SCENE, SCENE.ANNIVERSARY_ISLAND_SEA)
 	end,
-	ShipBluePrintMediator = function(arg_255_0, arg_255_1)
-		local var_255_0 = {}
-		local var_255_1 = getProxy(TechnologyProxy):getAllBluePrintShipIds()
+	ShipBluePrintMediator = function(arg_256_0, arg_256_1)
+		local var_256_0 = {}
+		local var_256_1 = getProxy(TechnologyProxy):getAllBluePrintShipIds()
 
-		if #var_255_1 > 0 then
-			table.insert(var_255_0, function(arg_256_0)
+		if #var_256_1 > 0 then
+			table.insert(var_256_0, function(arg_257_0)
 				pg.m02:sendNotification(GAME.GET_PHANTOM_QUEST_PROGRESS, {
-					shipIds = var_255_1,
-					callback = arg_256_0
+					shipIds = var_256_1,
+					callback = arg_257_0
 				})
 			end)
 		end
 
-		table.insert(var_255_0, function(arg_257_0)
-			local var_257_0 = PaintingGroupConst.GetPaintingNameListForTec()
-			local var_257_1 = {
+		table.insert(var_256_0, function(arg_258_0)
+			local var_258_0 = PaintingGroupConst.GetPaintingNameListForTec()
+			local var_258_1 = {
 				isShowBox = true,
-				paintingNameList = var_257_0,
-				finishFunc = arg_257_0
+				paintingNameList = var_258_0,
+				finishFunc = arg_258_0
 			}
 
-			PaintingGroupConst.PaintingDownload(var_257_1)
+			PaintingGroupConst.PaintingDownload(var_258_1)
 		end)
-		seriesAsync(var_255_0, arg_255_1)
+		seriesAsync(var_256_0, arg_256_1)
 	end,
-	SwitchSkinMediator = function(arg_258_0, arg_258_1)
-		local var_258_0 = PaintingGroupConst.GetPaintingNameListByShipVO(arg_258_0.context.data.shipVO)
-		local var_258_1 = {
+	SwitchSkinMediator = function(arg_259_0, arg_259_1)
+		local var_259_0 = PaintingGroupConst.GetPaintingNameListByShipVO(arg_259_0.context.data.shipVO)
+		local var_259_1 = {
 			isShowBox = true,
-			paintingNameList = var_258_0,
-			finishFunc = arg_258_1
-		}
-
-		PaintingGroupConst.PaintingDownload(var_258_1)
-	end,
-	NewShipMediator = function(arg_259_0, arg_259_1)
-		local var_259_0 = arg_259_0.context.data.ship
-		local var_259_1 = {}
-
-		PaintingGroupConst.AddPaintingNameByShipConfigID(var_259_1, var_259_0.configId)
-
-		local var_259_2 = {
-			isShowBox = false,
-			paintingNameList = var_259_1,
+			paintingNameList = var_259_0,
 			finishFunc = arg_259_1
 		}
 
-		PaintingGroupConst.PaintingDownload(var_259_2)
+		PaintingGroupConst.PaintingDownload(var_259_1)
 	end,
-	EquipCodeShareMediator = function(arg_260_0, arg_260_1)
-		local var_260_0 = {}
+	NewShipMediator = function(arg_260_0, arg_260_1)
+		local var_260_0 = arg_260_0.context.data.ship
+		local var_260_1 = {}
 
-		table.insert(var_260_0, function(arg_261_0)
+		PaintingGroupConst.AddPaintingNameByShipConfigID(var_260_1, var_260_0.configId)
+
+		local var_260_2 = {
+			isShowBox = false,
+			paintingNameList = var_260_1,
+			finishFunc = arg_260_1
+		}
+
+		PaintingGroupConst.PaintingDownload(var_260_2)
+	end,
+	EquipCodeShareMediator = function(arg_261_0, arg_261_1)
+		local var_261_0 = {}
+
+		table.insert(var_261_0, function(arg_262_0)
 			pg.m02:sendNotification(GAME.EQUIP_CODE_REQUEST, {
-				shipGroupId = arg_260_0.context.data.shipGroupId,
-				callback = arg_261_0
+				shipGroupId = arg_261_0.context.data.shipGroupId,
+				callback = arg_262_0
 			})
 		end)
-		seriesAsync(var_260_0, arg_260_1)
+		seriesAsync(var_261_0, arg_261_1)
 	end,
-	BuildShipRegularExchangeMediator = function(arg_262_0, arg_262_1)
-		local var_262_0 = {}
+	BuildShipRegularExchangeMediator = function(arg_263_0, arg_263_1)
+		local var_263_0 = {}
 
-		for iter_262_0, iter_262_1 in ipairs(pg.ship_data_create_exchange[REGULAR_BUILD_POOL_EXCHANGE_ID].exchange_ship_id) do
-			PaintingGroupConst.AddPaintingNameByShipConfigID(var_262_0, iter_262_1)
+		for iter_263_0, iter_263_1 in ipairs(pg.ship_data_create_exchange[REGULAR_BUILD_POOL_EXCHANGE_ID].exchange_ship_id) do
+			PaintingGroupConst.AddPaintingNameByShipConfigID(var_263_0, iter_263_1)
 		end
 
 		PaintingGroupConst.PaintingDownload({
 			isShowBox = false,
-			paintingNameList = var_262_0,
-			finishFunc = arg_262_1
+			paintingNameList = var_263_0,
+			finishFunc = arg_263_1
 		})
 	end,
-	EducateMediator = function(arg_263_0, arg_263_1)
-		EducateHelper.ReqEducateDataCheck(arg_263_1)
+	EducateMediator = function(arg_264_0, arg_264_1)
+		EducateHelper.ReqEducateDataCheck(arg_264_1)
 	end,
-	NewEducateSelectMediator = function(arg_264_0, arg_264_1)
+	NewEducateSelectMediator = function(arg_265_0, arg_265_1)
 		seriesAsync({
-			function(arg_265_0)
-				EducateHelper.ReqEducateDataCheck(arg_265_0)
-			end,
 			function(arg_266_0)
-				getProxy(NewEducateProxy):ReqDataCheck(arg_266_0)
+				EducateHelper.ReqEducateDataCheck(arg_266_0)
+			end,
+			function(arg_267_0)
+				getProxy(NewEducateProxy):ReqDataCheck(arg_267_0)
 			end
 		}, function()
 			NewEducateHelper.TrackExitTime()
 			getProxy(NewEducateProxy):SetCurChar(0)
-			arg_264_1()
+			arg_265_1()
 		end)
 	end,
-	NewEducateMainMediator = function(arg_268_0, arg_268_1)
-		local var_268_0 = arg_268_0.context.data.id
+	NewEducateMainMediator = function(arg_269_0, arg_269_1)
+		local var_269_0 = arg_269_0.context.data.id
 
-		getProxy(NewEducateProxy):SetCurChar(var_268_0)
+		getProxy(NewEducateProxy):SetCurChar(var_269_0)
 		NewEducateHelper.TrackEnterTime()
-		arg_268_1()
+		arg_269_1()
 	end,
-	CourtYardMediator = function(arg_269_0, arg_269_1)
+	CourtYardMediator = function(arg_270_0, arg_270_1)
 		if not pg.SystemOpenMgr.GetInstance():isOpenSystem(getProxy(PlayerProxy):getRawData().level, "BackYardMediator") then
 			pg.TipsMgr.GetInstance():ShowTips(i18n("word_systemClose"))
 
 			return
 		end
 
-		arg_269_1()
+		arg_270_1()
 	end,
-	Dorm3dRoomMediator = function(arg_270_0, arg_270_1)
-		local var_270_0 = arg_270_0.context.data
+	Dorm3dRoomMediator = function(arg_271_0, arg_271_1)
+		local var_271_0 = arg_271_0.context.data
 
-		if not var_270_0.timeIndex then
-			if pg.dorm3d_rooms[var_270_0.roomId].type == 2 then
-				local var_270_1 = PlayerPrefs.GetInt(ApartmentProxy.GetTimePPName(var_270_0.roomId), 1)
+		if not var_271_0.timeIndex then
+			if pg.dorm3d_rooms[var_271_0.roomId].type == 2 then
+				local var_271_1 = PlayerPrefs.GetInt(ApartmentProxy.GetTimePPName(var_271_0.roomId), 1)
 
-				if var_270_1 == 0 then
-					var_270_1 = ApartmentProxy.GetTimeIndex(tonumber(pg.TimeMgr.GetInstance():CurrentSTimeDesc("%H")))
+				if var_271_1 == 0 then
+					var_271_1 = ApartmentProxy.GetTimeIndex(tonumber(pg.TimeMgr.GetInstance():CurrentSTimeDesc("%H")))
 				end
 
-				var_270_0.timeIndex = var_270_1
+				var_271_0.timeIndex = var_271_1
 			else
-				var_270_0.timeIndex = 1
+				var_271_0.timeIndex = 1
 			end
 
-			var_270_0.pendingDic = ApartmentProxy.PendingRandom(var_270_0.roomId, var_270_0.groupIds)
+			var_271_0.pendingDic = ApartmentProxy.PendingRandom(var_271_0.roomId, var_271_0.groupIds)
 		end
 
-		local var_270_2 = arg_270_0.context.data.roomId
+		local var_271_2 = arg_271_0.context.data.roomId
 
-		pg.m02:sendNotification(GAME.APARTMENT_TRACK, Dorm3dTrackCommand.BuildDataEnter(var_270_2, 1))
+		pg.m02:sendNotification(GAME.APARTMENT_TRACK, Dorm3dTrackCommand.BuildDataEnter(var_271_2, 1))
 
-		if pg.dorm3d_rooms[var_270_2].type == 2 then
-			pg.m02:sendNotification(GAME.DORM_RECORD_VISIT, pg.dorm3d_rooms[var_270_2].character[1])
+		if pg.dorm3d_rooms[var_271_2].type == 2 then
+			pg.m02:sendNotification(GAME.DORM_RECORD_VISIT, pg.dorm3d_rooms[var_271_2].character[1])
 		end
 
 		getProxy(ApartmentProxy):RecordEnterTime()
 		getProxy(ApartmentProxy):InitGiftDaily()
 		GraphicSettingConst.SettingQuality()
 
-		local var_270_3 = arg_270_0.context.onRemoved
+		local var_271_3 = arg_271_0.context.onRemoved
 
-		function arg_270_0.context.onRemoved()
-			local var_271_0 = 0
-			local var_271_1 = getProxy(ApartmentProxy):GetEnterTime()
+		function arg_271_0.context.onRemoved()
+			local var_272_0 = 0
+			local var_272_1 = getProxy(ApartmentProxy):GetEnterTime()
 
-			if var_271_1 then
-				var_271_0 = pg.TimeMgr.GetInstance():GetServerTime() - var_271_1
+			if var_272_1 then
+				var_272_0 = pg.TimeMgr.GetInstance():GetServerTime() - var_272_1
 			end
 
-			pg.m02:sendNotification(GAME.APARTMENT_TRACK, Dorm3dTrackCommand.BuildDataEnter(var_270_2, 2, var_271_0))
-			existCall(var_270_3)
+			pg.m02:sendNotification(GAME.APARTMENT_TRACK, Dorm3dTrackCommand.BuildDataEnter(var_271_2, 2, var_272_0))
+			existCall(var_271_3)
 		end
 
-		arg_270_1()
+		arg_271_1()
 	end,
-	SelectDorm3DMediator = function(arg_272_0, arg_272_1)
+	SelectDorm3DMediator = function(arg_273_0, arg_273_1)
 		if LOCK_DORM3D_SYSTEM then
 			pg.TipsMgr.GetInstance():ShowTips(i18n("dorm3d_system_switch"))
-		else
-			arg_272_1()
-		end
-	end,
-	NewSkinShopMediator = function(arg_273_0, arg_273_1)
-		if LOCK_SKIN_SHOP_ENTER and getProxy(PlayerProxy):getData().level < LOCK_SKIN_SHOP_ENTER_LEVEL then
-			pg.TipsMgr.GetInstance():ShowTips(i18n("ship_shipUpgradeLayer2_levelError"))
 		else
 			arg_273_1()
 		end
 	end,
-	Dorm3dShopMediator = function(arg_274_0, arg_274_1)
-		getProxy(ApartmentProxy):InitGiftDaily()
-		arg_274_1()
+	NewSkinShopMediator = function(arg_274_0, arg_274_1)
+		if LOCK_SKIN_SHOP_ENTER and getProxy(PlayerProxy):getData().level < LOCK_SKIN_SHOP_ENTER_LEVEL then
+			pg.TipsMgr.GetInstance():ShowTips(i18n("ship_shipUpgradeLayer2_levelError"))
+		else
+			arg_274_1()
+		end
 	end,
-	CommanderManualMediator = function(arg_275_0, arg_275_1)
-		getProxy(CommanderManualProxy):GetPagesTasks()
+	Dorm3dShopMediator = function(arg_275_0, arg_275_1)
+		getProxy(ApartmentProxy):InitGiftDaily()
 		arg_275_1()
 	end,
-	ActivityMediator = function(arg_276_0, arg_276_1)
-		local var_276_0 = arg_276_0.context.data.id
-		local var_276_1 = var_276_0 and getProxy(ActivityProxy):getActivityById(var_276_0)
+	CommanderManualMediator = function(arg_276_0, arg_276_1)
+		getProxy(CommanderManualProxy):GetPagesTasks()
+		arg_276_1()
+	end,
+	ActivityMediator = function(arg_277_0, arg_277_1)
+		local var_277_0 = arg_277_0.context.data.id
+		local var_277_1 = var_277_0 and getProxy(ActivityProxy):getActivityById(var_277_0)
 
-		if var_276_0 and var_276_0 ~= 0 and (not var_276_1 or var_276_1:isEnd()) then
+		if var_277_0 and var_277_0 ~= 0 and (not var_277_1 or var_277_1:isEnd()) then
 			pg.TipsMgr.GetInstance():ShowTips(i18n("common_activity_end"))
 
 			return
 		end
 
-		if var_276_1 and noEmptyStr(var_276_1:getConfig("page_core")) then
+		if var_277_1 and noEmptyStr(var_277_1:getConfig("page_core")) then
 			pg.m02:sendNotification(GAME.GO_SCENE, SCENE.CORE_ACTIVITY, {
-				coreName = var_276_1:getConfig("page_core"),
-				id = var_276_1.id
+				coreName = var_277_1:getConfig("page_core"),
+				id = var_277_1.id
 			})
 		else
 			pg.m02:sendNotification(GAME.GET_OPEN_SHOPS, {
-				callback = arg_276_1
+				callback = arg_277_1
 			})
 		end
 	end,
-	CoreActivityMainMediator = function(arg_277_0, arg_277_1)
+	CoreActivityMainMediator = function(arg_278_0, arg_278_1)
 		pg.m02:sendNotification(GAME.GET_OPEN_SHOPS, {
-			callback = arg_277_1
+			callback = arg_278_1
 		})
 	end,
-	IslandMediator = function(arg_278_0, arg_278_1)
+	IslandMediator = function(arg_279_0, arg_279_1)
 		pg.GameTrackerMgr.GetInstance():Record(GameTrackerBuilder.BuildIslandEnter(0, 0))
 		getProxy(IslandProxy):RecordEnterTime()
 
-		local var_278_0 = arg_278_0.context.onRemoved
+		local var_279_0 = arg_279_0.context.onRemoved
 
-		function arg_278_0.context.onRemoved()
-			local var_279_0 = 0
-			local var_279_1 = getProxy(IslandProxy):GetEnterTime()
+		function arg_279_0.context.onRemoved()
+			local var_280_0 = 0
+			local var_280_1 = getProxy(IslandProxy):GetEnterTime()
 
-			if var_279_1 then
-				var_279_0 = pg.TimeMgr.GetInstance():GetServerTime() - var_279_1
+			if var_280_1 then
+				var_280_0 = pg.TimeMgr.GetInstance():GetServerTime() - var_280_1
 			end
 
-			pg.GameTrackerMgr.GetInstance():Record(GameTrackerBuilder.BuildIslandEnter(1, var_279_0))
-			existCall(var_278_0)
+			pg.GameTrackerMgr.GetInstance():Record(GameTrackerBuilder.BuildIslandEnter(1, var_280_0))
+			existCall(var_279_0)
 		end
 
 		GraphicSettingConst.InitDefautQuality(true)
 		GraphicSettingConst.SettingQuality(true)
-		arg_278_1()
+		arg_279_1()
 	end,
-	LoveLetterGiftCollectMediator = function(arg_280_0, arg_280_1)
-		local var_280_0 = getProxy(LoveLetterProxy):CanRealizeGift()
+	LoveLetterGiftCollectMediator = function(arg_281_0, arg_281_1)
+		local var_281_0 = getProxy(LoveLetterProxy):CanRealizeGift()
 
-		if not var_280_0 then
+		if not var_281_0 then
 			pg.TipsMgr.GetInstance():ShowTips("your gifts record without change pattern !")
 		else
-			arg_280_0.context.data.items = var_280_0
+			arg_281_0.context.data.items = var_281_0
 
-			arg_280_1()
+			arg_281_1()
 		end
 	end,
-	LoveLetterGiftLevelDisplayMediator = function(arg_281_0, arg_281_1)
-		local var_281_0 = arg_281_0.context.data
-		local var_281_1 = {}
-		local var_281_2 = getProxy(LoveLetterProxy):GetGroupData(var_281_0.groupId)
+	LoveLetterGiftLevelDisplayMediator = function(arg_282_0, arg_282_1)
+		local var_282_0 = arg_282_0.context.data
+		local var_282_1 = {}
+		local var_282_2 = getProxy(LoveLetterProxy):GetGroupData(var_282_0.groupId)
 
-		if var_281_2:CanLevelUp() then
-			local var_281_3 = var_281_2:GetDisplayLevel()
+		if var_282_2:CanLevelUp() then
+			local var_282_3 = var_282_2:GetDisplayLevel()
 
-			table.insert(var_281_1, function(arg_282_0)
+			table.insert(var_282_1, function(arg_283_0)
 				pg.m02:sendNotification(GAME.LOVE_LETTER_LEVEL_UP, {
-					groupId = var_281_2.groupId,
-					callback = arg_282_0
+					groupId = var_282_2.groupId,
+					callback = arg_283_0
 				})
 			end)
-			table.insert(var_281_1, function(arg_283_0)
-				var_281_2 = getProxy(LoveLetterProxy):GetGroupData(var_281_0.groupId)
-				var_281_0.isLevelUp = var_281_3 < var_281_2:GetDisplayLevel()
+			table.insert(var_282_1, function(arg_284_0)
+				var_282_2 = getProxy(LoveLetterProxy):GetGroupData(var_282_0.groupId)
+				var_282_0.isLevelUp = var_282_3 < var_282_2:GetDisplayLevel()
 
-				arg_283_0()
+				arg_284_0()
 			end)
 		end
 
-		seriesAsync(var_281_1, arg_281_1)
+		seriesAsync(var_282_1, arg_282_1)
 	end,
-	LoveLetterDisplayMediator = function(arg_284_0, arg_284_1)
-		local var_284_0 = arg_284_0.context.data
-		local var_284_1 = {}
+	LoveLetterDisplayMediator = function(arg_285_0, arg_285_1)
+		local var_285_0 = arg_285_0.context.data
+		local var_285_1 = {}
 
-		for iter_284_0, iter_284_1 in ipairs(getProxy(LoveLetterProxy):GetGroupData(arg_284_0.context.data.groupId):GetDisplayLetterList()) do
-			if not getProxy(LoveLetterProxy):GetLoveLetterContent(iter_284_1) then
-				table.insert(var_284_1, function(arg_285_0)
+		for iter_285_0, iter_285_1 in ipairs(getProxy(LoveLetterProxy):GetGroupData(arg_285_0.context.data.groupId):GetDisplayLetterList()) do
+			if not getProxy(LoveLetterProxy):GetLoveLetterContent(iter_285_1) then
+				table.insert(var_285_1, function(arg_286_0)
 					pg.m02:sendNotification(GAME.REQUEST_LOVE_LETTER_TEXT, {
-						id = iter_284_1,
-						callback = arg_285_0
+						id = iter_285_1,
+						callback = arg_286_0
 					})
 				end)
 			end
 		end
 
-		seriesAsync(var_284_1, arg_284_1)
+		seriesAsync(var_285_1, arg_285_1)
 	end,
-	CombatLoadMediator = function(arg_286_0, arg_286_1)
-		local var_286_0, var_286_1 = CombatLoadUI.GetTotalResourceList(arg_286_0.context.data)
-		local var_286_2 = PaintingGroupConst.FiltePaintingRes(var_286_0)
-		local var_286_3 = {
+	CombatLoadMediator = function(arg_287_0, arg_287_1)
+		local var_287_0, var_287_1 = CombatLoadUI.GetTotalResourceList(arg_287_0.context.data)
+		local var_287_2 = PaintingGroupConst.FiltePaintingRes(var_287_0)
+		local var_287_3 = {
 			isShowBox = true,
-			paintingNameList = var_286_2,
-			finishFunc = arg_286_1
-		}
-
-		PaintingGroupConst.PaintingDownload(var_286_3)
-	end,
-	MallMapMediator = function(arg_287_0, arg_287_1)
-		local var_287_0 = PaintingGroupConst.GetPaintingNameListForMallAct()
-		local var_287_1 = {
-			isShowBox = true,
-			paintingNameList = var_287_0,
+			paintingNameList = var_287_2,
 			finishFunc = arg_287_1
 		}
 
-		PaintingGroupConst.PaintingDownload(var_287_1)
+		PaintingGroupConst.PaintingDownload(var_287_3)
 	end,
-	AuctionGameEntranceMediator = function(arg_288_0, arg_288_1)
-		local var_288_0 = {}
+	MallMapMediator = function(arg_288_0, arg_288_1)
+		local var_288_0 = PaintingGroupConst.GetPaintingNameListForMallAct()
+		local var_288_1 = {
+			isShowBox = true,
+			paintingNameList = var_288_0,
+			finishFunc = arg_288_1
+		}
 
-		table.insert(var_288_0, function(arg_289_0)
+		PaintingGroupConst.PaintingDownload(var_288_1)
+	end,
+	AuctionGameEntranceMediator = function(arg_289_0, arg_289_1)
+		local var_289_0 = {}
+
+		table.insert(var_289_0, function(arg_290_0)
 			pg.m02:sendNotification(GAME.PLAY_ROOM_EXIT_ROOM, {
 				arg = 0,
-				callback = arg_289_0
-			})
-		end)
-		table.insert(var_288_0, function(arg_290_0)
-			getProxy(AuctionGameBaseProxy):SetNeedInitFlag(true)
-			pg.m02:sendNotification(GAME.AUCTION_GAME_INIT, {
 				callback = arg_290_0
 			})
 		end)
-		seriesAsync(var_288_0, arg_288_1)
-	end,
-	AuctionGameNameCardMediator = function(arg_291_0, arg_291_1)
-		local var_291_0 = {}
-
-		table.insert(var_291_0, function(arg_292_0)
+		table.insert(var_289_0, function(arg_291_0)
+			getProxy(AuctionGameBaseProxy):SetNeedInitFlag(true)
 			pg.m02:sendNotification(GAME.AUCTION_GAME_INIT, {
-				callback = arg_292_0
+				callback = arg_291_0
 			})
 		end)
-		seriesAsync(var_291_0, arg_291_1)
+		seriesAsync(var_289_0, arg_289_1)
 	end,
-	RefluxMediator = function(arg_293_0, arg_293_1)
-		local var_293_0 = {}
+	AuctionGameNameCardMediator = function(arg_292_0, arg_292_1)
+		local var_292_0 = {}
+
+		table.insert(var_292_0, function(arg_293_0)
+			pg.m02:sendNotification(GAME.AUCTION_GAME_INIT, {
+				callback = arg_293_0
+			})
+		end)
+		seriesAsync(var_292_0, arg_292_1)
+	end,
+	RefluxMediator = function(arg_294_0, arg_294_1)
+		local var_294_0 = {}
 
 		if getProxy(ShopsProxy):ShouldRefreshChargeList() then
-			table.insert(var_293_0, function(arg_294_0)
+			table.insert(var_294_0, function(arg_295_0)
 				pg.m02:sendNotification(GAME.GET_CHARGE_LIST, {
-					callback = arg_294_0
+					callback = arg_295_0
 				})
 			end)
 		end
 
-		seriesAsync(var_293_0, arg_293_1)
+		seriesAsync(var_294_0, arg_294_1)
 	end,
-	ActivityRemasterMediator = function(arg_295_0, arg_295_1)
+	ActivityRemasterMediator = function(arg_296_0, arg_296_1)
 		if getProxy(ActivityRemasterProxy):IsActivating() then
 			pg.TipsMgr.GetInstance():ShowTips(i18n("ActivityRemaster_NoticeJump_AlreadySelected"))
 		else
-			arg_295_1()
+			arg_296_1()
 		end
 	end
 }
 
-function SCENE.CheckPreloadData(arg_296_0, arg_296_1)
-	local var_296_0 = {}
-	local var_296_1 = getProxy(ActivityBanProxy) and getProxy(ActivityBanProxy):GetBanMediatorDic() or {}
+function SCENE.CheckPreloadData(arg_297_0, arg_297_1)
+	local var_297_0 = {}
+	local var_297_1 = getProxy(ActivityBanProxy) and getProxy(ActivityBanProxy):GetBanMediatorDic() or {}
 
-	if var_296_1[arg_296_0.context.mediator.__cname] then
-		local function var_296_2(arg_297_0, arg_297_1)
-			if table.getCount(arg_297_0) == 0 then
+	if var_297_1[arg_297_0.context.mediator.__cname] then
+		local function var_297_2(arg_298_0, arg_298_1)
+			if table.getCount(arg_298_0) == 0 then
 				return true
 			end
 
-			for iter_297_0, iter_297_1 in pairs(arg_297_0) do
-				if not arg_297_1[iter_297_0] or arg_297_1[iter_297_0] ~= iter_297_1 then
+			for iter_298_0, iter_298_1 in pairs(arg_298_0) do
+				if not arg_298_1[iter_298_0] or arg_298_1[iter_298_0] ~= iter_298_1 then
 					return false
 				end
 			end
@@ -1942,67 +1947,67 @@ function SCENE.CheckPreloadData(arg_296_0, arg_296_1)
 			return true
 		end
 
-		table.insert(var_296_0, function(arg_298_0)
-			local var_298_0 = var_296_1[arg_296_0.context.mediator.__cname]
+		table.insert(var_297_0, function(arg_299_0)
+			local var_299_0 = var_297_1[arg_297_0.context.mediator.__cname]
 
-			if #var_298_0 == 0 then
+			if #var_299_0 == 0 then
 				pg.TipsMgr.GetInstance():ShowTips(i18n("entrance_maintain"))
 
 				return
 			end
 
-			if underscore.any(var_298_0, function(arg_299_0)
-				return var_296_2(arg_299_0, arg_296_0.context.data)
+			if underscore.any(var_299_0, function(arg_300_0)
+				return var_297_2(arg_300_0, arg_297_0.context.data)
 			end) then
 				pg.TipsMgr.GetInstance():ShowTips(i18n("entrance_maintain"))
 
 				return
 			end
 
-			arg_298_0()
+			arg_299_0()
 		end)
 	end
 
-	table.insert(var_296_0, function(arg_300_0)
-		switch(arg_296_0.context.mediator.__cname, var_0_1, function(arg_301_0, arg_301_1)
-			arg_301_1()
-		end, arg_296_0, arg_300_0)
+	table.insert(var_297_0, function(arg_301_0)
+		switch(arg_297_0.context.mediator.__cname, var_0_1, function(arg_302_0, arg_302_1)
+			arg_302_1()
+		end, arg_297_0, arg_301_0)
 	end)
 
-	local var_296_3 = arg_296_0.context.viewComponent:loadingQueue()
+	local var_297_3 = arg_297_0.context.viewComponent:loadingQueue()
 
-	if var_296_3 then
-		table.insert(var_296_0, function(arg_302_0)
-			local var_302_0 = arg_296_0.context.data
+	if var_297_3 then
+		table.insert(var_297_0, function(arg_303_0)
+			local var_303_0 = arg_297_0.context.data
 
-			arg_296_0.context.irregularSequence = true
+			arg_297_0.context.irregularSequence = true
 
-			var_296_3(function(arg_303_0)
-				var_302_0.resumeCallback = arg_303_0
+			var_297_3(function(arg_304_0)
+				var_303_0.resumeCallback = arg_304_0
 
-				arg_302_0()
+				arg_303_0()
 			end)
 		end)
 	end
 
-	table.insert(var_296_0, function(arg_304_0)
-		local var_304_0 = arg_296_0.context.data
-		local var_304_1 = arg_296_0.context.viewComponent
-		local var_304_2 = setmetatable({
-			contextData = var_304_0
+	table.insert(var_297_0, function(arg_305_0)
+		local var_305_0 = arg_297_0.context.data
+		local var_305_1 = arg_297_0.context.viewComponent
+		local var_305_2 = setmetatable({
+			contextData = var_305_0
 		}, {
-			__index = var_304_1
+			__index = var_305_1
 		}):getResource()
-		local var_304_3, var_304_4 = pcall(function()
-			SplitPackConst.DownloadByLuaArr(var_304_2, arg_304_0, {
+		local var_305_3, var_305_4 = pcall(function()
+			SplitPackConst.DownloadByLuaArr(var_305_2, arg_305_0, {
 				showMask = true
 			})
 		end)
 
-		if not var_304_3 then
-			warning(string.format("Split pack resource download failed: \n%s \nin %s\n", tostring(var_304_4), var_304_1.__cname))
-			arg_304_0()
+		if not var_305_3 then
+			warning(string.format("Split pack resource download failed: \n%s \nin %s\n", tostring(var_305_4), var_305_1.__cname))
+			arg_305_0()
 		end
 	end)
-	seriesAsync(var_296_0, arg_296_1)
+	seriesAsync(var_297_0, arg_297_1)
 end

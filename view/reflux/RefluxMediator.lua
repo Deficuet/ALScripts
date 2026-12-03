@@ -64,7 +64,9 @@ function var_0_0.handleNotification(arg_8_0, arg_8_1)
 	if var_8_0 == GAME.REFLUX_SIGN_DONE then
 		if arg_8_0:isCanUpdateView(arg_8_0.viewComponent.signView) then
 			arg_8_0.viewComponent.signView:updateUI()
-			arg_8_0.viewComponent:emit(BaseUI.ON_ACHIEVE, var_8_1.awards)
+			arg_8_0.viewComponent:emit(BaseUI.ON_ACHIEVE, var_8_1.awards, function()
+				arg_8_0.viewComponent:TriggerToggle(RefluxScene.Summary)
+			end)
 		end
 
 		arg_8_0.viewComponent:updateRedPotList()
@@ -110,8 +112,8 @@ function var_0_0.handleNotification(arg_8_0, arg_8_1)
 	end
 end
 
-function var_0_0.isCanUpdateView(arg_9_0, arg_9_1)
-	if arg_9_1 and arg_9_1:GetLoaded() then
+function var_0_0.isCanUpdateView(arg_10_0, arg_10_1)
+	if arg_10_1 and arg_10_1:GetLoaded() then
 		return true
 	else
 		return false

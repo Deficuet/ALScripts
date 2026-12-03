@@ -44597,6 +44597,886 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.spweapon_data_statistics[15760] = {
+		tech = 0,
+		name = "防风护目镜·时尚款",
+		value_2_random = 5,
+		type = 4,
+		value_1_random = 10,
+		value_1 = 13,
+		effect_id_display = 902020,
+		level = 1,
+		descrip = "由特殊兵装核心制造出来的专属特制兵装",
+		uncraftable = 0,
+		next = 15761,
+		upgrade_id = 101,
+		value_2 = 1,
+		icon = "15760",
+		effect_id = 902020,
+		attribute_2 = "hit",
+		id = 15760,
+		rarity = 4,
+		unique = 10324,
+		important = 2,
+		prev = 0,
+		attribute_1 = "cannon",
+		usability = {
+			3
+		},
+		skill_upgrade = {
+			{
+				0,
+				1013100
+			}
+		},
+		hide_buff_upgrade = {},
+		label = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15761] = {
+		prev = 15760,
+		base = 15760,
+		next = 15762,
+		upgrade_id = 102,
+		id = 15761,
+		value_2 = 1,
+		value_1 = 14,
+		level = 2
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15762] = {
+		prev = 15761,
+		base = 15760,
+		next = 15763,
+		upgrade_id = 103,
+		id = 15762,
+		value_2 = 2,
+		value_1 = 15,
+		level = 3
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15763] = {
+		prev = 15762,
+		base = 15760,
+		next = 15764,
+		upgrade_id = 104,
+		id = 15763,
+		value_2 = 3,
+		value_1 = 16,
+		level = 4
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15764] = {
+		prev = 15763,
+		base = 15760,
+		next = 15765,
+		upgrade_id = 105,
+		id = 15764,
+		value_2 = 4,
+		value_1 = 17,
+		level = 5
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15765] = {
+		prev = 15764,
+		base = 15760,
+		next = 15766,
+		upgrade_id = 106,
+		id = 15765,
+		value_2 = 5,
+		value_1 = 18,
+		level = 6
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15766] = {
+		prev = 15765,
+		base = 15760,
+		next = 15767,
+		upgrade_id = 107,
+		id = 15766,
+		value_2 = 6,
+		value_1 = 19,
+		level = 7
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15767] = {
+		prev = 15766,
+		base = 15760,
+		next = 15768,
+		upgrade_id = 108,
+		id = 15767,
+		value_2 = 7,
+		value_1 = 20,
+		level = 8
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15768] = {
+		prev = 15767,
+		base = 15760,
+		next = 15769,
+		upgrade_id = 109,
+		id = 15768,
+		value_2 = 8,
+		value_1 = 21,
+		level = 9
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15769] = {
+		prev = 15768,
+		base = 15760,
+		next = 15770,
+		upgrade_id = 110,
+		id = 15769,
+		value_2 = 9,
+		value_1 = 23,
+		level = 10
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15770] = {
+		base = 15760,
+		prev = 15769,
+		next = 0,
+		upgrade_id = 111,
+		id = 15770,
+		value_2 = 10,
+		value_1 = 25,
+		level = 11,
+		skill_upgrade = {
+			{
+				13100,
+				1013100
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15780] = {
+		tech = 0,
+		name = "强者的假面",
+		value_2_random = 5,
+		type = 6,
+		value_1_random = 10,
+		value_1 = 13,
+		effect_id_display = 902030,
+		level = 1,
+		descrip = "由特殊兵装核心制造出来的专属特制兵装",
+		uncraftable = 0,
+		next = 15781,
+		upgrade_id = 101,
+		value_2 = 7,
+		icon = "15780",
+		effect_id = 902030,
+		attribute_2 = "hit",
+		id = 15780,
+		rarity = 4,
+		unique = 30507,
+		important = 2,
+		prev = 0,
+		attribute_1 = "cannon",
+		usability = {
+			5
+		},
+		skill_upgrade = {
+			{
+				0,
+				1011810
+			}
+		},
+		hide_buff_upgrade = {},
+		label = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15781] = {
+		prev = 15780,
+		base = 15780,
+		next = 15782,
+		upgrade_id = 102,
+		id = 15781,
+		value_2 = 8,
+		value_1 = 14,
+		level = 2
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15782] = {
+		prev = 15781,
+		base = 15780,
+		next = 15783,
+		upgrade_id = 103,
+		id = 15782,
+		value_2 = 8,
+		value_1 = 15,
+		level = 3
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15783] = {
+		prev = 15782,
+		base = 15780,
+		next = 15784,
+		upgrade_id = 104,
+		id = 15783,
+		value_2 = 9,
+		value_1 = 16,
+		level = 4
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15784] = {
+		prev = 15783,
+		base = 15780,
+		next = 15785,
+		upgrade_id = 105,
+		id = 15784,
+		value_2 = 9,
+		value_1 = 17,
+		level = 5
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15785] = {
+		prev = 15784,
+		base = 15780,
+		next = 15786,
+		upgrade_id = 106,
+		id = 15785,
+		value_2 = 10,
+		value_1 = 18,
+		level = 6
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15786] = {
+		prev = 15785,
+		base = 15780,
+		next = 15787,
+		upgrade_id = 107,
+		id = 15786,
+		value_2 = 11,
+		value_1 = 19,
+		level = 7
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15787] = {
+		prev = 15786,
+		base = 15780,
+		next = 15788,
+		upgrade_id = 108,
+		id = 15787,
+		value_2 = 12,
+		value_1 = 20,
+		level = 8
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15788] = {
+		prev = 15787,
+		base = 15780,
+		next = 15789,
+		upgrade_id = 109,
+		id = 15788,
+		value_2 = 13,
+		value_1 = 21,
+		level = 9
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15789] = {
+		prev = 15788,
+		base = 15780,
+		next = 15790,
+		upgrade_id = 110,
+		id = 15789,
+		value_2 = 14,
+		value_1 = 23,
+		level = 10
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15790] = {
+		base = 15780,
+		prev = 15789,
+		next = 0,
+		upgrade_id = 111,
+		id = 15790,
+		value_2 = 15,
+		value_1 = 25,
+		level = 11,
+		skill_upgrade = {
+			{
+				11810,
+				1011810
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15800] = {
+		tech = 0,
+		name = "知性的淑女 ",
+		value_2_random = 5,
+		type = 4,
+		value_1_random = 10,
+		value_1 = 13,
+		effect_id_display = 901020,
+		level = 1,
+		descrip = "由特殊兵装核心制造出来的专属特制兵装",
+		uncraftable = 0,
+		next = 15801,
+		upgrade_id = 101,
+		value_2 = 1,
+		icon = "15800",
+		effect_id = 901020,
+		attribute_2 = "hit",
+		id = 15800,
+		rarity = 4,
+		unique = 20301,
+		important = 2,
+		prev = 0,
+		attribute_1 = "cannon",
+		usability = {
+			3
+		},
+		skill_upgrade = {
+			{
+				0,
+				1090530
+			}
+		},
+		hide_buff_upgrade = {},
+		label = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15801] = {
+		prev = 15800,
+		base = 15800,
+		next = 15802,
+		upgrade_id = 102,
+		id = 15801,
+		value_2 = 1,
+		value_1 = 14,
+		level = 2
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15802] = {
+		prev = 15801,
+		base = 15800,
+		next = 15803,
+		upgrade_id = 103,
+		id = 15802,
+		value_2 = 2,
+		value_1 = 15,
+		level = 3
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15803] = {
+		prev = 15802,
+		base = 15800,
+		next = 15804,
+		upgrade_id = 104,
+		id = 15803,
+		value_2 = 3,
+		value_1 = 16,
+		level = 4
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15804] = {
+		prev = 15803,
+		base = 15800,
+		next = 15805,
+		upgrade_id = 105,
+		id = 15804,
+		value_2 = 4,
+		value_1 = 17,
+		level = 5
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15805] = {
+		prev = 15804,
+		base = 15800,
+		next = 15806,
+		upgrade_id = 106,
+		id = 15805,
+		value_2 = 5,
+		value_1 = 18,
+		level = 6
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15806] = {
+		prev = 15805,
+		base = 15800,
+		next = 15807,
+		upgrade_id = 107,
+		id = 15806,
+		value_2 = 6,
+		value_1 = 19,
+		level = 7
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15807] = {
+		prev = 15806,
+		base = 15800,
+		next = 15808,
+		upgrade_id = 108,
+		id = 15807,
+		value_2 = 7,
+		value_1 = 20,
+		level = 8
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15808] = {
+		prev = 15807,
+		base = 15800,
+		next = 15809,
+		upgrade_id = 109,
+		id = 15808,
+		value_2 = 8,
+		value_1 = 21,
+		level = 9
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15809] = {
+		prev = 15808,
+		base = 15800,
+		next = 15810,
+		upgrade_id = 110,
+		id = 15809,
+		value_2 = 9,
+		value_1 = 23,
+		level = 10
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15810] = {
+		base = 15800,
+		prev = 15809,
+		next = 0,
+		upgrade_id = 111,
+		id = 15810,
+		value_2 = 10,
+		value_1 = 25,
+		level = 11,
+		skill_upgrade = {
+			{
+				1004,
+				1090530
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15820] = {
+		tech = 0,
+		name = "执红茶而雅",
+		value_2_random = 5,
+		type = 6,
+		value_1_random = 10,
+		value_1 = 13,
+		effect_id_display = 902030,
+		level = 1,
+		descrip = "由特殊兵装核心制造出来的专属特制兵装",
+		uncraftable = 0,
+		next = 15821,
+		upgrade_id = 101,
+		value_2 = 1,
+		icon = "15820",
+		effect_id = 902030,
+		attribute_2 = "hit",
+		id = 15820,
+		rarity = 4,
+		unique = 30401,
+		important = 2,
+		prev = 0,
+		attribute_1 = "cannon",
+		usability = {
+			4
+		},
+		skill_upgrade = {
+			{
+				0,
+				1011330
+			}
+		},
+		hide_buff_upgrade = {},
+		label = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15821] = {
+		prev = 15820,
+		base = 15820,
+		next = 15822,
+		upgrade_id = 102,
+		id = 15821,
+		value_2 = 1,
+		value_1 = 14,
+		level = 2
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15822] = {
+		prev = 15821,
+		base = 15820,
+		next = 15823,
+		upgrade_id = 103,
+		id = 15822,
+		value_2 = 2,
+		value_1 = 15,
+		level = 3
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15823] = {
+		prev = 15822,
+		base = 15820,
+		next = 15824,
+		upgrade_id = 104,
+		id = 15823,
+		value_2 = 3,
+		value_1 = 16,
+		level = 4
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15824] = {
+		prev = 15823,
+		base = 15820,
+		next = 15825,
+		upgrade_id = 105,
+		id = 15824,
+		value_2 = 4,
+		value_1 = 17,
+		level = 5
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15825] = {
+		prev = 15824,
+		base = 15820,
+		next = 15826,
+		upgrade_id = 106,
+		id = 15825,
+		value_2 = 5,
+		value_1 = 18,
+		level = 6
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15826] = {
+		prev = 15825,
+		base = 15820,
+		next = 15827,
+		upgrade_id = 107,
+		id = 15826,
+		value_2 = 6,
+		value_1 = 19,
+		level = 7
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15827] = {
+		prev = 15826,
+		base = 15820,
+		next = 15828,
+		upgrade_id = 108,
+		id = 15827,
+		value_2 = 7,
+		value_1 = 20,
+		level = 8
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15828] = {
+		prev = 15827,
+		base = 15820,
+		next = 15829,
+		upgrade_id = 109,
+		id = 15828,
+		value_2 = 8,
+		value_1 = 21,
+		level = 9
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15829] = {
+		prev = 15828,
+		base = 15820,
+		next = 15830,
+		upgrade_id = 110,
+		id = 15829,
+		value_2 = 9,
+		value_1 = 23,
+		level = 10
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15830] = {
+		base = 15820,
+		prev = 15829,
+		next = 0,
+		upgrade_id = 111,
+		id = 15830,
+		value_2 = 10,
+		value_1 = 25,
+		level = 11,
+		skill_upgrade = {
+			{
+				11330,
+				1011330
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15840] = {
+		tech = 0,
+		name = "远洋狩猎者",
+		value_2_random = 5,
+		type = 8,
+		value_1_random = 10,
+		value_1 = 15,
+		effect_id_display = 902070,
+		level = 1,
+		descrip = "由特殊兵装核心制造出来的专属特制兵装",
+		uncraftable = 0,
+		next = 15841,
+		upgrade_id = 101,
+		value_2 = 7,
+		icon = "15840",
+		effect_id = 902070,
+		attribute_2 = "hit",
+		id = 15840,
+		rarity = 4,
+		unique = 40807,
+		important = 2,
+		prev = 0,
+		attribute_1 = "torpedo",
+		usability = {
+			8
+		},
+		skill_upgrade = {
+			{
+				0,
+				1090520
+			}
+		},
+		hide_buff_upgrade = {},
+		label = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15841] = {
+		prev = 15840,
+		name = "",
+		id = 15841,
+		base = 15840,
+		next = 15842,
+		upgrade_id = 102,
+		value_2 = 8,
+		value_1 = 16,
+		level = 2
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15842] = {
+		prev = 15841,
+		name = "",
+		id = 15842,
+		base = 15840,
+		next = 15843,
+		upgrade_id = 103,
+		value_2 = 8,
+		value_1 = 17,
+		level = 3
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15843] = {
+		prev = 15842,
+		name = "",
+		id = 15843,
+		base = 15840,
+		next = 15844,
+		upgrade_id = 104,
+		value_2 = 9,
+		value_1 = 18,
+		level = 4
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15844] = {
+		prev = 15843,
+		name = "",
+		id = 15844,
+		base = 15840,
+		next = 15845,
+		upgrade_id = 105,
+		value_2 = 9,
+		value_1 = 19,
+		level = 5
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15845] = {
+		prev = 15844,
+		name = "",
+		id = 15845,
+		base = 15840,
+		next = 15846,
+		upgrade_id = 106,
+		value_2 = 10,
+		value_1 = 20,
+		level = 6
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15846] = {
+		prev = 15845,
+		name = "",
+		id = 15846,
+		base = 15840,
+		next = 15847,
+		upgrade_id = 107,
+		value_2 = 11,
+		value_1 = 21,
+		level = 7
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15847] = {
+		prev = 15846,
+		name = "",
+		id = 15847,
+		base = 15840,
+		next = 15848,
+		upgrade_id = 108,
+		value_2 = 12,
+		value_1 = 22,
+		level = 8
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15848] = {
+		prev = 15847,
+		name = "",
+		id = 15848,
+		base = 15840,
+		next = 15849,
+		upgrade_id = 109,
+		value_2 = 13,
+		value_1 = 23,
+		level = 9
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15849] = {
+		prev = 15848,
+		name = "",
+		id = 15849,
+		base = 15840,
+		next = 15850,
+		upgrade_id = 110,
+		value_2 = 14,
+		value_1 = 24,
+		level = 10
+	}
+end)()
+
+(function()
+	_G.pg.base.spweapon_data_statistics[15850] = {
+		prev = 15849,
+		name = "",
+		id = 15850,
+		base = 15840,
+		next = 0,
+		upgrade_id = 111,
+		value_2 = 15,
+		value_1 = 25,
+		level = 11,
+		skill_upgrade = {
+			{
+				3611,
+				1090520
+			}
+		}
+	}
+end)()
+
+(function()
 	_G.pg.base.spweapon_data_statistics[15720] = {
 		tech = 0,
 		name = "骑士新星",

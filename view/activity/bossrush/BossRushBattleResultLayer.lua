@@ -266,7 +266,7 @@ function var_0_0.didEnter(arg_8_0)
 
 				setText(var_17_9, "+" .. var_17_11 + var_17_0:getExp() - var_17_1:getExp())
 			elseif var_17_1.level == var_17_1:getMaxLevel() then
-				setText(var_17_9, "+" .. 0)
+				setText(var_17_9, "+" .. var_17_0:getExp() - var_17_1:getExp())
 			else
 				setText(var_17_9, "+" .. (var_17_1.expAdd or 0))
 			end

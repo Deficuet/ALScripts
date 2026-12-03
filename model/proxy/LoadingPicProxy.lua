@@ -21,6 +21,10 @@ function var_0_0.initData(arg_3_0)
 	arg_3_0.mangaNewPicOpenList = {}
 
 	arg_3_0:initNewPicOpenList()
+
+	arg_3_0.galleryDropNewIDList = {}
+
+	arg_3_0:initGalleryDropNewIDList()
 end
 
 function var_0_0.addListener(arg_4_0)
@@ -89,7 +93,7 @@ function var_0_0.getMangaPicIDList(arg_11_0, arg_11_1)
 end
 
 function var_0_0.checkExistCount(arg_12_0)
-	local var_12_0 = AppreciatePicConst.filterExistGalleryPicIDList(arg_12_0:getGalleryPicIDList(true))
+	local var_12_0 = AppreciatePicConst.filterExistGalleryPicIDList(AppreciatePicConst.filterUnlockedGalleryPicIDList(arg_12_0:getGalleryPicIDList(true)))
 	local var_12_1 = AppreciatePicConst.filterExistMangaPicIDList(arg_12_0:getMangaPicIDList(true))
 
 	if #var_12_0 + #var_12_1 == 0 then
@@ -127,6 +131,8 @@ function var_0_0.initNewPicOpenList(arg_13_0)
 end
 
 function var_0_0.addGalleryNewPicOpenList(arg_14_0, arg_14_1)
+	arg_14_0:removeGalleryDropNewID(arg_14_1)
+
 	local var_14_0 = AppreciatePicConst.getGalleryConfigNewIDList()
 
 	if not table.contains(var_14_0, arg_14_1) then
@@ -166,6 +172,47 @@ end
 
 function var_0_0.getMangaNewPicOpenList(arg_18_0, arg_18_1)
 	return arg_18_1 and arg_18_0.mangaNewPicOpenList or Clone(arg_18_0.mangaNewPicOpenList)
+end
+
+function var_0_0.initGalleryDropNewIDList(arg_19_0)
+	arg_19_0.galleryDropNewIDList = {}
+
+	local var_19_0 = PlayerPrefs.GetString("galleryDrop_new_id_list", "")
+
+	for iter_19_0, iter_19_1 in ipairs(var_19_0:split(",")) do
+		iter_19_1 = tonumber(iter_19_1)
+
+		if iter_19_1 and not table.contains(arg_19_0.galleryDropNewIDList, iter_19_1) then
+			table.insert(arg_19_0.galleryDropNewIDList, iter_19_1)
+		end
+	end
+end
+
+function var_0_0.addGalleryDropNewID(arg_20_0, arg_20_1)
+	if table.contains(arg_20_0.galleryDropNewIDList, arg_20_1) then
+		return
+	end
+
+	table.insert(arg_20_0.galleryDropNewIDList, arg_20_1)
+	arg_20_0:saveGalleryDropNewIDList()
+end
+
+function var_0_0.removeGalleryDropNewID(arg_21_0, arg_21_1)
+	if not table.contains(arg_21_0.galleryDropNewIDList, arg_21_1) then
+		return
+	end
+
+	table.removebyvalue(arg_21_0.galleryDropNewIDList, arg_21_1, true)
+	arg_21_0:saveGalleryDropNewIDList()
+end
+
+function var_0_0.saveGalleryDropNewIDList(arg_22_0)
+	PlayerPrefs.SetString("galleryDrop_new_id_list", table.concat(arg_22_0.galleryDropNewIDList, ","))
+	PlayerPrefs.Save()
+end
+
+function var_0_0.isGalleryDropNew(arg_23_0, arg_23_1)
+	return table.contains(arg_23_0.galleryDropNewIDList, arg_23_1)
 end
 
 return var_0_0

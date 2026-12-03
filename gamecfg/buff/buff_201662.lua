@@ -15,8 +15,8 @@ return {
 				"onHPRatioUpdate"
 			},
 			arg_list = {
-				number = 2.2,
-				hp_scale = 1
+				number = 0.85,
+				hp_scale = 0.85
 			}
 		}
 	}

@@ -77,7 +77,7 @@ function var_0_0.didEnter(arg_10_0)
 		})
 	end, SFX_PANEL)
 	onButton(arg_10_0, arg_10_0.rankBtn, function()
-		arg_10_0:emit(BossRushVeritasAcademyMediator.ON_EXTRA_RANK)
+		arg_10_0:emit(BossRushVeritasAcademyMediator.ON_PT_RANK)
 	end, SFX_PANEL)
 	onButton(arg_10_0, arg_10_0.ptBtn, function()
 		arg_10_0:emit(BossRushVeritasAcademyMediator.GO_SCENE, SCENE.ACTIVITY, {

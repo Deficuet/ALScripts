@@ -111,6 +111,10 @@ function var_0_0.init(arg_7_0)
 		arg_7_0._tf:Find("blur_panel/adapt/left_length/frame/root/limited_toggle"),
 		arg_7_0.toggleLoveLetter
 	}
+	arg_7_0._pageTip = {
+		arg_7_0._tf:Find("blur_panel/adapt/left_length/frame/root/common_toggle/tip"),
+		arg_7_0._tf:Find("blur_panel/adapt/left_length/frame/root/limited_toggle/tip")
+	}
 	arg_7_0._hideExpireBtn = arg_7_0._tf:Find("blur_panel/adapt/top/expireCheckBox")
 	arg_7_0._hideExpireCheck = arg_7_0._hideExpireBtn:Find("check")
 	arg_7_0._pageIndex = arg_7_0.contextData.index or 1
@@ -309,6 +313,7 @@ function var_0_0.updatePage(arg_25_0, arg_25_1)
 	end
 
 	setActive(arg_25_0._hideExpireBtn, arg_25_1 == var_0_0.PAGE_LIMITED)
+	arg_25_0:updateToggleTip()
 end
 
 function var_0_0.updateTrophyList(arg_26_0)
@@ -375,67 +380,88 @@ function var_0_0.updateTrophyCounter(arg_31_0)
 		end
 	end
 
+	arg_31_0:updateToggleTip()
 	setText(arg_31_0._trophyCounter, var_31_0)
 end
 
-function var_0_0.onFilter(arg_32_0)
-	arg_32_0._filterIndex = arg_32_0._filterIndex + 1
+function var_0_0.updateToggleTip(arg_32_0)
+	for iter_32_0 = 1, #arg_32_0._pageTip do
+		local var_32_0 = false
 
-	if arg_32_0._filterIndex > #var_0_0.Filter then
-		arg_32_0._filterIndex = 1
+		for iter_32_1, iter_32_2 in pairs(arg_32_0.trophyGroups) do
+			if arg_32_0:checkTrophyVisible(iter_32_2, iter_32_0, "all") then
+				local var_32_1 = iter_32_2:getProgressTrophy()
+
+				if var_32_1:canClaimed() and not var_32_1:isClaimed() then
+					var_32_0 = true
+
+					break
+				end
+			end
+		end
+
+		setActive(arg_32_0._pageTip[iter_32_0], var_32_0)
 	end
-
-	for iter_32_0 = 1, #var_0_0.Filter do
-		setActive(arg_32_0._filterBtn:GetChild(iter_32_0 - 1), iter_32_0 == arg_32_0._filterIndex)
-	end
-
-	arg_32_0:updateTrophyList()
 end
 
-function var_0_0.updateLoveLetterPage(arg_33_0)
-	if not arg_33_0.contextData.checkRalizeGift then
-		arg_33_0.contextData.checkRalizeGift = true
+function var_0_0.onFilter(arg_33_0)
+	arg_33_0._filterIndex = arg_33_0._filterIndex + 1
+
+	if arg_33_0._filterIndex > #var_0_0.Filter then
+		arg_33_0._filterIndex = 1
+	end
+
+	for iter_33_0 = 1, #var_0_0.Filter do
+		setActive(arg_33_0._filterBtn:GetChild(iter_33_0 - 1), iter_33_0 == arg_33_0._filterIndex)
+	end
+
+	arg_33_0:updateTrophyList()
+end
+
+function var_0_0.updateLoveLetterPage(arg_34_0)
+	if not arg_34_0.contextData.checkRalizeGift then
+		arg_34_0.contextData.checkRalizeGift = true
 
 		if getProxy(LoveLetterProxy):IsTipRealizeGift() then
-			arg_33_0:emit(TrophyGalleryMediator.OPEN_REALIZE_GIFT_LAYER)
+			arg_34_0:emit(TrophyGalleryMediator.OPEN_REALIZE_GIFT_LAYER)
 		end
 	end
 
-	arg_33_0.cardInfos = getProxy(LoveLetterProxy):GetDisplayGroupList()
+	arg_34_0.cardInfos = getProxy(LoveLetterProxy):GetDisplayGroupList()
 
-	arg_33_0.cardList:SetTotalCount(#arg_33_0.cardInfos, -1)
+	arg_34_0.cardList:SetTotalCount(#arg_34_0.cardInfos, -1)
 
-	local var_33_0 = getProxy(LoveLetterProxy)
-	local var_33_1 = arg_33_0.rtCountLevelPanel:Find("info")
+	local var_34_0 = getProxy(LoveLetterProxy)
+	local var_34_1 = arg_34_0.rtCountLevelPanel:Find("info")
 
-	setText(var_33_1:Find("word"), i18n("loveactivity_ui_10"))
+	setText(var_34_1:Find("word"), i18n("loveactivity_ui_10"))
 
-	local var_33_2 = var_33_0:GetAllLevel()
+	local var_34_2 = var_34_0:GetAllLevel()
 
-	setText(var_33_1:Find("count"), var_33_2)
+	setText(var_34_1:Find("count"), var_34_2)
 
-	local var_33_3, var_33_4 = var_33_0:GetAllLevelProgress()
+	local var_34_3, var_34_4 = var_34_0:GetAllLevelProgress()
 
-	if var_33_4 == 0 then
-		setSlider(var_33_1:Find("Slider"), 0, 1, 1)
+	if var_34_4 == 0 then
+		setSlider(var_34_1:Find("Slider"), 0, 1, 1)
 	else
-		setSlider(var_33_1:Find("Slider"), 0, var_33_4, var_33_3)
+		setSlider(var_34_1:Find("Slider"), 0, var_34_4, var_34_3)
 	end
 
-	setText(var_33_1:Find("Slider/Text"), var_33_3 .. "/" .. var_33_4)
+	setText(var_34_1:Find("Slider/Text"), var_34_3 .. "/" .. var_34_4)
 
-	local var_33_5 = var_33_0:GetAllLevelNextAward()
+	local var_34_5 = var_34_0:GetAllLevelNextAward()
 
-	updateDrop(var_33_1:Find("icon/mask/IconTpl"), var_33_5[1])
-	onButton(arg_33_0, var_33_1:Find("icon/mask/IconTpl"), function()
-		arg_33_0:emit(BaseUI.ON_DROP, drop[1])
+	updateDrop(var_34_1:Find("icon/mask/IconTpl"), var_34_5[1])
+	onButton(arg_34_0, var_34_1:Find("icon/mask/IconTpl"), function()
+		arg_34_0:emit(BaseUI.ON_DROP, drop[1])
 	end, SFX_PANEL)
-	setActive(var_33_1:Find("icon/got"), var_33_4 == 0)
-	onButton(arg_33_0, var_33_1:Find("click"), function()
-		local var_35_0 = getProxy(LoveLetterProxy):GetAllLevelReadyReward()
+	setActive(var_34_1:Find("icon/got"), var_34_4 == 0)
+	onButton(arg_34_0, var_34_1:Find("click"), function()
+		local var_36_0 = getProxy(LoveLetterProxy):GetAllLevelReadyReward()
 
 		pg.NewStyleMsgboxMgr.GetInstance():Show(pg.NewStyleMsgboxMgr.TYPE_LOVE_LETTER_LEVEL_REWARD, {
-			btnList = #var_35_0 > 0 and {
+			btnList = #var_36_0 > 0 and {
 				{
 					type = pg.NewStyleMsgboxMgr.BUTTON_TYPE.cancel,
 					name = i18n("msgbox_text_cancel"),
@@ -445,7 +471,7 @@ function var_0_0.updateLoveLetterPage(arg_33_0)
 					type = pg.NewStyleMsgboxMgr.BUTTON_TYPE.confirm,
 					name = i18n("mail_get_oneclick"),
 					func = function()
-						arg_33_0:emit(TrophyGalleryMediator.ON_GET_ALL_LOVE_LETTER_REWARD, var_35_0)
+						arg_34_0:emit(TrophyGalleryMediator.ON_GET_ALL_LOVE_LETTER_REWARD, var_36_0)
 					end,
 					sound = SFX_CONFIRM
 				}
@@ -454,73 +480,73 @@ function var_0_0.updateLoveLetterPage(arg_33_0)
 	end, SFX_PANEL)
 end
 
-function var_0_0.onInitCard(arg_37_0, arg_37_1)
-	local var_37_0 = LoveLetterShipCard.New(arg_37_1)
+function var_0_0.onInitCard(arg_38_0, arg_38_1)
+	local var_38_0 = LoveLetterShipCard.New(arg_38_1)
 
-	onButton(arg_37_0, var_37_0.go, function()
-		if var_37_0.shipGroup then
-			arg_37_0:emit(TrophyGalleryMediator.OPEN_DISPLAY_WINDOW, var_37_0.shipGroup.id)
+	onButton(arg_38_0, var_38_0.go, function()
+		if var_38_0.shipGroup then
+			arg_38_0:emit(TrophyGalleryMediator.OPEN_DISPLAY_WINDOW, var_38_0.shipGroup.id)
 		end
 	end)
 
-	arg_37_0.cardItems[arg_37_1] = var_37_0
+	arg_38_0.cardItems[arg_38_1] = var_38_0
 end
 
-function var_0_0.onUpdateCard(arg_39_0, arg_39_1, arg_39_2)
-	local var_39_0 = arg_39_0.cardItems[arg_39_2]
+function var_0_0.onUpdateCard(arg_40_0, arg_40_1, arg_40_2)
+	local var_40_0 = arg_40_0.cardItems[arg_40_2]
 
-	if not var_39_0 then
-		arg_39_0:onInitCard(arg_39_2)
+	if not var_40_0 then
+		arg_40_0:onInitCard(arg_40_2)
 
-		var_39_0 = arg_39_0.cardItems[arg_39_2]
+		var_40_0 = arg_40_0.cardItems[arg_40_2]
 	end
 
-	local var_39_1 = arg_39_1 + 1
-	local var_39_2 = arg_39_0.cardInfos[var_39_1]
+	local var_40_1 = arg_40_1 + 1
+	local var_40_2 = arg_40_0.cardInfos[var_40_1]
 
-	var_39_0:update(var_39_2)
-	pg.EasyRedDotMgr.GetInstance():RegisterRedDot(arg_39_2.transform:Find("content/pick_up"), {
+	var_40_0:update(var_40_2)
+	pg.EasyRedDotMgr.GetInstance():RegisterRedDot(arg_40_2.transform:Find("content/pick_up"), {
 		"love_letter_level_up"
-	}, function(arg_40_0)
-		local var_40_0 = getProxy(LoveLetterProxy):GetGroupData(var_39_2.id)
+	}, function(arg_41_0)
+		local var_41_0 = getProxy(LoveLetterProxy):GetGroupData(var_40_2.id)
 
-		setActive(arg_40_0, var_40_0:GetDisplayLevel() < var_40_0:GetMaxLevel() and var_40_0:CanLevelUp())
+		setActive(arg_41_0, var_41_0:GetDisplayLevel() < var_41_0:GetMaxLevel() and var_41_0:CanLevelUp())
 	end)
 end
 
-function var_0_0.onReturnCard(arg_41_0, arg_41_1, arg_41_2)
-	if arg_41_0.exited then
+function var_0_0.onReturnCard(arg_42_0, arg_42_1, arg_42_2)
+	if arg_42_0.exited then
 		return
 	end
 
-	local var_41_0 = arg_41_0.cardItems[arg_41_2]
+	local var_42_0 = arg_42_0.cardItems[arg_42_2]
 
-	if var_41_0 then
-		var_41_0:clear()
+	if var_42_0 then
+		var_42_0:clear()
 	end
 
-	arg_41_0.cardItems[arg_41_2] = nil
+	arg_42_0.cardItems[arg_42_2] = nil
 end
 
-function var_0_0.onBackPressed(arg_42_0)
-	if arg_42_0._trophyDetailPanel:IsActive() then
-		arg_42_0._trophyDetailPanel:SetActive(false)
+function var_0_0.onBackPressed(arg_43_0)
+	if arg_43_0._trophyDetailPanel:IsActive() then
+		arg_43_0._trophyDetailPanel:SetActive(false)
 	else
-		var_0_0.super.onBackPressed(arg_42_0)
+		var_0_0.super.onBackPressed(arg_43_0)
 	end
 end
 
-function var_0_0.willExit(arg_43_0)
-	arg_43_0._loader:Clear()
-	pg.EasyRedDotMgr.GetInstance():UnRegisterRedDot(arg_43_0.toggleLoveLetter:Find("tip"))
-	pg.EasyRedDotMgr.GetInstance():UnRegisterRedDot(arg_43_0.rtCountLevelPanel:Find("info/icon/tip"))
+function var_0_0.willExit(arg_44_0)
+	arg_44_0._loader:Clear()
+	pg.EasyRedDotMgr.GetInstance():UnRegisterRedDot(arg_44_0.toggleLoveLetter:Find("tip"))
+	pg.EasyRedDotMgr.GetInstance():UnRegisterRedDot(arg_44_0.rtCountLevelPanel:Find("info/icon/tip"))
 
-	for iter_43_0, iter_43_1 in pairs(arg_43_0.cardItems) do
-		pg.EasyRedDotMgr.GetInstance():UnRegisterRedDot(iter_43_0.transform:Find("content/pick_up"))
+	for iter_44_0, iter_44_1 in pairs(arg_44_0.cardItems) do
+		pg.EasyRedDotMgr.GetInstance():UnRegisterRedDot(iter_44_0.transform:Find("content/pick_up"))
 	end
 
-	arg_43_0:UnOverlayPanel(arg_43_0._blurPanel, arg_43_0._tf)
-	arg_43_0._trophyDetailPanel:Dispose()
+	arg_44_0:UnOverlayPanel(arg_44_0._blurPanel, arg_44_0._tf)
+	arg_44_0._trophyDetailPanel:Dispose()
 end
 
 return var_0_0

@@ -29,7 +29,7 @@ function var_0_4.SetArgs(arg_3_0, arg_3_1, arg_3_2)
 	arg_3_0._minRestHPRatio = arg_3_0._tempData.arg_list.minRestHPRatio or 0
 	arg_3_0._randExtraRange = arg_3_0._tempData.arg_list.randExtraRange or 0
 	arg_3_0._cloakExpose = arg_3_0._tempData.arg_list.cloakExpose or 0
-	arg_3_0._exposeGroup = arg_3_0._tempData.arg_list._exposeGroup or arg_3_2:GetID()
+	arg_3_0._exposeGroup = arg_3_0._tempData.arg_list.exposeGroup or arg_3_2:GetID()
 	arg_3_0._level = arg_3_0._level or 0
 	arg_3_0._metaDot = arg_3_0._tempData.arg_list.metaDot
 

@@ -459,7 +459,7 @@ function var_0_0.initPicInfoList(arg_49_0)
 	for iter_49_0, iter_49_1 in ipairs(pg.gallery_config.all) do
 		local var_49_1 = GalleryConst.GetGalleryPicPathByID(iter_49_1)
 
-		if checkABExist(var_49_1) then
+		if checkABExist(var_49_1) and GalleryConst.isUnlocked(iter_49_1) then
 			local var_49_2 = AppreciatePicConst.createPicInfo(AppreciatePicConst.TYPE_GALLERY, iter_49_1)
 
 			table.insert(var_49_0, var_49_2)

@@ -85,4 +85,26 @@ function var_0_0.IsEquipmentSkin(arg_9_0)
 	return var_9_1 == DROP_TYPE_EQUIPMENT_SKIN
 end
 
+function var_0_0.GetDropStatic(arg_10_0)
+	local var_10_0 = pg.activity_limit_item_guide_re[arg_10_0]
+	local var_10_1 = var_10_0.type
+	local var_10_2 = var_10_0.drop_id
+
+	if var_10_1 == DROP_TYPE_SHIP then
+		local var_10_3 = ShipGroup.getDefaultShipConfig(var_10_2)
+
+		return Drop.Create({
+			var_10_1,
+			var_10_3.id,
+			0
+		})
+	else
+		return Drop.Create({
+			var_10_1,
+			var_10_2,
+			0
+		})
+	end
+end
+
 return var_0_0

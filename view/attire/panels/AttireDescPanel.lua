@@ -83,22 +83,14 @@ function var_0_0.UpdateIconDesc(arg_3_0, arg_3_1, arg_3_2)
 		end)
 		arg_3_0.startList:align(var_3_4:getStar())
 	elseif var_3_1 then
-		local var_3_5 = arg_3_1:getIcon()
+		LoadSpriteAsync("ChatFrame4Display/" .. arg_3_1:getConfig("id"), function(arg_6_0)
+			local var_6_0 = arg_3_0.icon:GetComponent(typeof(Image))
 
-		PoolMgr.GetInstance():GetPrefab(var_3_5, arg_3_1:getConfig("id") .. "_self", true, function(arg_6_0)
-			arg_3_0.loadedIcon = arg_3_1
-			arg_3_0.loadedIconTF = arg_6_0
+			var_6_0.sprite = arg_6_0
 
-			setParent(arg_6_0, arg_3_0.chatContainer, false)
-
-			tf(arg_6_0).localPosition = Vector3(0, 0, 0)
-			findTF(arg_6_0, "Text"):GetComponent(typeof(Text)).supportRichText = true
-
-			setText(findTF(arg_6_0, "Text"), arg_3_1:getConfig("desc"))
+			var_6_0:SetNativeSize()
 		end)
 	end
-
-	setActive(arg_3_0.conditionTF, not var_3_1)
 end
 
 function var_0_0.AddTimer(arg_7_0, arg_7_1, arg_7_2)

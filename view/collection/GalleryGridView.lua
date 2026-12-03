@@ -92,6 +92,10 @@ function var_0_0.openPicViewLayer(arg_14_0, arg_14_1)
 		return
 	end
 
+	if GalleryConst.CheckLockTip(var_14_0.id) then
+		return
+	end
+
 	LoadContextCommand.LoadLayerOnTopContext(Context.New({
 		mediator = AppreciatePicViewMediator,
 		viewComponent = AppreciatePicViewLayer,
@@ -127,6 +131,7 @@ function var_0_0.updateCard(arg_16_0, arg_16_1, arg_16_2)
 	setActive(var_16_4, true)
 	setText(var_16_4, string.format("%d", arg_16_1))
 	setActive(var_16_5, arg_16_0:isPicNew(var_16_0))
+	GalleryConst.UpdateCardLockState(arg_16_2, var_16_0.id, "Lock")
 	onButton(arg_16_0.owner, arg_16_2, function()
 		arg_16_0:openPicViewLayer(arg_16_1)
 	end, SFX_PANEL)
@@ -172,6 +177,13 @@ function var_0_0.updateEmptyCard(arg_19_0, arg_19_1)
 	arg_19_0:updateCardImg(var_19_0, var_19_1)
 	setActive(var_19_2, false)
 	setActive(var_19_3, false)
+
+	local var_19_4 = arg_19_1:Find("Lock")
+
+	if not IsNil(var_19_4) then
+		setActive(var_19_4, false)
+	end
+
 	arg_19_0:updateEmptyCardDownloadState(arg_19_1)
 end
 

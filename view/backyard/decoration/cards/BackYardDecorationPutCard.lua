@@ -6,7 +6,8 @@ local var_0_1 = {
 	"word_floorpaper",
 	"word_wall",
 	"word_collection",
-	"word_shipskin"
+	"word_shipskin",
+	"word_medal"
 }
 
 local function var_0_2(arg_1_0)

@@ -50,7 +50,8 @@ function var_0_0.GetSpecailBtns()
 		MainActDelegationBtn,
 		MainIslandActDelegationBtn,
 		MainVoteEntranceBtn,
-		MainActCompensatBtn
+		MainActCompensatBtn,
+		MainManualsBtn
 	}
 end
 

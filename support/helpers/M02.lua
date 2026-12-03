@@ -1039,6 +1039,10 @@ function setFrame(arg_92_0, arg_92_1, arg_92_2)
 	end
 end
 
+local var_0_7 = setmetatable({}, {
+	__mode = "k"
+})
+
 function setIconColorful(arg_93_0, arg_93_1, arg_93_2, arg_93_3)
 	arg_93_3 = arg_93_3 or {
 		[ItemRarity.SSR] = {
@@ -1051,16 +1055,23 @@ function setIconColorful(arg_93_0, arg_93_1, arg_93_2, arg_93_3)
 
 	local var_93_0 = findTF(arg_93_0, "icon_bg/frame")
 
-	for iter_93_0, iter_93_1 in pairs(arg_93_3) do
-		local var_93_1 = iter_93_1.name
-		local var_93_2 = iter_93_1.active(arg_93_1, arg_93_2)
-		local var_93_3 = var_93_0:Find(var_93_1 .. "(Clone)")
+	var_0_7[var_93_0] = var_0_7[var_93_0] or {}
 
-		if var_93_3 then
-			setActive(var_93_3, var_93_2)
-		elseif var_93_2 then
-			LoadAndInstantiateAsync("ui", string.lower(var_93_1), function(arg_95_0)
-				if IsNil(arg_93_0) or var_93_0:Find(var_93_1 .. "(Clone)") then
+	local var_93_1 = var_0_7[var_93_0]
+
+	for iter_93_0, iter_93_1 in pairs(arg_93_3) do
+		local var_93_2 = iter_93_1.name
+		local var_93_3 = iter_93_1.active(arg_93_1, arg_93_2)
+
+		var_93_1[var_93_2] = var_93_3 and true or false
+
+		local var_93_4 = var_93_0:Find(var_93_2 .. "(Clone)")
+
+		if var_93_4 then
+			setActive(var_93_4, var_93_3)
+		elseif var_93_3 then
+			LoadAndInstantiateAsync("ui", string.lower(var_93_2), function(arg_95_0)
+				if IsNil(arg_93_0) or var_93_0:Find(var_93_2 .. "(Clone)") then
 					Object.Destroy(arg_95_0)
 				else
 					local var_95_0 = var_0_6[arg_95_0.name] or 999
@@ -1081,7 +1092,10 @@ function setIconColorful(arg_93_0, arg_93_1, arg_93_2, arg_93_3)
 
 					setParent(arg_95_0, var_93_0)
 					tf(arg_95_0):SetSiblingIndex(var_95_2)
-					setActive(arg_95_0, var_93_2)
+
+					local var_95_3 = var_0_7[var_93_0]
+
+					setActive(arg_95_0, var_95_3 ~= nil and var_95_3[var_93_2] == true)
 				end
 			end)
 		end
@@ -1108,7 +1122,7 @@ function setIconStars(arg_98_0, arg_98_1, arg_98_2)
 	setActive(var_98_1, true)
 end
 
-local function var_0_7(arg_99_0, arg_99_1)
+local function var_0_8(arg_99_0, arg_99_1)
 	local var_99_0 = findTF(arg_99_0, "icon_bg/slv")
 
 	if not IsNil(var_99_0) then
@@ -1154,7 +1168,7 @@ function updateEquipment(arg_102_0, arg_102_1, arg_102_2)
 	})
 	GetImageSpriteFromAtlasAsync("equips/" .. arg_102_1:getConfig("icon"), "", var_102_1)
 	setIconStars(arg_102_0, true, arg_102_1:getConfig("rarity"))
-	var_0_7(arg_102_0, arg_102_1:getConfig("level") - 1)
+	var_0_8(arg_102_0, arg_102_1:getConfig("level") - 1)
 	setIconName(arg_102_0, arg_102_1:getConfig("name"), arg_102_2)
 	setIconCount(arg_102_0, arg_102_1.count)
 	setIconColorful(arg_102_0, arg_102_1:getConfig("rarity") - 1, arg_102_2)
@@ -1366,6 +1380,11 @@ function updateWorldItem(arg_118_0, arg_118_1, arg_118_2)
 	GetImageSpriteFromAtlasAsync(arg_118_1.icon or arg_118_1:getConfig("icon"), "", var_118_1)
 	setIconStars(arg_118_0, false)
 	setIconName(arg_118_0, arg_118_1:getConfig("name"), arg_118_2)
+
+	if arg_118_1.id == 101 then
+		originalPrint(" >>>>>>>>>> setting 101")
+	end
+
 	setIconColorful(arg_118_0, arg_118_1:getConfig("rarity"), arg_118_2)
 end
 
@@ -1611,7 +1630,7 @@ function updateSpWeapon(arg_125_0, arg_125_1, arg_125_2)
 	})
 	GetImageSpriteFromAtlasAsync(arg_125_1:GetIconPath(), "", var_125_1)
 	setIconStars(arg_125_0, true, arg_125_1:GetRarity())
-	var_0_7(arg_125_0, arg_125_1:GetLevel() - 1)
+	var_0_8(arg_125_0, arg_125_1:GetLevel() - 1)
 	setIconName(arg_125_0, arg_125_1:GetName(), arg_125_2)
 	setIconCount(arg_125_0, arg_125_1.count)
 	setIconColorful(arg_125_0, arg_125_1:GetRarity(), arg_125_2)
@@ -1693,7 +1712,7 @@ function returnLoveLetterMedal(arg_133_0)
 	pg.PoolMgr.GetInstance():ReturnPrefab("lovelettermedal/" .. string.lower(var_133_0), "", arg_133_0.gameObject)
 end
 
-local var_0_8
+local var_0_9
 
 function findCullAndClipWorldRect(arg_134_0)
 	if #arg_134_0 == 0 then
@@ -1710,10 +1729,10 @@ function findCullAndClipWorldRect(arg_134_0)
 		return false
 	end
 
-	var_0_8 = var_0_8 or GameObject.Find("UICamera/Canvas").transform
+	var_0_9 = var_0_9 or GameObject.Find("UICamera/Canvas").transform
 
-	local var_134_1 = var_0_8:TransformPoint(Vector3(var_134_0.x, var_134_0.y, 0))
-	local var_134_2 = var_0_8:TransformPoint(Vector3(var_134_0.x + var_134_0.width, var_134_0.y + var_134_0.height, 0))
+	local var_134_1 = var_0_9:TransformPoint(Vector3(var_134_0.x, var_134_0.y, 0))
+	local var_134_2 = var_0_9:TransformPoint(Vector3(var_134_0.x + var_134_0.width, var_134_0.y + var_134_0.height, 0))
 
 	return true, Vector4(var_134_1.x, var_134_1.y, var_134_2.x, var_134_2.y)
 end
@@ -1850,13 +1869,14 @@ function updateAttire(arg_141_0, arg_141_1, arg_141_2, arg_141_3)
 	local var_141_2
 
 	if arg_141_1 == AttireConst.TYPE_CHAT_FRAME then
-		var_141_2 = "chat_frame"
+		var_141_2 = "ChatFrame4Display/" .. arg_141_2.id
 	elseif arg_141_1 == AttireConst.TYPE_ICON_FRAME then
-		var_141_2 = "icon_frame"
+		var_141_2 = "IconFrame4Display/" .. arg_141_2.id
 	end
 
-	GetImageSpriteFromAtlasAsync("Props/" .. var_141_2, "", var_141_1)
+	GetImageSpriteFromAtlasAsync(var_141_2, "", var_141_1)
 	setIconName(arg_141_0, arg_141_2.name, arg_141_3)
+	setIconStars(arg_141_0, false)
 end
 
 function updateAttireCombatUI(arg_142_0, arg_142_1, arg_142_2, arg_142_3)
@@ -1896,79 +1916,92 @@ function updateCover(arg_144_0, arg_144_1, arg_144_2)
 	setIconStars(arg_144_0, false)
 end
 
-function updateEmoji(arg_145_0, arg_145_1, arg_145_2)
-	local var_145_0 = findTF(arg_145_0, "icon_bg/icon")
-	local var_145_1 = "icon_emoji"
+function updateGallery(arg_145_0, arg_145_1, arg_145_2)
+	local var_145_0 = arg_145_1:getDropRarity()
 
-	GetImageSpriteFromAtlasAsync("Props/" .. var_145_1, "", var_145_0)
+	GetImageSpriteFromAtlasAsync("weaponframes", "bg" .. var_145_0, findTF(arg_145_0, "icon_bg"))
+	setFrame(findTF(arg_145_0, "icon_bg/frame"), var_145_0)
 
-	local var_145_2 = 4
+	local var_145_1 = findTF(arg_145_0, "icon_bg/icon")
 
-	GetImageSpriteFromAtlasAsync("weaponframes", "bg" .. var_145_2, findTF(arg_145_0, "icon_bg"))
-	setFrame(findTF(arg_145_0, "icon_bg/frame"), var_145_2)
-	setIconName(arg_145_0, arg_145_1.name, arg_145_2)
+	GetImageSpriteFromAtlasAsync(GalleryConst.DROP_ICON_PATH, "", var_145_1)
+	setIconName(arg_145_0, arg_145_1:getName(), arg_145_2)
+	setIconStars(arg_145_0, false)
 end
 
-function updateEquipmentSkin(arg_146_0, arg_146_1, arg_146_2)
-	arg_146_2 = arg_146_2 or {}
+function updateEmoji(arg_146_0, arg_146_1, arg_146_2)
+	local var_146_0 = findTF(arg_146_0, "icon_bg/icon")
+	local var_146_1 = "icon_emoji"
 
-	local var_146_0 = EquipmentRarity.Rarity2Print(arg_146_1.rarity)
+	GetImageSpriteFromAtlasAsync("Props/" .. var_146_1, "", var_146_0)
 
-	GetImageSpriteFromAtlasAsync("weaponframes", "bg" .. var_146_0, findTF(arg_146_0, "icon_bg"))
-	setFrame(findTF(arg_146_0, "icon_bg/frame"), var_146_0, "frame_skin")
+	local var_146_2 = 4
 
-	local var_146_1 = findTF(arg_146_0, "icon_bg/icon")
-
-	GetImageSpriteFromAtlasAsync("equips/" .. arg_146_1.icon, "", var_146_1)
-	setIconStars(arg_146_0, false)
+	GetImageSpriteFromAtlasAsync("weaponframes", "bg" .. var_146_2, findTF(arg_146_0, "icon_bg"))
+	setFrame(findTF(arg_146_0, "icon_bg/frame"), var_146_2)
 	setIconName(arg_146_0, arg_146_1.name, arg_146_2)
-	setIconCount(arg_146_0, arg_146_1.count)
-	setIconColorful(arg_146_0, arg_146_1.rarity - 1, arg_146_2)
 end
 
-function NoPosMsgBox(arg_147_0, arg_147_1, arg_147_2, arg_147_3)
-	local var_147_0
-	local var_147_1 = {}
+function updateEquipmentSkin(arg_147_0, arg_147_1, arg_147_2)
+	arg_147_2 = arg_147_2 or {}
 
-	if arg_147_1 then
-		table.insert(var_147_1, {
+	local var_147_0 = EquipmentRarity.Rarity2Print(arg_147_1.rarity)
+
+	GetImageSpriteFromAtlasAsync("weaponframes", "bg" .. var_147_0, findTF(arg_147_0, "icon_bg"))
+	setFrame(findTF(arg_147_0, "icon_bg/frame"), var_147_0, "frame_skin")
+
+	local var_147_1 = findTF(arg_147_0, "icon_bg/icon")
+
+	GetImageSpriteFromAtlasAsync("equips/" .. arg_147_1.icon, "", var_147_1)
+	setIconStars(arg_147_0, false)
+	setIconName(arg_147_0, arg_147_1.name, arg_147_2)
+	setIconCount(arg_147_0, arg_147_1.count)
+	setIconColorful(arg_147_0, arg_147_1.rarity - 1, arg_147_2)
+end
+
+function NoPosMsgBox(arg_148_0, arg_148_1, arg_148_2, arg_148_3)
+	local var_148_0
+	local var_148_1 = {}
+
+	if arg_148_1 then
+		table.insert(var_148_1, {
 			text = "text_noPos_clear",
 			atuoClose = true,
-			onCallback = arg_147_1
+			onCallback = arg_148_1
 		})
 	end
 
-	if arg_147_2 then
-		table.insert(var_147_1, {
+	if arg_148_2 then
+		table.insert(var_148_1, {
 			text = "text_noPos_buy",
 			atuoClose = true,
-			onCallback = arg_147_2
+			onCallback = arg_148_2
 		})
 	end
 
-	if arg_147_3 then
-		table.insert(var_147_1, {
+	if arg_148_3 then
+		table.insert(var_148_1, {
 			text = "text_noPos_intensify",
 			atuoClose = true,
-			onCallback = arg_147_3
+			onCallback = arg_148_3
 		})
 	end
 
 	pg.MsgboxMgr.GetInstance():ShowMsgBox({
 		hideYes = true,
 		hideNo = true,
-		content = arg_147_0,
-		custom = var_147_1
+		content = arg_148_0,
+		custom = var_148_1
 	})
 end
 
 function openDestroyEquip()
 	if pg.m02:hasMediator(EquipmentMediator.__cname) then
-		local var_148_0 = getProxy(ContextProxy):getCurrentContext():getContextByMediator(EquipmentMediator)
+		local var_149_0 = getProxy(ContextProxy):getCurrentContext():getContextByMediator(EquipmentMediator)
 
-		if var_148_0 and var_148_0.data.shipId then
+		if var_149_0 and var_149_0.data.shipId then
 			pg.m02:sendNotification(GAME.REMOVE_LAYERS, {
-				context = var_148_0
+				context = var_149_0
 			})
 		else
 			pg.m02:sendNotification(EquipmentMediator.BATCHDESTROY_MODE)
@@ -1985,11 +2018,11 @@ end
 
 function OpenSpWeaponPage()
 	if pg.m02:hasMediator(EquipmentMediator.__cname) then
-		local var_149_0 = getProxy(ContextProxy):getCurrentContext():getContextByMediator(EquipmentMediator)
+		local var_150_0 = getProxy(ContextProxy):getCurrentContext():getContextByMediator(EquipmentMediator)
 
-		if var_149_0 and var_149_0.data.shipId then
+		if var_150_0 and var_150_0.data.shipId then
 			pg.m02:sendNotification(GAME.REMOVE_LAYERS, {
-				context = var_149_0
+				context = var_150_0
 			})
 		else
 			pg.m02:sendNotification(EquipmentMediator.SWITCH_TO_SPWEAPON_PAGE)
@@ -2020,64 +2053,64 @@ end
 function openDockyardIntensify()
 	pg.m02:sendNotification(GAME.GO_SCENE, SCENE.DOCKYARD, {
 		mode = DockyardScene.MODE_OVERVIEW,
-		onClick = function(arg_152_0, arg_152_1)
+		onClick = function(arg_153_0, arg_153_1)
 			pg.m02:sendNotification(GAME.GO_SCENE, SCENE.SHIPINFO, {
 				page = 3,
-				shipId = arg_152_0.id,
-				shipVOs = arg_152_1
+				shipId = arg_153_0.id,
+				shipVOs = arg_153_1
 			})
 		end
 	})
 end
 
-function GoShoppingMsgBox(arg_153_0, arg_153_1, arg_153_2)
-	if arg_153_2 then
-		local var_153_0 = ""
+function GoShoppingMsgBox(arg_154_0, arg_154_1, arg_154_2)
+	if arg_154_2 then
+		local var_154_0 = ""
 
-		for iter_153_0, iter_153_1 in ipairs(arg_153_2) do
-			local var_153_1 = Item.getConfigData(iter_153_1[1])
+		for iter_154_0, iter_154_1 in ipairs(arg_154_2) do
+			local var_154_1 = Item.getConfigData(iter_154_1[1])
 
-			var_153_0 = var_153_0 .. i18n(iter_153_1[1] == 59001 and "text_noRes_info_tip" or "text_noRes_info_tip2", var_153_1.name, iter_153_1[2])
+			var_154_0 = var_154_0 .. i18n(iter_154_1[1] == 59001 and "text_noRes_info_tip" or "text_noRes_info_tip2", var_154_1.name, iter_154_1[2])
 
-			if iter_153_0 < #arg_153_2 then
-				var_153_0 = var_153_0 .. i18n("text_noRes_info_tip_link")
+			if iter_154_0 < #arg_154_2 then
+				var_154_0 = var_154_0 .. i18n("text_noRes_info_tip_link")
 			end
 		end
 
-		if var_153_0 ~= "" then
-			arg_153_0 = arg_153_0 .. "\n" .. i18n("text_noRes_tip", var_153_0)
+		if var_154_0 ~= "" then
+			arg_154_0 = arg_154_0 .. "\n" .. i18n("text_noRes_tip", var_154_0)
 		end
 	end
 
 	pg.MsgboxMgr.GetInstance():ShowMsgBox({
-		content = arg_153_0,
+		content = arg_154_0,
 		onYes = function()
-			gotoChargeScene(arg_153_1, arg_153_2)
+			gotoChargeScene(arg_154_1, arg_154_2)
 		end
 	})
 end
 
-function shoppingBatch(arg_155_0, arg_155_1, arg_155_2, arg_155_3, arg_155_4)
-	local var_155_0 = ShopConst.GetShopConfig(arg_155_0)
+function shoppingBatch(arg_156_0, arg_156_1, arg_156_2, arg_156_3, arg_156_4)
+	local var_156_0 = ShopConst.GetShopConfig(arg_156_0)
 
-	assert(var_155_0, "shop_template中找不到商品id：" .. arg_155_0)
+	assert(var_156_0, "shop_template中找不到商品id：" .. arg_156_0)
 
-	local var_155_1 = getProxy(PlayerProxy):getData()[id2res(var_155_0.resource_type)]
-	local var_155_2 = arg_155_1.price or var_155_0.resource_num
-	local var_155_3 = math.floor(var_155_1 / var_155_2)
+	local var_156_1 = getProxy(PlayerProxy):getData()[id2res(var_156_0.resource_type)]
+	local var_156_2 = arg_156_1.price or var_156_0.resource_num
+	local var_156_3 = math.floor(var_156_1 / var_156_2)
 
-	var_155_3 = var_155_3 <= 0 and 1 or var_155_3
-	var_155_3 = arg_155_2 ~= nil and arg_155_2 < var_155_3 and arg_155_2 or var_155_3
+	var_156_3 = var_156_3 <= 0 and 1 or var_156_3
+	var_156_3 = arg_156_2 ~= nil and arg_156_2 < var_156_3 and arg_156_2 or var_156_3
 
-	local var_155_4 = true
-	local var_155_5 = 1
+	local var_156_4 = true
+	local var_156_5 = 1
 
-	if var_155_0 ~= nil and arg_155_1.id then
-		print(var_155_3 * var_155_0.num, "--", var_155_3)
-		assert(Item.getConfigData(arg_155_1.id), "item config should be existence")
+	if var_156_0 ~= nil and arg_156_1.id then
+		print(var_156_3 * var_156_0.num, "--", var_156_3)
+		assert(Item.getConfigData(arg_156_1.id), "item config should be existence")
 
-		local var_155_6 = Item.New({
-			id = arg_155_1.id
+		local var_156_6 = Item.New({
+			id = arg_156_1.id
 		}):getConfig("name")
 
 		pg.MsgboxMgr.GetInstance():ShowMsgBox({
@@ -2085,34 +2118,34 @@ function shoppingBatch(arg_155_0, arg_155_1, arg_155_2, arg_155_3, arg_155_4)
 			type = MSGBOX_TYPE_SINGLE_ITEM,
 			drop = {
 				type = DROP_TYPE_ITEM,
-				id = arg_155_1.id
+				id = arg_156_1.id
 			},
-			addNum = var_155_0.num,
-			maxNum = var_155_3 * var_155_0.num,
-			defaultNum = var_155_0.num,
-			numUpdate = function(arg_156_0, arg_156_1)
-				var_155_5 = math.floor(arg_156_1 / var_155_0.num)
+			addNum = var_156_0.num,
+			maxNum = var_156_3 * var_156_0.num,
+			defaultNum = var_156_0.num,
+			numUpdate = function(arg_157_0, arg_157_1)
+				var_156_5 = math.floor(arg_157_1 / var_156_0.num)
 
-				local var_156_0 = var_155_5 * var_155_2
+				local var_157_0 = var_156_5 * var_156_2
 
-				if var_156_0 > var_155_1 then
-					setText(arg_156_0, i18n(arg_155_3, var_156_0, arg_156_1, COLOR_RED, var_155_6))
+				if var_157_0 > var_156_1 then
+					setText(arg_157_0, i18n(arg_156_3, var_157_0, arg_157_1, COLOR_RED, var_156_6))
 
-					var_155_4 = false
+					var_156_4 = false
 				else
-					setText(arg_156_0, i18n(arg_155_3, var_156_0, arg_156_1, COLOR_GREEN, var_155_6))
+					setText(arg_157_0, i18n(arg_156_3, var_157_0, arg_157_1, COLOR_GREEN, var_156_6))
 
-					var_155_4 = true
+					var_156_4 = true
 				end
 			end,
 			onYes = function()
-				if var_155_4 then
+				if var_156_4 then
 					pg.m02:sendNotification(GAME.SHOPPING, {
-						id = arg_155_0,
-						count = var_155_5
+						id = arg_156_0,
+						count = var_156_5
 					})
-				elseif arg_155_4 then
-					pg.TipsMgr.GetInstance():ShowTips(i18n(arg_155_4))
+				elseif arg_156_4 then
+					pg.TipsMgr.GetInstance():ShowTips(i18n(arg_156_4))
 					pg.TrackerMgr.GetInstance():Tracking(TRACKING_BUILD_OR_SKIN_FAILD)
 				else
 					pg.TipsMgr.GetInstance():ShowTips(i18n("main_playerInfoLayer_error_changeNameNoGem"))
@@ -2122,52 +2155,52 @@ function shoppingBatch(arg_155_0, arg_155_1, arg_155_2, arg_155_3, arg_155_4)
 	end
 end
 
-function shoppingBatchNewStyle(arg_158_0, arg_158_1, arg_158_2, arg_158_3, arg_158_4)
-	local var_158_0 = ShopConst.GetShopConfig(arg_158_0)
+function shoppingBatchNewStyle(arg_159_0, arg_159_1, arg_159_2, arg_159_3, arg_159_4)
+	local var_159_0 = ShopConst.GetShopConfig(arg_159_0)
 
-	assert(var_158_0, "shop_template中找不到商品id：" .. arg_158_0)
+	assert(var_159_0, "shop_template中找不到商品id：" .. arg_159_0)
 
-	local var_158_1 = getProxy(PlayerProxy):getData()[id2res(var_158_0.resource_type)]
-	local var_158_2 = arg_158_1.price or var_158_0.resource_num
-	local var_158_3 = math.floor(var_158_1 / var_158_2)
+	local var_159_1 = getProxy(PlayerProxy):getData()[id2res(var_159_0.resource_type)]
+	local var_159_2 = arg_159_1.price or var_159_0.resource_num
+	local var_159_3 = math.floor(var_159_1 / var_159_2)
 
-	var_158_3 = var_158_3 <= 0 and 1 or var_158_3
-	var_158_3 = arg_158_2 ~= nil and arg_158_2 < var_158_3 and arg_158_2 or var_158_3
+	var_159_3 = var_159_3 <= 0 and 1 or var_159_3
+	var_159_3 = arg_159_2 ~= nil and arg_159_2 < var_159_3 and arg_159_2 or var_159_3
 
-	local var_158_4 = true
-	local var_158_5 = 1
+	local var_159_4 = true
+	local var_159_5 = 1
 
-	if var_158_0 ~= nil and arg_158_1.id then
-		print(var_158_3 * var_158_0.num, "--", var_158_3)
-		assert(Item.getConfigData(arg_158_1.id), "item config should be existence")
+	if var_159_0 ~= nil and arg_159_1.id then
+		print(var_159_3 * var_159_0.num, "--", var_159_3)
+		assert(Item.getConfigData(arg_159_1.id), "item config should be existence")
 
-		local var_158_6 = Item.New({
-			id = arg_158_1.id
+		local var_159_6 = Item.New({
+			id = arg_159_1.id
 		}):getConfig("name")
 
 		pg.NewStyleMsgboxMgr.GetInstance():Show(pg.NewStyleMsgboxMgr.TYPE_COMMON_SHOPPING, {
 			drop = Drop.New({
 				count = 1,
 				type = DROP_TYPE_ITEM,
-				id = arg_158_1.id
+				id = arg_159_1.id
 			}),
-			price = var_158_2,
-			addNum = var_158_0.num,
-			maxNum = var_158_3 * var_158_0.num,
-			defaultNum = var_158_0.num,
-			numUpdate = function(arg_159_0, arg_159_1)
-				var_158_5 = math.floor(arg_159_1 / var_158_0.num)
+			price = var_159_2,
+			addNum = var_159_0.num,
+			maxNum = var_159_3 * var_159_0.num,
+			defaultNum = var_159_0.num,
+			numUpdate = function(arg_160_0, arg_160_1)
+				var_159_5 = math.floor(arg_160_1 / var_159_0.num)
 
-				local var_159_0 = var_158_5 * var_158_2
+				local var_160_0 = var_159_5 * var_159_2
 
-				if var_159_0 > var_158_1 then
-					setTextInNewStyleBox(arg_159_0, i18n(arg_158_3, var_159_0, arg_159_1, COLOR_RED, var_158_6))
+				if var_160_0 > var_159_1 then
+					setTextInNewStyleBox(arg_160_0, i18n(arg_159_3, var_160_0, arg_160_1, COLOR_RED, var_159_6))
 
-					var_158_4 = false
+					var_159_4 = false
 				else
-					setTextInNewStyleBox(arg_159_0, i18n(arg_158_3, var_159_0, arg_159_1, "#238C40FF", var_158_6))
+					setTextInNewStyleBox(arg_160_0, i18n(arg_159_3, var_160_0, arg_160_1, "#238C40FF", var_159_6))
 
-					var_158_4 = true
+					var_159_4 = true
 				end
 			end,
 			btnList = {
@@ -2175,13 +2208,13 @@ function shoppingBatchNewStyle(arg_158_0, arg_158_1, arg_158_2, arg_158_3, arg_1
 					type = pg.NewStyleMsgboxMgr.BUTTON_TYPE.shopping,
 					name = i18n("word_buy"),
 					func = function()
-						if var_158_4 then
+						if var_159_4 then
 							pg.m02:sendNotification(GAME.SHOPPING, {
-								id = arg_158_0,
-								count = var_158_5
+								id = arg_159_0,
+								count = var_159_5
 							})
-						elseif arg_158_4 then
-							pg.TipsMgr.GetInstance():ShowTips(i18n(arg_158_4))
+						elseif arg_159_4 then
+							pg.TipsMgr.GetInstance():ShowTips(i18n(arg_159_4))
 						else
 							pg.TipsMgr.GetInstance():ShowTips(i18n("main_playerInfoLayer_error_changeNameNoGem"))
 						end
@@ -2193,106 +2226,106 @@ function shoppingBatchNewStyle(arg_158_0, arg_158_1, arg_158_2, arg_158_3, arg_1
 	end
 end
 
-function gotoChargeScene(arg_161_0, arg_161_1)
-	local var_161_0 = getProxy(ContextProxy)
-	local var_161_1 = getProxy(ContextProxy):getCurrentContext()
+function gotoChargeScene(arg_162_0, arg_162_1)
+	local var_162_0 = getProxy(ContextProxy)
+	local var_162_1 = getProxy(ContextProxy):getCurrentContext()
 
-	if instanceof(var_161_1.mediator, NewShopMainMediator) then
-		var_161_1.mediator:getViewComponent():switchSubViewByTogger(arg_161_0)
+	if instanceof(var_162_1.mediator, NewShopMainMediator) then
+		var_162_1.mediator:getViewComponent():switchSubViewByTogger(arg_162_0)
 	else
 		pg.m02:sendNotification(GAME.GO_SCENE, SCENE.CHARGE, {
-			wrap = arg_161_0 or ChargeScene.TYPE_ITEM,
-			noRes = arg_161_1
+			wrap = arg_162_0 or ChargeScene.TYPE_ITEM,
+			noRes = arg_162_1
 		})
 	end
 
 	pg.TrackerMgr.GetInstance():Tracking(TRACKING_BUILD_OR_SKIN_FAILD)
 end
 
-function clearDrop(arg_162_0)
-	local var_162_0 = findTF(arg_162_0, "icon_bg")
-	local var_162_1 = findTF(arg_162_0, "icon_bg/frame")
-	local var_162_2 = findTF(arg_162_0, "icon_bg/icon")
-	local var_162_3 = findTF(arg_162_0, "icon_bg/icon/icon")
+function clearDrop(arg_163_0)
+	local var_163_0 = findTF(arg_163_0, "icon_bg")
+	local var_163_1 = findTF(arg_163_0, "icon_bg/frame")
+	local var_163_2 = findTF(arg_163_0, "icon_bg/icon")
+	local var_163_3 = findTF(arg_163_0, "icon_bg/icon/icon")
 
-	clearImageSprite(var_162_0)
-	clearImageSprite(var_162_1)
-	clearImageSprite(var_162_2)
+	clearImageSprite(var_163_0)
+	clearImageSprite(var_163_1)
+	clearImageSprite(var_163_2)
 
-	if var_162_3 then
-		clearImageSprite(var_162_3)
+	if var_163_3 then
+		clearImageSprite(var_163_3)
 	end
 end
 
-local var_0_9 = {
+local var_0_10 = {
 	red = Color.New(1, 0.25, 0.25),
 	blue = Color.New(0.11, 0.55, 0.64),
 	yellow = Color.New(0.92, 0.52, 0)
 }
 
-function updateSkill(arg_163_0, arg_163_1, arg_163_2, arg_163_3)
-	local var_163_0 = findTF(arg_163_0, "skill")
-	local var_163_1 = findTF(arg_163_0, "lock")
-	local var_163_2 = findTF(arg_163_0, "unknown")
+function updateSkill(arg_164_0, arg_164_1, arg_164_2, arg_164_3)
+	local var_164_0 = findTF(arg_164_0, "skill")
+	local var_164_1 = findTF(arg_164_0, "lock")
+	local var_164_2 = findTF(arg_164_0, "unknown")
 
-	if arg_163_1 then
-		setActive(var_163_0, true)
-		setActive(var_163_2, false)
-		setActive(var_163_1, not arg_163_2)
-		LoadImageSpriteAsync("skillicon/" .. arg_163_1.icon, findTF(var_163_0, "icon"))
+	if arg_164_1 then
+		setActive(var_164_0, true)
+		setActive(var_164_2, false)
+		setActive(var_164_1, not arg_164_2)
+		LoadImageSpriteAsync("skillicon/" .. arg_164_1.icon, findTF(var_164_0, "icon"))
 
-		local var_163_3 = arg_163_1.color or "blue"
+		local var_164_3 = arg_164_1.color or "blue"
 
-		setText(findTF(var_163_0, "name"), shortenString(getSkillName(arg_163_1.id), arg_163_3 or 8))
+		setText(findTF(var_164_0, "name"), shortenString(getSkillName(arg_164_1.id), arg_164_3 or 8))
 
-		local var_163_4 = findTF(var_163_0, "level")
+		local var_164_4 = findTF(var_164_0, "level")
 
-		setText(var_163_4, "LEVEL: " .. (arg_163_2 and arg_163_2.level or "??"))
-		setTextColor(var_163_4, var_0_9[var_163_3])
+		setText(var_164_4, "LEVEL: " .. (arg_164_2 and arg_164_2.level or "??"))
+		setTextColor(var_164_4, var_0_10[var_164_3])
 	else
-		setActive(var_163_0, false)
-		setActive(var_163_2, true)
-		setActive(var_163_1, false)
+		setActive(var_164_0, false)
+		setActive(var_164_2, true)
+		setActive(var_164_1, false)
 	end
 end
 
-local var_0_10 = true
+local var_0_11 = true
 
-function onBackButton(arg_164_0, arg_164_1, arg_164_2, arg_164_3)
-	local var_164_0 = GetOrAddComponent(arg_164_1, "UILongPressTrigger")
+function onBackButton(arg_165_0, arg_165_1, arg_165_2, arg_165_3)
+	local var_165_0 = GetOrAddComponent(arg_165_1, "UILongPressTrigger")
 
-	assert(arg_164_2, "callback should exist")
+	assert(arg_165_2, "callback should exist")
 
-	var_164_0.longPressThreshold = defaultValue(arg_164_3, 1)
+	var_165_0.longPressThreshold = defaultValue(arg_165_3, 1)
 
-	local function var_164_1(arg_165_0)
+	local function var_165_1(arg_166_0)
 		return function()
-			if var_0_10 then
+			if var_0_11 then
 				pg.CriMgr.GetInstance():PlaySoundEffect_V3(SOUND_BACK)
 			end
 
-			local var_166_0, var_166_1 = arg_164_2()
+			local var_167_0, var_167_1 = arg_165_2()
 
-			if var_166_0 then
-				arg_165_0(var_166_1)
+			if var_167_0 then
+				arg_166_0(var_167_1)
 			end
 		end
 	end
 
-	local var_164_2 = var_164_0.onReleased
+	local var_165_2 = var_165_0.onReleased
 
-	pg.DelegateInfo.Add(arg_164_0, var_164_2)
-	var_164_2:RemoveAllListeners()
-	var_164_2:AddListener(var_164_1(function(arg_167_0)
-		arg_167_0:emit(BaseUI.ON_BACK)
+	pg.DelegateInfo.Add(arg_165_0, var_165_2)
+	var_165_2:RemoveAllListeners()
+	var_165_2:AddListener(var_165_1(function(arg_168_0)
+		arg_168_0:emit(BaseUI.ON_BACK)
 	end))
 
-	local var_164_3 = var_164_0.onLongPressed
+	local var_165_3 = var_165_0.onLongPressed
 
-	pg.DelegateInfo.Add(arg_164_0, var_164_3)
-	var_164_3:RemoveAllListeners()
-	var_164_3:AddListener(var_164_1(function(arg_168_0)
-		arg_168_0:emit(BaseUI.ON_HOME)
+	pg.DelegateInfo.Add(arg_165_0, var_165_3)
+	var_165_3:RemoveAllListeners()
+	var_165_3:AddListener(var_165_1(function(arg_169_0)
+		arg_169_0:emit(BaseUI.ON_HOME)
 	end))
 end
 
@@ -2304,78 +2337,51 @@ function GetHalfHour()
 	return pg.TimeMgr.GetInstance():GetNextTime(0, 0, 0, 1800)
 end
 
-function GetNextHour(arg_171_0)
-	local var_171_0 = pg.TimeMgr.GetInstance():GetServerTime()
-	local var_171_1, var_171_2 = pg.TimeMgr.GetInstance():parseTimeFrom(var_171_0)
+function GetNextHour(arg_172_0)
+	local var_172_0 = pg.TimeMgr.GetInstance():GetServerTime()
+	local var_172_1, var_172_2 = pg.TimeMgr.GetInstance():parseTimeFrom(var_172_0)
 
-	return var_171_1 * 86400 + (var_171_2 + arg_171_0) * 3600
+	return var_172_1 * 86400 + (var_172_2 + arg_172_0) * 3600
 end
 
-function GetPerceptualSize(arg_172_0, arg_172_1)
-	local function var_172_0(arg_173_0)
-		if not arg_173_0 then
+function GetPerceptualSize(arg_173_0, arg_173_1)
+	local function var_173_0(arg_174_0)
+		if not arg_174_0 then
 			return 0, 1
-		elseif arg_173_0 > 240 then
+		elseif arg_174_0 > 240 then
 			return 4, 1
-		elseif arg_173_0 > 225 then
+		elseif arg_174_0 > 225 then
 			return 3, 1
-		elseif arg_173_0 > 192 then
+		elseif arg_174_0 > 192 then
 			return 2, 1
-		elseif arg_173_0 < 126 then
-			return 1, arg_172_1 or 0.5
+		elseif arg_174_0 < 126 then
+			return 1, arg_173_1 or 0.5
 		else
 			return 1, 1
 		end
 	end
 
-	if type(arg_172_0) == "number" then
-		return var_172_0(arg_172_0)
+	if type(arg_173_0) == "number" then
+		return var_173_0(arg_173_0)
 	end
 
-	local var_172_1 = 1
-	local var_172_2 = 0
-	local var_172_3 = 0
-	local var_172_4 = #arg_172_0
+	local var_173_1 = 1
+	local var_173_2 = 0
+	local var_173_3 = 0
+	local var_173_4 = #arg_173_0
 
-	while var_172_1 <= var_172_4 do
-		local var_172_5 = string.byte(arg_172_0, var_172_1)
-		local var_172_6, var_172_7 = var_172_0(var_172_5)
+	while var_173_1 <= var_173_4 do
+		local var_173_5 = string.byte(arg_173_0, var_173_1)
+		local var_173_6, var_173_7 = var_173_0(var_173_5)
 
-		var_172_1 = var_172_1 + var_172_6
-		var_172_2 = var_172_2 + var_172_7
+		var_173_1 = var_173_1 + var_173_6
+		var_173_2 = var_173_2 + var_173_7
 	end
 
-	return var_172_2
+	return var_173_2
 end
 
-function shortenString(arg_174_0, arg_174_1, arg_174_2)
-	local var_174_0 = 1
-	local var_174_1 = 0
-	local var_174_2 = 0
-	local var_174_3 = #arg_174_0
-
-	while var_174_0 <= var_174_3 do
-		local var_174_4 = string.byte(arg_174_0, var_174_0)
-		local var_174_5, var_174_6 = GetPerceptualSize(var_174_4, arg_174_2)
-
-		var_174_0 = var_174_0 + var_174_5
-		var_174_1 = var_174_1 + var_174_6
-
-		if arg_174_1 <= math.ceil(var_174_1) then
-			var_174_2 = var_174_0
-
-			break
-		end
-	end
-
-	if var_174_2 == 0 or var_174_3 < var_174_2 then
-		return arg_174_0
-	end
-
-	return string.sub(arg_174_0, 1, var_174_2 - 1) .. ".."
-end
-
-function shouldShortenString(arg_175_0, arg_175_1)
+function shortenString(arg_175_0, arg_175_1, arg_175_2)
 	local var_175_0 = 1
 	local var_175_1 = 0
 	local var_175_2 = 0
@@ -2383,7 +2389,7 @@ function shouldShortenString(arg_175_0, arg_175_1)
 
 	while var_175_0 <= var_175_3 do
 		local var_175_4 = string.byte(arg_175_0, var_175_0)
-		local var_175_5, var_175_6 = GetPerceptualSize(var_175_4)
+		local var_175_5, var_175_6 = GetPerceptualSize(var_175_4, arg_175_2)
 
 		var_175_0 = var_175_0 + var_175_5
 		var_175_1 = var_175_1 + var_175_6
@@ -2396,434 +2402,445 @@ function shouldShortenString(arg_175_0, arg_175_1)
 	end
 
 	if var_175_2 == 0 or var_175_3 < var_175_2 then
+		return arg_175_0
+	end
+
+	return string.sub(arg_175_0, 1, var_175_2 - 1) .. ".."
+end
+
+function shouldShortenString(arg_176_0, arg_176_1)
+	local var_176_0 = 1
+	local var_176_1 = 0
+	local var_176_2 = 0
+	local var_176_3 = #arg_176_0
+
+	while var_176_0 <= var_176_3 do
+		local var_176_4 = string.byte(arg_176_0, var_176_0)
+		local var_176_5, var_176_6 = GetPerceptualSize(var_176_4)
+
+		var_176_0 = var_176_0 + var_176_5
+		var_176_1 = var_176_1 + var_176_6
+
+		if arg_176_1 <= math.ceil(var_176_1) then
+			var_176_2 = var_176_0
+
+			break
+		end
+	end
+
+	if var_176_2 == 0 or var_176_3 < var_176_2 then
 		return false
 	end
 
 	return true
 end
 
-function nameValidityCheck(arg_176_0, arg_176_1, arg_176_2, arg_176_3)
-	local var_176_0 = true
-	local var_176_1, var_176_2 = utf8_to_unicode(arg_176_0)
-	local var_176_3 = filterEgyUnicode(filterSpecChars(arg_176_0))
-	local var_176_4 = wordVer(arg_176_0)
+function nameValidityCheck(arg_177_0, arg_177_1, arg_177_2, arg_177_3)
+	local var_177_0 = true
+	local var_177_1, var_177_2 = utf8_to_unicode(arg_177_0)
+	local var_177_3 = filterEgyUnicode(filterSpecChars(arg_177_0))
+	local var_177_4 = wordVer(arg_177_0)
 
-	if not checkSpaceValid(arg_176_0) then
-		pg.TipsMgr.GetInstance():ShowTips(i18n(arg_176_3[1]))
+	if not checkSpaceValid(arg_177_0) then
+		pg.TipsMgr.GetInstance():ShowTips(i18n(arg_177_3[1]))
 
-		var_176_0 = false
-	elseif var_176_4 > 0 or var_176_3 ~= arg_176_0 then
-		pg.TipsMgr.GetInstance():ShowTips(i18n(arg_176_3[4]))
+		var_177_0 = false
+	elseif var_177_4 > 0 or var_177_3 ~= arg_177_0 then
+		pg.TipsMgr.GetInstance():ShowTips(i18n(arg_177_3[4]))
 
-		var_176_0 = false
-	elseif var_176_2 < arg_176_1 then
-		pg.TipsMgr.GetInstance():ShowTips(i18n(arg_176_3[2]))
+		var_177_0 = false
+	elseif var_177_2 < arg_177_1 then
+		pg.TipsMgr.GetInstance():ShowTips(i18n(arg_177_3[2]))
 
-		var_176_0 = false
-	elseif arg_176_2 < var_176_2 then
-		pg.TipsMgr.GetInstance():ShowTips(i18n(arg_176_3[3]))
+		var_177_0 = false
+	elseif arg_177_2 < var_177_2 then
+		pg.TipsMgr.GetInstance():ShowTips(i18n(arg_177_3[3]))
 
-		var_176_0 = false
+		var_177_0 = false
 	end
 
-	return var_176_0
+	return var_177_0
 end
 
-function checkSpaceValid(arg_177_0)
+function checkSpaceValid(arg_178_0)
 	if PLATFORM_CODE == PLATFORM_US then
 		return true
 	end
 
-	local var_177_0 = string.gsub(arg_177_0, " ", "")
+	local var_178_0 = string.gsub(arg_178_0, " ", "")
 
-	return arg_177_0 == string.gsub(var_177_0, "　", "")
+	return arg_178_0 == string.gsub(var_178_0, "　", "")
 end
 
-function filterSpecChars(arg_178_0)
-	local var_178_0 = {}
-	local var_178_1 = 0
-	local var_178_2 = 0
-	local var_178_3 = 0
-	local var_178_4 = 1
+function filterSpecChars(arg_179_0)
+	local var_179_0 = {}
+	local var_179_1 = 0
+	local var_179_2 = 0
+	local var_179_3 = 0
+	local var_179_4 = 1
 
-	while var_178_4 <= #arg_178_0 do
-		local var_178_5 = string.byte(arg_178_0, var_178_4)
+	while var_179_4 <= #arg_179_0 do
+		local var_179_5 = string.byte(arg_179_0, var_179_4)
 
-		if not var_178_5 then
+		if not var_179_5 then
 			break
 		end
 
-		if var_178_5 >= 48 and var_178_5 <= 57 or var_178_5 >= 65 and var_178_5 <= 90 or var_178_5 == 95 or var_178_5 >= 97 and var_178_5 <= 122 then
-			table.insert(var_178_0, string.char(var_178_5))
-		elseif var_178_5 >= 228 and var_178_5 <= 233 then
-			local var_178_6 = string.byte(arg_178_0, var_178_4 + 1)
-			local var_178_7 = string.byte(arg_178_0, var_178_4 + 2)
+		if var_179_5 >= 48 and var_179_5 <= 57 or var_179_5 >= 65 and var_179_5 <= 90 or var_179_5 == 95 or var_179_5 >= 97 and var_179_5 <= 122 then
+			table.insert(var_179_0, string.char(var_179_5))
+		elseif var_179_5 >= 228 and var_179_5 <= 233 then
+			local var_179_6 = string.byte(arg_179_0, var_179_4 + 1)
+			local var_179_7 = string.byte(arg_179_0, var_179_4 + 2)
 
-			if var_178_6 and var_178_7 and var_178_6 >= 128 and var_178_6 <= 191 and var_178_7 >= 128 and var_178_7 <= 191 then
-				var_178_4 = var_178_4 + 2
+			if var_179_6 and var_179_7 and var_179_6 >= 128 and var_179_6 <= 191 and var_179_7 >= 128 and var_179_7 <= 191 then
+				var_179_4 = var_179_4 + 2
 
-				table.insert(var_178_0, string.char(var_178_5, var_178_6, var_178_7))
+				table.insert(var_179_0, string.char(var_179_5, var_179_6, var_179_7))
 
-				var_178_1 = var_178_1 + 1
+				var_179_1 = var_179_1 + 1
 			end
-		elseif var_178_5 == 45 or var_178_5 == 40 or var_178_5 == 41 then
-			table.insert(var_178_0, string.char(var_178_5))
-		elseif var_178_5 == 194 then
-			local var_178_8 = string.byte(arg_178_0, var_178_4 + 1)
+		elseif var_179_5 == 45 or var_179_5 == 40 or var_179_5 == 41 then
+			table.insert(var_179_0, string.char(var_179_5))
+		elseif var_179_5 == 194 then
+			local var_179_8 = string.byte(arg_179_0, var_179_4 + 1)
 
-			if var_178_8 == 183 then
-				var_178_4 = var_178_4 + 1
+			if var_179_8 == 183 then
+				var_179_4 = var_179_4 + 1
 
-				table.insert(var_178_0, string.char(var_178_5, var_178_8))
+				table.insert(var_179_0, string.char(var_179_5, var_179_8))
 
-				var_178_1 = var_178_1 + 1
+				var_179_1 = var_179_1 + 1
 			end
-		elseif var_178_5 == 239 then
-			local var_178_9 = string.byte(arg_178_0, var_178_4 + 1)
-			local var_178_10 = string.byte(arg_178_0, var_178_4 + 2)
+		elseif var_179_5 == 239 then
+			local var_179_9 = string.byte(arg_179_0, var_179_4 + 1)
+			local var_179_10 = string.byte(arg_179_0, var_179_4 + 2)
 
-			if var_178_9 == 188 and (var_178_10 == 136 or var_178_10 == 137) then
-				var_178_4 = var_178_4 + 2
+			if var_179_9 == 188 and (var_179_10 == 136 or var_179_10 == 137) then
+				var_179_4 = var_179_4 + 2
 
-				table.insert(var_178_0, string.char(var_178_5, var_178_9, var_178_10))
+				table.insert(var_179_0, string.char(var_179_5, var_179_9, var_179_10))
 
-				var_178_1 = var_178_1 + 1
+				var_179_1 = var_179_1 + 1
 			end
-		elseif var_178_5 == 206 or var_178_5 == 207 then
-			local var_178_11 = string.byte(arg_178_0, var_178_4 + 1)
+		elseif var_179_5 == 206 or var_179_5 == 207 then
+			local var_179_11 = string.byte(arg_179_0, var_179_4 + 1)
 
-			if var_178_5 == 206 and var_178_11 >= 177 or var_178_5 == 207 and var_178_11 <= 134 then
-				var_178_4 = var_178_4 + 1
+			if var_179_5 == 206 and var_179_11 >= 177 or var_179_5 == 207 and var_179_11 <= 134 then
+				var_179_4 = var_179_4 + 1
 
-				table.insert(var_178_0, string.char(var_178_5, var_178_11))
+				table.insert(var_179_0, string.char(var_179_5, var_179_11))
 
-				var_178_1 = var_178_1 + 1
+				var_179_1 = var_179_1 + 1
 			end
-		elseif var_178_5 == 227 and PLATFORM_CODE == PLATFORM_JP then
-			local var_178_12 = string.byte(arg_178_0, var_178_4 + 1)
-			local var_178_13 = string.byte(arg_178_0, var_178_4 + 2)
+		elseif var_179_5 == 227 and PLATFORM_CODE == PLATFORM_JP then
+			local var_179_12 = string.byte(arg_179_0, var_179_4 + 1)
+			local var_179_13 = string.byte(arg_179_0, var_179_4 + 2)
 
-			if var_178_12 and var_178_13 and var_178_12 > 128 and var_178_12 <= 191 and var_178_13 >= 128 and var_178_13 <= 191 then
-				var_178_4 = var_178_4 + 2
+			if var_179_12 and var_179_13 and var_179_12 > 128 and var_179_12 <= 191 and var_179_13 >= 128 and var_179_13 <= 191 then
+				var_179_4 = var_179_4 + 2
 
-				table.insert(var_178_0, string.char(var_178_5, var_178_12, var_178_13))
+				table.insert(var_179_0, string.char(var_179_5, var_179_12, var_179_13))
 
-				var_178_2 = var_178_2 + 1
+				var_179_2 = var_179_2 + 1
 			end
-		elseif var_178_5 >= 224 and PLATFORM_CODE == PLATFORM_KR then
-			local var_178_14 = string.byte(arg_178_0, var_178_4 + 1)
-			local var_178_15 = string.byte(arg_178_0, var_178_4 + 2)
+		elseif var_179_5 >= 224 and PLATFORM_CODE == PLATFORM_KR then
+			local var_179_14 = string.byte(arg_179_0, var_179_4 + 1)
+			local var_179_15 = string.byte(arg_179_0, var_179_4 + 2)
 
-			if var_178_14 and var_178_15 and var_178_14 >= 128 and var_178_14 <= 191 and var_178_15 >= 128 and var_178_15 <= 191 then
-				var_178_4 = var_178_4 + 2
+			if var_179_14 and var_179_15 and var_179_14 >= 128 and var_179_14 <= 191 and var_179_15 >= 128 and var_179_15 <= 191 then
+				var_179_4 = var_179_4 + 2
 
-				table.insert(var_178_0, string.char(var_178_5, var_178_14, var_178_15))
+				table.insert(var_179_0, string.char(var_179_5, var_179_14, var_179_15))
 
-				var_178_3 = var_178_3 + 1
+				var_179_3 = var_179_3 + 1
 			end
 		elseif PLATFORM_CODE == PLATFORM_US then
-			if var_178_4 ~= 1 and var_178_5 == 32 and string.byte(arg_178_0, var_178_4 + 1) ~= 32 then
-				table.insert(var_178_0, string.char(var_178_5))
+			if var_179_4 ~= 1 and var_179_5 == 32 and string.byte(arg_179_0, var_179_4 + 1) ~= 32 then
+				table.insert(var_179_0, string.char(var_179_5))
 			end
 
-			if var_178_5 >= 192 and var_178_5 <= 223 then
-				local var_178_16 = string.byte(arg_178_0, var_178_4 + 1)
+			if var_179_5 >= 192 and var_179_5 <= 223 then
+				local var_179_16 = string.byte(arg_179_0, var_179_4 + 1)
 
-				var_178_4 = var_178_4 + 1
+				var_179_4 = var_179_4 + 1
 
-				if var_178_5 == 194 and var_178_16 and var_178_16 >= 128 then
-					table.insert(var_178_0, string.char(var_178_5, var_178_16))
-				elseif var_178_5 == 195 and var_178_16 and var_178_16 <= 191 then
-					table.insert(var_178_0, string.char(var_178_5, var_178_16))
+				if var_179_5 == 194 and var_179_16 and var_179_16 >= 128 then
+					table.insert(var_179_0, string.char(var_179_5, var_179_16))
+				elseif var_179_5 == 195 and var_179_16 and var_179_16 <= 191 then
+					table.insert(var_179_0, string.char(var_179_5, var_179_16))
 				end
 			end
 		end
 
-		var_178_4 = var_178_4 + 1
+		var_179_4 = var_179_4 + 1
 	end
 
-	return table.concat(var_178_0), var_178_1 + var_178_2 + var_178_3
+	return table.concat(var_179_0), var_179_1 + var_179_2 + var_179_3
 end
 
-function filterEgyUnicode(arg_179_0)
-	arg_179_0 = string.gsub(arg_179_0, "�[�-�][�-�]", "")
-	arg_179_0 = string.gsub(arg_179_0, "�[�-�]", "")
+function filterEgyUnicode(arg_180_0)
+	arg_180_0 = string.gsub(arg_180_0, "�[�-�][�-�]", "")
+	arg_180_0 = string.gsub(arg_180_0, "�[�-�]", "")
 
-	return arg_179_0
+	return arg_180_0
 end
 
-function shiftPanel(arg_180_0, arg_180_1, arg_180_2, arg_180_3, arg_180_4, arg_180_5, arg_180_6, arg_180_7, arg_180_8)
-	arg_180_3 = arg_180_3 or 0.2
+function shiftPanel(arg_181_0, arg_181_1, arg_181_2, arg_181_3, arg_181_4, arg_181_5, arg_181_6, arg_181_7, arg_181_8)
+	arg_181_3 = arg_181_3 or 0.2
 
-	if arg_180_5 then
-		LeanTween.cancel(go(arg_180_0))
+	if arg_181_5 then
+		LeanTween.cancel(go(arg_181_0))
 	end
 
-	local var_180_0 = rtf(arg_180_0)
+	local var_181_0 = rtf(arg_181_0)
 
-	arg_180_1 = arg_180_1 or var_180_0.anchoredPosition.x
-	arg_180_2 = arg_180_2 or var_180_0.anchoredPosition.y
+	arg_181_1 = arg_181_1 or var_181_0.anchoredPosition.x
+	arg_181_2 = arg_181_2 or var_181_0.anchoredPosition.y
 
-	local var_180_1 = LeanTween.move(var_180_0, Vector3(arg_180_1, arg_180_2, 0), arg_180_3)
+	local var_181_1 = LeanTween.move(var_181_0, Vector3(arg_181_1, arg_181_2, 0), arg_181_3)
 
-	arg_180_7 = arg_180_7 or LeanTweenType.easeInOutSine
+	arg_181_7 = arg_181_7 or LeanTweenType.easeInOutSine
 
-	var_180_1:setEase(arg_180_7)
+	var_181_1:setEase(arg_181_7)
 
-	if arg_180_4 then
-		var_180_1:setDelay(arg_180_4)
+	if arg_181_4 then
+		var_181_1:setDelay(arg_181_4)
 	end
 
-	if arg_180_6 then
-		GetOrAddComponent(arg_180_0, "CanvasGroup").blocksRaycasts = false
+	if arg_181_6 then
+		GetOrAddComponent(arg_181_0, "CanvasGroup").blocksRaycasts = false
 	end
 
-	var_180_1:setOnComplete(System.Action(function()
-		if arg_180_8 then
-			arg_180_8()
+	var_181_1:setOnComplete(System.Action(function()
+		if arg_181_8 then
+			arg_181_8()
 		end
 
-		if arg_180_6 then
-			GetOrAddComponent(arg_180_0, "CanvasGroup").blocksRaycasts = true
+		if arg_181_6 then
+			GetOrAddComponent(arg_181_0, "CanvasGroup").blocksRaycasts = true
 		end
 	end))
 
-	return var_180_1
+	return var_181_1
 end
 
-function TweenValue(arg_182_0, arg_182_1, arg_182_2, arg_182_3, arg_182_4, arg_182_5, arg_182_6, arg_182_7)
-	local var_182_0 = LeanTween.value(go(arg_182_0), arg_182_1, arg_182_2, arg_182_3):setOnUpdate(System.Action_float(function(arg_183_0)
-		if arg_182_5 then
-			arg_182_5(arg_183_0)
+function TweenValue(arg_183_0, arg_183_1, arg_183_2, arg_183_3, arg_183_4, arg_183_5, arg_183_6, arg_183_7)
+	local var_183_0 = LeanTween.value(go(arg_183_0), arg_183_1, arg_183_2, arg_183_3):setOnUpdate(System.Action_float(function(arg_184_0)
+		if arg_183_5 then
+			arg_183_5(arg_184_0)
 		end
 	end)):setOnComplete(System.Action(function()
-		if arg_182_6 then
-			arg_182_6()
+		if arg_183_6 then
+			arg_183_6()
 		end
-	end)):setDelay(arg_182_4 or 0)
+	end)):setDelay(arg_183_4 or 0)
 
-	if arg_182_7 and arg_182_7 > 0 then
-		var_182_0:setRepeat(arg_182_7)
+	if arg_183_7 and arg_183_7 > 0 then
+		var_183_0:setRepeat(arg_183_7)
 	end
 
-	return var_182_0
+	return var_183_0
 end
 
-function rotateAni(arg_185_0, arg_185_1, arg_185_2)
-	return LeanTween.rotate(rtf(arg_185_0), 360 * arg_185_1, arg_185_2):setLoopClamp()
+function rotateAni(arg_186_0, arg_186_1, arg_186_2)
+	return LeanTween.rotate(rtf(arg_186_0), 360 * arg_186_1, arg_186_2):setLoopClamp()
 end
 
-function blinkAni(arg_186_0, arg_186_1, arg_186_2, arg_186_3)
-	return LeanTween.alpha(rtf(arg_186_0), arg_186_3 or 0, arg_186_1):setEase(LeanTweenType.easeInOutSine):setLoopPingPong(arg_186_2 or 0)
+function blinkAni(arg_187_0, arg_187_1, arg_187_2, arg_187_3)
+	return LeanTween.alpha(rtf(arg_187_0), arg_187_3 or 0, arg_187_1):setEase(LeanTweenType.easeInOutSine):setLoopPingPong(arg_187_2 or 0)
 end
 
-function scaleAni(arg_187_0, arg_187_1, arg_187_2, arg_187_3)
-	return LeanTween.scale(rtf(arg_187_0), arg_187_3 or 0, arg_187_1):setLoopPingPong(arg_187_2 or 0)
+function scaleAni(arg_188_0, arg_188_1, arg_188_2, arg_188_3)
+	return LeanTween.scale(rtf(arg_188_0), arg_188_3 or 0, arg_188_1):setLoopPingPong(arg_188_2 or 0)
 end
 
-function floatAni(arg_188_0, arg_188_1, arg_188_2, arg_188_3)
-	local var_188_0 = arg_188_0.localPosition.y + arg_188_1
+function floatAni(arg_189_0, arg_189_1, arg_189_2, arg_189_3)
+	local var_189_0 = arg_189_0.localPosition.y + arg_189_1
 
-	return LeanTween.moveY(rtf(arg_188_0), var_188_0, arg_188_2):setLoopPingPong(arg_188_3 or 0)
+	return LeanTween.moveY(rtf(arg_189_0), var_189_0, arg_189_2):setLoopPingPong(arg_189_3 or 0)
 end
 
-local var_0_11 = tostring
+local var_0_12 = tostring
 
-function tostring(arg_189_0)
-	if arg_189_0 == nil then
+function tostring(arg_190_0)
+	if arg_190_0 == nil then
 		return "nil"
 	end
 
-	local var_189_0 = var_0_11(arg_189_0)
+	local var_190_0 = var_0_12(arg_190_0)
 
-	if var_189_0 == nil then
-		if type(arg_189_0) == "table" then
+	if var_190_0 == nil then
+		if type(arg_190_0) == "table" then
 			return "{}"
 		end
 
 		return " ~nil"
 	end
 
-	return var_189_0
+	return var_190_0
 end
 
-function wordVer(arg_190_0, arg_190_1)
-	if arg_190_0.match(arg_190_0, ChatConst.EmojiCodeMatch) then
-		return 0, arg_190_0
+function wordVer(arg_191_0, arg_191_1)
+	if arg_191_0.match(arg_191_0, ChatConst.EmojiCodeMatch) then
+		return 0, arg_191_0
 	end
 
-	arg_190_1 = arg_190_1 or {}
+	arg_191_1 = arg_191_1 or {}
 
-	local var_190_0 = filterEgyUnicode(arg_190_0)
+	local var_191_0 = filterEgyUnicode(arg_191_0)
 
-	if #var_190_0 ~= #arg_190_0 then
-		if arg_190_1.isReplace then
-			arg_190_0 = var_190_0
+	if #var_191_0 ~= #arg_191_0 then
+		if arg_191_1.isReplace then
+			arg_191_0 = var_191_0
 		else
 			return 1
 		end
 	end
 
-	local var_190_1 = wordSplit(arg_190_0)
-	local var_190_2 = pg.word_template
-	local var_190_3 = pg.word_legal_template
+	local var_191_1 = wordSplit(arg_191_0)
+	local var_191_2 = pg.word_template
+	local var_191_3 = pg.word_legal_template
 
-	arg_190_1.isReplace = arg_190_1.isReplace or false
-	arg_190_1.replaceWord = arg_190_1.replaceWord or "*"
+	arg_191_1.isReplace = arg_191_1.isReplace or false
+	arg_191_1.replaceWord = arg_191_1.replaceWord or "*"
 
-	local var_190_4 = #var_190_1
-	local var_190_5 = 1
-	local var_190_6 = ""
-	local var_190_7 = 0
+	local var_191_4 = #var_191_1
+	local var_191_5 = 1
+	local var_191_6 = ""
+	local var_191_7 = 0
 
-	while var_190_5 <= var_190_4 do
-		local var_190_8, var_190_9, var_190_10 = wordLegalMatch(var_190_1, var_190_3, var_190_5)
+	while var_191_5 <= var_191_4 do
+		local var_191_8, var_191_9, var_191_10 = wordLegalMatch(var_191_1, var_191_3, var_191_5)
 
-		if var_190_8 then
-			var_190_5 = var_190_9
-			var_190_6 = var_190_6 .. var_190_10
+		if var_191_8 then
+			var_191_5 = var_191_9
+			var_191_6 = var_191_6 .. var_191_10
 		else
-			local var_190_11, var_190_12, var_190_13 = wordVerMatch(var_190_1, var_190_2, arg_190_1, var_190_5, "", false, var_190_5, "")
+			local var_191_11, var_191_12, var_191_13 = wordVerMatch(var_191_1, var_191_2, arg_191_1, var_191_5, "", false, var_191_5, "")
 
-			if var_190_11 then
-				var_190_5 = var_190_12
-				var_190_7 = var_190_7 + 1
+			if var_191_11 then
+				var_191_5 = var_191_12
+				var_191_7 = var_191_7 + 1
 
-				if arg_190_1.isReplace then
-					var_190_6 = var_190_6 .. var_190_13
+				if arg_191_1.isReplace then
+					var_191_6 = var_191_6 .. var_191_13
 				end
 			else
-				if arg_190_1.isReplace then
-					var_190_6 = var_190_6 .. var_190_1[var_190_5]
+				if arg_191_1.isReplace then
+					var_191_6 = var_191_6 .. var_191_1[var_191_5]
 				end
 
-				var_190_5 = var_190_5 + 1
+				var_191_5 = var_191_5 + 1
 			end
 		end
 	end
 
-	if arg_190_1.isReplace then
-		return var_190_7, var_190_6
+	if arg_191_1.isReplace then
+		return var_191_7, var_191_6
 	else
-		return var_190_7
+		return var_191_7
 	end
 end
 
-function wordLegalMatch(arg_191_0, arg_191_1, arg_191_2, arg_191_3, arg_191_4)
-	if arg_191_2 > #arg_191_0 then
-		return arg_191_3, arg_191_2, arg_191_4
+function wordLegalMatch(arg_192_0, arg_192_1, arg_192_2, arg_192_3, arg_192_4)
+	if arg_192_2 > #arg_192_0 then
+		return arg_192_3, arg_192_2, arg_192_4
 	end
 
-	local var_191_0 = arg_191_0[arg_191_2]
-	local var_191_1 = arg_191_1[var_191_0]
+	local var_192_0 = arg_192_0[arg_192_2]
+	local var_192_1 = arg_192_1[var_192_0]
 
-	arg_191_4 = arg_191_4 == nil and "" or arg_191_4
+	arg_192_4 = arg_192_4 == nil and "" or arg_192_4
 
-	if var_191_1 then
-		if var_191_1.this then
-			return wordLegalMatch(arg_191_0, var_191_1, arg_191_2 + 1, true, arg_191_4 .. var_191_0)
+	if var_192_1 then
+		if var_192_1.this then
+			return wordLegalMatch(arg_192_0, var_192_1, arg_192_2 + 1, true, arg_192_4 .. var_192_0)
 		else
-			return wordLegalMatch(arg_191_0, var_191_1, arg_191_2 + 1, false, arg_191_4 .. var_191_0)
+			return wordLegalMatch(arg_192_0, var_192_1, arg_192_2 + 1, false, arg_192_4 .. var_192_0)
 		end
 	else
-		return arg_191_3, arg_191_2, arg_191_4
+		return arg_192_3, arg_192_2, arg_192_4
 	end
 end
 
-local var_0_12 = string.byte("a")
-local var_0_13 = string.byte("z")
-local var_0_14 = string.byte("A")
-local var_0_15 = string.byte("Z")
+local var_0_13 = string.byte("a")
+local var_0_14 = string.byte("z")
+local var_0_15 = string.byte("A")
+local var_0_16 = string.byte("Z")
 
-local function var_0_16(arg_192_0)
-	if not arg_192_0 then
-		return arg_192_0
+local function var_0_17(arg_193_0)
+	if not arg_193_0 then
+		return arg_193_0
 	end
 
-	local var_192_0 = string.byte(arg_192_0)
+	local var_193_0 = string.byte(arg_193_0)
 
-	if var_192_0 > 128 then
+	if var_193_0 > 128 then
 		return
 	end
 
-	if var_192_0 >= var_0_12 and var_192_0 <= var_0_13 then
-		return string.char(var_192_0 - 32)
-	elseif var_192_0 >= var_0_14 and var_192_0 <= var_0_15 then
-		return string.char(var_192_0 + 32)
+	if var_193_0 >= var_0_13 and var_193_0 <= var_0_14 then
+		return string.char(var_193_0 - 32)
+	elseif var_193_0 >= var_0_15 and var_193_0 <= var_0_16 then
+		return string.char(var_193_0 + 32)
 	else
-		return arg_192_0
+		return arg_193_0
 	end
 end
 
-function wordVerMatch(arg_193_0, arg_193_1, arg_193_2, arg_193_3, arg_193_4, arg_193_5, arg_193_6, arg_193_7)
-	if arg_193_3 > #arg_193_0 then
-		return arg_193_5, arg_193_6, arg_193_7
+function wordVerMatch(arg_194_0, arg_194_1, arg_194_2, arg_194_3, arg_194_4, arg_194_5, arg_194_6, arg_194_7)
+	if arg_194_3 > #arg_194_0 then
+		return arg_194_5, arg_194_6, arg_194_7
 	end
 
-	local var_193_0 = arg_193_0[arg_193_3]
-	local var_193_1 = arg_193_1[var_193_0]
+	local var_194_0 = arg_194_0[arg_194_3]
+	local var_194_1 = arg_194_1[var_194_0]
 
-	if var_193_1 then
-		local var_193_2, var_193_3, var_193_4 = wordVerMatch(arg_193_0, var_193_1, arg_193_2, arg_193_3 + 1, arg_193_2.isReplace and arg_193_4 .. arg_193_2.replaceWord or arg_193_4, var_193_1.this or arg_193_5, var_193_1.this and arg_193_3 + 1 or arg_193_6, var_193_1.this and (arg_193_2.isReplace and arg_193_4 .. arg_193_2.replaceWord or arg_193_4) or arg_193_7)
+	if var_194_1 then
+		local var_194_2, var_194_3, var_194_4 = wordVerMatch(arg_194_0, var_194_1, arg_194_2, arg_194_3 + 1, arg_194_2.isReplace and arg_194_4 .. arg_194_2.replaceWord or arg_194_4, var_194_1.this or arg_194_5, var_194_1.this and arg_194_3 + 1 or arg_194_6, var_194_1.this and (arg_194_2.isReplace and arg_194_4 .. arg_194_2.replaceWord or arg_194_4) or arg_194_7)
 
-		if var_193_2 then
-			return var_193_2, var_193_3, var_193_4
+		if var_194_2 then
+			return var_194_2, var_194_3, var_194_4
 		end
 	end
 
-	local var_193_5 = var_0_16(var_193_0)
-	local var_193_6 = arg_193_1[var_193_5]
+	local var_194_5 = var_0_17(var_194_0)
+	local var_194_6 = arg_194_1[var_194_5]
 
-	if var_193_5 ~= var_193_0 and var_193_6 then
-		local var_193_7, var_193_8, var_193_9 = wordVerMatch(arg_193_0, var_193_6, arg_193_2, arg_193_3 + 1, arg_193_2.isReplace and arg_193_4 .. arg_193_2.replaceWord or arg_193_4, var_193_6.this or arg_193_5, var_193_6.this and arg_193_3 + 1 or arg_193_6, var_193_6.this and (arg_193_2.isReplace and arg_193_4 .. arg_193_2.replaceWord or arg_193_4) or arg_193_7)
+	if var_194_5 ~= var_194_0 and var_194_6 then
+		local var_194_7, var_194_8, var_194_9 = wordVerMatch(arg_194_0, var_194_6, arg_194_2, arg_194_3 + 1, arg_194_2.isReplace and arg_194_4 .. arg_194_2.replaceWord or arg_194_4, var_194_6.this or arg_194_5, var_194_6.this and arg_194_3 + 1 or arg_194_6, var_194_6.this and (arg_194_2.isReplace and arg_194_4 .. arg_194_2.replaceWord or arg_194_4) or arg_194_7)
 
-		if var_193_7 then
-			return var_193_7, var_193_8, var_193_9
+		if var_194_7 then
+			return var_194_7, var_194_8, var_194_9
 		end
 	end
 
-	return arg_193_5, arg_193_6, arg_193_7
+	return arg_194_5, arg_194_6, arg_194_7
 end
 
-function wordSplit(arg_194_0)
-	local var_194_0 = {}
+function wordSplit(arg_195_0)
+	local var_195_0 = {}
 
-	for iter_194_0 in arg_194_0.gmatch(arg_194_0, "[\x01-\x7F�-�][�-�]*") do
-		var_194_0[#var_194_0 + 1] = iter_194_0
+	for iter_195_0 in arg_195_0.gmatch(arg_195_0, "[\x01-\x7F�-�][�-�]*") do
+		var_195_0[#var_195_0 + 1] = iter_195_0
 	end
 
-	return var_194_0
+	return var_195_0
 end
 
-function contentWrap(arg_195_0, arg_195_1, arg_195_2)
-	local var_195_0 = LuaHelper.WrapContent(arg_195_0, arg_195_1, arg_195_2)
+function contentWrap(arg_196_0, arg_196_1, arg_196_2)
+	local var_196_0 = LuaHelper.WrapContent(arg_196_0, arg_196_1, arg_196_2)
 
-	return #var_195_0 ~= #arg_195_0, var_195_0
+	return #var_196_0 ~= #arg_196_0, var_196_0
 end
 
-function cancelRich(arg_196_0)
-	local var_196_0
-
-	for iter_196_0 = 1, 20 do
-		local var_196_1
-
-		arg_196_0, var_196_1 = string.gsub(arg_196_0, "<([^>]*)>", "%1")
-
-		if var_196_1 <= 0 then
-			break
-		end
-	end
-
-	return arg_196_0
-end
-
-function cancelColorRich(arg_197_0)
+function cancelRich(arg_197_0)
 	local var_197_0
 
 	for iter_197_0 = 1, 20 do
 		local var_197_1
 
-		arg_197_0, var_197_1 = string.gsub(arg_197_0, "<color=#[a-zA-Z0-9]+>(.-)</color>", "%1")
+		arg_197_0, var_197_1 = string.gsub(arg_197_0, "<([^>]*)>", "%1")
 
 		if var_197_1 <= 0 then
 			break
@@ -2833,241 +2850,257 @@ function cancelColorRich(arg_197_0)
 	return arg_197_0
 end
 
-function getSkillConfig(arg_198_0)
-	local var_198_0 = pg.buffCfg["buff_" .. arg_198_0]
+function cancelColorRich(arg_198_0)
+	local var_198_0
 
-	if not var_198_0 then
+	for iter_198_0 = 1, 20 do
+		local var_198_1
+
+		arg_198_0, var_198_1 = string.gsub(arg_198_0, "<color=#[a-zA-Z0-9]+>(.-)</color>", "%1")
+
+		if var_198_1 <= 0 then
+			break
+		end
+	end
+
+	return arg_198_0
+end
+
+function getSkillConfig(arg_199_0)
+	local var_199_0 = pg.buffCfg["buff_" .. arg_199_0]
+
+	if not var_199_0 then
 		return
 	end
 
-	local var_198_1 = Clone(var_198_0)
+	local var_199_1 = Clone(var_199_0)
 
-	var_198_1.name = getSkillName(arg_198_0)
-	var_198_1.desc = HXSet.hxLan(var_198_1.desc)
-	var_198_1.desc_get = HXSet.hxLan(var_198_1.desc_get)
+	var_199_1.name = getSkillName(arg_199_0)
+	var_199_1.desc = HXSet.hxLan(var_199_1.desc)
+	var_199_1.desc_get = HXSet.hxLan(var_199_1.desc_get)
 
-	_.each(var_198_1, function(arg_199_0)
-		arg_199_0.desc = HXSet.hxLan(arg_199_0.desc)
+	_.each(var_199_1, function(arg_200_0)
+		arg_200_0.desc = HXSet.hxLan(arg_200_0.desc)
 	end)
 
-	return var_198_1
+	return var_199_1
 end
 
-function getSkillName(arg_200_0)
-	local var_200_0 = pg.skill_data_template[arg_200_0] or pg.skill_data_display[arg_200_0]
+function getSkillName(arg_201_0)
+	local var_201_0 = pg.skill_data_template[arg_201_0] or pg.skill_data_display[arg_201_0]
 
-	if var_200_0 then
-		return HXSet.hxLan(var_200_0.name)
+	if var_201_0 then
+		return HXSet.hxLan(var_201_0.name)
 	else
 		return ""
 	end
 end
 
-function getSkillDescGet(arg_201_0, arg_201_1)
-	local var_201_0 = arg_201_1 and pg.skill_world_display[arg_201_0] and setmetatable({}, {
-		__index = function(arg_202_0, arg_202_1)
-			return pg.skill_world_display[arg_201_0][arg_202_1] or pg.skill_data_template[arg_201_0][arg_202_1]
+function getSkillDescGet(arg_202_0, arg_202_1)
+	local var_202_0 = arg_202_1 and pg.skill_world_display[arg_202_0] and setmetatable({}, {
+		__index = function(arg_203_0, arg_203_1)
+			return pg.skill_world_display[arg_202_0][arg_203_1] or pg.skill_data_template[arg_202_0][arg_203_1]
 		end
-	}) or pg.skill_data_template[arg_201_0]
+	}) or pg.skill_data_template[arg_202_0]
 
-	if not var_201_0 then
+	if not var_202_0 then
 		return ""
 	end
 
-	local var_201_1 = var_201_0.desc_get ~= "" and var_201_0.desc_get or var_201_0.desc
+	local var_202_1 = var_202_0.desc_get ~= "" and var_202_0.desc_get or var_202_0.desc
 
-	for iter_201_0, iter_201_1 in pairs(var_201_0.desc_get_add) do
-		local var_201_2 = setColorStr(iter_201_1[1], COLOR_GREEN)
+	for iter_202_0, iter_202_1 in pairs(var_202_0.desc_get_add) do
+		local var_202_2 = setColorStr(iter_202_1[1], COLOR_GREEN)
 
-		if iter_201_1[2] then
-			var_201_2 = var_201_2 .. specialGSub(i18n("word_skill_desc_get"), "$1", setColorStr(iter_201_1[2], COLOR_GREEN))
+		if iter_202_1[2] then
+			var_202_2 = var_202_2 .. specialGSub(i18n("word_skill_desc_get"), "$1", setColorStr(iter_202_1[2], COLOR_GREEN))
 		end
 
-		var_201_1 = specialGSub(var_201_1, "$" .. iter_201_0, var_201_2)
+		var_202_1 = specialGSub(var_202_1, "$" .. iter_202_0, var_202_2)
 	end
 
-	return HXSet.hxLan(var_201_1)
+	return HXSet.hxLan(var_202_1)
 end
 
-function getSkillDescLearn(arg_203_0, arg_203_1, arg_203_2)
-	local var_203_0 = arg_203_2 and pg.skill_world_display[arg_203_0] and setmetatable({}, {
-		__index = function(arg_204_0, arg_204_1)
-			return pg.skill_world_display[arg_203_0][arg_204_1] or pg.skill_data_template[arg_203_0][arg_204_1]
+function getSkillDescLearn(arg_204_0, arg_204_1, arg_204_2)
+	local var_204_0 = arg_204_2 and pg.skill_world_display[arg_204_0] and setmetatable({}, {
+		__index = function(arg_205_0, arg_205_1)
+			return pg.skill_world_display[arg_204_0][arg_205_1] or pg.skill_data_template[arg_204_0][arg_205_1]
 		end
-	}) or pg.skill_data_template[arg_203_0]
+	}) or pg.skill_data_template[arg_204_0]
 
-	if not var_203_0 then
+	if not var_204_0 then
 		return ""
 	end
 
-	local var_203_1 = var_203_0.desc
+	local var_204_1 = var_204_0.desc
 
-	if not var_203_0.desc_add then
-		return HXSet.hxLan(var_203_1)
+	if not var_204_0.desc_add then
+		return HXSet.hxLan(var_204_1)
 	end
 
-	for iter_203_0, iter_203_1 in pairs(var_203_0.desc_add) do
-		local var_203_2 = iter_203_1[arg_203_1][1]
+	for iter_204_0, iter_204_1 in pairs(var_204_0.desc_add) do
+		local var_204_2 = iter_204_1[arg_204_1][1]
 
-		if iter_203_1[arg_203_1][2] then
-			var_203_2 = var_203_2 .. specialGSub(i18n("word_skill_desc_learn"), "$1", iter_203_1[arg_203_1][2])
+		if iter_204_1[arg_204_1][2] then
+			var_204_2 = var_204_2 .. specialGSub(i18n("word_skill_desc_learn"), "$1", iter_204_1[arg_204_1][2])
 		end
 
-		var_203_1 = specialGSub(var_203_1, "$" .. iter_203_0, setColorStr(var_203_2, COLOR_YELLOW))
+		var_204_1 = specialGSub(var_204_1, "$" .. iter_204_0, setColorStr(var_204_2, COLOR_YELLOW))
 	end
 
-	return HXSet.hxLan(var_203_1)
+	return HXSet.hxLan(var_204_1)
 end
 
-function getSkillDesc(arg_205_0, arg_205_1, arg_205_2)
-	local var_205_0 = arg_205_2 and pg.skill_world_display[arg_205_0] and setmetatable({}, {
-		__index = function(arg_206_0, arg_206_1)
-			return pg.skill_world_display[arg_205_0][arg_206_1] or pg.skill_data_template[arg_205_0][arg_206_1]
+function getSkillDesc(arg_206_0, arg_206_1, arg_206_2)
+	local var_206_0 = arg_206_2 and pg.skill_world_display[arg_206_0] and setmetatable({}, {
+		__index = function(arg_207_0, arg_207_1)
+			return pg.skill_world_display[arg_206_0][arg_207_1] or pg.skill_data_template[arg_206_0][arg_207_1]
 		end
-	}) or pg.skill_data_template[arg_205_0]
+	}) or pg.skill_data_template[arg_206_0]
 
-	if not var_205_0 then
+	if not var_206_0 then
 		return ""
 	end
 
-	local var_205_1 = var_205_0.desc
+	local var_206_1 = var_206_0.desc
 
-	if not var_205_0.desc_add then
-		return HXSet.hxLan(var_205_1)
+	if not var_206_0.desc_add then
+		return HXSet.hxLan(var_206_1)
 	end
 
-	for iter_205_0, iter_205_1 in pairs(var_205_0.desc_add) do
-		local var_205_2 = setColorStr(iter_205_1[arg_205_1][1], COLOR_GREEN)
+	for iter_206_0, iter_206_1 in pairs(var_206_0.desc_add) do
+		local var_206_2 = setColorStr(iter_206_1[arg_206_1][1], COLOR_GREEN)
 
-		var_205_1 = specialGSub(var_205_1, "$" .. iter_205_0, var_205_2)
+		var_206_1 = specialGSub(var_206_1, "$" .. iter_206_0, var_206_2)
 	end
 
-	return HXSet.hxLan(var_205_1)
+	return HXSet.hxLan(var_206_1)
 end
 
-function specialGSub(arg_207_0, arg_207_1, arg_207_2)
-	arg_207_0 = string.gsub(arg_207_0, "<color=#", "<color=NNN")
-	arg_207_0 = string.gsub(arg_207_0, "#", "")
-	arg_207_2 = string.gsub(arg_207_2, "%%", "%%%%")
-	arg_207_0 = string.gsub(arg_207_0, arg_207_1, arg_207_2)
-	arg_207_0 = string.gsub(arg_207_0, "<color=NNN", "<color=#")
+function specialGSub(arg_208_0, arg_208_1, arg_208_2)
+	arg_208_0 = string.gsub(arg_208_0, "<color=#", "<color=NNN")
+	arg_208_0 = string.gsub(arg_208_0, "#", "")
+	arg_208_2 = string.gsub(arg_208_2, "%%", "%%%%")
+	arg_208_0 = string.gsub(arg_208_0, arg_208_1, arg_208_2)
+	arg_208_0 = string.gsub(arg_208_0, "<color=NNN", "<color=#")
 
-	return arg_207_0
+	return arg_208_0
 end
 
-function topAnimation(arg_208_0, arg_208_1, arg_208_2, arg_208_3, arg_208_4, arg_208_5)
-	local var_208_0 = {}
+function topAnimation(arg_209_0, arg_209_1, arg_209_2, arg_209_3, arg_209_4, arg_209_5)
+	local var_209_0 = {}
 
-	arg_208_4 = arg_208_4 or 0.27
+	arg_209_4 = arg_209_4 or 0.27
 
-	local var_208_1 = 0.05
+	local var_209_1 = 0.05
 
-	if arg_208_0 then
-		local var_208_2 = arg_208_0.transform.localPosition.x
+	if arg_209_0 then
+		local var_209_2 = arg_209_0.transform.localPosition.x
 
-		setAnchoredPosition(arg_208_0, {
-			x = var_208_2 - 500
+		setAnchoredPosition(arg_209_0, {
+			x = var_209_2 - 500
 		})
-		shiftPanel(arg_208_0, var_208_2, nil, 0.05, arg_208_4, true, true)
-		setActive(arg_208_0, true)
+		shiftPanel(arg_209_0, var_209_2, nil, 0.05, arg_209_4, true, true)
+		setActive(arg_209_0, true)
 	end
 
-	setActive(arg_208_1, false)
-	setActive(arg_208_2, false)
-	setActive(arg_208_3, false)
+	setActive(arg_209_1, false)
+	setActive(arg_209_2, false)
+	setActive(arg_209_3, false)
 
-	for iter_208_0 = 1, 3 do
-		table.insert(var_208_0, LeanTween.delayedCall(arg_208_4 + 0.13 + var_208_1 * iter_208_0, System.Action(function()
-			if arg_208_1 then
-				setActive(arg_208_1, not arg_208_1.gameObject.activeSelf)
+	for iter_209_0 = 1, 3 do
+		table.insert(var_209_0, LeanTween.delayedCall(arg_209_4 + 0.13 + var_209_1 * iter_209_0, System.Action(function()
+			if arg_209_1 then
+				setActive(arg_209_1, not arg_209_1.gameObject.activeSelf)
 			end
 		end)).uniqueId)
-		table.insert(var_208_0, LeanTween.delayedCall(arg_208_4 + 0.02 + var_208_1 * iter_208_0, System.Action(function()
-			if arg_208_2 then
-				setActive(arg_208_2, not go(arg_208_2).activeSelf)
+		table.insert(var_209_0, LeanTween.delayedCall(arg_209_4 + 0.02 + var_209_1 * iter_209_0, System.Action(function()
+			if arg_209_2 then
+				setActive(arg_209_2, not go(arg_209_2).activeSelf)
 			end
 
-			if arg_208_2 then
-				setActive(arg_208_3, not go(arg_208_3).activeSelf)
+			if arg_209_2 then
+				setActive(arg_209_3, not go(arg_209_3).activeSelf)
 			end
-		end)).uniqueId)
-	end
-
-	if arg_208_5 then
-		table.insert(var_208_0, LeanTween.delayedCall(arg_208_4 + 0.13 + var_208_1 * 3 + 0.1, System.Action(function()
-			arg_208_5()
 		end)).uniqueId)
 	end
 
-	return var_208_0
+	if arg_209_5 then
+		table.insert(var_209_0, LeanTween.delayedCall(arg_209_4 + 0.13 + var_209_1 * 3 + 0.1, System.Action(function()
+			arg_209_5()
+		end)).uniqueId)
+	end
+
+	return var_209_0
 end
 
-function cancelTweens(arg_212_0)
-	assert(arg_212_0, "must provide cancel targets, LeanTween.cancelAll is not allow")
+function cancelTweens(arg_213_0)
+	assert(arg_213_0, "must provide cancel targets, LeanTween.cancelAll is not allow")
 
-	for iter_212_0, iter_212_1 in ipairs(arg_212_0) do
-		if iter_212_1 then
-			LeanTween.cancel(iter_212_1)
+	for iter_213_0, iter_213_1 in ipairs(arg_213_0) do
+		if iter_213_1 then
+			LeanTween.cancel(iter_213_1)
 		end
 	end
 end
 
-function getOfflineTimeStamp(arg_213_0)
-	local var_213_0 = pg.TimeMgr.GetInstance():GetServerTime() - arg_213_0
-	local var_213_1 = ""
+function getOfflineTimeStamp(arg_214_0)
+	local var_214_0 = pg.TimeMgr.GetInstance():GetServerTime() - arg_214_0
+	local var_214_1 = ""
 
-	if var_213_0 <= 59 then
-		var_213_1 = i18n("just_now")
-	elseif var_213_0 <= 3599 then
-		var_213_1 = i18n("several_minutes_before", math.floor(var_213_0 / 60))
-	elseif var_213_0 <= 86399 then
-		var_213_1 = i18n("several_hours_before", math.floor(var_213_0 / 3600))
+	if var_214_0 <= 59 then
+		var_214_1 = i18n("just_now")
+	elseif var_214_0 <= 3599 then
+		var_214_1 = i18n("several_minutes_before", math.floor(var_214_0 / 60))
+	elseif var_214_0 <= 86399 then
+		var_214_1 = i18n("several_hours_before", math.floor(var_214_0 / 3600))
 	else
-		var_213_1 = i18n("several_days_before", math.floor(var_213_0 / 86400))
+		var_214_1 = i18n("several_days_before", math.floor(var_214_0 / 86400))
 	end
 
-	return var_213_1
+	return var_214_1
 end
 
 PaintCameraAdjustOn = false
 
-function cameraPaintViewAdjust(arg_214_0)
-	if PaintCameraAdjustOn ~= arg_214_0 then
-		local var_214_0 = GameObject.Find("UICamera/Canvas"):GetComponent(typeof(CanvasScaler))
+function cameraPaintViewAdjust(arg_215_0)
+	if PaintCameraAdjustOn ~= arg_215_0 then
+		local var_215_0 = GameObject.Find("UICamera/Canvas"):GetComponent(typeof(CanvasScaler))
 
-		if arg_214_0 then
-			var_214_0.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight
-			var_214_0.matchWidthOrHeight = 1
+		if arg_215_0 then
+			var_215_0.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight
+			var_215_0.matchWidthOrHeight = 1
 		else
-			var_214_0.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand
+			var_215_0.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand
 		end
 
-		pg.CameraFixMgr.GetInstance():BlockCameraRatioControll(arg_214_0)
+		pg.CameraFixMgr.GetInstance():BlockCameraRatioControll(arg_215_0)
 
-		PaintCameraAdjustOn = arg_214_0
+		PaintCameraAdjustOn = arg_215_0
 	end
 end
 
-function ManhattonDist(arg_215_0, arg_215_1)
-	return math.abs(arg_215_0.row - arg_215_1.row) + math.abs(arg_215_0.column - arg_215_1.column)
+function ManhattonDist(arg_216_0, arg_216_1)
+	return math.abs(arg_216_0.row - arg_216_1.row) + math.abs(arg_216_0.column - arg_216_1.column)
 end
 
-function checkFirstHelpShow(arg_216_0)
-	local var_216_0 = getProxy(SettingsProxy)
+function checkFirstHelpShow(arg_217_0)
+	local var_217_0 = getProxy(SettingsProxy)
 
-	if not var_216_0:checkReadHelp(arg_216_0) then
+	if not var_217_0:checkReadHelp(arg_217_0) then
 		pg.MsgboxMgr.GetInstance():ShowMsgBox({
 			type = MSGBOX_TYPE_HELP,
-			helps = pg.gametip[arg_216_0].tip
+			helps = pg.gametip[arg_217_0].tip
 		})
-		var_216_0:recordReadHelp(arg_216_0)
+		var_217_0:recordReadHelp(arg_217_0)
 	end
 end
 
 preOrientation = nil
 preNotchFitterEnabled = false
 
-function openPortrait(arg_217_0)
+function openPortrait(arg_218_0)
 	preOrientation = Input.deviceOrientation:ToString()
 
 	originalPrint("Begining Orientation:" .. preOrientation)
@@ -3078,7 +3111,7 @@ function openPortrait(arg_217_0)
 	cameraPaintViewAdjust(true)
 end
 
-function closePortrait(arg_218_0)
+function closePortrait(arg_219_0)
 	Screen.autorotateToPortrait = false
 	Screen.autorotateToPortraitUpsideDown = false
 
@@ -3086,66 +3119,66 @@ function closePortrait(arg_218_0)
 
 	Screen.orientation = ScreenOrientation.LandscapeLeft
 
-	local var_218_0 = Timer.New(function()
+	local var_219_0 = Timer.New(function()
 		Screen.orientation = ScreenOrientation.AutoRotation
 	end, 0.2, 1):Start()
 
 	cameraPaintViewAdjust(false)
 end
 
-function comma_value(arg_220_0)
-	local var_220_0 = arg_220_0
-	local var_220_1 = 0
+function comma_value(arg_221_0)
+	local var_221_0 = arg_221_0
+	local var_221_1 = 0
 
 	repeat
-		local var_220_2
+		local var_221_2
 
-		var_220_0, var_220_2 = string.gsub(var_220_0, "^(-?%d+)(%d%d%d)", "%1,%2")
-	until var_220_2 == 0
+		var_221_0, var_221_2 = string.gsub(var_221_0, "^(-?%d+)(%d%d%d)", "%1,%2")
+	until var_221_2 == 0
 
-	return var_220_0
+	return var_221_0
 end
 
-local var_0_17 = 0.2
+local var_0_18 = 0.2
 
-function SwitchPanel(arg_221_0, arg_221_1, arg_221_2, arg_221_3, arg_221_4, arg_221_5)
-	arg_221_3 = defaultValue(arg_221_3, var_0_17)
+function SwitchPanel(arg_222_0, arg_222_1, arg_222_2, arg_222_3, arg_222_4, arg_222_5)
+	arg_222_3 = defaultValue(arg_222_3, var_0_18)
 
-	if arg_221_5 then
-		LeanTween.cancel(go(arg_221_0))
+	if arg_222_5 then
+		LeanTween.cancel(go(arg_222_0))
 	end
 
-	local var_221_0 = Vector3.New(tf(arg_221_0).localPosition.x, tf(arg_221_0).localPosition.y, tf(arg_221_0).localPosition.z)
+	local var_222_0 = Vector3.New(tf(arg_222_0).localPosition.x, tf(arg_222_0).localPosition.y, tf(arg_222_0).localPosition.z)
 
-	if arg_221_1 then
-		var_221_0.x = arg_221_1
+	if arg_222_1 then
+		var_222_0.x = arg_222_1
 	end
 
-	if arg_221_2 then
-		var_221_0.y = arg_221_2
+	if arg_222_2 then
+		var_222_0.y = arg_222_2
 	end
 
-	local var_221_1 = LeanTween.move(rtf(arg_221_0), var_221_0, arg_221_3):setEase(LeanTweenType.easeInOutSine)
+	local var_222_1 = LeanTween.move(rtf(arg_222_0), var_222_0, arg_222_3):setEase(LeanTweenType.easeInOutSine)
 
-	if arg_221_4 then
-		var_221_1:setDelay(arg_221_4)
+	if arg_222_4 then
+		var_222_1:setDelay(arg_222_4)
 	end
 
-	return var_221_1
+	return var_222_1
 end
 
-function updateActivityTaskStatus(arg_222_0)
-	if IslandTaskActhelper.IsIslandTaskAct(arg_222_0) then
+function updateActivityTaskStatus(arg_223_0)
+	if IslandTaskActhelper.IsIslandTaskAct(arg_223_0) then
 		return
 	end
 
-	local var_222_0 = arg_222_0:getConfig("config_id")
-	local var_222_1, var_222_2 = getActivityTask(arg_222_0, true)
+	local var_223_0 = arg_223_0:getConfig("config_id")
+	local var_223_1, var_223_2 = getActivityTask(arg_223_0, true)
 
-	if not var_222_2 then
+	if not var_223_2 then
 		pg.m02:sendNotification(GAME.ACTIVITY_OPERATION, {
 			cmd = 1,
-			activity_id = arg_222_0.id
+			activity_id = arg_223_0.id
 		})
 
 		return true
@@ -3154,90 +3187,69 @@ function updateActivityTaskStatus(arg_222_0)
 	return false
 end
 
-function updateCrusingActivityTask(arg_223_0)
-	local var_223_0 = getProxy(TaskProxy)
-	local var_223_1 = arg_223_0:getNDay()
-	local var_223_2 = pg.TimeMgr.GetInstance():GetServerOverWeek(arg_223_0:getStartTime())
+function updateCrusingActivityTask(arg_224_0)
+	local var_224_0 = getProxy(TaskProxy)
+	local var_224_1 = arg_224_0:getNDay()
+	local var_224_2 = pg.TimeMgr.GetInstance():GetServerOverWeek(arg_224_0:getStartTime())
 
-	for iter_223_0, iter_223_1 in ipairs(arg_223_0:getConfig("config_data")) do
-		local var_223_3 = pg.battlepass_task_group[iter_223_1]
+	for iter_224_0, iter_224_1 in ipairs(arg_224_0:getConfig("config_data")) do
+		local var_224_3 = pg.battlepass_task_group[iter_224_1]
 
-		if var_223_3 and var_223_2 >= var_223_3.group_mask then
-			if underscore.any(underscore.flatten(var_223_3.task_group), function(arg_224_0)
-				return var_223_0:getTaskVO(arg_224_0) == nil
+		if var_224_3 and var_224_2 >= var_224_3.group_mask then
+			if underscore.any(underscore.flatten(var_224_3.task_group), function(arg_225_0)
+				return var_224_0:getTaskVO(arg_225_0) == nil
 			end) then
 				pg.m02:sendNotification(GAME.CRUSING_CMD, {
 					cmd = 1,
-					activity_id = arg_223_0.id
+					activity_id = arg_224_0.id
 				})
 
 				return true
 			end
-		elseif not var_223_3 then
-			warning("battlepass_task_group表中不存在 id = " .. iter_223_1)
+		elseif not var_224_3 then
+			warning("battlepass_task_group表中不存在 id = " .. iter_224_1)
 		end
 	end
 
 	return false
 end
 
-function updateCrusingHei5ActivityTask(arg_225_0)
-	local var_225_0 = getProxy(TaskProxy)
-	local var_225_1 = arg_225_0:getNDay()
-	local var_225_2 = pg.TimeMgr.GetInstance():GetServerOverWeek(arg_225_0:getStartTime())
+function updateCrusingHei5ActivityTask(arg_226_0)
+	local var_226_0 = getProxy(TaskProxy)
+	local var_226_1 = arg_226_0:getNDay()
+	local var_226_2 = pg.TimeMgr.GetInstance():GetServerOverWeek(arg_226_0:getStartTime())
 
-	for iter_225_0, iter_225_1 in ipairs(arg_225_0:getConfig("config_data")) do
-		local var_225_3 = pg.black_friday_battlepass_task_group[iter_225_1]
+	for iter_226_0, iter_226_1 in ipairs(arg_226_0:getConfig("config_data")) do
+		local var_226_3 = pg.black_friday_battlepass_task_group[iter_226_1]
 
-		if var_225_3 and var_225_2 >= var_225_3.group_mask then
-			if underscore.any(underscore.flatten(var_225_3.task_group), function(arg_226_0)
-				return var_225_0:getTaskVO(arg_226_0) == nil
+		if var_226_3 and var_226_2 >= var_226_3.group_mask then
+			if underscore.any(underscore.flatten(var_226_3.task_group), function(arg_227_0)
+				return var_226_0:getTaskVO(arg_227_0) == nil
 			end) then
 				pg.m02:sendNotification(GAME.CRUSING_CMD_HEI5, {
 					cmd = 1,
-					activity_id = arg_225_0.id
+					activity_id = arg_226_0.id
 				})
 
 				return true
 			end
-		elseif not var_225_3 then
-			warning("black_friday_battlepass_task_group表中不存在 id = " .. iter_225_1)
+		elseif not var_226_3 then
+			warning("black_friday_battlepass_task_group表中不存在 id = " .. iter_226_1)
 		end
 	end
 
 	return false
 end
 
-function setShipCardFrame(arg_227_0, arg_227_1, arg_227_2)
-	arg_227_0.localScale = Vector3.one
-	arg_227_0.anchorMin = Vector2.zero
-	arg_227_0.anchorMax = Vector2.one
-
-	local var_227_0 = arg_227_2 or arg_227_1
-
-	GetImageSpriteFromAtlasAsync("shipframe", var_227_0, arg_227_0)
-
-	local var_227_1 = pg.frame_resource[var_227_0]
-
-	if var_227_1 then
-		local var_227_2 = var_227_1.param
-
-		arg_227_0.offsetMin = Vector2(var_227_2[1], var_227_2[2])
-		arg_227_0.offsetMax = Vector2(var_227_2[3], var_227_2[4])
-	else
-		arg_227_0.offsetMin = Vector2.zero
-		arg_227_0.offsetMax = Vector2.zero
-	end
-end
-
-function setRectShipCardFrame(arg_228_0, arg_228_1, arg_228_2)
+function setShipCardFrame(arg_228_0, arg_228_1, arg_228_2)
 	arg_228_0.localScale = Vector3.one
 	arg_228_0.anchorMin = Vector2.zero
 	arg_228_0.anchorMax = Vector2.one
 
-	setImageSprite(arg_228_0, GetSpriteFromAtlas("shipframeb", "b" .. (arg_228_2 or arg_228_1)))
+	local var_228_0 = arg_228_2 or arg_228_1
 
-	local var_228_0 = "b" .. (arg_228_2 or arg_228_1)
+	GetImageSpriteFromAtlasAsync("shipframe", var_228_0, arg_228_0)
+
 	local var_228_1 = pg.frame_resource[var_228_0]
 
 	if var_228_1 then
@@ -3251,308 +3263,329 @@ function setRectShipCardFrame(arg_228_0, arg_228_1, arg_228_2)
 	end
 end
 
-function setFrameEffect(arg_229_0, arg_229_1)
-	if arg_229_1 then
-		local var_229_0 = arg_229_1 .. "(Clone)"
-		local var_229_1 = false
+function setRectShipCardFrame(arg_229_0, arg_229_1, arg_229_2)
+	arg_229_0.localScale = Vector3.one
+	arg_229_0.anchorMin = Vector2.zero
+	arg_229_0.anchorMax = Vector2.one
 
-		eachChild(arg_229_0, function(arg_230_0)
-			setActive(arg_230_0, arg_230_0.name == var_229_0)
+	setImageSprite(arg_229_0, GetSpriteFromAtlas("shipframeb", "b" .. (arg_229_2 or arg_229_1)))
 
-			var_229_1 = var_229_1 or arg_230_0.name == var_229_0
+	local var_229_0 = "b" .. (arg_229_2 or arg_229_1)
+	local var_229_1 = pg.frame_resource[var_229_0]
+
+	if var_229_1 then
+		local var_229_2 = var_229_1.param
+
+		arg_229_0.offsetMin = Vector2(var_229_2[1], var_229_2[2])
+		arg_229_0.offsetMax = Vector2(var_229_2[3], var_229_2[4])
+	else
+		arg_229_0.offsetMin = Vector2.zero
+		arg_229_0.offsetMax = Vector2.zero
+	end
+end
+
+function setFrameEffect(arg_230_0, arg_230_1)
+	if arg_230_1 then
+		local var_230_0 = arg_230_1 .. "(Clone)"
+		local var_230_1 = false
+
+		eachChild(arg_230_0, function(arg_231_0)
+			setActive(arg_231_0, arg_231_0.name == var_230_0)
+
+			var_230_1 = var_230_1 or arg_231_0.name == var_230_0
 		end)
 
-		if not var_229_1 then
-			LoadAndInstantiateAsync("effect", arg_229_1, function(arg_231_0)
-				if IsNil(arg_229_0) or findTF(arg_229_0, var_229_0) then
-					Object.Destroy(arg_231_0)
+		if not var_230_1 then
+			LoadAndInstantiateAsync("effect", arg_230_1, function(arg_232_0)
+				if IsNil(arg_230_0) or findTF(arg_230_0, var_230_0) then
+					Object.Destroy(arg_232_0)
 				else
-					setParent(arg_231_0, arg_229_0)
-					setActive(arg_231_0, true)
+					setParent(arg_232_0, arg_230_0)
+					setActive(arg_232_0, true)
 				end
 			end)
 		end
 	end
 
-	setActive(arg_229_0, arg_229_1)
+	setActive(arg_230_0, arg_230_1)
 end
 
-function setProposeMarkIcon(arg_232_0, arg_232_1)
-	local var_232_0 = arg_232_0:Find("proposeShipCard(Clone)")
-	local var_232_1 = arg_232_1.propose and not arg_232_1:ShowPropose()
+function setProposeMarkIcon(arg_233_0, arg_233_1)
+	local var_233_0 = arg_233_0:Find("proposeShipCard(Clone)")
+	local var_233_1 = arg_233_1.propose and not arg_233_1:ShowPropose()
 
-	if var_232_0 then
-		setActive(var_232_0, var_232_1)
-	elseif var_232_1 then
-		pg.PoolMgr.GetInstance():GetUI("proposeShipCard", true, function(arg_233_0)
-			if IsNil(arg_232_0) or arg_232_0:Find("proposeShipCard(Clone)") then
-				pg.PoolMgr.GetInstance():ReturnUI("proposeShipCard", arg_233_0)
+	if var_233_0 then
+		setActive(var_233_0, var_233_1)
+	elseif var_233_1 then
+		pg.PoolMgr.GetInstance():GetUI("proposeShipCard", true, function(arg_234_0)
+			if IsNil(arg_233_0) or arg_233_0:Find("proposeShipCard(Clone)") then
+				pg.PoolMgr.GetInstance():ReturnUI("proposeShipCard", arg_234_0)
 			else
-				setParent(arg_233_0, arg_232_0, false)
+				setParent(arg_234_0, arg_233_0, false)
 			end
 		end)
 	end
 end
 
-function flushShipCard(arg_234_0, arg_234_1)
-	local var_234_0 = arg_234_1:rarity2bgPrint()
-	local var_234_1 = findTF(arg_234_0, "content/bg")
+function flushShipCard(arg_235_0, arg_235_1)
+	local var_235_0 = arg_235_1:rarity2bgPrint()
+	local var_235_1 = findTF(arg_235_0, "content/bg")
 
-	GetImageSpriteFromAtlasAsync("bg/star_level_card_" .. var_234_0, "", var_234_1)
+	GetImageSpriteFromAtlasAsync("bg/star_level_card_" .. var_235_0, "", var_235_1)
 
-	local var_234_2 = findTF(arg_234_0, "content/ship_icon")
-	local var_234_3 = arg_234_1 and {
-		"shipYardIcon/" .. arg_234_1:getPainting(),
-		arg_234_1:getPainting()
+	local var_235_2 = findTF(arg_235_0, "content/ship_icon")
+	local var_235_3 = arg_235_1 and {
+		"shipYardIcon/" .. arg_235_1:getPainting(),
+		arg_235_1:getPainting()
 	} or {
 		"shipYardIcon/unknown",
 		""
 	}
 
-	GetImageSpriteFromAtlasAsync(var_234_3[1], var_234_3[2], var_234_2)
+	GetImageSpriteFromAtlasAsync(var_235_3[1], var_235_3[2], var_235_2)
 
-	local var_234_4 = arg_234_1:getShipType()
-	local var_234_5 = findTF(arg_234_0, "content/info/top/type")
+	local var_235_4 = arg_235_1:getShipType()
+	local var_235_5 = findTF(arg_235_0, "content/info/top/type")
 
-	GetImageSpriteFromAtlasAsync("shiptype", shipType2print(var_234_4), var_234_5)
-	setText(findTF(arg_234_0, "content/dockyard/lv/Text"), defaultValue(arg_234_1.level, 1))
+	GetImageSpriteFromAtlasAsync("shiptype", shipType2print(var_235_4), var_235_5)
+	setText(findTF(arg_235_0, "content/dockyard/lv/Text"), defaultValue(arg_235_1.level, 1))
 
-	local var_234_6 = arg_234_1:getStar()
-	local var_234_7 = arg_234_1:getMaxStar()
-	local var_234_8 = findTF(arg_234_0, "content/front/stars")
+	local var_235_6 = arg_235_1:getStar()
+	local var_235_7 = arg_235_1:getMaxStar()
+	local var_235_8 = findTF(arg_235_0, "content/front/stars")
 
-	setActive(var_234_8, true)
+	setActive(var_235_8, true)
 
-	local var_234_9 = findTF(var_234_8, "star_tpl")
-	local var_234_10 = var_234_8.childCount
+	local var_235_9 = findTF(var_235_8, "star_tpl")
+	local var_235_10 = var_235_8.childCount
 
-	for iter_234_0 = 1, Ship.CONFIG_MAX_STAR do
-		local var_234_11 = var_234_10 < iter_234_0 and cloneTplTo(var_234_9, var_234_8) or var_234_8:GetChild(iter_234_0 - 1)
+	for iter_235_0 = 1, Ship.CONFIG_MAX_STAR do
+		local var_235_11 = var_235_10 < iter_235_0 and cloneTplTo(var_235_9, var_235_8) or var_235_8:GetChild(iter_235_0 - 1)
 
-		setActive(var_234_11, iter_234_0 <= var_234_7)
-		triggerToggle(var_234_11, iter_234_0 <= var_234_6)
+		setActive(var_235_11, iter_235_0 <= var_235_7)
+		triggerToggle(var_235_11, iter_235_0 <= var_235_6)
 	end
 
-	local var_234_12 = findTF(arg_234_0, "content/front/frame")
-	local var_234_13, var_234_14 = arg_234_1:GetFrameAndEffect()
+	local var_235_12 = findTF(arg_235_0, "content/front/frame")
+	local var_235_13, var_235_14 = arg_235_1:GetFrameAndEffect()
 
-	setShipCardFrame(var_234_12, var_234_0, var_234_13)
-	setFrameEffect(findTF(arg_234_0, "content/front/bg_other"), var_234_14)
-	setProposeMarkIcon(arg_234_0:Find("content/dockyard/propose"), arg_234_1)
+	setShipCardFrame(var_235_12, var_235_0, var_235_13)
+	setFrameEffect(findTF(arg_235_0, "content/front/bg_other"), var_235_14)
+	setProposeMarkIcon(arg_235_0:Find("content/dockyard/propose"), arg_235_1)
 end
 
-function TweenItemAlphaAndWhite(arg_235_0)
-	LeanTween.cancel(arg_235_0)
-
-	local var_235_0 = GetOrAddComponent(arg_235_0, "CanvasGroup")
-
-	var_235_0.alpha = 0
-
-	LeanTween.alphaCanvas(var_235_0, 1, 0.2):setUseEstimatedTime(true)
-
-	local var_235_1 = findTF(arg_235_0.transform, "white_mask")
-
-	if var_235_1 then
-		setActive(var_235_1, false)
-	end
-end
-
-function ClearTweenItemAlphaAndWhite(arg_236_0)
+function TweenItemAlphaAndWhite(arg_236_0)
 	LeanTween.cancel(arg_236_0)
 
-	GetOrAddComponent(arg_236_0, "CanvasGroup").alpha = 0
+	local var_236_0 = GetOrAddComponent(arg_236_0, "CanvasGroup")
+
+	var_236_0.alpha = 0
+
+	LeanTween.alphaCanvas(var_236_0, 1, 0.2):setUseEstimatedTime(true)
+
+	local var_236_1 = findTF(arg_236_0.transform, "white_mask")
+
+	if var_236_1 then
+		setActive(var_236_1, false)
+	end
 end
 
-function getGroupOwnSkins(arg_237_0)
-	local var_237_0 = {}
-	local var_237_1 = getProxy(ShipSkinProxy):getSkinList()
-	local var_237_2 = getProxy(CollectionProxy):getShipGroup(arg_237_0)
+function ClearTweenItemAlphaAndWhite(arg_237_0)
+	LeanTween.cancel(arg_237_0)
 
-	if var_237_2 then
-		local var_237_3 = ShipGroup.getSkinList(arg_237_0)
+	GetOrAddComponent(arg_237_0, "CanvasGroup").alpha = 0
+end
 
-		for iter_237_0, iter_237_1 in ipairs(var_237_3) do
-			if iter_237_1.skin_type == ShipSkin.SKIN_TYPE_DEFAULT or table.contains(var_237_1, iter_237_1.id) or iter_237_1.skin_type == ShipSkin.SKIN_TYPE_REMAKE and var_237_2.trans or iter_237_1.skin_type == ShipSkin.SKIN_TYPE_PROPOSE and var_237_2.married == 1 then
-				var_237_0[iter_237_1.id] = true
+function getGroupOwnSkins(arg_238_0)
+	local var_238_0 = {}
+	local var_238_1 = getProxy(ShipSkinProxy):getSkinList()
+	local var_238_2 = getProxy(CollectionProxy):getShipGroup(arg_238_0)
+
+	if var_238_2 then
+		local var_238_3 = ShipGroup.getSkinList(arg_238_0)
+
+		for iter_238_0, iter_238_1 in ipairs(var_238_3) do
+			if iter_238_1.skin_type == ShipSkin.SKIN_TYPE_DEFAULT or table.contains(var_238_1, iter_238_1.id) or iter_238_1.skin_type == ShipSkin.SKIN_TYPE_REMAKE and var_238_2.trans or iter_238_1.skin_type == ShipSkin.SKIN_TYPE_PROPOSE and var_238_2.married == 1 then
+				var_238_0[iter_238_1.id] = true
 			end
 		end
-	end
-
-	return var_237_0
-end
-
-function split(arg_238_0, arg_238_1)
-	local var_238_0 = {}
-
-	if not arg_238_0 then
-		return nil
-	end
-
-	local var_238_1 = #arg_238_0
-	local var_238_2 = 1
-
-	while var_238_2 <= var_238_1 do
-		local var_238_3 = string.find(arg_238_0, arg_238_1, var_238_2)
-
-		if var_238_3 == nil then
-			table.insert(var_238_0, string.sub(arg_238_0, var_238_2, var_238_1))
-
-			break
-		end
-
-		table.insert(var_238_0, string.sub(arg_238_0, var_238_2, var_238_3 - 1))
-
-		if var_238_3 == var_238_1 then
-			table.insert(var_238_0, "")
-
-			break
-		end
-
-		var_238_2 = var_238_3 + 1
 	end
 
 	return var_238_0
 end
 
-function NumberToChinese(arg_239_0, arg_239_1)
-	local var_239_0 = ""
+function split(arg_239_0, arg_239_1)
+	local var_239_0 = {}
+
+	if not arg_239_0 then
+		return nil
+	end
+
 	local var_239_1 = #arg_239_0
+	local var_239_2 = 1
 
-	for iter_239_0 = 1, var_239_1 do
-		local var_239_2 = string.sub(arg_239_0, iter_239_0, iter_239_0)
+	while var_239_2 <= var_239_1 do
+		local var_239_3 = string.find(arg_239_0, arg_239_1, var_239_2)
 
-		if var_239_2 ~= "0" or var_239_2 == "0" and not arg_239_1 then
-			if arg_239_1 then
-				if var_239_1 >= 2 then
-					if iter_239_0 == 1 then
-						if var_239_2 == "1" then
-							var_239_0 = i18n("number_" .. 10)
-						else
-							var_239_0 = i18n("number_" .. var_239_2) .. i18n("number_" .. 10)
-						end
-					else
-						var_239_0 = var_239_0 .. i18n("number_" .. var_239_2)
-					end
-				else
-					var_239_0 = var_239_0 .. i18n("number_" .. var_239_2)
-				end
-			else
-				var_239_0 = var_239_0 .. i18n("number_" .. var_239_2)
-			end
+		if var_239_3 == nil then
+			table.insert(var_239_0, string.sub(arg_239_0, var_239_2, var_239_1))
+
+			break
 		end
+
+		table.insert(var_239_0, string.sub(arg_239_0, var_239_2, var_239_3 - 1))
+
+		if var_239_3 == var_239_1 then
+			table.insert(var_239_0, "")
+
+			break
+		end
+
+		var_239_2 = var_239_3 + 1
 	end
 
 	return var_239_0
 end
 
-function getActivityTask(arg_240_0, arg_240_1)
-	local var_240_0 = getProxy(TaskProxy)
-	local var_240_1 = arg_240_0:getConfig("config_data")
-	local var_240_2 = arg_240_0:getNDay(arg_240_0.data1)
-	local var_240_3
-	local var_240_4
-	local var_240_5
+function NumberToChinese(arg_240_0, arg_240_1)
+	local var_240_0 = ""
+	local var_240_1 = #arg_240_0
 
-	for iter_240_0 = math.max(arg_240_0.data3, 1), math.min(var_240_2, #var_240_1) do
-		local var_240_6 = _.flatten({
-			var_240_1[iter_240_0]
-		})
+	for iter_240_0 = 1, var_240_1 do
+		local var_240_2 = string.sub(arg_240_0, iter_240_0, iter_240_0)
 
-		for iter_240_1, iter_240_2 in ipairs(var_240_6) do
-			local var_240_7 = var_240_0:getTaskById(iter_240_2)
-
-			if var_240_7 then
-				return var_240_7.id, var_240_7
-			end
-
-			if var_240_4 then
-				var_240_5 = var_240_0:getFinishTaskById(iter_240_2)
-
-				if var_240_5 then
-					var_240_4 = var_240_5
-				elseif arg_240_1 then
-					return iter_240_2
+		if var_240_2 ~= "0" or var_240_2 == "0" and not arg_240_1 then
+			if arg_240_1 then
+				if var_240_1 >= 2 then
+					if iter_240_0 == 1 then
+						if var_240_2 == "1" then
+							var_240_0 = i18n("number_" .. 10)
+						else
+							var_240_0 = i18n("number_" .. var_240_2) .. i18n("number_" .. 10)
+						end
+					else
+						var_240_0 = var_240_0 .. i18n("number_" .. var_240_2)
+					end
 				else
-					return var_240_4.id, var_240_4
+					var_240_0 = var_240_0 .. i18n("number_" .. var_240_2)
 				end
 			else
-				var_240_4 = var_240_0:getFinishTaskById(iter_240_2)
-				var_240_5 = var_240_5 or iter_240_2
+				var_240_0 = var_240_0 .. i18n("number_" .. var_240_2)
 			end
 		end
 	end
 
-	if var_240_4 then
-		return var_240_4.id, var_240_4
+	return var_240_0
+end
+
+function getActivityTask(arg_241_0, arg_241_1)
+	local var_241_0 = getProxy(TaskProxy)
+	local var_241_1 = arg_241_0:getConfig("config_data")
+	local var_241_2 = arg_241_0:getNDay(arg_241_0.data1)
+	local var_241_3
+	local var_241_4
+	local var_241_5
+
+	for iter_241_0 = math.max(arg_241_0.data3, 1), math.min(var_241_2, #var_241_1) do
+		local var_241_6 = _.flatten({
+			var_241_1[iter_241_0]
+		})
+
+		for iter_241_1, iter_241_2 in ipairs(var_241_6) do
+			local var_241_7 = var_241_0:getTaskById(iter_241_2)
+
+			if var_241_7 then
+				return var_241_7.id, var_241_7
+			end
+
+			if var_241_4 then
+				var_241_5 = var_241_0:getFinishTaskById(iter_241_2)
+
+				if var_241_5 then
+					var_241_4 = var_241_5
+				elseif arg_241_1 then
+					return iter_241_2
+				else
+					return var_241_4.id, var_241_4
+				end
+			else
+				var_241_4 = var_241_0:getFinishTaskById(iter_241_2)
+				var_241_5 = var_241_5 or iter_241_2
+			end
+		end
+	end
+
+	if var_241_4 then
+		return var_241_4.id, var_241_4
 	else
-		return var_240_5
+		return var_241_5
 	end
 end
 
-function setImageFromImage(arg_241_0, arg_241_1, arg_241_2)
-	local var_241_0 = GetComponent(arg_241_0, "Image")
+function setImageFromImage(arg_242_0, arg_242_1, arg_242_2)
+	local var_242_0 = GetComponent(arg_242_0, "Image")
 
-	var_241_0.sprite = GetComponent(arg_241_1, "Image").sprite
+	var_242_0.sprite = GetComponent(arg_242_1, "Image").sprite
 
-	if arg_241_2 then
-		var_241_0:SetNativeSize()
+	if arg_242_2 then
+		var_242_0:SetNativeSize()
 	end
 end
 
-function skinTimeStamp(arg_242_0)
-	local var_242_0, var_242_1, var_242_2, var_242_3 = pg.TimeMgr.GetInstance():parseTimeFrom(arg_242_0)
+function skinTimeStamp(arg_243_0)
+	local var_243_0, var_243_1, var_243_2, var_243_3 = pg.TimeMgr.GetInstance():parseTimeFrom(arg_243_0)
 
-	if var_242_0 >= 1 then
-		return i18n("limit_skin_time_day", var_242_0)
-	elseif var_242_0 <= 0 and var_242_1 > 0 then
-		return i18n("limit_skin_time_day_min", var_242_1, var_242_2)
-	elseif var_242_0 <= 0 and var_242_1 <= 0 and (var_242_2 > 0 or var_242_3 > 0) then
-		return i18n("limit_skin_time_min", math.max(var_242_2, 1))
-	elseif var_242_0 <= 0 and var_242_1 <= 0 and var_242_2 <= 0 and var_242_3 <= 0 then
+	if var_243_0 >= 1 then
+		return i18n("limit_skin_time_day", var_243_0)
+	elseif var_243_0 <= 0 and var_243_1 > 0 then
+		return i18n("limit_skin_time_day_min", var_243_1, var_243_2)
+	elseif var_243_0 <= 0 and var_243_1 <= 0 and (var_243_2 > 0 or var_243_3 > 0) then
+		return i18n("limit_skin_time_min", math.max(var_243_2, 1))
+	elseif var_243_0 <= 0 and var_243_1 <= 0 and var_243_2 <= 0 and var_243_3 <= 0 then
 		return i18n("limit_skin_time_overtime")
 	end
 end
 
-function skinCommdityTimeStamp(arg_243_0)
-	local var_243_0 = pg.TimeMgr.GetInstance():GetServerTime()
-	local var_243_1 = math.max(arg_243_0 - var_243_0, 0)
-	local var_243_2 = math.floor(var_243_1 / 86400)
+function skinCommdityTimeStamp(arg_244_0)
+	local var_244_0 = pg.TimeMgr.GetInstance():GetServerTime()
+	local var_244_1 = math.max(arg_244_0 - var_244_0, 0)
+	local var_244_2 = math.floor(var_244_1 / 86400)
 
-	if var_243_2 > 0 then
-		return i18n("time_remaining_tip") .. var_243_2 .. i18n("word_date")
+	if var_244_2 > 0 then
+		return i18n("time_remaining_tip") .. var_244_2 .. i18n("word_date")
 	else
-		local var_243_3 = math.floor(var_243_1 / 3600)
+		local var_244_3 = math.floor(var_244_1 / 3600)
 
-		if var_243_3 > 0 then
-			return i18n("time_remaining_tip") .. var_243_3 .. i18n("word_hour")
+		if var_244_3 > 0 then
+			return i18n("time_remaining_tip") .. var_244_3 .. i18n("word_hour")
 		else
-			local var_243_4 = math.floor(var_243_1 / 60)
+			local var_244_4 = math.floor(var_244_1 / 60)
 
-			if var_243_4 > 0 then
-				return i18n("time_remaining_tip") .. var_243_4 .. i18n("word_minute")
+			if var_244_4 > 0 then
+				return i18n("time_remaining_tip") .. var_244_4 .. i18n("word_minute")
 			else
-				return i18n("time_remaining_tip") .. var_243_1 .. i18n("word_second")
+				return i18n("time_remaining_tip") .. var_244_1 .. i18n("word_second")
 			end
 		end
 	end
 end
 
-function InstagramTimeStamp(arg_244_0)
-	local var_244_0 = pg.TimeMgr.GetInstance():GetServerTime() - arg_244_0
-	local var_244_1 = var_244_0 / 86400
+function InstagramTimeStamp(arg_245_0)
+	local var_245_0 = pg.TimeMgr.GetInstance():GetServerTime() - arg_245_0
+	local var_245_1 = var_245_0 / 86400
 
-	if var_244_1 > 1 then
-		return i18n("ins_word_day", math.floor(var_244_1))
+	if var_245_1 > 1 then
+		return i18n("ins_word_day", math.floor(var_245_1))
 	else
-		local var_244_2 = var_244_0 / 3600
+		local var_245_2 = var_245_0 / 3600
 
-		if var_244_2 > 1 then
-			return i18n("ins_word_hour", math.floor(var_244_2))
+		if var_245_2 > 1 then
+			return i18n("ins_word_hour", math.floor(var_245_2))
 		else
-			local var_244_3 = var_244_0 / 60
+			local var_245_3 = var_245_0 / 60
 
-			if var_244_3 > 1 then
-				return i18n("ins_word_minu", math.floor(var_244_3))
+			if var_245_3 > 1 then
+				return i18n("ins_word_minu", math.floor(var_245_3))
 			else
 				return i18n("ins_word_minu", 1)
 			end
@@ -3560,22 +3593,22 @@ function InstagramTimeStamp(arg_244_0)
 	end
 end
 
-function InstagramReplyTimeStamp(arg_245_0)
-	local var_245_0 = pg.TimeMgr.GetInstance():GetServerTime() - arg_245_0
-	local var_245_1 = var_245_0 / 86400
+function InstagramReplyTimeStamp(arg_246_0)
+	local var_246_0 = pg.TimeMgr.GetInstance():GetServerTime() - arg_246_0
+	local var_246_1 = var_246_0 / 86400
 
-	if var_245_1 > 1 then
-		return i18n1(math.floor(var_245_1) .. "d")
+	if var_246_1 > 1 then
+		return i18n1(math.floor(var_246_1) .. "d")
 	else
-		local var_245_2 = var_245_0 / 3600
+		local var_246_2 = var_246_0 / 3600
 
-		if var_245_2 > 1 then
-			return i18n1(math.floor(var_245_2) .. "h")
+		if var_246_2 > 1 then
+			return i18n1(math.floor(var_246_2) .. "h")
 		else
-			local var_245_3 = var_245_0 / 60
+			local var_246_3 = var_246_0 / 60
 
-			if var_245_3 > 1 then
-				return i18n1(math.floor(var_245_3) .. "min")
+			if var_246_3 > 1 then
+				return i18n1(math.floor(var_246_3) .. "min")
 			else
 				return i18n1("1min")
 			end
@@ -3583,51 +3616,51 @@ function InstagramReplyTimeStamp(arg_245_0)
 	end
 end
 
-function attireTimeStamp(arg_246_0)
-	local var_246_0, var_246_1, var_246_2, var_246_3 = pg.TimeMgr.GetInstance():parseTimeFrom(arg_246_0)
+function attireTimeStamp(arg_247_0)
+	local var_247_0, var_247_1, var_247_2, var_247_3 = pg.TimeMgr.GetInstance():parseTimeFrom(arg_247_0)
 
-	if var_246_0 <= 0 and var_246_1 <= 0 and var_246_2 <= 0 and var_246_3 <= 0 then
+	if var_247_0 <= 0 and var_247_1 <= 0 and var_247_2 <= 0 and var_247_3 <= 0 then
 		return i18n("limit_skin_time_overtime")
 	else
-		return i18n("attire_time_stamp", var_246_0, var_246_1, var_246_2)
+		return i18n("attire_time_stamp", var_247_0, var_247_1, var_247_2)
 	end
 end
 
-function checkExist(arg_247_0, ...)
-	local var_247_0 = {
+function checkExist(arg_248_0, ...)
+	local var_248_0 = {
 		...
 	}
 
-	for iter_247_0, iter_247_1 in ipairs(var_247_0) do
-		if arg_247_0 == nil then
+	for iter_248_0, iter_248_1 in ipairs(var_248_0) do
+		if arg_248_0 == nil then
 			break
 		end
 
-		assert(type(arg_247_0) == "table", "type error : intermediate target should be table")
-		assert(type(iter_247_1) == "table", "type error : param should be table")
+		assert(type(arg_248_0) == "table", "type error : intermediate target should be table")
+		assert(type(iter_248_1) == "table", "type error : param should be table")
 
-		if type(arg_247_0[iter_247_1[1]]) == "function" then
-			arg_247_0 = arg_247_0[iter_247_1[1]](arg_247_0, unpack(iter_247_1[2] or {}))
+		if type(arg_248_0[iter_248_1[1]]) == "function" then
+			arg_248_0 = arg_248_0[iter_248_1[1]](arg_248_0, unpack(iter_248_1[2] or {}))
 		else
-			arg_247_0 = arg_247_0[iter_247_1[1]]
+			arg_248_0 = arg_248_0[iter_248_1[1]]
 		end
 	end
 
-	return arg_247_0
+	return arg_248_0
 end
 
-function AcessWithinNull(arg_248_0, arg_248_1)
-	if arg_248_0 == nil then
+function AcessWithinNull(arg_249_0, arg_249_1)
+	if arg_249_0 == nil then
 		return
 	end
 
-	assert(type(arg_248_0) == "table")
+	assert(type(arg_249_0) == "table")
 
-	return arg_248_0[arg_248_1]
+	return arg_249_0[arg_249_1]
 end
 
 function showRepairMsgbox()
-	local var_249_0 = {
+	local var_250_0 = {
 		text = i18n("msgbox_repair"),
 		onCallback = function()
 			if PathMgr.FileExists(Application.persistentDataPath .. "/hashes.csv") then
@@ -3637,7 +3670,7 @@ function showRepairMsgbox()
 			end
 		end
 	}
-	local var_249_1 = {
+	local var_250_1 = {
 		text = i18n("msgbox_repair_l2d"),
 		onCallback = function()
 			if PathMgr.FileExists(Application.persistentDataPath .. "/hashes-live2d.csv") then
@@ -3647,7 +3680,7 @@ function showRepairMsgbox()
 			end
 		end
 	}
-	local var_249_2 = {
+	local var_250_2 = {
 		text = i18n("msgbox_repair_painting"),
 		onCallback = function()
 			if PathMgr.FileExists(Application.persistentDataPath .. "/hashes-painting.csv") then
@@ -3663,41 +3696,41 @@ function showRepairMsgbox()
 		hideNo = true,
 		content = i18n("resource_verify_warn"),
 		custom = {
-			var_249_2,
-			var_249_1,
-			var_249_0
+			var_250_2,
+			var_250_1,
+			var_250_0
 		}
 	})
 end
 
-function resourceVerify(arg_253_0, arg_253_1)
+function resourceVerify(arg_254_0, arg_254_1)
 	if CSharpVersion > 35 then
 		BundleWizard.Inst:GetGroupMgr("DEFAULT_RES"):StartVerifyForLua()
 
 		return
 	end
 
-	local var_253_0 = Application.persistentDataPath .. "/hashes.csv"
-	local var_253_1
-	local var_253_2 = PathMgr.ReadAllLines(var_253_0)
-	local var_253_3 = {}
+	local var_254_0 = Application.persistentDataPath .. "/hashes.csv"
+	local var_254_1
+	local var_254_2 = PathMgr.ReadAllLines(var_254_0)
+	local var_254_3 = {}
 
-	if arg_253_0 then
-		setActive(arg_253_0, true)
+	if arg_254_0 then
+		setActive(arg_254_0, true)
 	else
 		pg.UIMgr.GetInstance():LoadingOn()
 	end
 
-	local function var_253_4()
-		if arg_253_0 then
-			setActive(arg_253_0, false)
+	local function var_254_4()
+		if arg_254_0 then
+			setActive(arg_254_0, false)
 		else
 			pg.UIMgr.GetInstance():LoadingOff()
 		end
 
-		print(var_253_1)
+		print(var_254_1)
 
-		if var_253_1 then
+		if var_254_1 then
 			pg.MsgboxMgr.GetInstance():ShowMsgBox({
 				content = i18n("resource_verify_fail", ""),
 				onYes = function()
@@ -3712,96 +3745,96 @@ function resourceVerify(arg_253_0, arg_253_1)
 		end
 	end
 
-	local var_253_5 = var_253_2.Length
-	local var_253_6
+	local var_254_5 = var_254_2.Length
+	local var_254_6
 
-	local function var_253_7(arg_256_0)
-		if arg_256_0 < 0 then
-			var_253_4()
+	local function var_254_7(arg_257_0)
+		if arg_257_0 < 0 then
+			var_254_4()
 
 			return
 		end
 
-		if arg_253_1 then
-			setSlider(arg_253_1, 0, var_253_5, var_253_5 - arg_256_0)
+		if arg_254_1 then
+			setSlider(arg_254_1, 0, var_254_5, var_254_5 - arg_257_0)
 		end
 
-		local var_256_0 = string.split(var_253_2[arg_256_0], ",")
-		local var_256_1 = var_256_0[1]
-		local var_256_2 = var_256_0[3]
-		local var_256_3 = PathMgr.getAssetBundle(var_256_1)
+		local var_257_0 = string.split(var_254_2[arg_257_0], ",")
+		local var_257_1 = var_257_0[1]
+		local var_257_2 = var_257_0[3]
+		local var_257_3 = PathMgr.getAssetBundle(var_257_1)
 
-		if PathMgr.FileExists(var_256_3) then
-			local var_256_4 = PathMgr.ReadAllBytes(PathMgr.getAssetBundle(var_256_1))
+		if PathMgr.FileExists(var_257_3) then
+			local var_257_4 = PathMgr.ReadAllBytes(PathMgr.getAssetBundle(var_257_1))
 
-			if var_256_2 == HashUtil.CalcMD5(var_256_4) then
+			if var_257_2 == HashUtil.CalcMD5(var_257_4) then
 				onNextTick(function()
-					var_253_7(arg_256_0 - 1)
+					var_254_7(arg_257_0 - 1)
 				end)
 
 				return
 			end
 		end
 
-		var_253_1 = var_256_1
+		var_254_1 = var_257_1
 
-		var_253_4()
+		var_254_4()
 	end
 
-	var_253_7(var_253_5 - 1)
+	var_254_7(var_254_5 - 1)
 end
 
-function splitByWordEN(arg_258_0, arg_258_1)
-	local var_258_0 = string.split(arg_258_0, " ")
-	local var_258_1 = ""
-	local var_258_2 = ""
-	local var_258_3 = arg_258_1:GetComponent(typeof(RectTransform))
-	local var_258_4 = arg_258_1:GetComponent(typeof(Text))
-	local var_258_5 = var_258_3.rect.width
+function splitByWordEN(arg_259_0, arg_259_1)
+	local var_259_0 = string.split(arg_259_0, " ")
+	local var_259_1 = ""
+	local var_259_2 = ""
+	local var_259_3 = arg_259_1:GetComponent(typeof(RectTransform))
+	local var_259_4 = arg_259_1:GetComponent(typeof(Text))
+	local var_259_5 = var_259_3.rect.width
 
-	for iter_258_0, iter_258_1 in ipairs(var_258_0) do
-		local var_258_6 = var_258_2
+	for iter_259_0, iter_259_1 in ipairs(var_259_0) do
+		local var_259_6 = var_259_2
 
-		var_258_2 = var_258_2 == "" and iter_258_1 or var_258_2 .. " " .. iter_258_1
+		var_259_2 = var_259_2 == "" and iter_259_1 or var_259_2 .. " " .. iter_259_1
 
-		setText(arg_258_1, var_258_2)
+		setText(arg_259_1, var_259_2)
 
-		if var_258_5 < var_258_4.preferredWidth then
-			var_258_1 = var_258_1 == "" and var_258_6 or var_258_1 .. "\n" .. var_258_6
-			var_258_2 = iter_258_1
+		if var_259_5 < var_259_4.preferredWidth then
+			var_259_1 = var_259_1 == "" and var_259_6 or var_259_1 .. "\n" .. var_259_6
+			var_259_2 = iter_259_1
 		end
 
-		if iter_258_0 >= #var_258_0 then
-			var_258_1 = var_258_1 == "" and var_258_2 or var_258_1 .. "\n" .. var_258_2
+		if iter_259_0 >= #var_259_0 then
+			var_259_1 = var_259_1 == "" and var_259_2 or var_259_1 .. "\n" .. var_259_2
 		end
 	end
 
-	return var_258_1
+	return var_259_1
 end
 
-function checkBirthFormat(arg_259_0)
-	if #arg_259_0 ~= 8 then
+function checkBirthFormat(arg_260_0)
+	if #arg_260_0 ~= 8 then
 		return false
 	end
 
-	local var_259_0 = 0
-	local var_259_1 = #arg_259_0
+	local var_260_0 = 0
+	local var_260_1 = #arg_260_0
 
-	while var_259_0 < var_259_1 do
-		local var_259_2 = string.byte(arg_259_0, var_259_0 + 1)
+	while var_260_0 < var_260_1 do
+		local var_260_2 = string.byte(arg_260_0, var_260_0 + 1)
 
-		if var_259_2 < 48 or var_259_2 > 57 then
+		if var_260_2 < 48 or var_260_2 > 57 then
 			return false
 		end
 
-		var_259_0 = var_259_0 + 1
+		var_260_0 = var_260_0 + 1
 	end
 
 	return true
 end
 
-function isHalfBodyLive2D(arg_260_0)
-	local var_260_0 = {
+function isHalfBodyLive2D(arg_261_0)
+	local var_261_0 = {
 		"biaoqiang",
 		"z23",
 		"lafei",
@@ -3810,525 +3843,525 @@ function isHalfBodyLive2D(arg_260_0)
 		"xuefeng"
 	}
 
-	return _.any(var_260_0, function(arg_261_0)
-		return arg_261_0 == arg_260_0
+	return _.any(var_261_0, function(arg_262_0)
+		return arg_262_0 == arg_261_0
 	end)
 end
 
-function GetServerState(arg_262_0)
-	local var_262_0 = -1
-	local var_262_1 = 0
-	local var_262_2 = 1
-	local var_262_3 = 2
-	local var_262_4 = NetConst.GetServerStateUrl()
+function GetServerState(arg_263_0)
+	local var_263_0 = -1
+	local var_263_1 = 0
+	local var_263_2 = 1
+	local var_263_3 = 2
+	local var_263_4 = NetConst.GetServerStateUrl()
 
 	if PLATFORM_CODE == PLATFORM_CH then
-		var_262_4 = string.gsub(var_262_4, "https", "http")
+		var_263_4 = string.gsub(var_263_4, "https", "http")
 	end
 
-	VersionMgr.Inst:WebRequest(var_262_4, function(arg_263_0, arg_263_1)
-		local var_263_0 = true
-		local var_263_1 = false
+	VersionMgr.Inst:WebRequest(var_263_4, function(arg_264_0, arg_264_1)
+		local var_264_0 = true
+		local var_264_1 = false
 
-		for iter_263_0 in string.gmatch(arg_263_1, "\"state\":%d") do
-			if iter_263_0 ~= "\"state\":1" then
-				var_263_0 = false
+		for iter_264_0 in string.gmatch(arg_264_1, "\"state\":%d") do
+			if iter_264_0 ~= "\"state\":1" then
+				var_264_0 = false
 			end
 
-			var_263_1 = true
+			var_264_1 = true
 		end
 
-		if not var_263_1 then
-			var_263_0 = false
+		if not var_264_1 then
+			var_264_0 = false
 		end
 
-		if arg_262_0 ~= nil then
-			arg_262_0(var_263_0 and var_262_2 or var_262_1)
+		if arg_263_0 ~= nil then
+			arg_263_0(var_264_0 and var_263_2 or var_263_1)
 		end
 	end)
 end
 
-function setScrollText(arg_264_0, arg_264_1)
-	GetOrAddComponent(arg_264_0, "ScrollText"):SetText(arg_264_1)
+function setScrollText(arg_265_0, arg_265_1)
+	GetOrAddComponent(arg_265_0, "ScrollText"):SetText(arg_265_1)
 end
 
-function changeToScrollText(arg_265_0, arg_265_1)
-	local var_265_0 = GetComponent(arg_265_0, typeof(Text))
+function changeToScrollText(arg_266_0, arg_266_1)
+	local var_266_0 = GetComponent(arg_266_0, typeof(Text))
 
-	assert(var_265_0, "without component<Text>")
+	assert(var_266_0, "without component<Text>")
 
-	local var_265_1 = arg_265_0:Find("subText")
+	local var_266_1 = arg_266_0:Find("subText")
 
-	if not var_265_1 then
-		var_265_1 = cloneTplTo(arg_265_0, arg_265_0, "subText")
+	if not var_266_1 then
+		var_266_1 = cloneTplTo(arg_266_0, arg_266_0, "subText")
 
-		eachChild(arg_265_0, function(arg_266_0)
-			setActive(arg_266_0, arg_266_0 == var_265_1)
+		eachChild(arg_266_0, function(arg_267_0)
+			setActive(arg_267_0, arg_267_0 == var_266_1)
 		end)
 
-		arg_265_0:GetComponent(typeof(Text)).enabled = false
+		arg_266_0:GetComponent(typeof(Text)).enabled = false
 	end
 
-	setScrollText(var_265_1, arg_265_1)
+	setScrollText(var_266_1, arg_266_1)
 end
 
-function setScrollTextWithSize(arg_267_0, arg_267_1, arg_267_2, arg_267_3)
-	local var_267_0 = arg_267_3 < GetPerceptualSize(arg_267_2)
+function setScrollTextWithSize(arg_268_0, arg_268_1, arg_268_2, arg_268_3)
+	local var_268_0 = arg_268_3 < GetPerceptualSize(arg_268_2)
 
-	setActive(arg_267_1, var_267_0)
-	setActive(arg_267_0, not var_267_0)
+	setActive(arg_268_1, var_268_0)
+	setActive(arg_268_0, not var_268_0)
 
-	if var_267_0 then
-		setScrollText(arg_267_1, arg_267_2)
+	if var_268_0 then
+		setScrollText(arg_268_1, arg_268_2)
 	else
-		setText(arg_267_0, arg_267_2)
+		setText(arg_268_0, arg_268_2)
 	end
 end
 
-local var_0_18
 local var_0_19
 local var_0_20
 local var_0_21
+local var_0_22
 
-local function var_0_22(arg_268_0, arg_268_1, arg_268_2)
-	local var_268_0 = arg_268_0:Find("base")
-	local var_268_1, var_268_2, var_268_3 = Equipment.GetInfoTrans(arg_268_1, arg_268_2)
+local function var_0_23(arg_269_0, arg_269_1, arg_269_2)
+	local var_269_0 = arg_269_0:Find("base")
+	local var_269_1, var_269_2, var_269_3 = Equipment.GetInfoTrans(arg_269_1, arg_269_2)
 
-	if arg_268_1.nextValue then
-		local var_268_4 = {
-			name = arg_268_1.name,
-			type = arg_268_1.type,
-			value = arg_268_1.nextValue
+	if arg_269_1.nextValue then
+		local var_269_4 = {
+			name = arg_269_1.name,
+			type = arg_269_1.type,
+			value = arg_269_1.nextValue
 		}
-		local var_268_5, var_268_6 = Equipment.GetInfoTrans(var_268_4, arg_268_2)
+		local var_269_5, var_269_6 = Equipment.GetInfoTrans(var_269_4, arg_269_2)
 
-		var_268_2 = var_268_2 .. setColorStr("   >   " .. var_268_6, COLOR_GREEN)
+		var_269_2 = var_269_2 .. setColorStr("   >   " .. var_269_6, COLOR_GREEN)
 	end
 
-	setText(var_268_0:Find("name"), var_268_1)
+	setText(var_269_0:Find("name"), var_269_1)
 
-	if var_268_3 then
-		local var_268_7 = "<color=#afff72>(+" .. ys.Battle.BattleConst.UltimateBonus.AuxBoostValue * 100 .. "%)</color>"
+	if var_269_3 then
+		local var_269_7 = "<color=#afff72>(+" .. ys.Battle.BattleConst.UltimateBonus.AuxBoostValue * 100 .. "%)</color>"
 
-		setText(var_268_0:Find("value"), var_268_2 .. var_268_7)
+		setText(var_269_0:Find("value"), var_269_2 .. var_269_7)
 	else
-		setText(var_268_0:Find("value"), var_268_2)
+		setText(var_269_0:Find("value"), var_269_2)
 	end
 
-	setActive(var_268_0:Find("value/up"), arg_268_1.compare and arg_268_1.compare > 0)
-	setActive(var_268_0:Find("value/down"), arg_268_1.compare and arg_268_1.compare < 0)
-	triggerToggle(var_268_0, arg_268_1.lock_open)
+	setActive(var_269_0:Find("value/up"), arg_269_1.compare and arg_269_1.compare > 0)
+	setActive(var_269_0:Find("value/down"), arg_269_1.compare and arg_269_1.compare < 0)
+	triggerToggle(var_269_0, arg_269_1.lock_open)
 
-	if not arg_268_1.lock_open and arg_268_1.sub and #arg_268_1.sub > 0 then
-		GetComponent(var_268_0, typeof(Toggle)).enabled = true
+	if not arg_269_1.lock_open and arg_269_1.sub and #arg_269_1.sub > 0 then
+		GetComponent(var_269_0, typeof(Toggle)).enabled = true
 	else
-		setActive(var_268_0:Find("name/close"), false)
-		setActive(var_268_0:Find("name/open"), false)
+		setActive(var_269_0:Find("name/close"), false)
+		setActive(var_269_0:Find("name/open"), false)
 
-		GetComponent(var_268_0, typeof(Toggle)).enabled = false
+		GetComponent(var_269_0, typeof(Toggle)).enabled = false
 	end
 end
 
-local function var_0_23(arg_269_0, arg_269_1, arg_269_2, arg_269_3)
-	var_0_22(arg_269_0, arg_269_2, arg_269_3)
+local function var_0_24(arg_270_0, arg_270_1, arg_270_2, arg_270_3)
+	var_0_23(arg_270_0, arg_270_2, arg_270_3)
 
-	if not arg_269_2.sub or #arg_269_2.sub == 0 then
+	if not arg_270_2.sub or #arg_270_2.sub == 0 then
 		return
 	end
 
-	var_0_20(arg_269_0:Find("subs"), arg_269_1, arg_269_2.sub, arg_269_3)
-end
-
-function var_0_20(arg_270_0, arg_270_1, arg_270_2, arg_270_3)
-	removeAllChildren(arg_270_0)
-	var_0_21(arg_270_0, arg_270_1, arg_270_2, arg_270_3)
+	var_0_21(arg_270_0:Find("subs"), arg_270_1, arg_270_2.sub, arg_270_3)
 end
 
 function var_0_21(arg_271_0, arg_271_1, arg_271_2, arg_271_3)
-	for iter_271_0, iter_271_1 in ipairs(arg_271_2) do
-		local var_271_0 = cloneTplTo(arg_271_1, arg_271_0)
+	removeAllChildren(arg_271_0)
+	var_0_22(arg_271_0, arg_271_1, arg_271_2, arg_271_3)
+end
 
-		var_0_23(var_271_0, arg_271_1, iter_271_1, arg_271_3)
+function var_0_22(arg_272_0, arg_272_1, arg_272_2, arg_272_3)
+	for iter_272_0, iter_272_1 in ipairs(arg_272_2) do
+		local var_272_0 = cloneTplTo(arg_272_1, arg_272_0)
+
+		var_0_24(var_272_0, arg_272_1, iter_272_1, arg_272_3)
 	end
 end
 
-function updateEquipInfo(arg_272_0, arg_272_1, arg_272_2, arg_272_3)
-	local var_272_0 = arg_272_0:Find("attr_tpl")
+function updateEquipInfo(arg_273_0, arg_273_1, arg_273_2, arg_273_3)
+	local var_273_0 = arg_273_0:Find("attr_tpl")
 
-	var_0_20(arg_272_0:Find("attrs"), var_272_0, arg_272_1.attrs, arg_272_3)
-	setActive(arg_272_0:Find("skill"), arg_272_2)
+	var_0_21(arg_273_0:Find("attrs"), var_273_0, arg_273_1.attrs, arg_273_3)
+	setActive(arg_273_0:Find("skill"), arg_273_2)
 
-	if arg_272_2 then
-		var_0_23(arg_272_0:Find("skill/attr"), var_272_0, {
+	if arg_273_2 then
+		var_0_24(arg_273_0:Find("skill/attr"), var_273_0, {
 			name = i18n("skill"),
-			value = setColorStr(arg_272_2.name, "#FFDE00FF")
-		}, arg_272_3)
-		setText(arg_272_0:Find("skill/value/Text"), getSkillDescGet(arg_272_2.id))
+			value = setColorStr(arg_273_2.name, "#FFDE00FF")
+		}, arg_273_3)
+		setText(arg_273_0:Find("skill/value/Text"), getSkillDescGet(arg_273_2.id))
 	end
 
-	setActive(arg_272_0:Find("weapon"), #arg_272_1.weapon.sub > 0)
+	setActive(arg_273_0:Find("weapon"), #arg_273_1.weapon.sub > 0)
 
-	if #arg_272_1.weapon.sub > 0 then
-		var_0_20(arg_272_0:Find("weapon"), var_272_0, {
-			arg_272_1.weapon
-		}, arg_272_3)
+	if #arg_273_1.weapon.sub > 0 then
+		var_0_21(arg_273_0:Find("weapon"), var_273_0, {
+			arg_273_1.weapon
+		}, arg_273_3)
 	end
 
-	setActive(arg_272_0:Find("equip_info"), #arg_272_1.equipInfo.sub > 0)
+	setActive(arg_273_0:Find("equip_info"), #arg_273_1.equipInfo.sub > 0)
 
-	if #arg_272_1.equipInfo.sub > 0 then
-		var_0_20(arg_272_0:Find("equip_info"), var_272_0, {
-			arg_272_1.equipInfo
-		}, arg_272_3)
+	if #arg_273_1.equipInfo.sub > 0 then
+		var_0_21(arg_273_0:Find("equip_info"), var_273_0, {
+			arg_273_1.equipInfo
+		}, arg_273_3)
 	end
 
-	var_0_23(arg_272_0:Find("part/attr"), var_272_0, {
+	var_0_24(arg_273_0:Find("part/attr"), var_273_0, {
 		name = i18n("equip_info_23")
-	}, arg_272_3)
+	}, arg_273_3)
 
-	local var_272_1 = arg_272_0:Find("part/value")
-	local var_272_2 = var_272_1:Find("label")
-	local var_272_3 = {}
-	local var_272_4 = {}
+	local var_273_1 = arg_273_0:Find("part/value")
+	local var_273_2 = var_273_1:Find("label")
+	local var_273_3 = {}
+	local var_273_4 = {}
 
-	if #arg_272_1.part[1] == 0 and #arg_272_1.part[2] == 0 then
-		setmetatable(var_272_3, {
-			__index = function(arg_273_0, arg_273_1)
-				return true
-			end
-		})
-		setmetatable(var_272_4, {
+	if #arg_273_1.part[1] == 0 and #arg_273_1.part[2] == 0 then
+		setmetatable(var_273_3, {
 			__index = function(arg_274_0, arg_274_1)
 				return true
 			end
 		})
+		setmetatable(var_273_4, {
+			__index = function(arg_275_0, arg_275_1)
+				return true
+			end
+		})
 	else
-		for iter_272_0, iter_272_1 in ipairs(arg_272_1.part[1]) do
-			var_272_3[iter_272_1] = true
+		for iter_273_0, iter_273_1 in ipairs(arg_273_1.part[1]) do
+			var_273_3[iter_273_1] = true
 		end
 
-		for iter_272_2, iter_272_3 in ipairs(arg_272_1.part[2]) do
-			var_272_4[iter_272_3] = true
+		for iter_273_2, iter_273_3 in ipairs(arg_273_1.part[2]) do
+			var_273_4[iter_273_3] = true
 		end
 	end
 
-	local var_272_5 = ShipType.MergeFengFanType(ShipType.FilterOverQuZhuType(ShipType.AllShipType), var_272_3, var_272_4)
+	local var_273_5 = ShipType.MergeFengFanType(ShipType.FilterOverQuZhuType(ShipType.AllShipType), var_273_3, var_273_4)
 
-	UIItemList.StaticAlign(var_272_1, var_272_2, #var_272_5, function(arg_275_0, arg_275_1, arg_275_2)
-		arg_275_1 = arg_275_1 + 1
+	UIItemList.StaticAlign(var_273_1, var_273_2, #var_273_5, function(arg_276_0, arg_276_1, arg_276_2)
+		arg_276_1 = arg_276_1 + 1
 
-		if arg_275_0 == UIItemList.EventUpdate then
-			local var_275_0 = var_272_5[arg_275_1]
+		if arg_276_0 == UIItemList.EventUpdate then
+			local var_276_0 = var_273_5[arg_276_1]
 
-			GetImageSpriteFromAtlasAsync("shiptype", ShipType.Type2CNLabel(var_275_0), arg_275_2)
-			setActive(arg_275_2:Find("main"), var_272_3[var_275_0] and not var_272_4[var_275_0])
-			setActive(arg_275_2:Find("sub"), var_272_4[var_275_0] and not var_272_3[var_275_0])
-			setImageAlpha(arg_275_2, not var_272_3[var_275_0] and not var_272_4[var_275_0] and 0.3 or 1)
+			GetImageSpriteFromAtlasAsync("shiptype", ShipType.Type2CNLabel(var_276_0), arg_276_2)
+			setActive(arg_276_2:Find("main"), var_273_3[var_276_0] and not var_273_4[var_276_0])
+			setActive(arg_276_2:Find("sub"), var_273_4[var_276_0] and not var_273_3[var_276_0])
+			setImageAlpha(arg_276_2, not var_273_3[var_276_0] and not var_273_4[var_276_0] and 0.3 or 1)
 		end
 	end)
 end
 
-function updateEquipUpgradeInfo(arg_276_0, arg_276_1, arg_276_2)
-	local var_276_0 = arg_276_0:Find("attr_tpl")
+function updateEquipUpgradeInfo(arg_277_0, arg_277_1, arg_277_2)
+	local var_277_0 = arg_277_0:Find("attr_tpl")
 
-	var_0_20(arg_276_0:Find("attrs"), var_276_0, arg_276_1.attrs, arg_276_2)
-	setActive(arg_276_0:Find("weapon"), #arg_276_1.weapon.sub > 0)
+	var_0_21(arg_277_0:Find("attrs"), var_277_0, arg_277_1.attrs, arg_277_2)
+	setActive(arg_277_0:Find("weapon"), #arg_277_1.weapon.sub > 0)
 
-	if #arg_276_1.weapon.sub > 0 then
-		var_0_20(arg_276_0:Find("weapon"), var_276_0, {
-			arg_276_1.weapon
-		}, arg_276_2)
+	if #arg_277_1.weapon.sub > 0 then
+		var_0_21(arg_277_0:Find("weapon"), var_277_0, {
+			arg_277_1.weapon
+		}, arg_277_2)
 	end
 
-	setActive(arg_276_0:Find("equip_info"), #arg_276_1.equipInfo.sub > 0)
+	setActive(arg_277_0:Find("equip_info"), #arg_277_1.equipInfo.sub > 0)
 
-	if #arg_276_1.equipInfo.sub > 0 then
-		var_0_20(arg_276_0:Find("equip_info"), var_276_0, {
-			arg_276_1.equipInfo
-		}, arg_276_2)
+	if #arg_277_1.equipInfo.sub > 0 then
+		var_0_21(arg_277_0:Find("equip_info"), var_277_0, {
+			arg_277_1.equipInfo
+		}, arg_277_2)
 	end
 end
 
-function SetCanvasOverrideSorting(arg_277_0, arg_277_1)
-	local var_277_0 = arg_277_0.parent
+function SetCanvasOverrideSorting(arg_278_0, arg_278_1)
+	local var_278_0 = arg_278_0.parent
 
-	arg_277_0:SetParent(pg.LayerWeightMgr.GetInstance().uiOrigin, false)
+	arg_278_0:SetParent(pg.LayerWeightMgr.GetInstance().uiOrigin, false)
 
-	if isActive(arg_277_0) then
-		GetOrAddComponent(arg_277_0, typeof(Canvas)).overrideSorting = arg_277_1
+	if isActive(arg_278_0) then
+		GetOrAddComponent(arg_278_0, typeof(Canvas)).overrideSorting = arg_278_1
 	else
-		setActive(arg_277_0, true)
+		setActive(arg_278_0, true)
 
-		GetOrAddComponent(arg_277_0, typeof(Canvas)).overrideSorting = arg_277_1
+		GetOrAddComponent(arg_278_0, typeof(Canvas)).overrideSorting = arg_278_1
 
-		setActive(arg_277_0, false)
+		setActive(arg_278_0, false)
 	end
 
-	arg_277_0:SetParent(var_277_0, false)
+	arg_278_0:SetParent(var_278_0, false)
 end
 
-function SetTFLayerOrder(arg_278_0, arg_278_1)
-	local var_278_0 = {}
-	local var_278_1 = arg_278_0:GetComponentsInChildren(typeof(Renderer), true):ToTable()
+function SetTFLayerOrder(arg_279_0, arg_279_1)
+	local var_279_0 = {}
+	local var_279_1 = arg_279_0:GetComponentsInChildren(typeof(Renderer), true):ToTable()
 
-	table.insertto(var_278_0, var_278_1)
+	table.insertto(var_279_0, var_279_1)
 
-	local var_278_2 = arg_278_0:GetComponentsInChildren(typeof(Canvas), true):ToTable()
+	local var_279_2 = arg_279_0:GetComponentsInChildren(typeof(Canvas), true):ToTable()
 
-	table.insertto(var_278_0, var_278_2)
+	table.insertto(var_279_0, var_279_2)
 
-	for iter_278_0, iter_278_1 in ipairs(var_278_0) do
-		iter_278_1.sortingOrder = arg_278_1
-	end
-end
-
-function createNewGameObject(arg_279_0, arg_279_1)
-	local var_279_0 = GameObject.New()
-
-	if arg_279_0 then
-		var_279_0.name = "model"
-	end
-
-	var_279_0.layer = arg_279_1 or Layer.UI
-
-	return GetOrAddComponent(var_279_0, "RectTransform")
-end
-
-function CreateShell(arg_280_0)
-	if type(arg_280_0) ~= "table" and type(arg_280_0) ~= "userdata" then
-		return arg_280_0
-	end
-
-	local var_280_0 = setmetatable({
-		__index = arg_280_0
-	}, arg_280_0)
-
-	return setmetatable({}, var_280_0)
-end
-
-function CameraFittingSettin(arg_281_0)
-	local var_281_0 = GetComponent(arg_281_0, typeof(Camera))
-	local var_281_1 = 1.7777777777777777
-	local var_281_2 = Screen.width / Screen.height
-
-	if var_281_2 < var_281_1 then
-		local var_281_3 = var_281_2 / var_281_1
-
-		var_281_0.rect = var_0_0.Rect.New(0, (1 - var_281_3) / 2, 1, var_281_3)
+	for iter_279_0, iter_279_1 in ipairs(var_279_0) do
+		iter_279_1.sortingOrder = arg_279_1
 	end
 end
 
-function SwitchSpecialChar(arg_282_0, arg_282_1)
+function createNewGameObject(arg_280_0, arg_280_1)
+	local var_280_0 = GameObject.New()
+
+	if arg_280_0 then
+		var_280_0.name = "model"
+	end
+
+	var_280_0.layer = arg_280_1 or Layer.UI
+
+	return GetOrAddComponent(var_280_0, "RectTransform")
+end
+
+function CreateShell(arg_281_0)
+	if type(arg_281_0) ~= "table" and type(arg_281_0) ~= "userdata" then
+		return arg_281_0
+	end
+
+	local var_281_0 = setmetatable({
+		__index = arg_281_0
+	}, arg_281_0)
+
+	return setmetatable({}, var_281_0)
+end
+
+function CameraFittingSettin(arg_282_0)
+	local var_282_0 = GetComponent(arg_282_0, typeof(Camera))
+	local var_282_1 = 1.7777777777777777
+	local var_282_2 = Screen.width / Screen.height
+
+	if var_282_2 < var_282_1 then
+		local var_282_3 = var_282_2 / var_282_1
+
+		var_282_0.rect = var_0_0.Rect.New(0, (1 - var_282_3) / 2, 1, var_282_3)
+	end
+end
+
+function SwitchSpecialChar(arg_283_0, arg_283_1)
 	if PLATFORM_CODE ~= PLATFORM_US then
-		arg_282_0 = arg_282_0:gsub(" ", " ")
-		arg_282_0 = arg_282_0:gsub("\t", "    ")
+		arg_283_0 = arg_283_0:gsub(" ", " ")
+		arg_283_0 = arg_283_0:gsub("\t", "    ")
 	end
 
-	if not arg_282_1 then
-		arg_282_0 = arg_282_0:gsub("\n", " ")
+	if not arg_283_1 then
+		arg_283_0 = arg_283_0:gsub("\n", " ")
 	end
 
-	return arg_282_0
+	return arg_283_0
 end
 
-function AfterCheck(arg_283_0, arg_283_1)
-	local var_283_0 = {}
-
-	for iter_283_0, iter_283_1 in ipairs(arg_283_0) do
-		var_283_0[iter_283_0] = iter_283_1[1]()
-	end
-
-	arg_283_1()
-
-	for iter_283_2, iter_283_3 in ipairs(arg_283_0) do
-		if var_283_0[iter_283_2] ~= iter_283_3[1]() then
-			iter_283_3[2]()
-		end
-
-		var_283_0[iter_283_2] = iter_283_3[1]()
-	end
-end
-
-function CompareFuncs(arg_284_0, arg_284_1)
+function AfterCheck(arg_284_0, arg_284_1)
 	local var_284_0 = {}
 
-	local function var_284_1(arg_285_0, arg_285_1)
-		var_284_0[arg_285_0] = var_284_0[arg_285_0] or {}
-		var_284_0[arg_285_0][arg_285_1] = var_284_0[arg_285_0][arg_285_1] or arg_284_0[arg_285_0](arg_285_1)
-
-		return var_284_0[arg_285_0][arg_285_1]
+	for iter_284_0, iter_284_1 in ipairs(arg_284_0) do
+		var_284_0[iter_284_0] = iter_284_1[1]()
 	end
 
-	return function(arg_286_0, arg_286_1)
-		local var_286_0 = 1
+	arg_284_1()
 
-		while var_286_0 <= #arg_284_0 do
-			local var_286_1 = var_284_1(var_286_0, arg_286_0)
-			local var_286_2 = var_284_1(var_286_0, arg_286_1)
+	for iter_284_2, iter_284_3 in ipairs(arg_284_0) do
+		if var_284_0[iter_284_2] ~= iter_284_3[1]() then
+			iter_284_3[2]()
+		end
 
-			if var_286_1 == var_286_2 then
-				var_286_0 = var_286_0 + 1
+		var_284_0[iter_284_2] = iter_284_3[1]()
+	end
+end
+
+function CompareFuncs(arg_285_0, arg_285_1)
+	local var_285_0 = {}
+
+	local function var_285_1(arg_286_0, arg_286_1)
+		var_285_0[arg_286_0] = var_285_0[arg_286_0] or {}
+		var_285_0[arg_286_0][arg_286_1] = var_285_0[arg_286_0][arg_286_1] or arg_285_0[arg_286_0](arg_286_1)
+
+		return var_285_0[arg_286_0][arg_286_1]
+	end
+
+	return function(arg_287_0, arg_287_1)
+		local var_287_0 = 1
+
+		while var_287_0 <= #arg_285_0 do
+			local var_287_1 = var_285_1(var_287_0, arg_287_0)
+			local var_287_2 = var_285_1(var_287_0, arg_287_1)
+
+			if var_287_1 == var_287_2 then
+				var_287_0 = var_287_0 + 1
 			else
-				return var_286_1 < var_286_2
+				return var_287_1 < var_287_2
 			end
 		end
 
-		return tobool(arg_284_1)
+		return tobool(arg_285_1)
 	end
 end
 
-function DropResultIntegration(arg_287_0)
-	local var_287_0 = {}
-	local var_287_1 = 1
+function DropResultIntegration(arg_288_0)
+	local var_288_0 = {}
+	local var_288_1 = 1
 
-	while var_287_1 <= #arg_287_0 do
-		local var_287_2 = arg_287_0[var_287_1].type
-		local var_287_3 = arg_287_0[var_287_1].id
+	while var_288_1 <= #arg_288_0 do
+		local var_288_2 = arg_288_0[var_288_1].type
+		local var_288_3 = arg_288_0[var_288_1].id
 
-		var_287_0[var_287_2] = var_287_0[var_287_2] or {}
+		var_288_0[var_288_2] = var_288_0[var_288_2] or {}
 
-		if var_287_0[var_287_2][var_287_3] then
-			local var_287_4 = arg_287_0[var_287_0[var_287_2][var_287_3]]
-			local var_287_5 = table.remove(arg_287_0, var_287_1)
+		if var_288_0[var_288_2][var_288_3] then
+			local var_288_4 = arg_288_0[var_288_0[var_288_2][var_288_3]]
+			local var_288_5 = table.remove(arg_288_0, var_288_1)
 
-			var_287_4.count = var_287_4.count + var_287_5.count
+			var_288_4.count = var_288_4.count + var_288_5.count
 		else
-			var_287_0[var_287_2][var_287_3] = var_287_1
-			var_287_1 = var_287_1 + 1
+			var_288_0[var_288_2][var_288_3] = var_288_1
+			var_288_1 = var_288_1 + 1
 		end
 	end
 
-	local var_287_6 = {
-		function(arg_288_0)
-			local var_288_0 = arg_288_0.type
-			local var_288_1 = arg_288_0.id
+	local var_288_6 = {
+		function(arg_289_0)
+			local var_289_0 = arg_289_0.type
+			local var_289_1 = arg_289_0.id
 
-			if var_288_0 == DROP_TYPE_SHIP then
+			if var_289_0 == DROP_TYPE_SHIP then
 				return 1
-			elseif var_288_0 == DROP_TYPE_RESOURCE then
-				if var_288_1 == 1 then
+			elseif var_289_0 == DROP_TYPE_RESOURCE then
+				if var_289_1 == 1 then
 					return 2
 				else
 					return 3
 				end
-			elseif var_288_0 == DROP_TYPE_ITEM then
-				if var_288_1 == 59010 then
+			elseif var_289_0 == DROP_TYPE_ITEM then
+				if var_289_1 == 59010 then
 					return 4
-				elseif var_288_1 == 59900 then
+				elseif var_289_1 == 59900 then
 					return 5
 				else
-					local var_288_2 = Item.getConfigData(var_288_1)
-					local var_288_3 = var_288_2 and var_288_2.type or 0
+					local var_289_2 = Item.getConfigData(var_289_1)
+					local var_289_3 = var_289_2 and var_289_2.type or 0
 
-					if var_288_3 == 9 then
+					if var_289_3 == 9 then
 						return 6
-					elseif var_288_3 == 5 then
+					elseif var_289_3 == 5 then
 						return 7
-					elseif var_288_3 == 4 then
+					elseif var_289_3 == 4 then
 						return 8
-					elseif var_288_3 == 7 then
+					elseif var_289_3 == 7 then
 						return 9
 					end
 				end
-			elseif var_288_0 == DROP_TYPE_VITEM and var_288_1 == 59011 then
+			elseif var_289_0 == DROP_TYPE_VITEM and var_289_1 == 59011 then
 				return 4
 			end
 
 			return 100
 		end,
-		function(arg_289_0)
-			local var_289_0
+		function(arg_290_0)
+			local var_290_0
 
-			if arg_289_0.type == DROP_TYPE_SHIP then
-				var_289_0 = pg.ship_data_statistics[arg_289_0.id]
-			elseif arg_289_0.type == DROP_TYPE_ITEM then
-				var_289_0 = Item.getConfigData(arg_289_0.id)
+			if arg_290_0.type == DROP_TYPE_SHIP then
+				var_290_0 = pg.ship_data_statistics[arg_290_0.id]
+			elseif arg_290_0.type == DROP_TYPE_ITEM then
+				var_290_0 = Item.getConfigData(arg_290_0.id)
 			end
 
-			return (var_289_0 and var_289_0.rarity or 0) * -1
+			return (var_290_0 and var_290_0.rarity or 0) * -1
 		end,
-		function(arg_290_0)
-			return arg_290_0.id
+		function(arg_291_0)
+			return arg_291_0.id
 		end
 	}
 
-	table.sort(arg_287_0, CompareFuncs(var_287_6))
+	table.sort(arg_288_0, CompareFuncs(var_288_6))
 end
 
-local function var_0_24()
-	local var_291_0 = {}
-	local var_291_1 = pg.TimeMgr.GetInstance():GetServerTime()
+local function var_0_25()
+	local var_292_0 = {}
+	local var_292_1 = pg.TimeMgr.GetInstance():GetServerTime()
 
-	for iter_291_0, iter_291_1 in ipairs(pg.login.all) do
-		if pg.login[iter_291_1].date ~= "stop" then
-			local var_291_2, var_291_3 = parseTimeConfig(pg.login[iter_291_1].date)
+	for iter_292_0, iter_292_1 in ipairs(pg.login.all) do
+		if pg.login[iter_292_1].date ~= "stop" then
+			local var_292_2, var_292_3 = parseTimeConfig(pg.login[iter_292_1].date)
 
-			assert(not var_291_3)
+			assert(not var_292_3)
 
-			if pg.TimeMgr.GetInstance():inTime(var_291_2, var_291_1) then
-				table.insert(var_291_0, iter_291_1)
+			if pg.TimeMgr.GetInstance():inTime(var_292_2, var_292_1) then
+				table.insert(var_292_0, iter_292_1)
 			end
 		end
 	end
 
-	local function var_291_4(arg_292_0)
-		local var_292_0 = pg.login[arg_292_0].effective_channel
+	local function var_292_4(arg_293_0)
+		local var_293_0 = pg.login[arg_293_0].effective_channel
 
-		if type(var_292_0) == "table" then
-			return var_292_0
+		if type(var_293_0) == "table" then
+			return var_293_0
 		end
 
-		if not var_292_0 or var_292_0 <= 0 then
+		if not var_293_0 or var_293_0 <= 0 then
 			return {}
 		end
 
 		return {
-			var_292_0
+			var_293_0
 		}
 	end
 
-	local var_291_5 = {}
+	local var_292_5 = {}
 
 	if PLATFORM_CODE == PLATFORM_CH then
-		local var_291_6 = pg.SdkMgr.GetInstance():GetChannelUIDIncludeHarmony()
+		local var_292_6 = pg.SdkMgr.GetInstance():GetChannelUIDIncludeHarmony()
 
-		for iter_291_2, iter_291_3 in ipairs(var_291_0) do
-			local var_291_7 = var_291_4(iter_291_3)
+		for iter_292_2, iter_292_3 in ipairs(var_292_0) do
+			local var_292_7 = var_292_4(iter_292_3)
 
-			if _.any(var_291_7, function(arg_293_0)
-				return arg_293_0 == var_291_6
-			end) or #var_291_7 == 0 then
-				table.insert(var_291_5, iter_291_3)
+			if _.any(var_292_7, function(arg_294_0)
+				return arg_294_0 == var_292_6
+			end) or #var_292_7 == 0 then
+				table.insert(var_292_5, iter_292_3)
 			end
 		end
 	else
-		for iter_291_4, iter_291_5 in ipairs(var_291_0) do
-			if #var_291_4(iter_291_5) == 0 then
-				table.insert(var_291_5, iter_291_5)
+		for iter_292_4, iter_292_5 in ipairs(var_292_0) do
+			if #var_292_4(iter_292_5) == 0 then
+				table.insert(var_292_5, iter_292_5)
 			end
 		end
 	end
 
-	if #var_291_5 <= 0 then
+	if #var_292_5 <= 0 then
 		return 1
 	end
 
-	if #var_291_5 == 1 then
-		return var_291_5[1]
+	if #var_292_5 == 1 then
+		return var_292_5[1]
 	end
 
-	table.sort(var_291_5, function(arg_294_0, arg_294_1)
-		local var_294_0 = var_291_4(arg_294_0)
-		local var_294_1 = var_291_4(arg_294_1)
+	table.sort(var_292_5, function(arg_295_0, arg_295_1)
+		local var_295_0 = var_292_4(arg_295_0)
+		local var_295_1 = var_292_4(arg_295_1)
 
-		if #var_294_0 == #var_294_1 then
-			return arg_294_1 < arg_294_0
+		if #var_295_0 == #var_295_1 then
+			return arg_295_1 < arg_295_0
 		else
-			return #var_294_0 > #var_294_1
+			return #var_295_0 > #var_295_1
 		end
 	end)
 
-	return var_291_5[1]
+	return var_292_5[1]
 end
 
 function getLoginConfig()
@@ -4336,75 +4369,75 @@ function getLoginConfig()
 		return false, "login", "", false, ""
 	end
 
-	local var_295_0 = pg.TimeMgr.GetInstance():GetServerTime()
-	local var_295_1 = var_0_24()
-	local var_295_2 = pg.login[var_295_1].login_static
+	local var_296_0 = pg.TimeMgr.GetInstance():GetServerTime()
+	local var_296_1 = var_0_25()
+	local var_296_2 = pg.login[var_296_1].login_static
 
-	var_295_2 = var_295_2 ~= "" and var_295_2 or "login"
+	var_296_2 = var_296_2 ~= "" and var_296_2 or "login"
 
-	local var_295_3 = pg.login[var_295_1].login_cri
-	local var_295_4 = var_295_3 ~= "" and true or false
-	local var_295_5 = pg.login[var_295_1].op_play == 1 and true or false
-	local var_295_6 = noEmptyStr(pg.login[var_295_1].op_time)
-	local var_295_7 = ""
+	local var_296_3 = pg.login[var_296_1].login_cri
+	local var_296_4 = var_296_3 ~= "" and true or false
+	local var_296_5 = pg.login[var_296_1].op_play == 1 and true or false
+	local var_296_6 = noEmptyStr(pg.login[var_296_1].op_time)
+	local var_296_7 = ""
 
-	if not var_295_6 or var_295_6 == "stop" then
-		var_295_5 = false
+	if not var_296_6 or var_296_6 == "stop" then
+		var_296_5 = false
 	else
-		local var_295_8, var_295_9 = parseTimeConfig(pg.login[var_295_1].date)
+		local var_296_8, var_296_9 = parseTimeConfig(pg.login[var_296_1].date)
 
-		assert(not var_295_9)
+		assert(not var_296_9)
 
-		var_295_7 = table.concat(var_295_8[2][1])
+		var_296_7 = table.concat(var_296_8[2][1])
 
-		if not pg.TimeMgr.GetInstance():inTime(var_295_8, var_295_0) then
-			var_295_5 = false
+		if not pg.TimeMgr.GetInstance():inTime(var_296_8, var_296_0) then
+			var_296_5 = false
 		end
 	end
 
-	return var_295_4, var_295_4 and var_295_3 or var_295_2, pg.login[var_295_1].bgm, var_295_5, var_295_7
+	return var_296_4, var_296_4 and var_296_3 or var_296_2, pg.login[var_296_1].bgm, var_296_5, var_296_7
 end
 
-function setIntimacyIcon(arg_296_0, arg_296_1, arg_296_2)
-	local var_296_0 = {}
-	local var_296_1
+function setIntimacyIcon(arg_297_0, arg_297_1, arg_297_2)
+	local var_297_0 = {}
+	local var_297_1
 
 	seriesAsync({
-		function(arg_297_0)
-			if arg_296_0.childCount > 0 then
-				var_296_1 = arg_296_0:GetChild(0)
+		function(arg_298_0)
+			if arg_297_0.childCount > 0 then
+				var_297_1 = arg_297_0:GetChild(0)
 
-				arg_297_0()
+				arg_298_0()
 			else
-				LoadAndInstantiateAsync("template", "intimacytpl", function(arg_298_0)
-					if arg_296_0.childCount == 0 then
-						var_296_1 = tf(arg_298_0)
+				LoadAndInstantiateAsync("template", "intimacytpl", function(arg_299_0)
+					if arg_297_0.childCount == 0 then
+						var_297_1 = tf(arg_299_0)
 
-						setParent(var_296_1, arg_296_0)
-						arg_297_0()
+						setParent(var_297_1, arg_297_0)
+						arg_298_0()
 					end
 				end)
 			end
 		end,
-		function(arg_299_0)
-			setImageAlpha(var_296_1, arg_296_2 and 0 or 1)
-			eachChild(var_296_1, function(arg_300_0)
-				setActive(arg_300_0, false)
+		function(arg_300_0)
+			setImageAlpha(var_297_1, arg_297_2 and 0 or 1)
+			eachChild(var_297_1, function(arg_301_0)
+				setActive(arg_301_0, false)
 			end)
 
-			if arg_296_2 then
-				local var_299_0 = var_296_1:Find(arg_296_2 .. "(Clone)")
+			if arg_297_2 then
+				local var_300_0 = var_297_1:Find(arg_297_2 .. "(Clone)")
 
-				if not var_299_0 then
-					LoadAndInstantiateAsync("ui", arg_296_2, function(arg_301_0)
-						setParent(arg_301_0, var_296_1)
-						setActive(arg_301_0, true)
+				if not var_300_0 then
+					LoadAndInstantiateAsync("ui", arg_297_2, function(arg_302_0)
+						setParent(arg_302_0, var_297_1)
+						setActive(arg_302_0, true)
 					end)
 				else
-					setActive(var_299_0, true)
+					setActive(var_300_0, true)
 				end
-			elseif arg_296_1 then
-				setImageSprite(var_296_1, GetSpriteFromAtlas("energy", arg_296_1), true)
+			elseif arg_297_1 then
+				setImageSprite(var_297_1, GetSpriteFromAtlas("energy", arg_297_1), true)
 			else
 				assert(false, "param error")
 			end
@@ -4412,189 +4445,189 @@ function setIntimacyIcon(arg_296_0, arg_296_1, arg_296_2)
 	})
 end
 
-local var_0_25
+local var_0_26
 
 function nowWorld()
-	var_0_25 = var_0_25 or getProxy(WorldProxy)
+	var_0_26 = var_0_26 or getProxy(WorldProxy)
 
-	return var_0_25 and var_0_25.world
+	return var_0_26 and var_0_26.world
 end
 
 function removeWorld()
-	var_0_25.world:Dispose()
+	var_0_26.world:Dispose()
 
-	var_0_25.world = nil
-	var_0_25 = nil
+	var_0_26.world = nil
+	var_0_26 = nil
 end
 
-function switch(arg_304_0, arg_304_1, arg_304_2, ...)
-	while type(arg_304_1[arg_304_0]) ~= "function" do
-		if arg_304_1[arg_304_0] == nil then
-			return existCall(arg_304_2, ...)
+function switch(arg_305_0, arg_305_1, arg_305_2, ...)
+	while type(arg_305_1[arg_305_0]) ~= "function" do
+		if arg_305_1[arg_305_0] == nil then
+			return existCall(arg_305_2, ...)
 		else
-			arg_304_0 = arg_304_1[arg_304_0]
+			arg_305_0 = arg_305_1[arg_305_0]
 		end
 	end
 
-	return arg_304_1[arg_304_0](...)
+	return arg_305_1[arg_305_0](...)
 end
 
-function parseTimeConfig(arg_305_0)
-	if type(arg_305_0[1]) == "table" then
-		return arg_305_0[2], arg_305_0[1]
+function parseTimeConfig(arg_306_0)
+	if type(arg_306_0[1]) == "table" then
+		return arg_306_0[2], arg_306_0[1]
 	else
-		return arg_305_0
+		return arg_306_0
 	end
 end
 
-local var_0_26 = {
-	__add = function(arg_306_0, arg_306_1)
-		return NewPos(arg_306_0.x + arg_306_1.x, arg_306_0.y + arg_306_1.y)
+local var_0_27 = {
+	__add = function(arg_307_0, arg_307_1)
+		return NewPos(arg_307_0.x + arg_307_1.x, arg_307_0.y + arg_307_1.y)
 	end,
-	__sub = function(arg_307_0, arg_307_1)
-		return NewPos(arg_307_0.x - arg_307_1.x, arg_307_0.y - arg_307_1.y)
+	__sub = function(arg_308_0, arg_308_1)
+		return NewPos(arg_308_0.x - arg_308_1.x, arg_308_0.y - arg_308_1.y)
 	end,
-	__mul = function(arg_308_0, arg_308_1)
-		if type(arg_308_1) == "number" then
-			return NewPos(arg_308_0.x * arg_308_1, arg_308_0.y * arg_308_1)
+	__mul = function(arg_309_0, arg_309_1)
+		if type(arg_309_1) == "number" then
+			return NewPos(arg_309_0.x * arg_309_1, arg_309_0.y * arg_309_1)
 		else
-			return NewPos(arg_308_0.x * arg_308_1.x, arg_308_0.y * arg_308_1.y)
+			return NewPos(arg_309_0.x * arg_309_1.x, arg_309_0.y * arg_309_1.y)
 		end
 	end,
-	__eq = function(arg_309_0, arg_309_1)
-		return arg_309_0.x == arg_309_1.x and arg_309_0.y == arg_309_1.y
+	__eq = function(arg_310_0, arg_310_1)
+		return arg_310_0.x == arg_310_1.x and arg_310_0.y == arg_310_1.y
 	end,
-	__tostring = function(arg_310_0)
-		return arg_310_0.x .. "_" .. arg_310_0.y
+	__tostring = function(arg_311_0)
+		return arg_311_0.x .. "_" .. arg_311_0.y
 	end
 }
 
-function NewPos(arg_311_0, arg_311_1)
-	assert(arg_311_0 and arg_311_1)
+function NewPos(arg_312_0, arg_312_1)
+	assert(arg_312_0 and arg_312_1)
 
-	local var_311_0 = setmetatable({
-		x = arg_311_0,
-		y = arg_311_1
-	}, var_0_26)
+	local var_312_0 = setmetatable({
+		x = arg_312_0,
+		y = arg_312_1
+	}, var_0_27)
 
-	function var_311_0.SqrMagnitude(arg_312_0)
-		return arg_312_0.x * arg_312_0.x + arg_312_0.y * arg_312_0.y
+	function var_312_0.SqrMagnitude(arg_313_0)
+		return arg_313_0.x * arg_313_0.x + arg_313_0.y * arg_313_0.y
 	end
 
-	function var_311_0.Normalize(arg_313_0)
-		local var_313_0 = arg_313_0:SqrMagnitude()
+	function var_312_0.Normalize(arg_314_0)
+		local var_314_0 = arg_314_0:SqrMagnitude()
 
-		if var_313_0 > 1e-05 then
-			return arg_313_0 * (1 / math.sqrt(var_313_0))
+		if var_314_0 > 1e-05 then
+			return arg_314_0 * (1 / math.sqrt(var_314_0))
 		else
 			return NewPos(0, 0)
 		end
 	end
 
-	return var_311_0
+	return var_312_0
 end
 
-local var_0_27
+local var_0_28
 
 function Timekeeping()
-	warning(Time.realtimeSinceStartup - (var_0_27 or Time.realtimeSinceStartup), Time.realtimeSinceStartup)
+	warning(Time.realtimeSinceStartup - (var_0_28 or Time.realtimeSinceStartup), Time.realtimeSinceStartup)
 
-	var_0_27 = Time.realtimeSinceStartup
+	var_0_28 = Time.realtimeSinceStartup
 end
 
-function GetRomanDigit(arg_315_0)
-	return (string.char(226, 133, 160 + (arg_315_0 - 1)))
+function GetRomanDigit(arg_316_0)
+	return (string.char(226, 133, 160 + (arg_316_0 - 1)))
 end
 
-function GetRomanDigitPlus(arg_316_0)
-	if arg_316_0 > 0 and arg_316_0 <= 10 then
-		return GetRomanDigit(arg_316_0)
+function GetRomanDigitPlus(arg_317_0)
+	if arg_317_0 > 0 and arg_317_0 <= 10 then
+		return GetRomanDigit(arg_317_0)
 	else
-		return switch(arg_316_0, {
+		return switch(arg_317_0, {
 			[11] = function()
 				return "XI"
 			end
 		}, function()
-			return arg_316_0
+			return arg_317_0
 		end)
 	end
 end
 
-function quickPlayAnimator(arg_319_0, arg_319_1)
-	arg_319_0:GetComponent(typeof(Animator)):Play(arg_319_1, -1, 0)
+function quickPlayAnimator(arg_320_0, arg_320_1)
+	arg_320_0:GetComponent(typeof(Animator)):Play(arg_320_1, -1, 0)
 end
 
-function quickCheckAndPlayAnimator(arg_320_0, arg_320_1)
-	local var_320_0 = arg_320_0:GetComponent(typeof(Animator))
+function quickCheckAndPlayAnimator(arg_321_0, arg_321_1)
+	local var_321_0 = arg_321_0:GetComponent(typeof(Animator))
 
-	var_320_0.enabled = true
+	var_321_0.enabled = true
 
-	local var_320_1 = Animator.StringToHash(arg_320_1)
+	local var_321_1 = Animator.StringToHash(arg_321_1)
 
-	if var_320_0:HasState(0, var_320_1) then
-		var_320_0:Play(arg_320_1, -1, 0)
+	if var_321_0:HasState(0, var_321_1) then
+		var_321_0:Play(arg_321_1, -1, 0)
 	end
 end
 
-function quickPlayAnimation(arg_321_0, arg_321_1)
-	local var_321_0 = arg_321_0:GetComponent(typeof(Animation))
+function quickPlayAnimation(arg_322_0, arg_322_1)
+	local var_322_0 = arg_322_0:GetComponent(typeof(Animation))
 
-	var_321_0:Stop()
-	var_321_0:Play(arg_321_1)
+	var_322_0:Stop()
+	var_322_0:Play(arg_322_1)
 end
 
-function getSurveyUrl(arg_322_0)
-	local var_322_0 = pg.survey_data_template[arg_322_0]
-	local var_322_1
+function getSurveyUrl(arg_323_0)
+	local var_323_0 = pg.survey_data_template[arg_323_0]
+	local var_323_1
 
 	if not IsUnityEditor then
 		if PLATFORM_CODE == PLATFORM_CH then
-			local var_322_2 = getProxy(UserProxy):GetCacheGatewayInServerLogined()
+			local var_323_2 = getProxy(UserProxy):GetCacheGatewayInServerLogined()
 
-			if var_322_2 == PLATFORM_ANDROID then
+			if var_323_2 == PLATFORM_ANDROID then
 				if LuaHelper.GetCHPackageType() == PACKAGE_TYPE_BILI then
-					var_322_1 = var_322_0.main_url
+					var_323_1 = var_323_0.main_url
 				else
-					var_322_1 = var_322_0.uo_url
+					var_323_1 = var_323_0.uo_url
 				end
-			elseif var_322_2 == PLATFORM_IPHONEPLAYER then
-				var_322_1 = var_322_0.ios_url
+			elseif var_323_2 == PLATFORM_IPHONEPLAYER then
+				var_323_1 = var_323_0.ios_url
 			end
 		elseif PLATFORM_CODE == PLATFORM_US or PLATFORM_CODE == PLATFORM_JP or PLATFORM_CODE == PLATFORM_KR then
-			var_322_1 = var_322_0.main_url
+			var_323_1 = var_323_0.main_url
 		end
 	else
-		var_322_1 = var_322_0.main_url
+		var_323_1 = var_323_0.main_url
 	end
 
-	local var_322_3 = getProxy(PlayerProxy):getRawData().id
-	local var_322_4 = getProxy(UserProxy):getRawData().arg2 or ""
-	local var_322_5
-	local var_322_6 = PLATFORM == PLATFORM_ANDROID and 1 or PLATFORM == PLATFORM_IPHONEPLAYER and 2 or 3
-	local var_322_7 = getProxy(UserProxy):getRawData()
-	local var_322_8 = getProxy(ServerProxy):getRawData()[var_322_7 and var_322_7.server or 0]
-	local var_322_9 = var_322_8 and var_322_8.id or ""
-	local var_322_10 = getProxy(PlayerProxy):getRawData().level
-	local var_322_11 = var_322_3 .. "_" .. arg_322_0
-	local var_322_12 = var_322_1
-	local var_322_13 = {
-		var_322_3,
-		var_322_4,
-		var_322_6,
-		var_322_9,
-		var_322_10,
-		var_322_11
+	local var_323_3 = getProxy(PlayerProxy):getRawData().id
+	local var_323_4 = getProxy(UserProxy):getRawData().arg2 or ""
+	local var_323_5
+	local var_323_6 = PLATFORM == PLATFORM_ANDROID and 1 or PLATFORM == PLATFORM_IPHONEPLAYER and 2 or 3
+	local var_323_7 = getProxy(UserProxy):getRawData()
+	local var_323_8 = getProxy(ServerProxy):getRawData()[var_323_7 and var_323_7.server or 0]
+	local var_323_9 = var_323_8 and var_323_8.id or ""
+	local var_323_10 = getProxy(PlayerProxy):getRawData().level
+	local var_323_11 = var_323_3 .. "_" .. arg_323_0
+	local var_323_12 = var_323_1
+	local var_323_13 = {
+		var_323_3,
+		var_323_4,
+		var_323_6,
+		var_323_9,
+		var_323_10,
+		var_323_11
 	}
 
-	if var_322_12 then
-		for iter_322_0, iter_322_1 in ipairs(var_322_13) do
-			var_322_12 = string.gsub(var_322_12, "$" .. iter_322_0, tostring(iter_322_1))
+	if var_323_12 then
+		for iter_323_0, iter_323_1 in ipairs(var_323_13) do
+			var_323_12 = string.gsub(var_323_12, "$" .. iter_323_0, tostring(iter_323_1))
 		end
 	end
 
-	originalPrint("survey url", tostring(var_322_12))
+	originalPrint("survey url", tostring(var_323_12))
 
-	return var_322_12
+	return var_323_12
 end
 
 function GetMoneySymbol()
@@ -4613,50 +4646,50 @@ function GetMoneySymbol()
 	return ""
 end
 
-function FilterVarchar(arg_324_0)
-	assert(type(arg_324_0) == "string" or type(arg_324_0) == "table")
+function FilterVarchar(arg_325_0)
+	assert(type(arg_325_0) == "string" or type(arg_325_0) == "table")
 
-	if arg_324_0 == "" then
+	if arg_325_0 == "" then
 		return nil
 	end
 
-	return arg_324_0
+	return arg_325_0
 end
 
-function getGameset(arg_325_0)
-	local var_325_0 = pg.gameset[arg_325_0]
-
-	assert(var_325_0)
-
-	return {
-		var_325_0.key_value,
-		var_325_0.description
-	}
-end
-
-function getDorm3dGameset(arg_326_0)
-	local var_326_0 = pg.dorm3d_set[arg_326_0]
+function getGameset(arg_326_0)
+	local var_326_0 = pg.gameset[arg_326_0]
 
 	assert(var_326_0)
 
 	return {
-		var_326_0.key_value_int,
-		var_326_0.key_value_varchar
+		var_326_0.key_value,
+		var_326_0.description
 	}
 end
 
-function GetChargePrice(arg_327_0)
+function getDorm3dGameset(arg_327_0)
+	local var_327_0 = pg.dorm3d_set[arg_327_0]
+
+	assert(var_327_0)
+
+	return {
+		var_327_0.key_value_int,
+		var_327_0.key_value_varchar
+	}
+end
+
+function GetChargePrice(arg_328_0)
 	if PLATFORM_CODE == PLATFORM_US then
-		return math.floor(arg_327_0 / 100) .. "." .. arg_327_0 - math.floor(arg_327_0 / 100) * 100
+		return math.floor(arg_328_0 / 100) .. "." .. arg_328_0 - math.floor(arg_328_0 / 100) * 100
 	else
-		return arg_327_0
+		return arg_328_0
 	end
 end
 
-function GetItemsOverflowDic(arg_328_0)
-	arg_328_0 = arg_328_0 or {}
+function GetItemsOverflowDic(arg_329_0)
+	arg_329_0 = arg_329_0 or {}
 
-	local var_328_0 = {
+	local var_329_0 = {
 		[DROP_TYPE_ITEM] = {},
 		[DROP_TYPE_RESOURCE] = {},
 		[DROP_TYPE_EQUIP] = 0,
@@ -4664,139 +4697,139 @@ function GetItemsOverflowDic(arg_328_0)
 		[DROP_TYPE_WORLD_ITEM] = 0
 	}
 
-	while #arg_328_0 > 0 do
-		local var_328_1 = table.remove(arg_328_0)
+	while #arg_329_0 > 0 do
+		local var_329_1 = table.remove(arg_329_0)
 
-		switch(var_328_1.type, {
+		switch(var_329_1.type, {
 			[DROP_TYPE_ITEM] = function()
-				if var_328_1:getConfig("open_directly") == 1 then
-					for iter_329_0, iter_329_1 in ipairs(var_328_1:getConfig("display_icon")) do
-						local var_329_0 = Drop.Create(iter_329_1)
+				if var_329_1:getConfig("open_directly") == 1 then
+					for iter_330_0, iter_330_1 in ipairs(var_329_1:getConfig("display_icon")) do
+						local var_330_0 = Drop.Create(iter_330_1)
 
-						var_329_0.count = var_329_0.count * var_328_1.count
+						var_330_0.count = var_330_0.count * var_329_1.count
 
-						table.insert(arg_328_0, var_329_0)
+						table.insert(arg_329_0, var_330_0)
 					end
-				elseif var_328_1:getSubClass():IsShipExpType() then
-					var_328_0[var_328_1.type][var_328_1.id] = defaultValue(var_328_0[var_328_1.type][var_328_1.id], 0) + var_328_1.count
+				elseif var_329_1:getSubClass():IsShipExpType() then
+					var_329_0[var_329_1.type][var_329_1.id] = defaultValue(var_329_0[var_329_1.type][var_329_1.id], 0) + var_329_1.count
 				end
 			end,
 			[DROP_TYPE_RESOURCE] = function()
-				var_328_0[var_328_1.type][var_328_1.id] = defaultValue(var_328_0[var_328_1.type][var_328_1.id], 0) + var_328_1.count
+				var_329_0[var_329_1.type][var_329_1.id] = defaultValue(var_329_0[var_329_1.type][var_329_1.id], 0) + var_329_1.count
 			end,
 			[DROP_TYPE_EQUIP] = function()
-				var_328_0[var_328_1.type] = var_328_0[var_328_1.type] + var_328_1.count
+				var_329_0[var_329_1.type] = var_329_0[var_329_1.type] + var_329_1.count
 			end,
 			[DROP_TYPE_SHIP] = function()
-				var_328_0[var_328_1.type] = var_328_0[var_328_1.type] + var_328_1.count
+				var_329_0[var_329_1.type] = var_329_0[var_329_1.type] + var_329_1.count
 			end,
 			[DROP_TYPE_WORLD_ITEM] = function()
-				var_328_0[var_328_1.type] = var_328_0[var_328_1.type] + var_328_1.count
+				var_329_0[var_329_1.type] = var_329_0[var_329_1.type] + var_329_1.count
 			end
 		})
 	end
 
-	return var_328_0
+	return var_329_0
 end
 
-function CheckOverflow(arg_334_0, arg_334_1)
-	local var_334_0 = {}
-	local var_334_1 = arg_334_0[DROP_TYPE_RESOURCE][PlayerConst.ResGold] or 0
-	local var_334_2 = arg_334_0[DROP_TYPE_RESOURCE][PlayerConst.ResOil] or 0
-	local var_334_3 = arg_334_0[DROP_TYPE_EQUIP]
-	local var_334_4 = arg_334_0[DROP_TYPE_SHIP]
-	local var_334_5 = getProxy(PlayerProxy):getRawData()
-	local var_334_6 = false
+function CheckOverflow(arg_335_0, arg_335_1)
+	local var_335_0 = {}
+	local var_335_1 = arg_335_0[DROP_TYPE_RESOURCE][PlayerConst.ResGold] or 0
+	local var_335_2 = arg_335_0[DROP_TYPE_RESOURCE][PlayerConst.ResOil] or 0
+	local var_335_3 = arg_335_0[DROP_TYPE_EQUIP]
+	local var_335_4 = arg_335_0[DROP_TYPE_SHIP]
+	local var_335_5 = getProxy(PlayerProxy):getRawData()
+	local var_335_6 = false
 
-	if arg_334_1 then
-		local var_334_7 = var_334_5:OverStore(PlayerConst.ResStoreGold, var_334_1)
-		local var_334_8 = var_334_5:OverStore(PlayerConst.ResStoreOil, var_334_2)
+	if arg_335_1 then
+		local var_335_7 = var_335_5:OverStore(PlayerConst.ResStoreGold, var_335_1)
+		local var_335_8 = var_335_5:OverStore(PlayerConst.ResStoreOil, var_335_2)
 
-		if var_334_7 > 0 or var_334_8 > 0 then
-			var_334_0.isStoreOverflow = {
-				var_334_7,
-				var_334_8
+		if var_335_7 > 0 or var_335_8 > 0 then
+			var_335_0.isStoreOverflow = {
+				var_335_7,
+				var_335_8
 			}
 		end
 	else
-		if var_334_1 > 0 and var_334_5:GoldMax(var_334_1) then
+		if var_335_1 > 0 and var_335_5:GoldMax(var_335_1) then
 			return false, "gold"
 		end
 
-		if var_334_2 > 0 and var_334_5:OilMax(var_334_2) then
+		if var_335_2 > 0 and var_335_5:OilMax(var_335_2) then
 			return false, "oil"
 		end
 	end
 
-	var_334_0.isExpBookOverflow = {}
+	var_335_0.isExpBookOverflow = {}
 
-	for iter_334_0, iter_334_1 in pairs(arg_334_0[DROP_TYPE_ITEM]) do
-		local var_334_9 = Item.getConfigData(iter_334_0)
+	for iter_335_0, iter_335_1 in pairs(arg_335_0[DROP_TYPE_ITEM]) do
+		local var_335_9 = Item.getConfigData(iter_335_0)
 
-		if getProxy(BagProxy):getItemCountById(iter_334_0) + iter_334_1 > var_334_9.max_num then
-			table.insert(var_334_0.isExpBookOverflow, iter_334_0)
+		if getProxy(BagProxy):getItemCountById(iter_335_0) + iter_335_1 > var_335_9.max_num then
+			table.insert(var_335_0.isExpBookOverflow, iter_335_0)
 		end
 	end
 
-	local var_334_10 = getProxy(EquipmentProxy):getCapacity()
+	local var_335_10 = getProxy(EquipmentProxy):getCapacity()
 
-	if var_334_3 > 0 and var_334_10 >= var_334_5:getMaxEquipmentBag() then
+	if var_335_3 > 0 and var_335_10 >= var_335_5:getMaxEquipmentBag() then
 		return false, "equip"
 	end
 
-	local var_334_11 = getProxy(BayProxy):getShipCount()
+	local var_335_11 = getProxy(BayProxy):getShipCount()
 
-	if var_334_4 > 0 and var_334_4 + var_334_11 > var_334_5:getMaxShipBag() then
+	if var_335_4 > 0 and var_335_4 + var_335_11 > var_335_5:getMaxShipBag() then
 		return false, "ship"
 	end
 
-	return true, var_334_0
+	return true, var_335_0
 end
 
-function CheckEquipLimit(arg_335_0)
-	local var_335_0 = {}
+function CheckEquipLimit(arg_336_0)
+	local var_336_0 = {}
 
-	for iter_335_0, iter_335_1 in pairs(arg_335_0) do
-		if iter_335_1.type == DROP_TYPE_EQUIP then
-			local var_335_1 = iter_335_1:getConfig("group")
+	for iter_336_0, iter_336_1 in pairs(arg_336_0) do
+		if iter_336_1.type == DROP_TYPE_EQUIP then
+			local var_336_1 = iter_336_1:getConfig("group")
 
-			if pg.equip_data_limit[var_335_1] then
-				var_335_0[var_335_1] = defaultValue(var_335_0[var_335_1], 0) + iter_335_1.count
+			if pg.equip_data_limit[var_336_1] then
+				var_336_0[var_336_1] = defaultValue(var_336_0[var_336_1], 0) + iter_336_1.count
 			end
 		end
 	end
 
-	local var_335_2 = {}
+	local var_336_2 = {}
 
-	for iter_335_2, iter_335_3 in pairs(var_335_0) do
-		local var_335_3 = pg.equip_data_limit[iter_335_2]
-		local var_335_4 = pg.equip_data_template.get_id_list_by_group[iter_335_2]
-		local var_335_5 = underscore.reduce(var_335_4, 0, function(arg_336_0, arg_336_1)
-			local var_336_0 = getProxy(EquipmentProxy):getEquipmentById(arg_336_1)
+	for iter_336_2, iter_336_3 in pairs(var_336_0) do
+		local var_336_3 = pg.equip_data_limit[iter_336_2]
+		local var_336_4 = pg.equip_data_template.get_id_list_by_group[iter_336_2]
+		local var_336_5 = underscore.reduce(var_336_4, 0, function(arg_337_0, arg_337_1)
+			local var_337_0 = getProxy(EquipmentProxy):getEquipmentById(arg_337_1)
 
-			return arg_336_0 + (var_336_0 and var_336_0.count or 0) + getProxy(BayProxy):GetEquipCountInShips(arg_336_1)
+			return arg_337_0 + (var_337_0 and var_337_0.count or 0) + getProxy(BayProxy):GetEquipCountInShips(arg_337_1)
 		end)
 
-		if var_335_5 + iter_335_3 > var_335_3.max then
-			table.insert(var_335_2, {
-				iter_335_2,
-				var_335_5 + iter_335_3 - var_335_3.max
+		if var_336_5 + iter_336_3 > var_336_3.max then
+			table.insert(var_336_2, {
+				iter_336_2,
+				var_336_5 + iter_336_3 - var_336_3.max
 			})
 		end
 	end
 
-	if #var_335_2 == 0 then
+	if #var_336_2 == 0 then
 		return false
 	end
 
-	return var_335_2
+	return var_336_2
 end
 
-function CheckShipExpOverflow(arg_337_0)
-	local var_337_0 = getProxy(BagProxy)
+function CheckShipExpOverflow(arg_338_0)
+	local var_338_0 = getProxy(BagProxy)
 
-	for iter_337_0, iter_337_1 in pairs(arg_337_0[DROP_TYPE_ITEM]) do
-		if var_337_0:getItemCountById(iter_337_0) + iter_337_1 > Item.getConfigData(iter_337_0).max_num then
+	for iter_338_0, iter_338_1 in pairs(arg_338_0[DROP_TYPE_ITEM]) do
+		if var_338_0:getItemCountById(iter_338_0) + iter_338_1 > Item.getConfigData(iter_338_0).max_num then
 			return false
 		end
 	end
@@ -4804,7 +4837,7 @@ function CheckShipExpOverflow(arg_337_0)
 	return true
 end
 
-local var_0_28 = {
+local var_0_29 = {
 	[17] = "item_type17_tip2",
 	tech = "techpackage_item_use_confirm",
 	[16] = "item_type16_tip2",
@@ -4812,29 +4845,29 @@ local var_0_28 = {
 	[13] = "item_type13_tip2"
 }
 
-function RegisterDetailButton(arg_338_0, arg_338_1, arg_338_2)
-	Drop.Change(arg_338_2)
-	switch(arg_338_2.type, {
+function RegisterDetailButton(arg_339_0, arg_339_1, arg_339_2)
+	Drop.Change(arg_339_2)
+	switch(arg_339_2.type, {
 		[DROP_TYPE_ITEM] = function()
-			if Item.StaticIsExchangeSkinType(arg_338_2:getConfig("type"), arg_338_2:getConfig("virtual_type")) then
-				local var_339_0 = Item.New({
-					id = arg_338_2.id
+			if Item.StaticIsExchangeSkinType(arg_339_2:getConfig("type"), arg_339_2:getConfig("virtual_type")) then
+				local var_340_0 = Item.New({
+					id = arg_339_2.id
 				})
-				local var_339_1 = var_339_0:getConfig("usage_arg")
-				local var_339_2 = var_339_1[3]
+				local var_340_1 = var_340_0:getConfig("usage_arg")
+				local var_340_2 = var_340_1[3]
 
-				if var_339_0:IsVItemSkinCoupon() or Item.InTimeLimitSkinAssigned(arg_338_2.id) then
-					var_339_2 = table.mergeArray(var_339_1[2], var_339_2, true)
+				if var_340_0:IsVItemSkinCoupon() or Item.InTimeLimitSkinAssigned(arg_339_2.id) then
+					var_340_2 = table.mergeArray(var_340_1[2], var_340_2, true)
 				end
 
-				local var_339_3 = {}
+				local var_340_3 = {}
 
-				for iter_339_0, iter_339_1 in ipairs(var_339_1[2]) do
-					var_339_3[iter_339_1] = true
+				for iter_340_0, iter_340_1 in ipairs(var_340_1[2]) do
+					var_340_3[iter_340_1] = true
 				end
 
-				onButton(arg_338_0, arg_338_1, function()
-					arg_338_0:closeView()
+				onButton(arg_339_0, arg_339_1, function()
+					arg_339_0:closeView()
 					pg.m02:sendNotification(GAME.LOAD_LAYERS, {
 						parentContext = getProxy(ContextProxy):getCurrentContext(),
 						context = Context.New({
@@ -4842,128 +4875,137 @@ function RegisterDetailButton(arg_338_0, arg_338_1, arg_338_2)
 							mediator = NewSkinAtlasMediator,
 							data = {
 								mode = SelectSkinLayer.MODE_VIEW,
-								itemId = arg_338_2.id,
-								selectableSkinList = underscore.map(var_339_2, function(arg_341_0)
+								itemId = arg_339_2.id,
+								selectableSkinList = underscore.map(var_340_2, function(arg_342_0)
 									return SelectableSkin.New({
-										id = arg_341_0,
-										isTimeLimit = var_339_3[arg_341_0] or false
+										id = arg_342_0,
+										isTimeLimit = var_340_3[arg_342_0] or false
 									})
 								end)
 							}
 						})
 					})
 				end, SFX_PANEL)
-				setActive(arg_338_1, true)
-			elseif arg_338_2:getConfig("usage") ~= ItemUsage.EX_RE_MAP then
-				local var_339_4 = getProxy(TechnologyProxy):getItemCanUnlockBluePrint(arg_338_2.id) and "tech" or arg_338_2:getConfig("type")
+				setActive(arg_339_1, true)
+			elseif arg_339_2:getConfig("usage") ~= ItemUsage.EX_RE_MAP then
+				local var_340_4 = getProxy(TechnologyProxy):getItemCanUnlockBluePrint(arg_339_2.id) and "tech" or arg_339_2:getConfig("type")
 
-				if var_0_28[var_339_4] then
-					local var_339_5 = {
+				if var_0_29[var_340_4] then
+					local var_340_5 = {
 						item2Row = true,
-						content = i18n(var_0_28[var_339_4]),
-						itemList = underscore.map(arg_338_2:getConfig("display_icon"), function(arg_342_0)
-							return Drop.Create(arg_342_0)
+						content = i18n(var_0_29[var_340_4]),
+						itemList = underscore.map(arg_339_2:getConfig("display_icon"), function(arg_343_0)
+							return Drop.Create(arg_343_0)
 						end)
 					}
 
-					if var_339_4 == 11 then
-						onButton(arg_338_0, arg_338_1, function()
-							arg_338_0:emit(BaseUI.ON_DROP_LIST_OWN, var_339_5)
+					if var_340_4 == 11 then
+						onButton(arg_339_0, arg_339_1, function()
+							arg_339_0:emit(BaseUI.ON_DROP_LIST_OWN, var_340_5)
 						end, SFX_PANEL)
 					else
-						onButton(arg_338_0, arg_338_1, function()
-							arg_338_0:emit(BaseUI.ON_DROP_LIST, var_339_5)
+						onButton(arg_339_0, arg_339_1, function()
+							arg_339_0:emit(BaseUI.ON_DROP_LIST, var_340_5)
 						end, SFX_PANEL)
 					end
 				end
 
-				setActive(arg_338_1, tobool(var_0_28[var_339_4]))
+				setActive(arg_339_1, tobool(var_0_29[var_340_4]))
 			end
 		end,
 		[DROP_TYPE_EQUIP] = function()
-			onButton(arg_338_0, arg_338_1, function()
-				arg_338_0:emit(BaseUI.ON_DROP, arg_338_2)
+			onButton(arg_339_0, arg_339_1, function()
+				arg_339_0:emit(BaseUI.ON_DROP, arg_339_2)
 			end, SFX_PANEL)
-			setActive(arg_338_1, true)
+			setActive(arg_339_1, true)
 		end,
 		[DROP_TYPE_SPWEAPON] = function()
-			onButton(arg_338_0, arg_338_1, function()
-				arg_338_0:emit(BaseUI.ON_DROP, arg_338_2)
+			onButton(arg_339_0, arg_339_1, function()
+				arg_339_0:emit(BaseUI.ON_DROP, arg_339_2)
 			end, SFX_PANEL)
-			setActive(arg_338_1, true)
+			setActive(arg_339_1, true)
+		end,
+		[DROP_TYPE_GALLERY] = function()
+			onButton(arg_339_0, arg_339_1, function()
+				arg_339_0:emit(BaseUI.ON_NEW_STYLE_DROP, {
+					useDeepShow = true,
+					drop = arg_339_2
+				})
+			end, SFX_PANEL)
+			setActive(arg_339_1, true)
 		end
 	}, function()
-		setActive(arg_338_1, false)
+		setActive(arg_339_1, false)
 	end)
 end
 
-function RegisterNewStyleDetailButton(arg_350_0, arg_350_1, arg_350_2)
-	Drop.Change(arg_350_2)
-	switch(arg_350_2.type, {
+function RegisterNewStyleDetailButton(arg_353_0, arg_353_1, arg_353_2)
+	Drop.Change(arg_353_2)
+	switch(arg_353_2.type, {
 		[DROP_TYPE_ITEM] = function()
-			local var_351_0 = getProxy(TechnologyProxy):getItemCanUnlockBluePrint(arg_350_2.id) and "tech" or arg_350_2:getConfig("type")
+			local var_354_0 = getProxy(TechnologyProxy):getItemCanUnlockBluePrint(arg_353_2.id) and "tech" or arg_353_2:getConfig("type")
 
-			if var_0_28[var_351_0] then
-				local var_351_1 = {
+			if var_0_29[var_354_0] then
+				local var_354_1 = {
 					useDeepShow = true,
-					showOwn = var_351_0 == 11,
-					content = i18n(var_0_28[var_351_0]),
-					itemList = underscore.map(arg_350_2:getConfig("display_icon"), function(arg_352_0)
-						return Drop.Create(arg_352_0)
+					showOwn = var_354_0 == 11,
+					content = i18n(var_0_29[var_354_0]),
+					itemList = underscore.map(arg_353_2:getConfig("display_icon"), function(arg_355_0)
+						return Drop.Create(arg_355_0)
 					end)
 				}
 
-				onButton(arg_350_0, arg_350_1, function()
-					arg_350_0:emit(BaseUI.ON_NEW_STYLE_ITEMS, var_351_1)
+				onButton(arg_353_0, arg_353_1, function()
+					arg_353_0:emit(BaseUI.ON_NEW_STYLE_ITEMS, var_354_1)
 				end, SFX_PANEL)
 			end
 
-			setActive(arg_350_1, tobool(var_0_28[var_351_0]))
+			setActive(arg_353_1, tobool(var_0_29[var_354_0]))
 		end
 	}, function()
-		setActive(arg_350_1, false)
+		setActive(arg_353_1, false)
 	end)
 end
 
-function UpdateOwnDisplay(arg_355_0, arg_355_1)
-	local var_355_0, var_355_1 = arg_355_1:getOwnedCount()
+function UpdateOwnDisplay(arg_358_0, arg_358_1)
+	local var_358_0, var_358_1 = arg_358_1:getOwnedCount()
 
-	setActive(arg_355_0, var_355_1 and var_355_0 > 0)
+	setActive(arg_358_0, var_358_1 and var_358_0 > 0)
 
-	if var_355_1 and var_355_0 > 0 then
-		setText(arg_355_0:Find("label"), i18n("word_own1"))
-		setText(arg_355_0:Find("Text"), var_355_0)
+	if var_358_1 and var_358_0 > 0 then
+		setText(arg_358_0:Find("label"), i18n("word_own1"))
+		setText(arg_358_0:Find("Text"), var_358_0)
 	end
 end
 
-function Damp(arg_356_0, arg_356_1, arg_356_2)
-	arg_356_1 = Mathf.Max(1, arg_356_1)
+function Damp(arg_359_0, arg_359_1, arg_359_2)
+	arg_359_1 = Mathf.Max(1, arg_359_1)
 
-	local var_356_0 = Mathf.Epsilon
+	local var_359_0 = Mathf.Epsilon
 
-	if arg_356_1 < var_356_0 or var_356_0 > Mathf.Abs(arg_356_0) then
-		return arg_356_0
+	if arg_359_1 < var_359_0 or var_359_0 > Mathf.Abs(arg_359_0) then
+		return arg_359_0
 	end
 
-	if arg_356_2 < var_356_0 then
+	if arg_359_2 < var_359_0 then
 		return 0
 	end
 
-	local var_356_1 = -4.605170186
+	local var_359_1 = -4.605170186
 
-	return arg_356_0 * (1 - Mathf.Exp(var_356_1 * arg_356_2 / arg_356_1))
+	return arg_359_0 * (1 - Mathf.Exp(var_359_1 * arg_359_2 / arg_359_1))
 end
 
-function checkCullResume(arg_357_0, arg_357_1)
-	if arg_357_1 or not ReflectionHelp.RefCallMethodEx(typeof("UnityEngine.CanvasRenderer"), "GetMaterial", GetComponent(arg_357_0, "CanvasRenderer"), {
+function checkCullResume(arg_360_0, arg_360_1)
+	if arg_360_1 or not ReflectionHelp.RefCallMethodEx(typeof("UnityEngine.CanvasRenderer"), "GetMaterial", GetComponent(arg_360_0, "CanvasRenderer"), {
 		typeof("System.Int32")
 	}, {
 		0
 	}) then
-		local var_357_0 = arg_357_0:GetComponentsInChildren(typeof(var_0_0.UI.Graphic)):ToTable()
+		local var_360_0 = arg_360_0:GetComponentsInChildren(typeof(var_0_0.UI.Graphic)):ToTable()
 
-		for iter_357_0, iter_357_1 in ipairs(var_357_0) do
-			iter_357_1:SetVerticesDirty()
+		for iter_360_0, iter_360_1 in ipairs(var_360_0) do
+			iter_360_1:SetVerticesDirty()
 		end
 
 		return false
@@ -4972,106 +5014,106 @@ function checkCullResume(arg_357_0, arg_357_1)
 	return true
 end
 
-function parseEquipCode(arg_358_0)
-	local var_358_0 = {}
+function parseEquipCode(arg_361_0)
+	local var_361_0 = {}
 
-	if arg_358_0 and arg_358_0 ~= "" then
-		local var_358_1 = base64.dec(arg_358_0)
+	if arg_361_0 and arg_361_0 ~= "" then
+		local var_361_1 = base64.dec(arg_361_0)
 
-		var_358_0 = string.split(var_358_1, "/")
-		var_358_0[5], var_358_0[6] = unpack(string.split(var_358_0[5], "\\"))
+		var_361_0 = string.split(var_361_1, "/")
+		var_361_0[5], var_361_0[6] = unpack(string.split(var_361_0[5], "\\"))
 
-		if #var_358_0 < 6 or arg_358_0 ~= base64.enc(table.concat({
-			table.concat(underscore.first(var_358_0, 5), "/"),
-			var_358_0[6]
+		if #var_361_0 < 6 or arg_361_0 ~= base64.enc(table.concat({
+			table.concat(underscore.first(var_361_0, 5), "/"),
+			var_361_0[6]
 		}, "\\")) then
 			pg.TipsMgr.GetInstance():ShowTips(i18n("equipcode_illegal"))
 
-			var_358_0 = {}
+			var_361_0 = {}
 		end
 	end
 
-	for iter_358_0 = 1, 6 do
-		var_358_0[iter_358_0] = var_358_0[iter_358_0] and tonumber(var_358_0[iter_358_0], 32) or 0
+	for iter_361_0 = 1, 6 do
+		var_361_0[iter_361_0] = var_361_0[iter_361_0] and tonumber(var_361_0[iter_361_0], 32) or 0
 	end
 
-	return var_358_0
+	return var_361_0
 end
 
-function buildEquipCode(arg_359_0)
-	local var_359_0 = underscore.map(arg_359_0:getAllEquipments(), function(arg_360_0)
-		return ConversionBase(32, arg_360_0 and arg_360_0.id or 0)
+function buildEquipCode(arg_362_0)
+	local var_362_0 = underscore.map(arg_362_0:getAllEquipments(), function(arg_363_0)
+		return ConversionBase(32, arg_363_0 and arg_363_0.id or 0)
 	end)
-	local var_359_1 = {
-		table.concat(var_359_0, "/"),
-		ConversionBase(32, checkExist(arg_359_0:GetSpWeapon(), {
+	local var_362_1 = {
+		table.concat(var_362_0, "/"),
+		ConversionBase(32, checkExist(arg_362_0:GetSpWeapon(), {
 			"id"
 		}) or 0)
 	}
 
-	return base64.enc(table.concat(var_359_1, "\\"))
+	return base64.enc(table.concat(var_362_1, "\\"))
 end
 
-function buildEquipAndSpCode(arg_361_0, arg_361_1)
-	local var_361_0 = underscore.map(arg_361_0, function(arg_362_0)
-		return ConversionBase(32, arg_362_0 and arg_362_0.id or 0)
+function buildEquipAndSpCode(arg_364_0, arg_364_1)
+	local var_364_0 = underscore.map(arg_364_0, function(arg_365_0)
+		return ConversionBase(32, arg_365_0 and arg_365_0.id or 0)
 	end)
-	local var_361_1 = {
-		table.concat(var_361_0, "/"),
-		ConversionBase(32, checkExist(arg_361_1, {
+	local var_364_1 = {
+		table.concat(var_364_0, "/"),
+		ConversionBase(32, checkExist(arg_364_1, {
 			"id"
 		}) or 0)
 	}
 
-	return base64.enc(table.concat(var_361_1, "\\"))
+	return base64.enc(table.concat(var_364_1, "\\"))
 end
 
-function setDirectorSpeed(arg_363_0, arg_363_1)
-	GetComponent(arg_363_0, typeof(TimelineSpeed)):SetTimelineSpeed(arg_363_1)
+function setDirectorSpeed(arg_366_0, arg_366_1)
+	GetComponent(arg_366_0, typeof(TimelineSpeed)):SetTimelineSpeed(arg_366_1)
 end
 
-function setDefaultZeroMetatable(arg_364_0)
-	return setmetatable(arg_364_0, {
-		__index = function(arg_365_0, arg_365_1)
-			if rawget(arg_365_0, arg_365_1) == nil then
-				arg_365_0[arg_365_1] = 0
+function setDefaultZeroMetatable(arg_367_0)
+	return setmetatable(arg_367_0, {
+		__index = function(arg_368_0, arg_368_1)
+			if rawget(arg_368_0, arg_368_1) == nil then
+				arg_368_0[arg_368_1] = 0
 			end
 
-			return arg_365_0[arg_365_1]
+			return arg_368_0[arg_368_1]
 		end
 	})
 end
 
-function checkABExist(arg_366_0)
+function checkABExist(arg_369_0)
 	if EDITOR_TOOL then
-		return ResourceMgr.Inst:AssetExist(arg_366_0)
+		return ResourceMgr.Inst:AssetExist(arg_369_0)
 	else
-		return PathMgr.FileExists(PathMgr.getAssetBundle(arg_366_0))
+		return PathMgr.FileExists(PathMgr.getAssetBundle(arg_369_0))
 	end
 end
 
-function compareNumber(arg_367_0, arg_367_1, arg_367_2)
-	return switch(arg_367_1, {
+function compareNumber(arg_370_0, arg_370_1, arg_370_2)
+	return switch(arg_370_1, {
 		[">"] = function()
-			return arg_367_0 > arg_367_2
+			return arg_370_0 > arg_370_2
 		end,
 		[">="] = function()
-			return arg_367_0 >= arg_367_2
+			return arg_370_0 >= arg_370_2
 		end,
 		["="] = function()
-			return arg_367_0 == arg_367_2
+			return arg_370_0 == arg_370_2
 		end,
 		["<"] = function()
-			return arg_367_0 < arg_367_2
+			return arg_370_0 < arg_370_2
 		end,
 		["<="] = function()
-			return arg_367_0 <= arg_367_2
+			return arg_370_0 <= arg_370_2
 		end
 	})
 end
 
-function ArabicToRoman(arg_373_0)
-	local var_373_0 = {
+function ArabicToRoman(arg_376_0)
+	local var_376_0 = {
 		{
 			1000,
 			"M"
@@ -5126,128 +5168,128 @@ function ArabicToRoman(arg_373_0)
 		}
 	}
 
-	local function var_373_1(arg_374_0, arg_374_1)
-		return select(2, arg_374_0:gsub(arg_374_1, ""))
+	local function var_376_1(arg_377_0, arg_377_1)
+		return select(2, arg_377_0:gsub(arg_377_1, ""))
 	end
 
-	local var_373_2 = ""
+	local var_376_2 = ""
 
-	while arg_373_0 > 0 do
-		for iter_373_0, iter_373_1 in pairs(var_373_0) do
-			local var_373_3 = iter_373_1[2]
-			local var_373_4 = iter_373_1[1]
+	while arg_376_0 > 0 do
+		for iter_376_0, iter_376_1 in pairs(var_376_0) do
+			local var_376_3 = iter_376_1[2]
+			local var_376_4 = iter_376_1[1]
 
-			while var_373_4 <= arg_373_0 do
-				var_373_2 = var_373_2 .. var_373_3
-				arg_373_0 = arg_373_0 - var_373_4
+			while var_376_4 <= arg_376_0 do
+				var_376_2 = var_376_2 .. var_376_3
+				arg_376_0 = arg_376_0 - var_376_4
 			end
 		end
 	end
 
-	if arg_373_0 > 10000 then
-		local var_373_5 = var_373_1(var_373_2, "M")
+	if arg_376_0 > 10000 then
+		local var_376_5 = var_376_1(var_376_2, "M")
 
-		var_373_2 = "M*" .. var_373_5 .. " " .. var_373_2
+		var_376_2 = "M*" .. var_376_5 .. " " .. var_376_2
 	end
 
-	return var_373_2
+	return var_376_2
 end
 
-function stringInset(arg_375_0, ...)
-	for iter_375_0, iter_375_1 in ipairs({
+function stringInset(arg_378_0, ...)
+	for iter_378_0, iter_378_1 in ipairs({
 		...
 	}) do
-		arg_375_0 = string.gsub(arg_375_0, "$" .. iter_375_0, iter_375_1)
+		arg_378_0 = string.gsub(arg_378_0, "$" .. iter_378_0, iter_378_1)
 	end
 
-	return arg_375_0
+	return arg_378_0
 end
 
-function StringStartsWith(arg_376_0, arg_376_1)
-	return string.sub(arg_376_0, 1, string.len(arg_376_1)) == arg_376_1
+function StringStartsWith(arg_379_0, arg_379_1)
+	return string.sub(arg_379_0, 1, string.len(arg_379_1)) == arg_379_1
 end
 
-function GetActTimeDesc(arg_377_0, arg_377_1, arg_377_2, arg_377_3, arg_377_4, arg_377_5, arg_377_6, arg_377_7, arg_377_8)
-	if arg_377_0 then
-		arg_377_1 = false
+function GetActTimeDesc(arg_380_0, arg_380_1, arg_380_2, arg_380_3, arg_380_4, arg_380_5, arg_380_6, arg_380_7, arg_380_8)
+	if arg_380_0 then
+		arg_380_1 = false
 	end
 
-	if arg_377_1 then
-		return i18n("act_remaster_time_desc", arg_377_2, arg_377_3, arg_377_4, arg_377_5)
+	if arg_380_1 then
+		return i18n("act_remaster_time_desc", arg_380_2, arg_380_3, arg_380_4, arg_380_5)
 	else
-		local var_377_0 = arg_377_6
-		local var_377_1 = arg_377_7
-		local var_377_2 = arg_377_8
-		local var_377_3 = var_377_0
-		local var_377_4 = var_377_1
-		local var_377_5 = var_377_2
+		local var_380_0 = arg_380_6
+		local var_380_1 = arg_380_7
+		local var_380_2 = arg_380_8
+		local var_380_3 = var_380_0
+		local var_380_4 = var_380_1
+		local var_380_5 = var_380_2
 
-		if var_377_0 == "23" and var_377_1 == "59" and var_377_2 == "59" then
-			var_377_3 = "24"
+		if var_380_0 == "23" and var_380_1 == "59" and var_380_2 == "59" then
+			var_380_3 = "24"
 
-			local var_377_6 = "0"
-			local var_377_7 = "0"
+			local var_380_6 = "0"
+			local var_380_7 = "0"
 		end
 
-		if arg_377_0 then
-			if var_377_0 == "00" and var_377_1 == "00" and var_377_2 == "00" then
-				return i18n("act_remaster_time_desc_with_hours_without_ch", arg_377_2, arg_377_3, arg_377_4, arg_377_5 - 1, "23", "59", "59")
+		if arg_380_0 then
+			if var_380_0 == "00" and var_380_1 == "00" and var_380_2 == "00" then
+				return i18n("act_remaster_time_desc_with_hours_without_ch", arg_380_2, arg_380_3, arg_380_4, arg_380_5 - 1, "23", "59", "59")
 			else
-				return i18n("act_remaster_time_desc_with_hours_without_ch", arg_377_2, arg_377_3, arg_377_4, arg_377_5, var_377_0, var_377_1, var_377_2)
+				return i18n("act_remaster_time_desc_with_hours_without_ch", arg_380_2, arg_380_3, arg_380_4, arg_380_5, var_380_0, var_380_1, var_380_2)
 			end
 		else
-			return i18n("act_remaster_time_desc_with_hours", arg_377_2, arg_377_3, arg_377_4, arg_377_5, var_377_3)
+			return i18n("act_remaster_time_desc_with_hours", arg_380_2, arg_380_3, arg_380_4, arg_380_5, var_380_3)
 		end
 	end
 end
 
-function addSubLayer(arg_378_0, arg_378_1, arg_378_2, arg_378_3, arg_378_4)
-	if arg_378_2 then
-		while arg_378_1.parent do
-			arg_378_1 = arg_378_1.parent
+function addSubLayer(arg_381_0, arg_381_1, arg_381_2, arg_381_3, arg_381_4)
+	if arg_381_2 then
+		while arg_381_1.parent do
+			arg_381_1 = arg_381_1.parent
 		end
 	end
 
-	local var_378_0 = {
-		parentContext = arg_378_1,
-		context = arg_378_0,
-		callback = arg_378_3
+	local var_381_0 = {
+		parentContext = arg_381_1,
+		context = arg_381_0,
+		callback = arg_381_3
 	}
 
-	var_378_0 = arg_378_4 and table.merge(var_378_0, arg_378_4) or var_378_0
+	var_381_0 = arg_381_4 and table.merge(var_381_0, arg_381_4) or var_381_0
 
-	pg.m02:sendNotification(GAME.LOAD_LAYERS, var_378_0)
+	pg.m02:sendNotification(GAME.LOAD_LAYERS, var_381_0)
 end
 
-function PackIntToString(arg_379_0, arg_379_1)
-	return tostring(arg_379_0) .. "," .. tostring(arg_379_1)
+function PackIntToString(arg_382_0, arg_382_1)
+	return tostring(arg_382_0) .. "," .. tostring(arg_382_1)
 end
 
-function UnpackIntFromString(arg_380_0)
-	local var_380_0, var_380_1 = string.match(arg_380_0, "(%-?%d+),(%-?%d+)")
+function UnpackIntFromString(arg_383_0)
+	local var_383_0, var_383_1 = string.match(arg_383_0, "(%-?%d+),(%-?%d+)")
 
-	return tonumber(var_380_0), tonumber(var_380_1)
+	return tonumber(var_383_0), tonumber(var_383_1)
 end
 
-function getRandomIdxByWeights(arg_381_0)
-	local var_381_0 = 0
+function getRandomIdxByWeights(arg_384_0)
+	local var_384_0 = 0
 
-	for iter_381_0, iter_381_1 in ipairs(arg_381_0) do
-		var_381_0 = var_381_0 + iter_381_1
+	for iter_384_0, iter_384_1 in ipairs(arg_384_0) do
+		var_384_0 = var_384_0 + iter_384_1
 	end
 
-	assert(var_381_0 ~= 0, "总权重为0")
+	assert(var_384_0 ~= 0, "总权重为0")
 
-	local var_381_1 = math.random(1, var_381_0)
-	local var_381_2 = 0
+	local var_384_1 = math.random(1, var_384_0)
+	local var_384_2 = 0
 
-	for iter_381_2, iter_381_3 in ipairs(arg_381_0) do
-		var_381_2 = var_381_2 + iter_381_3
+	for iter_384_2, iter_384_3 in ipairs(arg_384_0) do
+		var_384_2 = var_384_2 + iter_384_3
 
-		if var_381_1 <= var_381_2 then
-			return iter_381_2
+		if var_384_1 <= var_384_2 then
+			return iter_384_2
 		end
 	end
 
-	return #arg_381_0
+	return #arg_384_0
 end

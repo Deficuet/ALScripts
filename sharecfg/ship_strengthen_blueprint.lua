@@ -41159,7 +41159,6 @@ end)()
 		effect_desc = "突破至5星|鉴赏解锁：技能、邮件、委托完成",
 		effect_equipment_proficiency = "",
 		effect_attr = "",
-		effect_base = "",
 		special = 1,
 		effect_skin = 0,
 		id = 4220,
@@ -41172,6 +41171,11 @@ end)()
 			0,
 			0,
 			196
+		},
+		effect_base = {
+			2,
+			1,
+			2
 		},
 		effect_dialog = {
 			"skill",

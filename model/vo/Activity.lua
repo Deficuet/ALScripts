@@ -717,25 +717,43 @@ function var_0_0.readyToAchieve(arg_25_0)
 			return false
 		end,
 		[ActivityConst.ACTIVITY_TYPE_TASK_POOL] = function(arg_57_0)
-			local var_57_0 = arg_57_0:getConfig("config_data")
-			local var_57_1 = getProxy(TaskProxy)
+			local var_57_0 = arg_57_0:getConfig("config_client") or {}
+			local var_57_1 = getProxy(ActivityProxy)
 
-			if arg_57_0.data1 >= #var_57_0 then
+			for iter_57_0, iter_57_1 in ipairs({
+				"pt_act",
+				"task_act"
+			}) do
+				local var_57_2 = var_57_0[iter_57_1]
+
+				if var_57_2 and var_57_2 ~= 0 then
+					local var_57_3 = var_57_1:getActivityById(var_57_2)
+
+					if var_57_3 and var_57_3:readyToAchieve() then
+						return true
+					end
+				end
+			end
+
+			local var_57_4 = arg_57_0:getConfig("config_data")
+			local var_57_5 = getProxy(TaskProxy)
+
+			if arg_57_0.data1 >= #var_57_4 then
 				return false
 			end
 
-			local var_57_2 = pg.TimeMgr.GetInstance()
-			local var_57_3 = (var_57_2:DiffDay(arg_57_0:getStartTime(), var_57_2:GetServerTime()) + 1) * arg_57_0:getConfig("config_id")
+			local var_57_6 = pg.TimeMgr.GetInstance()
+			local var_57_7 = (var_57_6:DiffDay(arg_57_0:getStartTime(), var_57_6:GetServerTime()) + 1) * arg_57_0:getConfig("config_id")
 
-			var_57_3 = var_57_3 > #var_57_0 and #var_57_0 or var_57_3
+			var_57_7 = var_57_7 > #var_57_4 and #var_57_4 or var_57_7
 
-			local var_57_4 = _.any(var_57_0, function(arg_58_0)
-				local var_58_0 = var_57_1:getTaskById(arg_58_0)
+			local var_57_8 = _.any(var_57_4, function(arg_58_0)
+				local var_58_0 = var_57_5:getTaskById(arg_58_0)
 
 				return var_58_0 and var_58_0:isFinish()
 			end)
 
-			return var_57_3 - arg_57_0.data1 > 0 and var_57_4
+			return var_57_7 - arg_57_0.data1 > 0 and var_57_8
 		end,
 		[ActivityConst.ACTIVITY_TYPE_EVENT] = function(arg_59_0)
 			local var_59_0 = getProxy(PlayerProxy):getData().id

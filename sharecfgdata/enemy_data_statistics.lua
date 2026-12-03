@@ -171851,7 +171851,7 @@ end)()
 		speed = 15,
 		luck = 0,
 		antisub = 0,
-		scale = 200,
+		scale = 120,
 		wave_fx = "",
 		prefab = "unknownV_boss_creep",
 		cannon_growth = 0,

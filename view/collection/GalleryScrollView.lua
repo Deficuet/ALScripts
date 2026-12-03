@@ -109,6 +109,10 @@ function var_0_0.openPicViewLayer(arg_14_0, arg_14_1)
 		return
 	end
 
+	if GalleryConst.CheckLockTip(var_14_0.id) then
+		return
+	end
+
 	LoadContextCommand.LoadLayerOnTopContext(Context.New({
 		mediator = AppreciatePicViewMediator,
 		viewComponent = AppreciatePicViewLayer,
@@ -129,7 +133,10 @@ function var_0_0.openPicViewLayer(arg_14_0, arg_14_1)
 				if iter_16_1 then
 					local var_16_0 = arg_14_0:getPicInfoForShowByIndex(iter_16_0)
 
-					arg_14_0:updateCardUsedTag(var_16_0, iter_16_1)
+					if var_16_0 then
+						arg_14_0:updateCardUsedTag(var_16_0, iter_16_1)
+						arg_14_0:updateCardNewTag(var_16_0, iter_16_1)
+					end
 				end
 			end
 		end
@@ -174,123 +181,140 @@ function var_0_0.updateCard(arg_19_0, arg_19_1, arg_19_2)
 	setText(var_19_5, "#" .. var_19_0)
 	arg_19_0:updateCardImg(var_19_1, arg_19_2)
 	arg_19_0:updateCardUsedTag(var_19_1, arg_19_2)
+	GalleryConst.UpdateCardLockState(arg_19_2, var_19_1.id, "LockMask")
+	arg_19_0:updateCardNewTag(var_19_1, arg_19_2)
 end
 
-function var_0_0.updateCardImg(arg_20_0, arg_20_1, arg_20_2)
-	local var_20_0 = arg_20_2:Find("CardImg")
-	local var_20_1 = arg_20_0:getPreviewPicPath(arg_20_1)
-	local var_20_2 = GetFileName(var_20_1)
+function var_0_0.updateCardNewTag(arg_20_0, arg_20_1, arg_20_2)
+	local var_20_0 = arg_20_2:Find("NewTag")
 
-	setActive(var_20_0, true)
-	arg_20_0.resLoader:LoadSprite(var_20_1, var_20_2, var_20_0, false)
+	if not IsNil(var_20_0) then
+		setActive(var_20_0, AppreciatePicConst.isNewPicInfo(arg_20_1))
+	end
 end
 
-function var_0_0.updateCardUsedTag(arg_21_0, arg_21_1, arg_21_2)
-	local var_21_0 = arg_21_2:Find("UsedTag")
+function var_0_0.updateCardImg(arg_21_0, arg_21_1, arg_21_2)
+	local var_21_0 = arg_21_2:Find("CardImg")
+	local var_21_1 = arg_21_0:getPreviewPicPath(arg_21_1)
+	local var_21_2 = GetFileName(var_21_1)
 
-	setActive(var_21_0, arg_21_0:isPicUsed(arg_21_1))
+	setActive(var_21_0, true)
+	arg_21_0.resLoader:LoadSprite(var_21_1, var_21_2, var_21_0, false)
 end
 
-function var_0_0.updateEmptyCard(arg_22_0, arg_22_1)
-	local var_22_0
+function var_0_0.updateCardUsedTag(arg_22_0, arg_22_1, arg_22_2)
+	local var_22_0 = arg_22_2:Find("UsedTag")
 
-	for iter_22_0, iter_22_1 in ipairs(arg_22_0.owner.picInfoListForShow) do
-		if iter_22_1 then
-			var_22_0 = iter_22_1
+	setActive(var_22_0, arg_22_0:isPicUsed(arg_22_1))
+end
+
+function var_0_0.updateEmptyCard(arg_23_0, arg_23_1)
+	local var_23_0
+
+	for iter_23_0, iter_23_1 in ipairs(arg_23_0.owner.picInfoListForShow) do
+		if iter_23_1 then
+			var_23_0 = iter_23_1
 
 			break
 		end
 	end
 
-	if not var_22_0 then
+	if not var_23_0 then
 		return
 	end
 
-	local var_22_1 = arg_22_1:Find("SelectBtn")
+	local var_23_1 = arg_23_1:Find("SelectBtn")
 
-	setActive(var_22_1, false)
+	setActive(var_23_1, false)
 
-	local var_22_2 = arg_22_1:Find("BlackMask")
+	local var_23_2 = arg_23_1:Find("BlackMask")
 
-	setActive(var_22_2, true)
+	setActive(var_23_2, true)
 
-	local var_22_3 = arg_22_1:Find("CardNum")
+	local var_23_3 = arg_23_1:Find("CardNum")
 
-	setActive(var_22_3, false)
+	setActive(var_23_3, false)
 
-	local var_22_4 = arg_22_1:Find("UsedTag")
+	local var_23_4 = arg_23_1:Find("UsedTag")
 
-	setActive(var_22_4, false)
-	arg_22_0:updateCardImg(var_22_0, arg_22_1)
-	arg_22_0:updateEmptyCardDownloadState(arg_22_1)
-end
+	setActive(var_23_4, false)
 
-function var_0_0.updateEmptyCardDownloadState(arg_23_0, arg_23_1)
-	local var_23_0 = arg_23_1:Find("BlackMask")
+	local var_23_5 = arg_23_1:Find("LockMask")
 
-	setActive(var_23_0, true)
-
-	local var_23_1 = var_23_0:Find("Update")
-	local var_23_2 = var_23_1:Find("Btn")
-	local var_23_3 = var_23_2:Find("Text")
-	local var_23_4 = var_23_1:Find("Progress")
-	local var_23_5 = arg_23_0.owner:isGalleryDownloading()
-
-	setActive(var_23_1, true)
-	setActive(var_23_2, not var_23_5)
-	setActive(var_23_4, var_23_5)
-
-	if var_23_5 then
-		local var_23_6, var_23_7 = arg_23_0.owner:getGalleryDownloadProgress()
-
-		setText(var_23_3, i18n("word_manga_updating", var_23_6, var_23_7))
-	elseif arg_23_0.owner:isGalleryDownloadFailed() then
-		setText(var_23_3, i18n("word_manga_updatefailure"))
-	else
-		setText(var_23_3, i18n("word_manga_checktoupdate"))
+	if not IsNil(var_23_5) then
+		setActive(var_23_5, false)
 	end
 
-	onButton(arg_23_0.owner, var_23_2, function()
-		arg_23_0.owner:showDownloadMsgBox()
+	arg_23_0:updateCardImg(var_23_0, arg_23_1)
+	arg_23_0:updateEmptyCardDownloadState(arg_23_1)
+end
+
+function var_0_0.updateEmptyCardDownloadState(arg_24_0, arg_24_1)
+	local var_24_0 = arg_24_1:Find("BlackMask")
+
+	setActive(var_24_0, true)
+
+	local var_24_1 = var_24_0:Find("Update")
+	local var_24_2 = var_24_1:Find("Btn")
+	local var_24_3 = var_24_2:Find("Text")
+	local var_24_4 = var_24_1:Find("Progress")
+	local var_24_5 = arg_24_0.owner:isGalleryDownloading()
+
+	setActive(var_24_1, true)
+	setActive(var_24_2, not var_24_5)
+	setActive(var_24_4, var_24_5)
+
+	if var_24_5 then
+		local var_24_6, var_24_7 = arg_24_0.owner:getGalleryDownloadProgress()
+
+		setText(var_24_3, i18n("word_manga_updating", var_24_6, var_24_7))
+	elseif arg_24_0.owner:isGalleryDownloadFailed() then
+		setText(var_24_3, i18n("word_manga_updatefailure"))
+	else
+		setText(var_24_3, i18n("word_manga_checktoupdate"))
+	end
+
+	onButton(arg_24_0.owner, var_24_2, function()
+		arg_24_0.owner:showDownloadMsgBox()
 	end, SFX_PANEL)
 end
 
-function var_0_0.updateEmptyCardDownloadStateList(arg_25_0)
-	if arg_25_0:isDestroyed() then
+function var_0_0.updateEmptyCardDownloadStateList(arg_26_0)
+	if arg_26_0:isDestroyed() then
 		return
 	end
 
-	for iter_25_0, iter_25_1 in pairs(arg_25_0.cardTFList) do
-		if iter_25_1 and arg_25_0:getPicInfoForShowByIndex(iter_25_0) == false then
-			arg_25_0:updateEmptyCardDownloadState(iter_25_1)
+	for iter_26_0, iter_26_1 in pairs(arg_26_0.cardTFList) do
+		if iter_26_1 and arg_26_0:getPicInfoForShowByIndex(iter_26_0) == false then
+			arg_26_0:updateEmptyCardDownloadState(iter_26_1)
 
 			break
 		end
 	end
 end
 
-function var_0_0.getPreviewPicPath(arg_26_0, arg_26_1)
-	return GalleryConst.GetGalleryPreviewPicPathByID(arg_26_1.id)
+function var_0_0.getPreviewPicPath(arg_27_0, arg_27_1)
+	return GalleryConst.GetGalleryPreviewPicPathByID(arg_27_1.id)
 end
 
-function var_0_0.isPicUsed(arg_27_0, arg_27_1)
-	return AppreciatePicConst.isUsedPicInfo(arg_27_1)
+function var_0_0.isPicUsed(arg_28_0, arg_28_1)
+	return AppreciatePicConst.isUsedPicInfo(arg_28_1)
 end
 
-function var_0_0.getPicInfoListForShow(arg_28_0)
-	local var_28_0 = {}
+function var_0_0.getPicInfoListForShow(arg_29_0)
+	local var_29_0 = {}
 
-	for iter_28_0, iter_28_1 in ipairs(arg_28_0.owner.picInfoListForShow) do
-		if iter_28_1 then
-			table.insert(var_28_0, iter_28_1)
+	for iter_29_0, iter_29_1 in ipairs(arg_29_0.owner.picInfoListForShow) do
+		if iter_29_1 then
+			table.insert(var_29_0, iter_29_1)
 		end
 	end
 
-	return var_28_0
+	return var_29_0
 end
 
-function var_0_0.getPicInfoForShowByIndex(arg_29_0, arg_29_1)
-	return arg_29_0.owner:getPicInfoForShowByIndex(arg_29_1)
+function var_0_0.getPicInfoForShowByIndex(arg_30_0, arg_30_1)
+	return arg_30_0.owner:getPicInfoForShowByIndex(arg_30_1)
 end
 
 return var_0_0

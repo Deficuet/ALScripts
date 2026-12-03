@@ -51,6 +51,7 @@ function var_0_0.OnInit(arg_2_0)
 	setActive(arg_2_0.spDay, false)
 	setText(arg_2_0._tf:Find("login/Text"), i18n("yearly_sign_in"))
 	setText(arg_2_0._tf:Find("login/count/Text"), i18n("word_date"))
+	changeToScrollText(arg_2_0._tf:Find("timer/Text"), i18n("monthsign_timer"))
 end
 
 function var_0_0.OnDataSetting(arg_4_0)

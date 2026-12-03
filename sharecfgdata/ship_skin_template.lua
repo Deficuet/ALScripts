@@ -73946,6 +73946,151 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.ship_skin_template[202042] = {
+		ship_group = 20204,
+		name = "白羽的祈祷 ",
+		hand_id = 1,
+		lover_kiss = "lip03",
+		bgm = "",
+		illustrator2 = -1,
+		id = 202042,
+		gyro = 0,
+		group_index = 2,
+		purchase_offset = "",
+		painting = "daiduo_3",
+		lover_hand = "hand_1_02",
+		l2d_drag_rate = "",
+		prefab = "daiduo_3",
+		shop_type_id = 19,
+		part_scale = "",
+		shop_id = 0,
+		lip_smoothing = 0,
+		l2d_animations = "",
+		shop_dynamic_hx = 0,
+		illustrator = -1,
+		bg = "322",
+		double_char = 0,
+		spine_use_live2d = 0,
+		spine_action_offset = false,
+		spine_offset_profile = "",
+		skin_type = 4,
+		skeleton_default_skin = "",
+		bg_sp = "",
+		voice_actor_2 = -1,
+		voice_lang = "",
+		l2d_para_range = "",
+		l2d_voice_calibrate = "",
+		l2d_ignore_drag = 0,
+		l2d_se = "",
+		main_UI_FX = "",
+		special_effects = "",
+		desc = "愿主人在穿越密林时，前路皆化坦途，平安抵达黛朵身边……啊，是主人？黛朵刚刚还在心中祈愿，您竟真的如回应般出现了呢……",
+		voice_actor = 169,
+		change_skin = "",
+		rarity_bg = "",
+		time = "",
+		get_showing = "",
+		lip_sync_gain = 0,
+		show_skin = "stand",
+		ship_l2d_id = "",
+		tag = {
+			6,
+			2
+		},
+		live2d_offset = {
+			0,
+			0,
+			0
+		},
+		shop_offset = {
+			46,
+			-65,
+			0,
+			0.65
+		},
+		live2d_offset_profile = {
+			46,
+			-65,
+			0,
+			0.65
+		},
+		fx_container = {
+			{
+				0,
+				1.99185,
+				1.15
+			},
+			{
+				0,
+				0,
+				0
+			},
+			{
+				0,
+				0.75,
+				-1.299
+			},
+			{
+				0,
+				0,
+				0
+			}
+		},
+		bound_bone = {
+			cannon = {
+				{
+					1.136,
+					0.902,
+					0
+				}
+			},
+			vicegun = {
+				{
+					1.288,
+					0.834,
+					0
+				}
+			},
+			torpedo = {
+				{
+					0,
+					0,
+					0
+				}
+			},
+			antiaircraft = {
+				{
+					0.819,
+					2.431,
+					0
+				}
+			}
+		},
+		smoke = {
+			{
+				50,
+				{
+					{
+						"smoke",
+						{
+							-0.638,
+							2.603,
+							-0.568
+						}
+					}
+				}
+			}
+		},
+		spine_offset = {
+			80,
+			-36,
+			0,
+			0.65
+		}
+	}
+end)()
+
+(function()
 	_G.pg.base.ship_skin_template[202070] = {
 		ship_group = 20207,
 		name = "南安普顿",
@@ -124560,6 +124705,179 @@ end)()
 					}
 				}
 			}
+		},
+		get_showing = {
+			show = 1,
+			data = {
+				{
+					1401,
+					280,
+					2.5,
+					0,
+					-125,
+					2
+				},
+				{
+					324,
+					-374,
+					2.8,
+					-152,
+					0,
+					2
+				},
+				{
+					-968,
+					-157,
+					2.5,
+					0,
+					175,
+					2
+				}
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.ship_skin_template[301296] = {
+		ship_group = 30129,
+		name = "恋天使的呼唤",
+		hand_id = 14,
+		lover_kiss = "lip02",
+		bgm = "",
+		illustrator2 = -1,
+		id = 301296,
+		gyro = 0,
+		group_index = 6,
+		purchase_offset = "",
+		painting = "daofeng_8",
+		lover_hand = "hand_2_02",
+		l2d_drag_rate = "",
+		prefab = "daofeng_8",
+		shop_type_id = 19,
+		part_scale = "",
+		shop_id = 0,
+		lip_smoothing = 0,
+		l2d_animations = "",
+		shop_dynamic_hx = 0,
+		illustrator = -1,
+		bg = "493",
+		double_char = 0,
+		spine_use_live2d = 0,
+		spine_action_offset = false,
+		skeleton_default_skin = "",
+		skin_type = 4,
+		voice_lang = "",
+		bg_sp = "",
+		voice_actor_2 = -1,
+		l2d_voice_calibrate = "",
+		l2d_ignore_drag = 0,
+		l2d_se = "",
+		main_UI_FX = "",
+		special_effects = "",
+		desc = "等你很久了哦，指挥官~这里是恋天使构造的秘密空间，是独属于恋人的二人世界。能进入这里就说明……你的心已经属于我了呢，嘿嘿~",
+		voice_actor = 284,
+		change_skin = "",
+		rarity_bg = "",
+		time = "",
+		l2d_para_range = "",
+		lip_sync_gain = 0,
+		live2d_offset_profile = "",
+		show_skin = "stand",
+		ship_l2d_id = "",
+		tag = {
+			6,
+			2
+		},
+		live2d_offset = {
+			0,
+			0,
+			0
+		},
+		shop_offset = {
+			138,
+			-931,
+			0,
+			0.6
+		},
+		spine_offset_profile = {
+			-54,
+			-547,
+			0,
+			0.4
+		},
+		fx_container = {
+			{
+				0,
+				1.99185,
+				1.15
+			},
+			{
+				0,
+				0,
+				0
+			},
+			{
+				0,
+				0.75,
+				-1.299
+			},
+			{
+				0,
+				0,
+				0
+			}
+		},
+		bound_bone = {
+			cannon = {
+				{
+					0.725,
+					0.738,
+					0
+				}
+			},
+			vicegun = {
+				{
+					0.819,
+					0.944,
+					0
+				}
+			},
+			torpedo = {
+				{
+					0,
+					0,
+					0
+				}
+			},
+			antiaircraft = {
+				{
+					0.553,
+					2.371,
+					0
+				}
+			}
+		},
+		smoke = {
+			{
+				50,
+				{
+					{
+						"smoke",
+						{
+							-0.59,
+							2.374,
+							0
+						}
+					}
+				}
+			}
+		},
+		spine_offset = {
+			138,
+			-931,
+			0,
+			0.6
 		},
 		get_showing = {
 			show = 1,

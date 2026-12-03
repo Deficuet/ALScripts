@@ -1152,7 +1152,7 @@ pg.base.world_item_data_template = {}
 		item_transform_item_type = 0,
 		name = "档案坐标记录仪10",
 		item_transform_item_id = 0,
-		display = "解析后可以接到档案任务，前往对应的档案海域完成任务，回收档案。 ",
+		display = "解析后可以获得一系列档案任务，前往对应海域完成任务可回收总计11份档案（500-1至500-6、501-1至501-5）。<color=#ff5c5c>该物品仅能购买1次，不会随大型作战周期性重置而重置，购买后将会自动使用。档案任务同一时间只能接取一组。</color>",
 		log_text = "",
 		sort_priority = 1,
 		usage = "usage_undefined",

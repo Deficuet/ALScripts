@@ -45,7 +45,8 @@ function var_0_0.Ctor(arg_1_0)
 		MainPrevPeriodCrusingChargeTipSequence.New(),
 		MainCalcHxSequence.New(),
 		MainGuideSequence.New(),
-		MainOpenSystemSequence.New()
+		MainOpenSystemSequence.New(),
+		MainManualsSequence.New()
 	}
 end
 

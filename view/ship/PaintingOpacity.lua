@@ -52,6 +52,8 @@ function var_0_0.ResizeRenderTexture(arg_5_0, arg_5_1, arg_5_2)
 	arg_5_0._rt = UnityEngine.RenderTexture.New(arg_5_1, arg_5_2, 0)
 	arg_5_0._camera.targetTexture = arg_5_0._rt
 
+	arg_5_0:ClearRenderTextureContent()
+
 	if arg_5_0._rawImage then
 		arg_5_0._rawImage.texture = arg_5_0._rt
 	end
@@ -210,61 +212,72 @@ function var_0_0.SetLive2DPainting(arg_22_0, arg_22_1, arg_22_2)
 	arg_22_0:SetRawImageAlpha(1)
 end
 
-function var_0_0.ClearRendererTexture(arg_23_0)
-	if not arg_23_0._rt then
+function var_0_0.ClearRenderTextureContent(arg_23_0)
+	if not arg_23_0._rt or IsNil(arg_23_0._camera) then
 		return
 	end
 
-	arg_23_0._camera.targetTexture = nil
+	arg_23_0._camera.clearFlags = CameraClearFlags.SolidColor
+	arg_23_0._camera.backgroundColor = Color.New(0, 0, 0, 0)
 
-	arg_23_0._rt:Release()
-	UnityEngine.Object.Destroy(arg_23_0._rt)
-
-	arg_23_0._rt = nil
+	arg_23_0._camera:Render()
 end
 
-function var_0_0.GetCanvasTF(arg_24_0)
-	return arg_24_0._canvasTF
-end
-
-function var_0_0.SetVisible(arg_25_0, arg_25_1)
-	if IsNil(arg_25_0._go) then
+function var_0_0.ClearRendererTexture(arg_24_0)
+	if not arg_24_0._rt then
 		return
 	end
 
-	setActive(arg_25_0._go, arg_25_1)
-	arg_25_0:SetRawImageAlpha(arg_25_1 and 1 or 0)
+	arg_24_0._camera.targetTexture = nil
+
+	arg_24_0._rt:Release()
+	UnityEngine.Object.Destroy(arg_24_0._rt)
+
+	arg_24_0._rt = nil
 end
 
-function var_0_0.GetVisible(arg_26_0)
+function var_0_0.GetCanvasTF(arg_25_0)
+	return arg_25_0._canvasTF
+end
+
+function var_0_0.SetVisible(arg_26_0, arg_26_1)
 	if IsNil(arg_26_0._go) then
+		return
+	end
+
+	setActive(arg_26_0._go, arg_26_1)
+	arg_26_0:SetRawImageAlpha(arg_26_1 and 1 or 0)
+end
+
+function var_0_0.GetVisible(arg_27_0)
+	if IsNil(arg_27_0._go) then
 		return false
 	end
 
-	return isActive(arg_26_0._go)
+	return isActive(arg_27_0._go)
 end
 
-function var_0_0.Dispose(arg_27_0)
-	if arg_27_0._isDispose then
+function var_0_0.Dispose(arg_28_0)
+	if arg_28_0._isDispose then
 		return
 	end
 
 	print("dispose opacity")
 
-	arg_27_0._isDispose = true
+	arg_28_0._isDispose = true
 
-	arg_27_0:DisablePainting()
-	arg_27_0:InvokeDelayCallback()
+	arg_28_0:DisablePainting()
+	arg_28_0:InvokeDelayCallback()
 
-	if arg_27_0.timer then
-		arg_27_0.timer:Stop()
+	if arg_28_0.timer then
+		arg_28_0.timer:Stop()
 
-		arg_27_0.timer = nil
+		arg_28_0.timer = nil
 	end
 
-	arg_27_0:ClearAlphaTween()
-	arg_27_0:ClearRendererTexture()
-	Destroy(arg_27_0._go)
+	arg_28_0:ClearAlphaTween()
+	arg_28_0:ClearRendererTexture()
+	Destroy(arg_28_0._go)
 end
 
 return var_0_0

@@ -187703,7 +187703,7 @@ end)()
 		display = "仿照安克雷奇国立天文台样式所制作的纪念勋章。你揭开了帷幕，你跨越了天穹，过去未来于此刻相连，新的时代到来了",
 		name = "天穹之星纪念勋章",
 		drop_arg = "",
-		type = 98,
+		type = 0,
 		drop_oil_max = 0,
 		virtual_type = 0,
 		shop_id = -1,
@@ -196425,6 +196425,34 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.item_virtual_data_statistics[66134] = {
+		display = "用于「人气投票·心意回礼」活动兑换，活动结束后将会消失",
+		name = "训练点数",
+		drop_arg = "",
+		type = 0,
+		album_config = "",
+		drop_oil_max = 0,
+		shop_id = -1,
+		replace_item = 0,
+		virtual_type = 103,
+		id = 66134,
+		link_id = 51167,
+		icon = "Props/xunliandianshu_2025toupiao",
+		order = 0,
+		rarity = 2,
+		max_num = 0,
+		time_limit = 0,
+		drop_gold_max = 0,
+		is_world = 0,
+		display_icon = {},
+		price = {},
+		index = {},
+		shiptrans_id = {},
+		combination_display = {}
+	}
+end)()
+
+(function()
 	_G.pg.base.item_virtual_data_statistics[67001] = {
 		display = "用于头像框活动兑换，活动结束后将会消失",
 		name = "训练点数",
@@ -196533,6 +196561,127 @@ end)()
 		index = {},
 		shiptrans_id = {},
 		combination_display = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.item_virtual_data_statistics[67006] = {
+		display = "用于「限时体验商店」兑换角色限时换装",
+		name = "换装体验券",
+		drop_arg = "",
+		type = 98,
+		album_config = "",
+		drop_oil_max = 0,
+		shop_id = 1,
+		replace_item = 0,
+		virtual_type = 0,
+		id = 67006,
+		link_id = 0,
+		icon = "Props/skinTicket",
+		order = 0,
+		rarity = 4,
+		max_num = 0,
+		time_limit = 0,
+		drop_gold_max = 0,
+		is_world = 0,
+		display_icon = {},
+		price = {},
+		index = {},
+		shiptrans_id = {},
+		combination_display = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.item_virtual_data_statistics[67007] = {
+		display = "2025人气投票·心意回礼活动奖励。可在主界面右下角切换出「收藏」-「插画」中查看并选用。",
+		name = "过场图：予你",
+		drop_arg = "",
+		type = 0,
+		drop_oil_max = 0,
+		virtual_type = 0,
+		shop_id = -1,
+		replace_item = 0,
+		id = 67007,
+		link_id = 0,
+		icon = "Props/guochangtu",
+		order = 0,
+		rarity = 4,
+		max_num = 0,
+		time_limit = 0,
+		drop_gold_max = 0,
+		is_world = 0,
+		display_icon = {},
+		price = {},
+		index = {},
+		shiptrans_id = {},
+		combination_display = {},
+		album_config = {
+			2,
+			5140901
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.item_virtual_data_statistics[67008] = {
+		display = "2025人气投票·心意回礼活动奖励。可在主界面右下角切换出「收藏」-「插画」中查看并选用。",
+		name = "过场图：此夜",
+		drop_arg = "",
+		type = 0,
+		drop_oil_max = 0,
+		virtual_type = 0,
+		shop_id = -1,
+		replace_item = 0,
+		id = 67008,
+		link_id = 0,
+		icon = "Props/guochangtu",
+		order = 0,
+		rarity = 4,
+		max_num = 0,
+		time_limit = 0,
+		drop_gold_max = 0,
+		is_world = 0,
+		display_icon = {},
+		price = {},
+		index = {},
+		shiptrans_id = {},
+		combination_display = {},
+		album_config = {
+			2,
+			5140901
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.item_virtual_data_statistics[67009] = {
+		display = "2025人气投票·心意回礼活动奖励。可在主界面右下角切换出「收藏」-「插画」中查看并选用。",
+		name = "过场图：回眸",
+		drop_arg = "",
+		type = 0,
+		drop_oil_max = 0,
+		virtual_type = 0,
+		shop_id = -1,
+		replace_item = 0,
+		id = 67009,
+		link_id = 0,
+		icon = "Props/guochangtu",
+		order = 0,
+		rarity = 4,
+		max_num = 0,
+		time_limit = 0,
+		drop_gold_max = 0,
+		is_world = 0,
+		display_icon = {},
+		price = {},
+		index = {},
+		shiptrans_id = {},
+		combination_display = {},
+		album_config = {
+			2,
+			5140901
+		}
 	}
 end)()
 
@@ -281856,6 +282005,34 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.item_virtual_data_statistics[220008] = {
+		display = "于「响彻于天穹之音」活动限时复刻中获取，可以免费进行一次「响彻于天穹之音」限定建造（活动结束后消失）",
+		name = "单次建造券",
+		drop_arg = "",
+		type = 0,
+		album_config = "",
+		drop_oil_max = 0,
+		shop_id = -1,
+		replace_item = 0,
+		virtual_type = 22,
+		id = 220008,
+		link_id = 1000152,
+		icon = "Props/buildTicket",
+		order = 0,
+		rarity = 4,
+		max_num = 0,
+		time_limit = 0,
+		drop_gold_max = 0,
+		is_world = 0,
+		display_icon = {},
+		price = {},
+		index = {},
+		shiptrans_id = {},
+		combination_display = {}
+	}
+end)()
+
+(function()
 	_G.pg.base.item_virtual_data_statistics[221001] = {
 		display = "用于「铁翼擎风」轻量化复刻活动兑换，活动结束后将会消失",
 		name = "异常事件记录 ",
@@ -282289,6 +282466,90 @@ end)()
 		id = 221016,
 		link_id = 1000121,
 		icon = "Props/65683",
+		order = 0,
+		rarity = 2,
+		max_num = 0,
+		time_limit = 0,
+		drop_gold_max = 0,
+		is_world = 0,
+		display_icon = {},
+		price = {},
+		index = {},
+		shiptrans_id = {},
+		combination_display = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.item_virtual_data_statistics[221017] = {
+		display = "用于「响彻于天穹之音」轻量化复刻活动的常规兑换，活动结束后将会消失",
+		name = "理事会PT",
+		drop_arg = "",
+		type = 0,
+		album_config = "",
+		drop_oil_max = 0,
+		shop_id = -1,
+		replace_item = 0,
+		virtual_type = 103,
+		id = 221017,
+		link_id = 1000141,
+		icon = "Props/65781",
+		order = 0,
+		rarity = 2,
+		max_num = 0,
+		time_limit = 0,
+		drop_gold_max = 0,
+		is_world = 0,
+		display_icon = {},
+		price = {},
+		index = {},
+		shiptrans_id = {},
+		combination_display = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.item_virtual_data_statistics[221018] = {
+		display = "用于「响彻于天穹之音」轻量化复刻活动的特殊兑换，活动结束后将会消失",
+		name = "绝妙的好点子",
+		drop_arg = "",
+		type = 0,
+		album_config = "",
+		drop_oil_max = 0,
+		shop_id = -1,
+		replace_item = 0,
+		virtual_type = 103,
+		id = 221018,
+		link_id = 1000157,
+		icon = "Props/65782",
+		order = 0,
+		rarity = 3,
+		max_num = 0,
+		time_limit = 0,
+		drop_gold_max = 0,
+		is_world = 0,
+		display_icon = {},
+		price = {},
+		index = {},
+		shiptrans_id = {},
+		combination_display = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.item_virtual_data_statistics[221019] = {
+		display = "用于头像框活动兑换，活动结束后将会消失",
+		name = "训练点数",
+		drop_arg = "",
+		type = 98,
+		album_config = "",
+		drop_oil_max = 0,
+		shop_id = -1,
+		replace_item = 0,
+		virtual_type = 0,
+		id = 221019,
+		link_id = 0,
+		icon = "Props/65761",
 		order = 0,
 		rarity = 2,
 		max_num = 0,

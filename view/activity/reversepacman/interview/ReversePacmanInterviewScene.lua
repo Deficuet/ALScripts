@@ -81,7 +81,7 @@ function var_0_0.init(arg_2_0)
 		id = ReversePacmanTools.GetInterviewItemID()
 	})
 
-	setImageSprite(arg_2_0.uiCurrencyImage, GetSpriteFromAtlas(var_2_0:getIcon(), ""))
+	setImageSprite(arg_2_0.uiCurrencyImage, LoadSprite(var_2_0:getIcon(), ""))
 end
 
 function var_0_0.didEnter(arg_13_0)

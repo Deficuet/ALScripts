@@ -265,7 +265,7 @@ function var_0_0.initTags(arg_15_0)
 		local var_15_0 = iter_15_0 <= arg_15_0.tagContainer.childCount and arg_15_0.tagContainer:GetChild(iter_15_0 - 1) or cloneTplTo(arg_15_0.tagTpl, arg_15_0.tagContainer)
 
 		setActive(var_15_0, true)
-		setImageSprite(findTF(var_15_0, "Image"), GetSpriteFromAtlas("ui/equipmentdesignui_atlas", iter_15_1))
+		setImageSprite(findTF(var_15_0, "Image"), LoadSprite("ui/equipmentdesignui_atlas", iter_15_1))
 		onToggle(arg_15_0, var_15_0, function(arg_18_0)
 			if arg_18_0 then
 				arg_15_0:filter(iter_15_0)
@@ -308,7 +308,7 @@ end
 local function var_0_2(arg_23_0, arg_23_1)
 	local var_23_0 = findTF(arg_23_0, "attrs")
 
-	setImageSprite(findTF(arg_23_0, "name_bg/tag"), GetSpriteFromAtlas("equiptype", EquipType.type2Tag(arg_23_1:getConfig("type"))))
+	setImageSprite(findTF(arg_23_0, "name_bg/tag"), LoadSprite("equiptype", EquipType.type2Tag(arg_23_1:getConfig("type"))))
 	eachChild(var_23_0, function(arg_24_0)
 		setActive(arg_24_0, false)
 	end)
@@ -495,7 +495,7 @@ end
 function var_0_0.filter(arg_39_0, arg_39_1, arg_39_2)
 	local var_39_0 = arg_39_0:isDefaultStatus() and "shaixuan_off" or "shaixuan_on"
 
-	GetSpriteFromAtlasAsync("ui/share/index_atlas", var_39_0, function(arg_40_0)
+	LoadSpriteAsync("ui/share/index_atlas", var_39_0, function(arg_40_0)
 		setImageSprite(arg_39_0.indexBtn, arg_40_0, true)
 	end)
 
@@ -614,7 +614,7 @@ function var_0_0.filter(arg_39_0, arg_39_1, arg_39_2)
 	setActive(arg_39_0.listEmptyTF, #var_39_6 <= 0)
 	Canvas.ForceUpdateCanvases()
 
-	local var_39_9 = GetSpriteFromAtlas("ui/equipmentdesignui_atlas", var_0_1[arg_39_1])
+	local var_39_9 = LoadSprite("ui/equipmentdesignui_atlas", var_0_1[arg_39_1])
 
 	setImageSprite(arg_39_0.sortBtn:Find("Image"), var_39_9)
 	setActive(arg_39_0.sortImgAsc, arg_39_0.asc)
@@ -652,7 +652,7 @@ function var_0_0.showDesignDesc(arg_48_0, arg_48_1)
 	GetImageSpriteFromAtlasAsync("equips/" .. var_48_3:getConfig("icon"), "", var_48_4)
 	changeToScrollText(var_48_0:Find("bg/name"), var_48_3:getConfig("name"))
 	UIItemList.New(var_48_0:Find("bg/frame/stars"), var_48_0:Find("bg/frame/stars/sarttpl")):align(var_48_3:getConfig("rarity"))
-	setImageSprite(findTF(var_48_0, "bg/frame/type"), GetSpriteFromAtlas("equiptype", EquipType.type2Tag(var_48_3:getConfig("type"))))
+	setImageSprite(findTF(var_48_0, "bg/frame/type"), LoadSprite("equiptype", EquipType.type2Tag(var_48_3:getConfig("type"))))
 	setText(var_48_0:Find("bg/frame/speciality/Text"), var_48_3:getConfig("speciality") ~= "无" and var_48_3:getConfig("speciality") or i18n1("—"))
 
 	local var_48_5 = LoadSprite("bg/equipment_bg_" .. var_48_3:getConfig("rarity"))

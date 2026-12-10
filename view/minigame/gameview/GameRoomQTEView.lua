@@ -127,9 +127,8 @@ function var_0_0.init(arg_2_0)
 	arg_2_0.cPos = arg_2_0._tf:Find("content/pos/c_pos").anchoredPosition
 	arg_2_0.missPos = arg_2_0._tf:Find("content/pos/miss_pos").anchoredPosition
 	arg_2_0.backBtn = arg_2_0.content:Find("back_btn")
-	arg_2_0.autoLoader = AutoLoader.New()
 
-	arg_2_0.autoLoader:LoadSprite("ui/minigameui/qtegameuiasync_atlas", "background", arg_2_0.gameBg, false)
+	arg_2_0._loader:GetImageSprite("ui/minigameui/qtegameuiasync_atlas", "background", arg_2_0.gameBg, false)
 end
 
 function var_0_0.didEnter(arg_7_0)
@@ -601,7 +600,7 @@ function var_0_0.loadXGM(arg_50_0, arg_50_1)
 	if arg_50_0.xgm then
 		arg_50_1()
 	else
-		arg_50_0.autoLoader:LoadPrefab("ui/minigameui/qtegameuiasync_atlas", "xiongguimaoTpl", function(arg_51_0)
+		arg_50_0._loader:GetPrefab("ui/minigameui/qtegameuiasync_atlas", "xiongguimaoTpl", true, function(arg_51_0)
 			arg_50_0.xgm = tf(arg_51_0)
 			arg_50_0.xgmSpine = arg_50_0.xgm:GetComponent("SpineAnimUI")
 			arg_50_0.xgmSklGraphic = arg_50_0.xgm:GetComponent("SkeletonGraphic")
@@ -634,7 +633,7 @@ function var_0_0.loadGuinu(arg_54_0, arg_54_1)
 	if arg_54_0.guinuChar then
 		arg_54_1()
 	else
-		arg_54_0.autoLoader:GetSpine("guinu_2", function(arg_55_0)
+		arg_54_0._loader:GetSpine("guinu_2", function(arg_55_0)
 			arg_54_0.guinuChar = arg_55_0
 			arg_54_0.guinuSklGraphic = arg_55_0:GetSkeletonGraphic()
 
@@ -662,7 +661,7 @@ function var_0_0.setXgmAction(arg_58_0, arg_58_1)
 
 	local var_58_0 = arg_58_0.xgmAnimLength[arg_58_1] / arg_58_0.xgmAnimTargetLength[arg_58_1]
 
-	arg_58_0.xgmSklGraphic.timeScale = var_58_0
+	arg_58_0.xgmSklGraphic.skeletonAnimation.timeScale = var_58_0
 
 	arg_58_0.xgmSpine:SetAction(arg_58_1, 0)
 end
@@ -674,7 +673,7 @@ function var_0_0.setGuinuAction(arg_59_0, arg_59_1)
 
 	local var_59_0 = arg_59_0.guinuAnimLength[arg_59_1] / arg_59_0.guinuAnimTargetLength[arg_59_1]
 
-	arg_59_0.guinuSklGraphic.timeScale = var_59_0
+	arg_59_0.guinuSklGraphic.skeletonAnimation.timeScale = var_59_0
 
 	arg_59_0.guinuChar:SetAction(arg_59_1, 0)
 end
@@ -682,7 +681,7 @@ end
 function var_0_0.setBucketAAction(arg_60_0, arg_60_1)
 	local var_60_0 = arg_60_0.bucketAAnimLength[arg_60_1] / arg_60_0.bucketAAnimTargetLength[arg_60_1]
 
-	arg_60_0.bucketAGraphic.timeScale = var_60_0
+	arg_60_0.bucketAGraphic.skeletonAnimation.timeScale = var_60_0
 
 	arg_60_0.bucketASpine:SetAction(arg_60_1, 0)
 end
@@ -690,7 +689,7 @@ end
 function var_0_0.setBucketBAction(arg_61_0, arg_61_1)
 	local var_61_0 = arg_61_0.bucketBAnimLength[arg_61_1] / arg_61_0.bucketBAnimTargetLength[arg_61_1]
 
-	arg_61_0.bucketBGraphic.timeScale = var_61_0
+	arg_61_0.bucketBGraphic.skeletonAnimation.timeScale = var_61_0
 
 	arg_61_0.bucketBSpine:SetAction(arg_61_1, 0)
 end
@@ -715,7 +714,7 @@ function var_0_0.showBucketAEffect(arg_62_0)
 	end
 
 	if #arg_62_0.aEffectList == 0 then
-		arg_62_0.autoLoader:LoadPrefab("effect/xinnianyouxi_baozha", nil, function(arg_65_0)
+		arg_62_0._loader:GetPrefab("effect/xinnianyouxi_baozha", "", true, function(arg_65_0)
 			arg_62_0.aEffectList[#arg_62_0.aEffectList + 1] = tf(arg_65_0)
 
 			var_62_0()
@@ -966,8 +965,6 @@ function var_0_0.willExit(arg_86_0)
 	arg_86_0.xgmSklGraphic = nil
 	arg_86_0.guinuChar = nil
 	arg_86_0.guinuSklGraphic = nil
-
-	arg_86_0.autoLoader:Clear()
 end
 
 return var_0_0

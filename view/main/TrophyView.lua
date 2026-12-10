@@ -49,8 +49,8 @@ function var_0_0.updateInfoView(arg_5_0, arg_5_1)
 		setActive(arg_5_0._trophyCount, false)
 	end
 
-	LoadImageSpriteAsync("medal/" .. arg_5_1:getConfig("icon"), arg_5_0._trophyIcon, true)
-	LoadImageSpriteAsync("medal/" .. arg_5_1:getConfig("label"), arg_5_0._trophyNamePic, true)
+	LoadImageSpriteAsync("medal/" .. arg_5_1:getConfig("icon"), "", arg_5_0._trophyIcon, true)
+	LoadImageSpriteAsync("medal/" .. arg_5_1:getConfig("label"), "", arg_5_0._trophyNamePic, true)
 	arg_5_0:setGray(arg_5_0._trophyIcon, not arg_5_1:isClaimed())
 	arg_5_0:setGray(arg_5_0._trophyNamePic, not arg_5_1:isClaimed())
 	arg_5_0:setGray(arg_5_0._trophyNameBG, not arg_5_1:isClaimed())

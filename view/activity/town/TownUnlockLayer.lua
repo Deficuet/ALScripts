@@ -18,7 +18,7 @@ function var_0_0.init(arg_2_0)
 			local var_3_1 = arg_2_0.unlockInfos[arg_3_1 + 1].id
 			local var_3_2 = pg.activity_town_work_level[var_3_1].pic
 
-			setImageSprite(arg_3_2:Find("icon"), GetSpriteFromAtlas("ui/townui_atlas", var_3_2), true)
+			setImageSprite(arg_3_2:Find("icon"), LoadSprite("ui/townui_atlas", var_3_2), true)
 			setActive(arg_3_2:Find("new"), var_3_0 == var_0_0.TYPE.NEW)
 
 			local var_3_3 = var_3_0 == var_0_0.TYPE.NEW and i18n("town_unlcok_new") or i18n("town_unlcok_level")

@@ -50,16 +50,7 @@ end
 function var_0_0.OnDestroy(arg_4_0)
 	if arg_4_0.spine then
 		arg_4_0.spine.transform.localScale = Vector3.one
-
-		pg.PoolMgr.GetInstance():ReturnSpineChar("salatuojia_8", arg_4_0.spine)
-
 		arg_4_0.spine = nil
-	end
-
-	if arg_4_0.shareGo then
-		PoolMgr.GetInstance():ReturnUI("IcecreamSharePage", arg_4_0.shareGo)
-
-		arg_4_0.shareGo = nil
 	end
 end
 
@@ -599,7 +590,7 @@ function var_0_0.saveSelectedList(arg_53_0)
 end
 
 function var_0_0.share(arg_54_0)
-	PoolMgr.GetInstance():GetUI("IcecreamSharePage", false, function(arg_55_0)
+	arg_54_0.requestShare = arg_54_0._loader:GetPrefab("ui/IcecreamSharePage", "", false, function(arg_55_0)
 		local var_55_0 = GameObject.Find("UICamera/Canvas/UIMain")
 
 		SetParent(arg_55_0, var_55_0, false)
@@ -635,10 +626,10 @@ function var_0_0.share(arg_54_0)
 		})
 		pg.ShareMgr.GetInstance():Share(pg.ShareMgr.TypeIcecream)
 
-		if arg_54_0.shareGo then
-			PoolMgr.GetInstance():ReturnUI("IcecreamSharePage", arg_54_0.shareGo)
+		if arg_54_0.requestShare then
+			arg_54_0._loader:CancelRequest(arg_54_0.requestShare)
 
-			arg_54_0.shareGo = nil
+			arg_54_0.requestShare = nil
 		end
 	end)
 end
@@ -646,7 +637,8 @@ end
 function var_0_0.initSD(arg_56_0)
 	arg_56_0.sdContainer = arg_56_0.bg:Find("sdcontainer")
 	arg_56_0.spine = nil
-	arg_56_0.spineLRQ = GetSpineRequestPackage.New("salatuojia_8", function(arg_57_0)
+
+	arg_56_0._loader:GetSpine("salatuojia_8", function(arg_57_0)
 		SetParent(arg_57_0, arg_56_0.sdContainer)
 
 		arg_56_0.spine = arg_57_0
@@ -657,10 +649,7 @@ function var_0_0.initSD(arg_56_0)
 		if var_57_0 then
 			var_57_0:SetAction("stand", 0)
 		end
-
-		arg_56_0.spineLRQ = nil
-	end):Start()
-
+	end)
 	setActive(arg_56_0.sdContainer, true)
 end
 

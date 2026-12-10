@@ -27,15 +27,15 @@ function var_0_0.OnInit(arg_1_0)
 end
 
 function var_0_0.LoadShipCard(arg_6_0)
-	ResourceMgr.Inst:getAssetAsync("template/shipcardtpl", "", UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_7_0)
-		local var_7_0 = Object.Instantiate(arg_7_0, arg_6_0._tf)
+	LoadAnyAsync("template/shipcardtpl", "", nil, function(arg_7_0)
+		setParent(arg_7_0, arg_6_0._tf)
 
-		var_7_0.transform.localScale = Vector3(1.28, 1.28, 1)
-		var_7_0.transform.localPosition = Vector3(0, 251, 0)
-		arg_6_0.shipCard = DockyardShipItem.New(var_7_0, ShipStatus.TAG_HIDE_ALL)
+		arg_7_0.transform.localScale = Vector3(1.28, 1.28, 1)
+		arg_7_0.transform.localPosition = Vector3(0, 251, 0)
+		arg_6_0.shipCard = DockyardShipItem.New(arg_7_0, ShipStatus.TAG_HIDE_ALL)
 
 		arg_6_0:UpdateShipCard()
-	end), true, true)
+	end)
 end
 
 function var_0_0.OnUpdate(arg_8_0, arg_8_1)
@@ -66,7 +66,7 @@ function var_0_0.UpdateSkill(arg_9_0)
 	arg_9_0.skillNameTxt.text = shortenString(var_9_2:GetName(), 8)
 	arg_9_0.skillLevelTxt.text = var_9_2.level
 
-	LoadSpriteAsync("skillicon/" .. var_9_2:GetIcon(), function(arg_10_0)
+	LoadSpriteAsync("skillicon/" .. var_9_2:GetIcon(), "", function(arg_10_0)
 		arg_9_0.skillIcon.sprite = arg_10_0
 	end)
 

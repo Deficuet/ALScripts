@@ -320,8 +320,6 @@ function var_0_2.ExitBattle(arg_28_0)
 
 	arg_28_0._timeScale = nil
 	arg_28_0._timescalerCache = nil
-
-	gcAll(true)
 end
 
 function var_0_2.Stop(arg_29_0, arg_29_1)

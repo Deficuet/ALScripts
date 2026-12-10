@@ -90,13 +90,12 @@ function var_0_0.LoadInteractiveTool(arg_10_0, arg_10_1)
 	end
 
 	local var_10_5 = LoadAny(var_10_3, nil)
-	local var_10_6 = Object.Instantiate(var_10_5)
 
-	arg_10_0.objTfList[arg_10_1] = var_10_6.transform
+	arg_10_0.objTfList[arg_10_1] = var_10_5.transform
 
-	local var_10_7 = LoadAny(var_10_2.animator, nil, typeof(RuntimeAnimatorController))
+	local var_10_6 = LoadAny(var_10_2.animator, nil, typeof(RuntimeAnimatorController))
 
-	GetOrAddComponent(arg_10_0.objTfList[arg_10_1], typeof(Animator)).runtimeAnimatorController = var_10_7
+	GetOrAddComponent(arg_10_0.objTfList[arg_10_1], typeof(Animator)).runtimeAnimatorController = var_10_6
 
 	setParent(arg_10_0.objTfList[arg_10_1], arg_10_0._tf)
 	pg.ViewUtils.SetLayer(arg_10_0.objTfList[arg_10_1], Layer.UIHidden)

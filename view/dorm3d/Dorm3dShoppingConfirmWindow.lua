@@ -192,7 +192,7 @@ function var_0_0.InitBanner(arg_19_0)
 	for iter_19_0 = 1, #arg_19_0.unlockBanners do
 		local var_19_0 = arg_19_0.scrollSnap:AddChild()
 
-		LoadImageSpriteAsync("dorm3dbanner/" .. arg_19_0.unlockBanners[iter_19_0], var_19_0)
+		LoadImageSpriteAsync("dorm3dbanner/" .. arg_19_0.unlockBanners[iter_19_0], "", var_19_0)
 	end
 
 	arg_19_0.scrollSnap:SetUp()
@@ -204,7 +204,7 @@ function var_0_0.InitUIList(arg_20_0)
 			local var_21_0 = arg_21_1 + 1
 			local var_21_1 = arg_20_0.unlockTips[var_21_0]
 
-			LoadImageSpriteAtlasAsync("ui/shoptip_atlas", "icon_" .. var_21_1, arg_21_2:Find("icon/icon"), true)
+			LoadImageSpriteAsync("ui/shoptip_atlas", "icon_" .. var_21_1, arg_21_2:Find("icon/icon"), true)
 			setText(arg_21_2:Find("bubble/Text"), i18n("dorm3d_shop_tag" .. var_21_1))
 			setActive(arg_21_2:Find("bubble"), false)
 			onToggle(arg_20_0, arg_21_2, function(arg_22_0)
@@ -218,7 +218,7 @@ function var_0_0.InitUIList(arg_20_0)
 end
 
 function var_0_0.InitDropIcon(arg_23_0)
-	LoadImageSpriteAtlasAsync(arg_23_0.contextData.drop:GetIcon(), "", arg_23_0._tf:Find("Window/Item/Dorm3dIconTpl/icon"), true)
+	LoadImageSpriteAsync(arg_23_0.contextData.drop:GetIcon(), "", arg_23_0._tf:Find("Window/Item/Dorm3dIconTpl/icon"), true)
 	GetImageSpriteFromAtlasAsync("weaponframes", "dorm3d_" .. ItemRarity.Rarity2Print(arg_23_0.contextData.drop:GetRarity()), arg_23_0._tf:Find("Window/Item/Dorm3dIconTpl"))
 	setActive(arg_23_0._tf:Find("Window/Item/sp"), arg_23_0.isExclusive or arg_23_0.isSpecial)
 

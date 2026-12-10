@@ -81,7 +81,7 @@ function var_0_0.OnDataSetting(arg_3_0)
 				arg_3_0:selectItem(iter_3_0)
 			end, SFX_CONFIRM)
 
-			GetComponent(var_3_2, typeof(Image)).sprite = GetSpriteFromAtlas(var_0_3, "item_" .. var_3_1)
+			GetComponent(var_3_2, typeof(Image)).sprite = LoadSprite(var_0_3, "item_" .. var_3_1)
 
 			local var_3_3 = tf(Instantiate(arg_3_0.iconTpl))
 
@@ -152,16 +152,16 @@ function var_0_0.selectItem(arg_6_0, arg_6_1)
 
 	local var_6_5 = GetComponent(findTF(arg_6_0.paint, "show"), typeof(Image))
 
-	var_6_5.sprite = GetSpriteFromAtlas(var_0_3, "bg_" .. arg_6_0.skinDatas[arg_6_1].name)
+	var_6_5.sprite = LoadSprite(var_0_3, "bg_" .. arg_6_0.skinDatas[arg_6_1].name)
 
 	var_6_5:SetNativeSize()
 
 	local var_6_6 = GetComponent(findTF(arg_6_0.paint, "temp"), typeof(Image))
 
 	if arg_6_0.selectIndex then
-		var_6_6.sprite = GetSpriteFromAtlas(var_0_3, "bg_" .. arg_6_0.skinDatas[arg_6_0.selectIndex].name)
+		var_6_6.sprite = LoadSprite(var_0_3, "bg_" .. arg_6_0.skinDatas[arg_6_0.selectIndex].name)
 	else
-		var_6_6.sprite = GetSpriteFromAtlas(var_0_3, "bg_" .. arg_6_0.skinDatas[arg_6_1].name)
+		var_6_6.sprite = LoadSprite(var_0_3, "bg_" .. arg_6_0.skinDatas[arg_6_1].name)
 	end
 
 	var_6_6:SetNativeSize()

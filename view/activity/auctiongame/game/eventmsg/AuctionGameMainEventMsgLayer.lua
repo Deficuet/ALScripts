@@ -33,7 +33,7 @@ function var_0_0.didEnter(arg_7_0)
 
 	setText(arg_7_0.uiNameText, var_7_1.name)
 	setText(arg_7_0.uiDescText, var_7_1.describe)
-	LoadSpriteAsync(var_7_1.icon, function(arg_8_0)
+	LoadSpriteAsync(var_7_1.icon, "", function(arg_8_0)
 		if not IsNil(arg_7_0.uiIconImage) then
 			arg_7_0.uiIconImage.sprite = arg_8_0
 		end

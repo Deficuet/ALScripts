@@ -182,14 +182,7 @@ function var_0_0.FlushChar(arg_17_0, arg_17_1, arg_17_2)
 	arg_17_0:ReturnChar()
 
 	arg_17_0.prefabName = arg_17_1
-
-	PoolMgr.GetInstance():GetSpineChar(arg_17_1, true, function(arg_18_0)
-		if arg_17_0.prefabName ~= arg_17_1 then
-			PoolMgr.GetInstance():ReturnSpineChar(arg_17_1, arg_18_0)
-
-			return
-		end
-
+	arg_17_0.requestChar = arg_17_0._loader:GetSpineChar(arg_17_1, true, function(arg_18_0)
 		arg_17_0.spineChar = tf(arg_18_0)
 
 		local var_18_0 = pg.skinshop_spine_scale[arg_17_2]
@@ -243,8 +236,8 @@ function var_0_0.FlushPaintingToggle(arg_19_0)
 			var_19_2 = 9
 		end
 
-		LoadImageSpriteAtlasAsync("SkinIcon", "type_" .. ShipSkin.Tag2Name(var_19_2) .. "_off", arg_19_0.dynamicToggle)
-		LoadImageSpriteAtlasAsync("SkinIcon", "type_" .. ShipSkin.Tag2Name(var_19_2), arg_19_0.dynamicToggle:Find("select"))
+		LoadImageSpriteAsync("SkinIcon", "type_" .. ShipSkin.Tag2Name(var_19_2) .. "_off", arg_19_0.dynamicToggle)
+		LoadImageSpriteAsync("SkinIcon", "type_" .. ShipSkin.Tag2Name(var_19_2), arg_19_0.dynamicToggle:Find("select"))
 	end
 
 	if arg_19_0.isToggleDynamic and not var_19_1 then
@@ -486,7 +479,9 @@ function var_0_0.LoadMeshPainting(arg_34_0, arg_34_1)
 	end
 
 	pg.UIMgr.GetInstance():LoadingOn()
-	PoolMgr.GetInstance():GetPainting(var_34_2, true, function(arg_35_0)
+	assert(not arg_34_0.requestPaint)
+
+	arg_34_0.requestPaint = arg_34_0._loader:GetPainting(var_34_2, true, function(arg_35_0)
 		pg.UIMgr.GetInstance():LoadingOff()
 		setParent(arg_35_0, var_34_0, false)
 		ShipExpressionHelper.SetExpression(var_34_0:GetChild(0), var_34_3)
@@ -504,11 +499,15 @@ function var_0_0.ClearMeshPainting(arg_36_0)
 
 	if arg_36_0.paintingName and var_36_0.childCount > 0 then
 		local var_36_1 = var_36_0:GetChild(0).gameObject
-
-		PoolMgr.GetInstance():ReturnPainting(arg_36_0.paintingName, var_36_1)
 	end
 
 	arg_36_0.paintingName = nil
+
+	if arg_36_0.requestPaint then
+		arg_36_0._loader:CancelRequest(arg_36_0.requestPaint)
+
+		arg_36_0.requestPaint = nil
+	end
 end
 
 function var_0_0.LoadL2dPainting(arg_37_0)
@@ -716,10 +715,15 @@ end
 function var_0_0.ReturnChar(arg_51_0)
 	if not IsNil(arg_51_0.spineChar) then
 		arg_51_0.spineChar.gameObject:GetComponent("SpineAnimUI"):SetActionCallBack(nil)
-		PoolMgr.GetInstance():ReturnSpineChar(arg_51_0.prefabName, arg_51_0.spineChar.gameObject)
 
 		arg_51_0.spineChar = nil
 		arg_51_0.prefabName = nil
+	end
+
+	if arg_51_0.requestChar then
+		arg_51_0._loader:CancelRequest(arg_51_0.requestChar)
+
+		arg_51_0.requestChar = nil
 	end
 end
 
@@ -745,7 +749,7 @@ function var_0_0.FlushTag(arg_52_0)
 		if arg_53_0 == UIItemList.EventUpdate then
 			local var_53_0 = var_52_2[arg_53_1 + 1]
 
-			LoadSpriteAtlasAsync("SkinIcon", "type_" .. ShipSkin.Tag2Name(var_52_2[arg_53_1 + 1]), function(arg_54_0)
+			LoadSpriteAsync("SkinIcon", "type_" .. ShipSkin.Tag2Name(var_52_2[arg_53_1 + 1]), function(arg_54_0)
 				if arg_52_0.exited then
 					return
 				end

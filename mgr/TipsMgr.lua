@@ -16,7 +16,7 @@ function var_0_1.Init(arg_2_0, arg_2_1)
 	arg_2_0._count = 0
 	arg_2_0._tipTable = {}
 
-	LoadAndInstantiateAsync("ui", "TipPanel", function(arg_3_0)
+	LoadAnyAsync("ui/TipPanel", "", typeof(GameObject), function(arg_3_0)
 		arg_2_0._go = arg_3_0
 
 		arg_2_0._go:SetActive(false)

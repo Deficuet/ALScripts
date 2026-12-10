@@ -85,9 +85,9 @@ function var_0_0.UpdateMedal(arg_12_0)
 	setText(arg_12_0._descText, var_12_1.activity_medal_desc)
 
 	if arg_12_0._medal.timeStamp then
-		LoadImageSpriteAsync("activitymedal/" .. var_12_0, arg_12_0._medalIcon, true)
+		LoadImageSpriteAsync("activitymedal/" .. var_12_0, "", arg_12_0._medalIcon, true)
 	else
-		LoadImageSpriteAsync("activitymedal/" .. var_12_0 .. "_l", arg_12_0._medalIcon, true)
+		LoadImageSpriteAsync("activitymedal/" .. var_12_0 .. "_l", "", arg_12_0._medalIcon, true)
 	end
 
 	arg_12_0._medalIcon.transform.localScale = arg_12_0._iconScale

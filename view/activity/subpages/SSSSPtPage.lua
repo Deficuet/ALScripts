@@ -269,12 +269,6 @@ function var_0_0.OnDestroy(arg_25_0)
 
 		arg_25_0.monsterTimer = nil
 	end
-
-	if arg_25_0.model then
-		PoolMgr.GetInstance():ReturnSpineChar(var_0_9, arg_25_0.model)
-
-		arg_25_0.model = nil
-	end
 end
 
 return var_0_0

@@ -94,13 +94,13 @@ function var_0_0.display(arg_6_0, arg_6_1)
 	local var_6_0 = SeasonInfo.getMilitaryRank(arg_6_1.score, arg_6_1.rank)
 	local var_6_1 = SeasonInfo.getEmblem(arg_6_1.score, arg_6_1.rank)
 
-	LoadImageSpriteAsync("emblem/" .. var_6_1, arg_6_0.resumeEmblem)
-	LoadImageSpriteAsync("emblem/n_" .. var_6_1, arg_6_0.resumeEmblemLabel)
+	LoadImageSpriteAsync("emblem/" .. var_6_1, "", arg_6_0.resumeEmblem)
+	LoadImageSpriteAsync("emblem/n_" .. var_6_1, "", arg_6_0.resumeEmblemLabel)
 
 	arg_6_0.resumeName.text = arg_6_1.name
 	arg_6_0.resumeLv.text = "Lv." .. arg_6_1.level
 
-	LoadSpriteAsync("qicon/" .. arg_6_1:getPainting(), function(arg_7_0)
+	LoadSpriteAsync("qicon/" .. arg_6_1:getPainting(), "", function(arg_7_0)
 		if not IsNil(arg_6_0.resumeIcon) then
 			local var_7_0 = arg_6_0.resumeIcon:GetComponent(typeof(Image))
 
@@ -111,19 +111,11 @@ function var_0_0.display(arg_6_0, arg_6_1)
 
 	local var_6_2 = AttireFrame.attireFrameRes(arg_6_1, arg_6_1.id == getProxy(PlayerProxy):getRawData().id, AttireConst.TYPE_ICON_FRAME, arg_6_1.propose)
 
-	PoolMgr.GetInstance():GetPrefab("IconFrame/" .. var_6_2, var_6_2, true, function(arg_8_0)
-		if IsNil(arg_6_0._tf) then
-			return
-		end
+	arg_6_0._loader:GetPrefab("IconFrame/" .. var_6_2, var_6_2, true, function(arg_8_0)
+		arg_8_0.name = var_6_2
+		findTF(arg_8_0.transform, "icon"):GetComponent(typeof(Image)).raycastTarget = false
 
-		if arg_6_0.circle then
-			arg_8_0.name = var_6_2
-			findTF(arg_8_0.transform, "icon"):GetComponent(typeof(Image)).raycastTarget = false
-
-			setParent(arg_8_0, arg_6_0.circle, false)
-		else
-			PoolMgr.GetInstance():ReturnPrefab("IconFrame/" .. var_6_2, var_6_2, arg_8_0)
-		end
+		setParent(arg_8_0, arg_6_0.circle, false)
 	end)
 
 	local var_6_3 = pg.ship_data_statistics[arg_6_1.icon]
@@ -160,13 +152,13 @@ function var_0_0.display(arg_6_0, arg_6_1)
 					id = var_6_9
 				})
 
-				setLoveLetterMedal(var_6_8, var_6_10, {
+				arg_6_0._loader:GetLoveLetterMedal(var_6_8, var_6_10, {
 					hideMark = true
 				})
 			else
 				local var_6_11 = pg.medal_template[arg_6_1.displayTrophyList[iter_6_2]]
 
-				LoadImageSpriteAsync("medal/" .. var_6_11.icon, var_6_8:Find("icon"), true)
+				arg_6_0._loader:GetImageSprite("medal/" .. var_6_11.icon, var_6_8:Find("icon"), true)
 			end
 		end
 	end
@@ -198,12 +190,6 @@ function var_0_0.willExit(arg_9_0)
 		-- block empty
 	else
 		pg.UIMgr.GetInstance():UnOverlayPanel(arg_9_0._tf)
-	end
-
-	if arg_9_0.circle.childCount > 0 then
-		local var_9_0 = arg_9_0.circle:GetChild(0).gameObject
-
-		PoolMgr.GetInstance():ReturnPrefab("IconFrame/" .. var_9_0.name, var_9_0.name, var_9_0)
 	end
 end
 

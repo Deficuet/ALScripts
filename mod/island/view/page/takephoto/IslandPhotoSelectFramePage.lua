@@ -150,10 +150,12 @@ function var_0_0.OnInit(arg_2_0)
 
 				arg_2_0.loadingDic[arg_5_1] = true
 
-				local var_6_4 = IslandAssetLoadDispatcher.Instance:Enqueue("ui/" .. var_5_0.frameTfName, "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_8_0)
+				local var_6_4 = IslandAssetLoadDispatcher.Instance:Enqueue("ui/" .. var_5_0.frameTfName, "", typeof(GameObject), function(arg_8_0)
 					arg_2_0.loadingDic[arg_5_1] = false
 
-					local var_8_0 = Object.Instantiate(arg_8_0, arg_2_0.frameAdapter).transform
+					setParent(arg_8_0, arg_2_0.frameAdapter)
+
+					local var_8_0 = arg_8_0.transform
 
 					arg_2_0.frameDic[var_5_1] = var_8_0
 
@@ -257,7 +259,7 @@ function var_0_0.OnInit(arg_2_0)
 					else
 						setActive(var_8_0, false)
 					end
-				end), true, true)
+				end)
 
 				table.insert(arg_2_0.loadingIdList or {}, var_6_4)
 			end)

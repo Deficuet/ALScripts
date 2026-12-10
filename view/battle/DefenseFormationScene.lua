@@ -86,7 +86,7 @@ function var_0_0.Register(arg_3_0)
 			cloneTplTo(arg_3_0._starTpl, var_4_3)
 		end
 
-		local var_4_5 = GetSpriteFromAtlas("shiptype", shipType2print(arg_4_1:getShipType()))
+		local var_4_5 = LoadSprite("shiptype", shipType2print(arg_4_1:getShipType()))
 
 		if not var_4_5 then
 			warning("找不到船形, shipConfigId: " .. arg_4_1.configId)

@@ -113,6 +113,7 @@ function var_0_0.init(arg_2_0)
 	arg_2_0.charTF.enemy1 = arg_2_0.gameUI:Find("char/enemy1")
 	arg_2_0.charTF.enemy2 = arg_2_0.gameUI:Find("char/enemy2")
 	arg_2_0.charModels = {}
+	arg_2_0.requestModels = {}
 	arg_2_0.charactor = {}
 	arg_2_0.cutinMask = arg_2_0.gameUI:Find("cutin_mask")
 	arg_2_0.endUI = arg_2_0._tf:Find("end_ui")
@@ -1182,7 +1183,8 @@ function var_0_0.loadOneSpineChar(arg_132_0, arg_132_1, arg_132_2)
 	end
 
 	pg.UIMgr.GetInstance():LoadingOn()
-	PoolMgr.GetInstance():GetSpineChar(arg_132_0.charNames[arg_132_1], true, function(arg_133_0)
+
+	arg_132_0.requestModels[arg_132_1] = arg_132_0._loader:GetSpineChar(arg_132_0.charNames[arg_132_1], true, function(arg_133_0)
 		pg.UIMgr.GetInstance():LoadingOff()
 
 		local var_133_0 = ""
@@ -1229,12 +1231,11 @@ function var_0_0.loadOneSpineChar(arg_132_0, arg_132_1, arg_132_2)
 end
 
 function var_0_0.clearSpineChars(arg_134_0)
-	for iter_134_0, iter_134_1 in pairs(arg_134_0.charModels) do
-		if arg_134_0.charModels[iter_134_0] and arg_134_0.charNames[iter_134_0] then
-			PoolMgr.GetInstance():ReturnSpineChar(arg_134_0.charNames[iter_134_0], arg_134_0.charModels[iter_134_0])
-		end
+	for iter_134_0, iter_134_1 in pairs(arg_134_0.requestModels) do
+		arg_134_0._loader:CancelRequest(iter_134_1)
 	end
 
+	arg_134_0.requestModels = {}
 	arg_134_0.charModels = {}
 end
 

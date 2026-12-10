@@ -130,7 +130,7 @@ end
 function var_0_0.updateBuffItem(arg_15_0, arg_15_1, arg_15_2)
 	local var_15_0 = arg_15_0.buffList[arg_15_1 + 1]
 
-	LoadImageSpriteAsync("educateprops/" .. var_15_0:getConfig("icon"), arg_15_2:Find("icon"))
+	LoadImageSpriteAsync("educateprops/" .. var_15_0:getConfig("icon"), "", arg_15_2:Find("icon"))
 	setText(arg_15_2:Find("time/Text"), var_15_0:GetReaminWeek() .. i18n("word_week"))
 	onButton(arg_15_0, arg_15_2, function()
 		arg_15_0:showBuffBox(var_15_0.id)

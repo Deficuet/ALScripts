@@ -168,6 +168,7 @@ end
 function var_0_0.InitRooms(arg_18_0)
 	arg_18_0.rooms = {}
 	arg_18_0.roomChars = {}
+	arg_18_0.requestChars = {}
 	arg_18_0.roomIds = arg_18_0.activity:GetAllExploreRoomIds()
 
 	eachChild(arg_18_0.roomsTF, function(arg_19_0)
@@ -179,7 +180,6 @@ function var_0_0.InitRooms(arg_18_0)
 
 		if table.contains(arg_18_0.roomIds, var_19_0) then
 			arg_18_0.rooms[var_19_0] = LinerRoom.New(var_19_0)
-			arg_18_0.roomChars[var_19_0] = {}
 		end
 	end)
 
@@ -353,21 +353,26 @@ function var_0_0.UpdateRoomChar(arg_44_0, arg_44_1, arg_44_2)
 
 	local var_44_5 = arg_44_2:Find("char")
 
-	if arg_44_0.roomChars[arg_44_1][1] and arg_44_0.roomChars[arg_44_1][2] then
+	if arg_44_0.roomChars[arg_44_1] then
 		if LeanTween.isTweening(arg_44_0.roomChars[arg_44_1][2]) then
 			LeanTween.cancel(arg_44_0.roomChars[arg_44_1][2])
 		end
 
-		PoolMgr.GetInstance():ReturnSpineChar(arg_44_0.roomChars[arg_44_1][1], arg_44_0.roomChars[arg_44_1][2])
+		arg_44_0.roomChars[arg_44_1] = nil
+	end
 
-		arg_44_0.roomChars[arg_44_1][1] = nil
-		arg_44_0.roomChars[arg_44_1][2] = nil
+	if arg_44_0.requestChars[arg_44_1] then
+		arg_44_0._loader:CancelRequest(arg_44_0.requestChars[arg_44_1])
+
+		arg_44_0.requestChars[arg_44_1] = nil
 	end
 
 	if var_44_4 ~= "" then
-		PoolMgr.GetInstance():GetSpineChar(var_44_4, true, function(arg_45_0)
-			arg_44_0.roomChars[arg_44_1][1] = var_44_4
-			arg_44_0.roomChars[arg_44_1][2] = arg_45_0
+		arg_44_0.requestChars[arg_44_1] = arg_44_0._loader:GetSpineChar(var_44_4, true, function(arg_45_0)
+			arg_44_0.roomChars[arg_44_1] = {
+				var_44_4,
+				arg_45_0
+			}
 
 			setLocalScale(tf(arg_45_0), {
 				x = LinerRoomCharPoint.SCALE,
@@ -443,16 +448,17 @@ end
 
 function var_0_0.InitRandomChars(arg_49_0)
 	for iter_49_0, iter_49_1 in pairs(arg_49_0.roomChars) do
-		if iter_49_1[1] and iter_49_1[2] then
-			if LeanTween.isTweening(iter_49_1[2]) then
-				LeanTween.cancel(iter_49_1[2])
-			end
-
-			PoolMgr.GetInstance():ReturnSpineChar(iter_49_1[1], iter_49_1[2])
-
-			arg_49_0.roomChars[iter_49_0][1] = nil
-			arg_49_0.roomChars[iter_49_0][2] = nil
+		if LeanTween.isTweening(iter_49_1[2]) then
+			LeanTween.cancel(iter_49_1[2])
 		end
+
+		arg_49_0.roomChars[iter_49_0] = nil
+	end
+
+	for iter_49_2, iter_49_3 in pairs(arg_49_0.requestChars) do
+		arg_49_0._loader:CancelRequest(iter_49_3)
+
+		arg_49_0.requestChars[iter_49_2] = nil
 	end
 
 	local var_49_0 = arg_49_0:GetRandomItems(underscore.filter(arg_49_0.roomIds, function(arg_50_0)
@@ -460,21 +466,23 @@ function var_0_0.InitRandomChars(arg_49_0)
 	end), var_0_0.FINISH_CHAR_CNT)
 	local var_49_1 = arg_49_0:GetRandomItems(arg_49_0.sdConfig, var_0_0.FINISH_CHAR_CNT)
 
-	for iter_49_2, iter_49_3 in ipairs(var_49_0) do
-		local var_49_2 = var_49_1[iter_49_2]
+	for iter_49_4, iter_49_5 in ipairs(var_49_0) do
+		local var_49_2 = var_49_1[iter_49_4]
 
-		PoolMgr.GetInstance():GetSpineChar(var_49_2, true, function(arg_51_0)
-			arg_49_0.roomChars[iter_49_3][1] = var_49_2
-			arg_49_0.roomChars[iter_49_3][2] = arg_51_0
+		arg_49_0.requestChars[iter_49_5] = arg_49_0._loader:GetSpineChar(var_49_2, true, function(arg_51_0)
+			arg_49_0.roomChars[iter_49_5] = {
+				var_49_2,
+				arg_51_0
+			}
 
-			local var_51_0 = arg_49_0.roomsTF:Find(iter_49_3 .. "/char")
+			local var_51_0 = arg_49_0.roomsTF:Find(iter_49_5 .. "/char")
 
 			setLocalScale(tf(arg_51_0), {
 				x = LinerRoomCharPoint.SCALE,
 				y = LinerRoomCharPoint.SCALE
 			})
 			setParent(arg_51_0, var_51_0)
-			arg_49_0:InitCharBehavior(iter_49_3, tf(arg_51_0))
+			arg_49_0:InitCharBehavior(iter_49_5, tf(arg_51_0))
 		end)
 	end
 end
@@ -504,15 +512,20 @@ function var_0_0.FillRandomChars(arg_52_0)
 
 	if arg_52_0.randomIds and #arg_52_0.randomIds > 0 then
 		for iter_52_2, iter_52_3 in pairs(arg_52_0.roomChars) do
-			if iter_52_3[1] and iter_52_3[2] and table.contains(arg_52_0.randomIds, iter_52_2) then
+			if table.contains(arg_52_0.randomIds, iter_52_2) then
 				if LeanTween.isTweening(iter_52_3[2]) then
 					LeanTween.cancel(iter_52_3[2])
 				end
 
-				PoolMgr.GetInstance():ReturnSpineChar(iter_52_3[1], iter_52_3[2])
+				arg_52_0.roomChars[iter_52_2] = nil
+			end
+		end
 
-				arg_52_0.roomChars[iter_52_2][1] = nil
-				arg_52_0.roomChars[iter_52_2][2] = nil
+		for iter_52_4, iter_52_5 in pairs(arg_52_0.requestChars) do
+			if table.contains(arg_52_0.randomIds, iter_52_4) then
+				arg_52_0._loader:CancelRequest(iter_52_5)
+
+				arg_52_0.requestChars[iter_52_4] = nil
 			end
 		end
 	end
@@ -527,21 +540,23 @@ function var_0_0.FillRandomChars(arg_52_0)
 
 	local var_52_5 = arg_52_0:GetRandomItems(var_52_1, var_52_4)
 
-	for iter_52_4, iter_52_5 in ipairs(arg_52_0.randomIds) do
-		local var_52_6 = var_52_5[iter_52_4]
+	for iter_52_6, iter_52_7 in ipairs(arg_52_0.randomIds) do
+		local var_52_6 = var_52_5[iter_52_6]
 
-		PoolMgr.GetInstance():GetSpineChar(var_52_6, true, function(arg_54_0)
-			arg_52_0.roomChars[iter_52_5][1] = var_52_6
-			arg_52_0.roomChars[iter_52_5][2] = arg_54_0
+		arg_52_0.requestChars[iter_52_7] = arg_52_0._loader:GetSpineChar(var_52_6, true, function(arg_54_0)
+			arg_52_0.roomChars[iter_52_7] = {
+				var_52_6,
+				arg_54_0
+			}
 
-			local var_54_0 = arg_52_0.roomsTF:Find(iter_52_5 .. "/char")
+			local var_54_0 = arg_52_0.roomsTF:Find(iter_52_7 .. "/char")
 
 			setLocalScale(tf(arg_54_0), {
 				x = LinerRoomCharPoint.SCALE,
 				y = LinerRoomCharPoint.SCALE
 			})
 			setParent(arg_54_0, var_54_0)
-			arg_52_0:InitCharBehavior(iter_52_5, tf(arg_54_0))
+			arg_52_0:InitCharBehavior(iter_52_7, tf(arg_54_0))
 		end)
 	end
 end
@@ -846,7 +861,7 @@ function var_0_0.PlayAnim(arg_81_0, arg_81_1, arg_81_2)
 	seriesAsync({
 		function(arg_82_0)
 			if not arg_81_0.swithAnimTF then
-				PoolMgr.GetInstance():GetUI("OtherworldCoverUI", true, function(arg_83_0)
+				arg_81_0._loader:GetPrefab("ui/OtherworldCoverUI", "", true, function(arg_83_0)
 					arg_81_0.swithAnimTF = arg_83_0.transform
 
 					setParent(arg_81_0.swithAnimTF, arg_81_0._tf, false)
@@ -898,8 +913,8 @@ function var_0_0.willExit(arg_88_0)
 	arg_88_0.roomPage = nil
 
 	for iter_88_0, iter_88_1 in pairs(arg_88_0.roomChars) do
-		if iter_88_1[1] and iter_88_1[2] then
-			PoolMgr.GetInstance():ReturnSpineChar(iter_88_1[1], iter_88_1[2])
+		if LeanTween.isTweening(iter_88_1[2]) then
+			LeanTween.cancel(iter_88_1[2])
 		end
 	end
 

@@ -1846,7 +1846,7 @@ function var_0_0.PopFavorTrigger(arg_224_0, arg_224_1)
 
 			if not var_224_10 then
 				table.insert(var_224_8, function(arg_226_0)
-					LoadAndInstantiateAsync("Dorm3D/Effect/Prefab/ExpressionUI", "uifx_dorm3d_yinfu01", function(arg_227_0)
+					LoadAnyAsync("Dorm3D/Effect/Prefab/ExpressionUI/uifx_dorm3d_yinfu01", "", typeof(GameObject), function(arg_227_0)
 						setParent(arg_227_0, var_224_9)
 
 						var_224_10 = tf(arg_227_0)

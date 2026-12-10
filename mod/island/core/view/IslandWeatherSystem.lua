@@ -4,8 +4,6 @@ local var_0_2 = 240
 local var_0_3 = 86400
 
 function var_0_0.Ctor(arg_1_0, arg_1_1)
-	warning(tostring(arg_1_0) .. "weatehr init")
-
 	arg_1_0.view = arg_1_1
 	arg_1_0.TOD = GameObject.Find("/[MainBlock]/[Climat]/day/[Settings]/TOD_Timeline")
 	arg_1_0._inited = false

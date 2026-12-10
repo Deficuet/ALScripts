@@ -35,6 +35,7 @@ function var_0_0.GetActivityBtnList()
 		MainActToLoveBtn,
 		MainActHolidayVillaBtn,
 		MainCoreActivityBtn2,
+		MainCoreActivityBtn3,
 		MainActRemasterBtn,
 		MainActRemasterActivaingBtn,
 		MainActRemasterMapBtn
@@ -224,7 +225,7 @@ function var_0_0.Flush(arg_22_0)
 	local var_22_6, var_22_7 = arg_22_0:FilterSpActivityBtns()
 
 	for iter_22_4, iter_22_5 in pairs(var_22_6) do
-		iter_22_5:Init(not var_22_3, var_22_2 >= 5)
+		iter_22_5:Init(not var_22_3, math.max(var_22_2 - 4, 0))
 	end
 
 	for iter_22_6, iter_22_7 in pairs(var_22_7) do

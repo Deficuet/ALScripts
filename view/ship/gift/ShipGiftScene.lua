@@ -181,7 +181,7 @@ function var_0_0.RefreshScroll(arg_15_0)
 end
 
 function var_0_0.RefreshUI(arg_16_0)
-	setImageSprite(arg_16_0.intimacyIcon, GetSpriteFromAtlas("energy", arg_16_0.shipVO:getIntimacyIcon()), true)
+	setImageSprite(arg_16_0.intimacyIcon, LoadSprite("energy", arg_16_0.shipVO:getIntimacyIcon()), true)
 
 	local var_16_0, var_16_1 = arg_16_0.shipVO:getIntimacyDetail()
 
@@ -211,7 +211,7 @@ function var_0_0.updatePreference(arg_17_0)
 		setActive(var_17_6:Find("empty_star_tpl"), true)
 	end
 
-	local var_17_7 = GetSpriteFromAtlas("shiptype", var_17_0:getShipType())
+	local var_17_7 = LoadSprite("shiptype", var_17_0:getShipType())
 
 	setImageSprite(arg_17_0.shipType, var_17_7, true)
 end

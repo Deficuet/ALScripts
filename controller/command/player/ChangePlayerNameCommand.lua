@@ -130,7 +130,7 @@ function var_0_0.ForceModifyName(arg_6_0, arg_6_1, arg_6_2, arg_6_3)
 		if arg_7_0.result == 0 then
 			arg_6_1.name = arg_6_2
 
-			arg_6_1:CancelCommonFlag(ILLEGALITY_PLAYER_NAME)
+			arg_6_1:UpdateCommonFlag(ILLEGALITY_PLAYER_NAME, false)
 			var_6_0:updatePlayer(arg_6_1)
 
 			if arg_6_3 then

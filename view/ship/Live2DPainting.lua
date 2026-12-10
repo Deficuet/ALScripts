@@ -476,311 +476,317 @@ function var_0_0.setDragCommonData(arg_17_0, arg_17_1, arg_17_2)
 	arg_17_0.dragCommonData[arg_17_1] = arg_17_2
 end
 
-function var_0_0.getDragCommonData(arg_18_0, arg_18_1)
-	return
-end
-
-local function var_0_17(arg_19_0, arg_19_1)
-	if not arg_19_0._l2dCharEnable then
+local function var_0_17(arg_18_0, arg_18_1)
+	if not arg_18_0._l2dCharEnable then
 		return
 	end
 
-	if arg_19_0._readlyToStop and not arg_19_1 then
+	if arg_18_0._readlyToStop and not arg_18_1 then
 		return
 	end
 
-	arg_19_0._listenerParametersValue = {}
+	arg_18_0._listenerParametersValue = {}
 
-	if arg_19_0._listenerStepIndex and arg_19_0._listenerStepIndex == 0 then
-		arg_19_0._listenerStepIndex = 3
+	if arg_18_0._listenerStepIndex and arg_18_0._listenerStepIndex == 0 then
+		arg_18_0._listenerStepIndex = 3
 
-		for iter_19_0, iter_19_1 in ipairs(arg_19_0._listenerParameters) do
-			arg_19_0._listenerParametersValue[iter_19_1.name] = iter_19_1.Value
+		for iter_18_0, iter_18_1 in ipairs(arg_18_0._listenerParameters) do
+			arg_18_0._listenerParametersValue[iter_18_1.name] = iter_18_1.Value
 		end
 	else
-		arg_19_0._listenerStepIndex = arg_19_0._listenerStepIndex - 1
+		arg_18_0._listenerStepIndex = arg_18_0._listenerStepIndex - 1
 	end
 
-	local var_19_0 = false
-	local var_19_1 = arg_19_0.liveCom.reactPos
-	local var_19_2 = arg_19_0._animator:GetCurrentAnimatorStateInfo(0)
-	local var_19_3 = {
-		reactPos = var_19_1,
-		normalTime = var_19_2.normalizedTime,
-		stateInfo = var_19_2
+	local var_18_0 = false
+	local var_18_1 = arg_18_0.liveCom.reactPos
+	local var_18_2 = arg_18_0._animator:GetCurrentAnimatorStateInfo(0)
+	local var_18_3 = {
+		reactPos = var_18_1,
+		normalTime = var_18_2.normalizedTime,
+		stateInfo = var_18_2
 	}
 
-	for iter_19_2 = 1, #arg_19_0.drags do
-		arg_19_0.drags[iter_19_2]:stepParameter(var_19_3)
+	for iter_18_2 = 1, #arg_18_0.drags do
+		arg_18_0.drags[iter_18_2]:stepParameter(var_18_3)
 
-		local var_19_4 = arg_19_0.drags[iter_19_2]:getParameToTargetFlag()
-		local var_19_5 = arg_19_0.drags[iter_19_2]:getActive()
+		local var_18_4 = arg_18_0.drags[iter_18_2]:getParameToTargetFlag()
+		local var_18_5 = arg_18_0.drags[iter_18_2]:getActive()
 
-		if (var_19_4 or var_19_5) and arg_19_0.drags[iter_19_2]:getIgnoreReact() then
-			var_19_0 = true
-		elseif arg_19_0.drags[iter_19_2]:getReactCondition() then
-			var_19_0 = true
+		if (var_18_4 or var_18_5) and arg_18_0.drags[iter_18_2]:getIgnoreReact() then
+			var_18_0 = true
+		elseif arg_18_0.drags[iter_18_2]:getReactCondition() then
+			var_18_0 = true
 		end
 
-		local var_19_6 = arg_19_0.drags[iter_19_2]:getParameter()
-		local var_19_7 = arg_19_0.drags[iter_19_2]:getParameterUpdateFlag()
+		local var_18_6 = arg_18_0.drags[iter_18_2]:getParameter()
+		local var_18_7 = arg_18_0.drags[iter_18_2]:getParameterUpdateFlag()
 
-		if var_19_6 and var_19_7 then
-			local var_19_8 = arg_19_0.drags[iter_19_2]:getParameterCom()
+		if var_18_6 and var_18_7 then
+			local var_18_8 = arg_18_0.drags[iter_18_2]:getParameterCom()
 
-			if var_19_8 then
-				arg_19_0.liveCom:ChangeParameterData(var_19_8, var_19_6)
+			if var_18_8 then
+				arg_18_0.liveCom:ChangeParameterData(var_18_8, var_18_6)
 			end
 		end
 
-		local var_19_9 = arg_19_0.drags[iter_19_2]:getRelationParameterList()
+		local var_18_9 = arg_18_0.drags[iter_18_2]:getRelationParameterList()
 
-		for iter_19_3, iter_19_4 in ipairs(var_19_9) do
-			if iter_19_4.enable then
-				arg_19_0.liveCom:ChangeParameterData(iter_19_4.com, iter_19_4.value)
+		for iter_18_3, iter_18_4 in ipairs(var_18_9) do
+			if iter_18_4.enable then
+				arg_18_0.liveCom:ChangeParameterData(iter_18_4.com, iter_18_4.value)
 			end
 		end
 
-		if arg_19_0.drags[iter_19_2].parameterName == "ParamBGM_loop" then
-			local var_19_10 = arg_19_0.drags[iter_19_2]:getParameterTarget()
+		if arg_18_0.drags[iter_18_2].parameterName == "ParamBGM_loop" then
+			local var_18_10 = arg_18_0.drags[iter_18_2]:getParameterTarget()
 
-			pg.CriMgr.GetInstance():ChangePaintingBgmVolume(var_19_10)
+			pg.CriMgr.GetInstance():ChangePaintingBgmVolume(var_18_10)
 		end
 	end
 
-	if var_19_0 == arg_19_0.ignoreReact or not var_19_0 and (arg_19_0.mouseInputDown or arg_19_0.isPlaying) then
+	if var_18_0 == arg_18_0.ignoreReact or not var_18_0 and (arg_18_0.mouseInputDown or arg_18_0.isPlaying) then
 		-- block empty
 	else
-		arg_19_0:setReactPos(var_19_0)
-	end
-
-	if arg_19_0.foldAble and arg_19_0.foldAble > 0 then
-		arg_19_0.foldAble = arg_19_0.foldAble - Time.deltaTime
-
-		if arg_19_0.foldAble <= 0 then
-			arg_19_0.foldAble = nil
-
-			pg.m02:sendNotification(NewMainMediator.HIDE_PANEL, {
-				flag = false,
-				content = {}
-			})
-		end
+		arg_18_0:setReactPos(var_18_0)
 	end
 end
 
-local function var_0_18(arg_20_0)
-	arg_20_0.drags = {}
-	arg_20_0.dragParts = {}
-	arg_20_0.dragCommonData = {}
+local function var_0_18(arg_19_0)
+	local var_19_0 = {}
+	local var_19_1 = arg_19_0.cubismModelCom.Parameters:ToTable()
 
-	for iter_20_0 = 1, #var_0_3.assistantTouchParts do
-		table.insert(arg_20_0.dragParts, var_0_3.assistantTouchParts[iter_20_0])
+	for iter_19_0, iter_19_1 in ipairs(var_19_1) do
+		local var_19_2 = iter_19_1.name
+
+		if var_19_0[var_19_2] == nil then
+			var_19_0[var_19_2] = iter_19_1
+		end
 	end
 
-	arg_20_0._l2dCharEnable = true
-	arg_20_0._shopPreView = arg_20_0.live2dData.shopPreView
-	arg_20_0._listenerParameters = {}
-	arg_20_0._listenerStepIndex = 0
+	return var_19_0
+end
 
-	local var_20_0 = "live2D初始化id列表："
+local function var_0_19(arg_20_0, arg_20_1, arg_20_2, arg_20_3, arg_20_4)
+	local var_20_0 = arg_20_1[arg_20_2]
 
-	for iter_20_1, iter_20_2 in ipairs(arg_20_0.live2dData.shipL2dId) do
-		local var_20_1 = pg.ship_l2d[iter_20_2]
+	if var_20_0 then
+		arg_20_0.liveCom:AddParameterValue(var_20_0, arg_20_3, arg_20_4)
+	end
+end
 
-		if var_20_1 and arg_20_0:getDragEnable(var_20_1) then
-			var_20_0 = var_20_0 .. var_20_1.id .. ","
+local function var_0_20(arg_21_0)
+	arg_21_0.drags = {}
+	arg_21_0.dragParts = {}
+	arg_21_0.dragCommonData = {}
 
-			local var_20_2 = Live2dDrag.New(var_20_1, arg_20_0.live2dData, arg_20_0.dragCommonData)
-			local var_20_3 = arg_20_0.liveCom:GetCubismParameter(var_20_1.parameter)
+	for iter_21_0 = 1, #var_0_3.assistantTouchParts do
+		table.insert(arg_21_0.dragParts, var_0_3.assistantTouchParts[iter_21_0])
+	end
 
-			var_20_2:setParameterCom(var_20_3)
-			var_20_2:setEventCallback(function(arg_21_0, arg_21_1)
-				var_0_16(arg_20_0, arg_21_0, arg_21_1)
-				var_0_15(arg_20_0, arg_21_0, arg_21_1)
+	arg_21_0._l2dCharEnable = true
+	arg_21_0._shopPreView = arg_21_0.live2dData.shopPreView
+	arg_21_0._listenerParameters = {}
+	arg_21_0._listenerStepIndex = 0
+
+	local var_21_0 = var_0_18(arg_21_0)
+	local var_21_1 = "live2D初始化id列表："
+
+	for iter_21_1, iter_21_2 in ipairs(arg_21_0.live2dData.shipL2dId) do
+		local var_21_2 = pg.ship_l2d[iter_21_2]
+
+		if var_21_2 and arg_21_0:getDragEnable(var_21_2) then
+			var_21_1 = var_21_1 .. var_21_2.id .. ","
+
+			local var_21_3 = Live2dDrag.New(var_21_2, arg_21_0.live2dData, arg_21_0.dragCommonData)
+			local var_21_4 = var_21_0[var_21_2.parameter]
+
+			var_21_3:setParameterCom(var_21_4)
+			var_21_3:setEventCallback(function(arg_22_0, arg_22_1)
+				var_0_16(arg_21_0, arg_22_0, arg_22_1)
+				var_0_15(arg_21_0, arg_22_0, arg_22_1)
 			end)
-			arg_20_0.liveCom:AddParameterValue(var_20_2.parameterName, var_20_2.startValue, var_0_8[var_20_2.mode])
+			var_0_19(arg_21_0, var_21_0, var_21_3.parameterName, var_21_3.startValue, var_0_8[var_21_3.mode])
 
-			if var_20_1.relation_parameter and var_20_1.relation_parameter.list then
-				local var_20_4 = var_20_1.relation_parameter.list
+			if var_21_2.relation_parameter and var_21_2.relation_parameter.list then
+				local var_21_5 = var_21_2.relation_parameter.list
 
-				for iter_20_3, iter_20_4 in ipairs(var_20_4) do
-					local var_20_5 = arg_20_0.liveCom:GetCubismParameter(iter_20_4.name)
+				for iter_21_3, iter_21_4 in ipairs(var_21_5) do
+					local var_21_6 = var_21_0[iter_21_4.name]
 
-					if var_20_5 then
-						var_20_2:addRelationComData(var_20_5, iter_20_4)
+					if var_21_6 then
+						var_21_3:addRelationComData(var_21_6, iter_21_4)
 
-						local var_20_6 = iter_20_4.mode or var_20_1.mode
+						local var_21_7 = iter_21_4.mode or var_21_2.mode
 
-						arg_20_0.liveCom:AddParameterValue(iter_20_4.name, iter_20_4.start or var_20_2.startValue or 0, var_0_8[var_20_6])
+						arg_21_0.liveCom:AddParameterValue(var_21_6, iter_21_4.start or var_21_3.startValue or 0, var_0_8[var_21_7])
 					end
 				end
 			end
 
-			table.insert(arg_20_0.drags, var_20_2)
+			table.insert(arg_21_0.drags, var_21_3)
 
-			if not table.contains(arg_20_0._listenerParameters, var_20_3) then
-				table.insert(arg_20_0._listenerParameters, var_20_3)
+			if not table.contains(arg_21_0._listenerParameters, var_21_4) then
+				table.insert(arg_21_0._listenerParameters, var_21_4)
 			end
 
-			if var_20_2.drawAbleName and var_20_2.drawAbleName ~= "" and not table.contains(arg_20_0.dragParts, var_20_2.drawAbleName) then
-				table.insert(arg_20_0.dragParts, var_20_2.drawAbleName)
+			if var_21_3.drawAbleName and var_21_3.drawAbleName ~= "" and not table.contains(arg_21_0.dragParts, var_21_3.drawAbleName) then
+				table.insert(arg_21_0.dragParts, var_21_3.drawAbleName)
 			end
 		end
 	end
 
-	print(var_20_0)
-	arg_20_0.liveCom:SetDragParts(arg_20_0.dragParts)
+	arg_21_0.liveCom:SetDragParts(arg_21_0.dragParts)
 
-	arg_20_0.eventTrigger = GetOrAddComponent(arg_20_0.liveCom.transform.parent, typeof(EventTriggerListener))
+	arg_21_0.eventTrigger = GetOrAddComponent(arg_21_0.liveCom.transform.parent, typeof(EventTriggerListener))
 
-	arg_20_0.eventTrigger:AddPointDownFunc(function(arg_22_0, arg_22_1)
-		if arg_20_0.useEventTriggerFlag then
-			arg_20_0:onPointDown(arg_22_1)
+	arg_21_0.eventTrigger:AddPointDownFunc(function(arg_23_0, arg_23_1)
+		if arg_21_0.useEventTriggerFlag then
+			arg_21_0:onPointDown(arg_23_1)
 		end
 	end)
-	arg_20_0.eventTrigger:AddPointUpFunc(function(arg_23_0, arg_23_1)
-		if arg_20_0.useEventTriggerFlag then
-			arg_20_0:onPointUp(arg_23_1)
+	arg_21_0.eventTrigger:AddPointUpFunc(function(arg_24_0, arg_24_1)
+		if arg_21_0.useEventTriggerFlag then
+			arg_21_0:onPointUp(arg_24_1)
 		end
 	end)
-	arg_20_0.eventTrigger:AddDragFunc(function(arg_24_0, arg_24_1)
-		if arg_20_0.useEventTriggerFlag then
-			arg_20_0:onPointDrag(arg_24_1)
+	arg_21_0.eventTrigger:AddDragFunc(function(arg_25_0, arg_25_1)
+		if arg_21_0.useEventTriggerFlag then
+			arg_21_0:onPointDrag(arg_25_1)
 		end
 	end)
-	arg_20_0.liveCom:SetMouseInputActions(System.Action(function()
-		if not arg_20_0.useEventTriggerFlag then
-			arg_20_0:onPointDown()
+	arg_21_0.liveCom:SetMouseInputActions(System.Action(function()
+		if not arg_21_0.useEventTriggerFlag then
+			arg_21_0:onPointDown()
 		end
 	end), System.Action(function()
-		if not arg_20_0.useEventTriggerFlag then
-			arg_20_0:onPointUp()
+		if not arg_21_0.useEventTriggerFlag then
+			arg_21_0:onPointUp()
 		end
 	end))
 
-	arg_20_0.paraRanges = arg_20_0.liveCom.paraRanges
-	arg_20_0.destinations = arg_20_0.liveCom.Destinations:ToTable()
+	arg_21_0.paraRanges = arg_21_0.liveCom.paraRanges
+	arg_21_0.destinations = arg_21_0.liveCom.Destinations:ToTable()
 end
 
-function var_0_0.checkActionExist(arg_27_0, arg_27_1)
-	return (table.indexof(arg_27_0.animationClipNames, arg_27_1))
+function var_0_0.checkActionExist(arg_28_0, arg_28_1)
+	return (table.indexof(arg_28_0.animationClipNames, arg_28_1))
 end
 
-function var_0_0.checkActionProfile(arg_28_0, arg_28_1)
-	local var_28_0 = table.indexof(arg_28_0.animationClipNames, arg_28_1)
+function var_0_0.checkActionProfile(arg_29_0, arg_29_1)
+	local var_29_0 = table.indexof(arg_29_0.animationClipNames, arg_29_1)
 
-	if (not var_28_0 or var_28_0 == false) and string.find(arg_28_1, "main_") then
+	if (not var_29_0 or var_29_0 == false) and string.find(arg_29_1, "main_") then
 		return true
 	end
 
-	return var_28_0
+	return var_29_0
 end
 
-function var_0_0.onListenerHandle(arg_29_0, arg_29_1, arg_29_2)
-	if not arg_29_0.drags or #arg_29_0.drags == 0 then
+function var_0_0.onListenerHandle(arg_30_0, arg_30_1, arg_30_2)
+	if not arg_30_0.drags or #arg_30_0.drags == 0 then
 		return
 	end
 
-	for iter_29_0 = 1, #arg_29_0.drags do
-		arg_29_0.drags[iter_29_0]:onListenerEvent(arg_29_1, arg_29_2)
+	for iter_30_0 = 1, #arg_30_0.drags do
+		arg_30_0.drags[iter_30_0]:onListenerEvent(arg_30_1, arg_30_2)
 	end
 end
 
-function var_0_0.onPointDown(arg_30_0, arg_30_1)
-	if not arg_30_0._l2dCharEnable then
-		return
-	end
-
-	arg_30_0.mouseInputDown = true
-
-	if #arg_30_0.drags > 0 and arg_30_0.liveCom:GetDragPart() > 0 then
-		local var_30_0 = arg_30_0.liveCom:GetDragPart()
-		local var_30_1 = arg_30_0.dragParts[var_30_0]
-
-		if var_30_0 > 0 and var_30_1 then
-			for iter_30_0, iter_30_1 in ipairs(arg_30_0.drags) do
-				if iter_30_1.drawAbleName == var_30_1 then
-					iter_30_1:startDrag(arg_30_1)
-				end
-			end
-		end
-	end
-end
-
-function var_0_0.onPointUp(arg_31_0, arg_31_1)
+function var_0_0.onPointDown(arg_31_0, arg_31_1)
 	if not arg_31_0._l2dCharEnable then
 		return
 	end
 
-	arg_31_0.mouseInputDown = false
+	arg_31_0.mouseInputDown = true
 
-	if arg_31_0.drags and #arg_31_0.drags > 0 then
+	if #arg_31_0.drags > 0 and arg_31_0.liveCom:GetDragPart() > 0 then
 		local var_31_0 = arg_31_0.liveCom:GetDragPart()
+		local var_31_1 = arg_31_0.dragParts[var_31_0]
 
-		if var_31_0 > 0 then
-			local var_31_1 = arg_31_0.dragParts[var_31_0]
-		end
-
-		for iter_31_0 = 1, #arg_31_0.drags do
-			arg_31_0.drags[iter_31_0]:stopDrag(arg_31_1)
+		if var_31_0 > 0 and var_31_1 then
+			for iter_31_0, iter_31_1 in ipairs(arg_31_0.drags) do
+				if iter_31_1.drawAbleName == var_31_1 then
+					iter_31_1:startDrag(arg_31_1)
+				end
+			end
 		end
 	end
 end
 
-function var_0_0.onPointDrag(arg_32_0, arg_32_1)
+function var_0_0.onPointUp(arg_32_0, arg_32_1)
 	if not arg_32_0._l2dCharEnable then
 		return
 	end
 
+	arg_32_0.mouseInputDown = false
+
 	if arg_32_0.drags and #arg_32_0.drags > 0 then
+		local var_32_0 = arg_32_0.liveCom:GetDragPart()
+
+		if var_32_0 > 0 then
+			local var_32_1 = arg_32_0.dragParts[var_32_0]
+		end
+
 		for iter_32_0 = 1, #arg_32_0.drags do
-			arg_32_0.drags[iter_32_0]:onDrag(arg_32_1)
+			arg_32_0.drags[iter_32_0]:stopDrag(arg_32_1)
 		end
 	end
 end
 
-function var_0_0.changeTriggerFlag(arg_33_0, arg_33_1)
-	arg_33_0.useEventTriggerFlag = arg_33_1
+function var_0_0.onPointDrag(arg_33_0, arg_33_1)
+	if not arg_33_0._l2dCharEnable then
+		return
+	end
+
+	if arg_33_0.drags and #arg_33_0.drags > 0 then
+		for iter_33_0 = 1, #arg_33_0.drags do
+			arg_33_0.drags[iter_33_0]:onDrag(arg_33_1)
+		end
+	end
 end
 
-local function var_0_19(arg_34_0, arg_34_1)
-	arg_34_0._go = arg_34_1
-	arg_34_0._tf = tf(arg_34_1)
+function var_0_0.changeTriggerFlag(arg_34_0, arg_34_1)
+	arg_34_0.useEventTriggerFlag = arg_34_1
+end
 
-	HotfixHelper.SetLayerRecursively(arg_34_0._go, LayerMask.NameToLayer("UI"))
-	arg_34_0._tf:SetParent(arg_34_0.live2dData.parent, true)
+local function var_0_21(arg_35_0, arg_35_1)
+	arg_35_0._go = arg_35_1
+	arg_35_0._tf = tf(arg_35_1)
 
-	arg_34_0._tf.localScale = arg_34_0.live2dData.scale
-	arg_34_0._tf.localPosition = arg_34_0.live2dData.position
-	arg_34_0.liveCom = arg_34_1:GetComponent(typeof(Live2dChar))
-	arg_34_0._animator = arg_34_1:GetComponent(typeof(Animator))
-	arg_34_0.cubismModelCom = arg_34_1:GetComponent(typeof(CubismModel))
-	arg_34_0.loadSheets = {}
-	arg_34_0.playingSheetInfo = {}
-	arg_34_0.animationClipNames = {}
+	HotfixHelper.SetLayerRecursively(arg_35_0._go, LayerMask.NameToLayer("UI"))
+	arg_35_0._tf:SetParent(arg_35_0.live2dData.parent, true)
 
-	if arg_34_0._animator and arg_34_0._animator.runtimeAnimatorController then
-		local var_34_0 = arg_34_0._animator.runtimeAnimatorController.animationClips:ToTable()
+	arg_35_0._tf.localScale = arg_35_0.live2dData.scale
+	arg_35_0._tf.localPosition = arg_35_0.live2dData.position
+	arg_35_0.liveCom = arg_35_1:GetComponent(typeof(Live2dChar))
+	arg_35_0._animator = arg_35_1:GetComponent(typeof(Animator))
+	arg_35_0.cubismModelCom = arg_35_1:GetComponent(typeof(CubismModel))
+	arg_35_0.loadSheets = {}
+	arg_35_0.playingSheetInfo = {}
+	arg_35_0.animationClipNames = {}
 
-		for iter_34_0, iter_34_1 in ipairs(var_34_0) do
-			table.insert(arg_34_0.animationClipNames, iter_34_1.name)
+	if arg_35_0._animator and arg_35_0._animator.runtimeAnimatorController then
+		local var_35_0 = arg_35_0._animator.runtimeAnimatorController.animationClips:ToTable()
+
+		for iter_35_0, iter_35_1 in ipairs(var_35_0) do
+			table.insert(arg_35_0.animationClipNames, iter_35_1.name)
 		end
 	end
 
-	arg_34_0.liveCom:SetReactMotions(var_0_3.idleActions)
+	arg_35_0.liveCom:SetReactMotions(var_0_3.idleActions)
 
-	function arg_34_0.liveCom.FinishAction(arg_35_0)
-		arg_34_0:live2dActionChange(false)
+	function arg_35_0.liveCom.FinishAction(arg_36_0)
+		arg_35_0:live2dActionChange(false)
 
-		if arg_34_0.finishActionCB then
-			arg_34_0.finishActionCB()
+		if arg_35_0.finishActionCB then
+			arg_35_0.finishActionCB()
 
-			arg_34_0.finishActionCB = nil
+			arg_35_0.finishActionCB = nil
 		end
 
-		arg_34_0:changeActionIdle()
+		arg_35_0:changeActionIdle()
 
-		if arg_34_0.foldAble then
+		if arg_35_0.foldAble then
 			pg.m02:sendNotification(NewMainMediator.HIDE_PANEL, {
 				flag = false,
 				content = {}
@@ -788,961 +794,986 @@ local function var_0_19(arg_34_0, arg_34_1)
 		end
 	end
 
-	function arg_34_0.liveCom.EventAction(arg_36_0)
-		if arg_34_0.animEventCB then
-			arg_34_0.animEventCB(arg_36_0)
+	function arg_35_0.liveCom.EventAction(arg_37_0)
+		if arg_35_0.animEventCB then
+			arg_35_0.animEventCB(arg_37_0)
 
-			arg_34_0.animEventCB = nil
+			arg_35_0.animEventCB = nil
 		end
 	end
 
-	arg_34_0.dftCom = GetOrAddComponent(arg_34_0._tf, typeof(DftAniEvent))
+	arg_35_0.dftCom = GetOrAddComponent(arg_35_0._tf, typeof(DftAniEvent))
 
-	arg_34_0.dftCom:SetCommonEvent(function(arg_37_0)
-		local var_37_0 = string.split(arg_37_0.stringParameter, "_")
+	arg_35_0.dftCom:SetCommonEvent(function(arg_38_0)
+		local var_38_0 = string.split(arg_38_0.stringParameter, "_")
 
-		if table.contains(var_0_1, var_37_0[1]) then
-			local var_37_1 = var_0_2[var_37_0[1]]
-			local var_37_2 = arg_34_0.live2dData.ship:getSkinId()
-			local var_37_3
-			local var_37_4
-			local var_37_5 = false
-			local var_37_6 = 100
-			local var_37_7 = not tobool(var_37_1.cv_voice)
-			local var_37_8 = var_37_1.change_volume and var_37_1.change_volume or false
+		if table.contains(var_0_1, var_38_0[1]) then
+			local var_38_1 = var_0_2[var_38_0[1]]
+			local var_38_2 = arg_35_0.live2dData.ship:getSkinId()
+			local var_38_3
+			local var_38_4
+			local var_38_5 = false
+			local var_38_6 = 100
+			local var_38_7 = not tobool(var_38_1.cv_voice)
+			local var_38_8 = var_38_1.change_volume and var_38_1.change_volume or false
 
-			if var_37_1.cv_voice then
-				var_37_3 = pg.CriMgr.GetCVBankName(ShipWordHelper.RawGetCVKey(var_37_2))
+			if var_38_1.cv_voice then
+				var_38_3 = pg.CriMgr.GetCVBankName(ShipWordHelper.RawGetCVKey(var_38_2))
 
-				local var_37_9 = pg.ship_skin_template[var_37_2].group_index
+				local var_38_9 = pg.ship_skin_template[var_38_2].group_index
 
-				var_37_4 = "vocal_" .. var_37_0[2] .. "_" .. var_37_9
-			elseif var_37_1.bgm then
-				var_37_3 = var_37_1.sheet_name
-				var_37_4 = "skin-" .. pg.ship_skin_template[var_37_2].ship_group .. "_" .. var_37_0[2]
-				var_37_6 = var_37_0[3] and tonumber(var_37_0[3]) / 100 or 1
+				var_38_4 = "vocal_" .. var_38_0[2] .. "_" .. var_38_9
+			elseif var_38_1.bgm then
+				var_38_3 = var_38_1.sheet_name
+				var_38_4 = "skin-" .. pg.ship_skin_template[var_38_2].ship_group .. "_" .. var_38_0[2]
+				var_38_6 = var_38_0[3] and tonumber(var_38_0[3]) / 100 or 1
 			else
-				var_37_3 = var_37_1.sheet_name
-				var_37_5 = var_37_1.loop
-				var_37_4 = var_37_2 .. "_" .. var_37_0[2]
+				var_38_3 = var_38_1.sheet_name
+				var_38_5 = var_38_1.loop
+				var_38_4 = var_38_2 .. "_" .. var_38_0[2]
 			end
 
-			if var_37_3 and var_37_3 ~= "" and var_37_4 and var_37_4 ~= "" then
-				if var_37_1.bgm then
-					local var_37_10 = arg_34_0.liveCom:GetCubismParameter("ParamBGM_loop")
-					local var_37_11 = var_37_10 and var_37_10.Value or 1
+			if var_38_3 and var_38_3 ~= "" and var_38_4 and var_38_4 ~= "" then
+				if var_38_1.bgm then
+					local var_38_10 = arg_35_0.liveCom:GetCubismParameter("ParamBGM_loop")
+					local var_38_11 = var_38_10 and var_38_10.Value or 1
 
-					pg.CriMgr.GetInstance():PlayPaintingBgm(var_37_3, var_37_4, var_37_5, var_37_6, var_37_11)
+					pg.CriMgr.GetInstance():PlayPaintingBgm(var_38_3, var_38_4, var_38_5, var_38_6, var_38_11)
 				else
-					arg_34_0:playL2dVoice(var_37_3, var_37_4, var_37_7)
+					arg_35_0:playL2dVoice(var_38_3, var_38_4, var_38_7)
 				end
 			end
 
-			if var_37_8 then
-				local var_37_12 = tonumber(var_37_0[2]) / 100
+			if var_38_8 then
+				local var_38_12 = tonumber(var_38_0[2]) / 100
 
-				if var_37_12 and var_37_12 >= 0 then
-					local var_37_13 = var_37_12 * pg.CriMgr.GetInstance():getBGMVolume()
+				if var_38_12 and var_38_12 >= 0 then
+					local var_38_13 = var_38_12 * pg.CriMgr.GetInstance():getBGMVolume()
 
-					pg.CriMgr.GetInstance():changeBGMVolume(var_37_13)
+					pg.CriMgr.GetInstance():changeBGMVolume(var_38_13)
 
-					arg_34_0.changeBgmVolume = true
+					arg_35_0.changeBgmVolume = true
 				end
 			end
 		end
 	end)
-	arg_34_0.liveCom:SetTouchParts(var_0_3.assistantTouchParts)
+	arg_35_0.liveCom:SetTouchParts(var_0_3.assistantTouchParts)
 
-	if not arg_34_0._physics then
-		arg_34_0._physics = GetComponent(arg_34_0._tf, "CubismPhysicsController")
+	if not arg_35_0._physics then
+		arg_35_0._physics = GetComponent(arg_35_0._tf, "CubismPhysicsController")
 	end
 
-	if arg_34_0._physics then
-		arg_34_0._physics.enabled = false
-		arg_34_0._physics.enabled = true
+	if arg_35_0._physics then
+		arg_35_0._physics.enabled = false
+		arg_35_0._physics.enabled = true
 	end
 
-	if arg_34_0.live2dData.l2dDragRate and #arg_34_0.live2dData.l2dDragRate > 0 then
-		arg_34_0.liveCom.DragRateX = arg_34_0.live2dData.l2dDragRate[1] * var_0_4
-		arg_34_0.liveCom.DragRateY = arg_34_0.live2dData.l2dDragRate[2] * var_0_5
-		arg_34_0.liveCom.DampingTime = arg_34_0.live2dData.l2dDragRate[3] * var_0_6
+	if arg_35_0.live2dData.l2dDragRate and #arg_35_0.live2dData.l2dDragRate > 0 then
+		arg_35_0.liveCom.DragRateX = arg_35_0.live2dData.l2dDragRate[1] * var_0_4
+		arg_35_0.liveCom.DragRateY = arg_35_0.live2dData.l2dDragRate[2] * var_0_5
+		arg_35_0.liveCom.DampingTime = arg_35_0.live2dData.l2dDragRate[3] * var_0_6
 	end
 
-	var_0_9(arg_34_0)
-	var_0_10(arg_34_0)
-	var_0_14(arg_34_0)
-	arg_34_0:setEnableActions({})
-	arg_34_0:setIgnoreActions({})
-	arg_34_0:changeIdleIndex(0)
+	var_0_9(arg_35_0)
+	var_0_10(arg_35_0)
+	var_0_14(arg_35_0)
+	arg_35_0:setEnableActions({})
+	arg_35_0:setIgnoreActions({})
+	arg_35_0:changeIdleIndex(0)
 
-	if arg_34_0.live2dData.shipL2dId and #arg_34_0.live2dData.shipL2dId > 0 then
-		var_0_18(arg_34_0)
-		arg_34_0:loadLive2dData()
+	if arg_35_0.live2dData.shipL2dId and #arg_35_0.live2dData.shipL2dId > 0 then
+		var_0_20(arg_35_0)
+		arg_35_0:loadLive2dData()
 
-		arg_34_0.timer = Timer.New(function()
-			var_0_17(arg_34_0)
+		arg_35_0.timer = Timer.New(function()
+			var_0_17(arg_35_0)
 		end, 0.03333333333333333, -1)
 
-		arg_34_0.timer:Start()
-		var_0_17(arg_34_0)
+		arg_35_0.timer:Start()
+		var_0_17(arg_35_0)
 	end
 
-	arg_34_0.state = var_0_0.STATE_INITED
+	arg_35_0.state = var_0_0.STATE_INITED
 
-	if arg_34_0.live2dData and arg_34_0.live2dData.ship and arg_34_0.live2dData.ship.propose then
-		arg_34_0:changeParamaterValue("Paramring", 1)
+	if arg_35_0.live2dData and arg_35_0.live2dData.ship and arg_35_0.live2dData.ship.propose then
+		arg_35_0:changeParamaterValue("Paramring", 1)
 	else
-		arg_34_0:changeParamaterValue("Paramring", 0)
+		arg_35_0:changeParamaterValue("Paramring", 0)
 	end
 
-	if arg_34_0._shopPreView and HXSet.isHx() then
-		arg_34_0:changeParamaterValue("shop_hx", 1)
+	if arg_35_0._shopPreView and HXSet.isHx() then
+		arg_35_0:changeParamaterValue("shop_hx", 1)
 	else
-		arg_34_0:changeParamaterValue("shop_hx", 0)
+		arg_35_0:changeParamaterValue("shop_hx", 0)
 	end
 
 	if HXSet.isHx() then
-		arg_34_0:changeParamaterValue("l2d_hx", 1)
+		arg_35_0:changeParamaterValue("l2d_hx", 1)
 	else
-		arg_34_0:changeParamaterValue("l2d_hx", 0)
+		arg_35_0:changeParamaterValue("l2d_hx", 0)
 	end
 
-	if arg_34_0.delayChangeParamater and #arg_34_0.delayChangeParamater > 0 then
-		for iter_34_2 = 1, #arg_34_0.delayChangeParamater do
-			local var_34_1 = arg_34_0.delayChangeParamater[iter_34_2]
+	if arg_35_0.delayChangeParamater and #arg_35_0.delayChangeParamater > 0 then
+		for iter_35_2 = 1, #arg_35_0.delayChangeParamater do
+			local var_35_1 = arg_35_0.delayChangeParamater[iter_35_2]
 
-			arg_34_0:changeParamaterValue(var_34_1[1], var_34_1[2])
+			arg_35_0:changeParamaterValue(var_35_1[1], var_35_1[2])
 		end
 
-		arg_34_0.delayChangeParamater = nil
+		arg_35_0.delayChangeParamater = nil
 	end
 
-	arg_34_0:offsetL2dPositonDelay(0.5, 5)
-	var_0_13(arg_34_0, "idle", true)
-	Live2DPainting.SetL2dSortingLayer(arg_34_1, LayerWeightConst.L2D_DEFAULT_LAYER)
+	arg_35_0:offsetL2dPositonDelay(0.5, 5)
+	var_0_13(arg_35_0, "idle", true)
+	Live2DPainting.SetL2dSortingLayer(arg_35_1, LayerWeightConst.L2D_DEFAULT_LAYER)
 end
 
-function var_0_0.UpdateL2dBgmVolume(arg_39_0)
-	local var_39_0 = arg_39_0.liveCom:GetCubismParameter("ParamBGM_loop")
-	local var_39_1 = var_39_0 and var_39_0.Value or 1
+function var_0_0.UpdateL2dBgmVolume(arg_40_0)
+	local var_40_0 = arg_40_0.liveCom:GetCubismParameter("ParamBGM_loop")
+	local var_40_1 = var_40_0 and var_40_0.Value or 1
 
-	pg.CriMgr.GetInstance():ChangePaintingBgmVolume(var_39_1)
+	pg.CriMgr.GetInstance():ChangePaintingBgmVolume(var_40_1)
 end
 
-function var_0_0.Ctor(arg_40_0, arg_40_1, arg_40_2)
-	arg_40_0.state = var_0_0.STATE_LOADING
-	arg_40_0.live2dData = arg_40_1
+function var_0_0.Ctor(arg_41_0, arg_41_1, arg_41_2)
+	arg_41_0.state = var_0_0.STATE_LOADING
+	arg_41_0.live2dData = arg_41_1
 	var_0_3 = pg.AssistantInfo
 
-	assert(not arg_40_0.live2dData:isEmpty())
+	assert(not arg_41_0.live2dData:isEmpty())
 
-	arg_40_0.modelName = arg_40_0.live2dData:GetShipName()
-	Input.gyro.enabled = arg_40_0.live2dData.gyro == 1 and PlayerPrefs.GetInt(GYRO_ENABLE, 1) == 1
-	arg_40_0.useEventTriggerFlag = true
+	arg_41_0.modelName = arg_41_0.live2dData:GetShipName()
+	Input.gyro.enabled = arg_41_0.live2dData.gyro == 1 and PlayerPrefs.GetInt(GYRO_ENABLE, 1) == 1
+	arg_41_0.useEventTriggerFlag = true
 
-	local function var_40_0(arg_41_0)
-		if arg_41_0 then
-			print("live2D Init " .. arg_40_0.live2dData:GetShipName())
+	local function var_41_0(arg_42_0)
+		if arg_42_0 and arg_41_0.state == var_0_0.STATE_LOADING then
+			if arg_41_0._isDispose then
+				return
+			end
 
-			if arg_40_0.state == var_0_0.STATE_LOADING then
-				if arg_40_0._isDispose then
-					return
-				end
+			var_0_21(arg_41_0, arg_42_0)
 
-				var_0_19(arg_40_0, arg_41_0)
+			if arg_41_2 then
+				arg_41_2(arg_41_0)
 
-				if arg_40_2 then
-					arg_40_2(arg_40_0)
-
-					arg_40_2 = nil
-				end
-			else
-				arg_40_0:clearMaskTexture(arg_41_0)
-				pg.Live2DMgr.GetInstance():ReturnLive2DModel(arg_40_0.modelName, arg_41_0)
+				arg_41_2 = nil
 			end
 		end
 	end
 
-	arg_40_0.live2dRequestId = pg.Live2DMgr.GetInstance():GetLive2DModelAsync(arg_40_0.modelName, var_40_0)
+	arg_41_0.live2dRequestId = pg.Live2DMgr.GetInstance():GetLive2DModelAsync(arg_41_0.modelName, var_41_0)
 end
 
-function var_0_0.SetVisible(arg_42_0, arg_42_1)
-	if not arg_42_0:IsLoaded() then
+function var_0_0.SetVisible(arg_43_0, arg_43_1)
+	if not arg_43_0:IsLoaded() then
 		return
 	end
 
-	if arg_42_1 then
-		arg_42_0._readlyToStop = false
+	if arg_43_1 then
+		arg_43_0._readlyToStop = false
 
-		if arg_42_0._physics then
-			arg_42_0._physics.enabled = false
-			arg_42_0._physics.enabled = true
+		if arg_43_0._physics then
+			arg_43_0._physics.enabled = false
+			arg_43_0._physics.enabled = true
 		end
 
-		arg_42_0:setReactPos(false)
-		var_0_17(arg_42_0, true)
+		arg_43_0:setReactPos(false)
+		var_0_17(arg_43_0, true)
 
-		if Live2dConst.GetLive2dDirty(arg_42_0.live2dData.ship:getSkinId(), arg_42_0.live2dData.ship.id, true) then
-			arg_42_0:resetL2dData()
+		if Live2dConst.GetLive2dDirty(arg_43_0.live2dData.ship:getSkinId(), arg_43_0.live2dData.ship.id, true) then
+			arg_43_0:resetL2dData()
 		end
 
-		if arg_42_0._tf and isActive(arg_42_0._tf) then
-			setActive(arg_42_0._tf, false)
+		if arg_43_0._tf and isActive(arg_43_0._tf) then
+			setActive(arg_43_0._tf, false)
 		end
 
 		onNextTick(function()
-			setActive(arg_42_0._tf, true)
-			arg_42_0:loadLive2dData()
-			arg_42_0:offsetL2dPositonDelay(0.5, 5, function()
+			setActive(arg_43_0._tf, true)
+			arg_43_0:loadLive2dData()
+			arg_43_0:offsetL2dPositonDelay(0.5, 5, function()
 				return
 			end)
-			var_0_13(arg_42_0, "idle", true)
+			var_0_13(arg_43_0, "idle", true)
 		end)
 	else
-		arg_42_0:setReactPos(true)
-		arg_42_0:saveLive2dData()
-		arg_42_0:changeIdleIndex(0)
-		var_0_13(arg_42_0, "idle", true)
+		arg_43_0:setReactPos(true)
+		arg_43_0:saveLive2dData()
+		arg_43_0:changeIdleIndex(0)
+		var_0_13(arg_43_0, "idle", true)
 
-		arg_42_0._readlyToStop = true
+		arg_43_0._readlyToStop = true
 	end
 end
 
-function var_0_0.loadLive2dData(arg_45_0)
-	if not arg_45_0.live2dData.loadPrefs then
-		return
-	end
-
-	if PlayerPrefs.GetInt(LIVE2D_STATUS_SAVE, 1) ~= 1 and not arg_45_0.live2dData.spineUseLive2d then
-		if arg_45_0.drags then
-			for iter_45_0 = 1, #arg_45_0.drags do
-				arg_45_0.drags[iter_45_0]:clearData()
-				arg_45_0.drags[iter_45_0]:loadL2dFinal()
-			end
-		end
-
-		arg_45_0:changeIdleIndex(0)
-
-		arg_45_0.saveActionAbleId = nil
-	else
-		local var_45_0, var_45_1 = Live2dConst.GetL2dSaveData(arg_45_0.live2dData:GetShipSkinConfig().id, arg_45_0.live2dData.ship.id)
-		local var_45_2 = Live2dConst.GetDragActionIndex(var_45_1, arg_45_0.live2dData:GetShipSkinConfig().id, arg_45_0.live2dData.ship.id) or 1
-
-		if var_45_0 then
-			arg_45_0:changeIdleIndex(var_45_0)
-		end
-
-		arg_45_0.saveActionAbleId = var_45_1
-
-		if var_45_1 and var_45_1 > 0 then
-			if pg.ship_l2d[var_45_1] then
-				local var_45_3 = pg.ship_l2d[var_45_1].action_trigger_active
-
-				if var_45_0 and var_45_3.idle_enable and #var_45_3.idle_enable > 0 then
-					for iter_45_1, iter_45_2 in ipairs(var_45_3.idle_enable) do
-						if iter_45_2[1] == var_45_0 then
-							arg_45_0:setEnableActions(iter_45_2[2])
-						end
-					end
-				elseif var_45_2 and var_45_2 >= 1 and var_45_3.active_list then
-					arg_45_0:setEnableActions(var_45_3.active_list[var_45_2].enable and var_45_3.active_list[var_45_2].enable or {})
-				else
-					arg_45_0:setEnableActions(var_45_3.enable and var_45_3.enable or {})
-				end
-
-				if var_45_0 and var_45_3.idle_ignore and #var_45_3.idle_ignore > 0 then
-					for iter_45_3, iter_45_4 in ipairs(var_45_3.idle_ignore) do
-						if iter_45_4[1] == var_45_0 then
-							arg_45_0:setIgnoreActions(iter_45_4[2])
-						end
-					end
-				elseif var_45_2 and var_45_2 >= 1 and var_45_3.active_list then
-					arg_45_0:setIgnoreActions(var_45_3.active_list[var_45_2].ignore and var_45_3.active_list[var_45_2].ignore or {})
-				else
-					arg_45_0:setIgnoreActions(var_45_3.ignore and var_45_3.ignore or {})
-				end
-			end
-		else
-			arg_45_0:setEnableActions({})
-			arg_45_0:setIgnoreActions({})
-		end
-
-		if arg_45_0.drags then
-			for iter_45_5 = 1, #arg_45_0.drags do
-				arg_45_0.drags[iter_45_5]:loadData()
-				arg_45_0.drags[iter_45_5]:loadL2dFinal()
-			end
-		end
-	end
-end
-
-function var_0_0.saveLive2dData(arg_46_0)
-	if arg_46_0.STATE_INITED ~= arg_46_0.state then
-		return
-	end
-
+function var_0_0.loadLive2dData(arg_46_0)
 	if not arg_46_0.live2dData.loadPrefs then
 		return
 	end
 
-	if PlayerPrefs.GetInt(LIVE2D_STATUS_SAVE, 1) ~= 1 and not arg_46_0.live2dData.spineUseLive2d then
+	if not SettingsConst.GetConfigSettingsActivate(SettingsConst.SaveL2dState) and not arg_46_0.live2dData.spineUseLive2d then
+		if arg_46_0.drags then
+			for iter_46_0 = 1, #arg_46_0.drags do
+				arg_46_0.drags[iter_46_0]:clearData()
+				arg_46_0.drags[iter_46_0]:loadL2dFinal()
+			end
+		end
+
+		arg_46_0:changeIdleIndex(0)
+
+		arg_46_0.saveActionAbleId = nil
+	else
+		local var_46_0, var_46_1 = Live2dConst.GetL2dSaveData(arg_46_0.live2dData:GetShipSkinConfig().id, arg_46_0.live2dData.ship.id)
+		local var_46_2 = Live2dConst.GetDragActionIndex(var_46_1, arg_46_0.live2dData:GetShipSkinConfig().id, arg_46_0.live2dData.ship.id) or 1
+
+		if var_46_0 then
+			arg_46_0:changeIdleIndex(var_46_0)
+		end
+
+		arg_46_0.saveActionAbleId = var_46_1
+
+		if var_46_1 and var_46_1 > 0 then
+			if pg.ship_l2d[var_46_1] then
+				local var_46_3 = pg.ship_l2d[var_46_1].action_trigger_active
+
+				if var_46_0 and var_46_3.idle_enable and #var_46_3.idle_enable > 0 then
+					for iter_46_1, iter_46_2 in ipairs(var_46_3.idle_enable) do
+						if iter_46_2[1] == var_46_0 then
+							arg_46_0:setEnableActions(iter_46_2[2])
+						end
+					end
+				elseif var_46_2 and var_46_2 >= 1 and var_46_3.active_list then
+					arg_46_0:setEnableActions(var_46_3.active_list[var_46_2].enable and var_46_3.active_list[var_46_2].enable or {})
+				else
+					arg_46_0:setEnableActions(var_46_3.enable and var_46_3.enable or {})
+				end
+
+				if var_46_0 and var_46_3.idle_ignore and #var_46_3.idle_ignore > 0 then
+					for iter_46_3, iter_46_4 in ipairs(var_46_3.idle_ignore) do
+						if iter_46_4[1] == var_46_0 then
+							arg_46_0:setIgnoreActions(iter_46_4[2])
+						end
+					end
+				elseif var_46_2 and var_46_2 >= 1 and var_46_3.active_list then
+					arg_46_0:setIgnoreActions(var_46_3.active_list[var_46_2].ignore and var_46_3.active_list[var_46_2].ignore or {})
+				else
+					arg_46_0:setIgnoreActions(var_46_3.ignore and var_46_3.ignore or {})
+				end
+			end
+		else
+			arg_46_0:setEnableActions({})
+			arg_46_0:setIgnoreActions({})
+		end
+
+		if arg_46_0.drags then
+			for iter_46_5 = 1, #arg_46_0.drags do
+				arg_46_0.drags[iter_46_5]:loadData()
+				arg_46_0.drags[iter_46_5]:loadL2dFinal()
+			end
+		end
+	end
+end
+
+function var_0_0.saveLive2dData(arg_47_0)
+	if arg_47_0.STATE_INITED ~= arg_47_0.state then
 		return
 	end
 
-	local var_46_0 = arg_46_0.live2dData.skinId
-
-	if arg_46_0.idleIndex then
-		Live2dConst.SaveL2dIdle(var_46_0, arg_46_0.live2dData.ship.id, arg_46_0.idleIndex)
+	if not arg_47_0.live2dData.loadPrefs then
+		return
 	end
 
-	if arg_46_0.saveActionAbleId then
-		if arg_46_0.idleIndex == 0 then
-			Live2dConst.SaveL2dAction(var_46_0, arg_46_0.live2dData.ship.id, 0)
+	if not SettingsConst.GetConfigSettingsActivate(SettingsConst.SaveL2dState) and not arg_47_0.live2dData.spineUseLive2d then
+		return
+	end
+
+	local var_47_0 = arg_47_0.live2dData.skinId
+
+	if arg_47_0.idleIndex then
+		Live2dConst.SaveL2dIdle(var_47_0, arg_47_0.live2dData.ship.id, arg_47_0.idleIndex)
+	end
+
+	if arg_47_0.saveActionAbleId then
+		if arg_47_0.idleIndex == 0 then
+			Live2dConst.SaveL2dAction(var_47_0, arg_47_0.live2dData.ship.id, 0)
 		else
-			Live2dConst.SaveL2dAction(var_46_0, arg_46_0.live2dData.ship.id, arg_46_0.saveActionAbleId)
+			Live2dConst.SaveL2dAction(var_47_0, arg_47_0.live2dData.ship.id, arg_47_0.saveActionAbleId)
 		end
 	end
 
-	if arg_46_0.drags then
-		for iter_46_0 = 1, #arg_46_0.drags do
-			arg_46_0.drags[iter_46_0]:saveData()
+	if arg_47_0.drags then
+		for iter_47_0 = 1, #arg_47_0.drags do
+			arg_47_0.drags[iter_47_0]:saveData()
 		end
 	end
 
-	if arg_46_0.liveCom then
-		local var_46_1 = arg_46_0.liveCom:GetCubismParameter("ParamBGM_loop")
+	if arg_47_0.liveCom then
+		local var_47_1 = arg_47_0.liveCom:GetCubismParameter("ParamBGM_loop")
 
-		if var_46_1 then
-			Live2dConst.SaveL2dBgmVolume(var_46_0, var_46_1.Value)
+		if var_47_1 then
+			Live2dConst.SaveL2dBgmVolume(var_47_0, var_47_1.Value)
 		end
 	end
 end
 
-function var_0_0.changeActionIdle(arg_47_0)
-	local var_47_0 = var_0_3.idleActions[math.ceil(math.random(#var_0_3.idleActions))]
+function var_0_0.changeActionIdle(arg_48_0)
+	local var_48_0 = var_0_3.idleActions[math.ceil(math.random(#var_0_3.idleActions))]
 
-	var_0_13(arg_47_0, "idle", true)
+	var_0_13(arg_48_0, "idle", true)
 end
 
-function var_0_0.enablePlayAction(arg_48_0, arg_48_1)
-	return var_0_12(arg_48_0, arg_48_1)
+function var_0_0.enablePlayAction(arg_49_0, arg_49_1)
+	return var_0_12(arg_49_0, arg_49_1)
 end
 
-function var_0_0.IgonreReactPos(arg_49_0, arg_49_1)
-	arg_49_0.lockReact = arg_49_1
+function var_0_0.IgonreReactPos(arg_50_0, arg_50_1)
+	arg_50_0.lockReact = arg_50_1
 
-	arg_49_0:setReactPos(arg_49_1)
+	arg_50_0:setReactPos(arg_50_1)
 end
 
-function var_0_0.setReactPos(arg_50_0, arg_50_1)
-	if arg_50_0.liveCom then
-		if arg_50_0.lockReact then
-			if arg_50_0.ignoreReact == arg_50_0.lockReact then
+function var_0_0.setReactPos(arg_51_0, arg_51_1)
+	if arg_51_0.liveCom then
+		if arg_51_0.lockReact then
+			if arg_51_0.ignoreReact == arg_51_0.lockReact then
 				return
 			end
 
-			arg_50_1 = arg_50_0.lockReact
+			arg_51_1 = arg_51_0.lockReact
 		end
 
-		arg_50_0.ignoreReact = arg_50_1
+		arg_51_0.ignoreReact = arg_51_1
 
-		arg_50_0.liveCom:IgonreReactPos(arg_50_1)
+		arg_51_0.liveCom:IgonreReactPos(arg_51_1)
 
-		if arg_50_1 then
-			arg_50_0.liveCom.inDrag = false
+		if arg_51_1 then
+			arg_51_0.liveCom.inDrag = false
 		end
 
-		arg_50_0.liveCom.reactPos = Vector3(0, 0, 0)
+		arg_51_0.liveCom.reactPos = Vector3(0, 0, 0)
 
-		arg_50_0:updateDragsSateData()
+		arg_51_0:updateDragsSateData()
 	end
 end
 
-function var_0_0.l2dCharEnable(arg_51_0, arg_51_1)
-	arg_51_0._l2dCharEnable = arg_51_1
+function var_0_0.l2dCharEnable(arg_52_0, arg_52_1)
+	arg_52_0._l2dCharEnable = arg_52_1
 end
 
-function var_0_0.getDragEnable(arg_52_0, arg_52_1)
-	if arg_52_0._shopPreView and arg_52_1.shop_action == 0 then
+function var_0_0.getDragEnable(arg_53_0, arg_53_1)
+	if arg_53_0._shopPreView and arg_53_1.shop_action == 0 then
 		return false
 	end
 
 	return true
 end
 
-function var_0_0.updateShip(arg_53_0, arg_53_1)
-	if arg_53_1 and arg_53_0.live2dData and arg_53_0.live2dData.ship then
-		arg_53_0.live2dData.ship = arg_53_1
+function var_0_0.updateShip(arg_54_0, arg_54_1)
+	if arg_54_1 and arg_54_0.live2dData and arg_54_0.live2dData.ship then
+		arg_54_0.live2dData.ship = arg_54_1
 
-		if arg_53_0.live2dData and arg_53_0.live2dData.ship and arg_53_0.live2dData.ship.propose then
-			arg_53_0:changeParamaterValue("Paramring", 1)
+		if arg_54_0.live2dData and arg_54_0.live2dData.ship and arg_54_0.live2dData.ship.propose then
+			arg_54_0:changeParamaterValue("Paramring", 1)
 		else
-			arg_53_0:changeParamaterValue("Paramring", 0)
+			arg_54_0:changeParamaterValue("Paramring", 0)
 		end
 	end
 end
 
-function var_0_0.SetLive2dPlayingCallback(arg_54_0, arg_54_1)
-	arg_54_0.live2dPlayingCallback = arg_54_1
+function var_0_0.SetLive2dPlayingCallback(arg_55_0, arg_55_1)
+	arg_55_0.live2dPlayingCallback = arg_55_1
 end
 
-function var_0_0.getDragByTriggerType(arg_55_0, arg_55_1)
-	for iter_55_0 = 1, #arg_55_0.drags do
-		local var_55_0 = arg_55_0.drags[iter_55_0]
+function var_0_0.getDragByTriggerType(arg_56_0, arg_56_1)
+	for iter_56_0 = 1, #arg_56_0.drags do
+		local var_56_0 = arg_56_0.drags[iter_56_0]
 
-		if var_55_0:getActionTriggerType() == arg_55_1 then
-			return var_55_0
+		if var_56_0:getActionTriggerType() == arg_56_1 then
+			return var_56_0
 		end
 	end
 
 	return nil
 end
 
-function var_0_0.IsLoaded(arg_56_0)
-	return arg_56_0.state == var_0_0.STATE_INITED
+function var_0_0.IsLoaded(arg_57_0)
+	return arg_57_0.state == var_0_0.STATE_INITED
 end
 
-function var_0_0.IsDispose(arg_57_0)
-	return arg_57_0.state == var_0_0.STATE_DISPOSE
+function var_0_0.IsDispose(arg_58_0)
+	return arg_58_0.state == var_0_0.STATE_DISPOSE
 end
 
-function var_0_0.GetTouchPart(arg_58_0)
-	return arg_58_0.liveCom:GetTouchPart()
+function var_0_0.GetTouchPart(arg_59_0)
+	return arg_59_0.liveCom:GetTouchPart()
 end
 
-function var_0_0.TriggerAction(arg_59_0, arg_59_1, arg_59_2, arg_59_3, arg_59_4)
-	arg_59_0:CheckStopDrag()
+function var_0_0.TriggerAction(arg_60_0, arg_60_1, arg_60_2, arg_60_3, arg_60_4)
+	arg_60_0:CheckStopDrag()
 
-	local var_59_0 = var_0_13(arg_59_0, arg_59_1, arg_59_3)
+	local var_60_0 = var_0_13(arg_60_0, arg_60_1, arg_60_3)
 
-	if var_59_0 then
-		arg_59_0.finishActionCB = arg_59_2
-		arg_59_0.animEventCB = arg_59_4
+	if var_60_0 then
+		arg_60_0.finishActionCB = arg_60_2
+		arg_60_0.animEventCB = arg_60_4
 	end
 
-	return var_59_0
+	return var_60_0
 end
 
-function var_0_0.ResetL2dData(arg_60_0)
-	arg_60_0:live2dActionChange(false)
-	arg_60_0:setEnableActions({})
-	arg_60_0:setIgnoreActions({})
+function var_0_0.ResetL2dData(arg_61_0)
+	arg_61_0:live2dActionChange(false)
+	arg_61_0:setEnableActions({})
+	arg_61_0:setIgnoreActions({})
 
-	arg_60_0.ableFlag = nil
+	arg_61_0.ableFlag = nil
 end
 
-function var_0_0.IsPlaying(arg_61_0)
-	return arg_61_0.isPlaying
+function var_0_0.IsPlaying(arg_62_0)
+	return arg_62_0.isPlaying
 end
 
-function var_0_0.SetLive2dPlayingCallback(arg_62_0, arg_62_1)
-	arg_62_0.live2dPlayingCallback = arg_62_1
+function var_0_0.SetLive2dPlayingCallback(arg_63_0, arg_63_1)
+	arg_63_0.live2dPlayingCallback = arg_63_1
 end
 
-function var_0_0.setPurchaseOffset(arg_63_0, arg_63_1)
-	local var_63_0 = arg_63_0.live2dData.ship:GetSkinConfig().purchase_offset
+function var_0_0.setPurchaseOffset(arg_64_0, arg_64_1)
+	local var_64_0 = arg_64_0.live2dData.ship:GetSkinConfig().purchase_offset
 
-	if not var_63_0 or #var_63_0 < 3 then
+	if not var_64_0 or #var_64_0 < 3 then
 		return
 	end
 
-	if arg_63_1 then
-		if var_63_0 and #var_63_0 >= 3 then
-			arg_63_0._tf.localPosition = Vector3(var_63_0[1], var_63_0[2], var_63_0[3])
+	if arg_64_1 then
+		if var_64_0 and #var_64_0 >= 3 then
+			arg_64_0._tf.localPosition = Vector3(var_64_0[1], var_64_0[2], var_64_0[3])
 		end
 
-		if var_63_0 and #var_63_0 >= 4 then
-			arg_63_0._tf.localScale = Vector3(var_63_0[4], var_63_0[4], var_63_0[4])
+		if var_64_0 and #var_64_0 >= 4 then
+			arg_64_0._tf.localScale = Vector3(var_64_0[4], var_64_0[4], var_64_0[4])
 		end
 	else
-		arg_63_0._tf.localScale = arg_63_0.live2dData.scale
-		arg_63_0._tf.localPosition = arg_63_0.live2dData.position
+		arg_64_0._tf.localScale = arg_64_0.live2dData.scale
+		arg_64_0._tf.localPosition = arg_64_0.live2dData.position
 	end
 end
 
-function var_0_0.offsetL2dPositonDelay(arg_64_0, arg_64_1, arg_64_2, arg_64_3)
-	if arg_64_0._tf and LeanTween.isTweening(go(arg_64_0._tf)) then
-		LeanTween.cancel(go(arg_64_0._tf))
-	end
+local var_0_22 = 0.2
+local var_0_23 = 2
+local var_0_24 = 1.2
 
-	arg_64_0._tf.localPosition = Vector3(60000, 0, 0)
-	arg_64_0._animator.speed = arg_64_2
+function var_0_0.offsetL2dPositonDelay(arg_65_0, arg_65_1, arg_65_2, arg_65_3)
+	arg_65_0:stopL2dOffsetTimer()
 
-	LeanTween.delayedCall(go(arg_64_0._tf), arg_64_1, System.Action(function()
-		if arg_64_0._tf then
-			arg_64_0:resetPosition()
+	arg_65_0._tf.localPosition = Vector3(60000, 0, 0)
+	arg_65_0._animator.speed = arg_65_2
 
-			arg_64_0._animator.speed = 1
+	local var_65_0 = 0
+	local var_65_1 = 0
+	local var_65_2 = Time.realtimeSinceStartup
+	local var_65_3 = var_65_2
+
+	arg_65_0.l2dOffsetTimer = FrameTimer.New(function()
+		local var_66_0 = Time.realtimeSinceStartup
+		local var_66_1 = var_66_0 - var_65_3
+
+		var_65_3 = var_66_0
+		var_65_0 = var_65_0 + Time.deltaTime
+
+		if var_66_1 < var_0_22 then
+			var_65_1 = var_65_1 + 1
+		else
+			var_65_1 = 0
 		end
 
-		if arg_64_3 then
-			arg_64_3()
+		local var_66_2 = var_65_0 >= arg_65_1 and var_65_1 >= var_0_23
+		local var_66_3 = var_66_0 - var_65_2 >= arg_65_1 + var_0_24
+
+		if not arg_65_0._tf or var_66_2 or var_66_3 then
+			arg_65_0:stopL2dOffsetTimer()
+
+			if arg_65_0._tf then
+				arg_65_0:resetPosition()
+
+				arg_65_0._animator.speed = 1
+			end
+
+			if arg_65_3 then
+				arg_65_3()
+			end
 		end
-	end))
+	end, 1, -1)
+
+	arg_65_0.l2dOffsetTimer:Start()
 end
 
-function var_0_0.resumeSpeed(arg_66_0)
-	if arg_66_0._animator then
-		arg_66_0._animator.speed = 1
+function var_0_0.stopL2dOffsetTimer(arg_67_0)
+	if arg_67_0.l2dOffsetTimer then
+		arg_67_0.l2dOffsetTimer:Stop()
+
+		arg_67_0.l2dOffsetTimer = nil
 	end
 end
 
-function var_0_0.resetL2dData(arg_67_0)
-	if not arg_67_0._tf then
+function var_0_0.resumeSpeed(arg_68_0)
+	if arg_68_0._animator then
+		arg_68_0._animator.speed = 1
+	end
+end
+
+function var_0_0.resetL2dData(arg_69_0)
+	if not arg_69_0._tf then
 		return
 	end
 
-	if LeanTween.isTweening(go(arg_67_0._tf)) then
+	if arg_69_0.l2dOffsetTimer then
 		return
 	end
 
-	arg_67_0:offsetL2dPositonDelay(0.5, 5)
-	Live2dConst.ClearLive2dSave(arg_67_0.live2dData.ship:getSkinId(), arg_67_0.live2dData.ship.id)
+	arg_69_0:offsetL2dPositonDelay(0.5, 5)
+	Live2dConst.ClearLive2dSave(arg_69_0.live2dData.ship:getSkinId(), arg_69_0.live2dData.ship.id)
 
-	if arg_67_0.changeBgmVolume then
+	if arg_69_0.changeBgmVolume then
 		pg.CriMgr.GetInstance():changeBGMVolume(pg.CriMgr.GetInstance():getBGMVolume())
 
-		arg_67_0.changeBgmVolume = nil
+		arg_69_0.changeBgmVolume = nil
 	end
 
-	arg_67_0:ResetL2dData()
-	arg_67_0:changeIdleIndex(0)
-	arg_67_0:loadLive2dData()
-	var_0_13(arg_67_0, "idle", true)
+	arg_69_0:ResetL2dData()
+	arg_69_0:changeIdleIndex(0)
+	arg_69_0:loadLive2dData()
+	var_0_13(arg_69_0, "idle", true)
 end
 
-function var_0_0.applyActiveData(arg_68_0, arg_68_1)
-	if not arg_68_1 then
+function var_0_0.applyActiveData(arg_70_0, arg_70_1)
+	if not arg_70_1 then
 		return
 	end
 
-	local var_68_0 = arg_68_1.activeData
-	local var_68_1 = var_68_0.enable
-	local var_68_2 = var_68_0.idle_enable
-	local var_68_3 = var_68_0.idle_ignore
-	local var_68_4 = var_68_0.ignore
-	local var_68_5 = var_68_0.idle and var_68_0.idle or arg_68_1.idle
-	local var_68_6 = var_68_0.repeatFlag
-	local var_68_7
+	local var_70_0 = arg_70_1.activeData
+	local var_70_1 = var_70_0.enable
+	local var_70_2 = var_70_0.idle_enable
+	local var_70_3 = var_70_0.idle_ignore
+	local var_70_4 = var_70_0.ignore
+	local var_70_5 = var_70_0.idle and var_70_0.idle or arg_70_1.idle
+	local var_70_6 = var_70_0.repeatFlag
+	local var_70_7
 
-	if var_68_0.fold ~= nil then
-		var_68_7 = var_68_0.fold == 1 and true or false
+	if var_70_0.fold ~= nil then
+		var_70_7 = var_70_0.fold == 1 and true or false
 	end
 
-	if var_68_1 and #var_68_1 >= 0 then
-		arg_68_0:setEnableActions(var_68_1)
-	elseif var_68_2 and #var_68_2 > 0 then
-		for iter_68_0, iter_68_1 in ipairs(var_68_2) do
-			if iter_68_1[1] == var_68_5 then
-				arg_68_0:setEnableActions(iter_68_1[2])
+	if var_70_1 and #var_70_1 >= 0 then
+		arg_70_0:setEnableActions(var_70_1)
+	elseif var_70_2 and #var_70_2 > 0 then
+		for iter_70_0, iter_70_1 in ipairs(var_70_2) do
+			if iter_70_1[1] == var_70_5 then
+				arg_70_0:setEnableActions(iter_70_1[2])
 			end
 		end
 	end
 
-	if var_68_4 and #var_68_4 >= 0 then
-		arg_68_0:setIgnoreActions(var_68_4)
-	elseif var_68_3 and #var_68_3 > 0 then
-		for iter_68_2, iter_68_3 in ipairs(var_68_3) do
-			if iter_68_3[1] == var_68_5 then
-				arg_68_0:setIgnoreActions(iter_68_3[2])
+	if var_70_4 and #var_70_4 >= 0 then
+		arg_70_0:setIgnoreActions(var_70_4)
+	elseif var_70_3 and #var_70_3 > 0 then
+		for iter_70_2, iter_70_3 in ipairs(var_70_3) do
+			if iter_70_3[1] == var_70_5 then
+				arg_70_0:setIgnoreActions(iter_70_3[2])
 			end
 		end
 	end
 
-	if var_68_5 and var_68_5 ~= arg_68_0.indexIndex then
-		arg_68_0.saveActionAbleId = arg_68_1.id
+	if var_70_5 and var_70_5 ~= arg_70_0.idleIndex then
+		arg_70_0.saveActionAbleId = arg_70_1.id
 	end
 
-	if var_68_5 then
-		local var_68_8
+	if var_70_5 then
+		local var_70_8
 
-		if type(var_68_5) == "number" and var_68_5 >= 0 then
-			var_68_8 = var_68_5
-		elseif type(var_68_5) == "table" then
-			local var_68_9 = {}
+		if type(var_70_5) == "number" and var_70_5 >= 0 then
+			var_70_8 = var_70_5
+		elseif type(var_70_5) == "table" then
+			local var_70_9 = {}
 
-			for iter_68_4, iter_68_5 in ipairs(var_68_5) do
-				if iter_68_5 == arg_68_0.idleIndex then
-					if var_68_6 then
-						table.insert(var_68_9, iter_68_5)
+			for iter_70_4, iter_70_5 in ipairs(var_70_5) do
+				if iter_70_5 == arg_70_0.idleIndex then
+					if var_70_6 then
+						table.insert(var_70_9, iter_70_5)
 					end
 				else
-					table.insert(var_68_9, iter_68_5)
+					table.insert(var_70_9, iter_70_5)
 				end
 			end
 
-			var_68_8 = var_68_9[math.random(1, #var_68_9)]
+			var_70_8 = var_70_9[math.random(1, #var_70_9)]
 		end
 
-		if var_68_8 then
-			arg_68_0:changeIdleIndex(var_68_8)
+		if var_70_8 then
+			arg_70_0:changeIdleIndex(var_70_8)
 		end
 
-		arg_68_0:saveLive2dData()
+		arg_70_0:saveLive2dData()
 	end
 
-	if var_68_7 ~= nil then
-		arg_68_0.foldAble = true
+	if var_70_7 ~= nil then
+		arg_70_0.foldAble = true
 
 		pg.m02:sendNotification(NewMainMediator.HIDE_PANEL, {
-			flag = var_68_7,
+			flag = var_70_7,
 			content = {}
 		})
 	end
 end
 
-function var_0_0.setIgnoreActions(arg_69_0, arg_69_1)
-	arg_69_0.ignorePlayActions = arg_69_1 and arg_69_1 or {}
+function var_0_0.setIgnoreActions(arg_71_0, arg_71_1)
+	arg_71_0.ignorePlayActions = arg_71_1 and arg_71_1 or {}
 end
 
-function var_0_0.setEnableActions(arg_70_0, arg_70_1)
-	arg_70_0.enablePlayActions = arg_70_1 and arg_70_1 or {}
+function var_0_0.setEnableActions(arg_72_0, arg_72_1)
+	arg_72_0.enablePlayActions = arg_72_1 and arg_72_1 or {}
 end
 
-function var_0_0.changeIdleIndex(arg_71_0, arg_71_1, arg_71_2)
-	local var_71_0 = false
+function var_0_0.changeIdleIndex(arg_73_0, arg_73_1, arg_73_2)
+	local var_73_0 = false
 
-	if arg_71_0.idleIndex ~= arg_71_1 then
-		local var_71_1 = arg_71_0._animator:GetInteger("idle")
+	if arg_73_0.idleIndex ~= arg_73_1 then
+		local var_73_1 = arg_73_0._animator:GetInteger("idle")
 
-		if var_71_1 and var_71_1 >= 0 then
-			arg_71_0._animator:SetInteger("idle", arg_71_1)
+		if var_73_1 and var_73_1 >= 0 then
+			arg_73_0._animator:SetInteger("idle", arg_73_1)
 
-			var_71_0 = true
+			var_73_0 = true
 		end
 	end
 
-	print("live2d 待机动作设置为 = " .. arg_71_1)
+	print("live2d 待机动作设置为 = " .. arg_73_1)
 
-	arg_71_0.idleIndex = arg_71_1
+	arg_73_0.idleIndex = arg_73_1
 
-	arg_71_0:onListenerHandle(Live2DPainting.ON_ACTION_CHANGE_IDLE, {
-		idle = arg_71_0.idleIndex,
-		idle_change = var_71_0
+	arg_73_0:onListenerHandle(Live2DPainting.ON_ACTION_CHANGE_IDLE, {
+		idle = arg_73_0.idleIndex,
+		idle_change = var_73_0
 	})
-	arg_71_0:updateDragsSateData()
+	arg_73_0:updateDragsSateData()
 
-	if arg_71_2 then
-		var_0_13(arg_71_0, "idle", true)
+	if arg_73_2 then
+		var_0_13(arg_73_0, "idle", true)
 	end
 end
 
-function var_0_0.live2dActionChange(arg_72_0, arg_72_1)
-	arg_72_0.isPlaying = arg_72_1
+function var_0_0.live2dActionChange(arg_74_0, arg_74_1)
+	arg_74_0.isPlaying = arg_74_1
 
-	arg_72_0:updateDragsSateData()
+	arg_74_0:updateDragsSateData()
 
-	if arg_72_0.live2dPlayingCallback then
-		arg_72_0.live2dPlayingCallback(arg_72_1)
+	if arg_74_0.live2dPlayingCallback then
+		arg_74_0.live2dPlayingCallback(arg_74_1)
 	end
 end
 
-function var_0_0.setPosition(arg_73_0, arg_73_1)
-	arg_73_0._tf.localPosition = arg_73_1
+function var_0_0.setPosition(arg_75_0, arg_75_1)
+	arg_75_0._tf.localPosition = arg_75_1
 end
 
-function var_0_0.resetPosition(arg_74_0)
-	arg_74_0._tf.localPosition = arg_74_0.live2dData.position
+function var_0_0.resetPosition(arg_76_0)
+	arg_76_0._tf.localPosition = arg_76_0.live2dData.position
 end
 
-function var_0_0.updateDragsSateData(arg_75_0)
-	local var_75_0 = {
-		idleIndex = arg_75_0.idleIndex,
-		isPlaying = arg_75_0.isPlaying,
-		ignoreReact = arg_75_0.ignoreReact,
-		actionName = arg_75_0.playActionName
+function var_0_0.updateDragsSateData(arg_77_0)
+	local var_77_0 = {
+		idleIndex = arg_77_0.idleIndex,
+		isPlaying = arg_77_0.isPlaying,
+		ignoreReact = arg_77_0.ignoreReact,
+		actionName = arg_77_0.playActionName
 	}
 
-	if arg_75_0.drags then
-		for iter_75_0 = 1, #arg_75_0.drags do
-			arg_75_0.drags[iter_75_0]:updateStateData(var_75_0)
+	if arg_77_0.drags then
+		for iter_77_0 = 1, #arg_77_0.drags do
+			arg_77_0.drags[iter_77_0]:updateStateData(var_77_0)
 		end
 	end
 end
 
-function var_0_0.GetLive2DStateData(arg_76_0)
+function var_0_0.GetLive2DStateData(arg_78_0)
 	return {
-		idleIndex = arg_76_0.idleIndex,
-		isPlaying = arg_76_0.isPlaying,
-		ignoreReact = arg_76_0.ignoreReact,
-		actionName = arg_76_0.playActionName
+		idleIndex = arg_78_0.idleIndex,
+		isPlaying = arg_78_0.isPlaying,
+		ignoreReact = arg_78_0.ignoreReact,
+		actionName = arg_78_0.playActionName
 	}
 end
 
-function var_0_0.CheckStopDrag(arg_77_0)
-	local var_77_0 = arg_77_0.live2dData:GetShipSkinConfig()
+function var_0_0.CheckStopDrag(arg_79_0)
+	local var_79_0 = arg_79_0.live2dData:GetShipSkinConfig()
 
-	if var_77_0.l2d_ignore_drag and var_77_0.l2d_ignore_drag == 1 then
-		arg_77_0.liveCom.ResponseClick = false
-		arg_77_0.liveCom.inDrag = false
+	if var_79_0.l2d_ignore_drag and var_79_0.l2d_ignore_drag == 1 then
+		arg_79_0.liveCom.ResponseClick = false
+		arg_79_0.liveCom.inDrag = false
 	end
 end
 
-function var_0_0.changeParamaterValue(arg_78_0, arg_78_1, arg_78_2)
-	if arg_78_0:IsLoaded() then
-		if not arg_78_1 or string.len(arg_78_1) == 0 then
+function var_0_0.changeParamaterValue(arg_80_0, arg_80_1, arg_80_2)
+	if arg_80_0:IsLoaded() then
+		if not arg_80_1 or string.len(arg_80_1) == 0 then
 			return
 		end
 
-		local var_78_0 = arg_78_0.liveCom:GetCubismParameter(arg_78_1)
+		local var_80_0 = arg_80_0.liveCom:GetCubismParameter(arg_80_1)
 
-		if not var_78_0 then
+		if not var_80_0 then
 			return
 		end
 
-		arg_78_0.liveCom:AddParameterValue(var_78_0, arg_78_2, var_0_8[1])
+		arg_80_0.liveCom:AddParameterValue(var_80_0, arg_80_2, var_0_8[1])
 	else
-		if not arg_78_0.delayChangeParamater then
-			arg_78_0.delayChangeParamater = {}
+		if not arg_80_0.delayChangeParamater then
+			arg_80_0.delayChangeParamater = {}
 		end
 
-		table.insert(arg_78_0.delayChangeParamater, {
-			arg_78_1,
-			arg_78_2
+		table.insert(arg_80_0.delayChangeParamater, {
+			arg_80_1,
+			arg_80_2
 		})
 	end
 end
 
-function var_0_0.changeDragParameter(arg_79_0, arg_79_1, arg_79_2)
-	if arg_79_0:IsLoaded() and arg_79_0.drags then
-		for iter_79_0 = 1, #arg_79_0.drags do
-			if arg_79_0.drags[iter_79_0].parameterName and arg_79_0.drags[iter_79_0].parameterName == arg_79_1 then
-				arg_79_0.drags[iter_79_0]:setTargetValue(arg_79_2)
+function var_0_0.changeDragParameter(arg_81_0, arg_81_1, arg_81_2)
+	if arg_81_0:IsLoaded() and arg_81_0.drags then
+		for iter_81_0 = 1, #arg_81_0.drags do
+			if arg_81_0.drags[iter_81_0].parameterName and arg_81_0.drags[iter_81_0].parameterName == arg_81_1 then
+				arg_81_0.drags[iter_81_0]:setTargetValue(arg_81_2)
 			end
 		end
 	end
 end
 
-function var_0_0.GetDragBounds(arg_80_0)
-	if not arg_80_0.dragRenders or #arg_80_0.dragRenders == 0 then
-		arg_80_0.dragRenders = {}
-		arg_80_0.dragableNames = {}
+function var_0_0.GetDragBounds(arg_82_0)
+	if not arg_82_0.dragRenders or #arg_82_0.dragRenders == 0 then
+		arg_82_0.dragRenders = {}
+		arg_82_0.dragableNames = {}
 
-		if arg_80_0.drags then
-			for iter_80_0 = 1, #arg_80_0.drags do
-				local var_80_0 = arg_80_0.drags[iter_80_0].drawAbleName
+		if arg_82_0.drags then
+			for iter_82_0 = 1, #arg_82_0.drags do
+				local var_82_0 = arg_82_0.drags[iter_82_0].drawAbleName
 
-				if var_80_0 and var_80_0 ~= "" and not table.contains(arg_80_0.dragableNames, var_80_0) then
-					local var_80_1 = arg_80_0.liveCom:GetDrawablePart(var_80_0)
+				if var_82_0 and var_82_0 ~= "" and not table.contains(arg_82_0.dragableNames, var_82_0) then
+					local var_82_1 = arg_82_0.liveCom:GetDrawablePart(var_82_0)
 
-					if var_80_1 then
-						arg_80_0.drags[iter_80_0]:IsTouchAble()
+					if var_82_1 then
+						arg_82_0.drags[iter_82_0]:IsTouchAble()
 
-						local var_80_2 = GetComponent(var_80_1, typeof(MeshRenderer))
+						local var_82_2 = GetComponent(var_82_1, typeof(MeshRenderer))
 
-						table.insert(arg_80_0.dragRenders, var_80_2)
-						table.insert(arg_80_0.dragableNames, var_80_0)
+						table.insert(arg_82_0.dragRenders, var_82_2)
+						table.insert(arg_82_0.dragableNames, var_82_0)
 					end
 				end
 			end
 		end
 	end
 
-	return arg_80_0.dragRenders
+	return arg_82_0.dragRenders
 end
 
-function var_0_0.GetLive2dTransform(arg_81_0)
-	return arg_81_0._tf
+function var_0_0.GetLive2dTransform(arg_83_0)
+	return arg_83_0._tf
 end
 
-function var_0_0.setSortingLayer(arg_82_0, arg_82_1)
-	if arg_82_0.state == var_0_0.STATE_DISPOSE then
+function var_0_0.setSortingLayer(arg_84_0, arg_84_1)
+	if arg_84_0.state == var_0_0.STATE_DISPOSE then
 		return
 	end
 
-	arg_82_1 = arg_82_1 or LayerWeightConst.L2D_DEFAULT_LAYER
+	arg_84_1 = arg_84_1 or LayerWeightConst.L2D_DEFAULT_LAYER
 
-	arg_82_0:updateL2dSortMode()
+	arg_84_0:updateL2dSortMode()
 
-	arg_82_0._go:GetComponent(typeof(CubismRenderController)).SortingOrder = LayerWeightConst.L2D_DEFAULT_LAYER
+	arg_84_0._go:GetComponent(typeof(CubismRenderController)).SortingOrder = LayerWeightConst.L2D_DEFAULT_LAYER
 end
 
-function var_0_0.updateL2dSortMode(arg_83_0)
-	arg_83_0._go:GetComponent(typeof(CubismRenderController)).SortingMode = CubismSortingMode.BackToFrontOrder
+function var_0_0.updateL2dSortMode(arg_85_0)
+	arg_85_0._go:GetComponent(typeof(CubismRenderController)).SortingMode = CubismSortingMode.BackToFrontOrder
 end
 
-function var_0_0.setSortingModeFrontZ(arg_84_0)
-	arg_84_0._go:GetComponent(typeof(CubismRenderController)).SortingMode = CubismSortingMode.BackToFrontZ
+function var_0_0.setSortingModeFrontZ(arg_86_0)
+	arg_86_0._go:GetComponent(typeof(CubismRenderController)).SortingMode = CubismSortingMode.BackToFrontZ
 end
 
-function var_0_0.Dispose(arg_85_0)
-	if arg_85_0.state == var_0_0.STATE_DISPOSE then
+function var_0_0.Dispose(arg_87_0)
+	if arg_87_0.state == var_0_0.STATE_DISPOSE then
 		return
 	end
 
-	print("live2D Dispose name = " .. arg_85_0.live2dData:GetShipName())
+	print("live2D Dispose name = " .. arg_87_0.live2dData:GetShipName())
 
-	arg_85_0._isDispose = true
+	arg_87_0._isDispose = true
 
-	if table.contains(ChangeSkinLink.L2D_SAVE_TEMPLATE_DISPOSE, arg_85_0.live2dData.skinId) then
-		local var_85_0 = arg_85_0:getParameterDic()
+	if table.contains(ChangeSkinLink.L2D_SAVE_TEMPLATE_DISPOSE, arg_87_0.live2dData.skinId) then
+		local var_87_0 = arg_87_0:getParameterDic()
 
-		if arg_85_0.live2dData.ship and arg_85_0.live2dData.ship.id and arg_85_0.live2dData.ship.id > 0 then
-			ChangeSkinLink.L2D_PARAMETER_DIC[arg_85_0.live2dData.ship.id] = var_85_0
+		if arg_87_0.live2dData.ship and arg_87_0.live2dData.ship.id and arg_87_0.live2dData.ship.id > 0 then
+			ChangeSkinLink.L2D_PARAMETER_DIC[arg_87_0.live2dData.ship.id] = var_87_0
 		end
 	end
 
-	if arg_85_0.state == var_0_0.STATE_INITED then
-		arg_85_0.liveCom.FinishAction = nil
-		arg_85_0.liveCom.EventAction = nil
+	if arg_87_0.state == var_0_0.STATE_INITED then
+		arg_87_0.liveCom.FinishAction = nil
+		arg_87_0.liveCom.EventAction = nil
 
-		arg_85_0.liveCom:SetMouseInputActions(nil, nil)
+		arg_87_0.liveCom:SetMouseInputActions(nil, nil)
 	end
 
-	if arg_85_0.dftCom then
-		arg_85_0.dftCom:SetCommonEvent(nil)
+	if arg_87_0.dftCom then
+		arg_87_0.dftCom:SetCommonEvent(nil)
 	end
 
 	pg.CriMgr.GetInstance():DisposePaintingBgm()
-	arg_85_0:unloadCueSheet()
+	arg_87_0:unloadCueSheet()
+	arg_87_0:stopL2dOffsetTimer()
 
-	if arg_85_0._tf and LeanTween.isTweening(go(arg_85_0._tf)) then
-		LeanTween.cancel(go(arg_85_0._tf))
-	end
-
-	if arg_85_0.changeBgmVolume then
+	if arg_87_0.changeBgmVolume then
 		pg.CriMgr.GetInstance():changeBGMVolume(pg.CriMgr.GetInstance():getBGMVolume())
 	end
 
-	arg_85_0:saveLive2dData()
+	arg_87_0:saveLive2dData()
 
-	arg_85_0._readlyToStop = false
+	arg_87_0._readlyToStop = false
 
-	if arg_85_0.live2dRequestId then
-		pg.Live2DMgr.GetInstance():StopLoadingLive2d(arg_85_0.live2dRequestId)
+	if arg_87_0._go and arg_87_0.state == var_0_0.STATE_INITED then
+		arg_87_0:clearMaskTexture(arg_87_0._go)
 
-		arg_85_0.live2dRequestId = nil
+		arg_87_0.modelName = nil
+		arg_87_0._go = nil
 	end
 
-	if arg_85_0.drags then
-		for iter_85_0 = 1, #arg_85_0.drags do
-			arg_85_0.drags[iter_85_0]:dispose()
+	if arg_87_0.live2dRequestId then
+		pg.Live2DMgr.GetInstance():StopLoadingLive2d(arg_87_0.live2dRequestId)
+
+		arg_87_0.live2dRequestId = nil
+	end
+
+	if arg_87_0.drags then
+		for iter_87_0 = 1, #arg_87_0.drags do
+			arg_87_0.drags[iter_87_0]:dispose()
 		end
 
-		arg_85_0.drags = {}
+		arg_87_0.drags = {}
 	end
 
-	if arg_85_0.live2dData and arg_85_0.live2dData.gyro == 1 then
+	if arg_87_0.live2dData and arg_87_0.live2dData.gyro == 1 then
 		Input.gyro.enabled = false
 	end
 
-	if arg_85_0.live2dData then
-		arg_85_0.live2dData:Clear()
+	if arg_87_0.live2dData then
+		arg_87_0.live2dData:Clear()
 
-		arg_85_0.live2dData = nil
+		arg_87_0.live2dData = nil
 	end
 
-	if arg_85_0.timer then
-		arg_85_0.timer:Stop()
+	if arg_87_0.timer then
+		arg_87_0.timer:Stop()
 
-		arg_85_0.timer = nil
+		arg_87_0.timer = nil
 	end
 
-	if arg_85_0._go and arg_85_0.state == var_0_0.STATE_INITED then
-		arg_85_0:clearMaskTexture(arg_85_0._go)
-		pg.Live2DMgr.GetInstance():ReturnLive2DModel(arg_85_0.modelName, arg_85_0._go)
-
-		arg_85_0.modelName = nil
-		arg_85_0._go = nil
-	end
-
-	arg_85_0.live2dPlayingCallback = nil
-	arg_85_0.state = var_0_0.STATE_DISPOSE
+	arg_87_0.live2dPlayingCallback = nil
+	arg_87_0.state = var_0_0.STATE_DISPOSE
 end
 
-function var_0_0.clearMaskTexture(arg_86_0, arg_86_1)
-	if not arg_86_1 then
+function var_0_0.clearMaskTexture(arg_88_0, arg_88_1)
+	if not arg_88_1 then
 		return
 	end
 
-	local var_86_0 = GetComponent(arg_86_1, "CubismMaskController")
+	local var_88_0 = GetComponent(arg_88_1, "CubismMaskController")
 
-	if var_86_0 then
-		local var_86_1 = var_86_0.MaskTexture
+	if var_88_0 then
+		local var_88_1 = var_88_0.MaskTexture
 
-		if var_86_1 then
-			local var_86_2 = var_86_1.RenderTextures
+		if var_88_1 then
+			local var_88_2 = var_88_1.RenderTextures
 
-			for iter_86_0 = 0, var_86_2.Length - 1 do
-				var_86_2[iter_86_0]:Release()
+			for iter_88_0 = 0, var_88_2.Length - 1 do
+				var_88_2[iter_88_0]:Release()
 			end
 		end
 	end
 end
 
-function var_0_0.settempOffsetPosTime(arg_87_0, arg_87_1)
-	arg_87_0.tempOffsetPosTime = arg_87_1
+function var_0_0.settempOffsetPosTime(arg_89_0, arg_89_1)
+	arg_89_0.tempOffsetPosTime = arg_89_1
 end
 
-function var_0_0.getParameterDic(arg_88_0)
-	local var_88_0 = {}
+function var_0_0.getParameterDic(arg_90_0)
+	local var_90_0 = {}
 
-	if arg_88_0.drags and #arg_88_0.drags > 0 then
-		for iter_88_0, iter_88_1 in ipairs(arg_88_0.drags) do
-			local var_88_1 = iter_88_1:getParameterName()
-			local var_88_2 = iter_88_1:getParameter()
+	if arg_90_0.drags and #arg_90_0.drags > 0 then
+		for iter_90_0, iter_90_1 in ipairs(arg_90_0.drags) do
+			local var_90_1 = iter_90_1:getParameterName()
+			local var_90_2 = iter_90_1:getParameter()
 
-			if var_88_1 and #var_88_1 > 0 and var_88_2 then
-				var_88_0[var_88_1] = var_88_2
+			if var_90_1 and #var_90_1 > 0 and var_90_2 then
+				var_90_0[var_90_1] = var_90_2
 			end
 		end
 	end
 
-	return var_88_0
+	return var_90_0
 end
 
-function var_0_0.unloadCueSheet(arg_89_0)
-	if not arg_89_0.loadSheets then
+function var_0_0.unloadCueSheet(arg_91_0)
+	if not arg_91_0.loadSheets then
 		return
 	end
 
-	for iter_89_0, iter_89_1 in ipairs(arg_89_0.loadSheets) do
-		pg.CriMgr.GetInstance():UnloadCueSheet(iter_89_1)
+	for iter_91_0, iter_91_1 in ipairs(arg_91_0.loadSheets) do
+		pg.CriMgr.GetInstance():UnloadCueSheet(iter_91_1)
 	end
 
-	arg_89_0.loadSheets = {}
+	arg_91_0.loadSheets = {}
 end
 
-function var_0_0.playL2dVoice(arg_90_0, arg_90_1, arg_90_2, arg_90_3)
-	if not table.contains(arg_90_0.loadSheets, arg_90_1) then
-		table.insert(arg_90_0.loadSheets, arg_90_1)
+function var_0_0.playL2dVoice(arg_92_0, arg_92_1, arg_92_2, arg_92_3)
+	if not table.contains(arg_92_0.loadSheets, arg_92_1) then
+		table.insert(arg_92_0.loadSheets, arg_92_1)
 	end
 
-	pg.CriMgr.GetInstance():playCueSheetVoice(arg_90_1, arg_90_2, arg_90_3, function(arg_91_0)
-		if arg_91_0 then
-			print("播放的语音长度为 = " .. arg_91_0:GetLength())
-			table.insert(arg_90_0.playingSheetInfo, arg_91_0)
+	pg.CriMgr.GetInstance():playCueSheetVoice(arg_92_1, arg_92_2, arg_92_3, function(arg_93_0)
+		if arg_93_0 then
+			print("播放的语音长度为 = " .. arg_93_0:GetLength())
+			table.insert(arg_92_0.playingSheetInfo, arg_93_0)
 		end
 	end)
 end
 
-function var_0_0.UpdateAtomSource(arg_92_0)
-	arg_92_0.updateAtom = true
+function var_0_0.UpdateAtomSource(arg_94_0)
+	arg_94_0.updateAtom = true
 end
 
-function var_0_0.AtomSouceFresh(arg_93_0)
-	local var_93_0 = pg.CriMgr.GetInstance():getAtomSource(pg.CriMgr.C_VOICE)
-	local var_93_1 = arg_93_0._go:GetComponent("CubismCriSrcMouthInput").Analyzer
+function var_0_0.AtomSouceFresh(arg_95_0)
+	local var_95_0 = pg.CriMgr.GetInstance():getAtomSource(pg.CriMgr.C_VOICE)
+	local var_95_1 = arg_95_0._go:GetComponent("CubismCriSrcMouthInput").Analyzer
 
-	var_93_0:AttachToAnalyzer(var_93_1)
+	var_95_0:AttachToAnalyzer(var_95_1)
 
-	if arg_93_0.updateAtom then
-		arg_93_0.updateAtom = false
+	if arg_95_0.updateAtom then
+		arg_95_0.updateAtom = false
 	end
 end
 
-function var_0_0.SetL2dSortingLayer(arg_94_0, arg_94_1)
-	var_0_0.UpdateL2dSortMode(arg_94_0)
+function var_0_0.SetL2dSortingLayer(arg_96_0, arg_96_1)
+	var_0_0.UpdateL2dSortMode(arg_96_0)
 
-	arg_94_0:GetComponent(typeof(CubismRenderController)).SortingOrder = arg_94_1
+	arg_96_0:GetComponent(typeof(CubismRenderController)).SortingOrder = arg_96_1
 end
 
-function var_0_0.UpdateL2dSortMode(arg_95_0)
-	arg_95_0:GetComponent(typeof(CubismRenderController)).SortingMode = CubismSortingMode.BackToFrontOrder
+function var_0_0.UpdateL2dSortMode(arg_97_0)
+	arg_97_0:GetComponent(typeof(CubismRenderController)).SortingMode = CubismSortingMode.BackToFrontOrder
 end
 
-function var_0_0.SetSortingModeFrontZ(arg_96_0)
-	arg_96_0:GetComponent(typeof(CubismRenderController)).SortingMode = CubismSortingMode.BackToFrontZ
+function var_0_0.SetSortingModeFrontZ(arg_98_0)
+	arg_98_0:GetComponent(typeof(CubismRenderController)).SortingMode = CubismSortingMode.BackToFrontZ
 end
 
 return var_0_0

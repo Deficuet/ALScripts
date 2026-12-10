@@ -15,7 +15,7 @@ var_0_0.Type2PictrueName = {
 }
 
 function var_0_0.Init(arg_1_0, arg_1_1)
-	LoadAndInstantiateAsync("ui", "WorldTaskFloatUI", function(arg_2_0)
+	LoadAnyAsync("ui/WorldTaskFloatUI", "", typeof(GameObject), function(arg_2_0)
 		arg_1_0._go = arg_2_0
 
 		arg_1_0._go:SetActive(false)

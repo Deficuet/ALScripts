@@ -51,7 +51,7 @@ function var_0_0.SetClueGroup(arg_5_0)
 	setText(var_5_2:Find("title/Text"), var_5_3.title)
 	setActive(var_5_2:Find("title/Text"), var_5_7[1] or var_5_7[2] or var_5_7[3])
 	setActive(var_5_2:Find("title/lock"), not var_5_7[1] and not var_5_7[2] and not var_5_7[3])
-	LoadImageSpriteAsync("cluepictures/" .. var_5_3.pic, var_5_2:Find("picture"), true)
+	LoadImageSpriteAsync("cluepictures/" .. var_5_3.pic, "", var_5_2:Find("picture"), true)
 
 	if var_5_3.type == 1 then
 		var_5_2:Find("picture").localScale = Vector3(1, 1, 1)

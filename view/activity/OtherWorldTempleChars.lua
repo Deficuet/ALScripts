@@ -79,7 +79,7 @@ function var_0_0.setItemData(arg_7_0, arg_7_1, arg_7_2)
 		setActive(findTF(arg_7_1, "icon/mask/img"), var_7_3)
 	end
 
-	LoadImageSpriteAsync("shipyardicon/" .. var_7_0.guardian_painting, findTF(arg_7_1, "icon/mask/img"), true)
+	LoadImageSpriteAsync("shipyardicon/" .. var_7_0.guardian_painting, "", findTF(arg_7_1, "icon/mask/img"), true)
 	setText(findTF(arg_7_1, "tip/text"), var_7_2)
 	setActive(findTF(arg_7_1, "icon/lock"), not var_7_3)
 	setActive(findTF(arg_7_1, "got"), var_7_3)

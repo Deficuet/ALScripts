@@ -38,7 +38,6 @@ function var_0_0.OnInit(arg_2_0)
 
 	arg_2_0.memoryGroupViewport = tf(arg_2_0.memoryGroupList):Find("Viewport")
 	arg_2_0.memoryGroupsGrid = tf(arg_2_0.memoryGroupList):Find("Viewport/Content"):GetComponent(typeof(GridLayoutGroup))
-	arg_2_0.loader = AutoLoader.New()
 	arg_2_0.searchBtn = arg_2_0._tf:Find("ActivityToggle/search_btn/btn")
 	arg_2_0.nameSearchInput = arg_2_0._tf:Find("ActivityToggle/search_btn/search")
 	arg_2_0.closeSearch = arg_2_0._tf:Find("ActivityToggle/search_btn/icon")
@@ -365,8 +364,8 @@ function var_0_0.onUpdateMemoryGroup(arg_30_0, arg_30_1, arg_30_2)
 	setText(tf(arg_30_2):Find("off/title"), i18n("memory_filter_option_6"))
 	setText(tf(arg_30_2):Find("on/title_get/title"), i18n("memory_filter_option_4"))
 	setText(tf(arg_30_2):Find("on/count"), var_30_3 .. "/" .. var_30_2)
-	arg_30_0.loader:GetSpriteQuiet("memoryicon/" .. var_30_1.icon, "", tf(arg_30_2):Find("on/BG"))
-	arg_30_0.loader:GetSpriteQuiet("memoryicon/" .. var_30_1.icon, "", tf(arg_30_2):Find("off/BG"))
+	arg_30_0._loader:GetImageSprite("memoryicon/" .. var_30_1.icon, "", tf(arg_30_2):Find("on/BG"))
+	arg_30_0._loader:GetImageSprite("memoryicon/" .. var_30_1.icon, "", tf(arg_30_2):Find("off/BG"))
 end
 
 function var_0_0.Return2MemoryGroup(arg_32_0)

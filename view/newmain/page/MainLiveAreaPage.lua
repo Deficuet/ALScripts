@@ -358,8 +358,8 @@ function var_0_0.UpdateCoverTemp(arg_31_0, arg_31_1)
 end
 
 function var_0_0._loadBg(arg_32_0)
-	setImageSprite(arg_32_0._bg:Find("day"), GetSpriteFromAtlas(arg_32_0.cover:GetBg(LivingAreaCover.TYPE_DAY), ""), true)
-	setImageSprite(arg_32_0._bg:Find("night"), GetSpriteFromAtlas(arg_32_0.cover:GetBg(LivingAreaCover.TYPE_NIGHT), ""), true)
+	setImageSprite(arg_32_0._bg:Find("day"), LoadSprite(arg_32_0.cover:GetBg(LivingAreaCover.TYPE_DAY), ""), true)
+	setImageSprite(arg_32_0._bg:Find("night"), LoadSprite(arg_32_0.cover:GetBg(LivingAreaCover.TYPE_NIGHT), ""), true)
 end
 
 function var_0_0.UpdateCoverTip(arg_33_0)

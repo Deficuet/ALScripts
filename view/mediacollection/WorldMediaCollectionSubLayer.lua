@@ -25,11 +25,7 @@ function var_0_0.SetActive(arg_5_0, arg_5_1)
 end
 
 function var_0_0.OnDestroy(arg_6_0)
-	if arg_6_0.loader then
-		arg_6_0.loader:Clear()
-
-		arg_6_0.loader = nil
-	end
+	return
 end
 
 return var_0_0

@@ -44,8 +44,8 @@ function var_0_0.OnInit(arg_3_0)
 
 			local var_5_1 = pg.child2_attr[var_5_0].icon
 
-			LoadImageSpriteAtlasAsync("ui/neweducateassesspanel_atlas", var_5_1, arg_5_2)
-			LoadImageSpriteAtlasAsync("ui/neweducateassesspanel_atlas", var_5_1 .. "_l", arg_5_2:Find("selected"))
+			LoadImageSpriteAsync("ui/neweducateassesspanel_atlas", var_5_1, arg_5_2)
+			LoadImageSpriteAsync("ui/neweducateassesspanel_atlas", var_5_1 .. "_l", arg_5_2:Find("selected"))
 		elseif arg_5_0 == UIItemList.EventUpdate then
 			local var_5_2 = arg_3_0.attrIds[arg_5_1 + 1]
 
@@ -142,7 +142,7 @@ function var_0_0.InitStaticUI(arg_11_0)
 		setActive(arg_11_0.endlessTF:Find("new"), var_11_3 < var_11_2)
 	end
 
-	LoadImageSpriteAtlasAsync("ui/neweducateassesspanel_atlas", "bg_" .. arg_11_0.tag, arg_11_0.bgTF)
+	LoadImageSpriteAsync("ui/neweducateassesspanel_atlas", "bg_" .. arg_11_0.tag, arg_11_0.bgTF)
 	removeAllChildren(arg_11_0.bossTF)
 	removeAllChildren(arg_11_0.roleTF)
 	setActive(arg_11_0.resultTF, false)
@@ -150,7 +150,7 @@ function var_0_0.InitStaticUI(arg_11_0)
 	setActive(arg_11_0.damageCritTF, false)
 	setActive(arg_11_0.resultTF:Find("title_gold"), arg_11_0.rank == "S")
 	setActive(arg_11_0.resultTF:Find("title_red"), arg_11_0.rank ~= "S")
-	LoadImageSpriteAtlasAsync("ui/neweducateassesspanel_atlas", arg_11_0.rank, arg_11_0.rankTF)
+	LoadImageSpriteAsync("ui/neweducateassesspanel_atlas", arg_11_0.rank, arg_11_0.rankTF)
 	setFillAmount(arg_11_0.damageBlood, 0)
 
 	arg_11_0.bloodText.text = arg_11_0.totolHP - arg_11_0.damageHP .. "/" .. arg_11_0.totolHP
@@ -218,7 +218,7 @@ function var_0_0.LoadChar(arg_23_0, arg_23_1)
 		function(arg_24_0)
 			local var_24_0 = arg_23_0.isEndless and arg_23_0.charConfig.endless_boss or arg_23_0.charConfig.boss
 
-			PoolMgr.GetInstance():GetSpineChar(var_24_0, true, function(arg_25_0)
+			arg_23_0.requestBoss = arg_23_0._loader:GetSpineChar(var_24_0, true, function(arg_25_0)
 				arg_23_0.bossName = var_24_0
 				arg_23_0.bossModel = arg_25_0
 				tf(arg_25_0).localScale = Vector3(1, 1, 1)
@@ -229,7 +229,7 @@ function var_0_0.LoadChar(arg_23_0, arg_23_1)
 			end)
 		end,
 		function(arg_26_0)
-			PoolMgr.GetInstance():GetSpineChar(arg_23_0.charConfig[arg_23_0.tag], true, function(arg_27_0)
+			arg_23_0.requestRole = arg_23_0._loader:GetSpineChar(arg_23_0.charConfig[arg_23_0.tag], true, function(arg_27_0)
 				arg_23_0.roleName = arg_23_0.charConfig[arg_23_0.tag]
 				arg_23_0.roleModel = arg_27_0
 				tf(arg_27_0).localScale = Vector3(1, 1, 1)
@@ -335,7 +335,7 @@ function var_0_0.AdjustSpeed(arg_39_0)
 end
 
 function var_0_0.GetAnimationState(arg_40_0, arg_40_1)
-	return arg_40_1:GetComponent("Spine.Unity.SkeletonGraphic").AnimationState
+	return arg_40_1:GetComponent("Spine.Unity.SkeletonAnimation").AnimationState
 end
 
 function var_0_0.Hide(arg_41_0)
@@ -343,20 +343,26 @@ function var_0_0.Hide(arg_41_0)
 
 	if arg_41_0.bossName and arg_41_0.bossModel then
 		arg_41_0:GetAnimationState(arg_41_0.bossModel).TimeScale = 1
-
-		PoolMgr.GetInstance():ReturnSpineChar(arg_41_0.bossName, arg_41_0.bossModel)
-
 		arg_41_0.bossName = nil
 		arg_41_0.bossModel = nil
 	end
 
+	if arg_41_0.requestBoss then
+		arg_41_0._loader:CancelRequest(arg_41_0.requestBoss)
+
+		arg_41_0.requestBoss = nil
+	end
+
 	if arg_41_0.roleName and arg_41_0.roleModel then
 		arg_41_0:GetAnimationState(arg_41_0.roleModel).TimeScale = 1
-
-		PoolMgr.GetInstance():ReturnSpineChar(arg_41_0.roleName, arg_41_0.roleModel)
-
 		arg_41_0.roleName = nil
 		arg_41_0.roleModel = nil
+	end
+
+	if arg_41_0.requestRole then
+		arg_41_0._loader:CancelRequest(arg_41_0.requestRole)
+
+		arg_41_0.requestRole = nil
 	end
 
 	var_0_0.super.Hide(arg_41_0)

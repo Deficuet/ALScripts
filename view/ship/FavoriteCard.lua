@@ -35,7 +35,7 @@ local function var_0_1(arg_2_0)
 	function var_2_0.update(arg_3_0, arg_3_1, arg_3_2)
 		var_2_0.name.text = arg_3_1:getConfig("name")
 
-		LoadSpriteAsync("shipmodels/" .. Ship.getPaintingName(arg_3_1.configId), function(arg_4_0)
+		LoadSpriteAsync("shipmodels/" .. Ship.getPaintingName(arg_3_1.configId), "", function(arg_4_0)
 			if arg_4_0 then
 				rtf(arg_3_0.icon).pivot = getSpritePivot(arg_4_0)
 				var_2_0.iconImg.sprite = arg_4_0

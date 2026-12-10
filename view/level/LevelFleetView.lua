@@ -812,7 +812,7 @@ function var_0_0.updateCommanders(arg_59_0, arg_59_1, arg_59_2)
 		if var_59_0 then
 			local var_59_4 = Commander.rarity2Frame(var_59_0:getRarity())
 
-			setImageSprite(var_59_3:Find("frame"), GetSpriteFromAtlas("weaponframes", "commander_" .. var_59_4))
+			setImageSprite(var_59_3:Find("frame"), LoadSprite("weaponframes", "commander_" .. var_59_4))
 			GetImageSpriteFromAtlasAsync("CommanderHrz/" .. var_59_0:getPainting(), "", var_59_3:Find("mask/icon"))
 		end
 
@@ -1443,11 +1443,11 @@ function var_0_0.initAddButton(arg_105_0, arg_105_1, arg_105_2, arg_105_3, arg_1
 
 		if var_105_10 and var_105_10 ~= 0 then
 			if type(var_105_10) == "number" then
-				local var_105_13 = GetSpriteFromAtlas("shiptype", ShipType.Type2CNLabel(var_105_10))
+				local var_105_13 = LoadSprite("shiptype", ShipType.Type2CNLabel(var_105_10))
 
 				setImageSprite(var_105_12:Find("ship_type"), var_105_13, true)
 			elseif type(var_105_10) == "string" then
-				local var_105_14 = GetSpriteFromAtlas("shiptype", ShipType.BundleType2CNLabel(var_105_10))
+				local var_105_14 = LoadSprite("shiptype", ShipType.BundleType2CNLabel(var_105_10))
 
 				setImageSprite(var_105_12:Find("ship_type"), var_105_14, true)
 			end
@@ -1808,7 +1808,7 @@ function var_0_0.initCommander(arg_121_0, arg_121_1, arg_121_2, arg_121_3)
 		if var_121_2 then
 			local var_121_6 = Commander.rarity2Frame(var_121_2:getRarity())
 
-			setImageSprite(var_121_5:Find("frame"), GetSpriteFromAtlas("weaponframes", "commander_" .. var_121_6))
+			setImageSprite(var_121_5:Find("frame"), LoadSprite("weaponframes", "commander_" .. var_121_6))
 			GetImageSpriteFromAtlasAsync("CommanderHrz/" .. var_121_2:getPainting(), "", var_121_5:Find("mask/icon"))
 		end
 
@@ -1888,11 +1888,11 @@ function var_0_0.initSupportAddButton(arg_124_0, arg_124_1, arg_124_2, arg_124_3
 
 		if var_124_6 and var_124_6 ~= 0 then
 			if type(var_124_6) == "number" then
-				local var_124_9 = GetSpriteFromAtlas("shiptype", ShipType.Type2CNLabel(var_124_6))
+				local var_124_9 = LoadSprite("shiptype", ShipType.Type2CNLabel(var_124_6))
 
 				setImageSprite(var_124_8:Find("ship_type"), var_124_9, true)
 			elseif type(var_124_6) == "string" then
-				local var_124_10 = GetSpriteFromAtlas("shiptype", ShipType.BundleType2CNLabel(var_124_6))
+				local var_124_10 = LoadSprite("shiptype", ShipType.BundleType2CNLabel(var_124_6))
 
 				setImageSprite(var_124_8:Find("ship_type"), var_124_10, true)
 			end

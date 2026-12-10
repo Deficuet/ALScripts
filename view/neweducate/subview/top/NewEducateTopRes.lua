@@ -27,7 +27,7 @@ function var_0_0.OnInitItem(arg_4_0, arg_4_1, arg_4_2)
 
 	local var_4_1 = pg.child2_resource[var_4_0]
 
-	LoadImageSpriteAsync("neweducateicon/" .. var_4_1.icon, arg_4_2:Find("icon"))
+	LoadImageSpriteAsync("neweducateicon/" .. var_4_1.icon, "", arg_4_2:Find("icon"))
 	onButton(arg_4_0.event, arg_4_2, function()
 		arg_4_0.event:emit(NewEducateBaseUI.ON_ITEM, {
 			drop = {

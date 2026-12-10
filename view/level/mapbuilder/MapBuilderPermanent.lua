@@ -43,7 +43,7 @@ function var_0_0.UpdateMapItems(arg_5_0)
 
 			var_5_3.enabled = false
 
-			GetSpriteFromAtlasAsync("clouds/cloud_" .. iter_5_0 .. "_" .. var_5_1, "", function(arg_6_0)
+			LoadSpriteAsync("clouds/cloud_" .. iter_5_0 .. "_" .. var_5_1, "", function(arg_6_0)
 				if arg_5_0:CheckState(var_0_0.STATES.DESTROY) then
 					return
 				end

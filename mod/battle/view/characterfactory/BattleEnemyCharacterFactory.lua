@@ -71,7 +71,7 @@ function var_0_1.MakeBloodBar(arg_8_0, arg_8_1)
 	local var_8_2 = findTF(var_8_0, "type")
 
 	if var_8_1 ~= 0 then
-		local var_8_3 = GetSpriteFromAtlas("shiptype", shipType2print(arg_8_1:GetUnitData():GetTemplate().icon_type))
+		local var_8_3 = LoadSprite("shiptype", shipType2print(arg_8_1:GetUnitData():GetTemplate().icon_type))
 
 		setImageSprite(var_8_2, var_8_3, true)
 

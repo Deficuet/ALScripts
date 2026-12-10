@@ -18,7 +18,7 @@ function var_0_0.Init(arg_2_0, arg_2_1)
 		if arg_2_0.bgs[arg_2_1] then
 			var_2_0 = arg_2_0.bgs[arg_2_1]
 		else
-			var_2_0 = GetSpriteFromAtlas(arg_2_1, "")
+			var_2_0 = LoadSprite(arg_2_1, "")
 		end
 
 		arg_2_0.img.sprite = var_2_0
@@ -26,8 +26,7 @@ function var_0_0.Init(arg_2_0, arg_2_1)
 end
 
 function var_0_0.Dispose(arg_3_0)
-	UIUtil.ClearImageSprite(arg_3_0._bg.gameObject)
-
+	arg_3_0.img.sprite = nil
 	arg_3_0.bgs = nil
 end
 

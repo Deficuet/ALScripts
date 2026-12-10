@@ -237,12 +237,12 @@ end
 function var_0_0.didEnter(arg_18_0)
 	local var_18_0 = pg.battlepass_event_pt[arg_18_0.activity.id]
 
-	LoadImageSpriteAtlasAsync("bg/" .. var_18_0.bg, "", arg_18_0._tf:Find("bg/bg_1"), true)
+	LoadImageSpriteAsync("bg/" .. var_18_0.bg, "", arg_18_0._tf:Find("bg/bg_1"), true)
 
 	local var_18_1 = arg_18_0._tf:Find("bg/bg_2")
 
 	if var_18_0.bg_tips ~= "" then
-		LoadImageSpriteAtlasAsync("bg/" .. var_18_0.bg_tips, "", var_18_1, true)
+		LoadImageSpriteAsync("bg/" .. var_18_0.bg_tips, "", var_18_1, true)
 		setActive(var_18_1, true)
 	else
 		setActive(var_18_1, false)

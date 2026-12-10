@@ -172,7 +172,7 @@ function var_0_0.UpdateMap(arg_11_0, arg_11_1)
 			var_11_1 = var_11_0[iter_11_0]
 		end
 
-		iter_11_1:GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/DecodeGameNumber_atlas", var_11_1 .. "-1")
+		iter_11_1:GetComponent(typeof(Image)).sprite = LoadSprite("ui/DecodeGameNumber_atlas", var_11_1 .. "-1")
 	end
 
 	setActive(arg_11_0.mosaic, not arg_11_1.isUnlock)
@@ -188,7 +188,7 @@ function var_0_0.UpdateMapItem(arg_13_0, arg_13_1, arg_13_2, arg_13_3, arg_13_4)
 	local var_13_2 = var_13_1:GetComponent(typeof(Image))
 	local var_13_3 = arg_13_2.isUnlock and arg_13_4 or DecodeGameConst.DISORDER[arg_13_4]
 
-	var_13_2.sprite = GetSpriteFromAtlas("puzzla/bg_" .. var_13_0 + DecodeGameConst.MAP_NAME_OFFSET, var_13_0 .. "-" .. var_13_3)
+	var_13_2.sprite = LoadSprite("puzzla/bg_" .. var_13_0 + DecodeGameConst.MAP_NAME_OFFSET, var_13_0 .. "-" .. var_13_3)
 
 	var_13_2:SetNativeSize()
 
@@ -286,8 +286,8 @@ function var_0_0.UpdateCanUseCnt(arg_30_0, arg_30_1)
 	local var_30_0 = math.floor(arg_30_1 / 10)
 	local var_30_1 = arg_30_1 % 10
 
-	arg_30_0.number1.sprite = GetSpriteFromAtlas("ui/DecodeGameNumber_atlas", var_30_0)
-	arg_30_0.number2.sprite = GetSpriteFromAtlas("ui/DecodeGameNumber_atlas", var_30_1)
+	arg_30_0.number1.sprite = LoadSprite("ui/DecodeGameNumber_atlas", var_30_0)
+	arg_30_0.number2.sprite = LoadSprite("ui/DecodeGameNumber_atlas", var_30_1)
 	tf(arg_30_0.number1).localPosition = var_30_0 == 1 and Vector3(-625, -17) or Vector3(-660, -17)
 	tf(arg_30_0.number2).localPosition = var_30_1 == 1 and Vector3(-516.8, -17) or Vector3(-546.3, -17)
 end
@@ -470,7 +470,7 @@ function var_0_0.UpdatePassWord(arg_51_0, arg_51_1, arg_51_2)
 
 	local var_51_0 = arg_51_0.code2[arg_51_2]
 
-	var_51_0:GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/DecodeGameNumber_atlas", arg_51_1 .. "-1")
+	var_51_0:GetComponent(typeof(Image)).sprite = LoadSprite("ui/DecodeGameNumber_atlas", arg_51_1 .. "-1")
 
 	setActive(var_51_0, true)
 end

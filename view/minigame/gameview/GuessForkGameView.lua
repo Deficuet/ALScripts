@@ -223,7 +223,7 @@ function var_0_0.initGameData(arg_14_0)
 	local var_14_1 = var_0_14[var_14_0]
 
 	eachChild(arg_14_0.cupContainer, function(arg_15_0)
-		GetSpriteFromAtlasAsync("ui/minigameui/guessforkgameui", var_14_1, function(arg_16_0)
+		LoadSpriteAsync("ui/minigameui/guessforkgameui", var_14_1, function(arg_16_0)
 			setImageSprite(arg_15_0:Find("front"), arg_16_0, true)
 		end)
 	end)

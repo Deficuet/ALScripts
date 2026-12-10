@@ -55,7 +55,7 @@ function var_0_0.Display(arg_9_0, arg_9_1)
 
 			local var_10_1 = arg_10_2:Find("icon_bg/icon")
 
-			LoadSpriteAsync("qicon/" .. var_10_0:getIcon(), function(arg_12_0)
+			LoadSpriteAsync("qicon/" .. var_10_0:getIcon(), "", function(arg_12_0)
 				if not IsNil(arg_9_0._tf) then
 					var_10_1:GetComponent(typeof(Image)).sprite = arg_12_0
 				end

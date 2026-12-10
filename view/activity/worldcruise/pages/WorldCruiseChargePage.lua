@@ -84,7 +84,7 @@ function var_0_0.ShowBuyWindow(arg_10_0)
 	}, Goods.TYPE_CHARGE)
 	local var_10_2 = Drop.Create(var_10_1:getConfig("display")[1])
 
-	LoadImageSpriteAtlasAsync(var_10_2:getIcon(), "", arg_10_0.buyWindow:Find("left/got/award/icon"))
+	LoadImageSpriteAsync(var_10_2:getIcon(), "", arg_10_0.buyWindow:Find("left/got/award/icon"))
 	setText(arg_10_0.buyWindow:Find("left/got/award/count"), "x" .. var_10_2.count)
 	setText(arg_10_0.buyWindow:Find("right/tip"), var_10_1:getConfig("descrip_extra"))
 

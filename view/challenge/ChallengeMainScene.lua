@@ -378,7 +378,11 @@ function var_0_0.updatePaintingList(arg_30_0, arg_30_1, arg_30_2)
 		end))
 	end
 
-	setPaintingPrefabAsync(arg_30_0.painting, var_30_0[var_30_1], "chuanwu", function()
+	arg_30_0._loader:GetPaintingPrefab({
+		arg_30_0.painting,
+		var_30_0[var_30_1],
+		"chuanwu"
+	}, true, function()
 		local var_33_0 = arg_30_0.painting:Find("fitter"):GetChild(0)
 
 		if var_33_0 then
@@ -400,21 +404,29 @@ function var_0_0.updatePaintingList(arg_30_0, arg_30_1, arg_30_2)
 			end
 		end
 	end)
-	setPaintingPrefabAsync(arg_30_0.paintingShadow1, var_30_0[var_30_1], "chuanwu", function()
+	arg_30_0._loader:GetPaintingPrefab({
+		arg_30_0.paintingShadow1,
+		var_30_0[var_30_1],
+		"chuanwu"
+	}, true, function()
 		local var_34_0 = arg_30_0.paintingShadow1:Find("fitter"):GetChild(0)
 
 		if var_34_0 then
 			var_34_0:GetComponent("Image").color = Color.New(0, 0, 0, 0.44)
 		end
 	end)
-	setPaintingPrefabAsync(arg_30_0.paintingShadow2, var_30_0[var_30_1], "chuanwu", function()
+	arg_30_0._loader:GetPaintingPrefab({
+		arg_30_0.paintingShadow2,
+		var_30_0[var_30_1],
+		"chuanwu"
+	}, true, function()
 		local var_35_0 = arg_30_0.paintingShadow2:Find("fitter"):GetChild(0)
 
 		if var_35_0 then
 			var_35_0:GetComponent("Image").color = Color.New(1, 1, 1, 0.15)
 		end
 	end)
-	LoadSpriteAsync("ChallengeBossInfo/" .. arg_30_0.infoNameList[var_30_1], function(arg_36_0)
+	LoadSpriteAsync("ChallengeBossInfo/" .. arg_30_0.infoNameList[var_30_1], "", function(arg_36_0)
 		setImageSprite(arg_30_0.bossInfoImg, arg_36_0, true)
 	end)
 
@@ -423,10 +435,10 @@ function var_0_0.updatePaintingList(arg_30_0, arg_30_1, arg_30_2)
 		setActive(arg_30_0.roundTF_2, true)
 		setActive(arg_30_0.mask_1, true)
 		setActive(arg_30_0.mask_2, true)
-		LoadSpriteAsync("shipYardIcon/" .. var_30_0[var_30_1 + 1], function(arg_37_0)
+		LoadSpriteAsync("shipYardIcon/" .. var_30_0[var_30_1 + 1], "", function(arg_37_0)
 			setImageSprite(arg_30_0.shipPaintImg_1, arg_37_0)
 		end)
-		LoadSpriteAsync("shipYardIcon/" .. var_30_0[var_30_1 + 2], function(arg_38_0)
+		LoadSpriteAsync("shipYardIcon/" .. var_30_0[var_30_1 + 2], "", function(arg_38_0)
 			setImageSprite(arg_30_0.shipPaintImg_2, arg_38_0)
 		end)
 	elseif var_0_0.BOSS_NUM - var_30_1 == 1 then
@@ -434,12 +446,12 @@ function var_0_0.updatePaintingList(arg_30_0, arg_30_1, arg_30_2)
 		setActive(arg_30_0.roundTF_2, false)
 		setActive(arg_30_0.mask_1, true)
 		setActive(arg_30_0.mask_2, false)
-		LoadSpriteAsync("shipYardIcon/" .. var_30_0[var_30_1 + 1], function(arg_39_0)
+		LoadSpriteAsync("shipYardIcon/" .. var_30_0[var_30_1 + 1], "", function(arg_39_0)
 			setImageSprite(arg_30_0.shipPaintImg_1, arg_39_0)
 		end)
 
 		if arg_30_0.curMode == ChallengeProxy.MODE_INFINITE then
-			LoadSpriteAsync("shipYardIcon/" .. arg_30_0.nextNameList[var_30_1 + 2], function(arg_40_0)
+			LoadSpriteAsync("shipYardIcon/" .. arg_30_0.nextNameList[var_30_1 + 2], "", function(arg_40_0)
 				setImageSprite(arg_30_0.shipPaintImg_2, arg_40_0)
 				setActive(arg_30_0.mask_2, true)
 				setActive(arg_30_0.roundTF_2, true)
@@ -452,12 +464,12 @@ function var_0_0.updatePaintingList(arg_30_0, arg_30_1, arg_30_2)
 		setActive(arg_30_0.mask_2, false)
 
 		if arg_30_0.curMode == ChallengeProxy.MODE_INFINITE then
-			LoadSpriteAsync("shipYardIcon/" .. arg_30_0.nextNameList[var_30_1 + 1], function(arg_41_0)
+			LoadSpriteAsync("shipYardIcon/" .. arg_30_0.nextNameList[var_30_1 + 1], "", function(arg_41_0)
 				setImageSprite(arg_30_0.shipPaintImg_1, arg_41_0)
 				setActive(arg_30_0.mask_1, true)
 				setActive(arg_30_0.roundTF_1, true)
 			end)
-			LoadSpriteAsync("shipYardIcon/" .. arg_30_0.nextNameList[var_30_1 + 2], function(arg_42_0)
+			LoadSpriteAsync("shipYardIcon/" .. arg_30_0.nextNameList[var_30_1 + 2], "", function(arg_42_0)
 				setImageSprite(arg_30_0.shipPaintImg_2, arg_42_0)
 				setActive(arg_30_0.mask_2, true)
 				setActive(arg_30_0.roundTF_2, true)

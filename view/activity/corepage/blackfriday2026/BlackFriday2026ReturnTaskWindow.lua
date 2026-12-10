@@ -13,7 +13,7 @@ function var_0_0.UpdateListItem(arg_2_0, arg_2_1, arg_2_2)
 	local var_2_5 = findTF(var_2_4, "desc")
 	local var_2_6 = arg_2_1 + 1
 
-	LoadImageSpriteAtlasAsync("ui/blackfriday2026returnpage_atlas", "day_" .. var_2_6, var_2_1, true)
+	GetImageSpriteFromAtlasAsync("ui/blackfriday2026returnpage_atlas", "day_" .. var_2_6, var_2_1, true)
 	arg_2_0:UpdateTaskItem(var_2_6, var_2_3)
 
 	local var_2_7 = arg_2_0:isTaskLock(var_2_6)

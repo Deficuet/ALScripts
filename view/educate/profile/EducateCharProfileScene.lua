@@ -109,8 +109,8 @@ function var_0_0.InitToggles(arg_11_0)
 end
 
 function var_0_0.UpdateToggle(arg_14_0, arg_14_1, arg_14_2)
-	setImageSprite(arg_14_1:Find("sel/Text"), GetSpriteFromAtlas("ui/EducateCharProfileUI_atlas", arg_14_2:GetSpriteName()), true)
-	setImageSprite(arg_14_1:Find("Text"), GetSpriteFromAtlas("ui/EducateCharProfileUI_atlas", arg_14_2:GetSpriteName()), true)
+	setImageSprite(arg_14_1:Find("sel/Text"), LoadSprite("ui/EducateCharProfileUI_atlas", arg_14_2:GetSpriteName()), true)
+	setImageSprite(arg_14_1:Find("Text"), LoadSprite("ui/EducateCharProfileUI_atlas", arg_14_2:GetSpriteName()), true)
 	setActive(arg_14_1:Find("lock"), arg_14_2:IsLock())
 	onToggle(arg_14_0, arg_14_1, function(arg_15_0)
 		if arg_15_0 then
@@ -255,56 +255,49 @@ function var_0_0.StartCharAnimation(arg_32_0, arg_32_1, arg_32_2)
 end
 
 function var_0_0.InitPainting(arg_34_0, arg_34_1)
-	arg_34_0:ReturnPainting()
-
 	local var_34_0 = pg.secretary_special_ship[arg_34_1]
 
-	setPaintingPrefabAsync(arg_34_0.paintingTr, var_34_0.painting, "tb3")
+	arg_34_0._loader:GetPaintingPrefab({
+		arg_34_0.paintingTr,
+		var_34_0.painting,
+		"tb3"
+	}, true, nil)
 
 	arg_34_0.paintingName = var_34_0.painting
 end
 
-function var_0_0.ReturnPainting(arg_35_0)
-	if arg_35_0.paintingName then
-		retPaintingPrefab(arg_35_0.paintingTr, arg_35_0.paintingName)
+function var_0_0.ClearCurrentWord(arg_35_0)
+	arg_35_0.chatting = nil
 
-		arg_35_0.paintingName = nil
-	end
-end
+	LeanTween.cancel(arg_35_0.chatTf.gameObject)
 
-function var_0_0.ClearCurrentWord(arg_36_0)
-	arg_36_0.chatting = nil
+	arg_35_0.chatTf.localScale = Vector3.zero
 
-	LeanTween.cancel(arg_36_0.chatTf.gameObject)
+	arg_35_0.cvLoader:Stop()
 
-	arg_36_0.chatTf.localScale = Vector3.zero
-
-	arg_36_0.cvLoader:Stop()
-
-	if not arg_36_0.selectedCard then
+	if not arg_35_0.selectedCard then
 		return
 	end
 
-	local var_36_0 = arg_36_0.selectedCard
+	local var_35_0 = arg_35_0.selectedCard
 
-	arg_36_0.selectedCard = nil
+	arg_35_0.selectedCard = nil
 
-	triggerToggle(var_36_0:Find("state"), false)
+	triggerToggle(var_35_0:Find("state"), false)
 end
 
-function var_0_0.onBackPressed(arg_37_0)
-	var_0_0.super.onBackPressed(arg_37_0)
+function var_0_0.onBackPressed(arg_36_0)
+	var_0_0.super.onBackPressed(arg_36_0)
 end
 
-function var_0_0.willExit(arg_38_0)
-	arg_38_0:ClearCurrentWord()
-	arg_38_0:RemoveAllTimer()
-	arg_38_0:ReturnPainting()
+function var_0_0.willExit(arg_37_0)
+	arg_37_0:ClearCurrentWord()
+	arg_37_0:RemoveAllTimer()
 
-	if arg_38_0.cvLoader then
-		arg_38_0.cvLoader:Dispose()
+	if arg_37_0.cvLoader then
+		arg_37_0.cvLoader:Dispose()
 
-		arg_38_0.cvLoader = nil
+		arg_37_0.cvLoader = nil
 	end
 end
 

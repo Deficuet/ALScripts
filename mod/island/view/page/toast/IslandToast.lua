@@ -66,7 +66,7 @@ function var_0_0.NextOne(arg_8_0)
 
 	local var_8_2 = var_8_0.type or var_0_0.TYPE_COMMON
 
-	var_8_1:Find("icon"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/IslandUI_atlas", "notice_icon_" .. var_8_2)
+	var_8_1:Find("icon"):GetComponent(typeof(Image)).sprite = LoadSprite("ui/IslandUI_atlas", "notice_icon_" .. var_8_2)
 
 	arg_8_0:AddTimer(var_8_1)
 end

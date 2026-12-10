@@ -293,8 +293,8 @@ function var_0_0.initDetailPanel(arg_14_0)
 		local var_14_1 = arg_14_0.buffs[iter_14_1].pt[1]
 		local var_14_2 = tf(instantiate(arg_14_0.detailProgressTipTpl))
 
-		setImageSprite(findTF(var_14_2, "num"), GetSpriteFromAtlas("ui/senrankaguramedalui_atlas", "buff_" .. iter_14_1), true)
-		setImageSprite(findTF(var_14_2, "count"), GetSpriteFromAtlas("ui/senrankaguramedalui_atlas", "buff_count_" .. iter_14_1), true)
+		setImageSprite(findTF(var_14_2, "num"), LoadSprite("ui/senrankaguramedalui_atlas", "buff_" .. iter_14_1), true)
+		setImageSprite(findTF(var_14_2, "count"), LoadSprite("ui/senrankaguramedalui_atlas", "buff_count_" .. iter_14_1), true)
 
 		var_14_2.anchoredPosition = Vector3(var_14_1 / arg_14_0.ptMaxNum * var_14_0, 0, 0)
 
@@ -456,7 +456,7 @@ function var_0_0.initTaskPanel(arg_22_0)
 		local var_22_5 = iter_22_0
 		local var_22_6 = tf(instantiate(var_22_4))
 
-		setImageSprite(findTF(var_22_6, "icon"), GetSpriteFromAtlas("ui/senrankaguramedalui_atlas", "player_icon_" .. iter_22_0), true)
+		setImageSprite(findTF(var_22_6, "icon"), LoadSprite("ui/senrankaguramedalui_atlas", "player_icon_" .. iter_22_0), true)
 		SetParent(var_22_6, var_22_3)
 		setActive(var_22_6, true)
 		table.insert(arg_22_0.taskTagTfs, var_22_6)
@@ -502,15 +502,15 @@ function var_0_0.initTaskPanel(arg_22_0)
 
 				if var_22_16 then
 					if iter_22_4.pos[2] ~= 0 then
-						setImageSprite(findTF(var_22_15, "get"), GetSpriteFromAtlas("ui/senrankaguramedalui_atlas", "task_get_" .. 4), true)
-						setImageSprite(findTF(var_22_15, "got"), GetSpriteFromAtlas("ui/senrankaguramedalui_atlas", "task_got_" .. 4), true)
+						setImageSprite(findTF(var_22_15, "get"), LoadSprite("ui/senrankaguramedalui_atlas", "task_get_" .. 4), true)
+						setImageSprite(findTF(var_22_15, "got"), LoadSprite("ui/senrankaguramedalui_atlas", "task_got_" .. 4), true)
 					else
-						setImageSprite(findTF(var_22_15, "get"), GetSpriteFromAtlas("ui/senrankaguramedalui_atlas", "task_get_" .. 2), true)
-						setImageSprite(findTF(var_22_15, "got"), GetSpriteFromAtlas("ui/senrankaguramedalui_atlas", "task_got_" .. 2), true)
+						setImageSprite(findTF(var_22_15, "get"), LoadSprite("ui/senrankaguramedalui_atlas", "task_get_" .. 2), true)
+						setImageSprite(findTF(var_22_15, "got"), LoadSprite("ui/senrankaguramedalui_atlas", "task_got_" .. 2), true)
 					end
 				elseif not var_22_16 and iter_22_4.pos[2] ~= 0 then
-					setImageSprite(findTF(var_22_15, "get"), GetSpriteFromAtlas("ui/senrankaguramedalui_atlas", "task_get_" .. 3), true)
-					setImageSprite(findTF(var_22_15, "got"), GetSpriteFromAtlas("ui/senrankaguramedalui_atlas", "task_got_" .. 3), true)
+					setImageSprite(findTF(var_22_15, "get"), LoadSprite("ui/senrankaguramedalui_atlas", "task_get_" .. 3), true)
+					setImageSprite(findTF(var_22_15, "got"), LoadSprite("ui/senrankaguramedalui_atlas", "task_got_" .. 3), true)
 				end
 
 				setActive(var_22_15, true)
@@ -860,7 +860,7 @@ function var_0_0.openSubmitPanel(arg_42_0, arg_42_1)
 
 	local var_42_0 = arg_42_0.currentSelectIndex
 
-	setImageSprite(findTF(arg_42_0.submitPanel, "icon/img"), GetSpriteFromAtlas("ui/senrankaguramedalui_atlas", "player_icon_" .. var_42_0), true)
+	setImageSprite(findTF(arg_42_0.submitPanel, "icon/img"), LoadSprite("ui/senrankaguramedalui_atlas", "player_icon_" .. var_42_0), true)
 
 	local var_42_1 = arg_42_0:getTask(arg_42_1.id)
 	local var_42_2 = arg_42_0:checkTaskBeforeComplete(arg_42_1.before)

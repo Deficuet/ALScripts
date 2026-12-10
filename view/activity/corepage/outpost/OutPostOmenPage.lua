@@ -54,76 +54,72 @@ function var_0_0.OnFirstFlush(arg_4_0)
 	end, SFX_PANEL)
 end
 
-function var_0_0.OnShowFlush(arg_7_0)
-	var_0_0.super.OnShowFlush(arg_7_0)
-end
+function var_0_0.ShowScenarioLayer(arg_7_0, arg_7_1)
+	if arg_7_1 then
+		arg_7_0.coreActivityUI:ActiveScenarioLayer(true)
 
-function var_0_0.ShowScenarioLayer(arg_8_0, arg_8_1)
-	if arg_8_1 then
-		arg_8_0.coreActivityUI:ActiveScenarioLayer(true)
-
-		if arg_8_0.scenario then
-			arg_8_0.scenario:ActionInvoke("Show")
+		if arg_7_0.scenario then
+			arg_7_0.scenario:ActionInvoke("Show")
 		end
 	else
-		if arg_8_0.scenario then
-			arg_8_0.scenario:Hide()
+		if arg_7_0.scenario then
+			arg_7_0.scenario:Hide()
 		end
 
-		arg_8_0.coreActivityUI:ActiveScenarioLayer(false)
+		arg_7_0.coreActivityUI:ActiveScenarioLayer(false)
 	end
 end
 
-function var_0_0.IsShowingPopWindow(arg_9_0)
+function var_0_0.IsShowingPopWindow(arg_8_0)
+	if arg_8_0.scenario then
+		return arg_8_0.scenario:isShowing()
+	end
+end
+
+function var_0_0.ClosePopWindow(arg_9_0)
 	if arg_9_0.scenario then
-		return arg_9_0.scenario:isShowing()
+		arg_9_0.scenario:Hide()
+		arg_9_0:ShowScenarioLayer(false)
 	end
 end
 
-function var_0_0.ClosePopWindow(arg_10_0)
-	if arg_10_0.scenario then
-		arg_10_0.scenario:Hide()
-		arg_10_0:ShowScenarioLayer(false)
+function var_0_0.OnUpdateFlush(arg_10_0)
+	local var_10_0 = #arg_10_0.taskGroup
+
+	arg_10_0.nday = arg_10_0:getTaskIdx(arg_10_0.activity)
+
+	arg_10_0:PlayStory()
+
+	if arg_10_0.dayTF then
+		setText(arg_10_0.dayTF, "DAY " .. arg_10_0.nday)
+		setText(arg_10_0.maxDayTF, "/" .. var_10_0)
+	end
+
+	arg_10_0.uilist:align(#arg_10_0.taskGroup[arg_10_0.nday])
+
+	if arg_10_0.taskWindow:isShowing() then
+		arg_10_0.taskWindow:ExecuteAction("Show", arg_10_0.activity)
 	end
 end
 
-function var_0_0.OnUpdateFlush(arg_11_0)
-	local var_11_0 = #arg_11_0.taskGroup
+function var_0_0.getTaskIdx(arg_11_0, arg_11_1)
+	local var_11_0 = 1
+	local var_11_1 = arg_11_1:getNDay()
+	local var_11_2 = #arg_11_0.taskGroup
+	local var_11_3 = math.min(var_11_1, var_11_2)
+	local var_11_4 = true
 
-	arg_11_0.nday = arg_11_0:getTaskIdx(arg_11_0.activity)
-
-	arg_11_0:PlayStory()
-
-	if arg_11_0.dayTF then
-		setText(arg_11_0.dayTF, "DAY " .. arg_11_0.nday)
-		setText(arg_11_0.maxDayTF, "/" .. var_11_0)
-	end
-
-	arg_11_0.uilist:align(#arg_11_0.taskGroup[arg_11_0.nday])
-
-	if arg_11_0.taskWindow:isShowing() then
-		arg_11_0.taskWindow:ExecuteAction("Show", arg_11_0.activity)
-	end
-end
-
-function var_0_0.getTaskIdx(arg_12_0, arg_12_1)
-	local var_12_0 = 1
-	local var_12_1 = arg_12_1:getNDay()
-	local var_12_2 = #arg_12_0.taskGroup
-	local var_12_3 = math.min(var_12_1, var_12_2)
-	local var_12_4 = true
-
-	for iter_12_0 = 1, var_12_3 do
-		if not var_12_4 then
+	for iter_11_0 = 1, var_11_3 do
+		if not var_11_4 then
 			break
 		end
 
-		var_12_0 = iter_12_0
+		var_11_0 = iter_11_0
 
-		if iter_12_0 < var_12_3 then
-			for iter_12_1, iter_12_2 in ipairs(arg_12_0.taskGroup[iter_12_0]) do
-				if not arg_12_0:isTaskFinished(iter_12_2) then
-					var_12_4 = false
+		if iter_11_0 < var_11_3 then
+			for iter_11_1, iter_11_2 in ipairs(arg_11_0.taskGroup[iter_11_0]) do
+				if not arg_11_0:isTaskFinished(iter_11_2) then
+					var_11_4 = false
 
 					break
 				end
@@ -131,39 +127,39 @@ function var_0_0.getTaskIdx(arg_12_0, arg_12_1)
 		end
 	end
 
-	return math.min(var_12_0, var_12_2)
+	return math.min(var_11_0, var_11_2)
 end
 
-function var_0_0.isTaskFinished(arg_13_0, arg_13_1)
-	if not arg_13_0.taskProxy then
-		arg_13_0.taskProxy = getProxy(TaskProxy)
+function var_0_0.isTaskFinished(arg_12_0, arg_12_1)
+	if not arg_12_0.taskProxy then
+		arg_12_0.taskProxy = getProxy(TaskProxy)
 	end
 
-	local var_13_0 = arg_13_0.taskProxy:getTaskById(arg_13_1) or arg_13_0.taskProxy:getFinishTaskById(arg_13_1)
+	local var_12_0 = arg_12_0.taskProxy:getTaskById(arg_12_1) or arg_12_0.taskProxy:getFinishTaskById(arg_12_1)
 
-	return var_13_0 and var_13_0:getTaskStatus() == 2
+	return var_12_0 and var_12_0:getTaskStatus() == 2
 end
 
-function var_0_0.OnHideFlush(arg_14_0)
-	if arg_14_0.taskWindow:isShowing() then
+function var_0_0.OnHideFlush(arg_13_0)
+	if arg_13_0.taskWindow:isShowing() then
+		arg_13_0.taskWindow:Hide()
+	end
+end
+
+function var_0_0.OnDestroy(arg_14_0)
+	if arg_14_0.taskWindow then
 		arg_14_0.taskWindow:Hide()
-	end
-end
+		arg_14_0.taskWindow:Destroy()
 
-function var_0_0.OnDestroy(arg_15_0)
-	if arg_15_0.taskWindow then
-		arg_15_0.taskWindow:Hide()
-		arg_15_0.taskWindow:Destroy()
-
-		arg_15_0.taskWindow = nil
+		arg_14_0.taskWindow = nil
 	end
 
-	if arg_15_0.scenario then
-		if arg_15_0.scenario:isShowing() then
-			arg_15_0.scenario:Hide()
+	if arg_14_0.scenario then
+		if arg_14_0.scenario:isShowing() then
+			arg_14_0.scenario:Hide()
 		end
 
-		arg_15_0.scenario:Destroy()
+		arg_14_0.scenario:Destroy()
 	end
 end
 

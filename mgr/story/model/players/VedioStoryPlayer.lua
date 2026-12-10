@@ -30,20 +30,21 @@ function var_0_0.PlayVedio(arg_5_0, arg_5_1, arg_5_2, arg_5_3)
 			return
 		end
 
-		local var_6_0 = Object.Instantiate(arg_6_0, arg_5_0.frontTr)
-		local var_6_1 = var_6_0.transform:Find("cpk"):GetComponent(typeof(CriManaCpkUI))
-		local var_6_2 = var_6_0.transform:Find("skip_button")
+		setParent(arg_6_0, arg_5_0.frontTr)
 
-		onButton(arg_5_0, var_6_2, function()
+		local var_6_0 = arg_6_0.transform:Find("cpk"):GetComponent(typeof(CriManaCpkUI))
+		local var_6_1 = arg_6_0.transform:Find("skip_button")
+
+		onButton(arg_5_0, var_6_1, function()
 			arg_5_0:ClearVedio()
 			arg_5_3()
 		end, SFX_PANEL)
-		var_6_1:SetPlayEndHandler(System.Action(function()
-			triggerButton(var_6_2)
+		var_6_0:SetPlayEndHandler(System.Action(function()
+			triggerButton(var_6_1)
 		end))
-		setActive(var_6_2, arg_5_1:GetSkipFlag())
+		setActive(var_6_1, arg_5_1:GetSkipFlag())
 
-		arg_5_0._vedioGo = var_6_0
+		arg_5_0._vedioGo = arg_6_0
 	end)
 end
 

@@ -76,7 +76,7 @@ function var_0_0.UpdateItem(arg_5_0, arg_5_1, arg_5_2)
 
 	setTextColor(arg_5_2:Find("name/Text"), Color.NewHex(var_5_3 and "1b3650" or "ffffff"))
 	setTextColor(arg_5_2:Find("name/ScrollText"), Color.NewHex(var_5_3 and "1b3650" or "ffffff"))
-	LoadImageSpriteAsync("island/IslandTechnology/" .. var_5_1:getConfig("tech_icon"), arg_5_2:Find("icon"), true)
+	LoadImageSpriteAsync("island/IslandTechnology/" .. var_5_1:getConfig("tech_icon"), "", arg_5_2:Find("icon"), true)
 	setImageColor(arg_5_2:Find("icon"), Color.NewHex(var_5_3 and "455a81" or "ffffff"))
 	setActive(arg_5_2:Find("icon"), var_5_2 ~= IslandTechnology.STATUS.STUDYING and var_5_2 ~= IslandTechnology.STATUS.RECEIVE)
 	eachChild(arg_5_2:Find("back"), function(arg_6_0)

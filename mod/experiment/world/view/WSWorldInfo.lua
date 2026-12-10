@@ -79,7 +79,7 @@ function var_0_0.Update(arg_7_0)
 	local var_7_0 = nowWorld()
 	local var_7_1 = var_7_0:GetWorldRank()
 
-	LoadImageSpriteAtlasAsync("ui/share/world_info_atlas", "level_phase_" .. var_7_1, arg_7_0.powerIconTF)
+	LoadImageSpriteAsync("ui/share/world_info_atlas", "level_phase_" .. var_7_1, arg_7_0.powerIconTF)
 
 	local var_7_2 = getProxy(PlayerProxy):getRawData()
 

@@ -104,6 +104,9 @@ end
 function LuaActionTaskCall(arg_14_0, ...)
 	local var_14_0 = var_0_0.NodeCanvasMgr.GetInstance()
 
-	assert(var_14_0 and var_14_0.functionDic)
+	if not var_14_0 or not var_14_0.functionDic then
+		return
+	end
+
 	var_14_0:CallFunc(arg_14_0, ...)
 end

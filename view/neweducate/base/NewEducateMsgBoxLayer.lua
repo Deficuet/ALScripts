@@ -248,7 +248,7 @@ function var_0_0.showShopBuyBox(arg_28_0)
 
 	local var_28_0 = pg.child2_shop[arg_28_0.settings.shopId]
 
-	LoadImageSpriteAsync("neweducateicon/" .. var_28_0.icon, arg_28_0.goodsIcon)
+	LoadImageSpriteAsync("neweducateicon/" .. var_28_0.icon, "", arg_28_0.goodsIcon)
 	setText(arg_28_0.goodsName, var_28_0.name)
 
 	if var_28_0.goods_type == NewEducateGoods.TYPE.BENEFIT then

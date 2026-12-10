@@ -33,13 +33,11 @@ function var_0_1.Init(arg_1_0, arg_1_1)
 		weijichuanFont = "weijichuanFont"
 	}) do
 		table.insert(var_1_0, function(arg_2_0)
-			AssetBundleHelper.StoreAssetBundle("font/" .. iter_1_1, true, false, function(arg_3_0)
-				arg_2_0()
-			end)
+			AssetBundleHelper.StoreAssetBundle("font/" .. iter_1_1, arg_2_0)
 		end)
 	end
 
-	parallelAsync(var_1_0, function(arg_4_0)
-		arg_1_1(arg_4_0)
+	parallelAsync(var_1_0, function(arg_3_0)
+		arg_1_1(arg_3_0)
 	end)
 end

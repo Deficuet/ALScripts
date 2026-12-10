@@ -28,7 +28,7 @@ local function var_0_1(arg_1_0, arg_1_1, arg_1_2, arg_1_3)
 
 			if arg_2_2:Find("target/icon") and arg_1_0.resIcon and arg_1_0.resIcon ~= "" then
 				setActive(arg_2_2:Find("target/icon"), true)
-				LoadImageSpriteAsync(arg_1_0.resIcon, arg_2_2:Find("target/icon"), false)
+				LoadImageSpriteAsync(arg_1_0.resIcon, "", arg_2_2:Find("target/icon"), false)
 			else
 				setActive(arg_2_2:Find("target/icon"), false)
 			end

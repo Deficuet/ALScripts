@@ -89,7 +89,7 @@ function var_0_0.Refresh(arg_12_0)
 	local var_12_0 = arg_12_0.resourceField
 	local var_12_1 = var_12_0:GetKeyWord()
 
-	arg_12_0.iconImg.sprite = GetSpriteFromAtlas("ui/ResourceFieldUI_atlas", var_12_1)
+	arg_12_0.iconImg.sprite = LoadSprite("ui/ResourceFieldUI_atlas", var_12_1)
 	arg_12_0.titleTxt.text = var_12_0:GetName()
 
 	local var_12_2 = arg_12_0.resourceField

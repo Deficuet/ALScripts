@@ -18,7 +18,7 @@ function var_0_0.SetAsLastSibling(arg_2_0)
 end
 
 function var_0_0.Init(arg_3_0)
-	LoadImageSpriteAtlasAsync("island/islandbtnicon", arg_3_0.config.icon, arg_3_0.iconTF, true)
+	LoadImageSpriteAsync("island/islandbtnicon", arg_3_0.config.icon, arg_3_0.iconTF, true)
 
 	arg_3_0._tf.name = arg_3_0.config.btn_name
 

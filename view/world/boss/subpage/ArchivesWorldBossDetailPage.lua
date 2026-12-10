@@ -212,7 +212,7 @@ function var_0_0.Flush(arg_22_0)
 		var_22_2 = "auto_01"
 	end
 
-	GetSpriteFromAtlasAsync("ui/WorldBossUI_atlas", var_22_2, function(arg_23_0)
+	LoadSpriteAsync("ui/WorldBossUI_atlas", var_22_2, function(arg_23_0)
 		var_22_1.sprite = arg_23_0
 	end)
 	setActive(arg_22_0.autoBattleBtn, var_22_0 ~= WorldBossConst.AUTO_BATTLE_STATE_HIDE)
@@ -264,13 +264,13 @@ function var_0_0.Hide(arg_27_0)
 end
 
 function var_0_0.OnDestroy(arg_28_0)
-	local var_28_0 = arg_28_0.painting:Find("fitter"):GetChild(0)
+	if arg_28_0.painting:Find("fitter").childCount > 0 then
+		local var_28_0 = arg_28_0.painting:Find("fitter"):GetChild(0)
 
-	if var_28_0 and var_28_0:GetComponent(typeof(Gradient)) then
-		var_28_0:GetComponent(typeof(Gradient)).enabled = false
+		if var_28_0 and var_28_0:GetComponent(typeof(Gradient)) then
+			var_28_0:GetComponent(typeof(Gradient)).enabled = false
+		end
 	end
-
-	var_0_0.super.OnDestroy(arg_28_0)
 
 	if arg_28_0.helpWindow then
 		arg_28_0.helpWindow:Destroy()
@@ -301,6 +301,8 @@ function var_0_0.OnDestroy(arg_28_0)
 
 		arg_28_0.autoBattleResultMsg = nil
 	end
+
+	var_0_0.super.OnDestroy(arg_28_0)
 end
 
 return var_0_0

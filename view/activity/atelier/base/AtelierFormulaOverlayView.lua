@@ -42,7 +42,7 @@ local var_0_1 = {
 function var_0_0.RefreshFormulaInfo(arg_8_0, arg_8_1)
 	arg_8_0.contextData.formulaId = arg_8_1:GetConfigID()
 
-	arg_8_0._parentClass.loader:GetSpriteQuiet(arg_8_0.bundleName, var_0_1[arg_8_1:GetType()], description:Find("Type"))
+	arg_8_0._parentClass._loader:GetImageSprite(arg_8_0.bundleName, var_0_1[arg_8_1:GetType()], description:Find("Type"))
 
 	local var_8_0 = {
 		type = arg_8_1:GetProduction()[1],

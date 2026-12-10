@@ -173,7 +173,7 @@ function var_0_0.Adjustion(arg_13_0)
 end
 
 local function var_0_1(arg_15_0)
-	if getProxy(SettingsProxy):IsDisplayResultPainting() then
+	if SettingsConst.GetConfigSettingsActivate(SettingsConst.DisplayBattleResultPainting) then
 		return
 	end
 

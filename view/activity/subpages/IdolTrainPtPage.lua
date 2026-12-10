@@ -127,7 +127,7 @@ function var_0_0.OnFirstFlush(arg_4_0)
 	local var_4_0, var_4_1 = arg_4_0:getRandomName()
 
 	pg.UIMgr.GetInstance():LoadingOn()
-	PoolMgr.GetInstance():GetSpineChar(var_4_0, true, function(arg_11_0)
+	arg_4_0._loader:GetSpineChar(var_4_0, true, function(arg_11_0)
 		pg.UIMgr.GetInstance():LoadingOff()
 
 		arg_4_0.prefab1 = var_4_0
@@ -138,7 +138,7 @@ function var_0_0.OnFirstFlush(arg_4_0)
 		setParent(arg_11_0, arg_4_0.idol1)
 	end)
 	pg.UIMgr.GetInstance():LoadingOn()
-	PoolMgr.GetInstance():GetSpineChar(var_4_1, true, function(arg_12_0)
+	arg_4_0._loader:GetSpineChar(var_4_1, true, function(arg_12_0)
 		pg.UIMgr.GetInstance():LoadingOff()
 
 		arg_4_0.prefab2 = var_4_1
@@ -327,15 +327,11 @@ end
 
 function var_0_0.OnDestroy(arg_24_0)
 	if arg_24_0.prefab1 and arg_24_0.model1 then
-		PoolMgr.GetInstance():ReturnSpineChar(arg_24_0.prefab1, arg_24_0.model1)
-
 		arg_24_0.prefab1 = nil
 		arg_24_0.model1 = nil
 	end
 
 	if arg_24_0.prefab2 and arg_24_0.model2 then
-		PoolMgr.GetInstance():ReturnSpineChar(arg_24_0.prefab2, arg_24_0.model2)
-
 		arg_24_0.prefab2 = nil
 		arg_24_0.model2 = nil
 	end

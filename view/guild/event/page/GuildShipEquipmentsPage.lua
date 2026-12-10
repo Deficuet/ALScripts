@@ -117,7 +117,7 @@ function var_0_0.UpdateShipInfo(arg_18_0)
 
 	local var_18_3 = pg.ship_data_statistics[var_18_0.configId]
 
-	arg_18_0.shipTypeIcon.sprite = GetSpriteFromAtlas("shiptype", shipType2print(var_18_3.type))
+	arg_18_0.shipTypeIcon.sprite = LoadSprite("shiptype", shipType2print(var_18_3.type))
 
 	local var_18_4 = var_18_0:getMaxStar()
 	local var_18_5 = var_18_0:getStar()

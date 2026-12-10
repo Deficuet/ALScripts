@@ -13,7 +13,7 @@ function var_0_0.Update(arg_2_0, arg_2_1)
 	arg_2_0.data = arg_2_1
 	arg_2_0.config = arg_2_1.config
 
-	setActive(arg_2_0.maskTF, arg_2_0.data.isFinished)
+	setActive(arg_2_0.maskTF, arg_2_0.data.isFinishedPlus)
 	GetImageSpriteFromAtlasAsync("activitybanner/" .. arg_2_0.config.banner_route, "", arg_2_0.iconTF)
 	setText(arg_2_0.descTF, arg_2_0.config.gametip)
 	setText(arg_2_0.tipTF, arg_2_0.config.gametip_extra)

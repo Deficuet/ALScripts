@@ -28,15 +28,19 @@ function var_0_0.preload(arg_3_0, arg_3_1)
 	arg_3_0.ids = arg_3_0.cfg.exchange_ship_id
 	arg_3_0.iconSprites = {}
 
-	AssetBundleHelper.LoadManyAssets("RegularExchangeIcon", underscore.map(arg_3_0.ids, function(arg_4_0)
-		return tostring(arg_4_0)
-	end), typeof(Sprite), true, function(arg_5_0)
-		for iter_5_0, iter_5_1 in pairs(arg_5_0) do
-			arg_3_0.iconSprites[tonumber(iter_5_0)] = iter_5_1
-		end
+	local var_3_0 = {}
 
-		existCall(arg_3_1)
-	end, true)
+	for iter_3_0, iter_3_1 in ipairs(arg_3_0.ids) do
+		table.insert(var_3_0, function(arg_4_0)
+			LoadSpriteAsync("RegularExchangeIcon", tostring(iter_3_1), function(arg_5_0)
+				arg_3_0.iconSprites[iter_3_1] = arg_5_0
+
+				arg_4_0()
+			end)
+		end)
+	end
+
+	seriesAsync(var_3_0, arg_3_1)
 end
 
 function var_0_0.setCount(arg_6_0, arg_6_1)
@@ -107,10 +111,6 @@ function var_0_0.init(arg_7_0)
 end
 
 function var_0_0.setSelectedShip(arg_14_0, arg_14_1)
-	if arg_14_0.shipVO then
-		retPaintingPrefab(arg_14_0.rtPaint, arg_14_0.shipVO:getPainting())
-	end
-
 	arg_14_0.shipVO = arg_14_1
 
 	local var_14_0 = ShipType.Type2BattlePrint(arg_14_1:getShipType())
@@ -118,7 +118,11 @@ function var_0_0.setSelectedShip(arg_14_0, arg_14_1)
 	GetImageSpriteFromAtlasAsync("shiptype", var_14_0, arg_14_0.rtName:Find("shiptype/Image"), true)
 	setText(arg_14_0.rtName:Find("name"), arg_14_1:getName())
 	setText(arg_14_0.rtName:Find("english"), string.upper(arg_14_1:getConfig("english_name")))
-	setPaintingPrefabAsync(arg_14_0.rtPaint, arg_14_1:getPainting(), "huode")
+	arg_14_0._loader:GetPaintingPrefab({
+		arg_14_0.rtPaint,
+		arg_14_1:getPainting(),
+		"huode"
+	}, true, nil)
 end
 
 function var_0_0.flush(arg_15_0)
@@ -140,10 +144,6 @@ end
 
 function var_0_0.willExit(arg_18_0)
 	arg_18_0.iconSprites = nil
-
-	if arg_18_0.shipVO then
-		retPaintingPrefab(arg_18_0.rtPaint, arg_18_0.shipVO:getPainting())
-	end
 
 	arg_18_0:UnOverlayPanel(arg_18_0._tf)
 end

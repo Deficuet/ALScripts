@@ -105,13 +105,13 @@ function var_0_0.LoadNavigationMesh(arg_18_0, arg_18_1, arg_18_2)
 		return
 	end
 
-	arg_18_0.navMeshLoadingId = IslandAssetLoadDispatcher.Instance:Enqueue("island/Navmesh/" .. arg_18_1, "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_19_0)
+	arg_18_0.navMeshLoadingId = IslandAssetLoadDispatcher.Instance:Enqueue("island/Navmesh/" .. arg_18_1, "", typeof(GameObject), function(arg_19_0)
 		assert(arg_19_0, "导航网格不能为空>>>>>" .. arg_18_1)
 
 		arg_18_0.navMeshInstId = FrameAsyncInstantiateManager.Instance:EnqueueInstantiate(arg_19_0, function(arg_20_0)
 			arg_18_2()
 		end)
-	end), true, true)
+	end)
 end
 
 function var_0_0.UnLoad(arg_21_0, arg_21_1)

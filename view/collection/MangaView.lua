@@ -17,7 +17,6 @@ function var_0_0.OnInit(arg_2_0)
 end
 
 function var_0_0.OnDestroy(arg_3_0)
-	arg_3_0.resLoader:Clear()
 	arg_3_0:stopUpdateEmpty()
 	arg_3_0:stopUpdateDownloadBtnPanel()
 end
@@ -28,7 +27,6 @@ end
 
 function var_0_0.initData(arg_5_0)
 	arg_5_0.appreciateProxy = getProxy(AppreciateProxy)
-	arg_5_0.resLoader = AutoLoader.New()
 	arg_5_0.isShowNotRead = false
 	arg_5_0.isShowLike = false
 	arg_5_0.isUpOrder = false
@@ -163,10 +161,10 @@ function var_0_0.updateMangaTpl(arg_14_0, arg_14_1, arg_14_2)
 
 	if not IsNil(var_14_16) then
 		if var_14_16.name ~= var_14_14 then
-			arg_14_0.resLoader:LoadSprite(var_14_15, var_14_14, var_14_3, false)
+			arg_14_0._loader:GetImageSprite(var_14_15, var_14_14, var_14_3, false)
 		end
 	else
-		arg_14_0.resLoader:LoadSprite(var_14_15, var_14_14, var_14_3, false)
+		arg_14_0._loader:GetImageSprite(var_14_15, var_14_14, var_14_3, false)
 	end
 end
 
@@ -212,7 +210,7 @@ function var_0_0.initEmpty(arg_16_0, arg_16_1)
 
 	local var_16_14 = var_16_0:Find("Content/Mask/Pic")
 
-	arg_16_0.resLoader:LoadSprite(var_16_11, var_16_10, var_16_14, false)
+	arg_16_0._loader:GetImageSprite(var_16_11, var_16_10, var_16_14, false)
 	setText(var_16_5:Find("Text"), "")
 	onButton(arg_16_0, var_16_7, function()
 		local var_17_0 = arg_16_0.group.state
@@ -303,8 +301,6 @@ function var_0_0.stopUpdateEmpty(arg_22_0, arg_22_1)
 end
 
 function var_0_0.updateMangaList(arg_23_0)
-	arg_23_0.resLoader:Clear()
-
 	function arg_23_0.lScrollRectSC.onReturnItem(arg_24_0, arg_24_1)
 		arg_24_0 = arg_24_0 + 1
 

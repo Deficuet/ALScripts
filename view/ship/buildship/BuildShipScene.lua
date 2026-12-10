@@ -141,7 +141,7 @@ function var_0_0.didEnter(arg_13_0)
 	end
 
 	triggerToggle(arg_13_0.toggles[var_13_3], true)
-	PoolMgr.GetInstance():GetUI("al_bg01", true, function(arg_18_0)
+	arg_13_0._loader:GetPrefab("ui/al_bg01", "", true, function(arg_18_0)
 		arg_18_0:SetActive(true)
 		setParent(arg_18_0, arg_13_0._tf)
 		arg_18_0.transform:SetAsFirstSibling()

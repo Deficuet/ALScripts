@@ -129,7 +129,7 @@ function var_0_0.updateMedalView(arg_14_0, arg_14_1, arg_14_2)
 	setActive(var_14_7, var_14_3)
 
 	if var_14_5 then
-		setImageSprite(var_14_5, GetSpriteFromAtlas("ui/musicfestivalmedalcollectionui_atlas", tostring(arg_14_2)))
+		setImageSprite(var_14_5, LoadSprite("ui/musicfestivalmedalcollectionui_atlas", tostring(arg_14_2)))
 	end
 
 	if var_14_2 then

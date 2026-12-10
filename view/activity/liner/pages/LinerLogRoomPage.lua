@@ -106,7 +106,7 @@ function var_0_0.FlushPage(arg_9_0)
 			local var_9_5 = arg_9_0.groups[arg_9_0.curIdx]:GetRoom(iter_9_1)
 
 			setText(var_9_3, var_9_5:GetName())
-			setImageSprite(var_9_2:Find("icon"), GetSpriteFromAtlas("ui/linermainui_atlas", "area" .. iter_9_1, true))
+			setImageSprite(var_9_2:Find("icon"), LoadSprite("ui/linermainui_atlas", "area" .. iter_9_1, true))
 
 			local var_9_6 = table.contains(arg_9_0.finishRoomIds, iter_9_1)
 

@@ -164,10 +164,16 @@ function var_0_0.UpdatePainting(arg_17_0, arg_17_1)
 
 		local var_17_0 = arg_17_0._tf:Find("label"):GetComponent(typeof(Image))
 
-		var_17_0.sprite = GetSpriteFromAtlas("MetaWorldboss/" .. arg_17_0.groupId, "title" .. arg_17_0:GetResSuffix())
+		var_17_0.sprite = LoadSprite("MetaWorldboss/" .. arg_17_0.groupId, "title" .. arg_17_0:GetResSuffix())
 
 		var_17_0:SetNativeSize()
-		setMetaPaintingPrefabAsync(arg_17_0.painting, arg_17_0.groupId, "lihuisha", function()
+		arg_17_0._loader:GetPaintingPrefab({
+			arg_17_0.painting,
+			arg_17_0.groupId,
+			"lihuisha",
+			nil,
+			"metapainting/"
+		}, true, function()
 			arg_17_0:OnPaintingLoad()
 		end)
 
@@ -362,11 +368,6 @@ function var_0_0.RemoveGetAwardTimer(arg_35_0)
 end
 
 function var_0_0.OnDestroy(arg_36_0)
-	if arg_36_0.groupId then
-		arg_36_0:OnRetPaintingPrefab()
-		retMetaPaintingPrefab(arg_36_0.painting, arg_36_0.groupId)
-	end
-
 	arg_36_0:RemoveGetAwardTimer()
 	arg_36_0:RemoveListeners(arg_36_0.proxy)
 	arg_36_0:RemoveChallengeTimer()
@@ -382,27 +383,23 @@ function var_0_0.OnDestroy(arg_36_0)
 	end
 end
 
-function var_0_0.OnRetPaintingPrefab(arg_37_0)
-	return
-end
-
-function var_0_0.GetResSuffix(arg_38_0)
+function var_0_0.GetResSuffix(arg_37_0)
 	return ""
 end
 
-function var_0_0.OnPaintingLoad(arg_39_0)
+function var_0_0.OnPaintingLoad(arg_38_0)
 	return
 end
 
-function var_0_0.OnUpdateRes(arg_40_0)
+function var_0_0.OnUpdateRes(arg_39_0)
 	return
 end
 
-function var_0_0.OnUpdatePt(arg_41_0)
+function var_0_0.OnUpdatePt(arg_40_0)
 	return
 end
 
-function var_0_0.OnRescue(arg_42_0)
+function var_0_0.OnRescue(arg_41_0)
 	return
 end
 

@@ -220,10 +220,10 @@ function var_0_0.updateTecItem(arg_17_0, arg_17_1)
 	local var_17_18 = pg.fleet_tech_group[arg_17_1].name
 	local var_17_19 = pg.fleet_tech_group[arg_17_1].nation[1]
 
-	setImageSprite(var_17_5, GetSpriteFromAtlas("TecNation", "camptec_nation_bar_" .. var_17_19))
-	setImageSprite(var_17_7, GetSpriteFromAtlas("TecNation", "camptec_nation_text_" .. var_17_19), true)
-	setImageSprite(var_17_13, GetSpriteFromAtlas("TecNation", "camp_tec_english_" .. var_17_19), true)
-	setImageSprite(var_17_15, GetSpriteFromAtlas("TecNation", "camptec_logo_" .. var_17_19))
+	setImageSprite(var_17_5, LoadSprite("TecNation", "camptec_nation_bar_" .. var_17_19))
+	setImageSprite(var_17_7, LoadSprite("TecNation", "camptec_nation_text_" .. var_17_19), true)
+	setImageSprite(var_17_13, LoadSprite("TecNation", "camp_tec_english_" .. var_17_19), true)
+	setImageSprite(var_17_15, LoadSprite("TecNation", "camptec_logo_" .. var_17_19))
 	setText(var_17_3, var_17_18)
 
 	local var_17_20
@@ -330,7 +330,7 @@ function var_0_0.updateDetailPanel(arg_25_0, arg_25_1, arg_25_2, arg_25_3, arg_2
 	local var_25_0 = arg_25_1:Find("TypeItemContainer")
 	local var_25_1 = arg_25_1:Find("BG/Logo")
 
-	setImageSprite(var_25_1, GetSpriteFromAtlas("TecNation", "camptec_logo_" .. arg_25_4))
+	setImageSprite(var_25_1, LoadSprite("TecNation", "camptec_logo_" .. arg_25_4))
 
 	local var_25_2 = arg_25_1:Find("Toggle")
 
@@ -422,7 +422,7 @@ function var_0_0.updateDetailPanel(arg_25_0, arg_25_1, arg_25_2, arg_25_3, arg_2
 				local var_27_1 = arg_27_2:Find("BuffItemContainer")
 				local var_27_2 = var_26_8[arg_27_1 + 1]
 
-				setImageSprite(var_27_0, GetSpriteFromAtlas("ShipType", "buffitem_tec_" .. var_27_2))
+				setImageSprite(var_27_0, LoadSprite("ShipType", "buffitem_tec_" .. var_27_2))
 				arg_25_0:upBuffList(arg_27_2, var_26_7[var_27_2])
 			end
 		end)

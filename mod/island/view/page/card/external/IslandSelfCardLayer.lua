@@ -193,7 +193,7 @@ function var_0_0.UpdataAchvItem(arg_25_0, arg_25_1, arg_25_2)
 	if var_25_0 then
 		local var_25_1 = pg.island_achievement[var_25_0]
 
-		LoadImageSpriteAtlasAsync("islandachievement", "achv_stage_" .. var_25_1.stage, arg_25_2:Find("content/Image"), true)
+		LoadImageSpriteAsync("islandachievement", "achv_stage_" .. var_25_1.stage, arg_25_2:Find("content/Image"), true)
 		setText(arg_25_2:Find("content/Text"), var_25_1.name)
 	end
 end
@@ -212,7 +212,7 @@ function var_0_0.UpdataPhoto(arg_27_0)
 	if arg_27_0.photoId then
 		local var_27_0 = pg.island_card_diy[arg_27_0.photoId].resource
 
-		LoadImageSpriteAsync(var_27_0, arg_27_0.photoTF, true)
+		LoadImageSpriteAsync(var_27_0, "", arg_27_0.photoTF, true)
 	end
 end
 
@@ -247,7 +247,7 @@ end
 function var_0_0.UpdateNoramlLabel(arg_31_0, arg_31_1, arg_31_2)
 	local var_31_0 = pg.island_card_label[arg_31_2.id]
 
-	LoadImageSpriteAtlasAsync("ui/islandcardui_atlas", "label_bg_" .. var_31_0.color, arg_31_1, true)
+	LoadImageSpriteAsync("ui/islandcardui_atlas", "label_bg_" .. var_31_0.color, arg_31_1, true)
 
 	local var_31_1 = var_0_0.COLORS[var_31_0.color]
 
@@ -259,7 +259,7 @@ function var_0_0.UpdateNoramlLabel(arg_31_0, arg_31_1, arg_31_2)
 end
 
 function var_0_0.UpdateGrayLabel(arg_32_0, arg_32_1)
-	LoadImageSpriteAtlasAsync("ui/islandcardui_atlas", "bg_label_gray", arg_32_1, true)
+	LoadImageSpriteAsync("ui/islandcardui_atlas", "bg_label_gray", arg_32_1, true)
 
 	local var_32_0 = #arg_32_0.labels == 0
 

@@ -32,6 +32,7 @@ function var_0_0.init(arg_6_0)
 	arg_6_0.closeBtn = arg_6_0._tf:Find("frame/notification_panel/frame/top/close_btn")
 	arg_6_0.otherPopTpl = arg_6_0:getTpl("frame/list/popo_other", arg_6_0.chatPanel)
 	arg_6_0.selfPopTpl = arg_6_0:getTpl("frame/list/popo_self", arg_6_0.chatPanel)
+	arg_6_0.chatsBubbles = {}
 
 	arg_6_0:BlurPanel(arg_6_0.frame)
 end
@@ -101,9 +102,9 @@ function var_0_0.createFriendItem(arg_15_0, arg_15_1)
 		})
 
 		assert(var_16_0, "shipCfg is nil >> id ==" .. arg_16_1.icon)
-		LoadSpriteAsync("qicon/" .. var_16_1:getPainting(), function(arg_17_0)
+		LoadSpriteAsync("qicon/" .. var_16_1:getPainting(), "", function(arg_17_0)
 			if not arg_17_0 then
-				var_15_0.iconTF.sprite = GetSpriteFromAtlas("heroicon/unknown", "")
+				var_15_0.iconTF.sprite = LoadSprite("heroicon/unknown", "")
 			else
 				var_15_0.iconTF.sprite = arg_17_0
 			end
@@ -111,16 +112,12 @@ function var_0_0.createFriendItem(arg_15_0, arg_15_1)
 
 		local var_16_2 = AttireFrame.attireFrameRes(arg_16_1, arg_16_1.id == getProxy(PlayerProxy):getRawData().id, AttireConst.TYPE_ICON_FRAME, arg_16_1.propose)
 
-		PoolMgr.GetInstance():GetPrefab("IconFrame/" .. var_16_2, var_16_2, true, function(arg_18_0)
-			if arg_16_0.circle then
-				arg_18_0.name = var_16_2
-				findTF(arg_18_0.transform, "icon"):GetComponent(typeof(Image)).raycastTarget = false
+		arg_16_0:GetLoader():RegisterInst(arg_16_0.circle, arg_16_0:GetLoader():GetPrefab("IconFrame/" .. var_16_2, "", true, function(arg_18_0)
+			arg_18_0.name = var_16_2
+			findTF(arg_18_0.transform, "icon"):GetComponent(typeof(Image)).raycastTarget = false
 
-				setParent(arg_18_0, arg_16_0.circle, false)
-			else
-				PoolMgr.GetInstance():ReturnPrefab("IconFrame/" .. var_16_2, var_16_2, arg_18_0)
-			end
-		end)
+			setParent(arg_18_0, arg_16_0.circle, false)
+		end))
 
 		if var_15_1.id == arg_16_1.id and var_15_0.toggle.isOn == false then
 			triggerToggle(var_15_0.tf, true)
@@ -133,11 +130,7 @@ function var_0_0.createFriendItem(arg_15_0, arg_15_1)
 	end
 
 	function var_15_0.clear(arg_19_0)
-		if arg_19_0.circle.childCount > 0 then
-			local var_19_0 = arg_19_0.circle:GetChild(0).gameObject
-
-			PoolMgr.GetInstance():ReturnPrefab("IconFrame/" .. var_19_0.name, var_19_0.name, var_19_0)
-		end
+		arg_19_0:GetLoader():RemoveInst(arg_19_0.circle)
 	end
 
 	function var_15_0.dispose(arg_20_0)
@@ -219,12 +212,18 @@ end
 function var_0_0.openChatPanel(arg_27_0, arg_27_1)
 	arg_27_0.friendVO = arg_27_1
 
+	for iter_27_0, iter_27_1 in ipairs(arg_27_0.chatsBubbles) do
+		iter_27_1:dispose()
+	end
+
+	arg_27_0.chatsBubbles = {}
+
 	removeAllChildren(arg_27_0.chatsContainer)
 
 	local var_27_0 = arg_27_0.cacheMsgsVOs[arg_27_1.id]
 
-	for iter_27_0, iter_27_1 in pairs(var_27_0 or {}) do
-		arg_27_0:appendMsg(iter_27_1)
+	for iter_27_2, iter_27_3 in pairs(var_27_0 or {}) do
+		arg_27_0:appendMsg(iter_27_3)
 	end
 
 	setText(arg_27_0.chatPanelTitle, arg_27_0.friendVO.name)
@@ -278,8 +277,10 @@ function var_0_0.appendMsg(arg_31_0, arg_31_1)
 	end
 
 	local var_31_2 = cloneTplTo(var_31_0, arg_31_0.chatsContainer)
+	local var_31_3 = ChatRoomBubble.New(var_31_2)
 
-	ChatRoomBubble.New(var_31_2):update(arg_31_1)
+	var_31_3:update(arg_31_1)
+	table.insert(arg_31_0.chatsBubbles, var_31_3)
 	scrollToBottom(arg_31_0.chatsRect)
 end
 
@@ -289,23 +290,20 @@ end
 
 function var_0_0.willExit(arg_33_0)
 	arg_33_0:UnOverlayPanel(arg_33_0.frame, arg_33_0._tf)
-	eachChild(arg_33_0.chatsContainer, function(arg_34_0)
-		local var_34_0 = arg_34_0:Find("face")
 
-		if var_34_0.childCount > 0 then
-			local var_34_1 = var_34_0:GetChild(0).gameObject
-
-			PoolMgr.GetInstance():ReturnPrefab("emoji/" .. var_34_1.name, var_34_1.name, var_34_1)
-		end
-	end)
-
-	for iter_33_0, iter_33_1 in pairs(arg_33_0.friendItems) do
+	for iter_33_0, iter_33_1 in ipairs(arg_33_0.chatsBubbles) do
 		iter_33_1:dispose()
+	end
+
+	arg_33_0.chatsBubbles = nil
+
+	for iter_33_2, iter_33_3 in pairs(arg_33_0.friendItems) do
+		iter_33_3:dispose()
 	end
 end
 
-function var_0_0.insertEmojiToInputText(arg_35_0, arg_35_1)
-	setInputText(arg_35_0.inputTF, getInputText(arg_35_0.inputTF) .. string.gsub(ChatConst.EmojiIconCode, "code", arg_35_1))
+function var_0_0.insertEmojiToInputText(arg_34_0, arg_34_1)
+	setInputText(arg_34_0.inputTF, getInputText(arg_34_0.inputTF) .. string.gsub(ChatConst.EmojiIconCode, "code", arg_34_1))
 end
 
 return var_0_0

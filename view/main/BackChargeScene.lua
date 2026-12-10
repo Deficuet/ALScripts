@@ -217,9 +217,9 @@ function var_0_0.showItemDetail(arg_19_0, arg_19_1)
 		end
 	end
 
-	arg_19_0.detailIconTF.sprite = GetSpriteFromAtlas("chargeicon/1", "")
+	arg_19_0.detailIconTF.sprite = LoadSprite("chargeicon/1", "")
 
-	LoadSpriteAsync(var_19_0, function(arg_20_0)
+	LoadSpriteAsync(var_19_0, "", function(arg_20_0)
 		if arg_20_0 then
 			arg_19_0.detailIconTF.sprite = arg_20_0
 		end

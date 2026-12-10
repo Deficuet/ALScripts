@@ -89,16 +89,21 @@ function var_0_0.didEnter(arg_9_0)
 
 	arg_9_0.shipVO = getProxy(BayProxy):GetShipPhantom(var_9_6)
 
-	setPaintingPrefabAsync(arg_9_0.uiPaintingTf, arg_9_0.shipVO:getPainting(), "biandui", nil, {
-		skinID = arg_9_0.shipVO:getSkinId(),
-		rotateZ = arg_9_0.paintingDefaultAngle.z
-	})
+	arg_9_0._loader:GetPaintingPrefab({
+		arg_9_0.uiPaintingTf,
+		arg_9_0.shipVO:getPainting(),
+		"biandui",
+		[6] = {
+			skinID = arg_9_0.shipVO:getSkinId(),
+			rotateZ = arg_9_0.paintingDefaultAngle.z
+		}
+	}, true, nil)
 	GetImageSpriteFromAtlasAsync("SquareIcon/" .. arg_9_0.shipVO:getPainting(), "", arg_9_0.uiIcon)
 	pg.GameTrackerMgr.GetInstance():Record(GameTrackerBuilder.BuildNameCard(0, var_9_1.id))
 end
 
 function var_0_0.willExit(arg_10_0)
-	retPaintingPrefab(arg_10_0.uiPaintingTf, arg_10_0.shipVO:getPainting())
+	arg_10_0._loader:RemoveInst(arg_10_0.uiPaintingTf)
 	arg_10_0:UnOverlayPanel(arg_10_0._tf)
 end
 

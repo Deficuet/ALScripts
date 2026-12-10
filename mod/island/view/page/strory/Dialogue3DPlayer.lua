@@ -278,7 +278,7 @@ function var_0_0.ShowOptions(arg_24_0, arg_24_1, arg_24_2)
 
 			local var_25_1
 
-			var_25_1.sprite, var_25_1 = GetSpriteFromAtlas("ui/story_atlas", var_25_0.icon), arg_25_2.transform:Find("main/icon"):GetComponent(typeof(Image))
+			var_25_1.sprite, var_25_1 = LoadSprite("ui/story_atlas", var_25_0.icon), arg_25_2.transform:Find("main/icon"):GetComponent(typeof(Image))
 
 			var_25_1:SetNativeSize()
 			onButton(arg_24_0, arg_25_2, function()
@@ -422,7 +422,7 @@ end
 function var_0_0.LoadShakeSrc(arg_48_0, arg_48_1, arg_48_2)
 	local var_48_0 = arg_48_1:GetCameraShakeSrc()
 
-	PoolMgr.GetInstance():GetUI(var_48_0, true, function(arg_49_0)
+	LoadAnyAsync("ui/" .. var_48_0, "", typeof(GameObject), function(arg_49_0)
 		arg_48_0.shakeCameraSrc = arg_49_0
 
 		arg_48_2()

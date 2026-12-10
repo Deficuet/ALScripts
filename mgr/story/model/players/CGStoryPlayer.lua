@@ -35,7 +35,7 @@ function var_0_0.LoadCGUI(arg_7_0, arg_7_1)
 		return
 	end
 
-	LoadAndInstantiateAsync("ui", "StoryCGPlayerUI", function(arg_8_0)
+	arg_7_0:GetLoader():RegisterInst(arg_7_0._tf, arg_7_0:GetLoader():GetPrefab("ui/" .. "StoryCGPlayerUI", "", true, function(arg_8_0)
 		arg_7_0.cgUI = arg_8_0
 		arg_7_0.cgTF = arg_8_0.transform
 
@@ -44,7 +44,7 @@ function var_0_0.LoadCGUI(arg_7_0, arg_7_1)
 		arg_7_0.cgPlayer = ReFluxCGPlayer.New(arg_8_0)
 
 		arg_7_1()
-	end, true, true)
+	end))
 end
 
 function var_0_0.PlayCGAnimation(arg_9_0, arg_9_1, arg_9_2)
@@ -57,25 +57,25 @@ function var_0_0.RegisetEvent(arg_10_0, arg_10_1, arg_10_2)
 end
 
 function var_0_0.ClearCGUI(arg_11_0)
-	if arg_11_0.cgUI == nil then
-		return
-	end
-
-	if arg_11_0.cgUI and not IsNil(arg_11_0.cgUI) then
-		Object.Destroy(arg_11_0.cgUI)
-	end
-
 	if arg_11_0.cgPlayer then
 		arg_11_0.cgPlayer:Dispose()
 
 		arg_11_0.cgPlayer = nil
+
+		gcAll()
 	end
 
-	arg_11_0.cgUI = nil
-	arg_11_0.cgTF = nil
-	arg_11_0.mainImg.color = arg_11_0.color
+	if arg_11_0.cgUI then
+		arg_11_0.cgUI = nil
+		arg_11_0.cgTF = nil
+	end
 
-	gcAll()
+	if arg_11_0.color then
+		arg_11_0.mainImg.color = arg_11_0.color
+		arg_11_0.color = nil
+	end
+
+	arg_11_0:GetLoader():RemoveInst(arg_11_0._tf)
 end
 
 function var_0_0.OnClear(arg_12_0)

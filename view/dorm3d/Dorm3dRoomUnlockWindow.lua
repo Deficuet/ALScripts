@@ -119,7 +119,7 @@ function var_0_0.InitBanner(arg_10_0)
 	for iter_10_0 = 1, #arg_10_0.bannerConfig do
 		local var_10_0 = arg_10_0.scrollSnap:AddChild()
 
-		LoadImageSpriteAsync("dorm3dbanner/" .. arg_10_0.bannerConfig[iter_10_0], var_10_0)
+		LoadImageSpriteAsync("dorm3dbanner/" .. arg_10_0.bannerConfig[iter_10_0], "", var_10_0)
 	end
 
 	arg_10_0.scrollSnap:SetUp()
@@ -131,7 +131,7 @@ function var_0_0.InitUIList(arg_11_0)
 			local var_12_0 = arg_12_1 + 1
 			local var_12_1 = arg_11_0.markConfig[var_12_0]
 
-			LoadImageSpriteAtlasAsync("ui/shoptip_atlas", "icon_" .. var_12_1, arg_12_2:Find("icon/icon"), true)
+			LoadImageSpriteAsync("ui/shoptip_atlas", "icon_" .. var_12_1, arg_12_2:Find("icon/icon"), true)
 			setText(arg_12_2:Find("bubble/Text"), i18n("dorm3d_shop_tag" .. var_12_1))
 			setActive(arg_12_2:Find("bubble"), false)
 			onToggle(arg_11_0, arg_12_2, function(arg_13_0)

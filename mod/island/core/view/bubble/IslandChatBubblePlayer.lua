@@ -118,7 +118,9 @@ end
 function var_0_0.UpdateChatTypeEmoji(arg_12_0, arg_12_1, arg_12_2)
 	local var_12_0 = pg.emoji_template[arg_12_1]
 
-	PoolMgr.GetInstance():GetPrefab("emoji/" .. var_12_0.pic, var_12_0.pic, true, function(arg_13_0)
+	assert(not arg_12_0.emojiRequest)
+
+	arg_12_0.emojiRequest = arg_12_0:GetLoader():GetPrefab("emoji/" .. var_12_0.pic, var_12_0.pic, true, function(arg_13_0)
 		local var_13_0 = arg_13_0:GetComponent("Animator")
 
 		if var_13_0 then
@@ -158,16 +160,14 @@ function var_0_0.ClearExpressionEmoji(arg_14_0)
 end
 
 function var_0_0.UpdateExpressionTypeEmoji(arg_15_0, arg_15_1, arg_15_2)
-	ResourceMgr.Inst:getAssetAsync("Island/emoji/" .. arg_15_1, "", UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_16_0)
-		local var_16_0 = Object.Instantiate(arg_16_0)
+	LoadAnyAsync("Island/emoji/" .. arg_15_1, "", nil, function(arg_16_0)
+		setParent(arg_16_0, arg_15_0.expressionContainer, false)
+		setAnchoredPosition3D(arg_16_0, Vector3(0, 9, 0))
 
-		setParent(var_16_0, arg_15_0.expressionContainer, false)
-		setAnchoredPosition3D(var_16_0, Vector3(0, 9, 0))
-
-		arg_15_0.expressionTr = var_16_0
+		arg_15_0.expressionTr = arg_16_0
 
 		arg_15_2()
-	end), true, true)
+	end)
 end
 
 function var_0_0.ClearEmoji(arg_17_0)
@@ -180,12 +180,16 @@ function var_0_0.ClearEmoji(arg_17_0)
 		if var_17_0 then
 			Object.Destroy(var_17_0)
 		end
-
-		PoolMgr.GetInstance():ReturnPrefab("emoji/" .. arg_17_0.template.pic, arg_17_0.template.pic, arg_17_0.emojiGo)
 	end
 
 	arg_17_0.emojiGo = nil
 	arg_17_0.template = nil
+
+	if arg_17_0.emojiRequest then
+		arg_17_0:GetLoader():CancelRequest(arg_17_0.emojiRequest)
+
+		arg_17_0.emojiRequest = nil
+	end
 end
 
 function var_0_0.WaitForNextOne(arg_18_0, arg_18_1, arg_18_2)

@@ -1073,19 +1073,23 @@ function var_0_0.preload(arg_125_0, arg_125_1)
 
 	var_0_17 = {}
 
-	AssetBundleHelper.LoadManyAssets("ui/blackwhitegrid_atlas", var_125_0, nil, true, function(arg_126_0)
-		for iter_126_0 = 0, 4 do
-			var_0_17[iter_126_0] = {}
+	local var_125_1 = 0
 
-			for iter_126_1 = 0, 2 do
-				var_0_17[iter_126_0][iter_126_1] = arg_126_0[iter_126_0 .. "_" .. iter_126_1]
-			end
+	for iter_125_2 = 0, 4 do
+		var_0_17[iter_125_2] = {}
+
+		for iter_125_3 = 0, 2 do
+			var_125_1 = var_125_1 + 1
+
+			LoadAnyAsync("ui/blackwhitegrid_atlas", var_125_0[var_125_1], nil, function(arg_126_0)
+				var_0_17[iter_125_2][iter_125_3] = arg_126_0
+			end)
 		end
-	end, true)
+	end
 
 	arg_125_0.bgSprite = nil
 
-	LoadSpriteAsync("clutter/blackwhite_bg", function(arg_127_0)
+	LoadSpriteAsync("clutter/blackwhite_bg", "", function(arg_127_0)
 		arg_125_0.bgSprite = arg_127_0
 
 		arg_125_1()

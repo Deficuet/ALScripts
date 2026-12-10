@@ -181,7 +181,7 @@ function var_0_0.updateItem(arg_15_0, arg_15_1, arg_15_2)
 	if var_15_2 then
 		local var_15_3 = arg_15_0.polaroidData[var_15_0[1]]
 
-		LoadImageSpriteAsync("educatepolaroid/" .. var_15_1.pic, arg_15_2:Find("unlock/mask/Image"))
+		LoadImageSpriteAsync("educatepolaroid/" .. var_15_1.pic, "", arg_15_2:Find("unlock/mask/Image"))
 		setText(arg_15_2:Find("unlock/name"), var_15_1.title)
 		onButton(arg_15_0, arg_15_2, function()
 			arg_15_0:showPerformWindow(var_15_0)
@@ -210,7 +210,7 @@ end
 function var_0_0.updatePerform(arg_22_0, arg_22_1, arg_22_2)
 	local var_22_0 = arg_22_0.config[arg_22_1]
 
-	LoadImageSpriteAsync("educatepolaroid/" .. var_22_0.pic, arg_22_0.performTF:Find("bg/icon/Image"))
+	LoadImageSpriteAsync("educatepolaroid/" .. var_22_0.pic, "", arg_22_0.performTF:Find("bg/icon/Image"))
 	setActive(arg_22_0.performTF:Find("bg/icon/lock"), not arg_22_2)
 	setText(arg_22_0.performTF:Find("bg/Text"), arg_22_2 and var_22_0.title or "")
 	setActive(arg_22_0.performTF:Find("bg/lock"), not arg_22_2)

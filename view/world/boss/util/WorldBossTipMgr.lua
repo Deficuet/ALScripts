@@ -14,7 +14,7 @@ function var_0_0.Init(arg_1_0, arg_1_1)
 	arg_1_0.isInit = true
 	arg_1_0.list = {}
 
-	PoolMgr.GetInstance():GetUI("WorldBossTipUI", true, function(arg_2_0)
+	LoadAnyAsync("ui/WorldBossTipUI", "", typeof(GameObject), function(arg_2_0)
 		arg_1_0._go = arg_2_0
 		arg_1_0._tf = tf(arg_2_0)
 

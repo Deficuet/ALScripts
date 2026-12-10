@@ -125,8 +125,8 @@ function var_0_0.init(arg_6_0)
 
 			if var_8_1 then
 				local var_8_2 = arg_8_2:Find("red")
-				local var_8_3 = GetSpriteFromAtlas("activityuitable/" .. var_8_1 .. "_text", "") or GetSpriteFromAtlas("activityuitable/activity_text", "")
-				local var_8_4 = GetSpriteFromAtlas("activityuitable/" .. var_8_1 .. "_text_selected", "") or GetSpriteFromAtlas("activityuitable/activity_text_selected", "")
+				local var_8_3 = LoadSprite("activityuitable/" .. var_8_1 .. "_text", "") or LoadSprite("activityuitable/activity_text", "")
+				local var_8_4 = LoadSprite("activityuitable/" .. var_8_1 .. "_text_selected", "") or LoadSprite("activityuitable/activity_text_selected", "")
 
 				setImageSprite(arg_8_2:Find("off/text"), var_8_3, true)
 				setImageSprite(arg_8_2:Find("on/text"), var_8_4, true)
@@ -412,7 +412,7 @@ function var_0_0.updateEntrances(arg_36_0)
 			end
 
 			setActive(arg_37_2:Find("tip"), var_37_2)
-			LoadImageSpriteAsync("activitybanner/" .. var_37_1, arg_37_2)
+			LoadImageSpriteAsync("activitybanner/" .. var_37_1, "", arg_37_2)
 		end
 	end)
 	arg_36_0.entranceList:align(var_36_1)
@@ -512,7 +512,7 @@ function var_0_0.getBonusWindow(arg_49_0, arg_49_1, arg_49_2)
 	local var_49_0 = arg_49_0._tf:Find(arg_49_1)
 
 	if not var_49_0 then
-		PoolMgr.GetInstance():GetUI("ActivitybonusWindow", true, function(arg_50_0)
+		arg_49_0._loader:GetPrefab("ui/ActivitybonusWindow", "", true, function(arg_50_0)
 			SetParent(arg_50_0, arg_49_0._tf, false)
 
 			arg_50_0.name = arg_49_1

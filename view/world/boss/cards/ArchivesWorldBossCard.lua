@@ -54,7 +54,7 @@ function var_0_0.Flush(arg_3_0)
 	local var_3_7 = var_3_0.metaPtData.level + 1 > var_3_0.unlockPTLevel
 	local var_3_8 = var_3_0.id
 
-	arg_3_0.icon.sprite = GetSpriteFromAtlas("MetaWorldboss/" .. var_3_8, "archives")
+	arg_3_0.icon.sprite = LoadSprite("MetaWorldboss/" .. var_3_8, "archives")
 	arg_3_0.sLabel.localPosition = Vector3(arg_3_0.sLabel.localPosition.x, arg_3_0.sLabelLpos.y, 0)
 
 	if var_3_4 then

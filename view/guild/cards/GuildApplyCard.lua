@@ -35,11 +35,11 @@ function var_0_0.Update(arg_2_0, arg_2_1)
 		var_2_0 = "red"
 	end
 
-	arg_2_0.bg.sprite = GetSpriteFromAtlas("ui/JoinGuildUI_atlas", "bar_" .. var_2_0)
-	arg_2_0.applyBg.sprite = GetSpriteFromAtlas("ui/JoinGuildUI_atlas", "apply_" .. var_2_0)
-	arg_2_0.iconTF.sprite = GetSpriteFromAtlas("ui/JoinGuildUI_atlas", "icon_" .. var_2_0)
-	arg_2_0.nameBG.sprite = GetSpriteFromAtlas("ui/JoinGuildUI_atlas", "name_" .. var_2_0)
-	arg_2_0.print.sprite = GetSpriteFromAtlas("ui/JoinGuildUI_atlas", "bar_bg_" .. var_2_0)
+	arg_2_0.bg.sprite = LoadSprite("ui/JoinGuildUI_atlas", "bar_" .. var_2_0)
+	arg_2_0.applyBg.sprite = LoadSprite("ui/JoinGuildUI_atlas", "apply_" .. var_2_0)
+	arg_2_0.iconTF.sprite = LoadSprite("ui/JoinGuildUI_atlas", "icon_" .. var_2_0)
+	arg_2_0.nameBG.sprite = LoadSprite("ui/JoinGuildUI_atlas", "name_" .. var_2_0)
+	arg_2_0.print.sprite = LoadSprite("ui/JoinGuildUI_atlas", "bar_bg_" .. var_2_0)
 
 	local var_2_2 = var_2_0 == "red" and arg_2_0.colorRed or arg_2_0.colorBlue
 

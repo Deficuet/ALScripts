@@ -48,8 +48,6 @@ function var_0_0.OnInit(arg_1_0)
 			setActive(var_6_0, arg_6_1 == arg_1_0.curShowDay)
 		end
 	end)
-
-	arg_1_0.loader = AutoLoader.New()
 end
 
 function var_0_0.OnDataSetting(arg_7_0)
@@ -71,16 +69,14 @@ function var_0_0.OnUpdateFlush(arg_9_0)
 end
 
 function var_0_0.OnDestroy(arg_10_0)
-	arg_10_0.loader:Clear()
+	return
 end
 
 function var_0_0.updateAwardInfo(arg_11_0, arg_11_1)
 	arg_11_1 = math.max(arg_11_1, 1)
 
-	arg_11_0.loader:GetOffSpriteRequest(arg_11_0.dayProgressImg)
-	arg_11_0.loader:GetOffSpriteRequest(arg_11_0.awardImg)
-	arg_11_0.loader:GetSprite("ui/activityuipage/animelogin_atlas", "tianshu_" .. arg_11_1, arg_11_0.dayProgressImg, true)
-	arg_11_0.loader:GetSprite("ui/activityuipage/animemidtermloginpage_atlas", "icon_" .. arg_11_1, arg_11_0.awardImg, true)
+	arg_11_0._loader:GetImageSprite("ui/activityuipage/animelogin_atlas", "tianshu_" .. arg_11_1, arg_11_0.dayProgressImg, true)
+	arg_11_0._loader:GetImageSprite("ui/activityuipage/animemidtermloginpage_atlas", "icon_" .. arg_11_1, arg_11_0.awardImg, true)
 	setActive(arg_11_0.maskImg, arg_11_1 <= arg_11_0.nday)
 	setActive(arg_11_0.arrowLeft, arg_11_1 ~= 1)
 	setActive(arg_11_0.arrowRight, arg_11_1 ~= arg_11_0.allDaycount)

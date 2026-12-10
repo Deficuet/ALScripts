@@ -37,7 +37,7 @@ var_0_0.OPTION_LIST = {
 }
 
 function var_0_0.Init(arg_1_0, arg_1_1)
-	LoadAndInstantiateAsync("ui", "RepairNewUI", function(arg_2_0)
+	LoadAnyAsync("ui/RepairNewUI", "", typeof(GameObject), function(arg_2_0)
 		arg_1_0:InitUI(arg_2_0)
 		arg_1_1()
 	end, true, true)

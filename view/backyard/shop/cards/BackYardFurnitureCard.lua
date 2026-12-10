@@ -41,7 +41,7 @@ function var_0_0.Update(arg_2_0, arg_2_1)
 	arg_2_0.desc.text = HXSet.hxLan(arg_2_1:getConfig("describe"))
 	arg_2_0.comfortable.text = "+" .. arg_2_1:getConfig("comfortable")
 
-	GetSpriteFromAtlasAsync("furnitureicon/" .. arg_2_1:getConfig("icon"), "", function(arg_3_0)
+	LoadSpriteAsync("furnitureicon/" .. arg_2_1:getConfig("icon"), "", function(arg_3_0)
 		if IsNil(arg_2_0.icon) then
 			return
 		end

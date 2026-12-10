@@ -840,7 +840,7 @@ function var_0_0.GetRecommendShip(arg_65_0, arg_65_1, arg_65_2, arg_65_3)
 		return var_65_1[arg_66_0] < var_65_1[arg_66_1]
 	end)
 
-	if getProxy(SettingsProxy):GetRecommendLowEnerySkipEnable() then
+	if SettingsConst.GetConfigSettingsActivate(SettingsConst.FilterLowEnegyShipInFleet) then
 		var_65_0 = underscore.filter(var_65_0, function(arg_67_0)
 			return not arg_67_0:isLowEnergy()
 		end)

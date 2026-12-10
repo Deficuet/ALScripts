@@ -12,7 +12,8 @@ function var_0_0.LoadBG(arg_1_0, arg_1_1)
 			return
 		end
 
-		Object.Instantiate(arg_2_0, arg_1_0.bgTr).transform:SetAsFirstSibling()
+		setParent(arg_2_0, arg_1_0.bgTr)
+		arg_2_0.transform:SetAsFirstSibling()
 
 		if arg_1_1 then
 			arg_1_1()
@@ -81,9 +82,8 @@ function var_0_0.LoadPainitingContainer(arg_13_0, arg_13_1)
 			return
 		end
 
-		local var_14_0 = Object.Instantiate(arg_14_0, arg_13_0.bgTr)
-
-		arg_13_0:UpdatePainting(var_14_0, arg_13_1)
+		setParent(arg_14_0, arg_13_0.bgTr)
+		arg_13_0:UpdatePainting(arg_14_0, arg_13_1)
 	end)
 end
 
@@ -92,7 +92,11 @@ function var_0_0.UpdatePainting(arg_15_0, arg_15_1, arg_15_2)
 	local var_15_1 = arg_15_0:GetFlagShip()
 	local var_15_2 = var_15_1:getPainting()
 
-	setPaintingPrefabAsync(var_15_0, var_15_2, "biandui", function()
+	arg_15_0._loader:GetPaintingPrefab({
+		var_15_0,
+		var_15_2,
+		"biandui"
+	}, true, function()
 		ShipExpressionHelper.SetExpression(findTF(var_15_0, "fitter"):GetChild(0), var_15_2, ShipWordHelper.WORD_TYPE_MVP)
 		arg_15_2()
 	end)
@@ -132,16 +136,6 @@ function var_0_0.GetFlagShip(arg_18_0)
 		configId = 205021,
 		skin_id = 205020
 	})
-end
-
-function var_0_0.OnDestroy(arg_19_0)
-	if arg_19_0.paintingTr then
-		local var_19_0 = arg_19_0:GetFlagShip()
-
-		retPaintingPrefab(arg_19_0.paintingTr, var_19_0:getPainting())
-	end
-
-	var_0_0.super.OnDestroy(arg_19_0)
 end
 
 return var_0_0

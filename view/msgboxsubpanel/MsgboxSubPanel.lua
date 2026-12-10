@@ -7,18 +7,11 @@ function var_0_0.Load(arg_1_0)
 
 	arg_1_0._state = var_0_0.STATES.LOADING
 
+	arg_1_0:setAutoLoaderRegister(true)
 	pg.UIMgr.GetInstance():LoadingOn()
-
-	local var_1_0 = PoolMgr.GetInstance()
-
-	var_1_0:GetUI(arg_1_0:getUIName(), false, function(arg_2_0)
-		if arg_1_0._state == var_0_0.STATES.DESTROY then
-			pg.UIMgr.GetInstance():LoadingOff()
-			var_1_0:ReturnUI(arg_1_0:getUIName(), arg_2_0)
-		else
-			arg_1_0:Loaded(arg_2_0)
-			arg_1_0:Init()
-		end
+	arg_1_0._loader:GetPrefab("ui/" .. arg_1_0:getUIName(), "", false, function(arg_2_0)
+		arg_1_0:Loaded(arg_2_0)
+		arg_1_0:Init()
 	end)
 end
 

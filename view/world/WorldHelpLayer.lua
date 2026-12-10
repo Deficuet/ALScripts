@@ -131,7 +131,7 @@ function var_0_0.setCurPage(arg_20_0, arg_20_1)
 	local var_20_0 = arg_20_0.rtScroll:Find("Card")
 
 	setImageAlpha(var_20_0:Find("Image"), 0)
-	GetSpriteFromAtlasAsync(arg_20_0.pageList[arg_20_1].path, "", function(arg_21_0)
+	LoadSpriteAsync(arg_20_0.pageList[arg_20_1].path, "", function(arg_21_0)
 		if arg_20_0.curPageIndex == arg_20_1 then
 			setImageSprite(var_20_0:Find("Image"), arg_21_0)
 			setImageAlpha(var_20_0:Find("Image"), 1)

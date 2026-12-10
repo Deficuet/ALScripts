@@ -44,8 +44,6 @@ function var_0_0.init(arg_1_0)
 	setActive(arg_1_0.map_huiyichengbao, PLATFORM_CODE == PLATFORM_CH)
 	setActive(arg_1_0.upper_huiyichengbao, PLATFORM_CODE == PLATFORM_CH)
 	arg_1_0:RegisterDataResponse()
-
-	arg_1_0.loader = AutoLoader.New()
 end
 
 function var_0_0.RegisterDataResponse(arg_2_0)
@@ -69,7 +67,7 @@ function var_0_0.RegisterDataResponse(arg_2_0)
 				return
 			end
 
-			arg_3_0.loader:GetSpriteQuiet("ui/AmusementParkUI_atlas", "entrance_" .. iter_2_1 .. arg_3_1, arg_3_0["map_" .. iter_2_1])
+			arg_3_0._loader:GetImageSprite("ui/AmusementParkUI_atlas", "entrance_" .. iter_2_1 .. arg_3_1, arg_3_0["map_" .. iter_2_1])
 
 			local var_3_0 = arg_3_0["upper_" .. iter_2_1]
 
@@ -184,7 +182,7 @@ function var_0_0.didEnter(arg_7_0)
 
 	arg_7_0:InitStudents(var_7_0 and var_7_0.id, 2, 3)
 	arg_7_0:UpdateView()
-	arg_7_0.loader:LoadPrefab("ui/houshan_caidai", "", function(arg_18_0)
+	arg_7_0._loader:GetPrefab("ui/houshan_caidai", "", true, function(arg_18_0)
 		setParent(arg_18_0, arg_7_0._map)
 	end)
 end

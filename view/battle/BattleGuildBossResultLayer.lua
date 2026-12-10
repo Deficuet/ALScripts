@@ -30,7 +30,7 @@ function var_0_0.setGradeLabel(arg_5_0)
 
 	local var_5_2 = "battlescore/grade_label_clear"
 
-	LoadImageSpriteAsync(var_5_2, var_5_1, false)
+	LoadImageSpriteAsync(var_5_2, "", var_5_1, false)
 end
 
 function var_0_0.rankAnimaFinish(arg_6_0)
@@ -195,7 +195,7 @@ function var_0_0.displayShips(arg_13_0)
 			var_13_24:GetComponent(typeof(Image)).sprite = LoadSprite("herohrzicon/" .. iter_13_5:getPainting())
 
 			local var_13_26 = var_13_2[iter_13_5.id].output / var_13_4
-			local var_13_27 = GetSpriteFromAtlas("shiptype", shipType2print(iter_13_5:getShipType()))
+			local var_13_27 = LoadSprite("shiptype", shipType2print(iter_13_5:getShipType()))
 
 			setImageSprite(var_13_25, var_13_27, true)
 			arg_13_0:setAtkAnima(var_13_17, var_13_14, var_13_26, var_13_4, var_13_3 and iter_13_5.id == var_13_3.id, var_13_2[iter_13_5.id].output, var_13_2[iter_13_5.id].kill_count)

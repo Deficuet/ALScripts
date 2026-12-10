@@ -50,7 +50,7 @@ function var_0_0.didEnter(arg_8_0)
 		if arg_9_0 == UIItemList.EventInit then
 			local var_9_0 = pg.child_attr[arg_8_0.attrList[arg_9_1 + 1]]
 
-			LoadImageSpriteAsync("educateprops/" .. var_9_0.icon, arg_9_2:Find("icon"), true)
+			LoadImageSpriteAsync("educateprops/" .. var_9_0.icon, "", arg_9_2:Find("icon"), true)
 			setText(arg_9_2:Find("name"), var_9_0.name)
 			onButton(arg_8_0, arg_9_2, function()
 				if arg_8_0.selectedIndex == arg_9_1 + 1 then

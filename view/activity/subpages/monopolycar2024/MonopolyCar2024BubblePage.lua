@@ -29,7 +29,7 @@ function var_0_0.Show(arg_5_0, arg_5_1, arg_5_2, arg_5_3)
 	setActive(arg_5_0._tf, true)
 	arg_5_0.anim:Play("anim_monopolycar_bubble_show")
 
-	local var_5_0 = GetSpriteFromAtlas(arg_5_0:GetUiAtlas(), arg_5_2)
+	local var_5_0 = LoadSprite(arg_5_0:GetUiAtlas(), arg_5_2)
 
 	arg_5_0.head.sprite = var_5_0
 

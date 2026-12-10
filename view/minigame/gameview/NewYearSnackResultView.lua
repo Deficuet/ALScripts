@@ -19,7 +19,7 @@ function var_0_0.updateView(arg_2_0)
 			local var_3_0 = arg_2_0.contextData.orderIDList[arg_3_1 + 1]
 			local var_3_1 = arg_3_2:Find("SnackImg")
 
-			setImageSprite(var_3_1, GetSpriteFromAtlas("ui/minigameui/newyearsnackui_atlas", "snack_" .. var_3_0))
+			setImageSprite(var_3_1, LoadSprite("ui/minigameui/newyearsnackui_atlas", "snack_" .. var_3_0))
 		end
 	end)
 	arg_2_0.orderList:align(#arg_2_0.contextData.orderIDList)
@@ -28,7 +28,7 @@ function var_0_0.updateView(arg_2_0)
 			local var_4_0 = arg_2_0.contextData.selectedIDList[arg_4_1 + 1]
 			local var_4_1 = arg_4_2:Find("SnackImg")
 
-			setImageSprite(var_4_1, GetSpriteFromAtlas("ui/minigameui/newyearsnackui_atlas", "snack_" .. var_4_0))
+			setImageSprite(var_4_1, LoadSprite("ui/minigameui/newyearsnackui_atlas", "snack_" .. var_4_0))
 
 			local var_4_2 = arg_2_0.contextData.orderIDList[arg_4_1 + 1]
 			local var_4_3 = arg_4_2:Find("ErrorImg")

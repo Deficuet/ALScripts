@@ -250,7 +250,7 @@ function var_0_0.createMap(arg_7_0, arg_7_1)
 			skin_id = var_0_2
 		}):getPrefab()
 
-		PoolMgr.GetInstance():GetSpineChar(var_7_6, true, function(arg_8_0)
+		arg_7_0._loader:GetSpineChar(var_7_6, true, function(arg_8_0)
 			arg_7_0.mingShimodel = arg_8_0
 			arg_7_0.mingShimodel.transform.localScale = Vector3(0.4, 0.4, 0.4)
 			arg_7_0.mingShimodel.transform.localPosition = Vector3.zero
@@ -263,7 +263,7 @@ function var_0_0.createMap(arg_7_0, arg_7_1)
 		end)
 	elseif arg_7_1 == "ground_5" then
 		if arg_7_0.useCount <= 19 and not MonopolyPtScene.battle then
-			PoolMgr.GetInstance():GetSpineChar(var_0_5, true, function(arg_9_0)
+			arg_7_0._loader:GetSpineChar(var_0_5, true, function(arg_9_0)
 				arg_7_0.enemyModel = arg_9_0
 				arg_7_0.enemyModel.transform.localScale = Vector3(0.4, 0.4, 0.4)
 				arg_7_0.enemyModel.transform.localPosition = Vector3.zero
@@ -275,7 +275,7 @@ function var_0_0.createMap(arg_7_0, arg_7_1)
 				arg_7_0:setModelAnim(var_9_0, "normal", 0, nil)
 			end)
 		else
-			PoolMgr.GetInstance():GetSpineChar(var_0_3, true, function(arg_10_0)
+			arg_7_0._loader:GetSpineChar(var_0_3, true, function(arg_10_0)
 				arg_7_0.baoxiangModel = arg_10_0
 				arg_7_0.baoxiangModel.transform.localScale = Vector3(0.3, 0.3, 0.3)
 				arg_7_0.baoxiangModel.transform.localPosition = Vector3.zero
@@ -379,7 +379,7 @@ function var_0_0.initUI(arg_14_0)
 		}
 		local var_14_4 = Ship.New(var_14_3):getPrefab()
 
-		PoolMgr.GetInstance():GetSpineChar(var_14_4, true, function(arg_15_0)
+		arg_14_0._loader:GetSpineChar(var_14_4, true, function(arg_15_0)
 			arg_15_0.transform.localScale = Vector3.one
 			arg_15_0.transform.localPosition = Vector3(0, 0, 0)
 			arg_15_0.transform.anchorMin = Vector2(0.5, 0)
@@ -775,7 +775,7 @@ function var_0_0.createCell(arg_52_0, arg_52_1, arg_52_2)
 		elseif var_52_2[1] == 2 and var_52_2[2] == 54016 then
 			setActive(findTF(var_52_0, "bg_item"), true)
 		else
-			PoolMgr.GetInstance():GetSpineChar(var_0_4, true, function(arg_53_0)
+			arg_52_0._loader:GetSpineChar(var_0_4, true, function(arg_53_0)
 				if var_52_0 then
 					arg_53_0.transform.localScale = Vector3(0.5, 0.5, 0.5)
 					arg_53_0.transform.localPosition = Vector3.zero
@@ -954,32 +954,8 @@ function var_0_0.willExit(arg_65_0)
 		LeanTween.cancel(go(arg_65_0._tf))
 	end
 
-	if #arg_65_0.baoxiangCells > 0 then
-		for iter_65_0 = 1, #arg_65_0.baoxiangCells do
-			PoolMgr.GetInstance():ReturnSpineChar(var_0_4, arg_65_0.baoxiangCells[iter_65_0])
-		end
-
-		arg_65_0.baoxiangCells = {}
-	end
-
-	if arg_65_0.enemyModel then
-		PoolMgr.GetInstance():ReturnSpineChar(var_0_5, arg_65_0.enemyModel)
-	end
-
-	if arg_65_0.baoxiangModel then
-		PoolMgr.GetInstance():ReturnSpineChar(var_0_3, arg_65_0.baoxiangModel)
-	end
-
-	if arg_65_0.mingShimodel then
-		PoolMgr.GetInstance():ReturnSpineChar(var_0_1, arg_65_0.mingShimodel)
-	end
-
-	for iter_65_1 = 1, #arg_65_0.models do
-		PoolMgr.GetInstance():ReturnSpineChar(arg_65_0.modelIds[iter_65_1], arg_65_0.models[iter_65_1])
-	end
-
-	for iter_65_2 = #arg_65_0.mapCells, 1, -1 do
-		Destroy(arg_65_0.mapCells[iter_65_2])
+	for iter_65_0 = #arg_65_0.mapCells, 1, -1 do
+		Destroy(arg_65_0.mapCells[iter_65_0])
 	end
 
 	arg_65_0.mapCells = {}
@@ -993,8 +969,8 @@ function var_0_0.willExit(arg_65_0)
 	end
 
 	if arg_65_0.awardTfs and #arg_65_0.awardTfs > 0 then
-		for iter_65_3 = #arg_65_0.awardTfs, 1, -1 do
-			Destroy(table.remove(arg_65_0.awardTfs, iter_65_3))
+		for iter_65_1 = #arg_65_0.awardTfs, 1, -1 do
+			Destroy(table.remove(arg_65_0.awardTfs, iter_65_1))
 		end
 	end
 end

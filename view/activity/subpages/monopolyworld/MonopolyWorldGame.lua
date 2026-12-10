@@ -108,6 +108,7 @@ function var_0_0.Ctor(arg_1_0, arg_1_1, arg_1_2, arg_1_3)
 	arg_1_0._binder = arg_1_1
 	arg_1_0._tf = arg_1_2
 	arg_1_0._event = arg_1_3
+	arg_1_0._loader = pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
 
 	arg_1_0:initData()
 	arg_1_0:initUI()
@@ -328,7 +329,7 @@ function var_0_0.initMap(arg_21_0)
 				var_21_6.localPosition = var_21_7
 
 				local var_21_8 = pg.activity_event_monopoly_map[var_21_5].icon
-				local var_21_9 = GetSpriteFromAtlas("ui/monopolyworldui_atlas", var_21_8)
+				local var_21_9 = LoadSprite("ui/monopolyworldui_atlas", var_21_8)
 
 				findTF(var_21_6, "image"):GetComponent(typeof(Image)).sprite = var_21_9
 
@@ -354,7 +355,7 @@ function var_0_0.initMap(arg_21_0)
 end
 
 function var_0_0.initChar(arg_23_0)
-	PoolMgr.GetInstance():GetSpineChar(var_0_4, true, function(arg_24_0)
+	arg_23_0.requestChar = arg_23_0._loader:GetSpineChar(var_0_4, true, function(arg_24_0)
 		arg_23_0.model = arg_24_0
 		arg_23_0.model.transform.localScale = Vector3.one
 		arg_23_0.model.transform.localPosition = Vector3.zero
@@ -907,8 +908,10 @@ function var_0_0.getActionName(arg_67_0, arg_67_1)
 end
 
 function var_0_0.dispose(arg_68_0)
-	if arg_68_0.skinCardName and arg_68_0.showModel then
-		PoolMgr.GetInstance():ReturnSpineChar(arg_68_0.skinCardName, arg_68_0.showModel)
+	if arg_68_0.requestChar then
+		arg_68_0._loader:CancelRequest(arg_68_0.requestChar)
+
+		arg_68_0.requestChar = nil
 	end
 
 	if arg_68_0.funrTimer then

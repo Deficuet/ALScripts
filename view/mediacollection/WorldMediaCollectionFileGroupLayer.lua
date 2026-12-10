@@ -23,8 +23,6 @@ function var_0_0.OnInit(arg_2_0)
 	arg_2_0.blurFlag = nil
 
 	setText(arg_2_0.scroll:Find("ProgressDesc"), i18n("world_collection_3"))
-
-	arg_2_0.loader = AutoLoader.New()
 end
 
 function var_0_0.UpdateGroupList(arg_4_0)
@@ -119,8 +117,8 @@ function var_0_0.OnUpdateFileGroup(arg_11_0, arg_11_1, arg_11_2)
 	local var_11_1 = tf(arg_11_2)
 
 	setText(var_11_1:Find("FileIndex"), var_11_0.id_2)
-	arg_11_0.loader:GetSprite("ui/WorldMediaCollectionFileUI_atlas", var_11_0.type, var_11_1:Find("BG"))
-	arg_11_0.loader:GetSprite("CollectionFileTitle/" .. var_11_0.name_abbreviate, "", var_11_1:Find("FileTitle"), true)
+	arg_11_0._loader:GetImageSprite("ui/WorldMediaCollectionFileUI_atlas", var_11_0.type, var_11_1:Find("BG"))
+	arg_11_0._loader:GetImageSprite("CollectionFileTitle/" .. var_11_0.name_abbreviate, "", var_11_1:Find("FileTitle"), true)
 
 	local var_11_2 = nowWorld():GetCollectionProxy()
 	local var_11_3 = 0

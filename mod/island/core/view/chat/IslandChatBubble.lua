@@ -22,7 +22,7 @@ function var_0_0.GetAttireFrameRes(arg_2_0, arg_2_1, arg_2_2, arg_2_3)
 end
 
 function var_0_0.UpdateChannel(arg_3_0, arg_3_1)
-	local var_3_0 = GetSpriteFromAtlas("channel", ChatConst.GetChannelSprite(arg_3_1.type) .. "_mel")
+	local var_3_0 = LoadSprite("channel", ChatConst.GetChannelSprite(arg_3_1.type) .. "_mel")
 
 	setImageSprite(arg_3_0.channel, var_3_0, true)
 end

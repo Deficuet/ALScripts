@@ -187,7 +187,7 @@ function var_0_0.LoadFrame(arg_15_0, arg_15_1, arg_15_2, arg_15_3)
 	end
 
 	local var_15_5 = arg_15_0.selectFrameId
-	local var_15_6 = IslandAssetLoadDispatcher.Instance:Enqueue("ui/" .. var_15_0.frameTfName, "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_17_0)
+	local var_15_6 = IslandAssetLoadDispatcher.Instance:Enqueue("ui/" .. var_15_0.frameTfName, "", typeof(GameObject), function(arg_17_0)
 		arg_15_0.loadingDic[var_15_5] = false
 
 		local var_17_0 = Object.Instantiate(arg_17_0, arg_15_0.photoAdapter).transform
@@ -214,7 +214,7 @@ function var_0_0.LoadFrame(arg_15_0, arg_15_1, arg_15_2, arg_15_3)
 		end
 
 		var_15_3(var_17_0)
-	end), true, true)
+	end)
 
 	table.insert(arg_15_0.loadingIdList or {}, var_15_6)
 end

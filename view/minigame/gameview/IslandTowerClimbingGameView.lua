@@ -46,7 +46,7 @@ function var_0_0.didEnter(arg_4_0)
 
 	arg_4_0.itemConfig = Item.getConfigData(var_4_1)
 
-	LoadImageSpriteAsync(arg_4_0.itemConfig.icon, findTF(arg_4_0._tf, "overview/item/img"), true)
+	LoadImageSpriteAsync(arg_4_0.itemConfig.icon, "", findTF(arg_4_0._tf, "overview/item/img"), true)
 
 	arg_4_0.hub_id = pg.activity_template[var_4_0].config_id
 	arg_4_0.itemNums = getProxy(MiniGameProxy):GetHubByHubId(arg_4_0.hub_id).count or 0

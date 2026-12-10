@@ -37,7 +37,13 @@ function var_0_2.Update(arg_4_0)
 	end
 
 	if IsNil(arg_4_0.go) then
-		arg_4_0:GetLoader():GetPrefab("leveluiview/Tpl_StaticChampion", "Tpl_StaticChampion", function(arg_5_0)
+		if arg_4_0.requestMain then
+			arg_4_0:GetLoader():CancelRequest(arg_4_0.requestMain)
+
+			arg_4_0.requestMain = nil
+		end
+
+		arg_4_0.requestMain = arg_4_0:GetLoader():GetPrefab("leveluiview/Tpl_StaticChampion", "Tpl_StaticChampion", true, function(arg_5_0)
 			arg_5_0.name = "enemy_" .. var_4_0.attachmentId
 			arg_4_0.go = arg_5_0
 			arg_4_0.tf = tf(arg_5_0)
@@ -51,7 +57,7 @@ function var_0_2.Update(arg_4_0)
 			SpineCellView.SetAction(arg_4_0, ChapterConst.ShipIdleAction)
 			var_0_1.LoadSpine(arg_4_0, var_4_1.icon, var_4_1.scale, var_4_1.effect_prefab)
 			arg_4_0:Update()
-		end, "Main")
+		end)
 
 		return
 	end
@@ -89,10 +95,10 @@ end
 function var_0_2.StartEggCellView(arg_7_0, arg_7_1, arg_7_2)
 	if ChapterConst.EnemySize[arg_7_1.type] == 99 then
 		setActive(arg_7_0.tfBossIcon, true)
-		arg_7_0:GetLoader():GetSpriteQuiet("ui/share/ship_gizmos_atlas", "enemy_boss", arg_7_0.tfBossIcon)
+		arg_7_0:GetLoader():GetImageSprite("ui/share/ship_gizmos_atlas", "enemy_boss", arg_7_0.tfBossIcon)
 	elseif ChapterConst.EnemySize[arg_7_1.type] == 98 then
 		setActive(arg_7_0.tfBossIcon, true)
-		arg_7_0:GetLoader():GetSpriteQuiet("ui/share/ship_gizmos_atlas", "enemy_elite", arg_7_0.tfBossIcon)
+		arg_7_0:GetLoader():GetImageSprite("ui/share/ship_gizmos_atlas", "enemy_elite", arg_7_0.tfBossIcon)
 	else
 		setActive(arg_7_0.tfBossIcon, false)
 	end
@@ -105,6 +111,12 @@ function var_0_2.StartEggCellView(arg_7_0, arg_7_1, arg_7_2)
 end
 
 function var_0_2.Clear(arg_8_0)
+	if arg_8_0.requestMain then
+		arg_8_0:GetLoader():CancelRequest(arg_8_0.requestMain)
+
+		arg_8_0.requestMain = nil
+	end
+
 	var_0_1.Clear(arg_8_0)
 	var_0_0.Clear(arg_8_0)
 end

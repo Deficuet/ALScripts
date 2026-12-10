@@ -158,6 +158,15 @@ function var_0_0.GetAllAward(arg_16_0)
 			end)
 		end
 
+		if arg_16_0:CheckSkinCoupon(arg_17_0) then
+			table.insert(var_17_0, function(arg_19_0)
+				pg.MsgboxMgr.GetInstance():ShowMsgBox({
+					content = i18n("shop_new_coupon_tip3"),
+					onYes = arg_19_0
+				})
+			end)
+		end
+
 		seriesAsync(var_17_0, function()
 			arg_16_0:emit(PSSHei5Mediator.EVENT_GET_AWARD_ALL)
 		end)
@@ -189,26 +198,12 @@ function var_0_0.GetAllAward(arg_16_0)
 	end
 end
 
-function var_0_0.CheckLimitMax(arg_21_0, arg_21_1)
-	local var_21_0 = getProxy(PlayerProxy):getData()
+function var_0_0.CheckSkinCoupon(arg_22_0, arg_22_1)
+	for iter_22_0, iter_22_1 in ipairs(arg_22_1) do
+		if iter_22_1:IsSkinCoupon(iter_22_1) then
+			local var_22_0 = getProxy(ActivityProxy):getActivityById(iter_22_1:getConfig("link_id"))
 
-	for iter_21_0, iter_21_1 in ipairs(arg_21_1) do
-		if iter_21_1.type == DROP_TYPE_RESOURCE then
-			if iter_21_1.id == 1 then
-				if var_21_0:GoldMax(iter_21_1.count) then
-					pg.TipsMgr.GetInstance():ShowTips(i18n("gold_max_tip_title"))
-
-					return true
-				end
-			elseif iter_21_1.id == 2 and var_21_0:OilMax(iter_21_1.count) then
-				pg.TipsMgr.GetInstance():ShowTips(i18n("oil_max_tip_title"))
-
-				return true
-			end
-		elseif iter_21_1.type == DROP_TYPE_ITEM then
-			local var_21_1 = Item.getConfigData(iter_21_1.id)
-
-			if var_21_1.type == Item.EXP_BOOK_TYPE and getProxy(BagProxy):getItemCountById(iter_21_1.id) + iter_21_1.count > var_21_1.max_num then
+			if (var_22_0 and not var_22_0:isEnd() and var_22_0:GetCanUsageCnt() or 0) <= 0 then
 				return true
 			end
 		end
@@ -217,7 +212,35 @@ function var_0_0.CheckLimitMax(arg_21_0, arg_21_1)
 	return false
 end
 
-function var_0_0.OnDestroy(arg_22_0)
+function var_0_0.CheckLimitMax(arg_23_0, arg_23_1)
+	local var_23_0 = getProxy(PlayerProxy):getData()
+
+	for iter_23_0, iter_23_1 in ipairs(arg_23_1) do
+		if iter_23_1.type == DROP_TYPE_RESOURCE then
+			if iter_23_1.id == 1 then
+				if var_23_0:GoldMax(iter_23_1.count) then
+					pg.TipsMgr.GetInstance():ShowTips(i18n("gold_max_tip_title"))
+
+					return true
+				end
+			elseif iter_23_1.id == 2 and var_23_0:OilMax(iter_23_1.count) then
+				pg.TipsMgr.GetInstance():ShowTips(i18n("oil_max_tip_title"))
+
+				return true
+			end
+		elseif iter_23_1.type == DROP_TYPE_ITEM then
+			local var_23_1 = Item.getConfigData(iter_23_1.id)
+
+			if var_23_1.type == Item.EXP_BOOK_TYPE and getProxy(BagProxy):getItemCountById(iter_23_1.id) + iter_23_1.count > var_23_1.max_num then
+				return true
+			end
+		end
+	end
+
+	return false
+end
+
+function var_0_0.OnDestroy(arg_24_0)
 	return
 end
 

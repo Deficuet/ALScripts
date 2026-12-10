@@ -43,7 +43,8 @@ function var_0_0.init(arg_3_0)
 	arg_3_0.usableTxt = arg_3_0.top:Find("usable_count/Text"):GetComponent(typeof(Text))
 	arg_3_0.diedieleTF = arg_3_0.top:Find("diediele_count")
 	arg_3_0.diedieleTxt = arg_3_0.diedieleTF:Find("Text"):GetComponent(typeof(Text))
-	arg_3_0.effectReq = LoadPrefabRequestPackage.New("ui/map_donghuangchunjie", "map_donghuangchunjie", function(arg_4_0)
+
+	arg_3_0._loader:GetPrefab("ui/map_donghuangchunjie", "map_donghuangchunjie", true, function(arg_4_0)
 		setParent(arg_4_0, arg_3_0._map, false)
 
 		local var_4_0 = GameObject.Find("UICamera/Canvas"):GetComponent(typeof(Canvas)).sortingOrder
@@ -54,8 +55,7 @@ function var_0_0.init(arg_3_0)
 		end
 
 		arg_3_0.mapeffect = arg_4_0
-	end):Start()
-
+	end)
 	arg_3_0:managedTween(LeanTween.value, nil, go(arg_3_0._map), System.Action_UnityEngine_Color(function(arg_5_0)
 		go(arg_3_0._map):GetComponent(typeof(Image)).material:SetColor("_Color", arg_5_0)
 	end), Color(0, 0, 0, 0), Color(1, 1, 0, 0), 1.5):setLoopPingPong(-1)
@@ -172,8 +172,6 @@ function var_0_0.TryPlayStory(arg_22_0)
 end
 
 function var_0_0.willExit(arg_23_0)
-	arg_23_0.effectReq:Stop()
-
 	arg_23_0.mapeffect = nil
 
 	pg.UIMgr.GetInstance():UnOverlayPanel(arg_23_0.top, arg_23_0._tf)

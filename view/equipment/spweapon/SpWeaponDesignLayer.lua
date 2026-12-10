@@ -213,7 +213,7 @@ function var_0_0.initTags(arg_21_0)
 		local var_21_0 = iter_21_0 <= arg_21_0.tagContainer.childCount and arg_21_0.tagContainer:GetChild(iter_21_0 - 1) or cloneTplTo(arg_21_0.tagTpl, arg_21_0.tagContainer)
 
 		setActive(var_21_0, true)
-		setImageSprite(findTF(var_21_0, "Image"), GetSpriteFromAtlas("ui/equipmentdesignui_atlas", iter_21_1))
+		setImageSprite(findTF(var_21_0, "Image"), LoadSprite("ui/equipmentdesignui_atlas", iter_21_1))
 		onToggle(arg_21_0, var_21_0, function(arg_24_0)
 			if arg_24_0 then
 				arg_21_0.contextData.index = iter_21_0
@@ -293,7 +293,7 @@ local var_0_2 = require("view.equipment.SpWeaponSortCfg")
 function var_0_0.filter(arg_34_0)
 	local var_34_0 = arg_34_0:isDefaultStatus() and "shaixuan_off" or "shaixuan_on"
 
-	GetSpriteFromAtlasAsync("ui/share/index_atlas", var_34_0, function(arg_35_0)
+	LoadSpriteAsync("ui/share/index_atlas", var_34_0, function(arg_35_0)
 		setImageSprite(arg_34_0.indexBtn, arg_35_0, true)
 	end)
 
@@ -314,7 +314,7 @@ function var_0_0.filter(arg_34_0)
 
 	arg_34_0:UpdateCraftList()
 
-	local var_34_4 = GetSpriteFromAtlas("ui/equipmentdesignui_atlas", var_0_1[var_34_3])
+	local var_34_4 = LoadSprite("ui/equipmentdesignui_atlas", var_0_1[var_34_3])
 
 	setImageSprite(arg_34_0.sortBtn:Find("Image"), var_34_4)
 	setActive(arg_34_0.sortImgAsc, arg_34_0.contextData.asc)

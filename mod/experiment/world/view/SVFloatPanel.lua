@@ -209,7 +209,7 @@ function var_0_0.UpdatePanel(arg_23_0)
 	arg_23_0:setColorfulImage(arg_23_0.rtBasePoint, var_23_4)
 	arg_23_0:setColorfulImage(arg_23_0.rtInfoPanel, var_23_4, false)
 
-	local var_23_6 = GetSpriteFromAtlas("world/mapicon/" .. var_23_1.config.entrance_mapicon, "")
+	local var_23_6 = LoadSprite("world/mapicon/" .. var_23_1.config.entrance_mapicon, "")
 
 	setImageSprite(arg_23_0.rtInfoPanel:Find("icon"), var_23_6)
 	arg_23_0:setColorfulImage(arg_23_0.btnBack, var_23_4)

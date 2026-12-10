@@ -57,7 +57,7 @@ function var_0_0.UpdateItem(arg_5_0, arg_5_1, arg_5_2)
 
 	setText(arg_5_1:Find("Text"), var_5_0.name)
 	setActive(arg_5_1:Find("double"), var_5_0.type == IslandConst.ANIMATION_OP_DOUBLE)
-	LoadImageSpriteAsync("island/IslandActionIcon/" .. var_5_0.resource, arg_5_1:Find("icon"), true)
+	LoadImageSpriteAsync("island/IslandActionIcon/" .. var_5_0.resource, "", arg_5_1:Find("icon"), true)
 end
 
 function var_0_0.UpdateSelected(arg_6_0, arg_6_1)

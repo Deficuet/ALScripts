@@ -25,7 +25,7 @@ function var_0_0.WrapContext(arg_1_0, arg_1_1)
 			return arg_1_1.contextData
 		end,
 		GetLoader = function()
-			return arg_1_1.loader
+			return arg_1_1._loader
 		end,
 		GetHxHelper = function()
 			return arg_1_1.hxHelper

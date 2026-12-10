@@ -45,7 +45,7 @@ function var_0_0.InitItem(arg_7_0, arg_7_1, arg_7_2)
 
 	arg_7_2.name = var_7_0.id
 
-	LoadImageSpriteAsync("island/islandrestaurant/" .. var_7_0.icon, arg_7_2:Find("icon"))
+	LoadImageSpriteAsync("island/islandrestaurant/" .. var_7_0.icon, "", arg_7_2:Find("icon"))
 	setText(arg_7_2:Find("info/top/name"), var_7_0.name)
 
 	local var_7_1 = arg_7_2:Find("info/bottom/content")

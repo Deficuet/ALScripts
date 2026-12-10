@@ -442,7 +442,7 @@ function var_0_0.UpdateTicket(arg_40_0)
 		local var_40_3 = var_40_1.stopTime - pg.TimeMgr.GetInstance():GetServerTime() < 259200
 
 		setActive(arg_40_0.freeCount:Find("tip"), var_40_3 and var_40_2.count > 0)
-		LoadImageSpriteAtlasAsync(var_40_2:getConfig("icon"), "", arg_40_0.freeCount:Find("icon"))
+		LoadImageSpriteAsync(var_40_2:getConfig("icon"), "", arg_40_0.freeCount:Find("icon"))
 		setText(arg_40_0.ticketTF, var_40_1.data1)
 		onButton(arg_40_0, arg_40_0.freeCount, function()
 			arg_40_0:emit(BaseUI.ON_DROP, var_40_2)
@@ -450,7 +450,7 @@ function var_0_0.UpdateTicket(arg_40_0)
 
 		local var_40_4 = arg_40_0._tf:Find("gallery/item_bg/ticket")
 
-		LoadImageSpriteAtlasAsync(var_40_2:getConfig("icon"), "", var_40_4:Find("icon"))
+		LoadImageSpriteAsync(var_40_2:getConfig("icon"), "", var_40_4:Find("icon"))
 		setText(var_40_4:Find("name"), var_40_2:getConfig("name"))
 		setText(var_40_4:Find("tip"), i18n("build_ticket_description"))
 	end
@@ -495,7 +495,7 @@ function var_0_0.SwitchPool(arg_42_0, arg_42_1)
 	end
 
 	local var_42_5 = arg_42_1:GetMark()
-	local var_42_6 = GetSpriteFromAtlas("ui/BuildShipUI_atlas", "sub_title_" .. var_42_5)
+	local var_42_6 = LoadSprite("ui/BuildShipUI_atlas", "sub_title_" .. var_42_5)
 
 	arg_42_0._tf:Find("gallery/bg/type"):GetComponent(typeof(Image)).sprite = var_42_6
 
@@ -648,9 +648,19 @@ function var_0_0.UpdateBuildPoolPaiting(arg_52_0, arg_52_1)
 		arg_52_0:RevertHxChannel()
 
 		if arg_52_0.buildPainting then
-			setBuildPaintingPrefabAsync(arg_52_0.patingTF, var_52_0, "build", var_52_3)
+			arg_52_0._loader:GetPaintingPrefab({
+				arg_52_0.patingTF,
+				var_52_0,
+				"build",
+				nil,
+				"buildpainting/"
+			}, true, var_52_3)
 		else
-			setPaintingPrefabAsync(arg_52_0.patingTF, var_52_0, "build", var_52_3)
+			arg_52_0._loader:GetPaintingPrefab({
+				arg_52_0.patingTF,
+				var_52_0,
+				"build"
+			}, true, var_52_3)
 		end
 	end
 end

@@ -93,9 +93,9 @@ function var_0_0.init(arg_2_0)
 	arg_2_0.btnOperation = arg_2_0.rtTopBottom:Find("btn/operation")
 	arg_2_0.btnSupply = arg_2_0.rtTopBottom:Find("btn/supply")
 	arg_2_0.btnDockyard = arg_2_0.rtTopBottom:Find("btn/dockyard")
-	arg_2_0.resPanel = WorldResource.New()
+	arg_2_0.resPanel = WorldResource.New(arg_2_0.rtTop:Find("title/resources"), arg_2_0.event)
 
-	arg_2_0.resPanel._tf:SetParent(arg_2_0.rtTop:Find("title/resources"), false)
+	arg_2_0.resPanel:ExecuteAction("Show")
 
 	arg_2_0.rtTaskWindow = arg_2_0._tf:Find("task_window")
 	arg_2_0.wsTasks = {}
@@ -193,7 +193,7 @@ function var_0_0.willExit(arg_13_0)
 
 	arg_13_0.port = nil
 
-	arg_13_0.resPanel:exit()
+	arg_13_0.resPanel:Destroy()
 
 	arg_13_0.resPanel = nil
 
@@ -225,7 +225,11 @@ end
 function var_0_0.UpdatePainting(arg_15_0, arg_15_1, arg_15_2)
 	arg_15_0.paintingName = arg_15_1
 
-	setPaintingPrefab(arg_15_0.rtPainting, arg_15_1, "chuanwu")
+	arg_15_0._loader:GetPaintingPrefab({
+		arg_15_0.rtPainting,
+		arg_15_1,
+		"chuanwu"
+	}, false, nil)
 
 	if arg_15_2 then
 		arg_15_0:AddGlitchArtEffectForPating(arg_15_0.rtPainting)
@@ -258,7 +262,7 @@ function var_0_0.RecyclePainting(arg_17_0, arg_17_1)
 
 		local var_17_2 = arg_17_1:Find("fitter"):GetChild(0)
 
-		retPaintingPrefab(arg_17_1, var_17_2.name)
+		arg_17_0._loader:RemoveInst(arg_17_1)
 
 		local var_17_3 = var_17_2:Find("temp_mask")
 
@@ -375,7 +379,7 @@ end
 function var_0_0.SetPlayer(arg_32_0, arg_32_1)
 	arg_32_0.player = arg_32_1
 
-	arg_32_0.resPanel:setPlayer(arg_32_1)
+	arg_32_0.resPanel:ActionInvoke("setPlayer", arg_32_1)
 end
 
 function var_0_0.SetAtlas(arg_33_0, arg_33_1)

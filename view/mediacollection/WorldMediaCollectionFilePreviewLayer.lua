@@ -26,9 +26,6 @@ function var_0_0.init(arg_3_0)
 	setActive(arg_3_0.animBar, false)
 	setActive(arg_3_0.document, false)
 	setActive(arg_3_0.tipTF, false)
-
-	arg_3_0.loader = AutoLoader.New()
-
 	setText(arg_3_0.animBar:Find("Text"), i18n("world_collection_back"))
 end
 
@@ -98,7 +95,6 @@ end
 
 function var_0_0.willExit(arg_9_0)
 	pg.UIMgr.GetInstance():UnOverlayPanel(arg_9_0._tf)
-	arg_9_0.loader:Clear()
 
 	local var_9_0 = arg_9_0.contextData.callback
 

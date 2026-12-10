@@ -73,14 +73,18 @@ end
 function var_0_0.preload(arg_5_0, arg_5_1)
 	arg_5_0:InitStr()
 
-	arg_5_0.loader = AutoLoader.New()
+	local var_5_0 = {}
 
-	table.ParallelIpairsAsync({
+	for iter_5_0, iter_5_1 in ipairs({
 		arg_5_0.bundleName,
 		arg_5_0.commonBundleName
-	}, function(arg_6_0, arg_6_1, arg_6_2)
-		arg_5_0.loader:LoadBundle(arg_6_1, arg_6_2)
-	end, arg_5_1)
+	}) do
+		table.insert(var_5_0, function(arg_6_0)
+			arg_5_0._loader:StoreBundle(iter_5_1, arg_6_0)
+		end)
+	end
+
+	parallelAsync(var_5_0, arg_5_1)
 end
 
 function var_0_0.getResource(arg_7_0)
@@ -219,7 +223,6 @@ function var_0_0.PlayGuide(arg_18_0)
 end
 
 function var_0_0.willExit(arg_19_0)
-	arg_19_0.loader:Clear()
 	arg_19_0:LoadingOff()
 	arg_19_0:HideChat()
 	arg_19_0:ClearSound()
@@ -281,7 +284,7 @@ function var_0_0.UpdateRyzaDrop(arg_20_0, arg_20_1, arg_20_2, arg_20_3)
 		var_20_1 = var_20_1 .. "_small"
 	end
 
-	arg_20_0.loader:GetSpriteQuiet(arg_20_0.commonBundleName, var_20_1, arg_20_1)
+	arg_20_0._loader:GetImageSprite(arg_20_0.commonBundleName, var_20_1, arg_20_1)
 
 	if arg_20_2.type ~= DROP_TYPE_RYZA_DROP then
 		onButton(arg_20_0, arg_20_1, function()
@@ -299,8 +302,8 @@ function var_0_0.UpdateRyzaItem(arg_22_0, arg_22_1, arg_22_2, arg_22_3)
 		var_22_0 = var_22_0 .. "_small"
 	end
 
-	arg_22_0.loader:GetSpriteQuiet(arg_22_0.commonBundleName, var_22_0, arg_22_1)
-	arg_22_0.loader:GetSpriteQuiet(arg_22_2:GetIconPath(), "", arg_22_1:Find("Icon"))
+	arg_22_0._loader:GetImageSprite(arg_22_0.commonBundleName, var_22_0, arg_22_1)
+	arg_22_0._loader:GetImageSprite(arg_22_2:GetIconPath(), "", arg_22_1:Find("Icon"))
 
 	if not IsNil(arg_22_1:Find("Lv")) then
 		setText(arg_22_1:Find("Lv/Text"), arg_22_2:GetLevel())
@@ -310,7 +313,7 @@ function var_0_0.UpdateRyzaItem(arg_22_0, arg_22_1, arg_22_2, arg_22_3)
 	local var_22_2 = CustomIndexLayer.Clone2Full(arg_22_1:Find("List"), #var_22_1)
 
 	for iter_22_0, iter_22_1 in ipairs(var_22_2) do
-		arg_22_0.loader:GetSpriteQuiet(arg_22_0.commonBundleName, "element_" .. AtelierFormulaCircle.ELEMENT_NAME[var_22_1[iter_22_0]], iter_22_1)
+		arg_22_0._loader:GetImageSprite(arg_22_0.commonBundleName, "element_" .. AtelierFormulaCircle.ELEMENT_NAME[var_22_1[iter_22_0]], iter_22_1)
 	end
 
 	if not IsNil(arg_22_1:Find("Text")) then
@@ -558,7 +561,13 @@ function var_0_0.OnCompositeResult(arg_52_0, arg_52_1)
 	local var_52_0 = 1.5
 	local var_52_1 = 0.5
 
-	arg_52_0.loader:GetPrefab("ui/" .. arg_52_0:GetAtelierCompositEffect(), "", function(arg_53_0)
+	if arg_52_0.CompositeResult then
+		arg_52_0._loader:CancelRequest(arg_52_0.CompositeResult)
+
+		arg_52_0.CompositeResult = nil
+	end
+
+	arg_52_0.CompositeResult = arg_52_0._loader:GetPrefab("ui/" .. arg_52_0:GetAtelierCompositEffect(), "", true, function(arg_53_0)
 		pg.UIMgr.GetInstance():OverlayPanel(tf(arg_53_0))
 		setAnchoredPosition(arg_53_0, arg_52_0:GetAtelierCompositEffectPos())
 		arg_52_0:managedTween(LeanTween.alphaCanvas, nil, GetComponent(arg_52_0._tf, typeof(CanvasGroup)), 0, var_52_0):setFrom(1)
@@ -576,10 +585,12 @@ function var_0_0.OnCompositeResult(arg_52_0, arg_52_1)
 			arg_52_0:managedTween(LeanTween.delayedCall, function()
 				arg_52_0:LoadingOff()
 				pg.UIMgr.GetInstance():UnOverlayPanel(tf(arg_53_0), arg_52_0._tf)
-				arg_52_0.loader:ClearRequest("CompositeResult")
+				arg_52_0._loader:CancelRequest(arg_52_0.CompositeResult)
+
+				arg_52_0.CompositeResult = nil
 			end, go(arg_52_0.compositeResultPanel), var_52_1, nil)
 		end, go(arg_52_0.compositeResultPanel), var_52_0, nil)
-	end, "CompositeResult")
+	end)
 end
 
 function var_0_0.OnReceiveFormualRequest(arg_56_0, arg_56_1)

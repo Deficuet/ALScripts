@@ -394,13 +394,12 @@ function var_0_3.LoadInteractiveTool(arg_26_0, arg_26_1)
 
 	local var_26_1 = pg.island_animation_attachments[arg_26_0.currentToolId]
 	local var_26_2 = LoadAny(var_26_1.model, nil)
-	local var_26_3 = Object.Instantiate(var_26_2)
 
-	arg_26_0.objTfList[arg_26_0.currentToolId] = var_26_3.transform
+	arg_26_0.objTfList[arg_26_0.currentToolId] = var_26_2.transform
 
-	local var_26_4 = LoadAny(var_26_1.animator, nil, typeof(RuntimeAnimatorController))
+	local var_26_3 = LoadAny(var_26_1.animator, nil, typeof(RuntimeAnimatorController))
 
-	GetOrAddComponent(arg_26_0.objTfList[arg_26_0.currentToolId], typeof(Animator)).runtimeAnimatorController = var_26_4
+	GetOrAddComponent(arg_26_0.objTfList[arg_26_0.currentToolId], typeof(Animator)).runtimeAnimatorController = var_26_3
 
 	setParent(arg_26_0.objTfList[arg_26_0.currentToolId], arg_26_0._tf)
 	pg.ViewUtils.SetLayer(arg_26_0.objTfList[arg_26_0.currentToolId], Layer.UIHidden)

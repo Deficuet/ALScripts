@@ -23,13 +23,13 @@ function var_0_0.OnInit(arg_3_0)
 		return arg_4_0[1] == "tag1"
 	end)[2]
 
-	LoadImageSpriteAsync("neweducateicon/" .. var_3_1, arg_3_0.personalityTF:Find("tag1"), true)
+	LoadImageSpriteAsync("neweducateicon/" .. var_3_1, "", arg_3_0.personalityTF:Find("tag1"), true)
 
 	local var_3_2 = underscore.detect(var_3_0, function(arg_5_0)
 		return arg_5_0[1] == "tag2"
 	end)[2]
 
-	LoadImageSpriteAsync("neweducateicon/" .. var_3_2, arg_3_0.personalityTF:Find("tag2"), true)
+	LoadImageSpriteAsync("neweducateicon/" .. var_3_2, "", arg_3_0.personalityTF:Find("tag2"), true)
 end
 
 function var_0_0.FlushPersonality(arg_6_0, arg_6_1, arg_6_2)

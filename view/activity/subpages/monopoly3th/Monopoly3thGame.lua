@@ -20,6 +20,7 @@ function var_0_0.Ctor(arg_1_0, arg_1_1, arg_1_2, arg_1_3, arg_1_4)
 	arg_1_0._tf = arg_1_2
 	arg_1_0._event = arg_1_3
 	arg_1_0._configId = arg_1_4
+	arg_1_0._loader = pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
 
 	arg_1_0:initData()
 	arg_1_0:initUI()
@@ -76,7 +77,7 @@ function var_0_0.initUI(arg_4_0)
 		skin_id = var_0_2
 	}):getPrefab()
 
-	PoolMgr.GetInstance():GetSpineChar(var_4_2, true, function(arg_5_0)
+	arg_4_0.reqeustChar = arg_4_0._loader:GetSpineChar(var_4_2, true, function(arg_5_0)
 		arg_4_0.model = arg_5_0
 		arg_4_0.model.transform.localScale = Vector3.one
 		arg_4_0.model.transform.localPosition = Vector3.zero
@@ -88,6 +89,7 @@ function var_0_0.initUI(arg_4_0)
 		arg_4_0:changeCharAction(var_0_11, 0, nil)
 		arg_4_0:checkCharActive()
 	end)
+
 	arg_4_0.randomMoveTiemr:Start()
 end
 
@@ -434,7 +436,7 @@ function var_0_0.createCell(arg_51_0, arg_51_1)
 
 	var_51_2.localPosition = Vector3(arg_51_1, 0, 0)
 
-	local var_51_3 = GetSpriteFromAtlas("ui/activityuipage/monopoly3th_atlas", var_51_1)
+	local var_51_3 = LoadSprite("ui/activityuipage/monopoly3th_atlas", var_51_1)
 
 	findTF(var_51_2, "icon"):GetComponent(typeof(Image)).sprite = var_51_3
 
@@ -535,8 +537,10 @@ function var_0_0.getActionName(arg_55_0, arg_55_1)
 end
 
 function var_0_0.dispose(arg_56_0)
-	if arg_56_0.model then
-		PoolMgr.GetInstance():ReturnSpineChar(var_0_1, arg_56_0.model)
+	if arg_56_0.reqeustChar then
+		arg_56_0._loader:CancelRequest(arg_56_0.reqeustChar)
+
+		arg_56_0.reqeustChar = nil
 	end
 
 	if arg_56_0.randomMoveTiemr then

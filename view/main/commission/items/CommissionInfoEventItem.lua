@@ -184,7 +184,7 @@ function var_0_0.UpdateStyle(arg_19_0, arg_19_1, arg_19_2, arg_19_3)
 
 	local function var_19_4(arg_20_0, arg_20_1)
 		local var_20_0 = arg_19_1:Find(string.format("unlock/%s/icon", arg_20_0))
-		local var_20_1 = GetSpriteFromAtlas("ui/commissioninfoui_atlas", arg_20_1)
+		local var_20_1 = LoadSprite("ui/commissioninfoui_atlas", arg_20_1)
 
 		var_20_0.localScale = arg_19_2 and Vector3.one or Vector3(1.2, 1.2, 1.2)
 		var_20_0:GetComponent(typeof(Image)).sprite = var_20_1
@@ -204,11 +204,11 @@ function var_0_0.UpdateStyle(arg_19_0, arg_19_1, arg_19_2, arg_19_3)
 
 	if getProxy(SettingsProxy):IsMellowStyle() then
 		var_19_5 = "frame_unlock"
-		arg_19_1:Find("unlock/ongoging"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/CommissionInfoUI4Mellow_atlas", var_19_5)
-		arg_19_1:Find("unlock/finished"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/CommissionInfoUI4Mellow_atlas", var_19_5)
+		arg_19_1:Find("unlock/ongoging"):GetComponent(typeof(Image)).sprite = LoadSprite("ui/CommissionInfoUI4Mellow_atlas", var_19_5)
+		arg_19_1:Find("unlock/finished"):GetComponent(typeof(Image)).sprite = LoadSprite("ui/CommissionInfoUI4Mellow_atlas", var_19_5)
 	else
-		arg_19_1:Find("unlock/ongoging"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/commissioninfoui_atlas", var_19_5)
-		arg_19_1:Find("unlock/finished"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/commissioninfoui_atlas", var_19_5)
+		arg_19_1:Find("unlock/ongoging"):GetComponent(typeof(Image)).sprite = LoadSprite("ui/commissioninfoui_atlas", var_19_5)
+		arg_19_1:Find("unlock/finished"):GetComponent(typeof(Image)).sprite = LoadSprite("ui/commissioninfoui_atlas", var_19_5)
 	end
 
 	local var_19_6 = Color.New(0.996078431372549, 0.7568627450980392, 0.9725490196078431, 1)

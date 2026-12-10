@@ -10,7 +10,6 @@ function var_0_0.init(arg_2_0)
 	arg_2_0.priceText = arg_2_0._tf:Find("BG/bottom/btn_buy/Price")
 	arg_2_0.line = arg_2_0._tf:Find("BG/bottom/Line")
 	arg_2_0.desc = arg_2_0._tf:Find("BG/bottom/desc")
-	arg_2_0.loader = AutoLoader.New()
 end
 
 function var_0_0.SetApartment(arg_3_0, arg_3_1)
@@ -148,7 +147,7 @@ function var_0_0.FlushSkinList(arg_10_0)
 				setText(arg_14_2:Find("Lock/Bar/Text"), arg_10_0.skinDic[var_14_0]:GetUnlockText())
 			end
 
-			arg_10_0.loader:GetSpriteQuiet(string.format("dorm3dselect/apartment_skin_%d", var_14_0), "", arg_14_2:Find("Icon"))
+			GetImageSpriteFromAtlasAsync(string.format("dorm3dselect/apartment_skin_%d", var_14_0), "", arg_14_2:Find("Icon"))
 			onButton(arg_10_0, arg_14_2, function()
 				arg_10_0:OnclickSkin(var_14_0, arg_13_1)
 			end, SFX_PANEL)
@@ -242,8 +241,8 @@ function var_0_0.FlushSkinPartOptions(arg_19_0)
 		local var_20_0 = var_19_0[arg_20_1 + 1]
 
 		if arg_20_0 == UIItemList.EventInit then
-			arg_19_0.loader:GetSpriteQuiet("dorm3dskinpart/" .. var_20_0[2], "", arg_20_2:Find("open"))
-			arg_19_0.loader:GetSpriteQuiet("dorm3dskinpart/" .. var_20_0[2] .. "_close", "", arg_20_2:Find("close"))
+			arg_19_0._loader:GetImageSprite("dorm3dskinpart/" .. var_20_0[2], "", arg_20_2:Find("open"))
+			arg_19_0._loader:GetImageSprite("dorm3dskinpart/" .. var_20_0[2] .. "_close", "", arg_20_2:Find("close"))
 
 			local var_20_1 = table.contains(arg_19_0.hiddenList, var_20_0[1])
 
@@ -289,8 +288,6 @@ function var_0_0.CancelCurrentSkin(arg_24_0)
 end
 
 function var_0_0.willExit(arg_25_0)
-	arg_25_0.loader:Clear()
-
 	if arg_25_0.contextData.isPublicRoom then
 		return
 	end

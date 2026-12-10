@@ -73,8 +73,7 @@ end
 function var_0_0.LoadMiniGameMainPage(arg_10_0)
 	arg_10_0.miniGameUI = nil
 	arg_10_0.miniGameUILoaded = false
-
-	PoolMgr.GetInstance():GetUI(arg_10_0:GetMiniGameUI(), true, function(arg_11_0)
+	arg_10_0.requestUI = arg_10_0:GetLoader():GetPrefab("ui/" .. arg_10_0:GetMiniGameUI(), "", true, function(arg_11_0)
 		arg_10_0.miniGameUILoaded = true
 		arg_10_0.miniGameUI = arg_11_0
 
@@ -89,7 +88,12 @@ end
 
 function var_0_0.Dispose(arg_13_0, arg_13_1)
 	var_0_0.super.Dispose(arg_13_0, arg_13_1)
-	GameObject.Destroy(arg_13_0.miniGameUI)
+
+	if arg_13_0.requestUI then
+		arg_13_0:GetLoader():CancelRequest(arg_13_0.requestUI)
+
+		arg_13_0.requestUI = nil
+	end
 end
 
 return var_0_0

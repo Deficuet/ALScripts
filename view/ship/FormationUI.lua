@@ -339,7 +339,7 @@ function var_0_0.didEnter(arg_26_0)
 			cloneTplTo(arg_26_0._starTpl, var_27_3)
 		end
 
-		local var_27_6 = GetSpriteFromAtlas("shiptype", shipType2print(arg_27_1:getShipType()))
+		local var_27_6 = LoadSprite("shiptype", shipType2print(arg_27_1:getShipType()))
 
 		if not var_27_6 then
 			warning("找不到船形, shipConfigId: " .. arg_27_1.configId)
@@ -349,7 +349,7 @@ function var_0_0.didEnter(arg_26_0)
 		setText(findTF(var_27_2, "frame/lv_contain/lv"), arg_27_1.level)
 
 		if arg_27_1.energy <= Ship.ENERGY_MID then
-			local var_27_7 = GetSpriteFromAtlas("energy", arg_27_1:getEnergyPrint())
+			local var_27_7 = LoadSprite("energy", arg_27_1:getEnergyPrint())
 
 			setImageSprite(var_27_4, var_27_7)
 			setActive(var_27_4, true)

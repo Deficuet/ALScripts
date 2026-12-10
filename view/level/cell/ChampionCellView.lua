@@ -5,8 +5,6 @@ local var_0_2 = class("ChampionCellView", DecorateClass(var_0_0, var_0_1))
 function var_0_2.Ctor(arg_1_0)
 	var_0_0.Ctor(arg_1_0)
 	var_0_1.Ctor(arg_1_0)
-
-	arg_1_0.autoLoader = AutoLoader.New()
 end
 
 function var_0_2.InitChampionCellTransform(arg_2_0)
@@ -55,7 +53,7 @@ function var_0_2.LoadExtraEffects(arg_6_0, arg_6_1)
 	if arg_6_1 and #arg_6_1 > 0 then
 		local var_6_0 = "effect/" .. arg_6_1
 
-		arg_6_0.autoLoader:LoadPrefab(var_6_0, arg_6_1, function(arg_7_0)
+		arg_6_0:GetLoader():GetPrefab(var_6_0, arg_6_1, true, function(arg_7_0)
 			arg_6_0._extraEffectList[var_6_0] = arg_7_0
 
 			local var_7_0 = arg_7_0.transform.localScale
@@ -72,10 +70,6 @@ end
 function var_0_2.Clear(arg_8_0)
 	var_0_1.ClearSpine(arg_8_0)
 	var_0_0.Clear(arg_8_0)
-
-	if arg_8_0.autoLoader then
-		arg_8_0.autoLoader:ClearRequests()
-	end
 end
 
 return var_0_2

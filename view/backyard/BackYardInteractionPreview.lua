@@ -282,9 +282,9 @@ function var_0_0.Dispose(arg_29_0)
 end
 
 function var_0_0.LoadRes(arg_30_0, arg_30_1, arg_30_2)
-	ResourceMgr.Inst:getAssetAsync(arg_30_1, "", UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_31_0)
-		arg_30_2(Instantiate(arg_31_0))
-	end), true, true)
+	LoadAnyAsync(arg_30_1, "", nil, function(arg_31_0)
+		arg_30_2(arg_31_0)
+	end)
 end
 
 return var_0_0

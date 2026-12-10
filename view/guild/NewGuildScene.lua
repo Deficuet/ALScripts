@@ -114,9 +114,9 @@ function var_0_0.selectFaction(arg_15_0, arg_15_1, arg_15_2)
 	local var_15_4 = var_15_1:Find("bg")
 
 	if not arg_15_0.isInitFaction then
-		setImageSprite(var_15_4, GetSpriteFromAtlas("commonbg/camp_bg", ""))
-		setImageSprite(var_15_2:Find("bg"), GetSpriteFromAtlas("clutter/blhx_icon", ""))
-		setImageSprite(var_15_3:Find("bg"), GetSpriteFromAtlas("clutter/cszz_icon", ""))
+		setImageSprite(var_15_4, LoadSprite("commonbg/camp_bg", ""))
+		setImageSprite(var_15_2:Find("bg"), LoadSprite("clutter/blhx_icon", ""))
+		setImageSprite(var_15_3:Find("bg"), LoadSprite("clutter/cszz_icon", ""))
 		setActive(var_15_2:Find("bg"), false)
 		setActive(var_15_3:Find("bg"), false)
 

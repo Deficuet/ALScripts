@@ -164,7 +164,7 @@ end
 
 local function var_0_1(arg_15_0, arg_15_1, arg_15_2)
 	if arg_15_1[2] == -1 then
-		LoadImageSpriteAtlasAsync("ui/educatecommonui_atlas", "res_-1", findTF(arg_15_0, "Image"), true)
+		LoadImageSpriteAsync("ui/educatecommonui_atlas", "res_-1", findTF(arg_15_0, "Image"), true)
 		setText(findTF(arg_15_0, "Text"), i18n("child_random_ops_drop"))
 	else
 		local var_15_0 = ""
@@ -178,7 +178,7 @@ local function var_0_1(arg_15_0, arg_15_1, arg_15_2)
 			var_15_1 = pg.child_resource[arg_15_1[2]].name
 		end
 
-		LoadImageSpriteAtlasAsync("ui/educatecommonui_atlas", var_15_0 .. arg_15_1[2], findTF(arg_15_0, "Image"), true)
+		LoadImageSpriteAsync("ui/educatecommonui_atlas", var_15_0 .. arg_15_1[2], findTF(arg_15_0, "Image"), true)
 		setText(findTF(arg_15_0, "Text"), var_15_1 .. "+" .. arg_15_1[3])
 	end
 end
@@ -192,7 +192,7 @@ local function var_0_2(arg_16_0, arg_16_1)
 		var_16_0 = "res_"
 	end
 
-	LoadImageSpriteAtlasAsync("ui/educatecommonui_atlas", var_16_0 .. arg_16_1[2], findTF(arg_16_0, "Image"), true)
+	LoadImageSpriteAsync("ui/educatecommonui_atlas", var_16_0 .. arg_16_1[2], findTF(arg_16_0, "Image"), true)
 	setText(findTF(arg_16_0, "Text"), "-" .. arg_16_1[3])
 end
 
@@ -280,7 +280,7 @@ function var_0_0.showDetailPanel(arg_26_0)
 	setActive(arg_26_0.windowTF, true)
 	setText(arg_26_0.nameTF, arg_26_0.config.name)
 	setText(arg_26_0.descTF, arg_26_0.config.desc)
-	LoadImageSpriteAsync("educatesite/" .. arg_26_0.config.pic, arg_26_0.picTF, true)
+	LoadImageSpriteAsync("educatesite/" .. arg_26_0.config.pic, "", arg_26_0.picTF, true)
 
 	arg_26_0.optionVOs = getProxy(EducateProxy):GetOptionsBySiteId(arg_26_0.siteId)
 

@@ -15,113 +15,114 @@ function var_0_0.Init(arg_1_0, arg_1_1)
 	end
 end
 
-function var_0_0.Show(arg_2_0, arg_2_1)
-	arg_2_0.onClose = arg_2_1.onClose
-	arg_2_0.content = arg_2_1.content
-	arg_2_0.forceRead = arg_2_1.forceRead
-	arg_2_0.title = arg_2_1.title
+function var_0_0.GetLoader(arg_2_0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
 
-	if arg_2_0.state == var_0_2 then
-		arg_2_0:LoadUI()
-	elseif arg_2_0.state == var_0_4 then
-		arg_2_0:Flush()
-	elseif arg_2_0.state == var_0_3 then
+function var_0_0.Show(arg_3_0, arg_3_1)
+	arg_3_0.onClose = arg_3_1.onClose
+	arg_3_0.content = arg_3_1.content
+	arg_3_0.forceRead = arg_3_1.forceRead
+	arg_3_0.title = arg_3_1.title
+
+	if arg_3_0.state == var_0_2 then
+		arg_3_0:LoadUI()
+	elseif arg_3_0.state == var_0_4 then
+		arg_3_0:Flush()
+	elseif arg_3_0.state == var_0_3 then
 		-- block empty
 	end
 end
 
-function var_0_0.LoadUI(arg_3_0)
-	arg_3_0.state = var_0_3
+function var_0_0.LoadUI(arg_4_0)
+	arg_4_0.state = var_0_3
 
 	pg.UIMgr.GetInstance():LoadingOn()
-	PoolMgr.GetInstance():GetUI(var_0_1, true, function(arg_4_0)
-		arg_3_0.state = var_0_4
+
+	arg_4_0.requestUI = arg_4_0:GetLoader():GetPrefab("ui/" .. var_0_1, "", true, function(arg_5_0)
+		arg_4_0.state = var_0_4
 
 		pg.UIMgr.GetInstance():LoadingOff()
 
-		arg_3_0._go = arg_4_0
+		arg_4_0._go = arg_5_0
 
-		arg_3_0:OnLoaded()
-		arg_3_0:Flush()
-		setActive(arg_3_0._go, true)
-		pg.UIMgr.GetInstance():BlurPanel(arg_3_0._go.transform)
+		arg_4_0:OnLoaded()
+		arg_4_0:Flush()
+		setActive(arg_4_0._go, true)
+		pg.UIMgr.GetInstance():BlurPanel(arg_4_0._go.transform)
 	end)
 end
 
-function var_0_0.OnLoaded(arg_5_0)
-	arg_5_0.contentTxt = arg_5_0._go.transform:Find("window/container/scrollrect/content/Text"):GetComponent(typeof(Text))
-	arg_5_0.acceptBtn = arg_5_0._go.transform:Find("window/accept_btn")
-	arg_5_0.acceptBtnTxt = arg_5_0.acceptBtn:Find("Text"):GetComponent(typeof(Text))
-	arg_5_0.scrollrect = arg_5_0._go.transform:Find("window/container/scrollrect"):GetComponent(typeof(ScrollRect))
-	arg_5_0.titleTxt = arg_5_0._go.transform:Find("window/title"):GetComponent(typeof(Text))
-	arg_5_0.msgboxTitleTxt = arg_5_0._go.transform:Find("window/title1/Text"):GetComponent(typeof(Text))
+function var_0_0.OnLoaded(arg_6_0)
+	arg_6_0.contentTxt = arg_6_0._go.transform:Find("window/container/scrollrect/content/Text"):GetComponent(typeof(Text))
+	arg_6_0.acceptBtn = arg_6_0._go.transform:Find("window/accept_btn")
+	arg_6_0.acceptBtnTxt = arg_6_0.acceptBtn:Find("Text"):GetComponent(typeof(Text))
+	arg_6_0.scrollrect = arg_6_0._go.transform:Find("window/container/scrollrect"):GetComponent(typeof(ScrollRect))
+	arg_6_0.titleTxt = arg_6_0._go.transform:Find("window/title"):GetComponent(typeof(Text))
+	arg_6_0.msgboxTitleTxt = arg_6_0._go.transform:Find("window/title1/Text"):GetComponent(typeof(Text))
 end
 
-function var_0_0.Flush(arg_6_0)
-	arg_6_0.msgboxTitleTxt.text = i18n("title_info")
-	arg_6_0.contentTxt.text = arg_6_0.content
-	arg_6_0.acceptBtnTxt.text = i18n("word_back")
-	arg_6_0.titleTxt.text = arg_6_0.title
+function var_0_0.Flush(arg_7_0)
+	arg_7_0.msgboxTitleTxt.text = i18n("title_info")
+	arg_7_0.contentTxt.text = arg_7_0.content
+	arg_7_0.acceptBtnTxt.text = i18n("word_back")
+	arg_7_0.titleTxt.text = arg_7_0.title
 
-	local var_6_0 = not arg_6_0.forceRead
+	local var_7_0 = not arg_7_0.forceRead
 
-	onButton(nil, arg_6_0.acceptBtn, function()
-		if var_6_0 then
-			arg_6_0:Hide()
+	onButton(nil, arg_7_0.acceptBtn, function()
+		if var_7_0 then
+			arg_7_0:Hide()
 		else
 			pg.TipsMgr.GetInstance():ShowTips(i18n("read_the_user_agreement"))
 		end
 	end)
-	onScroll(nil, arg_6_0.scrollrect.gameObject, function(arg_8_0)
-		if arg_8_0.y <= 0.01 and not var_6_0 then
-			var_6_0 = true
+	onScroll(nil, arg_7_0.scrollrect.gameObject, function(arg_9_0)
+		if arg_9_0.y <= 0.01 and not var_7_0 then
+			var_7_0 = true
 
-			setButtonEnabled(arg_6_0.acceptBtn, var_6_0)
+			setButtonEnabled(arg_7_0.acceptBtn, var_7_0)
 		end
 	end)
-	setButtonEnabled(arg_6_0.acceptBtn, var_6_0)
-	scrollTo(arg_6_0.scrollrect.gameObject, 0, 1)
+	setButtonEnabled(arg_7_0.acceptBtn, var_7_0)
+	scrollTo(arg_7_0.scrollrect.gameObject, 0, 1)
 end
 
-function var_0_0.Hide(arg_9_0)
-	if arg_9_0.onClose then
-		arg_9_0.onClose()
+function var_0_0.Hide(arg_10_0)
+	if arg_10_0.onClose then
+		arg_10_0.onClose()
 	end
 
-	if arg_9_0.acceptBtn then
-		removeOnButton(arg_9_0.acceptBtn)
+	if arg_10_0.acceptBtn then
+		removeOnButton(arg_10_0.acceptBtn)
 	end
 
-	if arg_9_0.scrollrect then
-		arg_9_0.scrollrect.onValueChanged:RemoveAllListeners()
+	if arg_10_0.scrollrect then
+		arg_10_0.scrollrect.onValueChanged:RemoveAllListeners()
 	end
 
-	arg_9_0.onClose = nil
-	arg_9_0.content = nil
-	arg_9_0.forceRead = nil
-	arg_9_0.title = nil
+	arg_10_0.onClose = nil
+	arg_10_0.content = nil
+	arg_10_0.forceRead = nil
+	arg_10_0.title = nil
 
-	if arg_9_0._go then
-		pg.UIMgr.GetInstance():UnOverlayPanel(arg_9_0._go.transform, pg.UIMgr.GetInstance().UIMain)
-		PoolMgr.GetInstance():ReturnUI(var_0_1, arg_9_0._go)
+	if arg_10_0._go then
+		pg.UIMgr.GetInstance():UnOverlayPanel(arg_10_0._go.transform, pg.UIMgr.GetInstance().UIMain)
 
-		arg_9_0._go = nil
+		arg_10_0._go = nil
 	end
 
-	arg_9_0.state = var_0_2
+	if arg_10_0.requestUI then
+		arg_10_0:GetLoader():CancelRequest(arg_10_0.requestUI)
+
+		arg_10_0.requestUI = nil
+	end
+
+	arg_10_0.state = var_0_2
 end
 
-function var_0_0.ShowForBiliPrivate(arg_10_0)
-	local var_10_0 = require("GameCfg.useragreems.BiliPrivate")
-
-	arg_10_0:Show({
-		content = var_10_0.content,
-		title = var_10_0.title
-	})
-end
-
-function var_0_0.ShowForBiliLicence(arg_11_0)
-	local var_11_0 = require("GameCfg.useragreems.BiliLicence")
+function var_0_0.ShowForBiliPrivate(arg_11_0)
+	local var_11_0 = require("GameCfg.useragreems.BiliPrivate")
 
 	arg_11_0:Show({
 		content = var_11_0.content,
@@ -129,8 +130,8 @@ function var_0_0.ShowForBiliLicence(arg_11_0)
 	})
 end
 
-function var_0_0.ShowChtPrivate(arg_12_0)
-	local var_12_0 = require("GameCfg.useragreems.ChtPrivate")
+function var_0_0.ShowForBiliLicence(arg_12_0)
+	local var_12_0 = require("GameCfg.useragreems.BiliLicence")
 
 	arg_12_0:Show({
 		content = var_12_0.content,
@@ -138,11 +139,20 @@ function var_0_0.ShowChtPrivate(arg_12_0)
 	})
 end
 
-function var_0_0.ShowChtLicence(arg_13_0)
-	local var_13_0 = require("GameCfg.useragreems.ChtLicence")
+function var_0_0.ShowChtPrivate(arg_13_0)
+	local var_13_0 = require("GameCfg.useragreems.ChtPrivate")
 
 	arg_13_0:Show({
 		content = var_13_0.content,
 		title = var_13_0.title
+	})
+end
+
+function var_0_0.ShowChtLicence(arg_14_0)
+	local var_14_0 = require("GameCfg.useragreems.ChtLicence")
+
+	arg_14_0:Show({
+		content = var_14_0.content,
+		title = var_14_0.title
 	})
 end

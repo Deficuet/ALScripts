@@ -1,5 +1,4 @@
 local var_0_0 = class("HelenaScenarioPage", import("view.activity.CorePage.CoreScenarioTemplatePage"))
-local var_0_1 = import("Mgr/Pool/PoolPlural")
 
 var_0_0.LINE_COLOR = {
 	"75828c",

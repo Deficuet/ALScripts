@@ -139,7 +139,7 @@ function var_0_0.UpdateEmptyCard(arg_13_0)
 	local var_13_1 = WorldBossConst.GetCurrBossGroup()
 	local var_13_2 = var_13_0:Find("empty"):GetComponent(typeof(Image))
 
-	var_13_2.sprite = GetSpriteFromAtlas("MetaWorldboss/" .. var_13_1, "item_04")
+	var_13_2.sprite = LoadSprite("MetaWorldboss/" .. var_13_1, "item_04")
 
 	var_13_2:SetNativeSize()
 end
@@ -163,10 +163,16 @@ function var_0_0.UpdatePainting(arg_17_0, arg_17_1)
 
 		local var_17_0 = arg_17_0._tf:Find("main/label"):GetComponent(typeof(Image))
 
-		var_17_0.sprite = GetSpriteFromAtlas("MetaWorldboss/" .. arg_17_1, "title" .. arg_17_0:GetResSuffix())
+		var_17_0.sprite = LoadSprite("MetaWorldboss/" .. arg_17_1, "title" .. arg_17_0:GetResSuffix())
 
 		var_17_0:SetNativeSize()
-		setMetaPaintingPrefabAsync(arg_17_0.painting, arg_17_0.groupId, "lihuisha")
+		arg_17_0._loader:GetPaintingPrefab({
+			arg_17_0.painting,
+			arg_17_0.groupId,
+			"lihuisha",
+			nil,
+			"metapainting/"
+		}, true, nil)
 
 		local var_17_1 = WorldBossConst.MetaId2BossId(arg_17_0.groupId)
 		local var_17_2 = pg.world_joint_boss_template[var_17_1].p_offset_other or var_0_1[arg_17_0.groupId]
@@ -318,15 +324,15 @@ function var_0_0.OnInitCard(arg_33_0, arg_33_1, arg_33_2)
 end
 
 function var_0_0.UpdateCardStyle(arg_35_0, arg_35_1, arg_35_2)
-	arg_35_1:Find("raiding"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("MetaWorldboss/" .. arg_35_2, "item_03")
+	arg_35_1:Find("raiding"):GetComponent(typeof(Image)).sprite = LoadSprite("MetaWorldboss/" .. arg_35_2, "item_03")
 
 	local var_35_0 = arg_35_1:Find("empty"):GetComponent(typeof(Image))
 
-	var_35_0.sprite = GetSpriteFromAtlas("MetaWorldboss/" .. arg_35_2, "item_04")
+	var_35_0.sprite = LoadSprite("MetaWorldboss/" .. arg_35_2, "item_04")
 
 	var_35_0:SetNativeSize()
 
-	arg_35_1:Find("selected/challenging"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("MetaWorldboss/" .. arg_35_2, "item_01" .. arg_35_0:GetResSuffix())
+	arg_35_1:Find("selected/challenging"):GetComponent(typeof(Image)).sprite = LoadSprite("MetaWorldboss/" .. arg_35_2, "item_01" .. arg_35_0:GetResSuffix())
 end
 
 function var_0_0.OnPreviewCard(arg_36_0, arg_36_1, arg_36_2)
@@ -449,7 +455,6 @@ function var_0_0.removeBattleTimer(arg_43_0)
 end
 
 function var_0_0.OnDestroy(arg_44_0)
-	retMetaPaintingPrefab(arg_44_0.painting, arg_44_0.groupId)
 	arg_44_0:RemoveListeners(arg_44_0.proxy)
 	arg_44_0:removeBattleTimer()
 	arg_44_0.scrollRect:Dispose()

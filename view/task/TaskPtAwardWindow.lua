@@ -23,7 +23,7 @@ function var_0_0.UpdateList(arg_1_0, arg_1_1, arg_1_2, arg_1_3)
 				end
 
 				if arg_1_0.resIcon then
-					LoadImageSpriteAsync(arg_1_0.resIcon, arg_2_2:Find("target/icon"), false)
+					LoadImageSpriteAsync(arg_1_0.resIcon, "", arg_2_2:Find("target/icon"), false)
 				end
 
 				setActive(arg_2_2:Find("target/icon"), arg_1_0.resIcon)

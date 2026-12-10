@@ -129,8 +129,8 @@ function var_0_0.setActivity(arg_10_0, arg_10_1)
 end
 
 function var_0_0.updateUI(arg_11_0)
-	LoadImageSpriteAsync("SquareIcon/" .. arg_11_0._configData.portrait_up, arg_11_0._leftIcon1)
-	LoadImageSpriteAsync("SquareIcon/" .. arg_11_0._configData.portrait_down, arg_11_0._leftIcon2)
+	LoadImageSpriteAsync("SquareIcon/" .. arg_11_0._configData.portrait_up, "", arg_11_0._leftIcon1)
+	LoadImageSpriteAsync("SquareIcon/" .. arg_11_0._configData.portrait_down, "", arg_11_0._leftIcon2)
 
 	local var_11_0 = pg.ship_data_statistics[arg_11_0._configData.ship_id].name
 

@@ -102,7 +102,7 @@ end
 function var_0_0.sortFriends(arg_17_0)
 	if arg_17_0.contextData.sortData then
 		arg_17_0.contextData.sortData.data.func(arg_17_0.friendVOs, arg_17_0.dec)
-		setImageSprite(arg_17_0.friendIndexBtn:Find("icon"), GetSpriteFromAtlas("ui/friendsui_atlas", arg_17_0.contextData.sortData.data.spr), true)
+		setImageSprite(arg_17_0.friendIndexBtn:Find("icon"), LoadSprite("ui/friendsui_atlas", arg_17_0.contextData.sortData.data.spr), true)
 		setActive(arg_17_0.sortImgAsc, arg_17_0.dec)
 		setActive(arg_17_0.sortImgDec, not arg_17_0.dec)
 	end
@@ -124,7 +124,7 @@ function var_0_0.initFriendsSortPanel(arg_19_0)
 		local var_19_2 = cloneTplTo(var_19_1, var_19_0)
 		local var_19_3 = var_19_2:Find("arr")
 
-		setImageSprite(var_19_2:Find("Image"), GetSpriteFromAtlas("ui/friendsui_atlas", iter_19_1.spr), true)
+		setImageSprite(var_19_2:Find("Image"), LoadSprite("ui/friendsui_atlas", iter_19_1.spr), true)
 		onToggle(arg_19_0, var_19_2, function(arg_20_0)
 			if arg_20_0 then
 				arg_19_0.sortdata = iter_19_1
@@ -150,7 +150,7 @@ end
 
 function var_0_0.openFriendsSortPanel(arg_22_0)
 	if arg_22_0.contextData.sortData then
-		setImageSprite(arg_22_0.sortPanel:Find("index_button/icon"), GetSpriteFromAtlas("ui/friendsui_atlas", arg_22_0.contextData.sortData.data.spr), true)
+		setImageSprite(arg_22_0.sortPanel:Find("index_button/icon"), LoadSprite("ui/friendsui_atlas", arg_22_0.contextData.sortData.data.spr), true)
 	end
 
 	setActive(arg_22_0.sortPanel, true)

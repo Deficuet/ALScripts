@@ -152,7 +152,7 @@ function var_0_0.SetMapBg(arg_10_0, arg_10_1, arg_10_2)
 
 	parallelAsync({
 		function(arg_11_0)
-			PoolMgr.GetInstance():GetSprite("levelmap/" .. arg_10_1, "", true, function(arg_12_0)
+			LoadSpriteAsync("levelmap/" .. arg_10_1, "", function(arg_12_0)
 				setImageSprite(arg_10_0._tf, arg_12_0)
 				arg_11_0()
 			end)
@@ -164,7 +164,9 @@ function var_0_0.SetMapBg(arg_10_0, arg_10_1, arg_10_2)
 				return
 			end
 
-			PoolMgr.GetInstance():GetPrefab("ui/" .. arg_10_2, "", true, function(arg_14_0)
+			assert(not arg_10_0.request)
+
+			arg_10_0.request = arg_10_0:GetLoader():GetPrefab("ui/" .. arg_10_2, "", true, function(arg_14_0)
 				setParent(arg_14_0, arg_10_0._tf)
 				arg_10_0:AdjustMapEffect(arg_14_0)
 
@@ -180,9 +182,13 @@ end
 
 function var_0_0.ClearMapBg(arg_16_0)
 	if not IsNil(arg_16_0.effectGo) then
-		Object.Destroy(arg_16_0.effectGo)
-
 		arg_16_0.effectGo = nil
+	end
+
+	if arg_16_0.request then
+		arg_16_0:GetLoader():CancelRequest(arg_16_0.request)
+
+		arg_16_0.request = nil
 	end
 
 	for iter_16_0, iter_16_1 in ipairs(arg_16_0.paintingCanvases) do
@@ -223,13 +229,9 @@ function var_0_0.SetCommonBg(arg_18_0, arg_18_1)
 	setActive(arg_18_0._tf, false)
 	setActive(arg_18_0._tf, true)
 
-	local var_18_0 = arg_18_0._tf:GetComponent(typeof(Image)).sprite
+	local var_18_0 = arg_18_0._tf:GetComponent(typeof(Image))
 
 	setImageSprite(arg_18_0._tf, LoadSprite("commonbg/" .. arg_18_1, ""))
-
-	if var_18_0 then
-		Resources.UnloadAsset(var_18_0.texture)
-	end
 end
 
 function var_0_0.ClearSpecailBg(arg_19_0)

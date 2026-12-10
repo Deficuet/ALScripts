@@ -162,7 +162,11 @@ function var_0_0.updatePaint(arg_13_0, arg_13_1)
 			var_14_1.material = var_14_2
 		end
 
-		setPaintingPrefabAsync(var_13_6, Ship.getPaintingName(var_13_0), "build", var_13_7)
+		arg_13_0._loader:GetPaintingPrefab({
+			var_13_6,
+			Ship.getPaintingName(var_13_0),
+			"build"
+		}, true, var_13_7)
 
 		local var_13_8 = var_13_5:Find("Light1")
 		local var_13_9 = var_13_5:Find("Light2")

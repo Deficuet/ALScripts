@@ -1,6 +1,5 @@
 local var_0_0 = class("EquipmentTransformTreeScene", import("view.base.BaseUI"))
-local var_0_1 = require("Mgr/Pool/PoolPlural")
-local var_0_2 = "ui/EquipmentTransformTreeUI_atlas"
+local var_0_1 = "ui/EquipmentTransformTreeUI_atlas"
 
 function var_0_0.getUIName(arg_1_0)
 	return "EquipmentTransformTreeUI"
@@ -8,7 +7,7 @@ end
 
 function var_0_0.getResource(arg_2_0)
 	local var_2_0 = {
-		var_0_2,
+		var_0_1,
 		"weaponframes",
 		"ui/iconcolorful"
 	}
@@ -63,12 +62,11 @@ function var_0_0.init(arg_4_0)
 	arg_4_0.nodes = {}
 	arg_4_0.links = {}
 	arg_4_0.plurals = {
-		EquipNode = var_0_1.New(arg_4_0.rightPanel:Find("EquipNode").gameObject, 5),
-		Link = var_0_1.New(arg_4_0.rightPanel:Find("Link").gameObject, 8)
+		EquipNode = PoolUtil.New(arg_4_0.rightPanel:Find("EquipNode").gameObject, 5),
+		Link = PoolUtil.New(arg_4_0.rightPanel:Find("Link").gameObject, 8)
 	}
 	arg_4_0.pluralRoot = pg.PoolMgr.GetInstance().root
 	arg_4_0.top = arg_4_0._tf:Find("blur_panel")
-	arg_4_0.loader = AutoLoader.New()
 end
 
 function var_0_0.GetEnv(arg_5_0)
@@ -200,7 +198,7 @@ function var_0_0.UpdateNations(arg_15_0)
 		local var_15_1 = arg_15_0.nationToggles[iter_15_0]
 		local var_15_2 = var_15_0[iter_15_0]
 
-		arg_15_0.loader:GetSprite(var_0_2, "nation" .. var_15_2 .. "_disable", var_15_1:Find("selectedIcon"))
+		arg_15_0._loader:GetImageSprite(var_0_1, "nation" .. var_15_2 .. "_disable", var_15_1:Find("selectedIcon"))
 		setActive(var_15_1:Find("selectedCursor"), false)
 		onButton(arg_15_0, var_15_1, function()
 			if arg_15_0.contextData.nation ~= var_15_2 then
@@ -210,13 +208,13 @@ function var_0_0.UpdateNations(arg_15_0)
 					return
 				end
 
-				arg_15_0.loader:GetSprite(var_0_2, "nation" .. var_15_2, var_15_1:Find("selectedIcon"))
+				arg_15_0._loader:GetImageSprite(var_0_1, "nation" .. var_15_2, var_15_1:Find("selectedIcon"))
 
 				if arg_15_0.contextData.nation then
 					local var_16_0 = table.indexof(var_15_0, arg_15_0.contextData.nation)
 
 					setActive(arg_15_0.nationToggles[var_16_0]:Find("selectedCursor"), false)
-					arg_15_0.loader:GetSprite(var_0_2, "nation" .. arg_15_0.contextData.nation .. "_disable", arg_15_0.nationToggles[var_16_0]:Find("selectedIcon"))
+					arg_15_0._loader:GetImageSprite(var_0_1, "nation" .. arg_15_0.contextData.nation .. "_disable", arg_15_0.nationToggles[var_16_0]:Find("selectedIcon"))
 				end
 
 				arg_15_0.contextData.nation = var_15_2
@@ -256,7 +254,7 @@ function var_0_0.UpdateEquipmentTypes(arg_17_0)
 
 		local var_17_2 = var_17_0[iter_17_0]
 
-		arg_17_0.loader:GetSprite(var_0_2, "equipmentType" .. var_17_2, var_17_1:Find("itemName"), true)
+		arg_17_0._loader:GetImageSprite(var_0_1, "equipmentType" .. var_17_2, var_17_1:Find("itemName"), true)
 		setActive(var_17_1:Find("selectedframe"), false)
 		onToggle(arg_17_0, var_17_1, function(arg_18_0)
 			local var_18_0 = var_0_0.GetSortTypes(arg_17_0.env.nationsTree[arg_17_0.contextData.nation])
@@ -275,7 +273,7 @@ function var_0_0.UpdateEquipmentTypes(arg_17_0)
 	arg_17_0.leftPanel:Find("EquipmentTypes"):GetComponent(typeof(ScrollRect)).velocity = Vector2.zero
 end
 
-local var_0_3 = {
+local var_0_2 = {
 	15,
 	-4,
 	15,
@@ -338,13 +336,13 @@ function var_0_0.ResetCanvas(arg_19_0)
 				table.insert(arg_19_0.links, go(var_19_9))
 				setActive(var_19_9, true)
 				setParent(var_19_9, arg_19_0.TreeCanvas)
-				arg_19_0.loader:GetSprite(var_0_2, var_19_4[2] == 0 and "wirehead" or "wireline", var_19_9)
+				arg_19_0._loader:GetImageSprite(var_0_1, var_19_4[2] == 0 and "wirehead" or "wireline", var_19_9)
 
 				tf(var_19_9).sizeDelta = Vector2(28, 26)
 				tf(var_19_9).pivot = Vector2(0.5, 0.5)
 				tf(var_19_9).localRotation = Quaternion.Euler(0, 0, var_19_7 * 90)
 
-				local var_19_10 = Vector2(math.cos(var_19_8), math.sin(var_19_8)) * var_0_3[(var_19_7 - 1) % 4 + 1]
+				local var_19_10 = Vector2(math.cos(var_19_8), math.sin(var_19_8)) * var_0_2[(var_19_7 - 1) % 4 + 1]
 
 				tf(var_19_9).anchoredPosition = Vector2(var_19_2[1] + var_19_10.x, -var_19_2[2] + var_19_10.y)
 
@@ -353,13 +351,13 @@ function var_0_0.ResetCanvas(arg_19_0)
 				table.insert(arg_19_0.links, go(var_19_11))
 				setActive(var_19_11, true)
 				setParent(var_19_11, arg_19_0.TreeCanvas)
-				arg_19_0.loader:GetSprite(var_0_2, "wiretail", var_19_11)
+				arg_19_0._loader:GetImageSprite(var_0_1, "wiretail", var_19_11)
 
 				tf(var_19_11).sizeDelta = Vector2(28, 26)
 				tf(var_19_11).pivot = Vector2(0.5, 0.5)
 				tf(var_19_11).localRotation = Quaternion.Euler(0, 0, var_19_7 * 90)
 
-				local var_19_12 = Vector2(math.cos(var_19_8), math.sin(var_19_8)) * -var_0_3[(var_19_7 + 1) % 4 + 1]
+				local var_19_12 = Vector2(math.cos(var_19_8), math.sin(var_19_8)) * -var_0_2[(var_19_7 + 1) % 4 + 1]
 
 				tf(var_19_11).anchoredPosition = Vector2(var_19_3[1] + var_19_12.x, -var_19_3[2] + var_19_12.y)
 
@@ -368,9 +366,9 @@ function var_0_0.ResetCanvas(arg_19_0)
 				table.insert(arg_19_0.links, go(var_19_13))
 				setActive(var_19_13, true)
 				setParent(var_19_13, arg_19_0.TreeCanvas)
-				arg_19_0.loader:GetSprite(var_0_2, "wireline", var_19_13)
+				arg_19_0._loader:GetImageSprite(var_0_1, "wireline", var_19_13)
 
-				tf(var_19_13).sizeDelta = Vector2(math.max(0, var_19_6 - var_0_3[(var_19_7 - 1) % 4 + 1] - var_0_3[(var_19_7 + 1) % 4 + 1] - 28), 16)
+				tf(var_19_13).sizeDelta = Vector2(math.max(0, var_19_6 - var_0_2[(var_19_7 - 1) % 4 + 1] - var_0_2[(var_19_7 + 1) % 4 + 1] - 28), 16)
 				tf(var_19_13).pivot = Vector2(0, 0.5)
 				tf(var_19_13).localRotation = Quaternion.Euler(0, 0, var_19_7 * 90)
 
@@ -390,23 +388,23 @@ function var_0_0.ResetCanvas(arg_19_0)
 			local var_19_16 = 1
 
 			if iter_19_4 == 1 then
-				arg_19_0.loader:GetSprite(var_0_2, var_19_4[2] == 0 and "wirehead" or "wireline", var_19_15)
+				arg_19_0._loader:GetImageSprite(var_0_1, var_19_4[2] == 0 and "wirehead" or "wireline", var_19_15)
 
-				local var_19_17 = var_19_6 + 14 + var_19_16 - var_0_3[(var_19_7 - 1) % 4 + 1]
+				local var_19_17 = var_19_6 + 14 + var_19_16 - var_0_2[(var_19_7 - 1) % 4 + 1]
 
 				tf(var_19_15).sizeDelta = Vector2(var_19_17, 26)
 				tf(var_19_15).pivot = Vector2((var_19_17 - var_19_16) / var_19_17, 0.5)
 				tf(var_19_15).localRotation = Quaternion.Euler(0, 0, var_19_7 * 90)
 				tf(var_19_15).anchoredPosition = Vector2(var_19_3[1], -var_19_3[2])
 			elseif iter_19_4 + 1 == #iter_19_3 then
-				arg_19_0.loader:GetSprite(var_0_2, "wiretail", var_19_15)
+				arg_19_0._loader:GetImageSprite(var_0_1, "wiretail", var_19_15)
 
-				tf(var_19_15).sizeDelta = Vector2(var_19_6 + 14 + var_19_16 - var_0_3[(var_19_7 + 1) % 4 + 1], 26)
-				tf(var_19_15).pivot = Vector2(var_19_16 / (var_19_6 + 14 + var_19_16 - var_0_3[(var_19_7 + 1) % 4 + 1]), 0.5)
+				tf(var_19_15).sizeDelta = Vector2(var_19_6 + 14 + var_19_16 - var_0_2[(var_19_7 + 1) % 4 + 1], 26)
+				tf(var_19_15).pivot = Vector2(var_19_16 / (var_19_6 + 14 + var_19_16 - var_0_2[(var_19_7 + 1) % 4 + 1]), 0.5)
 				tf(var_19_15).localRotation = Quaternion.Euler(0, 0, var_19_7 * 90)
 				tf(var_19_15).anchoredPosition = Vector2(var_19_2[1], -var_19_2[2])
 			else
-				arg_19_0.loader:GetSprite(var_0_2, "wireline", var_19_15)
+				arg_19_0._loader:GetImageSprite(var_0_1, "wireline", var_19_15)
 
 				tf(var_19_15).sizeDelta = Vector2(var_19_6 + var_19_16 * 2, 16)
 				tf(var_19_15).pivot = Vector2(var_19_16 / (var_19_6 + var_19_16 * 2), 0.5)
@@ -508,8 +506,6 @@ function var_0_0.willExit(arg_27_0)
 	for iter_27_0, iter_27_1 in pairs(arg_27_0.plurals) do
 		iter_27_1:Clear()
 	end
-
-	arg_27_0.loader:Clear()
 end
 
 return var_0_0

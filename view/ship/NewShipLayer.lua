@@ -86,7 +86,7 @@ end
 function var_0_0.preload(arg_8_0, arg_8_1)
 	local var_8_0 = arg_8_0.contextData.ship
 
-	LoadSpriteAsync("newshipbg/bg_" .. var_8_0:rarity2bgPrintForGet(), function(arg_9_0)
+	LoadSpriteAsync("newshipbg/bg_" .. var_8_0:rarity2bgPrintForGet(), "", function(arg_9_0)
 		arg_8_0.bgSprite = arg_9_0
 		arg_8_0.isLoadBg = true
 
@@ -171,8 +171,6 @@ function var_0_0.stopVoice(arg_13_0)
 end
 
 function var_0_0.setShip(arg_14_0, arg_14_1)
-	arg_14_0:recyclePainting()
-
 	arg_14_0._shipVO = arg_14_1
 	arg_14_0.isRemoulded = arg_14_1:isRemoulded()
 
@@ -189,18 +187,18 @@ function var_0_0.setShip(arg_14_0, arg_14_1)
 			setActive(arg_14_0.metaBg, false)
 		end
 
-		if arg_14_0.designBg and arg_14_0.designName ~= "raritydesign" .. arg_14_1:getRarity() then
-			PoolMgr.GetInstance():ReturnUI(arg_14_0.designName, arg_14_0.designBg)
+		if not arg_14_0.requestDesign or arg_14_0.designName ~= "raritydesign" .. arg_14_0._shipVO:getRarity() then
+			if arg_14_0.requestDesign then
+				arg_14_0._loader:CancelRequest(arg_14_0.requestDesign)
 
-			arg_14_0.designBg = nil
-		end
+				arg_14_0.requestDesign = nil
+			end
 
-		if not arg_14_0.designBg then
-			PoolMgr.GetInstance():GetUI("raritydesign" .. arg_14_1:getRarity(), true, function(arg_15_0)
+			arg_14_0.designName = "raritydesign" .. arg_14_0._shipVO:getRarity()
+			arg_14_0.requestDesign = arg_14_0._loader:GetPrefab("ui/" .. arg_14_0.designName, "", true, function(arg_15_0)
 				arg_14_0.designBg = arg_15_0
-				arg_14_0.designName = "raritydesign" .. arg_14_1:getRarity()
 
-				arg_15_0.transform:SetParent(arg_14_0._shake, false)
+				arg_15_0.transform:SetParent(arg_14_0._tf, false)
 
 				arg_15_0.transform.localPosition = Vector3(1, 1, 1)
 				arg_15_0.transform.localScale = Vector3(1, 1, 1)
@@ -208,7 +206,7 @@ function var_0_0.setShip(arg_14_0, arg_14_1)
 				arg_15_0.transform:SetSiblingIndex(1)
 				setActive(arg_15_0, true)
 			end)
-		else
+		elseif arg_14_0.designBg then
 			setActive(arg_14_0.designBg, true)
 		end
 	elseif var_14_1 then
@@ -216,18 +214,18 @@ function var_0_0.setShip(arg_14_0, arg_14_1)
 			setActive(arg_14_0.designBg, false)
 		end
 
-		if arg_14_0.metaBg and arg_14_0.metaName ~= "raritymeta" .. arg_14_1:getRarity() then
-			PoolMgr.GetInstance():ReturnUI(arg_14_0.metaName, arg_14_0.metaBg)
+		if not arg_14_0.requestMeta or arg_14_0.metaName ~= "raritymeta" .. arg_14_0._shipVO:getRarity() then
+			if arg_14_0.requestMeta then
+				arg_14_0._loader:CancelRequest(arg_14_0.requestMeta)
 
-			arg_14_0.metaBg = nil
-		end
+				arg_14_0.requestMeta = nil
+			end
 
-		if not arg_14_0.metaBg then
-			PoolMgr.GetInstance():GetUI("raritymeta" .. arg_14_1:getRarity(), true, function(arg_16_0)
+			arg_14_0.metaName = "raritymeta" .. arg_14_0._shipVO:getRarity()
+			arg_14_0.requestMeta = arg_14_0._loader:GetPrefab("ui/" .. arg_14_0.metaName, "", true, function(arg_16_0)
 				arg_14_0.metaBg = arg_16_0
-				arg_14_0.metaName = "raritymeta" .. arg_14_1:getRarity()
 
-				arg_16_0.transform:SetParent(arg_14_0._shake, false)
+				arg_16_0.transform:SetParent(arg_14_0._tf, false)
 
 				arg_16_0.transform.localPosition = Vector3(1, 1, 1)
 				arg_16_0.transform.localScale = Vector3(1, 1, 1)
@@ -235,7 +233,7 @@ function var_0_0.setShip(arg_14_0, arg_14_1)
 				arg_16_0.transform:SetSiblingIndex(1)
 				setActive(arg_16_0, true)
 			end)
-		else
+		elseif arg_14_0.metaBg then
 			setActive(arg_14_0.metaBg, true)
 		end
 	else
@@ -250,7 +248,7 @@ function var_0_0.setShip(arg_14_0, arg_14_1)
 
 	if arg_14_1.virgin and not arg_14_0.isRemoulded and not arg_14_1:isActivityNpc() then
 		setActive(arg_14_0.newTF, true)
-		LoadImageSpriteAsync("clutter/new", arg_14_0.newTF)
+		LoadImageSpriteAsync("clutter/new", "", arg_14_0.newTF)
 
 		if OPEN_TEC_TREE_SYSTEM and table.indexof(pg.fleet_tech_ship_template.all, arg_14_0._shipVO.groupId, 1) then
 			local var_14_2 = pg.fleet_tech_ship_template[arg_14_0._shipVO.groupId].pt_get
@@ -298,11 +296,27 @@ function var_0_0.setShip(arg_14_0, arg_14_1)
 	local var_14_13 = arg_14_0._shipVO:getConfigTable()
 
 	if arg_14_0.isRemoulded then
-		setPaintingPrefabAsync(arg_14_0._paintingTF, arg_14_0._shipVO:getRemouldPainting(), "huode")
-		setPaintingPrefabAsync(arg_14_0._paintingShadowTF, arg_14_0._shipVO:getRemouldPainting(), "huode")
+		arg_14_0._loader:GetPaintingPrefab({
+			arg_14_0._paintingTF,
+			arg_14_0._shipVO:getRemouldPainting(),
+			"huode"
+		}, true, nil)
+		arg_14_0._loader:GetPaintingPrefab({
+			arg_14_0._paintingShadowTF,
+			arg_14_0._shipVO:getRemouldPainting(),
+			"huode"
+		}, true, nil)
 	else
-		setPaintingPrefabAsync(arg_14_0._paintingTF, arg_14_0._shipVO:getPainting(), "huode")
-		setPaintingPrefabAsync(arg_14_0._paintingShadowTF, arg_14_0._shipVO:getPainting(), "huode")
+		arg_14_0._loader:GetPaintingPrefab({
+			arg_14_0._paintingTF,
+			arg_14_0._shipVO:getPainting(),
+			"huode"
+		}, true, nil)
+		arg_14_0._loader:GetPaintingPrefab({
+			arg_14_0._paintingShadowTF,
+			arg_14_0._shipVO:getPainting(),
+			"huode"
+		}, true, nil)
 	end
 
 	arg_14_0._shipType.text = pg.ship_data_by_type[arg_14_0._shipVO:getShipType()].type_name
@@ -345,11 +359,11 @@ function var_0_0.setShip(arg_14_0, arg_14_1)
 	local var_14_25 = arg_14_0._shake:Find("rarity/type/rarLogo")
 
 	if arg_14_1:isMetaShip() then
-		LoadImageSpriteAsync("shiprarity/1" .. var_14_14 .. "m", var_14_24, true)
-		LoadImageSpriteAsync("shiprarity/1" .. var_14_14 .. "s", var_14_25, true)
+		LoadImageSpriteAsync("shiprarity/1" .. var_14_14 .. "m", "", var_14_24, true)
+		LoadImageSpriteAsync("shiprarity/1" .. var_14_14 .. "s", "", var_14_25, true)
 	else
-		LoadImageSpriteAsync("shiprarity/" .. (var_14_0 and "0" or "") .. var_14_14 .. "m", var_14_24, true)
-		LoadImageSpriteAsync("shiprarity/" .. (var_14_0 and "0" or "") .. var_14_14 .. "s", var_14_25, true)
+		LoadImageSpriteAsync("shiprarity/" .. (var_14_0 and "0" or "") .. var_14_14 .. "m", "", var_14_24, true)
+		LoadImageSpriteAsync("shiprarity/" .. (var_14_0 and "0" or "") .. var_14_14 .. "s", "", var_14_25, true)
 	end
 
 	setActive(var_14_22, false)
@@ -393,7 +407,7 @@ function var_0_0.setShip(arg_14_0, arg_14_1)
 
 	local var_14_35 = arg_14_0._shipVO:getConfigTable()
 
-	findTF(var_14_26, "type_bg/type"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("shiptype", tostring(arg_14_0._shipVO:getShipType()))
+	findTF(var_14_26, "type_bg/type"):GetComponent(typeof(Image)).sprite = LoadSprite("shiptype", tostring(arg_14_0._shipVO:getShipType()))
 
 	setScrollText(var_14_26:Find("name_bg/mask/Text"), arg_14_0._shipVO:getName())
 
@@ -404,11 +418,7 @@ function var_0_0.setShip(arg_14_0, arg_14_1)
 	end
 
 	if not arg_14_0.rarityEffect[var_14_14] then
-		PoolMgr.GetInstance():GetUI("getrole_" .. var_14_14, true, function(arg_19_0)
-			if IsNil(arg_14_0._tf) then
-				return
-			end
-
+		arg_14_0._loader:GetPrefab("ui/getrole_" .. var_14_14, "", true, function(arg_19_0)
 			arg_14_0.rarityEffect[var_14_14] = arg_19_0
 
 			arg_19_0.transform:SetParent(arg_14_0._tf, false)
@@ -525,14 +535,8 @@ end
 
 function var_0_0.showExitTip(arg_32_0, arg_32_1)
 	local var_32_0 = arg_32_0._shipVO:GetLockState()
-	local var_32_1 = pg.settings_other_template[22]
-	local var_32_2 = getProxy(PlayerProxy):getRawData():GetCommonFlag(_G[var_32_1.name])
 
-	if var_32_1.default == 1 then
-		var_32_2 = not var_32_2
-	end
-
-	if arg_32_0._shipVO.virgin and var_32_0 == Ship.LOCK_STATE_UNLOCK and not var_32_2 then
+	if arg_32_0._shipVO.virgin and var_32_0 == Ship.LOCK_STATE_UNLOCK and not SettingsConst.GetConfigSettingsActivate(SettingsConst.AutoLockNewShip) then
 		if arg_32_0.effectObj then
 			setActive(arg_32_0.effectObj, false)
 		end
@@ -781,248 +785,224 @@ function var_0_0.paintView(arg_49_0)
 	end
 end
 
-function var_0_0.recyclePainting(arg_57_0)
-	if arg_57_0._shipVO then
-		retPaintingPrefab(arg_57_0._paintingTF, arg_57_0._shipVO:getPainting())
-		retPaintingPrefab(arg_57_0._paintingShadowTF, arg_57_0._shipVO:getPainting())
+function var_0_0.starsAnimation(arg_57_0)
+	arg_57_0.inAnimating = true
 
-		arg_57_0._shipVO = nil
-	end
-end
-
-function var_0_0.starsAnimation(arg_58_0)
-	arg_58_0.inAnimating = true
-
-	if arg_58_0._shipVO:getMaxStar() >= 6 and PlayerPrefs.GetInt(RARE_SHIP_VIBRATE, 1) > 0 then
+	if arg_57_0._shipVO:getMaxStar() >= 6 and SettingsConst.GetConfigSettingsActivate(SettingsConst.VibrateOnNewShip) then
 		LuaHelper.Vibrate()
 	end
 
-	setActive(arg_58_0.starsCont, false)
+	setActive(arg_57_0.starsCont, false)
 
-	local var_58_0 = arg_58_0._tf:GetComponent(typeof(DftAniEvent))
+	local var_57_0 = arg_57_0._tf:GetComponent(typeof(DftAniEvent))
 
-	var_58_0:SetTriggerEvent(function(arg_59_0)
-		arg_58_0:AddLeanTween(function()
-			return LeanTween.scale(rtf(arg_58_0.starsCont), Vector3.one, 0):setOnComplete(System.Action(function()
-				setActive(arg_58_0.starsCont, true)
+	var_57_0:SetTriggerEvent(function(arg_58_0)
+		arg_57_0:AddLeanTween(function()
+			return LeanTween.scale(rtf(arg_57_0.starsCont), Vector3.one, 0):setOnComplete(System.Action(function()
+				setActive(arg_57_0.starsCont, true)
 			end))
 		end)
 
-		local var_59_0 = arg_58_0.STAR_ANIMATION_DUR1
+		local var_58_0 = arg_57_0.STAR_ANIMATION_DUR1
 
-		for iter_59_0 = 0, arg_58_0.starsCont.childCount - 1 do
-			local var_59_1 = arg_58_0.starsCont:GetChild(iter_59_0)
-			local var_59_2 = var_59_1:Find("star_empty")
-			local var_59_3 = var_59_1:Find("star")
+		for iter_58_0 = 0, arg_57_0.starsCont.childCount - 1 do
+			local var_58_1 = arg_57_0.starsCont:GetChild(iter_58_0)
+			local var_58_2 = var_58_1:Find("star_empty")
+			local var_58_3 = var_58_1:Find("star")
 
-			setActive(var_59_2, false)
-			setActive(var_59_3, false)
+			setActive(var_58_2, false)
+			setActive(var_58_3, false)
 
-			local var_59_4 = iter_59_0 * var_59_0
+			local var_58_4 = iter_58_0 * var_58_0
 
-			arg_58_0:AddLeanTween(function()
-				return LeanTween.scale(rtf(var_59_2), Vector3(1.8, 1.8, 1.8), 0):setDelay(var_59_4):setOnComplete(System.Action(function()
-					setActive(var_59_2, true)
-					arg_58_0:AddLeanTween(function()
-						return LeanTween.scale(rtf(var_59_2), Vector3(1, 1, 1), var_59_0)
+			arg_57_0:AddLeanTween(function()
+				return LeanTween.scale(rtf(var_58_2), Vector3(1.8, 1.8, 1.8), 0):setDelay(var_58_4):setOnComplete(System.Action(function()
+					setActive(var_58_2, true)
+					arg_57_0:AddLeanTween(function()
+						return LeanTween.scale(rtf(var_58_2), Vector3(1, 1, 1), var_58_0)
 					end)
 				end))
 			end)
 		end
 
-		local var_59_5 = arg_58_0._shipVO:getStar()
-		local var_59_6 = arg_58_0.STAR_ANIMATION_DUR2
-		local var_59_7 = arg_58_0.STAR_ANIMATION_DUR3
+		local var_58_5 = arg_57_0._shipVO:getStar()
+		local var_58_6 = arg_57_0.STAR_ANIMATION_DUR2
+		local var_58_7 = arg_57_0.STAR_ANIMATION_DUR3
 
-		for iter_59_1 = 0, var_59_5 - 1 do
-			local var_59_8 = arg_58_0.starsCont:GetChild(iter_59_1)
-			local var_59_9 = var_59_8:Find("star_empty")
-			local var_59_10 = var_59_8:Find("star")
-			local var_59_11 = var_59_0 * arg_58_0.starsCont.childCount + iter_59_1 * var_59_6
+		for iter_58_1 = 0, var_58_5 - 1 do
+			local var_58_8 = arg_57_0.starsCont:GetChild(iter_58_1)
+			local var_58_9 = var_58_8:Find("star_empty")
+			local var_58_10 = var_58_8:Find("star")
+			local var_58_11 = var_58_0 * arg_57_0.starsCont.childCount + iter_58_1 * var_58_6
 
-			arg_58_0:AddLeanTween(function()
-				return LeanTween.scale(rtf(var_59_10), Vector3(1.8, 1.8, 1.8), 0):setDelay(var_59_11):setOnStart(System.Action(function()
+			arg_57_0:AddLeanTween(function()
+				return LeanTween.scale(rtf(var_58_10), Vector3(1.8, 1.8, 1.8), 0):setDelay(var_58_11):setOnStart(System.Action(function()
 					pg.CriMgr.GetInstance():PlaySoundEffect_V3(SFX_UI_DOCKYARD_STAR)
 				end)):setOnComplete(System.Action(function()
-					setActive(var_59_9, false)
-					setActive(var_59_10, true)
-					arg_58_0:AddLeanTween(function()
-						return LeanTween.scale(rtf(var_59_10), Vector3(1, 1, 1), var_59_6)
+					setActive(var_58_9, false)
+					setActive(var_58_10, true)
+					arg_57_0:AddLeanTween(function()
+						return LeanTween.scale(rtf(var_58_10), Vector3(1, 1, 1), var_58_6)
 					end)
 				end))
 			end)
 
-			local var_59_12 = var_59_8:Find("light")
+			local var_58_12 = var_58_8:Find("light")
 
-			if var_59_12 then
-				arg_58_0:AddLeanTween(function()
-					return LeanTween.delayedCall(var_59_11, System.Action(function()
-						if arg_58_0.exited then
+			if var_58_12 then
+				arg_57_0:AddLeanTween(function()
+					return LeanTween.delayedCall(var_58_11, System.Action(function()
+						if arg_57_0.exited then
 							return
 						end
 
-						setActive(var_59_12, true)
+						setActive(var_58_12, true)
 					end))
 				end)
-				arg_58_0:AddLeanTween(function()
-					return LeanTween.alpha(rtf(var_59_12), 0, var_59_7):setDelay(var_59_11):setOnComplete(System.Action(function()
-						SetActive(var_59_12, false)
-						LeanTween.alpha(rtf(var_59_12), 1, 0)
+				arg_57_0:AddLeanTween(function()
+					return LeanTween.alpha(rtf(var_58_12), 0, var_58_7):setDelay(var_58_11):setOnComplete(System.Action(function()
+						SetActive(var_58_12, false)
+						LeanTween.alpha(rtf(var_58_12), 1, 0)
 					end))
 				end)
 
-				var_59_12.transform.localScale = Vector3(1, 1, 1)
+				var_58_12.transform.localScale = Vector3(1, 1, 1)
 
-				arg_58_0:AddLeanTween(function()
-					return LeanTween.scale(rtf(var_59_12), Vector3(0.5, 1, 1), arg_58_0.STAR_ANIMATION_DUR4):setDelay(var_59_11 + var_59_7 * 1 / 3)
+				arg_57_0:AddLeanTween(function()
+					return LeanTween.scale(rtf(var_58_12), Vector3(0.5, 1, 1), arg_57_0.STAR_ANIMATION_DUR4):setDelay(var_58_11 + var_58_7 * 1 / 3)
 				end)
 			end
 		end
 	end)
-	var_58_0:SetEndEvent(function(arg_74_0)
-		if arg_58_0._shipVO:getReMetaSpecialItemVO() then
-			GetComponent(arg_58_0.metaRepeatTF, "CanvasGroup").alpha = 1
+	var_57_0:SetEndEvent(function(arg_73_0)
+		if arg_57_0._shipVO:getReMetaSpecialItemVO() then
+			GetComponent(arg_57_0.metaRepeatTF, "CanvasGroup").alpha = 1
 
-			arg_58_0:managedTween(LeanTween.value, function()
-				setAnchoredPosition(arg_58_0.metaRepeatTF, {
+			arg_57_0:managedTween(LeanTween.value, function()
+				setAnchoredPosition(arg_57_0.metaRepeatTF, {
 					x = 0
 				})
 
-				arg_58_0.inAnimating = false
+				arg_57_0.inAnimating = false
 
-				setActive(arg_58_0.npc, arg_58_0._shipVO:isActivityNpc())
-				setActive(arg_58_0._shade, false)
-			end, go(arg_58_0.metaRepeatTF), arg_58_0.metaRepeatTF.rect.width, 0, 1):setOnUpdate(System.Action_float(function(arg_76_0)
-				setAnchoredPosition(arg_58_0.metaRepeatTF, {
-					x = arg_76_0
+				setActive(arg_57_0.npc, arg_57_0._shipVO:isActivityNpc())
+				setActive(arg_57_0._shade, false)
+			end, go(arg_57_0.metaRepeatTF), arg_57_0.metaRepeatTF.rect.width, 0, 1):setOnUpdate(System.Action_float(function(arg_75_0)
+				setAnchoredPosition(arg_57_0.metaRepeatTF, {
+					x = arg_75_0
 				})
 			end))
-			setAnchoredPosition(arg_58_0.metaRepeatTF, {
-				x = arg_58_0.metaRepeatTF.rect.width
+			setAnchoredPosition(arg_57_0.metaRepeatTF, {
+				x = arg_57_0.metaRepeatTF.rect.width
 			})
-			setActive(arg_58_0.metaRepeatTF, true)
+			setActive(arg_57_0.metaRepeatTF, true)
 		else
-			arg_58_0.inAnimating = false
+			arg_57_0.inAnimating = false
 
-			setActive(arg_58_0.npc, arg_58_0._shipVO:isActivityNpc())
-			setActive(arg_58_0._shade, false)
+			setActive(arg_57_0.npc, arg_57_0._shipVO:isActivityNpc())
+			setActive(arg_57_0._shade, false)
 		end
 	end)
 end
 
-function var_0_0.playOpening(arg_77_0, arg_77_1)
-	if arg_77_0._shipVO:isMetaShip() and not getProxy(ContextProxy):getContextByMediator(BuildShipMediator) then
-		if arg_77_1 then
-			arg_77_1()
+function var_0_0.playOpening(arg_76_0, arg_76_1)
+	if arg_76_0._shipVO:isMetaShip() and not getProxy(ContextProxy):getContextByMediator(BuildShipMediator) then
+		if arg_76_1 then
+			arg_76_1()
 		end
 
 		return
 	end
 
-	local var_77_0
+	local var_76_0
 
-	if arg_77_0._shipVO:isRemoulded() then
-		var_77_0 = ShipGroup.GetGroupConfig(arg_77_0._shipVO:getGroupId()).trans_skin
+	if arg_76_0._shipVO:isRemoulded() then
+		var_76_0 = ShipGroup.GetGroupConfig(arg_76_0._shipVO:getGroupId()).trans_skin
 	else
-		var_77_0 = ShipGroup.getDefaultSkin(arg_77_0._shipVO:getGroupId()).id
+		var_76_0 = ShipGroup.getDefaultSkin(arg_76_0._shipVO:getGroupId()).id
 	end
 
-	local var_77_1 = "star_level_unlock_anim_" .. var_77_0
+	local var_76_1 = "star_level_unlock_anim_" .. var_76_0
 
-	if checkABExist("ui/skinunlockanim/" .. var_77_1) then
+	if checkABExist("ui/skinunlockanim/" .. var_76_1) then
 		pg.CpkPlayMgr.GetInstance():PlayCpkMovie(function()
 			return
 		end, function()
-			if arg_77_1 then
-				arg_77_1()
+			if arg_76_1 then
+				arg_76_1()
 			end
-		end, "ui/skinunlockanim", var_77_1, true, false)
-	elseif arg_77_1 then
-		arg_77_1()
+		end, "ui/skinunlockanim", var_76_1, true, false)
+	elseif arg_76_1 then
+		arg_76_1()
 	end
 end
 
-function var_0_0.ClearTweens(arg_80_0, arg_80_1)
-	arg_80_0:cleanManagedTween(true)
+function var_0_0.ClearTweens(arg_79_0, arg_79_1)
+	arg_79_0:cleanManagedTween(true)
 end
 
-function var_0_0.willExit(arg_81_0)
+function var_0_0.willExit(arg_80_0)
 	pg.CpkPlayMgr.GetInstance():DisposeCpkMovie()
-	arg_81_0:StopAutoExitTimer()
-	arg_81_0:DestroyNewShipDocumentView()
+	arg_80_0:StopAutoExitTimer()
+	arg_80_0:DestroyNewShipDocumentView()
 
-	if arg_81_0.designBg then
-		PoolMgr.GetInstance():ReturnUI(arg_81_0.designName, arg_81_0.designBg)
+	if arg_80_0.dragTrigger then
+		ClearEventTrigger(arg_80_0.dragTrigger)
+
+		arg_80_0.dragTrigger = nil
 	end
 
-	if arg_81_0.metaBg then
-		PoolMgr.GetInstance():ReturnUI(arg_81_0.metaName, arg_81_0.metaBg)
+	if not arg_80_0.isRemoulded then
+		pg.TipsMgr.GetInstance():ShowTips(i18n("ship_newShipLayer_get", pg.ship_data_by_type[arg_80_0._shipVO:getShipType()].type_name, arg_80_0._shipVO:getName()), COLOR_GREEN)
 	end
 
-	for iter_81_0, iter_81_1 in pairs(arg_81_0.rarityEffect) do
-		if iter_81_1 then
-			PoolMgr.GetInstance():ReturnUI("getrole_" .. iter_81_0, iter_81_1)
-		end
+	pg.UIMgr.GetInstance():UnOverlayPanel(arg_80_0._tf)
+	arg_80_0:stopVoice()
+
+	if arg_80_0.loadedCVBankName then
+		pg.CriMgr.UnloadCVBank(arg_80_0.loadedCVBankName)
+
+		arg_80_0.loadedCVBankName = nil
 	end
 
-	if arg_81_0.dragTrigger then
-		ClearEventTrigger(arg_81_0.dragTrigger)
-
-		arg_81_0.dragTrigger = nil
-	end
-
-	if not arg_81_0.isRemoulded then
-		pg.TipsMgr.GetInstance():ShowTips(i18n("ship_newShipLayer_get", pg.ship_data_by_type[arg_81_0._shipVO:getShipType()].type_name, arg_81_0._shipVO:getName()), COLOR_GREEN)
-	end
-
-	arg_81_0:recyclePainting()
-	pg.UIMgr.GetInstance():UnOverlayPanel(arg_81_0._tf)
-	arg_81_0:stopVoice()
-
-	if arg_81_0.loadedCVBankName then
-		pg.CriMgr.UnloadCVBank(arg_81_0.loadedCVBankName)
-
-		arg_81_0.loadedCVBankName = nil
-	end
-
-	if LeanTween.isTweening(go(arg_81_0.rarityTF)) then
-		LeanTween.cancel(go(arg_81_0.rarityTF))
+	if LeanTween.isTweening(go(arg_80_0.rarityTF)) then
+		LeanTween.cancel(go(arg_80_0.rarityTF))
 	end
 
 	cameraPaintViewAdjust(false)
 end
 
-function var_0_0.DisplayNewShipDocumentView(arg_82_0)
-	arg_82_0.newShipDocumentView = NewShipDocumentView.New(arg_82_0._shake:Find("ForNotch"), arg_82_0.event, arg_82_0.contextData)
+function var_0_0.DisplayNewShipDocumentView(arg_81_0)
+	arg_81_0.newShipDocumentView = NewShipDocumentView.New(arg_81_0._shake:Find("ForNotch"), arg_81_0.event, arg_81_0.contextData)
 
-	arg_82_0.newShipDocumentView:Load()
+	arg_81_0.newShipDocumentView:Load()
 
-	local function var_82_0()
-		if not arg_82_0.isLoadBg then
+	local function var_81_0()
+		if not arg_81_0.isLoadBg then
 			return
 		end
 
-		arg_82_0:showExitTip()
+		arg_81_0:showExitTip()
 	end
 
-	arg_82_0.newShipDocumentView:ActionInvoke("SetParams", arg_82_0._shipVO, var_82_0)
-	arg_82_0.newShipDocumentView:ActionInvoke("RefreshUI")
+	arg_81_0.newShipDocumentView:ActionInvoke("SetParams", arg_81_0._shipVO, var_81_0)
+	arg_81_0.newShipDocumentView:ActionInvoke("RefreshUI")
 end
 
-function var_0_0.DestroyNewShipDocumentView(arg_84_0)
-	if arg_84_0.newShipDocumentView and arg_84_0.newShipDocumentView:CheckState(BaseSubView.STATES.INITED) then
-		arg_84_0.newShipDocumentView:Destroy()
+function var_0_0.DestroyNewShipDocumentView(arg_83_0)
+	if arg_83_0.newShipDocumentView and arg_83_0.newShipDocumentView:CheckState(BaseSubView.STATES.INITED) then
+		arg_83_0.newShipDocumentView:Destroy()
 	end
 end
 
-function var_0_0.StopAutoExitTimer(arg_85_0)
-	if not arg_85_0.autoExitTimer then
+function var_0_0.StopAutoExitTimer(arg_84_0)
+	if not arg_84_0.autoExitTimer then
 		return
 	end
 
-	arg_85_0.autoExitTimer:Stop()
+	arg_84_0.autoExitTimer:Stop()
 
-	arg_85_0.autoExitTimer = nil
+	arg_84_0.autoExitTimer = nil
 end
 
 return var_0_0

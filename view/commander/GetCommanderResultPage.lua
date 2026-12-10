@@ -52,13 +52,19 @@ function var_0_0.UpdateCommander(arg_8_0, arg_8_1, arg_8_2)
 			"SSR"
 		}
 		local var_8_1 = arg_8_1:getRarity()
-		local var_8_2 = GetSpriteFromAtlas("ui/CommanderBuildResultUI_atlas", var_8_0[var_8_1])
+		local var_8_2 = LoadSprite("ui/CommanderBuildResultUI_atlas", var_8_0[var_8_1])
 		local var_8_3 = arg_8_1:getPainting()
 		local var_8_4 = arg_8_2:Find("info/mask/paint")
 
 		arg_8_2:Find("info/frame"):GetComponent(typeof(Image)).sprite = var_8_2
 
-		setCommanderPaintingPrefab(var_8_4, var_8_3, "result2")
+		arg_8_0._loader:GetPaintingPrefab({
+			var_8_4,
+			var_8_3,
+			"result2",
+			nil,
+			"commanderpainting/"
+		}, false, nil)
 		arg_8_0:UpdateTalent(arg_8_1, arg_8_2)
 
 		arg_8_0.paintings[var_8_3] = var_8_4
@@ -92,10 +98,6 @@ function var_0_0.OnDestroy(arg_12_0)
 		arg_12_0.treePanel:Destroy()
 
 		arg_12_0.treePanel = nil
-	end
-
-	for iter_12_0, iter_12_1 in ipairs(arg_12_0.paintings) do
-		retCommanderPaintingPrefab(iter_12_1, iter_12_0)
 	end
 
 	arg_12_0.paintings = {}

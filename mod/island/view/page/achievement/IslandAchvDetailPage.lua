@@ -52,7 +52,7 @@ function var_0_0.InitToggle(arg_8_0, arg_8_1, arg_8_2)
 
 	local var_8_1 = pg.island_achievement_group[var_8_0]
 
-	LoadImageSpriteAtlasAsync("islandachievement", var_8_1.icon, arg_8_2:Find("icon"), true)
+	LoadImageSpriteAsync("islandachievement", var_8_1.icon, arg_8_2:Find("icon"), true)
 	setText(arg_8_2:Find("name"), var_8_1.name)
 	onToggle(arg_8_0, arg_8_2, function(arg_9_0)
 		if arg_9_0 then

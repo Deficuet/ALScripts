@@ -42,34 +42,31 @@ function var_0_0.GenPool(arg_2_0, arg_2_1)
 
 	for iter_2_0, iter_2_1 in ipairs(var_2_0) do
 		table.insert(var_2_3, function(arg_3_0)
-			ResourceMgr.Inst:getAssetAsync("ui/" .. iter_2_1, "", typeof(Object), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_4_0)
+			LoadAnyAsync("ui/" .. iter_2_1, "", typeof(Object), function(arg_4_0)
 				if arg_2_0.exited then
 					return
 				end
 
 				local var_4_0 = var_2_1[iter_2_0]
-				local var_4_1 = Object.Instantiate(arg_4_0)
 
-				arg_2_0.pools[iter_2_1] = CourtYardPool.New(arg_2_1, var_4_1, unpack(var_4_0))
+				arg_2_0.pools[iter_2_1] = CourtYardPool.New(arg_2_1, arg_4_0, unpack(var_4_0))
 
 				arg_3_0()
-			end), true, true)
+			end)
 		end)
 	end
 
 	for iter_2_2, iter_2_3 in ipairs(var_2_2) do
 		table.insert(var_2_3, function(arg_5_0)
-			ResourceMgr.Inst:getAssetAsync("Effect/" .. iter_2_3, "", typeof(Object), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_6_0)
+			LoadAnyAsync("Effect/" .. iter_2_3, "", typeof(Object), function(arg_6_0)
 				if arg_2_0.exited then
 					return
 				end
 
-				local var_6_0 = Object.Instantiate(arg_6_0)
-
-				arg_2_0.pools[iter_2_3] = CourtYardEffectPool.New(arg_2_1, var_6_0, 0, 3)
+				arg_2_0.pools[iter_2_3] = CourtYardEffectPool.New(arg_2_1, arg_6_0, 0, 3)
 
 				arg_5_0()
-			end), true, true)
+			end)
 		end)
 	end
 

@@ -186,8 +186,8 @@ function var_0_0.selectPage(arg_14_0, arg_14_1)
 
 	local var_14_2 = arg_14_0:getResIconPath()
 
-	LoadImageSpriteAsync(var_14_2, findTF(arg_14_0._tf, "ad/pt/img/icon"), false)
-	LoadImageSpriteAsync(var_14_2, findTF(arg_14_0._tf, "ad/btnPay/img/icon"), false)
+	LoadImageSpriteAsync(var_14_2, "", findTF(arg_14_0._tf, "ad/pt/img/icon"), false)
+	LoadImageSpriteAsync(var_14_2, "", findTF(arg_14_0._tf, "ad/btnPay/img/icon"), false)
 end
 
 function var_0_0.updateUI(arg_15_0)

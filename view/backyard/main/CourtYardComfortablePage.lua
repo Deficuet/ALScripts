@@ -74,7 +74,7 @@ function var_0_0.FlushExpression(arg_10_0, arg_10_1)
 
 	arg_10_0.expressionTxt.text = i18n("backyard_backyardScene_expression_label_" .. var_10_0)
 
-	LoadSpriteAtlasAsync("ui/CourtyardUI_atlas", "express_" .. var_10_0, function(arg_11_0)
+	LoadSpriteAsync("ui/CourtyardUI_atlas", "express_" .. var_10_0, function(arg_11_0)
 		if arg_10_0.exited then
 			return
 		end
@@ -104,7 +104,7 @@ function var_0_0.FlushList(arg_12_0)
 		if arg_13_0 == UIItemList.EventUpdate then
 			local var_13_0 = arg_13_1 + 1
 
-			LoadSpriteAtlasAsync("ui/CourtyardUI_atlas", "icon_" .. var_13_0, function(arg_14_0)
+			LoadSpriteAsync("ui/CourtyardUI_atlas", "icon_" .. var_13_0, function(arg_14_0)
 				if arg_12_0.exited then
 					return
 				end

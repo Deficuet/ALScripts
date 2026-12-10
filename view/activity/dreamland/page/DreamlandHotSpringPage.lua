@@ -104,7 +104,7 @@ function var_0_0.UpdateShipSlot(arg_13_0, arg_13_1, arg_13_2)
 	local var_13_3 = arg_13_0.iconList[var_13_2]
 	local var_13_4
 
-	var_13_4.sprite, var_13_4 = GetSpriteFromAtlas("ui/DlHotSpringUI_atlas", var_13_3), arg_13_1:Find("ship/icon"):GetComponent(typeof(Image))
+	var_13_4.sprite, var_13_4 = LoadSprite("ui/DlHotSpringUI_atlas", var_13_3), arg_13_1:Find("ship/icon"):GetComponent(typeof(Image))
 
 	var_13_4:SetNativeSize()
 end

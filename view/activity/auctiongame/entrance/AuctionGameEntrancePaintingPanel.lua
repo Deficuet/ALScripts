@@ -54,10 +54,15 @@ function var_0_0.didEnter(arg_9_0)
 end
 
 function var_0_0.RefreshPainting(arg_10_0)
-	setPaintingPrefabAsync(arg_10_0.uiPaintingTf, arg_10_0:GetPaintingName(), "biandui", nil, {
-		skinID = arg_10_0.shipVO:getSkinId(),
-		rotateZ = arg_10_0.paintingDefaultAngle.z
-	})
+	arg_10_0:GetLoader():GetPaintingPrefab({
+		arg_10_0.uiPaintingTf,
+		arg_10_0:GetPaintingName(),
+		"biandui",
+		[6] = {
+			skinID = arg_10_0.shipVO:getSkinId(),
+			rotateZ = arg_10_0.paintingDefaultAngle.z
+		}
+	}, true, nil)
 end
 
 function var_0_0.SwitchDisplayPanel(arg_11_0, arg_11_1)
@@ -72,7 +77,7 @@ end
 function var_0_0.willExit(arg_13_0)
 	arg_13_0:detach()
 	arg_13_0.paintingEventCom:SetEndEvent(nil)
-	retPaintingPrefab(arg_13_0.uiPaintingTf, arg_13_0:GetPaintingName())
+	arg_13_0:GetLoader():RemoveInst(arg_13_0.uiPaintingTf)
 end
 
 return var_0_0

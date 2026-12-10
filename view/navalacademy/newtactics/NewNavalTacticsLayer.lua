@@ -217,11 +217,11 @@ function var_0_0.OnUpdateQuickFinishPanel(arg_28_0)
 end
 
 function var_0_0.SetPainting(arg_29_0)
-	ResourceMgr.Inst:getAssetAsync("Clutter/class_painting", "", typeof(Sprite), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_30_0)
+	LoadAnyAsync("Clutter/class_painting", "", typeof(Sprite), function(arg_30_0)
 		arg_29_0.painting.sprite = arg_30_0
 
 		arg_29_0.painting:SetNativeSize()
-	end), true, true)
+	end)
 end
 
 function var_0_0.ShowMetaShipSkill(arg_31_0, arg_31_1)

@@ -290,7 +290,7 @@ function var_0_0.UpdateEquipmentPanel(arg_14_0, arg_14_1, arg_14_2, arg_14_3)
 
 		if arg_14_2:getConfig("ammo_icon")[1] then
 			setActive(findTF(var_14_1, "cont/icon_ammo"), true)
-			setImageSprite(findTF(var_14_1, "cont/icon_ammo"), GetSpriteFromAtlas("ammo", arg_14_2:getConfig("ammo_icon")[1]))
+			setImageSprite(findTF(var_14_1, "cont/icon_ammo"), LoadSprite("ammo", arg_14_2:getConfig("ammo_icon")[1]))
 		else
 			setActive(findTF(var_14_1, "cont/icon_ammo"), false)
 		end

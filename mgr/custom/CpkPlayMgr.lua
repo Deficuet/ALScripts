@@ -116,7 +116,7 @@ function var_0_0.PlayCpkMovie(arg_4_0, arg_4_1, arg_4_2, arg_4_3, arg_4_4, arg_4
 	end
 
 	if IsNil(arg_4_0._mainTF) then
-		LoadAndInstantiateAsync(arg_4_3, arg_4_4, function(arg_12_0)
+		LoadAnyAsync(arg_4_3 .. "/" .. arg_4_4, "", typeof(GameObject), function(arg_12_0)
 			pg.UIMgr.GetInstance():LoadingOff()
 
 			arg_4_0._closeLimit = Time.realtimeSinceStartup + 1

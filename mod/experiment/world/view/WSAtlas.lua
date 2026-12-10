@@ -203,75 +203,65 @@ function var_0_0.DestroyActiveMark(arg_21_0)
 end
 
 function var_0_0.LoadExtraMarkPrefab(arg_22_0, arg_22_1, arg_22_2, arg_22_3)
-	local var_22_0 = PoolMgr.GetInstance()
+	arg_22_0:GetLoader():RegisterInst(arg_22_1, arg_22_0:GetLoader():GetPrefab("world/mark/" .. arg_22_2, "", true, function(arg_23_0)
+		arg_23_0.name = arg_22_2
 
-	var_22_0:GetPrefab("world/mark/" .. arg_22_2, arg_22_2, true, function(arg_23_0)
-		if IsNil(arg_22_1) then
-			var_22_0:ReturnPrefab("world/mark/" .. arg_22_2, arg_22_2, arg_23_0, true)
-		else
-			arg_23_0.name = arg_22_2
-
-			tf(arg_23_0):SetParent(arg_22_1, false)
-			setActive(arg_23_0, true)
-			existCall(arg_22_3, tf(arg_23_0))
-		end
-	end)
+		tf(arg_23_0):SetParent(arg_22_1, false)
+		setActive(arg_23_0, true)
+		existCall(arg_22_3, tf(arg_23_0))
+	end))
 end
 
 function var_0_0.RemoveExtraMarkPrefab(arg_24_0, arg_24_1)
-	local var_24_0 = PoolMgr.GetInstance()
-
-	eachChild(arg_24_1, function(arg_25_0)
-		var_24_0:ReturnPrefab("world/mark/" .. arg_25_0.name, arg_25_0.name, go(arg_25_0), true)
-	end)
+	arg_24_0:GetLoader():RemoveInst(arg_24_1)
 end
 
-function var_0_0.DoUpdatExtraMark(arg_26_0, arg_26_1, arg_26_2, arg_26_3, arg_26_4)
-	local var_26_0 = arg_26_1:Find(arg_26_2)
+function var_0_0.DoUpdatExtraMark(arg_25_0, arg_25_1, arg_25_2, arg_25_3, arg_25_4)
+	local var_25_0 = arg_25_1:Find(arg_25_2)
 
-	if var_26_0 then
-		setActive(var_26_0, arg_26_3)
-		existCall(arg_26_4, var_26_0)
-	elseif arg_26_3 then
-		arg_26_0:LoadExtraMarkPrefab(arg_26_1, arg_26_2, arg_26_4)
+	if var_25_0 then
+		setActive(var_25_0, arg_25_3)
+		existCall(arg_25_4, var_25_0)
+	elseif arg_25_3 then
+		arg_25_0:LoadExtraMarkPrefab(arg_25_1, arg_25_2, arg_25_4)
 	end
 end
 
-function var_0_0.OnUpdateActiveEntrance(arg_27_0, arg_27_1, arg_27_2, arg_27_3)
-	if arg_27_3 then
-		arg_27_0.tfActiveMark.localPosition = WorldConst.CalcModelPosition(arg_27_3, arg_27_0.spriteBaseSize)
+function var_0_0.OnUpdateActiveEntrance(arg_26_0, arg_26_1, arg_26_2, arg_26_3)
+	if arg_26_3 then
+		arg_26_0.tfActiveMark.localPosition = WorldConst.CalcModelPosition(arg_26_3, arg_26_0.spriteBaseSize)
 	end
 
-	setActive(arg_27_0.tfActiveMark, arg_27_3)
+	setActive(arg_26_0.tfActiveMark, arg_26_3)
 end
 
-function var_0_0.UpdateStaticMark(arg_28_0, arg_28_1)
-	for iter_28_0, iter_28_1 in pairs(arg_28_0.staticEntranceDic) do
-		arg_28_0:ActiveStatic(arg_28_0.atlas:GetEntrance(iter_28_0), false)
+function var_0_0.UpdateStaticMark(arg_27_0, arg_27_1)
+	for iter_27_0, iter_27_1 in pairs(arg_27_0.staticEntranceDic) do
+		arg_27_0:ActiveStatic(arg_27_0.atlas:GetEntrance(iter_27_0), false)
 	end
 
-	for iter_28_2, iter_28_3 in pairs(arg_28_1 or {}) do
-		if iter_28_3 then
-			arg_28_0:ActiveStatic(arg_28_0.atlas:GetEntrance(iter_28_2), true)
+	for iter_27_2, iter_27_3 in pairs(arg_27_1 or {}) do
+		if iter_27_3 then
+			arg_27_0:ActiveStatic(arg_27_0.atlas:GetEntrance(iter_27_2), true)
 		end
 	end
 end
 
-function var_0_0.OnUpdatePressingAward(arg_29_0, arg_29_1, arg_29_2, arg_29_3)
-	arg_29_3 = arg_29_3 or arg_29_0.atlas.transportDic
+function var_0_0.OnUpdatePressingAward(arg_28_0, arg_28_1, arg_28_2, arg_28_3)
+	arg_28_3 = arg_28_3 or arg_28_0.atlas.transportDic
 
-	for iter_29_0, iter_29_1 in pairs(arg_29_3) do
-		if iter_29_1 then
-			arg_29_0:UpdateEntranceMask(arg_29_0.atlas:GetEntrance(iter_29_0))
+	for iter_28_0, iter_28_1 in pairs(arg_28_3) do
+		if iter_28_1 then
+			arg_28_0:UpdateEntranceMask(arg_28_0.atlas:GetEntrance(iter_28_0))
 		end
 	end
 end
 
-function var_0_0.UpdateCenterEffectDisplay(arg_30_0)
-	local var_30_0 = nowWorld():CheckAreaUnlock(5)
+function var_0_0.UpdateCenterEffectDisplay(arg_29_0)
+	local var_29_0 = nowWorld():CheckAreaUnlock(5)
 
-	setActive(arg_30_0.tfEntity:Find("decolation_layer/DSJ_xuanwo"), not var_30_0)
-	setActive(arg_30_0.tfEntity:Find("decolation_layer/DSJ_xuanwo_jianhua"), var_30_0)
+	setActive(arg_29_0.tfEntity:Find("decolation_layer/DSJ_xuanwo"), not var_29_0)
+	setActive(arg_29_0.tfEntity:Find("decolation_layer/DSJ_xuanwo_jianhua"), var_29_0)
 end
 
 return var_0_0

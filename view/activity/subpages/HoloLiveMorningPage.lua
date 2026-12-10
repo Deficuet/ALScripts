@@ -131,7 +131,7 @@ function var_0_0.updateTaskPanel(arg_12_0)
 
 	local var_12_0 = "img_char_" .. arg_12_0.curShipGroupID
 
-	LoadSpriteAtlasAsync("ui/activityuipage/hololivemorningpage", var_12_0, function(arg_13_0)
+	LoadSpriteAsync("ui/activityuipage/hololivemorningpage", var_12_0, function(arg_13_0)
 		if arg_12_0.curShipGroupID == 1050001 then
 			rtf(arg_12_0.charImg).sizeDelta = Vector2(1058, 714)
 
@@ -151,7 +151,7 @@ function var_0_0.updateTaskPanel(arg_12_0)
 
 	local var_12_1 = "img_name_" .. arg_12_0.curShipGroupID
 
-	LoadSpriteAtlasAsync("ui/activityuipage/hololivemorningpage", var_12_1, function(arg_14_0)
+	LoadSpriteAsync("ui/activityuipage/hololivemorningpage", var_12_1, function(arg_14_0)
 		setImageSprite(arg_12_0.nameImg, arg_14_0, true)
 	end)
 	setText(arg_12_0.dayText, arg_12_0.progressStep .. "/" .. arg_12_0.configData.total_num)

@@ -116,29 +116,155 @@ function var_0_0.IsRecrew(arg_15_0)
 	return PlayerPrefs.GetInt(var_15_1) > 0
 end
 
-function var_0_0.GetOptionBranchByStoryName(arg_16_0, arg_16_1)
-	local var_16_0 = pg.activity_sp_story
-	local var_16_1
+var_0_0.STATUS = {
+	ACTIVE = 2,
+	INACTIVE = 1,
+	READED = 3
+}
 
-	for iter_16_0, iter_16_1 in pairs(var_16_0) do
-		if iter_16_1.story == arg_16_0 then
-			var_16_1 = iter_16_0
+function var_0_0.CalcNodesStatus(arg_16_0, arg_16_1)
+	local var_16_0 = var_0_0.STATUS
+	local var_16_1 = 0
+	local var_16_2 = 0
+	local var_16_3 = false
+	local var_16_4 = pg.NewStoryMgr.GetInstance()
+	local var_16_5 = getProxy(TaskProxy)
+	local var_16_6 = {}
+
+	for iter_16_0, iter_16_1 in ipairs(arg_16_0) do
+		var_16_6[iter_16_1:GetConfigID()] = {}
+	end
+
+	for iter_16_2, iter_16_3 in ipairs(arg_16_0) do
+		local var_16_7 = iter_16_3:GetConfigID()
+		local var_16_8 = true
+		local var_16_9 = var_16_0.INACTIVE
+		local var_16_10 = iter_16_3:GetStoryName()
+		local var_16_11 = false
+
+		if var_16_10 and var_16_10 ~= "" then
+			var_16_11 = var_16_4:IsPlayed(var_16_10)
+			var_16_1 = var_16_1 + (var_16_11 and 1 or 0)
+			var_16_2 = var_16_2 + 1
+		end
+
+		if not var_16_11 then
+			local var_16_12 = {}
+
+			for iter_16_4, iter_16_5 in ipairs(iter_16_3:GetUnlockConditions()) do
+				local var_16_13 = true
+
+				if iter_16_5[1] == var_0_0.CONDITION.TIME then
+					var_16_13 = pg.TimeMgr.GetInstance():parseTimeFromConfig(iter_16_5[2]) <= pg.TimeMgr.GetInstance():GetServerTime()
+				elseif iter_16_5[1] == var_0_0.CONDITION.PASSCHAPTER then
+					var_16_13 = iter_16_4.all(iter_16_5[2], function(arg_17_0)
+						return getProxy(ChapterProxy):getChapterById(arg_17_0, true):isClear()
+					end)
+				elseif iter_16_5[1] == var_0_0.CONDITION.PT then
+					local var_16_14 = iter_16_5[2][1]
+					local var_16_15 = iter_16_5[2][2]
+					local var_16_16 = iter_16_5[2][3]
+					local var_16_17 = 0
+
+					if var_16_14 == DROP_TYPE_RESOURCE then
+						var_16_17 = getProxy(PlayerProxy):getRawData():getResource(var_16_15)
+					elseif var_16_14 == DROP_TYPE_ITEM then
+						var_16_17 = getProxy(BagProxy):getItemCountById(var_16_15)
+					end
+
+					var_16_13 = var_16_16 <= var_16_17
+					var_16_6[var_16_7].reuqire = var_16_16
+				elseif iter_16_5[1] == var_0_0.CONDITION.PRE_PASSED then
+					local var_16_18 = var_16_6[iter_16_3:GetPreEvent()]
+
+					var_16_13 = var_16_18 ~= nil and var_16_18.status == var_16_0.READED
+				elseif iter_16_5[1] == var_0_0.CONDITION.TASK_FINISHED then
+					local var_16_19 = var_16_5:getFinishTaskById(iter_16_5[2]) ~= nil
+
+					var_16_13 = var_16_19
+					var_16_6[var_16_7].hasTaskCondition = true
+					var_16_6[var_16_7].taskConditionFinished = var_16_19
+
+					if not var_16_19 and iter_16_5[3] and iter_16_5[3] ~= "" then
+						var_16_6[var_16_7].taskConditionTextKey = iter_16_5[3]
+					end
+				end
+
+				table.insert(var_16_12, var_16_13)
+
+				var_16_8 = var_16_8 and var_16_13
+			end
+
+			var_16_6[var_16_7].conditionFinishedList = var_16_12
+		end
+
+		if var_16_11 then
+			var_16_9 = var_16_0.READED
+		elseif var_16_8 then
+			var_16_9 = var_16_0.ACTIVE
+		end
+
+		var_16_6[var_16_7].status = var_16_9
+
+		if var_16_9 == var_16_0.ACTIVE then
+			var_16_3 = true
+
+			if arg_16_1 then
+				break
+			end
 		end
 	end
 
-	local var_16_2
+	return var_16_6, var_16_1, var_16_2, var_16_3
+end
 
-	for iter_16_2, iter_16_3 in pairs(var_16_0) do
-		if iter_16_3.lock then
-			_.each(iter_16_3.lock, function(arg_17_0)
-				if arg_17_0[1] == var_0_0.CONDITION.PRE_OPTION and arg_17_0[2] == var_16_1 and arg_17_0[3] == arg_16_1 then
-					var_16_2 = iter_16_3
+function var_0_0.HasReadableStory(arg_18_0)
+	if not arg_18_0 then
+		return false
+	end
+
+	local var_18_0 = arg_18_0:getConfig("config_client").storys
+
+	if not var_18_0 then
+		return false
+	end
+
+	local var_18_1 = {}
+
+	for iter_18_0, iter_18_1 in ipairs(var_18_0) do
+		table.insert(var_18_1, var_0_0.New({
+			configId = iter_18_1
+		}))
+	end
+
+	local var_18_2, var_18_3, var_18_4, var_18_5 = var_0_0.CalcNodesStatus(var_18_1, true)
+
+	return var_18_5
+end
+
+function var_0_0.GetOptionBranchByStoryName(arg_19_0, arg_19_1)
+	local var_19_0 = pg.activity_sp_story
+	local var_19_1
+
+	for iter_19_0, iter_19_1 in pairs(var_19_0) do
+		if iter_19_1.story == arg_19_0 then
+			var_19_1 = iter_19_0
+		end
+	end
+
+	local var_19_2
+
+	for iter_19_2, iter_19_3 in pairs(var_19_0) do
+		if iter_19_3.lock then
+			_.each(iter_19_3.lock, function(arg_20_0)
+				if arg_20_0[1] == var_0_0.CONDITION.PRE_OPTION and arg_20_0[2] == var_19_1 and arg_20_0[3] == arg_19_1 then
+					var_19_2 = iter_19_3
 				end
 			end)
 		end
 	end
 
-	return var_16_2
+	return var_19_2
 end
 
 return var_0_0

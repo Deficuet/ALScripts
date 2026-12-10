@@ -81,7 +81,7 @@ end
 function var_0_0.didEnter(arg_4_0)
 	local var_4_0 = "neweducateicon/" .. arg_4_0.contextData.char:getConfig("child2_data_personality_icon")[2]
 
-	LoadImageSpriteAsync(var_4_0, arg_4_0.mindBtn, true)
+	LoadImageSpriteAsync(var_4_0, "", arg_4_0.mindBtn, true)
 	onButton(arg_4_0, arg_4_0.paintTF:Find("fitter"), function()
 		arg_4_0:ShowDialogue()
 	end, SFX_PANEL)
@@ -206,7 +206,11 @@ function var_0_0.UpdatePaintingUI(arg_22_0)
 
 	arg_22_0.paintingName = arg_22_0.contextData.char:GetPaintingName()
 
-	setPaintingPrefab(arg_22_0.paintTF, arg_22_0.paintingName, "yangcheng")
+	arg_22_0._loader:GetPaintingPrefab({
+		arg_22_0.paintTF,
+		arg_22_0.paintingName,
+		"yangcheng"
+	}, false, nil)
 
 	arg_22_0.wordList, arg_22_0.faceList = arg_22_0.contextData.char:GetMainDialogueInfo()
 end
@@ -256,7 +260,7 @@ function var_0_0.UpdatePaintingFace(arg_25_0, arg_25_1)
 				setActive(var_25_0, false)
 			end
 		else
-			local var_25_4 = GetSpriteFromAtlas("paintingface/" .. arg_25_0.paintingName, var_25_3)
+			local var_25_4 = LoadSprite("paintingface/" .. arg_25_0.paintingName, var_25_3)
 
 			if var_25_0 and var_25_4 then
 				setImageSprite(var_25_0, var_25_4)
@@ -277,7 +281,7 @@ function var_0_0.ShowDialogue(arg_26_0)
 
 	setText(arg_26_0.dialogueContent, var_26_2)
 
-	local var_26_3 = GetSpriteFromAtlas("paintingface/" .. arg_26_0.paintingName, arg_26_0.faceList[var_26_0])
+	local var_26_3 = LoadSprite("paintingface/" .. arg_26_0.paintingName, arg_26_0.faceList[var_26_0])
 	local var_26_4 = arg_26_0.paintTF:Find("fitter"):GetChild(0):Find("face")
 
 	if var_26_4 and var_26_3 then

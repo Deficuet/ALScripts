@@ -113,7 +113,7 @@ function var_0_0.Update(arg_3_0, arg_3_1, arg_3_2, arg_3_3, arg_3_4)
 
 	arg_3_0._icon.sprite = nil
 
-	LoadSpriteAsync("shipYardIcon/" .. var_3_2, function(arg_4_0)
+	LoadSpriteAsync("shipYardIcon/" .. var_3_2, "", function(arg_4_0)
 		if not IsNil(arg_3_0._icon) then
 			arg_3_0._icon.sprite = arg_4_0
 		end
@@ -129,7 +129,7 @@ function var_0_0.Update(arg_3_0, arg_3_1, arg_3_2, arg_3_3, arg_3_4)
 		LoadSpriteAsync(Drop.New({
 			type = DROP_TYPE_RESOURCE,
 			id = var_3_6
-		}):getIcon(), function(arg_5_0)
+		}):getIcon(), "", function(arg_5_0)
 			if IsNil(arg_3_0._priceIcon) then
 				return
 			end
@@ -160,7 +160,7 @@ function var_0_0.Update(arg_3_0, arg_3_1, arg_3_2, arg_3_3, arg_3_4)
 			arg_3_0.tagImg.enabled = var_3_12 and var_3_12 ~= ""
 
 			if arg_3_0.tagImg.enabled then
-				arg_3_0.tagImg.sprite = GetSpriteFromAtlas("ui/SkinShopUI_atlas", "tag_" .. var_3_12)
+				arg_3_0.tagImg.sprite = LoadSprite("ui/SkinShopUI_atlas", "tag_" .. var_3_12)
 			end
 		end
 	end

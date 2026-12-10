@@ -10,7 +10,6 @@ function var_0_0.OnInit(arg_2_0)
 
 	arg_2_0.memoryItemList = arg_2_0._tf:Find("AD/task/ItemRect"):GetComponent("LScrollRect")
 	arg_2_0.memoryItems = {}
-	arg_2_0.loader = AutoLoader.New()
 
 	setText(arg_2_0._tf:Find("AD/task/ProgressDesc"), i18n("activity_permanent_progress"))
 end
@@ -123,7 +122,11 @@ function var_0_0.ShowSubMemories(arg_12_0, arg_12_1, arg_12_2)
 	local var_12_4 = arg_12_0._tf:Find("AD/icon_bg/painting")
 	local var_12_5 = pg.ship_skin_template[var_12_2.skin_id].painting
 
-	setPaintingPrefabAsync(var_12_4, var_12_5, "duihua", function(arg_14_0)
+	arg_12_0._loader:GetPaintingPrefab({
+		var_12_4,
+		var_12_5,
+		"duihua"
+	}, true, function(arg_14_0)
 		arg_12_0.rtPaint = arg_14_0
 	end)
 

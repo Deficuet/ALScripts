@@ -37,10 +37,10 @@ end
 function var_0_0.LoadOtherPart(arg_5_0, arg_5_1, arg_5_2, arg_5_3, arg_5_4)
 	seriesAsync({
 		function(arg_6_0)
-			local var_6_0 = IslandAssetLoadDispatcher.Instance:Enqueue("island/jumpcurve/jumpcurve", "", typeof(JumpCurve), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_7_0)
+			local var_6_0 = IslandAssetLoadDispatcher.Instance:Enqueue("island/jumpcurve/jumpcurve", "", typeof(JumpCurve), function(arg_7_0)
 				arg_5_2:InitJump(arg_7_0.curve)
 				arg_6_0()
-			end), true, true)
+			end)
 
 			arg_5_0:AddLoadingID(var_6_0)
 		end,

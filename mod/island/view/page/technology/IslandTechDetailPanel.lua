@@ -105,7 +105,7 @@ function var_0_0.Flush(arg_8_0)
 	arg_8_0.inventoryAgency = var_8_0:GetInventoryAgency()
 	arg_8_0.showTechVO = arg_8_0.techAgency:GetTechnology(arg_8_0.configId)
 
-	LoadImageSpriteAsync("island/IslandTechnology/" .. arg_8_0.showTechVO:getConfig("tech_icon"), arg_8_0.iconTF, true)
+	LoadImageSpriteAsync("island/IslandTechnology/" .. arg_8_0.showTechVO:getConfig("tech_icon"), "", arg_8_0.iconTF, true)
 	setText(arg_8_0.nameTF, arg_8_0.showTechVO:getConfig("tech_name"))
 	setText(arg_8_0.descTF, arg_8_0.showTechVO:getConfig("tech_desc"))
 
@@ -202,7 +202,7 @@ function var_0_0.Flush(arg_8_0)
 
 			local var_20_1 = var_20_0
 
-			LoadImageSpriteAtlasAsync("island/IslandMapIcon/" .. var_20_1, "", arg_8_0.mapFinshIcon)
+			LoadImageSpriteAsync("island/IslandMapIcon/" .. var_20_1, "", arg_8_0.mapFinshIcon)
 			setText(arg_8_0.mapFinshName, pg.island_map[var_20_1].name)
 
 			local var_20_2 = arg_8_0.showTechVO:getConfig("complete_character_id")
@@ -253,7 +253,7 @@ function var_0_0.FlushSelectedItem(arg_24_0)
 
 	setTextColor(arg_24_0.selectedTF:Find("name/Text"), Color.NewHex(var_24_2 and "1b3650" or "ffffff"))
 	setTextColor(arg_24_0.selectedTF:Find("name/ScrollText"), Color.NewHex(var_24_2 and "1b3650" or "ffffff"))
-	LoadImageSpriteAsync("island/IslandTechnology/" .. var_24_0:getConfig("tech_icon"), arg_24_0.selectedTF:Find("icon"), true)
+	LoadImageSpriteAsync("island/IslandTechnology/" .. var_24_0:getConfig("tech_icon"), "", arg_24_0.selectedTF:Find("icon"), true)
 	setActive(arg_24_0.selectedTF:Find("icon"), var_24_1 ~= IslandTechnology.STATUS.STUDYING and var_24_1 ~= IslandTechnology.STATUS.RECEIVE)
 	setImageColor(arg_24_0.selectedTF:Find("icon"), Color.NewHex(var_24_2 and "455a81" or "ffffff"))
 	eachChild(arg_24_0.selectedTF:Find("back"), function(arg_25_0)

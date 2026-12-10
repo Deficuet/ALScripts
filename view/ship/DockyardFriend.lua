@@ -65,7 +65,7 @@ function var_0_0.flush(arg_4_0)
 	if arg_4_0.shipVO then
 		local var_4_0 = pg.ship_data_statistics[arg_4_0.shipVO.configId]
 
-		LoadSpriteAsync("qicon/" .. arg_4_0.shipVO:getPainting(), function(arg_5_0)
+		LoadSpriteAsync("qicon/" .. arg_4_0.shipVO:getPainting(), "", function(arg_5_0)
 			arg_4_0.iconTF.sprite = arg_5_0
 		end)
 		setActive(arg_4_0.propose, arg_4_0.shipVO:ShowPropose())

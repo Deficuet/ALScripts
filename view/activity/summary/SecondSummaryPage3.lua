@@ -10,7 +10,11 @@ function var_0_0.OnInit(arg_1_0)
 		}):getPainting()
 		local var_1_1 = arg_1_0._tf:Find("propose_panel")
 
-		setPaintingPrefabAsync(var_1_1:Find("paint_panel/painting"), var_1_0, "chuanwu")
+		arg_1_0:GetLoader():GetPaintingPrefab({
+			var_1_1:Find("paint_panel/painting"),
+			var_1_0,
+			"chuanwu"
+		}, true, nil)
 		setText(var_1_1:Find("window_5/ship_name/Text"), arg_1_0.summaryInfoVO.firstProposeName)
 		setText(var_1_1:Find("window_5/day/Text"), arg_1_0.summaryInfoVO.proposeTime)
 		setText(var_1_1:Find("window_6/number/Text"), arg_1_0.summaryInfoVO.proposeCount)

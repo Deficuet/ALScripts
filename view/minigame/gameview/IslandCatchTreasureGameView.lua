@@ -2332,7 +2332,7 @@ function var_0_0.initUI(arg_70_0)
 
 	arg_70_0.itemConfig = Item.getConfigData(var_70_1)
 
-	LoadImageSpriteAsync(arg_70_0.itemConfig.icon, findTF(arg_70_0.menuUI, "item/img"), true)
+	LoadImageSpriteAsync(arg_70_0.itemConfig.icon, "", findTF(arg_70_0.menuUI, "item/img"), true)
 
 	arg_70_0.hub_id = pg.activity_template[var_70_0].config_id
 

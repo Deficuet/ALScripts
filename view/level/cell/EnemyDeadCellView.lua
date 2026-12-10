@@ -17,7 +17,13 @@ function var_0_0.Update(arg_3_0)
 	local var_3_1 = arg_3_0.config
 
 	if IsNil(arg_3_0.go) then
-		arg_3_0:GetLoader():GetPrefab("leveluiview/Tpl_Dead", "Tpl_Dead", function(arg_4_0)
+		if arg_3_0.requestMain then
+			arg_3_0:GetLoader():CancelRequest(arg_3_0.requestMain)
+
+			arg_3_0.requestMain = nil
+		end
+
+		arg_3_0.requestMain = arg_3_0:GetLoader():GetPrefab("leveluiview/Tpl_Dead", "Tpl_Dead", true, function(arg_4_0)
 			arg_4_0.name = "enemy_" .. var_3_0.attachmentId
 			arg_3_0.go = arg_4_0
 			arg_3_0.tf = tf(arg_4_0)
@@ -29,14 +35,14 @@ function var_0_0.Update(arg_3_0)
 
 			if var_3_1.icon_type == 1 then
 				setAnchoredPosition(arg_3_0.tf, Vector2(0, 10))
-				arg_3_0:GetLoader():LoadSprite("enemies/" .. var_3_1.icon .. "_d_blue", "", tf(arg_4_0):Find("icon"))
+				arg_3_0:GetLoader():GetImageSprite("enemies/" .. var_3_1.icon .. "_d_blue", "", tf(arg_4_0):Find("icon"))
 			end
 
 			setActive(findTF(arg_3_0.tf, "effect_not_open"), false)
 			setActive(findTF(arg_3_0.tf, "effect_open"), false)
 			setActive(findTF(arg_3_0.tf, "huoqiubaozha"), false)
 			arg_3_0:Update()
-		end, "Main")
+		end)
 
 		return
 	end
@@ -45,6 +51,12 @@ function var_0_0.Update(arg_3_0)
 end
 
 function var_0_0.Clear(arg_5_0)
+	if arg_5_0.requestMain then
+		arg_5_0:GetLoader():CancelRequest(arg_5_0.requestMain)
+
+		arg_5_0.requestMain = nil
+	end
+
 	arg_5_0._live2death = nil
 	arg_5_0.chapter = nil
 

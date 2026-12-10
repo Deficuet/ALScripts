@@ -21,11 +21,11 @@ function var_0_0.Ctor(arg_1_0, arg_1_1, arg_1_2, arg_1_3, arg_1_4)
 			end
 		end
 
-		ResourceMgr.Inst:getAssetAsync("template/shipcardtpl", "", UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_3_0)
-			local var_3_0 = Instantiate(arg_3_0)
+		LoadAnyAsync("template/shipcardtpl", "", nil, function(arg_3_0)
+			local var_3_0 = arg_3_0
 
 			var_1_0(var_3_0)
-		end), true, true)
+		end)
 	else
 		var_0_0.super.Ctor(arg_1_0, arg_1_2, arg_1_3, arg_1_4)
 

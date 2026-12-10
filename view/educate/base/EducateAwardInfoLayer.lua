@@ -189,7 +189,7 @@ function var_0_0.showPolaroidAnim(arg_19_0)
 
 	local var_19_1 = pg.child_polaroid[var_19_0.id]
 
-	LoadImageSpriteAsync("educatepolaroid/" .. var_19_1.pic, arg_19_0.polaroidIconTF)
+	LoadImageSpriteAsync("educatepolaroid/" .. var_19_1.pic, "", arg_19_0.polaroidIconTF)
 	setText(arg_19_0.polaroidDescTF, var_19_1.title)
 
 	local var_19_2 = {}

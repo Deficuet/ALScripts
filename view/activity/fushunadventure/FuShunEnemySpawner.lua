@@ -2,7 +2,7 @@ local var_0_0 = class("FuShunEnemySpawner")
 local var_0_1 = 1
 local var_0_2 = 2
 
-function var_0_0.Ctor(arg_1_0, arg_1_1, arg_1_2, arg_1_3)
+function var_0_0.Ctor(arg_1_0, arg_1_1, arg_1_2)
 	arg_1_0.parent = arg_1_1
 	arg_1_0.index = 0
 	arg_1_0.score = 0
@@ -68,8 +68,8 @@ function var_0_0.Spawn(arg_6_0)
 	local var_6_2 = arg_6_0:GetConfigByScore(arg_6_0.score)
 
 	assert(var_6_2)
-	ResourceMgr.Inst:getAssetAsync("ui/fa_" .. var_6_2.name, "", function(arg_7_0)
-		local var_7_0 = instantiate(arg_7_0)
+	LoadAnyAsync("ui/fa_" .. var_6_2.name, "", nil, function(arg_7_0)
+		local var_7_0 = arg_7_0
 
 		var_7_0.transform:SetParent(arg_6_0.parent, false)
 
@@ -81,7 +81,7 @@ function var_0_0.Spawn(arg_6_0)
 				index = var_6_1
 			})
 		end
-	end, true, true)
+	end)
 end
 
 function var_0_0.GetConfigByScore(arg_8_0, arg_8_1)

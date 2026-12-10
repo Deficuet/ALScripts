@@ -236,14 +236,16 @@ function var_0_0.AddVisitorShip(arg_18_0)
 		return
 	end
 
-	if not getProxy(PlayerProxy):getRawData():GetCommonFlag(SHOW_FIREND_BACKYARD_SHIP_FLAG) then
+	local var_18_0 = getProxy(PlayerProxy):getRawData()
+
+	if not SettingsConst.GetConfigSettingsActivate(SettingsConst.ShowFriendBackyardVisit) then
 		return
 	end
 
-	local var_18_0 = getProxy(DormProxy):GetVisitorShip()
+	local var_18_1 = getProxy(DormProxy):GetVisitorShip()
 
-	if var_18_0 then
-		_courtyard:GetController():AddVisitorShip(var_18_0)
+	if var_18_1 then
+		_courtyard:GetController():AddVisitorShip(var_18_1)
 	end
 end
 

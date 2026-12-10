@@ -9,7 +9,7 @@ local var_0_1 = 5
 function var_0_0.Init(arg_1_0, arg_1_1)
 	arg_1_0.schedule = {}
 
-	LoadAndInstantiateAsync("ui", "IslandVisitorNotificationUI", function(arg_2_0)
+	LoadAnyAsync("ui/IslandVisitorNotificationUI", "", typeof(GameObject), function(arg_2_0)
 		arg_1_0.UIOverlay = GameObject.Find("Overlay/UIOverlay")
 
 		arg_2_0.transform:SetParent(arg_1_0.UIOverlay.transform, false)
@@ -23,7 +23,7 @@ function var_0_0.Init(arg_1_0, arg_1_1)
 end
 
 function var_0_0.Enqueue(arg_3_0, arg_3_1)
-	if PlayerPrefs.GetInt(ISLAND_NOTIFYCATION, 0) <= 0 then
+	if not SettingsConst.GetConfigSettingsActivate(SettingsConst.NotificationIslandVisiter) then
 		return
 	end
 

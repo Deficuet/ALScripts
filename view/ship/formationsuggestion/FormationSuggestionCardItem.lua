@@ -78,7 +78,7 @@ function var_0_0.ShowBundle(arg_8_0)
 
 	local var_8_0 = ShipType.BundleList[arg_8_0.id]
 
-	setImageSprite(arg_8_0.uiAnyTypeImage, GetSpriteFromAtlas("shiptype", shipType2print(var_8_0[1])))
+	setImageSprite(arg_8_0.uiAnyTypeImage, LoadSprite("shiptype", shipType2print(var_8_0[1])))
 
 	local var_8_1 = ""
 
@@ -97,7 +97,7 @@ function var_0_0.ShowAnyType(arg_9_0)
 	setActive(arg_9_0.uiAnyGo, true)
 	setActive(arg_9_0.uiEmptyGo, true)
 	setActive(arg_9_0.uiContentGo, false)
-	setImageSprite(arg_9_0.uiAnyTypeImage, GetSpriteFromAtlas("shiptype", shipType2print(arg_9_0.id)))
+	setImageSprite(arg_9_0.uiAnyTypeImage, LoadSprite("shiptype", shipType2print(arg_9_0.id)))
 	setScrollText(arg_9_0.uiAnyText, i18n("formation_suggestion_any_type_ship", pg.ship_data_by_type[arg_9_0.id].type_name))
 end
 

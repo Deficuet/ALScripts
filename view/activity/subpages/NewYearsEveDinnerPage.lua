@@ -184,7 +184,7 @@ function var_0_0.UpdateCookUI(arg_13_0)
 	arg_13_0.prefabName = arg_13_0.cookCfg[arg_13_0.curTaskId][1]
 
 	pg.UIMgr.GetInstance():LoadingOn()
-	PoolMgr.GetInstance():GetSpineChar(arg_13_0.prefabName, true, function(arg_14_0)
+	arg_13_0._loader:GetSpineChar(arg_13_0.prefabName, true, function(arg_14_0)
 		pg.UIMgr.GetInstance():LoadingOff()
 
 		arg_13_0.modelTf = tf(arg_14_0)
@@ -241,8 +241,6 @@ end
 
 function var_0_0.OnDestroy(arg_18_0)
 	if arg_18_0.prefabName and arg_18_0.modelTf then
-		PoolMgr.GetInstance():ReturnSpineChar(arg_18_0.prefabName, arg_18_0.modelTf.gameObject)
-
 		arg_18_0.prefabName = nil
 		arg_18_0.modelTf = nil
 	end

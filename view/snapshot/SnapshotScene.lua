@@ -347,14 +347,14 @@ function var_0_0.willExit(arg_40_0)
 	cameraPaintViewAdjust(false)
 	arg_40_0:clearSkin()
 
-	local var_40_0 = PlayerPrefs.GetInt(SHOW_TOUCH_EFFECT, 1) > 0
+	local var_40_0 = SettingsConst.GetConfigSettingsActivate(SettingsConst.ShowTouchEffect)
 
 	setActive(pg.UIMgr.GetInstance().OverlayEffect, var_40_0)
 end
 
 function var_0_0.clearSkin(arg_41_0)
 	if arg_41_0.paintSkin and arg_41_0.showType == var_0_0.SHOW_PAINT then
-		retPaintingPrefab(arg_41_0.paint, arg_41_0.paintSkin)
+		arg_41_0._loader:RemoveInst(arg_41_0.paint)
 	end
 
 	if arg_41_0.spineSkin and arg_41_0.showType == var_0_0.SHOW_SPINE and arg_41_0.spineChar then
@@ -368,16 +368,14 @@ function var_0_0.clearSkin(arg_41_0)
 		arg_41_0.live2dCom.EventAction = nil
 	end
 
-	if arg_41_0.live2dCom and arg_41_0.showType == var_0_0.SHOW_LIVE2D then
-		Destroy(arg_41_0.live2dCom.gameObject)
-
-		arg_41_0.live2dCom = nil
-	end
-
 	if arg_41_0.live2dRequestId then
 		pg.Live2DMgr.GetInstance():StopLoadingLive2d(arg_41_0.live2dRequestId)
 
 		arg_41_0.live2dRequestId = nil
+	end
+
+	if arg_41_0.live2dCom and arg_41_0.showType == var_0_0.SHOW_LIVE2D then
+		arg_41_0.live2dCom = nil
 	end
 end
 
@@ -474,7 +472,7 @@ local function var_0_1(arg_47_0)
 end
 
 function var_0_0.updateSkin(arg_48_0)
-	if arg_48_0.showType == var_0_0.SHOW_LIVE2D and (not ResourceMgr.Inst:AssetExist("live2d/" .. arg_48_0.paintSkin) or not checkABExist("live2d/" .. arg_48_0.paintSkin)) then
+	if arg_48_0.showType == var_0_0.SHOW_LIVE2D and not checkABExist("live2d/" .. arg_48_0.paintSkin) then
 		arg_48_0.showType = var_0_0.SHOW_PAINT
 
 		arg_48_0:updateShowType()
@@ -560,7 +558,11 @@ function var_0_0.updateSkin(arg_48_0)
 	elseif arg_48_0.showType == var_0_0.SHOW_PAINT then
 		SetActive(arg_48_0.live2d, false)
 		SetActive(arg_48_0.spine, false)
-		setPaintingPrefabAsync(arg_48_0.paint, arg_48_0.paintSkin, "mainNormal")
+		arg_48_0._loader:GetPaintingPrefab({
+			arg_48_0.paint,
+			arg_48_0.paintSkin,
+			"mainNormal"
+		}, true, nil)
 	elseif arg_48_0.showType == var_0_0.SHOW_SPINE then
 		SetActive(arg_48_0.live2d, false)
 		SetActive(arg_48_0.spine, true)

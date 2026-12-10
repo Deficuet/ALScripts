@@ -190,7 +190,7 @@ function var_0_0.UpdateInfo(arg_21_0)
 	local var_21_1 = Commander.rarity2Print(var_21_0:getRarity())
 
 	if arg_21_0.rarityPrint ~= var_21_1 then
-		LoadImageSpriteAsync("CommanderRarity/" .. var_21_1, arg_21_0.rarityImg, true)
+		LoadImageSpriteAsync("CommanderRarity/" .. var_21_1, "", arg_21_0.rarityImg, true)
 
 		arg_21_0.rarityPrint = var_21_1
 	end

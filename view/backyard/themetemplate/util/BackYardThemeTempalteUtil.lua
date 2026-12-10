@@ -7,7 +7,6 @@ local var_0_4 = 1080
 var_0_0.TakeScale = 0.86
 var_0_0.HideGos = {}
 var_0_0.ScaleGos = {}
-var_0_0.loader = {}
 
 local var_0_5 = 7
 
@@ -283,8 +282,6 @@ function var_0_0.ClearAllCacheAsyn()
 end
 
 function var_0_0.ClearAllCache()
-	var_0_0.loader = {}
-
 	var_0_0.ClearAllCacheAsyn()
 end
 

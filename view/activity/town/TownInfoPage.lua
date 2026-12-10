@@ -275,7 +275,7 @@ function var_0_0.UpdatePlace(arg_31_0, arg_31_1, arg_31_2)
 
 	arg_31_2.name = arg_31_1 + 1
 
-	setImageSprite(arg_31_2:Find("info/icon"), GetSpriteFromAtlas("ui/townui_atlas", var_31_0:GetIcon()), true)
+	setImageSprite(arg_31_2:Find("info/icon"), LoadSprite("ui/townui_atlas", var_31_0:GetIcon()), true)
 	setText(arg_31_2:Find("info/name"), var_31_0:GetName())
 	setText(arg_31_2:Find("info/gold/Text"), var_31_0:GetEffectStr())
 	seriesAsync({

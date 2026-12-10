@@ -47,7 +47,7 @@ function var_0_0.Update(arg_3_0, arg_3_1, arg_3_2)
 				end)
 			else
 				setActive(arg_3_0.iconImg.gameObject, true)
-				LoadSpriteAtlasAsync("furnitureicon/" .. arg_3_1:getIcon(), "", function(arg_5_0)
+				LoadSpriteAsync("furnitureicon/" .. arg_3_1:getIcon(), "", function(arg_5_0)
 					arg_3_0.iconImg.sprite = arg_5_0
 				end)
 			end
@@ -60,7 +60,7 @@ function var_0_0.Update(arg_3_0, arg_3_1, arg_3_2)
 
 			arg_3_0.posTxt.text = var_3_3
 		else
-			LoadSpriteAsync("furnitureicon/" .. arg_3_1:getIcon(), function(arg_6_0)
+			LoadSpriteAsync("furnitureicon/" .. arg_3_1:getIcon(), "", function(arg_6_0)
 				arg_3_0.iconImg.sprite = arg_6_0
 			end)
 		end

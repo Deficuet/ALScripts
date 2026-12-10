@@ -23,7 +23,7 @@ function var_0_0.preload(arg_3_0, arg_3_1)
 
 	for iter_3_0, iter_3_1 in ipairs(arg_3_0.ids) do
 		table.insert(var_3_0, function(arg_5_0)
-			GetSpriteFromAtlasAsync("RegularExchangeIcon", tostring(iter_3_1), function(arg_6_0)
+			LoadSpriteAsync("RegularExchangeIcon", tostring(iter_3_1), function(arg_6_0)
 				arg_3_0.iconSprites[iter_3_1] = arg_6_0
 
 				arg_5_0()
@@ -111,10 +111,6 @@ function var_0_0.init(arg_8_0)
 end
 
 function var_0_0.setSelectedShip(arg_14_0, arg_14_1)
-	if arg_14_0.shipVO then
-		retPaintingPrefab(arg_14_0.rtPaint, arg_14_0.shipVO:getPainting())
-	end
-
 	arg_14_0.shipVO = arg_14_1
 
 	local var_14_0 = ShipType.Type2BattlePrint(arg_14_1:getShipType())
@@ -122,7 +118,11 @@ function var_0_0.setSelectedShip(arg_14_0, arg_14_1)
 	GetImageSpriteFromAtlasAsync("shiptype", var_14_0, arg_14_0.rtName:Find("shiptype/Image"), true)
 	setText(arg_14_0.rtName:Find("name"), arg_14_1:getName())
 	setText(arg_14_0.rtName:Find("english"), string.upper(arg_14_1:getConfig("english_name")))
-	setPaintingPrefabAsync(arg_14_0.rtPaint, arg_14_1:getPainting(), "huode")
+	arg_14_0._loader:GetPaintingPrefab({
+		arg_14_0.rtPaint,
+		arg_14_1:getPainting(),
+		"huode"
+	}, true, nil)
 end
 
 function var_0_0.flush(arg_15_0)
@@ -136,9 +136,7 @@ end
 function var_0_0.willExit(arg_17_0)
 	arg_17_0.iconSprites = nil
 
-	if arg_17_0.shipVO then
-		retPaintingPrefab(arg_17_0.rtPaint, arg_17_0.shipVO:getPainting())
-	end
+	arg_17_0._loader:RemoveInst(arg_17_0.rtPaint)
 end
 
 return var_0_0

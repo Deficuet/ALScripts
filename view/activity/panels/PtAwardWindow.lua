@@ -74,7 +74,7 @@ function var_0_0.UpdateList(arg_8_0, arg_8_1, arg_8_2, arg_8_3, arg_8_4)
 				end
 
 				if arg_8_0.resIcon then
-					LoadImageSpriteAsync(arg_8_0.resIcon, arg_9_2:Find("target/icon"), false)
+					LoadImageSpriteAsync(arg_8_0.resIcon, "", arg_9_2:Find("target/icon"), false)
 				end
 
 				setActive(arg_9_2:Find("target/icon"), arg_8_0.resIcon)
@@ -195,7 +195,7 @@ function var_0_0.updateResIcon(arg_20_0, arg_20_1, arg_20_2)
 	setActive(arg_20_0.ptIcon, arg_20_0.resIcon)
 
 	if arg_20_0.resIcon then
-		LoadImageSpriteAsync(arg_20_0.resIcon, arg_20_0.totalTitleIcon, false)
+		LoadImageSpriteAsync(arg_20_0.resIcon, "", arg_20_0.totalTitleIcon, false)
 	end
 end
 

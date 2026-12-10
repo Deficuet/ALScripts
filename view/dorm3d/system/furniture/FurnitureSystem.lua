@@ -16,6 +16,8 @@ function var_0_0.OnInit(arg_1_0)
 	arg_1_0.slotDict = {}
 	arg_1_0.displaySlots = nil
 	arg_1_0.slotTriggers = {}
+	arg_1_0.slotLoadingRequests = {}
+	arg_1_0.slotLoadedRequests = {}
 	arg_1_0.artSceneChanging = false
 
 	arg_1_0:InitSlots()
@@ -172,7 +174,8 @@ function var_0_0.RefreshSlots(arg_14_0, arg_14_1, arg_14_2)
 		end
 
 		if var_15_3 == false or var_15_3 == "" then
-			var_14_3:ClearRequest("slot_" .. var_15_0)
+			arg_14_0:CancelSlotRequest(arg_14_0.slotLoadingRequests, var_15_0)
+			arg_14_0:CancelSlotRequest(arg_14_0.slotLoadedRequests, var_15_0)
 			var_15_5()
 
 			return arg_15_2()
@@ -180,16 +183,28 @@ function var_0_0.RefreshSlots(arg_14_0, arg_14_1, arg_14_2)
 
 		local var_15_6 = var_15_1.trans
 
-		if var_14_3:GetLoadingRP("slot_" .. var_15_0) then
+		if arg_14_0.slotLoadingRequests[var_15_0] then
+			arg_14_0:CancelSlotRequest(arg_14_0.slotLoadingRequests, var_15_0)
 			arg_14_0:Emit(Dorm3dRoomTemplateScene.HIDE_BLOCK)
 		end
 
-		var_14_3:GetPrefabBYStopLoading("dorm3d/furniture/prefabs/" .. var_15_3, "", function(arg_20_0)
-			assert(arg_20_0)
+		local var_15_7 = false
+		local var_15_8 = var_14_3:GetPrefab("dorm3d/furniture/prefabs/" .. var_15_3, "", true, function(arg_20_0, arg_20_1)
+			var_15_7 = true
+			arg_14_0.slotLoadingRequests[var_15_0] = nil
+
+			arg_14_0:CancelSlotRequest(arg_14_0.slotLoadedRequests, var_15_0)
+
+			arg_14_0.slotLoadedRequests[var_15_0] = arg_20_1
+
 			setParent(arg_20_0, var_15_6)
 			var_15_5(var_15_2)
 			arg_15_2()
-		end, "slot_" .. var_15_0)
+		end)
+
+		if not var_15_7 then
+			arg_14_0.slotLoadingRequests[var_15_0] = var_15_8
+		end
 	end, function()
 		arg_14_0:Emit(Dorm3dRoomTemplateScene.HIDE_BLOCK)
 		existCall(arg_14_2)
@@ -198,157 +213,169 @@ function var_0_0.RefreshSlots(arg_14_0, arg_14_1, arg_14_2)
 	end)
 end
 
-function var_0_0.RefreshSlotsDefault(arg_22_0, arg_22_1)
-	local var_22_0 = Clone(arg_22_0:GetRoom())
+function var_0_0.CancelSlotRequest(arg_22_0, arg_22_1, arg_22_2)
+	local var_22_0 = arg_22_1[arg_22_2]
 
-	var_22_0.furnitures = {}
-
-	for iter_22_0, iter_22_1 in ipairs(var_22_0:GetSlots()) do
-		local var_22_1 = iter_22_1:GetDefaultFurniture()
-
-		if var_22_1 > 0 then
-			table.insert(var_22_0.furnitures, Dorm3dFurniture.New({
-				configId = var_22_1,
-				slotId = iter_22_1:GetConfigID()
-			}))
-		end
+	if not var_22_0 then
+		return
 	end
 
-	arg_22_0:RefreshSlots(var_22_0, arg_22_1)
+	arg_22_1[arg_22_2] = nil
+
+	arg_22_0:GetLoader():CancelRequest(var_22_0)
 end
 
-function var_0_0.RefreshSlotsEmpty(arg_23_0, arg_23_1)
+function var_0_0.RefreshSlotsDefault(arg_23_0, arg_23_1)
 	local var_23_0 = Clone(arg_23_0:GetRoom())
 
 	var_23_0.furnitures = {}
 
+	for iter_23_0, iter_23_1 in ipairs(var_23_0:GetSlots()) do
+		local var_23_1 = iter_23_1:GetDefaultFurniture()
+
+		if var_23_1 > 0 then
+			table.insert(var_23_0.furnitures, Dorm3dFurniture.New({
+				configId = var_23_1,
+				slotId = iter_23_1:GetConfigID()
+			}))
+		end
+	end
+
 	arg_23_0:RefreshSlots(var_23_0, arg_23_1)
 end
 
-function var_0_0.CheckSceneItemActive(arg_24_0, arg_24_1)
-	local var_24_0 = true
-	local var_24_1
+function var_0_0.RefreshSlotsEmpty(arg_24_0, arg_24_1)
+	local var_24_0 = Clone(arg_24_0:GetRoom())
 
-	table.Checkout(arg_24_0.slotDict, function(arg_25_0, arg_25_1)
-		if underscore.detect(arg_25_1.sceneHides, function(arg_26_0)
-			return arg_26_0.trans == arg_24_1
+	var_24_0.furnitures = {}
+
+	arg_24_0:RefreshSlots(var_24_0, arg_24_1)
+end
+
+function var_0_0.CheckSceneItemActive(arg_25_0, arg_25_1)
+	local var_25_0 = true
+	local var_25_1
+
+	table.Checkout(arg_25_0.slotDict, function(arg_26_0, arg_26_1)
+		if underscore.detect(arg_26_1.sceneHides, function(arg_27_0)
+			return arg_27_0.trans == arg_25_1
 		end) then
-			var_24_0 = false
-			var_24_1 = arg_25_1.furnitureId
+			var_25_0 = false
+			var_25_1 = arg_26_1.furnitureId
 
 			return false
 		end
 	end)
 
-	return var_24_0, var_24_1
+	return var_25_0, var_25_1
 end
 
-function var_0_0.GetSlotByID(arg_27_0, arg_27_1)
-	assert(arg_27_0.isInitialized, "FurnitureSystem is not initialized")
+function var_0_0.GetSlotByID(arg_28_0, arg_28_1)
+	assert(arg_28_0.isInitialized, "FurnitureSystem is not initialized")
 
-	return arg_27_0.displaySlots and arg_27_0.displaySlots[arg_27_1] and arg_27_0.displaySlots[arg_27_1].trans
+	return arg_28_0.displaySlots and arg_28_0.displaySlots[arg_28_1] and arg_28_0.displaySlots[arg_28_1].trans
 end
 
-function var_0_0.HideFurnitureSlots(arg_28_0)
-	if not arg_28_0.displaySlots then
+function var_0_0.HideFurnitureSlots(arg_29_0)
+	if not arg_29_0.displaySlots then
 		return
 	end
 
-	arg_28_0:UpdateDisplaySlots({})
-	table.Foreach(arg_28_0.displaySlots, function(arg_29_0, arg_29_1)
-		local var_29_0 = arg_29_1.trans:Find("Selector")
+	arg_29_0:UpdateDisplaySlots({})
+	table.Foreach(arg_29_0.displaySlots, function(arg_30_0, arg_30_1)
+		local var_30_0 = arg_30_1.trans:Find("Selector")
 
-		if not IsNil(var_29_0) then
-			setActive(var_29_0, false)
+		if not IsNil(var_30_0) then
+			setActive(var_30_0, false)
 		end
 	end)
 
-	arg_28_0.displaySlots = nil
+	arg_29_0.displaySlots = nil
 end
 
-function var_0_0.DisplayFurnitureSlots(arg_30_0, arg_30_1)
-	arg_30_0:HideFurnitureSlots()
+function var_0_0.DisplayFurnitureSlots(arg_31_0, arg_31_1)
+	arg_31_0:HideFurnitureSlots()
 
-	arg_30_0.displaySlots = {}
+	arg_31_0.displaySlots = {}
 
-	_.each(arg_30_1, function(arg_31_0)
-		local var_31_0 = arg_30_0.slotDict[arg_31_0]
+	_.each(arg_31_1, function(arg_32_0)
+		local var_32_0 = arg_31_0.slotDict[arg_32_0]
 
-		arg_30_0.displaySlots[arg_31_0] = var_31_0
+		arg_31_0.displaySlots[arg_32_0] = var_32_0
 
-		if not var_31_0 then
-			errorMsg("Slot " .. arg_31_0 .. " Not Binding Scene Object")
+		if not var_32_0 then
+			errorMsg("Slot " .. arg_32_0 .. " Not Binding Scene Object")
 
 			return
 		end
 
-		local var_31_1 = var_31_0.trans:Find("Selector")
+		local var_32_1 = var_32_0.trans:Find("Selector")
 
-		if var_31_1 then
-			setActive(var_31_1, true)
+		if var_32_1 then
+			setActive(var_32_1, true)
 		end
 	end)
 end
 
-function var_0_0.UpdateDisplaySlots(arg_32_0, arg_32_1)
-	table.Foreach(arg_32_0.displaySlots, function(arg_33_0, arg_33_1)
-		local var_33_0 = arg_33_1.trans
-		local var_33_1 = var_33_0:Find("Selector")
+function var_0_0.UpdateDisplaySlots(arg_33_0, arg_33_1)
+	table.Foreach(arg_33_0.displaySlots, function(arg_34_0, arg_34_1)
+		local var_34_0 = arg_34_1.trans
+		local var_34_1 = var_34_0:Find("Selector")
 
-		if not IsNil(var_33_1) then
-			setActive(var_33_0:Find("Selector/Normal"), arg_32_1[arg_33_0] == 0)
-			setActive(var_33_0:Find("Selector/Active"), arg_32_1[arg_33_0] == 1)
-			setActive(var_33_0:Find("Selector/Ban"), arg_32_1[arg_33_0] == 2)
+		if not IsNil(var_34_1) then
+			setActive(var_34_0:Find("Selector/Normal"), arg_33_1[arg_34_0] == 0)
+			setActive(var_34_0:Find("Selector/Active"), arg_33_1[arg_34_0] == 1)
+			setActive(var_34_0:Find("Selector/Ban"), arg_33_1[arg_34_0] == 2)
 		end
 
-		local var_33_2 = arg_33_1.model
+		local var_34_2 = arg_34_1.model
 
-		if arg_33_1.displayModelName and arg_33_1.displayModelName ~= "" then
-			var_33_2 = var_33_0:GetChild(var_33_0.childCount - 1)
+		if arg_34_1.displayModelName and arg_34_1.displayModelName ~= "" then
+			var_34_2 = var_34_0:GetChild(var_34_0.childCount - 1)
 		end
 
-		if not var_33_2 then
+		if not var_34_2 then
 			return
 		end
 
-		local var_33_3 = arg_32_1[arg_33_0] == 1 and Color.NewHex("3F83AE73") or Color.New(0, 0, 0, 0)
-		local var_33_4 = var_33_2:GetComponentsInChildren(typeof(Renderer), true)
+		local var_34_3 = arg_33_1[arg_34_0] == 1 and Color.NewHex("3F83AE73") or Color.New(0, 0, 0, 0)
+		local var_34_4 = var_34_2:GetComponentsInChildren(typeof(Renderer), true)
 
-		table.IpairsCArray(var_33_4, function(arg_34_0, arg_34_1)
-			local var_34_0 = arg_34_1.material
+		table.IpairsCArray(var_34_4, function(arg_35_0, arg_35_1)
+			local var_35_0 = arg_35_1.material
 
-			if var_34_0 and var_34_0:HasProperty("_FinalTint") then
-				var_34_0:SetColor("_FinalTint", var_33_3)
+			if var_35_0 and var_35_0:HasProperty("_FinalTint") then
+				var_35_0:SetColor("_FinalTint", var_34_3)
 			end
 		end)
 	end)
 end
 
-function var_0_0.OnDispose(arg_35_0)
-	for iter_35_0, iter_35_1 in pairs(arg_35_0.slotTriggers or {}) do
-		iter_35_1:RemovePointClickFunc()
+function var_0_0.OnDispose(arg_36_0)
+	for iter_36_0, iter_36_1 in pairs(arg_36_0.slotTriggers or {}) do
+		iter_36_1:RemovePointClickFunc()
 	end
 
-	arg_35_0.slotTriggers = nil
-	arg_35_0.displaySlots = nil
-	arg_35_0.slotDict = nil
-	arg_35_0.slotRoot = nil
+	arg_36_0.slotTriggers = nil
+	arg_36_0.displaySlots = nil
+	arg_36_0.slotDict = nil
+	arg_36_0.slotRoot = nil
 end
 
-function var_0_0.RebindModels(arg_36_0)
-	if not arg_36_0.slotDict then
+function var_0_0.RebindModels(arg_37_0)
+	if not arg_37_0.slotDict then
 		return
 	end
 
-	local var_36_0 = arg_36_0:GetModelRoot():GetComponentsInChildren(typeof(Transform), true):ToTable()
+	local var_37_0 = arg_37_0:GetModelRoot():GetComponentsInChildren(typeof(Transform), true):ToTable()
 
-	table.Foreach(arg_36_0.slotDict, function(arg_37_0, arg_37_1)
-		arg_37_1.model = nil
-		arg_37_1.sceneHides = {}
+	table.Foreach(arg_37_0.slotDict, function(arg_38_0, arg_38_1)
+		arg_38_1.model = nil
+		arg_38_1.sceneHides = {}
 
-		for iter_37_0, iter_37_1 in ipairs(var_36_0) do
-			if iter_37_1.name == arg_37_1.name then
-				arg_37_1.model = iter_37_1
+		for iter_38_0, iter_38_1 in ipairs(var_37_0) do
+			if iter_38_1.name == arg_38_1.name then
+				arg_38_1.model = iter_38_1
 
 				break
 			end

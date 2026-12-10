@@ -563,7 +563,7 @@ function var_0_0.CreateCell(arg_48_0, arg_48_1, arg_48_2, arg_48_3)
 	local var_48_1 = arg_48_0.startPos.x + (arg_48_2 - 1) * (arg_48_0.width + arg_48_0.offset.x)
 	local var_48_2 = arg_48_0.startPos.y - (arg_48_1 - 1) * (arg_48_0.height + arg_48_0.offset.y)
 
-	LoadSpriteAtlasAsync("ui/WorldInPicture_atlas", "view_" .. arg_48_3 - 1, function(arg_49_0)
+	LoadSpriteAsync("ui/WorldInPicture_atlas", "view_" .. arg_48_3 - 1, function(arg_49_0)
 		if arg_48_0.exited then
 			return
 		end
@@ -726,7 +726,7 @@ function var_0_0.CreateAnimal(arg_55_0, arg_55_1, arg_55_2, arg_55_3, arg_55_4)
 	local var_55_1 = arg_55_0.data:GetDrawAnimData(arg_55_1, arg_55_2)
 	local var_55_2 = Vector2(var_55_1[2], var_55_1[3])
 
-	LoadSpriteAtlasAsync("ui/WorldInPicture_atlas", var_55_1[1], function(arg_56_0)
+	LoadSpriteAsync("ui/WorldInPicture_atlas", var_55_1[1], function(arg_56_0)
 		if arg_55_0.exited then
 			return
 		end
@@ -817,13 +817,14 @@ function var_0_0.GetRedPacket(arg_62_0)
 end
 
 function var_0_0.LoadEffect(arg_63_0, arg_63_1, arg_63_2)
-	ResourceMgr.Inst:getAssetAsync("UI/" .. arg_63_1, "", UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_64_0)
+	LoadAnyAsync("UI/" .. arg_63_1, "", nil, function(arg_64_0)
 		if arg_63_0.exited then
 			return
 		end
 
-		arg_63_2(Object.Instantiate(arg_64_0, arg_63_0._tf).transform)
-	end), true, true)
+		setParent(arg_64_0, arg_63_0._tf)
+		arg_63_2(arg_64_0.transform)
+	end)
 end
 
 function var_0_0.willExit(arg_65_0)

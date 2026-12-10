@@ -110,7 +110,7 @@ end
 function var_0_0.LoadCharSD(arg_12_0)
 	local var_12_0 = getProxy(NewEducateProxy):GetCurChar():getConfig("spine_char").minigame_face
 
-	PoolMgr.GetInstance():GetSpineChar(var_12_0, true, function(arg_13_0)
+	arg_12_0.requestChar = arg_12_0._loader:GetSpineChar(var_12_0, true, function(arg_13_0)
 		arg_12_0.charName = var_12_0
 		arg_12_0.charModel = arg_13_0
 		tf(arg_13_0).localScale = Vector3(1, 1, 1)
@@ -334,9 +334,13 @@ function var_0_0._Hide(arg_35_0)
 
 	arg_35_0.downTweenId = nil
 
-	if arg_35_0.charName and arg_35_0.charModel then
-		PoolMgr.GetInstance():ReturnSpineChar(arg_35_0.charName, arg_35_0.charModel)
+	if arg_35_0.requestChar then
+		arg_35_0._loader:CancelRequest(arg_35_0.requestChar)
 
+		arg_35_0.requestChar = nil
+	end
+
+	if arg_35_0.charName and arg_35_0.charModel then
 		arg_35_0.charName = nil
 		arg_35_0.charModel = nil
 	end

@@ -28,7 +28,7 @@ function var_0_0.OnShow(arg_5_0, arg_5_1)
 	arg_5_0.nameTxt.text = var_5_0.name
 	arg_5_0.descTxt.text = var_5_0.desc
 
-	LoadImageSpriteAtlasAsync("island/IslandMapIcon/" .. arg_5_1, "", arg_5_0.iconTr)
+	LoadImageSpriteAsync("island/IslandMapIcon/" .. arg_5_1, "", arg_5_0.iconTr)
 	onButton(arg_5_0, arg_5_0.goBtn, function()
 		arg_5_0:GoMap(arg_5_1)
 	end, SFX_PANEL)

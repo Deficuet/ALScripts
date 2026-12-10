@@ -3,7 +3,7 @@ local var_0_0 = class("NewHpShareActBossResultGradePage", import("..activityBoss
 function var_0_0.LoadGrade(arg_1_0, arg_1_1)
 	local var_1_0 = "battlescore/grade_label_clear"
 
-	LoadImageSpriteAsync(var_1_0, arg_1_0.gradeTxt, true)
+	LoadImageSpriteAsync(var_1_0, "", arg_1_0.gradeTxt, true)
 
 	if arg_1_1 then
 		arg_1_1()

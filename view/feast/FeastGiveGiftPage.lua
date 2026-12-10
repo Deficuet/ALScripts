@@ -119,13 +119,7 @@ end
 function var_0_0.LoadChar(arg_24_0, arg_24_1, arg_24_2)
 	local var_24_0 = arg_24_1:GetPrefab()
 
-	PoolMgr.GetInstance():GetPrefab("feastChar/" .. var_24_0, var_24_0, true, function(arg_25_0)
-		if arg_24_0.exited then
-			PoolMgr.GetInstance():ReturnPrefab("feastChar/" .. var_24_0, var_24_0, arg_25_0)
-
-			return
-		end
-
+	arg_24_0.charRequest = arg_24_0._loader:GetPrefab("feastChar/" .. var_24_0, var_24_0, true, function(arg_25_0)
 		arg_25_0.transform:SetParent(arg_24_0.charContainer)
 
 		arg_25_0.transform.localScale = Vector3(1, 1, 0)
@@ -147,7 +141,7 @@ end
 function var_0_0.LoadItem(arg_26_0, arg_26_1, arg_26_2)
 	local var_26_0 = arg_26_1:GetPrefab()
 
-	LoadSpriteAsync("FeastCharGift/" .. var_26_0, function(arg_27_0)
+	LoadSpriteAsync("FeastCharGift/" .. var_26_0, "", function(arg_27_0)
 		local var_27_0 = arg_26_0.giftTr:GetComponent(typeof(Image))
 
 		var_27_0.sprite = arg_27_0
@@ -263,9 +257,14 @@ function var_0_0.Hide(arg_42_0)
 
 	if arg_42_0.loadedChar then
 		arg_42_0.loadedChar.spineAnimUI:SetActionCallBack(nil)
-		PoolMgr.GetInstance():ReturnPrefab("feastChar/" .. arg_42_0.loadedChar.name, arg_42_0.loadedChar.name, arg_42_0.loadedChar.spineAnimUI.gameObject)
 
 		arg_42_0.loadedChar = nil
+	end
+
+	if arg_42_0.charRequest then
+		arg_42_0._loader:CancelRequest(arg_42_0.charRequest)
+
+		arg_42_0.charRequest = nil
 	end
 
 	arg_42_0:ClearGiftEvent()

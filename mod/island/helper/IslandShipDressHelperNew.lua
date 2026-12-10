@@ -451,11 +451,11 @@ function var_0_0.LoadCommanderBaseAnimator(arg_23_0)
 		return
 	end
 
-	IslandAssetLoadDispatcher.Instance:Enqueue(var_23_1, "", typeof(RuntimeAnimatorController), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_24_0)
+	IslandAssetLoadDispatcher.Instance:Enqueue(var_23_1, "", typeof(RuntimeAnimatorController), function(arg_24_0)
 		var_0_0.CommanderBaseRuntimeController = arg_24_0
 
 		existCall(arg_23_0, arg_24_0)
-	end), true, true)
+	end)
 end
 
 function var_0_0.BuildCommanderCustomParts(arg_25_0, arg_25_1, arg_25_2, arg_25_3)
@@ -563,7 +563,7 @@ function var_0_0.LoadDressObjectItem(arg_29_0, arg_29_1, arg_29_2, arg_29_3)
 	local var_29_0 = pg.island_dress_template[arg_29_2]
 	local var_29_1 = var_29_0.model
 	local var_29_2 = arg_29_0.shipId
-	local var_29_3 = IslandAssetLoadDispatcher.Instance:Enqueue(var_29_1, "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_30_0)
+	local var_29_3 = IslandAssetLoadDispatcher.Instance:Enqueue(var_29_1, "", typeof(GameObject), function(arg_30_0)
 		if IsNil(arg_29_0.roleTF) then
 			return
 		end
@@ -684,7 +684,6 @@ function var_0_0.LoadDressObjectItem(arg_29_0, arg_29_1, arg_29_2, arg_29_3)
 				local var_33_5 = GetOrAddComponent(var_30_3, typeof(DressFlow))
 				local var_33_6 = pg.island_set.island_dress_follow_param.key_value_varchar
 
-				var_33_5.target = arg_29_0.roleTF
 				var_33_5.delayTime = var_33_6[1]
 				var_33_5.lerpSpeed = var_33_6[2]
 				var_33_5.recordInterval = var_33_6[3]
@@ -702,7 +701,7 @@ function var_0_0.LoadDressObjectItem(arg_29_0, arg_29_1, arg_29_2, arg_29_3)
 		arg_29_0.pageDressTFDic[arg_29_2] = var_30_3
 
 		existCall(arg_29_3, var_30_3)
-	end), true, true)
+	end)
 
 	table.insert(arg_29_0.loadingIdList or {}, var_29_3)
 end
@@ -954,7 +953,7 @@ function var_0_0.ApplyAnimatorOverride(arg_41_0, arg_41_1, arg_41_2)
 		return
 	end
 
-	IslandAssetLoadDispatcher.Instance:Enqueue(var_41_2, "", typeof(UnityEngine.RuntimeAnimatorController), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_43_0)
+	IslandAssetLoadDispatcher.Instance:Enqueue(var_41_2, "", typeof(UnityEngine.RuntimeAnimatorController), function(arg_43_0)
 		if IsNil(arg_41_0.roleTF) then
 			existCall(arg_41_2)
 
@@ -980,7 +979,7 @@ function var_0_0.ApplyAnimatorOverride(arg_41_0, arg_41_1, arg_41_2)
 		end
 
 		existCall(arg_41_2)
-	end), true, true)
+	end)
 end
 
 function var_0_0.Destroy(arg_44_0)

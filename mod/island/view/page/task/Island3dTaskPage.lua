@@ -124,7 +124,7 @@ function var_0_0.InitToggleItem(arg_13_0, arg_13_1, arg_13_2)
 	setText(arg_13_2:Find("sel/content/Text"), var_13_1)
 
 	if var_13_0 ~= IslandTaskType.SHOW_ALL then
-		LoadImageSpriteAtlasAsync("island/islandtasktype", IslandTaskType.ShowTypeFields[var_13_0], arg_13_2:Find("sel/content/Image"), false)
+		LoadImageSpriteAsync("island/islandtasktype", IslandTaskType.ShowTypeFields[var_13_0], arg_13_2:Find("sel/content/Image"), false)
 	end
 
 	onToggle(arg_13_0, arg_13_2, function(arg_14_0)
@@ -146,7 +146,7 @@ function var_0_0.UpdateTypeItem(arg_15_0, arg_15_1, arg_15_2)
 
 	setText(arg_15_2:Find("title/Text"), var_15_1)
 	setImageColor(arg_15_2:Find("title"), Color.NewHex(IslandTaskType.ShowTypeColors[var_15_0]))
-	LoadImageSpriteAtlasAsync("island/islandtasktype", IslandTaskType.ShowTypeFields[var_15_0], arg_15_2:Find("title/Image"))
+	LoadImageSpriteAsync("island/islandtasktype", IslandTaskType.ShowTypeFields[var_15_0], arg_15_2:Find("title/Image"))
 	setActive(arg_15_2:Find("line"), arg_15_1 + 1 ~= #arg_15_0.showTypeList)
 
 	local var_15_2 = UIItemList.New(arg_15_2:Find("list"), arg_15_2:Find("list"):GetChild(0))
@@ -180,7 +180,7 @@ function var_0_0.UpdateTaskItem(arg_17_0, arg_17_1, arg_17_2)
 	if var_17_1 then
 		local var_17_2 = IslandTaskType.ShowTypeFields[var_17_0]
 
-		LoadImageSpriteAtlasAsync("ui/island3dtaskui_atlas", "color_" .. var_17_2, arg_17_1:Find("sub/bg"))
+		LoadImageSpriteAsync("ui/island3dtaskui_atlas", "color_" .. var_17_2, arg_17_1:Find("sub/bg"))
 		setText(arg_17_1:Find("sub/name"), arg_17_2:GetName())
 		arg_17_0:UpdateLocation(arg_17_1:Find("sub/location"), arg_17_2)
 	else
@@ -417,8 +417,8 @@ function var_0_0.FlushDetail(arg_35_0)
 		local var_35_0 = arg_35_0.showVO:GetShowType()
 		local var_35_1 = IslandTaskType.ShowTypeFields[var_35_0]
 
-		LoadImageSpriteAtlasAsync("ui/island3dtaskui_atlas", "title_bg_" .. var_35_1, arg_35_0.titleBg)
-		LoadImageSpriteAtlasAsync("ui/island3dtaskui_atlas", "title_icon_" .. var_35_1, arg_35_0.typeIcon)
+		LoadImageSpriteAsync("ui/island3dtaskui_atlas", "title_bg_" .. var_35_1, arg_35_0.titleBg)
+		LoadImageSpriteAsync("ui/island3dtaskui_atlas", "title_icon_" .. var_35_1, arg_35_0.typeIcon)
 		setText(arg_35_0.nameTF, arg_35_0.showVO:GetName())
 
 		local var_35_2 = var_35_0 == IslandTaskType.SHOW_ACTIVITY and arg_35_0.showVO.endTime ~= 0

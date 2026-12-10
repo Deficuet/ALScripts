@@ -105,8 +105,11 @@ function var_0_0.UpdateSkinItem(arg_10_0, arg_10_1, arg_10_2)
 	local var_10_5 = arg_10_2:Find("icon_mask/painting")
 	local var_10_6 = var_10_1:getConfig("painting")
 
-	retPaintingPrefab(var_10_5, var_10_6, "pifu")
-	setPaintingPrefabAsync(var_10_5, var_10_6, "pifu", function()
+	arg_10_0._loader:GetPaintingPrefab({
+		var_10_5,
+		var_10_6,
+		"pifu"
+	}, true, function()
 		setLocalPosition(var_10_5, {
 			x = 0,
 			y = 40
@@ -204,7 +207,6 @@ function var_0_0.OnDestroy(arg_17_0)
 			x = 0,
 			y = 0
 		})
-		retPaintingPrefab(iter_17_1, iter_17_0)
 	end
 end
 

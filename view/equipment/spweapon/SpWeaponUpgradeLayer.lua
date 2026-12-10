@@ -37,7 +37,6 @@ function var_0_0.init(arg_3_0)
 	arg_3_0:InitUI()
 
 	arg_3_0.consumeItems, arg_3_0.consumeSpweapons = {}, {}
-	arg_3_0.loader = AutoLoader.New()
 end
 
 function var_0_0.InitUI(arg_4_0)
@@ -623,7 +622,7 @@ function var_0_0.UpdateAll(arg_36_0, arg_36_1)
 				configId = var_36_3
 			})
 
-			arg_36_0.loader:GetSprite("qicon/" .. var_36_4:getPainting(), nil, arg_36_0.equipmentPanel:Find("Ship/Icon/Image"))
+			arg_36_0._loader:GetImageSprite("qicon/" .. var_36_4:getPainting(), nil, arg_36_0.equipmentPanel:Find("Ship/Icon/Image"))
 
 			local function var_36_5()
 				arg_36_0:emit(BaseUI.ON_DROP, {
@@ -647,7 +646,7 @@ function var_0_0.UpdateAll(arg_36_0, arg_36_1)
 		for iter_36_0, iter_36_1 in ipairs(var_36_8) do
 			local var_36_9 = arg_36_0.equipmentPanel:Find("ShipType/List"):GetChild(iter_36_0 - 1)
 
-			arg_36_0.loader:GetSprite("shiptype", ShipType.Type2CNLabel(iter_36_1), var_36_9)
+			arg_36_0._loader:GetImageSprite("shiptype", ShipType.Type2CNLabel(iter_36_1), var_36_9)
 		end
 	end
 
@@ -1054,7 +1053,6 @@ end
 function var_0_0.willExit(arg_61_0)
 	pg.UIMgr.GetInstance():UnOverlayPanel(arg_61_0._tf)
 	ClearLScrollrect(arg_61_0.leftPanelEquipScrollComp)
-	arg_61_0.loader:Clear()
 end
 
 return var_0_0

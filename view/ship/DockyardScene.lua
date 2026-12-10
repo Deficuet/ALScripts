@@ -1111,7 +1111,7 @@ end
 function var_0_0.filter(arg_95_0)
 	local var_95_0 = arg_95_0:isDefaultStatus() and "shaixuan_off" or "shaixuan_on"
 
-	LoadImageSpriteAtlasAsync("ui/dockyardui_atlas", var_95_0, arg_95_0.indexBtn, true)
+	LoadImageSpriteAsync("ui/dockyardui_atlas", var_95_0, arg_95_0.indexBtn, true)
 
 	if arg_95_0.isRemouldOrUpgradeMode then
 		arg_95_0:filterForRemouldAndUpgrade()

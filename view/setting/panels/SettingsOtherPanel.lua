@@ -1,7 +1,5 @@
 local var_0_0 = class("SettingsOtherPanel", import(".SettingsBasePanel"))
 
-var_0_0.GRAPHI_API_SWITCH_OPTION_TYPE = 3
-
 function var_0_0.GetUIName(arg_1_0)
 	return "SettingsOther"
 end
@@ -22,14 +20,6 @@ function var_0_0.OnInit(arg_4_0, ...)
 			arg_4_0:UpdateItem(arg_5_1 + 1, arg_5_2)
 		end
 	end)
-
-	local var_4_0 = PlayerPrefs.GetInt("AUTOFIGHT_BATTERY_SAVEMODE", 0) > 0
-	local var_4_1 = pg.BrightnessMgr.GetInstance():IsPermissionGranted()
-
-	if var_4_0 and not var_4_1 then
-		PlayerPrefs.SetInt("AUTOFIGHT_BATTERY_SAVEMODE", 0)
-		PlayerPrefs.Save()
-	end
 end
 
 function var_0_0.OnUpdate(arg_6_0)
@@ -45,259 +35,136 @@ function var_0_0.UpdateItem(arg_7_0, arg_7_1, arg_7_2)
 	onButton(arg_7_0, arg_7_2:Find("mask/Text"), function()
 		pg.m02:sendNotification(NewSettingsMediator.SHOW_DESC, var_7_0)
 	end, SFX_PANEL)
-	removeOnToggle(arg_7_2:Find("on"))
+	onToggle(arg_7_0, arg_7_2:Find("on"), function(arg_9_0)
+		arg_7_0:OnItemSwitch(var_7_0, arg_9_0)
+		arg_7_0:OnUpdateItem(var_7_0)
+	end, SFX_UI_TAG, SFX_UI_CANCEL)
 
-	if arg_7_0:GetDefaultValue(var_7_0) then
+	if SettingsConst.GetConfigSettingsActivate(var_7_0.id) then
 		triggerToggle(arg_7_2:Find("on"), true)
 	else
 		triggerToggle(arg_7_2:Find("off"), true)
 	end
 
-	onToggle(arg_7_0, arg_7_2:Find("on"), function(arg_9_0)
-		arg_7_0:OnItemSwitch(var_7_0, arg_9_0)
-	end, SFX_UI_TAG, SFX_UI_CANCEL)
-	arg_7_0:OnUpdateItem(var_7_0)
 	arg_7_0:OnUpdateItemWithTr(var_7_0, arg_7_2)
 end
 
 function var_0_0.OnItemSwitch(arg_10_0, arg_10_1, arg_10_2)
-	if arg_10_1.id == 1 then
-		pg.PushNotificationMgr.GetInstance():setSwitchShipName(arg_10_2)
-	elseif arg_10_1.id == 5 then
-		arg_10_0:OnClickEffectItemSwitch(arg_10_1, arg_10_2)
-	elseif arg_10_1.id == 9 then
-		arg_10_0:OnAutoFightBatterySaveModeItemSwitch(arg_10_1, arg_10_2)
-	elseif arg_10_1.id == 10 then
-		arg_10_0:OnAutoFightDownFrameItemSwitch(arg_10_1, arg_10_2)
-	elseif arg_10_1.type == 0 then
-		arg_10_0:OnCommonLocalItemSwitch(arg_10_1, arg_10_2)
-	elseif arg_10_1.type == 1 then
-		arg_10_0:OnCommonServerItemSwitch(arg_10_1, arg_10_2)
-	elseif arg_10_1.type == var_0_0.GRAPHI_API_SWITCH_OPTION_TYPE then
-		arg_10_0:OnGraphApiItemSwitch(arg_10_1, arg_10_2)
+	if arg_10_2 == SettingsConst.GetConfigSettingsActivate(arg_10_1.id) then
+		return
 	end
 
-	if arg_10_1.id == 19 then
-		local var_10_0 = arg_10_2 and 1 or 0
+	local var_10_0 = {}
 
-		pg.GameTrackerMgr.GetInstance():Record(GameTrackerBuilder.BuildNewMainUI({
-			isLogin = 0,
-			isNewMainUI = var_10_0
-		}))
-	end
-end
+	switch(arg_10_1.id, {
+		[SettingsConst.AutoFightBatterySaveMode] = function()
+			if arg_10_2 and not pg.BrightnessMgr.GetInstance():IsPermissionGranted() then
+				table.insert(var_10_0, function(arg_12_0)
+					pg.MsgboxMgr.GetInstance():ShowMsgBox({
+						content = i18n("words_autoFight_right"),
+						onYes = function()
+							pg.BrightnessMgr.GetInstance():RequestPremission(function(arg_14_0)
+								if arg_14_0 then
+									arg_12_0()
+								else
+									local var_14_0 = table.indexof(arg_10_0.list, arg_10_1)
 
-function var_0_0.OnClickEffectItemSwitch(arg_11_0, arg_11_1, arg_11_2)
-	local var_11_0 = pg.UIMgr.GetInstance().OverlayEffect
+									triggerToggle(arg_10_0.uilist.container:GetChild(var_14_0 - 1):Find("off"), true)
+								end
+							end)
+						end,
+						onNo = function()
+							local var_15_0 = table.indexof(arg_10_0.list, arg_10_1)
 
-	if var_11_0 then
-		setActive(var_11_0, arg_11_2)
-	end
-
-	arg_11_0:OnCommonLocalItemSwitch(arg_11_1, arg_11_2)
-end
-
-function var_0_0.OnCommonServerItemSwitch(arg_12_0, arg_12_1, arg_12_2)
-	local var_12_0 = _G[arg_12_1.name]
-	local var_12_1 = getProxy(PlayerProxy):getRawData():GetCommonFlag(var_12_0)
-	local var_12_2 = not arg_12_2
-
-	if arg_12_1.default == 1 then
-		var_12_2 = arg_12_2
-	end
-
-	if var_12_2 then
-		pg.m02:sendNotification(GAME.CANCEL_COMMON_FLAG, {
-			flagID = var_12_0
-		})
-	else
-		pg.m02:sendNotification(GAME.COMMON_FLAG, {
-			flagID = var_12_0
-		})
-	end
-end
-
-function var_0_0.OnAutoFightBatterySaveModeItemSwitch(arg_13_0, arg_13_1, arg_13_2)
-	local function var_13_0()
-		local var_14_0 = arg_13_0.uilist.container:GetChild(arg_13_1.id - 1)
-
-		triggerToggle(var_14_0:Find("off"), true)
-	end
-
-	local var_13_1 = pg.BrightnessMgr.GetInstance()
-
-	seriesAsync({
-		function(arg_15_0)
-			if not arg_13_2 or var_13_1:IsPermissionGranted() then
-				return arg_15_0()
-			end
-
-			pg.MsgboxMgr.GetInstance():ShowMsgBox({
-				content = i18n("words_autoFight_right"),
-				onYes = function()
-					var_13_1:RequestPremission(function(arg_17_0)
-						if arg_17_0 then
-							arg_15_0()
-						else
-							var_13_0()
+							triggerToggle(arg_10_0.uilist.container:GetChild(var_15_0 - 1):Find("off"), true)
 						end
-					end)
-				end,
-				onNo = var_13_0
-			})
+					})
+				end)
+			end
 		end,
-		function(arg_18_0)
-			local var_18_0 = _G[arg_13_1.name]
+		[SettingsConst.AutoFightDownFrame] = function()
+			table.insert(var_10_0, function(arg_17_0)
+				if arg_10_2 and not SettingsConst.GetConfigSettingsActivate(SettingsConst.AutoFightBatterySaveMode) then
+					pg.TipsMgr.GetInstance():ShowTips(i18n("words_autoFight_tips"))
 
-			PlayerPrefs.SetInt(var_18_0, arg_13_2 and 1 or 0)
-			PlayerPrefs.Save()
+					local var_17_0 = table.indexof(arg_10_0.list, arg_10_1)
 
-			local var_18_1 = arg_13_0.uilist.container:GetChild(arg_13_1.id)
+					triggerToggle(arg_10_0.uilist.container:GetChild(var_17_0 - 1):Find("off"), true)
 
-			triggerToggle(var_18_1:Find(arg_13_2 and "on" or "off"), true)
-			var_0_0.SetGrayOption(var_18_1, arg_13_2)
+					return
+				end
+
+				arg_17_0()
+			end)
+		end,
+		[SettingsConst.SwitchGraphicApi] = function()
+			table.insert(var_10_0, function(arg_19_0)
+				pg.MsgboxMgr.GetInstance():ShowMsgBox({
+					content = i18n(arg_10_2 and "graphi_api_switch_vulkan" or "graphi_api_switch_opengl"),
+					onYes = arg_19_0
+				})
+			end)
 		end
 	})
-end
+	seriesAsync(var_10_0, function()
+		if arg_10_1.id == SettingsConst.UseNewMainUI then
+			local var_20_0 = arg_10_2 and 1 or 0
 
-function var_0_0.OnAutoFightDownFrameItemSwitch(arg_19_0, arg_19_1, arg_19_2)
-	if not arg_19_0:GetDefaultValue(arg_19_0.list[9]) and arg_19_2 then
-		pg.TipsMgr.GetInstance():ShowTips(i18n("words_autoFight_tips"))
-
-		local var_19_0 = arg_19_0.uilist.container:GetChild(arg_19_1.id - 1)
-
-		triggerToggle(var_19_0:Find("off"), true)
-
-		return
-	end
-
-	local var_19_1 = _G[arg_19_1.name]
-
-	PlayerPrefs.SetInt(var_19_1, arg_19_2 and 1 or 0)
-	PlayerPrefs.Save()
-end
-
-function var_0_0.SetGrayOption(arg_20_0, arg_20_1)
-	setGray(arg_20_0:Find("on"), not arg_20_1)
-	setGray(arg_20_0:Find("off"), not arg_20_1)
-end
-
-function var_0_0.OnCommonLocalItemSwitch(arg_21_0, arg_21_1, arg_21_2)
-	local var_21_0 = _G[arg_21_1.name]
-
-	PlayerPrefs.SetInt(var_21_0, arg_21_2 and 1 or 0)
-	PlayerPrefs.Save()
-end
-
-function var_0_0.OnCommonSwitchByKey(arg_22_0, arg_22_1)
-	PlayerPrefs.SetInt(arg_22_0, arg_22_1 and 1 or 0)
-	PlayerPrefs.Save()
-end
-
-function var_0_0.OnGraphApiItemSwitch(arg_23_0, arg_23_1, arg_23_2)
-	local function var_23_0()
-		local var_24_0 = arg_23_0.uilist.container:GetChild(#arg_23_0.list - 1)
-
-		triggerToggle(var_24_0:Find("off"), true)
-		GraphApiHelper.SetForceGraphApi(GraphApiHelper.Api.Force_OpenGLES)
-	end
-
-	local function var_23_1()
-		local var_25_0 = arg_23_0.uilist.container:GetChild(#arg_23_0.list - 1)
-
-		triggerToggle(var_25_0:Find("on"), true)
-		GraphApiHelper.SetForceGraphApi(GraphApiHelper.Api.Force_Vulkan)
-	end
-
-	if arg_23_2 == false and not GraphApiHelper.IsUsingVulkan() or arg_23_2 == true and GraphApiHelper.IsUsingVulkan() then
-		return
-	end
-
-	if arg_23_2 then
-		pg.MsgboxMgr.GetInstance():ShowMsgBox({
-			content = i18n("graphi_api_switch_vulkan"),
-			onYes = function()
-				var_23_1()
-				Application.Quit()
-			end,
-			onNo = var_23_0
-		})
-	else
-		pg.MsgboxMgr.GetInstance():ShowMsgBox({
-			content = i18n("graphi_api_switch_opengl"),
-			onYes = function()
-				var_23_0()
-				Application.Quit()
-			end,
-			onNo = var_23_1
-		})
-	end
-end
-
-function var_0_0.OnUpdateItem(arg_28_0, arg_28_1)
-	if arg_28_1.id == 10 then
-		local var_28_0 = arg_28_0.uilist.container:GetChild(arg_28_1.id - 1)
-
-		var_0_0.SetGrayOption(var_28_0, arg_28_0:GetDefaultValue(arg_28_0.list[9]))
-	end
-end
-
-function var_0_0.OnUpdateItemWithTr(arg_29_0, arg_29_1, arg_29_2)
-	local var_29_0 = findTF(arg_29_2, "mask/tip")
-
-	setActive(var_29_0, false)
-
-	if arg_29_1.id == 18 then
-		onButton(arg_29_0, var_29_0, function()
-			pg.m02:sendNotification(NewSettingsMediator.SHOW_DESC, arg_29_1)
-		end, SFX_PANEL)
-		setActive(var_29_0, true)
-	end
-end
-
-function var_0_0.GetDefaultValue(arg_31_0, arg_31_1)
-	if arg_31_1.id == 1 then
-		return pg.PushNotificationMgr.GetInstance():isEnableShipName()
-	elseif arg_31_1.id == 17 then
-		return getProxy(SettingsProxy):IsDisplayResultPainting()
-	elseif arg_31_1.type == 0 then
-		return PlayerPrefs.GetInt(_G[arg_31_1.name], arg_31_1.default or 0) > 0
-	elseif arg_31_1.type == 1 then
-		local var_31_0 = getProxy(PlayerProxy):getRawData():GetCommonFlag(_G[arg_31_1.name])
-
-		if arg_31_1.default == 1 then
-			return not var_31_0
-		else
-			return var_31_0
+			pg.GameTrackerMgr.GetInstance():Record(GameTrackerBuilder.BuildNewMainUI({
+				isLogin = 0,
+				isNewMainUI = var_20_0
+			}))
 		end
-	elseif arg_31_1.type == var_0_0.GRAPHI_API_SWITCH_OPTION_TYPE then
-		return GraphApiHelper.IsUsingVulkan()
+
+		SettingsConst.SetConfigSettingsActivate(arg_10_1.id, arg_10_2)
+	end)
+end
+
+function var_0_0.SetGrayOption(arg_21_0, arg_21_1)
+	setGray(arg_21_0:Find("on"), not arg_21_1)
+	setGray(arg_21_0:Find("off"), not arg_21_1)
+end
+
+function var_0_0.OnUpdateItem(arg_22_0, arg_22_1)
+	if arg_22_1.id == SettingsConst.AutoFightBatterySaveMode then
+		local var_22_0 = table.getIndex(arg_22_0.list, function(arg_23_0)
+			return arg_23_0.id == SettingsConst.AutoFightDownFrame
+		end)
+		local var_22_1 = arg_22_0.uilist.container:GetChild(var_22_0 - 1)
+
+		var_0_0.SetGrayOption(var_22_1, SettingsConst.GetConfigSettingsActivate(SettingsConst.AutoFightBatterySaveMode))
 	end
 end
 
-function var_0_0.GetList(arg_32_0)
-	local var_32_0 = {}
-	local var_32_1
+function var_0_0.OnUpdateItemWithTr(arg_24_0, arg_24_1, arg_24_2)
+	local var_24_0 = findTF(arg_24_2, "mask/tip")
 
-	for iter_32_0, iter_32_1 in ipairs(pg.settings_other_template.all) do
-		if LOCK_BATTERY_SAVEMODE and (iter_32_1 == 9 or iter_32_1 == 10) then
-			-- block empty
-		elseif LOCK_L2D_GYRO and iter_32_1 == 15 then
-			-- block empty
-		elseif pg.settings_other_template[iter_32_1].type == var_0_0.GRAPHI_API_SWITCH_OPTION_TYPE then
-			if PermissionHelper.IsAndroid() then
-				var_32_1 = pg.settings_other_template[iter_32_1]
-			end
-		else
-			table.insert(var_32_0, pg.settings_other_template[iter_32_1])
+	onButton(arg_24_0, var_24_0, function()
+		assert(arg_24_1.id == SettingsConst.SaveL2dState, "helpTip only support SaveL2dState")
+		pg.m02:sendNotification(NewSettingsMediator.SHOW_DESC, arg_24_1)
+	end, SFX_PANEL)
+	setActive(var_24_0, arg_24_1.id == SettingsConst.SaveL2dState)
+end
+
+function var_0_0.GetList(arg_26_0)
+	local var_26_0 = {}
+
+	for iter_26_0, iter_26_1 in ipairs(pg.settings_other_template.all) do
+		if SettingsConst.GetConfigSettingsEnable(iter_26_1) then
+			table.insert(var_26_0, pg.settings_other_template[iter_26_1])
 		end
 	end
 
-	if var_32_1 then
-		table.insert(var_32_0, var_32_1)
-	end
+	table.sort(var_26_0, CompareFuncs({
+		function(arg_27_0)
+			return arg_27_0.type == SettingsConst.TypeGraphicApi and 1 or 0
+		end,
+		function(arg_28_0)
+			return arg_28_0.id
+		end
+	}))
 
-	return var_32_0
+	return var_26_0
 end
 
 return var_0_0

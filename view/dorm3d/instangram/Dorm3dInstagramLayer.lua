@@ -199,14 +199,14 @@ function var_0_0.InitDetailPage(arg_20_0)
 
 	arg_20_0.pushTimeTxt.text = var_20_0:GetPushTime()
 
-	LoadSpriteAsync("Dorm3dIns/" .. var_20_0:GetPicture(), function(arg_21_0)
+	LoadSpriteAsync("Dorm3dIns/" .. var_20_0:GetPicture(), "", function(arg_21_0)
 		setImageSprite(arg_20_0.imageTF, arg_21_0, false)
 	end)
 
 	local var_20_1 = var_20_0:GetBackground()
 
 	if var_20_1 and var_20_1 ~= "" then
-		LoadSpriteAsync("Dorm3dIns/" .. var_20_1, function(arg_22_0)
+		LoadSpriteAsync("Dorm3dIns/" .. var_20_1, "", function(arg_22_0)
 			setImageSprite(arg_20_0.mainBg, arg_22_0, false)
 		end)
 	end
@@ -285,7 +285,7 @@ local function var_0_1(arg_29_0, arg_29_1, arg_29_2)
 	setText(arg_29_1:Find("main/time"), arg_29_2:GetPushTime())
 
 	if isa(arg_29_2, InstagramPlayerComment3Dorm) then
-		setImageSprite(arg_29_1:Find("main/head/icon"), GetSpriteFromAtlas("ui/InstagramUI_atlas", "txdi_3"))
+		setImageSprite(arg_29_1:Find("main/head/icon"), LoadSprite("ui/InstagramUI_atlas", "txdi_3"))
 	else
 		setImageSprite(arg_29_1:Find("main/head/icon"), LoadSprite("qicon/" .. arg_29_2:GetIcon()), false)
 	end

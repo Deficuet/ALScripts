@@ -117,11 +117,10 @@ function var_0_0.InitFurnitures(arg_12_0, arg_12_1)
 
 	for iter_12_0, iter_12_1 in ipairs(var_12_2) do
 		table.insert(var_12_1, function(arg_14_0)
-			ResourceMgr.Inst:getAssetAsync("furnitrues/guild/" .. iter_12_1.name, "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_15_0)
-				local var_15_0 = Object.Instantiate(arg_15_0, arg_12_0.pathContainer)
-
-				var_12_0(iter_12_1, var_15_0, arg_14_0)
-			end), true, true)
+			LoadAnyAsync("furnitrues/guild/" .. iter_12_1.name, "", typeof(GameObject), function(arg_15_0)
+				setParent(arg_15_0, arg_12_0.pathContainer)
+				var_12_0(iter_12_1, arg_15_0, arg_14_0)
+			end)
 		end)
 	end
 

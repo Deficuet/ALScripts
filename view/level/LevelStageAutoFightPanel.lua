@@ -22,7 +22,6 @@ function var_0_0.Ctor(arg_1_0, ...)
 		arg_1_0.isFrozen = nil
 	end)
 
-	arg_1_0.loader = AutoLoader.New()
 	arg_1_0.isCO = false
 end
 
@@ -93,7 +92,7 @@ function var_0_0.UpdateContinuousOperation(arg_12_0)
 		setActive(arg_12_0.restTime, true)
 
 		if not arg_12_0.isCO then
-			arg_12_0.loader:GetSprite("ui/levelstageview_atlas", "continuous_operation_on", arg_12_0.btnOn)
+			arg_12_0._loader:GetImageSprite("ui/levelstageview_atlas", "continuous_operation_on", arg_12_0.btnOn)
 
 			arg_12_0.isCO = true
 		end
@@ -101,7 +100,7 @@ function var_0_0.UpdateContinuousOperation(arg_12_0)
 		setActive(arg_12_0.restTime, false)
 
 		if arg_12_0.isCO then
-			arg_12_0.loader:GetSprite("ui/levelstageview_atlas", "continuous_operation_on", arg_12_0.btnOn)
+			arg_12_0._loader:GetImageSprite("ui/levelstageview_atlas", "continuous_operation_on", arg_12_0.btnOn)
 
 			arg_12_0.isCO = false
 		end
@@ -109,7 +108,6 @@ function var_0_0.UpdateContinuousOperation(arg_12_0)
 end
 
 function var_0_0.OnDestroy(arg_13_0)
-	arg_13_0.loader:Clear()
 	var_0_0.super.OnDestroy(arg_13_0)
 end
 

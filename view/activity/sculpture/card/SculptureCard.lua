@@ -11,6 +11,7 @@ function var_0_0.Ctor(arg_1_0, arg_1_1)
 	arg_1_0.continueBtn = arg_1_1:Find("btns/continue")
 	arg_1_0.presentedBtn = arg_1_1:Find("btns/presented")
 	arg_1_0.lockBtn = arg_1_1:Find("mask")
+	arg_1_0._loader = pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
 end
 
 function var_0_0.Update(arg_2_0, arg_2_1, arg_2_2)
@@ -52,7 +53,7 @@ end
 function var_0_0.UpdateName(arg_5_0)
 	local var_5_0 = arg_5_0.activity:GetResorceName(arg_5_0.id)
 
-	arg_5_0.nameImg.sprite = GetSpriteFromAtlas("ui/SculptureUI_atlas", var_5_0 .. "_title")
+	arg_5_0.nameImg.sprite = LoadSprite("ui/SculptureUI_atlas", var_5_0 .. "_title")
 
 	arg_5_0.nameImg:SetNativeSize()
 end
@@ -70,7 +71,7 @@ function var_0_0.UpdateRole(arg_6_0, arg_6_1)
 			var_6_0 = var_6_0 .. "_gray"
 		end
 
-		LoadSpriteAtlasAsync("SculptureRole/" .. var_6_0, nil, function(arg_7_0)
+		LoadSpriteAsync("SculptureRole/" .. var_6_0, nil, function(arg_7_0)
 			if arg_6_0.exited then
 				return
 			end
@@ -88,7 +89,8 @@ function var_0_0.LoadChar(arg_8_0, arg_8_1)
 	end
 
 	arg_8_0:ClearChar()
-	PoolMgr.GetInstance():GetSpineChar("takegift_" .. arg_8_1, true, function(arg_9_0)
+
+	arg_8_0.requestChar = arg_8_0._loader:GetSpineChar("takegift_" .. arg_8_1, true, function(arg_9_0)
 		arg_9_0.transform:SetParent(arg_8_0.roleImg.gameObject.transform.parent)
 
 		arg_9_0.transform.localScale = Vector3(0.8, 0.8, 0)
@@ -98,17 +100,18 @@ function var_0_0.LoadChar(arg_8_0, arg_8_1)
 
 		arg_8_0.charGo = arg_9_0
 	end)
-
 	arg_8_0.charName = arg_8_1
 end
 
 function var_0_0.ClearChar(arg_10_0)
-	if arg_10_0.charName and arg_10_0.charGo then
-		PoolMgr.GetInstance():ReturnSpineChar(arg_10_0.charName, arg_10_0.charGo)
+	if arg_10_0.requestChar then
+		arg_10_0._loader:CancelRequest(arg_10_0.requestChar)
 
-		arg_10_0.charName = nil
-		arg_10_0.charGo = nil
+		arg_10_0.requestChar = nil
 	end
+
+	arg_10_0.charGo = nil
+	arg_10_0.charName = nil
 end
 
 function var_0_0.UpdateBtns(arg_11_0, arg_11_1)

@@ -49,7 +49,7 @@ function var_0_0.LoadRawTex(arg_3_0, arg_3_1)
 end
 
 function var_0_0.LoadImage(arg_4_0, arg_4_1)
-	LoadSpriteAsync("island/IslandThemeIcon/" .. arg_4_1, function(arg_5_0)
+	LoadSpriteAsync("island/IslandThemeIcon/" .. arg_4_1, "", function(arg_5_0)
 		arg_4_0.icon.sprite = arg_5_0
 
 		arg_4_0.icon:SetNativeSize()

@@ -120,9 +120,9 @@ function var_0_0.UpdateLineStyle(arg_12_0)
 
 	local function var_12_1(arg_13_0, arg_13_1)
 		if arg_13_0.gameObject.name == "line" then
-			arg_13_0:GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/guildmissionui_atlas", arg_13_1 .. "_line")
+			arg_13_0:GetComponent(typeof(Image)).sprite = LoadSprite("ui/guildmissionui_atlas", arg_13_1 .. "_line")
 		elseif arg_13_0.gameObject.name == "head" then
-			arg_13_0:GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/guildmissionui_atlas", arg_13_1)
+			arg_13_0:GetComponent(typeof(Image)).sprite = LoadSprite("ui/guildmissionui_atlas", arg_13_1)
 		elseif arg_13_0.gameObject.name == "adapter" then
 			eachChild(arg_13_0, function(arg_14_0)
 				var_12_1(arg_14_0, arg_13_1)

@@ -7,7 +7,7 @@ pg.WatermarkingMgr = var_0_0
 function var_0_0.Init(arg_1_0, arg_1_1)
 	arg_1_0.state = STATE_LOADING
 
-	LoadAndInstantiateAsync("ui", "WatermarkingUI", function(arg_2_0)
+	LoadAnyAsync("ui/WatermarkingUI", "", typeof(GameObject), function(arg_2_0)
 		arg_1_0.UIOverlay = GameObject.Find("Overlay/UIEffect")
 
 		arg_2_0.transform:SetParent(arg_1_0.UIOverlay.transform, false)

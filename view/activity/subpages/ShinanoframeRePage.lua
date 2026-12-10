@@ -32,7 +32,7 @@ function var_0_0.OnFirstFlush(arg_3_0)
 	end, SFX_PANEL)
 
 	local var_3_0 = pg.activity_event_avatarframe[arg_3_0.activity:getConfig("config_id")].icon_frame
-	local var_3_1 = LoadAndInstantiateSync("IconFrame", var_3_0)
+	local var_3_1 = LoadAny("IconFrame/" .. var_3_0, "", typeof(GameObject))
 
 	setParent(var_3_1, findTF(arg_3_0.bg, "icon"), false)
 end

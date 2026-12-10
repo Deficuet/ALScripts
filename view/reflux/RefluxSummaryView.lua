@@ -214,7 +214,7 @@ function var_0_0.FlushProgress(arg_18_0)
 	setText(arg_18_0.uiLeftProgressText, var_18_0 .. "/" .. #arg_18_0.leftDisplays)
 
 	local var_18_1 = underscore.reduce(arg_18_0.rightDisplays, 0, function(arg_20_0, arg_20_1)
-		return arg_20_0 + (arg_20_1.isFinished and 1 or 0)
+		return arg_20_0 + (arg_20_1.isFinishedPlus and 1 or 0)
 	end)
 
 	setText(arg_18_0.uiRightProgressText, var_18_1 .. "/" .. #arg_18_0.rightDisplays)
@@ -226,7 +226,11 @@ function var_0_0.SortDisplay(arg_21_0, arg_21_1)
 			return arg_22_0.type == var_0_0.TYPE.LIMIT_TIME and 0 or 1
 		end,
 		function(arg_23_0)
-			return arg_23_0.isFinished and 1 or 0
+			if arg_23_0.type == var_0_0.TYPE.PERMANENT then
+				return arg_23_0.isFinishedPlus and 1 or 0
+			else
+				return arg_23_0.isFinished and 1 or 0
+			end
 		end,
 		function(arg_24_0)
 			return arg_24_0.id
@@ -303,14 +307,15 @@ end
 
 function var_0_0.GetInfos(arg_33_0, arg_33_1, arg_33_2)
 	local var_33_0
-	local var_33_1 = ""
+	local var_33_1 = false
 	local var_33_2 = ""
-	local var_33_3 = {}
+	local var_33_3 = ""
+	local var_33_4 = {}
 
 	switch(arg_33_1, {
 		[var_0_0.TYPE.LIMIT_TIME] = function()
 			var_33_0 = pg.activity_guidepage[arg_33_2]
-			var_33_3 = type(var_33_0.extra_reward) == "table" and Clone(var_33_0.extra_reward) or {}
+			var_33_4 = type(var_33_0.extra_reward) == "table" and Clone(var_33_0.extra_reward) or {}
 
 			local var_34_0 = var_33_0.re_activity_id
 
@@ -321,7 +326,7 @@ function var_0_0.GetInfos(arg_33_0, arg_33_1, arg_33_2)
 					for iter_34_0, iter_34_1 in ipairs(var_34_1) do
 						local var_34_2 = ActivityRemasterAward.GetDropStatic(iter_34_1)
 
-						table.insert(var_33_3, {
+						table.insert(var_33_4, {
 							var_34_2.type,
 							var_34_2.id
 						})
@@ -334,7 +339,7 @@ function var_0_0.GetInfos(arg_33_0, arg_33_1, arg_33_2)
 
 				if var_34_5 and type(var_34_5) == "table" then
 					for iter_34_2, iter_34_3 in ipairs(var_34_5) do
-						table.insert(var_33_3, {
+						table.insert(var_33_4, {
 							var_34_4[iter_34_3].type,
 							var_34_4[iter_34_3].drop_id
 						})
@@ -347,12 +352,12 @@ function var_0_0.GetInfos(arg_33_0, arg_33_1, arg_33_2)
 
 			local var_35_0 = BossRushChapterRemasterHelper.ChapterAwardInfo(var_33_0.id)
 
-			var_33_3 = underscore.map(var_33_0.drop_display, function(arg_36_0)
+			var_33_4 = underscore.map(var_33_0.drop_display, function(arg_36_0)
 				return arg_36_0[1]
 			end)
 
 			if var_35_0 then
-				table.insert(var_33_3, 1, {
+				table.insert(var_33_4, 1, {
 					var_35_0[2][2],
 					var_35_0[2][3]
 				})
@@ -361,33 +366,34 @@ function var_0_0.GetInfos(arg_33_0, arg_33_1, arg_33_2)
 					return arg_37_0[1]
 				end)
 
-				var_33_3 = table.mergeArray(var_35_1, var_33_3)
+				var_33_4 = table.mergeArray(var_35_1, var_33_4)
 			end
 		end,
 		[var_0_0.TYPE.PERMANENT] = function()
 			var_33_0 = pg.activity_task_permanent[arg_33_2]
-			var_33_3 = Clone(var_33_0.drop_display)
+			var_33_4 = Clone(var_33_0.drop_display)
+			var_33_1 = getProxy(ActivityPermanentProxy):isActivityFinish(arg_33_2)
 		end
 	})
 
-	local var_33_4 = {}
+	local var_33_5 = {}
 
-	for iter_33_0, iter_33_1 in ipairs(var_33_3) do
-		local var_33_5 = Drop.New({
+	for iter_33_0, iter_33_1 in ipairs(var_33_4) do
+		local var_33_6 = Drop.New({
 			type = iter_33_1[1],
 			id = iter_33_1[2]
 		})
 
-		if var_0_0.IsEquipmentSkinBox(var_33_5) then
-			local var_33_6 = var_0_0.GetEquipmentSkinDrops(var_33_5)
+		if var_0_0.IsEquipmentSkinBox(var_33_6) then
+			local var_33_7 = var_0_0.GetEquipmentSkinDrops(var_33_6)
 
-			var_33_4 = table.mergeArray(var_33_6, var_33_4)
+			var_33_5 = table.mergeArray(var_33_7, var_33_5)
 		else
-			table.insert(var_33_4, var_33_5)
+			table.insert(var_33_5, var_33_6)
 		end
 	end
 
-	local var_33_7 = underscore.all(var_33_4, function(arg_39_0)
+	local var_33_8 = underscore.all(var_33_5, function(arg_39_0)
 		return var_0_0.ExistDrop(arg_39_0)
 	end)
 
@@ -395,8 +401,9 @@ function var_0_0.GetInfos(arg_33_0, arg_33_1, arg_33_2)
 		id = arg_33_2,
 		type = arg_33_1,
 		config = var_33_0,
-		drops = var_33_4,
-		isFinished = var_33_7
+		drops = var_33_5,
+		isFinished = var_33_8,
+		isFinishedPlus = var_33_1
 	}
 end
 

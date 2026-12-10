@@ -88,7 +88,7 @@ end
 function var_0_0.updateDetail(arg_10_0)
 	arg_10_0.modelImgCom.enabled = false
 
-	LoadSpriteAsync("shipmodels/" .. arg_10_0.shipPaintName, function(arg_11_0)
+	LoadSpriteAsync("shipmodels/" .. arg_10_0.shipPaintName, "", function(arg_11_0)
 		if arg_11_0 then
 			setImageSprite(arg_10_0.modelImg, arg_11_0, true)
 
@@ -96,14 +96,14 @@ function var_0_0.updateDetail(arg_10_0)
 			arg_10_0.modelImgCom.enabled = true
 		end
 	end)
-	setImageSprite(arg_10_0.baseImg, GetSpriteFromAtlas("shipraritybaseicon", "base_" .. arg_10_0.rarity))
-	setImageSprite(arg_10_0.typeTextImg, GetSpriteFromAtlas("ShipType", "ch_title_" .. arg_10_0.shipType), true)
+	setImageSprite(arg_10_0.baseImg, LoadSprite("shipraritybaseicon", "base_" .. arg_10_0.rarity))
+	setImageSprite(arg_10_0.typeTextImg, LoadSprite("ShipType", "ch_title_" .. arg_10_0.shipType), true)
 	setText(arg_10_0.nameText, ShipGroup.getDefaultShipNameByGroupID(arg_10_0.groupID))
 
 	if ShipGroup.IsMetaGroup(arg_10_0.groupID) or ShipGroup.IsMotGroup(arg_10_0.groupID) then
 		setActive(arg_10_0.levelImg, false)
 	else
-		setImageSprite(arg_10_0.levelImg, GetSpriteFromAtlas("TecClassLevelIcon", "T" .. arg_10_0.classLevel), true)
+		setImageSprite(arg_10_0.levelImg, LoadSprite("TecClassLevelIcon", "T" .. arg_10_0.classLevel), true)
 		setActive(arg_10_0.levelImg, true)
 	end
 

@@ -1343,12 +1343,12 @@ function var_0_0.initUI(arg_116_0)
 
 		local var_116_10 = iter_116_6
 
-		GetSpriteFromAtlasAsync("ui/minigameui/snowballgameui_atlas", "tx_" .. var_116_10, function(arg_136_0)
+		LoadSpriteAsync("ui/minigameui/snowballgameui_atlas", "tx_" .. var_116_10, function(arg_136_0)
 			setImageSprite(findTF(var_116_9, "state_open/icon"), arg_136_0, true)
 			setImageSprite(findTF(var_116_9, "state_clear/icon"), arg_136_0, true)
 			setImageSprite(findTF(var_116_9, "state_current/icon"), arg_136_0, true)
 		end)
-		GetSpriteFromAtlasAsync("ui/minigameui/snowballgameui_atlas", "battleDesc" .. var_116_10, function(arg_137_0)
+		LoadSpriteAsync("ui/minigameui/snowballgameui_atlas", "battleDesc" .. var_116_10, function(arg_137_0)
 			setImageSprite(findTF(var_116_9, "state_open/buttomDesc"), arg_137_0, true)
 			setImageSprite(findTF(var_116_9, "state_clear/buttomDesc"), arg_137_0, true)
 			setImageSprite(findTF(var_116_9, "state_current/buttomDesc"), arg_137_0, true)

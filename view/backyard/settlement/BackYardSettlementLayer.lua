@@ -43,7 +43,11 @@ function var_0_0.didEnter(arg_5_0)
 end
 
 function var_0_0.InitPainting(arg_8_0, arg_8_1, arg_8_2)
-	setPaintingPrefabAsync(arg_8_0.painting, arg_8_1:getPainting(), "jiesuan")
+	arg_8_0._loader:GetPaintingPrefab({
+		arg_8_0.painting,
+		arg_8_1:getPainting(),
+		"jiesuan"
+	}, true, nil)
 	setActive(arg_8_0.timeTF, arg_8_0.dormVO.food ~= 0)
 	setActive(arg_8_0.expTF, arg_8_0.dormVO.food ~= 0)
 	setActive(arg_8_0.emptyTF, arg_8_0.dormVO.food == 0)

@@ -22,7 +22,7 @@ function var_0_0.Flush(arg_3_0)
 		local var_3_3 = var_3_2.metaPtData:GetResProgress()
 
 		arg_3_0.iconText.text = var_3_3 .. "/" .. var_3_2.metaPtData:GetTotalResRequire()
-		arg_3_0.img.sprite = GetSpriteFromAtlas("MetaWorldboss/" .. var_3_1, "btn")
+		arg_3_0.img.sprite = LoadSprite("MetaWorldboss/" .. var_3_1, "btn")
 	else
 		arg_3_0.iconText.text = ""
 		arg_3_0.img.sprite = LoadSprite("MetaWorldboss/extra_btn")

@@ -549,7 +549,7 @@ end
 function var_0_0.initCardPanel(arg_33_0)
 	local var_33_0 = arg_33_0:isDefaultStatus() and "shaixuan_off" or "shaixuan_on"
 
-	GetSpriteFromAtlasAsync("ui/share/index_atlas", var_33_0, function(arg_34_0)
+	LoadSpriteAsync("ui/share/index_atlas", var_33_0, function(arg_34_0)
 		setImageSprite(arg_33_0.indexBtn, arg_34_0, true)
 	end)
 

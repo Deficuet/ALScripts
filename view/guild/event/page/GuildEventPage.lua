@@ -102,7 +102,7 @@ function var_0_0.UpdateReportBtn(arg_11_0)
 end
 
 function var_0_0.InitEvents(arg_13_0)
-	arg_13_0.bg.sprite = GetSpriteFromAtlas("commonbg/guild_event_bg", "")
+	arg_13_0.bg.sprite = LoadSprite("commonbg/guild_event_bg", "")
 	arg_13_0.displays = {}
 
 	local var_13_0 = {}
@@ -140,7 +140,7 @@ function var_0_0.UpdateEvent(arg_15_0, arg_15_1, arg_15_2)
 	local var_15_0 = arg_15_0.activeEvent
 	local var_15_1 = arg_15_2 and arg_15_2.id or 0
 
-	arg_15_1:GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("guildevent/" .. var_15_1, "")
+	arg_15_1:GetComponent(typeof(Image)).sprite = LoadSprite("guildevent/" .. var_15_1, "")
 
 	local var_15_2 = arg_15_1:Find("tag")
 
@@ -148,7 +148,7 @@ function var_0_0.UpdateEvent(arg_15_0, arg_15_1, arg_15_2)
 		local var_15_3 = var_0_1[arg_15_2:getConfig("difficulty")]
 		local var_15_4
 
-		var_15_4.sprite, var_15_4 = GetSpriteFromAtlas("ui/GuildEventUI_atlas", "tag_" .. var_15_3), var_15_2:GetComponent(typeof(Image))
+		var_15_4.sprite, var_15_4 = LoadSprite("ui/GuildEventUI_atlas", "tag_" .. var_15_3), var_15_2:GetComponent(typeof(Image))
 
 		var_15_4:SetNativeSize()
 	end
@@ -179,7 +179,7 @@ function var_0_0.UpdateEvent(arg_15_0, arg_15_1, arg_15_2)
 	local var_15_6 = arg_15_2:IsUnlock(arg_15_0.guildVO.level)
 
 	if not var_15_6 then
-		arg_15_1:Find("mask"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("guildevent/" .. "0_0", "")
+		arg_15_1:Find("mask"):GetComponent(typeof(Image)).sprite = LoadSprite("guildevent/" .. "0_0", "")
 	end
 
 	setActive(arg_15_1:Find("mask"), not var_15_6)
@@ -239,7 +239,7 @@ function var_0_0.CheckBossNode(arg_19_0)
 end
 
 function var_0_0.InitView(arg_20_0)
-	arg_20_0.bg.sprite = GetSpriteFromAtlas("GuildMission/" .. arg_20_0.gevent:GetTheme(), "")
+	arg_20_0.bg.sprite = LoadSprite("GuildMission/" .. arg_20_0.gevent:GetTheme(), "")
 	arg_20_0.nameTxt.text = arg_20_0.gevent:GetName()
 end
 
@@ -476,14 +476,14 @@ function var_0_0.ShowDesc(arg_36_0, arg_36_1)
 	arg_36_0.descPanel.localPosition = Vector3(var_36_0.x, var_36_0.y + 50, 0)
 
 	if not arg_36_1.data:IsBoss() then
-		arg_36_0.descPanel:GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("GuildMission/" .. arg_36_1.data:GetIcon(), "")
+		arg_36_0.descPanel:GetComponent(typeof(Image)).sprite = LoadSprite("GuildMission/" .. arg_36_1.data:GetIcon(), "")
 	else
-		arg_36_0.descPanel:GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("GuildMission/boss_" .. arg_36_1.data:GetIcon(), "")
+		arg_36_0.descPanel:GetComponent(typeof(Image)).sprite = LoadSprite("GuildMission/boss_" .. arg_36_1.data:GetIcon(), "")
 	end
 
 	local var_36_4 = arg_36_1.data:GetTag()
 
-	arg_36_0.descPanelTag.sprite = GetSpriteFromAtlas("ui/GuildMissionUI_atlas", "tag" .. var_36_4)
+	arg_36_0.descPanelTag.sprite = LoadSprite("ui/GuildMissionUI_atlas", "tag" .. var_36_4)
 
 	local function var_36_5(arg_37_0)
 		if not arg_37_0:IsUnLock() then

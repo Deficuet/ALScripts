@@ -8,7 +8,6 @@ function var_0_0.OnInit(arg_1_0)
 	arg_1_0.scenario:SetCoreStoryPage(arg_1_0)
 	arg_1_0.scenario:RegisterView(arg_1_0.coreActivityUI)
 
-	arg_1_0.loader = AutoLoader.New()
 	arg_1_0.mapGroup = {}
 	arg_1_0.currentBG = nil
 end

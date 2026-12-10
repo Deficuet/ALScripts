@@ -12,27 +12,26 @@ end
 
 function var_0_0.preload(arg_2_0, arg_2_1)
 	local var_2_0 = getProxy(ActivityProxy):getAliveActivityByType(ActivityConst.ACTIVITY_TYPE_PT_CRUSING)
-	local var_2_1 = PoolMgr.GetInstance()
-	local var_2_2 = {}
+	local var_2_1 = {}
 
-	table.insert(var_2_2, function(arg_3_0)
+	table.insert(var_2_1, function(arg_3_0)
 		local var_3_0 = pg.battlepass_event_pt[var_2_0.id].crusing_map
 
-		var_2_1:GetPrefab("crusingmap/" .. var_3_0, "", true, function(arg_4_0)
+		arg_2_0._loader:GetPrefab("crusingmap/" .. var_3_0, "", true, function(arg_4_0)
 			arg_2_0.rtMap = tf(arg_4_0)
 			arg_2_0.PhaseFrame, arg_2_0.AllFrameCount = CrusingMapInfo.GetPhaseFrame(var_3_0)
 
 			arg_3_0()
 		end)
 	end)
-	table.insert(var_2_2, function(arg_5_0)
-		var_2_1:GetSpineChar(pg.battlepass_event_pt[var_2_0.id].spine_name, true, function(arg_6_0)
+	table.insert(var_2_1, function(arg_5_0)
+		arg_2_0._loader:GetSpineChar(pg.battlepass_event_pt[var_2_0.id].spine_name, true, function(arg_6_0)
 			arg_2_0.rtModel = tf(arg_6_0)
 
 			arg_5_0()
 		end)
 	end)
-	parallelAsync(var_2_2, function()
+	parallelAsync(var_2_1, function()
 		setParent(arg_2_0.rtModel, arg_2_0.rtMap:Find("icon/model"))
 
 		arg_2_0.rtModel.localScale = Vector3.one
@@ -182,7 +181,7 @@ function var_0_0.didEnter(arg_11_0)
 		setParent(iter_11_1.rtLine, arg_11_0.scrollMap:Find("bg"), true)
 	end
 
-	GetComponent(arg_11_0.textTip, "RichText"):AddSprite("pt", GetSpriteFromAtlas(Drop.New({
+	GetComponent(arg_11_0.textTip, "RichText"):AddSprite("pt", LoadSprite(Drop.New({
 		type = DROP_TYPE_VITEM,
 		id = arg_11_0.ptId
 	}):getIcon(), ""))
@@ -229,7 +228,7 @@ function var_0_0.didEnter(arg_11_0)
 	end
 
 	arg_11_0:updateMapStatus()
-	LoadImageSpriteAtlasAsync(Drop.New({
+	LoadImageSpriteAsync(Drop.New({
 		type = DROP_TYPE_VITEM,
 		id = arg_11_0.ptId
 	}):getIcon(), "", arg_11_0.sliderPt:Find("Text/icon"), true)
@@ -243,14 +242,11 @@ function var_0_0.willExit(arg_25_0)
 		end
 	end
 
-	local var_25_0 = PoolMgr.GetInstance()
-	local var_25_1 = pg.battlepass_event_pt[arg_25_0.activity.id].crusing_map
-	local var_25_2 = pg.battlepass_event_pt[arg_25_0.activity.id].spine_name
+	local var_25_0 = pg.battlepass_event_pt[arg_25_0.activity.id].crusing_map
+	local var_25_1 = pg.battlepass_event_pt[arg_25_0.activity.id].spine_name
 
 	for iter_25_2, iter_25_3 in ipairs(arg_25_0.maps) do
 		setParent(iter_25_3.rtLine, iter_25_3._tf, true)
-		var_25_0:ReturnSpineChar(var_25_2, go(iter_25_3.rtIcon:Find("model"):GetChild(0)))
-		var_25_0:ReturnPrefab("crusingmap/" .. var_25_1, "", go(iter_25_3._tf))
 	end
 
 	if arg_25_0.chargeTipWindow then

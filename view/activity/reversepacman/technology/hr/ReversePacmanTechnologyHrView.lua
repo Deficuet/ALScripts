@@ -25,7 +25,7 @@ function var_0_0.Init(arg_2_0)
 		id = var_2_0
 	})
 
-	setImageSprite(arg_2_0.uiIconImage, GetSpriteFromAtlas(var_2_1:getIcon(), ""))
+	setImageSprite(arg_2_0.uiIconImage, LoadSprite(var_2_1:getIcon(), ""))
 	onButton(arg_2_0, arg_2_0.uiCurrencyBtn, function()
 		local var_3_0 = Drop.New({
 			type = DROP_TYPE_VITEM,

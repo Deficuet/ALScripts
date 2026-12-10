@@ -81,7 +81,7 @@ function var_0_0.Show(arg_8_0, arg_8_1)
 	setActive(arg_8_0.speedBtn, true)
 	setActiveByCanvasGroup(arg_8_0.speedBtn, true)
 
-	arg_8_0.speedImg.sprite = GetSpriteFromAtlas("ui/story_atlas", var_0_7(arg_8_1))
+	arg_8_0.speedImg.sprite = LoadSprite("ui/story_atlas", var_0_7(arg_8_1))
 
 	arg_8_0.speedImg:SetNativeSize()
 	arg_8_0.speedAniEvent:SetEndEvent(function()
@@ -104,7 +104,7 @@ function var_0_0.ShowSettings(arg_11_0)
 
 	local var_11_0 = var_0_7(arg_11_0.story)
 
-	arg_11_0.speedPanelImg.sprite = GetSpriteFromAtlas("ui/story_atlas", var_11_0)
+	arg_11_0.speedPanelImg.sprite = LoadSprite("ui/story_atlas", var_11_0)
 
 	arg_11_0.speedPanelImg:SetNativeSize()
 

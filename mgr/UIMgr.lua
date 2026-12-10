@@ -494,15 +494,7 @@ end
 
 function var_0_0.SetMainCamBlurTexture(arg_40_0, arg_40_1)
 	local var_40_0 = arg_40_0.mainCamera:GetComponent(typeof(Camera))
-	local var_40_1 = ReflectionHelp.RefCallStaticMethod(typeof("UnityEngine.RenderTexture"), "GetTemporary", {
-		typeof("System.Int32"),
-		typeof("System.Int32"),
-		typeof("System.Int32")
-	}, {
-		Screen.width,
-		Screen.height,
-		0
-	})
+	local var_40_1 = UnityEngine.RenderTexture.GetTemporary(Screen.width, Screen.height, 0)
 
 	var_40_0.targetTexture = var_40_1
 
@@ -512,11 +504,7 @@ function var_0_0.SetMainCamBlurTexture(arg_40_0, arg_40_1)
 
 	var_40_0.targetTexture = nil
 
-	ReflectionHelp.RefCallStaticMethod(typeof("UnityEngine.RenderTexture"), "ReleaseTemporary", {
-		typeof("UnityEngine.RenderTexture")
-	}, {
-		var_40_1
-	})
+	UnityEngine.RenderTexture.ReleaseTemporary(var_40_1)
 
 	arg_40_1.uvRect = var_40_0.rect
 	arg_40_1.texture = var_40_2

@@ -12,7 +12,8 @@ function var_0_0.LoadBG(arg_1_0, arg_1_1)
 			return
 		end
 
-		Object.Instantiate(arg_2_0, arg_1_0.bgTr).transform:SetAsFirstSibling()
+		setParent(arg_2_0, arg_1_0.bgTr)
+		arg_2_0.transform:SetAsFirstSibling()
 
 		if arg_1_1 then
 			arg_1_1()
@@ -23,8 +24,8 @@ end
 function var_0_0.LoadGrade(arg_3_0, arg_3_1)
 	local var_3_0, var_3_1 = NewBattleResultUtil.Score2Grade(arg_3_0.contextData.score)
 
-	LoadImageSpriteAsync(var_3_0, arg_3_0.gradeIcon, true)
-	LoadImageSpriteAsync(var_3_1, arg_3_0.gradeTxt, true)
+	LoadImageSpriteAsync(var_3_0, "", arg_3_0.gradeIcon, true)
+	LoadImageSpriteAsync(var_3_1, "", arg_3_0.gradeTxt, true)
 
 	if arg_3_1 then
 		arg_3_1()

@@ -126,7 +126,7 @@ function var_0_0.initLeft(arg_15_0)
 	if arg_15_0.targetId ~= 0 then
 		local var_15_0 = pg.child_target_set[arg_15_0.targetId]
 
-		LoadImageSpriteAsync("educatetarget/" .. var_15_0.icon, arg_15_0.iconTF, true)
+		LoadImageSpriteAsync("educatetarget/" .. var_15_0.icon, "", arg_15_0.iconTF, true)
 		setText(arg_15_0.nameTF, var_15_0.name)
 
 		local var_15_1 = var_15_0.drop_display

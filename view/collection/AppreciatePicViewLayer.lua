@@ -17,7 +17,6 @@ end
 
 function var_0_0.willExit(arg_4_0)
 	pg.UIMgr.GetInstance():UnOverlayPanel(arg_4_0._tf)
-	arg_4_0.resLoader:Clear()
 end
 
 function var_0_0.findUI(arg_5_0)
@@ -26,7 +25,6 @@ function var_0_0.findUI(arg_5_0)
 end
 
 function var_0_0.initData(arg_6_0)
-	arg_6_0.resLoader = AutoLoader.New()
 	arg_6_0.curPicInfo = arg_6_0.contextData.curPicInfo
 	arg_6_0.picInfoList = arg_6_0.contextData.picInfoList
 	arg_6_0.isShowLikeBtn = arg_6_0.contextData.isShowLikeBtn
@@ -156,10 +154,10 @@ function var_0_0.setImage(arg_30_0, arg_30_1, arg_30_2)
 		local var_30_3 = var_30_2.name
 
 		if string.lower(var_30_3) ~= string.lower(var_30_1) then
-			arg_30_0.resLoader:LoadSprite(var_30_0, var_30_1, arg_30_1, false)
+			arg_30_0._loader:GetImageSprite(var_30_0, var_30_1, arg_30_1, false)
 		end
 	else
-		arg_30_0.resLoader:LoadSprite(var_30_0, var_30_1, arg_30_1, false)
+		arg_30_0._loader:GetImageSprite(var_30_0, var_30_1, arg_30_1, false)
 	end
 
 	setImageAlpha(arg_30_1, 1)

@@ -7,76 +7,66 @@ var_0_0.char_asset_path = "beachguardgameassets/char"
 var_0_0.bullet_asset_path = "beachguardgameassets/bullet"
 var_0_0.effect_asset_path = "beachguardgameassets/effect"
 
-function var_0_0.Ctor(arg_1_0, arg_1_1)
-	arg_1_0._tf = arg_1_1
+function var_0_0.GetLoader(arg_1_0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
 end
 
-function var_0_0.getCardIcon(arg_2_0)
-	return GetSpriteFromAtlas(BeachGuardAsset.card_asset_path, arg_2_0)
+function var_0_0.Ctor(arg_2_0, arg_2_1)
+	arg_2_0._tf = arg_2_1
 end
 
-function var_0_0.getCardQIcon(arg_3_0)
-	return GetSpriteFromAtlas(BeachGuardAsset.cardQ_asset_path, arg_3_0)
+function var_0_0.getCardIcon(arg_3_0)
+	return LoadSprite(BeachGuardAsset.card_asset_path, arg_3_0)
 end
 
-function var_0_0.getBeachMap(arg_4_0)
-	return GetSpriteFromAtlas(BeachGuardAsset.map_asset_path, arg_4_0)
+function var_0_0.getCardQIcon(arg_4_0)
+	return LoadSprite(BeachGuardAsset.cardQ_asset_path, arg_4_0)
 end
 
-var_0_0.clearName = {}
-
-function var_0_0.getChar(arg_5_0)
-	local var_5_0
-
-	PoolMgr.GetInstance():GetPrefab(BeachGuardAsset.char_asset_path, arg_5_0, false, function(arg_6_0)
-		var_5_0 = arg_6_0
-
-		if not table.contains(var_0_0.clearName, arg_5_0) then
-			table.insert(var_0_0.clearName, arg_5_0)
-		end
-	end)
-
-	return tf(var_5_0)
+function var_0_0.getBeachMap(arg_5_0)
+	return LoadSprite(BeachGuardAsset.map_asset_path, arg_5_0)
 end
 
-function var_0_0.getBullet(arg_7_0)
-	local var_7_0
+var_0_0.requestList = {}
 
-	PoolMgr.GetInstance():GetPrefab(BeachGuardAsset.bullet_asset_path, arg_7_0, false, function(arg_8_0)
-		var_7_0 = arg_8_0
+function var_0_0.getChar(arg_6_0)
+	local var_6_0
 
-		if not table.contains(var_0_0.clearName, arg_7_0) then
-			table.insert(var_0_0.clearName, arg_7_0)
-		end
+	table.insert(var_0_0.requestList, self:GetLoader():GetPrefab(BeachGuardAsset.char_asset_path, arg_6_0, false, function(arg_7_0)
+		var_6_0 = arg_7_0
+	end))
 
-		GetOrAddComponent(var_7_0, typeof(CanvasGroup)).blocksRaycasts = false
-	end)
-
-	return tf(var_7_0)
+	return tf(var_6_0)
 end
 
-function var_0_0.getEffect(arg_9_0)
-	local var_9_0
+function var_0_0.getBullet(arg_8_0)
+	local var_8_0
 
-	PoolMgr.GetInstance():GetPrefab(BeachGuardAsset.effect_asset_path, arg_9_0, false, function(arg_10_0)
-		var_9_0 = arg_10_0
+	table.insert(var_0_0.requestList, self:GetLoader():GetPrefab(BeachGuardAsset.bullet_asset_path, arg_8_0, false, function(arg_9_0)
+		var_8_0 = arg_9_0
+		GetOrAddComponent(var_8_0, typeof(CanvasGroup)).blocksRaycasts = false
+	end))
 
-		if not table.contains(var_0_0.clearName, arg_9_0) then
-			table.insert(var_0_0.clearName, arg_9_0)
-		end
+	return tf(var_8_0)
+end
 
-		GetOrAddComponent(var_9_0, typeof(CanvasGroup)).blocksRaycasts = false
-	end)
+function var_0_0.getEffect(arg_10_0)
+	local var_10_0
 
-	return tf(var_9_0)
+	table.insert(var_0_0.requestList, self:GetLoader():GetPrefab(BeachGuardAsset.effect_asset_path, arg_10_0, false, function(arg_11_0)
+		var_10_0 = arg_11_0
+		GetOrAddComponent(var_10_0, typeof(CanvasGroup)).blocksRaycasts = false
+	end))
+
+	return tf(var_10_0)
 end
 
 function var_0_0.clear()
-	for iter_11_0 = 1, #var_0_0.clearName do
-		PoolMgr.GetInstance():DestroyPrefab(BeachGuardAsset.char_asset_path, var_0_0.clearName[iter_11_0])
+	for iter_12_0, iter_12_1 in ipairs(var_0_0.requestList) do
+		self:GetLoader():CancelRequest(iter_12_1)
 	end
 
-	var_0_0.clearName = {}
+	var_0_0.requestList = {}
 end
 
 return var_0_0

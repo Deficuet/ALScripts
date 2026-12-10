@@ -350,26 +350,27 @@ function var_0_0.OnPlaceDes(arg_31_0)
 end
 
 function var_0_0.UpdatePlace(arg_33_0, arg_33_1, arg_33_2, arg_33_3)
-	i = arg_33_1 + 1
+	local var_33_0 = arg_33_1 + 1
+
 	arg_33_0._subTime = pg.TimeMgr.GetInstance():GetServerTime()
 
-	if arg_33_3[i]:GetType() == 1 then
-		SetActive(arg_33_0.architectureData[i]:Find("tip"), false)
+	if arg_33_3[var_33_0]:GetType() == 1 then
+		SetActive(arg_33_0.architectureData[var_33_0]:Find("tip"), false)
 
-		if arg_33_3[i]:OnStartTime() < arg_33_3[i]:GetTypeParam() * 7200 or arg_33_3[i]:GetTypeParam() == 0 then
-			setImageSprite(arg_33_0.architectureData[i]:Find("numbg/icon1"), LoadSprite("ui/LiquorFloorUI_atlas", "settleGold_1"), true)
-		elseif arg_33_3[i]:OnStartTime() > arg_33_3[i]:GetTypeParam() * 7200 and arg_33_3[i]:OnStartTime() < arg_33_3[i]:GetTypeParam() * 14400 then
-			setImageSprite(arg_33_0.architectureData[i]:Find("numbg/icon1"), LoadSprite("ui/LiquorFloorUI_atlas", "settleGold_2"), true)
-		elseif arg_33_3[i]:OnStartTime() > arg_33_3[i]:GetTypeParam() * 14400 then
-			SetActive(arg_33_0.architectureData[i]:Find("tip"), true)
-			setImageSprite(arg_33_0.architectureData[i]:Find("numbg/icon1"), LoadSprite("ui/LiquorFloorUI_atlas", "settleGold_3"), true)
+		if arg_33_3[var_33_0]:OnStartTime() < arg_33_3[var_33_0]:GetTypeParam() * 7200 or arg_33_3[var_33_0]:GetTypeParam() == 0 then
+			setImageSprite(arg_33_0.architectureData[var_33_0]:Find("numbg/icon1"), LoadSprite("ui/LiquorFloorUI_atlas", "settleGold_1"), true)
+		elseif arg_33_3[var_33_0]:OnStartTime() > arg_33_3[var_33_0]:GetTypeParam() * 7200 and arg_33_3[var_33_0]:OnStartTime() < arg_33_3[var_33_0]:GetTypeParam() * 14400 then
+			setImageSprite(arg_33_0.architectureData[var_33_0]:Find("numbg/icon1"), LoadSprite("ui/LiquorFloorUI_atlas", "settleGold_2"), true)
+		elseif arg_33_3[var_33_0]:OnStartTime() > arg_33_3[var_33_0]:GetTypeParam() * 14400 then
+			SetActive(arg_33_0.architectureData[var_33_0]:Find("tip"), true)
+			setImageSprite(arg_33_0.architectureData[var_33_0]:Find("numbg/icon1"), LoadSprite("ui/LiquorFloorUI_atlas", "settleGold_3"), true)
 		end
 	end
 
-	if arg_33_3[i]:OnStartTime() <= 0 then
+	if arg_33_3[var_33_0]:OnStartTime() <= 0 then
 		setText(arg_33_2:Find("numbg/Text"), "0")
 	else
-		setText(arg_33_2:Find("numbg/Text"), TownActivity2.GoldToShow(arg_33_3[i]:OnStartTime()))
+		setText(arg_33_2:Find("numbg/Text"), TownActivity2.GoldToShow(arg_33_3[var_33_0]:OnStartTime()))
 	end
 end
 

@@ -36,7 +36,7 @@ function var_0_0.Update(arg_2_0, arg_2_1, arg_2_2)
 	arg_2_0.simpleDescText.text = arg_2_0.config.simple_desc
 	arg_2_0.detailDescText.text = arg_2_0.config.desc
 
-	LoadImageSpriteAsync("neweducateicon/" .. arg_2_0.config.item_icon, arg_2_0.iconTF)
+	LoadImageSpriteAsync("neweducateicon/" .. arg_2_0.config.item_icon, "", arg_2_0.iconTF)
 	setActive(arg_2_0.blueBgTF, arg_2_0.type == var_0_0.TYPE.CURRENT)
 	setActive(arg_2_0.whiteBgTF, arg_2_0.type == var_0_0.TYPE.CHOICE or arg_2_0.type == var_0_0.TYPE.REPLACE)
 	setActive(arg_2_0.tagTF, arg_2_0.type ~= var_0_0.TYPE.CHOICE)
@@ -60,7 +60,7 @@ function var_0_0.StaticShow(arg_5_0, arg_5_1)
 	setText(arg_5_0:Find("detail/name"), var_5_0.name)
 	setText(arg_5_0:Find("simple/desc/Text"), var_5_0.simple_desc)
 	setText(arg_5_0:Find("detail/desc/Text"), var_5_0.desc)
-	LoadImageSpriteAsync("neweducateicon/" .. var_5_0.item_icon, arg_5_0:Find("icon"))
+	LoadImageSpriteAsync("neweducateicon/" .. var_5_0.item_icon, "", arg_5_0:Find("icon"))
 end
 
 return var_0_0

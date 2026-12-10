@@ -62,7 +62,7 @@ function var_0_0.Show(arg_9_0, arg_9_1)
 	})
 	setActive(arg_9_0.musicalInstrumentsBtn, arg_9_1:IsMusicalInstruments())
 	setActive(arg_9_0.bgVoiceMark, arg_9_0.furniture:GetMusicData())
-	LoadSpriteAsync("FurnitureIcon/" .. arg_9_1:GetIcon(), function(arg_10_0)
+	LoadSpriteAsync("FurnitureIcon/" .. arg_9_1:GetIcon(), "", function(arg_10_0)
 		if not arg_9_0.exited then
 			arg_9_0.iconImg.sprite = arg_10_0
 		end

@@ -75,10 +75,8 @@ function var_0_0.loginProcessHandler(arg_11_0)
 
 		local var_12_0
 
-		if var_11_1 == LoginType.PLATFORM then
+		if var_11_1 == LoginType.PLATFORM or var_11_1 == LoginType.PLATFORM_TENCENT then
 			arg_11_0.viewComponent:switchToServer()
-		elseif var_11_1 == LoginType.PLATFORM_TENCENT then
-			arg_11_0.viewComponent:switchToTencentLogin()
 		elseif var_11_1 == LoginType.PLATFORM_INNER then
 			arg_11_0.viewComponent:switchToLogin()
 
@@ -128,10 +126,8 @@ function var_0_0.loginProcessHandler(arg_11_0)
 			arg_11_0.viewComponent:setAutoLogin()
 		end
 
-		if var_11_1 == LoginType.PLATFORM then
+		if var_11_1 == LoginType.PLATFORM or var_11_1 == LoginType.PLATFORM_TENCENT then
 			pg.SdkMgr.GetInstance():LoginSdk()
-		elseif var_11_1 == LoginType.PLATFORM_TENCENT then
-			pg.SdkMgr.GetInstance():TryLoginSdk()
 		elseif var_11_1 == LoginType.PLATFORM_INNER then
 			-- block empty
 		end

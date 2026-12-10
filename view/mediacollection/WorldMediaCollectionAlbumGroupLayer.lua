@@ -32,7 +32,6 @@ function var_0_0.OnInit(arg_2_0)
 
 	arg_2_0.albumGroupViewport = tf(arg_2_0.albumGroupList):Find("Viewport")
 	arg_2_0.albumGroupsGrid = tf(arg_2_0.albumGroupList):Find("Viewport/Content"):GetComponent(typeof(GridLayoutGroup))
-	arg_2_0.loader = AutoLoader.New()
 
 	setText(arg_2_0._tf:Find("top/expireCheckBox/text"), i18n("word_show_expire_content"))
 
@@ -134,7 +133,7 @@ function var_0_0.onUpdateAlbumGroup(arg_18_0, arg_18_1, arg_18_2)
 
 	arg_18_0.albumGroupInfos[arg_18_2] = var_18_0
 
-	arg_18_0.loader:GetSpriteQuiet(var_18_0.entrance_picture, "", tf(arg_18_2):Find("BG"))
+	arg_18_0._loader:GetImageSprite(var_18_0.entrance_picture, "", tf(arg_18_2):Find("BG"))
 
 	local var_18_1 = ActivityMedalGroup.IsMedalGroupCollectionGrey(var_18_0.id) and ActivityMedalGroup.GetMedalGroupStateByID(var_18_0.id) < ActivityMedalGroup.STATE_ACTIVE
 

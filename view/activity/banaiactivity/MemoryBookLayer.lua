@@ -394,7 +394,7 @@ function var_0_0.GetMemorySprite(arg_31_0, arg_31_1, arg_31_2)
 	if arg_31_0.sprites[var_31_0] then
 		return arg_31_0.sprites[var_31_0]
 	else
-		local var_31_1 = GetSpriteFromAtlas("puzzla/bg_2", var_31_0)
+		local var_31_1 = LoadSprite("puzzla/bg_2", var_31_0)
 
 		arg_31_0.sprites[var_31_0] = var_31_1
 
@@ -427,7 +427,7 @@ function var_0_0.updateAward(arg_33_0, arg_33_1)
 				id = var_33_1
 			})
 
-			GetSpriteFromAtlasAsync("furniture/" .. var_33_2:getConfig("picture"), "", function(arg_34_0)
+			LoadSpriteAsync("furniture/" .. var_33_2:getConfig("picture"), "", function(arg_34_0)
 				if arg_33_0.exited then
 					return
 				end

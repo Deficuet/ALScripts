@@ -102,9 +102,9 @@ function var_0_0.OnInit(arg_4_0)
 
 			if var_12_1 then
 				arg_4_0:emit(BackYardDecorationMediator.ON_SELECTED_FURNITRUE, var_12_1.furniture.id)
-				var_12_1:MarkOrUnMark(arg_4_0.card.furniture.id)
+				var_12_1:MarkOrUnMark(var_12_1.furniture.id)
 
-				arg_4_0.selectedId = arg_4_0.card.furniture.id
+				arg_4_0.selectedId = var_12_1.furniture.id
 
 				arg_4_0:emit(var_0_0.SELECTED_FURNITRUE)
 			end

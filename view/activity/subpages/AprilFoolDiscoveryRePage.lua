@@ -201,7 +201,7 @@ function var_0_0.OnUpdateFlush(arg_16_0)
 				})
 			end
 		end)
-		arg_16_0.loader:GetSprite("UI/ActivityUIPage/AprilFoolDiscoveryRePage_atlas", var_0_1[var_16_6], iter_16_1:Find("state"))
+		arg_16_0._loader:GetImageSprite("UI/ActivityUIPage/AprilFoolDiscoveryRePage_atlas", var_0_1[var_16_6], iter_16_1:Find("state"))
 		setActive(iter_16_1:Find("character"), var_16_6 == 3)
 	end
 

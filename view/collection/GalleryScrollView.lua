@@ -89,7 +89,7 @@ function var_0_0.refresh(arg_12_0, arg_12_1)
 	arg_12_1 = arg_12_1 or {}
 	arg_12_0.cardTFList = {}
 
-	arg_12_0.resLoader:Clear()
+	arg_12_0.resLoader:ClearRequests()
 	setActive(arg_12_0.progressText, true)
 
 	arg_12_0.curMiddleDataIndex = math.clamp(arg_12_0.curMiddleDataIndex, 1, #arg_12_1)
@@ -199,7 +199,7 @@ function var_0_0.updateCardImg(arg_21_0, arg_21_1, arg_21_2)
 	local var_21_2 = GetFileName(var_21_1)
 
 	setActive(var_21_0, true)
-	arg_21_0.resLoader:LoadSprite(var_21_1, var_21_2, var_21_0, false)
+	arg_21_0.resLoader:GetImageSprite(var_21_1, var_21_2, var_21_0, false)
 end
 
 function var_0_0.updateCardUsedTag(arg_22_0, arg_22_1, arg_22_2)

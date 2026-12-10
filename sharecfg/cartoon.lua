@@ -404,7 +404,12 @@ pg.cartoon.all = {
 	399,
 	400,
 	401,
-	402
+	402,
+	403,
+	404,
+	405,
+	406,
+	407
 }
 pg.base = pg.base or {}
 pg.base.cartoon = {}
@@ -2829,5 +2834,35 @@ end)()
 		mark = 63,
 		resource = "402",
 		cartoon_id = 402
+	}
+	pg.base.cartoon[403] = {
+		id = 403,
+		mark = 64,
+		resource = "403",
+		cartoon_id = 403
+	}
+	pg.base.cartoon[404] = {
+		id = 404,
+		mark = 64,
+		resource = "404",
+		cartoon_id = 404
+	}
+	pg.base.cartoon[405] = {
+		id = 405,
+		mark = 64,
+		resource = "405",
+		cartoon_id = 405
+	}
+	pg.base.cartoon[406] = {
+		id = 406,
+		mark = 64,
+		resource = "406",
+		cartoon_id = 406
+	}
+	pg.base.cartoon[407] = {
+		id = 407,
+		mark = 64,
+		resource = "407",
+		cartoon_id = 407
 	}
 end)()

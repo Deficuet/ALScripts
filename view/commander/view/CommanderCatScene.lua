@@ -242,220 +242,226 @@ function var_0_0.UpdateMainView(arg_23_0, arg_23_1, arg_23_2)
 		arg_23_0.paintingName = var_23_0
 
 		arg_23_0:ReturnCommanderPainting()
-		setCommanderPaintingPrefab(arg_23_0.paintingTF, var_23_0, "info")
+		arg_23_0._loader:GetPaintingPrefab({
+			arg_23_0.paintingTF,
+			arg_23_0.paintingName,
+			"info",
+			nil,
+			"commanderpainting/"
+		}, false, function()
+			local var_24_0 = arg_23_0.paintingTF:Find("fitter"):GetChild(0)
 
-		local var_23_1 = arg_23_0.paintingTF:Find("fitter"):GetChild(0)
-
-		if var_23_1 then
-			var_23_1:GetComponent(typeof(Image)).raycastTarget = false
-		end
+			if var_24_0 then
+				var_24_0:GetComponent(typeof(Image)).raycastTarget = false
+			end
+		end)
 	end
 
-	local var_23_2 = arg_23_1:getConfig("bg")
+	local var_23_1 = arg_23_1:getConfig("bg")
 
-	if arg_23_0.bgName ~= var_23_2 then
-		LoadSpriteAsync("bg/commander_bg_" .. var_23_2, function(arg_24_0)
+	if arg_23_0.bgName ~= var_23_1 then
+		LoadSpriteAsync("bg/commander_bg_" .. var_23_1, "", function(arg_25_0)
 			if arg_23_0.exited then
 				return
 			end
 
-			arg_23_0.bgImg.sprite = arg_24_0
+			arg_23_0.bgImg.sprite = arg_25_0
 		end)
 
-		arg_23_0.bgName = var_23_2
+		arg_23_0.bgName = var_23_1
 	end
 
 	arg_23_0.detailPage:ExecuteAction("Update", arg_23_1, arg_23_0.contextData.mode == var_0_0.MODE_SELECT)
 
-	local var_23_3 = arg_23_1:getTalentPoint()
+	local var_23_2 = arg_23_1:getTalentPoint()
 
-	if var_23_3 > 0 then
-		setText(arg_23_0.toggles[var_0_0.PAGE_TALENT]:Find("tip/Text"), var_23_3)
+	if var_23_2 > 0 then
+		setText(arg_23_0.toggles[var_0_0.PAGE_TALENT]:Find("tip/Text"), var_23_2)
 	end
 
-	setActive(arg_23_0.toggles[var_0_0.PAGE_TALENT]:Find("tip"), var_23_3 > 0)
+	setActive(arg_23_0.toggles[var_0_0.PAGE_TALENT]:Find("tip"), var_23_2 > 0)
 
 	arg_23_0.selectedCommander = arg_23_1
 end
 
-function var_0_0.ReturnCommanderPainting(arg_25_0)
-	if arg_25_0.selectedCommander then
-		retCommanderPaintingPrefab(arg_25_0.paintingTF, arg_25_0.selectedCommander:getPainting())
+function var_0_0.ReturnCommanderPainting(arg_26_0)
+	if arg_26_0.selectedCommander then
+		arg_26_0._loader:RemoveInst(arg_26_0.paintingTF)
 
-		arg_25_0.selectedCommander = nil
+		arg_26_0.selectedCommander = nil
 	end
 end
 
-function var_0_0.Fold(arg_26_0)
-	if arg_26_0.doAnimation then
+function var_0_0.Fold(arg_27_0)
+	if arg_27_0.doAnimation then
 		return
 	end
 
-	arg_26_0.doAnimation = true
+	arg_27_0.doAnimation = true
 
-	arg_26_0.commanderPaintingUtil:Fold()
-	LeanTween.moveX(rtf(arg_26_0.leftPanel), -300, 0.5)
-	LeanTween.moveY(rtf(arg_26_0.topPanel), 300, 0.5):setOnComplete(System.Action(function()
-		arg_26_0.doAnimation = false
+	arg_27_0.commanderPaintingUtil:Fold()
+	LeanTween.moveX(rtf(arg_27_0.leftPanel), -300, 0.5)
+	LeanTween.moveY(rtf(arg_27_0.topPanel), 300, 0.5):setOnComplete(System.Action(function()
+		arg_27_0.doAnimation = false
 	end))
-	onButton(arg_26_0, arg_26_0.bgTF, function()
-		arg_26_0:UnFold()
+	onButton(arg_27_0, arg_27_0.bgTF, function()
+		arg_27_0:UnFold()
 	end, SFX_PANEL)
-	arg_26_0:emit(var_0_0.EVENT_FOLD, true)
+	arg_27_0:emit(var_0_0.EVENT_FOLD, true)
 end
 
-function var_0_0.UnFold(arg_29_0)
-	if arg_29_0.doAnimation then
+function var_0_0.UnFold(arg_30_0)
+	if arg_30_0.doAnimation then
 		return
 	end
 
-	arg_29_0.doAnimation = true
+	arg_30_0.doAnimation = true
 
-	removeOnButton(arg_29_0.bgTF)
-	arg_29_0.commanderPaintingUtil:UnFold()
-	LeanTween.moveX(rtf(arg_29_0.leftPanel), 0, 0.5)
-	LeanTween.moveY(rtf(arg_29_0.topPanel), 0, 0.5):setOnComplete(System.Action(function()
-		arg_29_0.doAnimation = false
+	removeOnButton(arg_30_0.bgTF)
+	arg_30_0.commanderPaintingUtil:UnFold()
+	LeanTween.moveX(rtf(arg_30_0.leftPanel), 0, 0.5)
+	LeanTween.moveY(rtf(arg_30_0.topPanel), 0, 0.5):setOnComplete(System.Action(function()
+		arg_30_0.doAnimation = false
 	end))
-	arg_29_0:emit(var_0_0.EVENT_FOLD, false)
+	arg_30_0:emit(var_0_0.EVENT_FOLD, false)
 end
 
-function var_0_0.onBackPressed(arg_31_0)
-	if arg_31_0.pageType and (arg_31_0.pageType == var_0_0.PAGE_PLAY or arg_31_0.pageType == var_0_0.PAGE_TALENT) then
-		triggerButton(arg_31_0.toggles[var_0_0.PAGE_DOCK])
+function var_0_0.onBackPressed(arg_32_0)
+	if arg_32_0.pageType and (arg_32_0.pageType == var_0_0.PAGE_PLAY or arg_32_0.pageType == var_0_0.PAGE_TALENT) then
+		triggerButton(arg_32_0.toggles[var_0_0.PAGE_DOCK])
 
 		return
 	end
 
-	if arg_31_0.contextData.msgBox and arg_31_0.contextData.msgBox:GetLoaded() and arg_31_0.contextData.msgBox:isShowing() then
-		arg_31_0.contextData.msgBox:Hide()
+	if arg_32_0.contextData.msgBox and arg_32_0.contextData.msgBox:GetLoaded() and arg_32_0.contextData.msgBox:isShowing() then
+		arg_32_0.contextData.msgBox:Hide()
 
 		return
 	end
 
-	if arg_31_0.contextData.treePanel and arg_31_0.contextData.treePanel:GetLoaded() and arg_31_0.contextData.treePanel:isShowing() then
-		arg_31_0.contextData.treePanel:Hide()
+	if arg_32_0.contextData.treePanel and arg_32_0.contextData.treePanel:GetLoaded() and arg_32_0.contextData.treePanel:isShowing() then
+		arg_32_0.contextData.treePanel:Hide()
 
 		return
 	end
 
-	if arg_31_0.pageType and arg_31_0.pages[arg_31_0.pageType] then
-		local var_31_0 = arg_31_0.pages[arg_31_0.pageType]
+	if arg_32_0.pageType and arg_32_0.pages[arg_32_0.pageType] then
+		local var_32_0 = arg_32_0.pages[arg_32_0.pageType]
 
-		if var_31_0.CanBack and not var_31_0:CanBack() then
+		if var_32_0.CanBack and not var_32_0:CanBack() then
 			return
 		end
 	end
 
-	if arg_31_0.detailPage and arg_31_0.detailPage:GetLoaded() and arg_31_0.detailPage.CanBack and not arg_31_0.detailPage:CanBack() then
+	if arg_32_0.detailPage and arg_32_0.detailPage:GetLoaded() and arg_32_0.detailPage.CanBack and not arg_32_0.detailPage:CanBack() then
 		return false
 	end
 
-	var_0_0.super.onBackPressed(arg_31_0)
+	var_0_0.super.onBackPressed(arg_32_0)
 end
 
-function var_0_0.getResource(arg_32_0)
-	local var_32_0 = var_0_0.super.getResource(arg_32_0)
+function var_0_0.getResource(arg_33_0)
+	local var_33_0 = var_0_0.super.getResource(arg_33_0)
 
-	for iter_32_0 = 1, 4 do
-		table.insert(var_32_0, "char/NekoBox" .. iter_32_0)
-		table.insert(var_32_0, "char/SRNekoBox" .. iter_32_0)
-		table.insert(var_32_0, "char/SSRNekoBox" .. iter_32_0)
+	for iter_33_0 = 1, 4 do
+		table.insert(var_33_0, "char/NekoBox" .. iter_33_0)
+		table.insert(var_33_0, "char/SRNekoBox" .. iter_33_0)
+		table.insert(var_33_0, "char/SSRNekoBox" .. iter_33_0)
 	end
 
-	for iter_32_1, iter_32_2 in pairs(pg.commander_home_style.all) do
-		local var_32_1 = pg.commander_home_style[iter_32_2]
+	for iter_33_1, iter_33_2 in pairs(pg.commander_home_style.all) do
+		local var_33_1 = pg.commander_home_style[iter_33_2]
 
-		if var_32_1.name and var_32_1.name ~= "" and not table.contains(var_32_0, "catterystyle/" .. var_32_1.name) then
-			table.insert(var_32_0, "catterystyle/" .. var_32_1.name)
-			table.insert(var_32_0, "catterystyle/" .. var_32_1.name .. "_d")
+		if var_33_1.name and var_33_1.name ~= "" and not table.contains(var_33_0, "catterystyle/" .. var_33_1.name) then
+			table.insert(var_33_0, "catterystyle/" .. var_33_1.name)
+			table.insert(var_33_0, "catterystyle/" .. var_33_1.name .. "_d")
 		end
 	end
 
-	for iter_32_3, iter_32_4 in pairs(pg.commander_skill_template.all) do
-		local var_32_2 = pg.commander_skill_template[iter_32_4]
+	for iter_33_3, iter_33_4 in pairs(pg.commander_skill_template.all) do
+		local var_33_2 = pg.commander_skill_template[iter_33_4]
 
-		if var_32_2.icon and var_32_2.icon ~= "" and not table.contains(var_32_0, "commanderskillicon/" .. var_32_2.icon) then
-			table.insert(var_32_0, "commanderskillicon/" .. var_32_2.icon)
+		if var_33_2.icon and var_33_2.icon ~= "" and not table.contains(var_33_0, "commanderskillicon/" .. var_33_2.icon) then
+			table.insert(var_33_0, "commanderskillicon/" .. var_33_2.icon)
 		end
 	end
 
-	for iter_32_5, iter_32_6 in pairs(pg.commander_ability_template.all) do
-		local var_32_3 = pg.commander_ability_template[iter_32_6]
+	for iter_33_5, iter_33_6 in pairs(pg.commander_ability_template.all) do
+		local var_33_3 = pg.commander_ability_template[iter_33_6]
 
-		if var_32_3.icon and var_32_3.icon ~= "" and not table.contains(var_32_0, "commandertalenticon/" .. var_32_3.icon) then
-			table.insert(var_32_0, "commandertalenticon/" .. var_32_3.icon)
+		if var_33_3.icon and var_33_3.icon ~= "" and not table.contains(var_33_0, "commandertalenticon/" .. var_33_3.icon) then
+			table.insert(var_33_0, "commandertalenticon/" .. var_33_3.icon)
 		end
 	end
 
-	for iter_32_7, iter_32_8 in pairs(pg.commander_data_template.all) do
-		local var_32_4 = pg.commander_data_template[iter_32_8]
+	for iter_33_7, iter_33_8 in pairs(pg.commander_data_template.all) do
+		local var_33_4 = pg.commander_data_template[iter_33_8]
 
-		if var_32_4.painting and var_32_4.painting ~= "" and not table.contains(var_32_0, "commandericon/" .. var_32_4.painting) then
-			table.insert(var_32_0, "commandericon/" .. var_32_4.painting)
+		if var_33_4.painting and var_33_4.painting ~= "" and not table.contains(var_33_0, "commandericon/" .. var_33_4.painting) then
+			table.insert(var_33_0, "commandericon/" .. var_33_4.painting)
 		end
 
-		if var_32_4.painting and var_32_4.painting ~= "" and not table.contains(var_32_0, "commanderpainting/" .. var_32_4.painting) then
-			table.insert(var_32_0, "commanderpainting/" .. var_32_4.painting)
+		if var_33_4.painting and var_33_4.painting ~= "" and not table.contains(var_33_0, "commanderpainting/" .. var_33_4.painting) then
+			table.insert(var_33_0, "commanderpainting/" .. var_33_4.painting)
 		end
 	end
 
-	table.insert(var_32_0, "props/20010")
-	table.insert(var_32_0, "props/20011")
-	table.insert(var_32_0, "props/20012")
-	table.insert(var_32_0, "props/20013")
-	table.insert(var_32_0, "bg/commander_bg_1")
-	table.insert(var_32_0, "bg/commander_bg_2")
-	table.insert(var_32_0, "commanderrarity/n")
-	table.insert(var_32_0, "commanderrarity/r")
-	table.insert(var_32_0, "commanderrarity/sr")
-	table.insert(var_32_0, "commanderrarity/ssr")
-	table.insert(var_32_0, "char/ai_manjuuu")
-	table.insert(var_32_0, "painting/mingshi")
-	table.insert(var_32_0, "ui/CommanderCatPlayui")
-	table.insert(var_32_0, "ui/CommanderCatTalentui")
-	table.insert(var_32_0, "ui/CommanderCatDockui")
-	table.insert(var_32_0, "ui/CommanderDetailUI")
-	table.insert(var_32_0, "ui/CommanderMsgBoxUI")
-	table.insert(var_32_0, "ui/CommanderTreeUI")
-	table.insert(var_32_0, "ui/CommanderReserveUI")
-	table.insert(var_32_0, "ui/CommanderBoxesUI")
-	table.insert(var_32_0, "ui/CommanderIndexUI")
-	table.insert(var_32_0, "ui/CommandeRenameUI")
-	table.insert(var_32_0, "ui/CommanderQuicklyFinishBoxUI")
-	table.insert(var_32_0, "ui/CommanderBuildPoolUI")
-	table.insert(var_32_0, "ui/GetCommanderResultUI")
-	table.insert(var_32_0, "attricon")
-	table.insert(var_32_0, "ui/CommanderBuildResultUI_atlas")
+	table.insert(var_33_0, "props/20010")
+	table.insert(var_33_0, "props/20011")
+	table.insert(var_33_0, "props/20012")
+	table.insert(var_33_0, "props/20013")
+	table.insert(var_33_0, "bg/commander_bg_1")
+	table.insert(var_33_0, "bg/commander_bg_2")
+	table.insert(var_33_0, "commanderrarity/n")
+	table.insert(var_33_0, "commanderrarity/r")
+	table.insert(var_33_0, "commanderrarity/sr")
+	table.insert(var_33_0, "commanderrarity/ssr")
+	table.insert(var_33_0, "char/ai_manjuuu")
+	table.insert(var_33_0, "painting/mingshi")
+	table.insert(var_33_0, "ui/CommanderCatPlayui")
+	table.insert(var_33_0, "ui/CommanderCatTalentui")
+	table.insert(var_33_0, "ui/CommanderCatDockui")
+	table.insert(var_33_0, "ui/CommanderDetailUI")
+	table.insert(var_33_0, "ui/CommanderMsgBoxUI")
+	table.insert(var_33_0, "ui/CommanderTreeUI")
+	table.insert(var_33_0, "ui/CommanderReserveUI")
+	table.insert(var_33_0, "ui/CommanderBoxesUI")
+	table.insert(var_33_0, "ui/CommanderIndexUI")
+	table.insert(var_33_0, "ui/CommandeRenameUI")
+	table.insert(var_33_0, "ui/CommanderQuicklyFinishBoxUI")
+	table.insert(var_33_0, "ui/CommanderBuildPoolUI")
+	table.insert(var_33_0, "ui/GetCommanderResultUI")
+	table.insert(var_33_0, "attricon")
+	table.insert(var_33_0, "ui/CommanderBuildResultUI_atlas")
 
-	return var_32_0
+	return var_33_0
 end
 
-function var_0_0.willExit(arg_33_0)
-	arg_33_0:ReturnCommanderPainting()
+function var_0_0.willExit(arg_34_0)
+	arg_34_0:ReturnCommanderPainting()
 
-	for iter_33_0, iter_33_1 in pairs(arg_33_0.pages) do
-		iter_33_1:Destroy()
+	for iter_34_0, iter_34_1 in pairs(arg_34_0.pages) do
+		iter_34_1:Destroy()
 	end
 
-	arg_33_0.pages = {}
+	arg_34_0.pages = {}
 
-	if arg_33_0.detailPage then
-		arg_33_0.detailPage:Destroy()
+	if arg_34_0.detailPage then
+		arg_34_0.detailPage:Destroy()
 
-		arg_33_0.detailPage = nil
+		arg_34_0.detailPage = nil
 	end
 
-	if arg_33_0.contextData.msgBox then
-		arg_33_0.contextData.msgBox:Destroy()
+	if arg_34_0.contextData.msgBox then
+		arg_34_0.contextData.msgBox:Destroy()
 
-		arg_33_0.contextData.msgBox = nil
+		arg_34_0.contextData.msgBox = nil
 	end
 
-	if arg_33_0.contextData.treePanel then
-		arg_33_0.contextData.treePanel:Destroy()
+	if arg_34_0.contextData.treePanel then
+		arg_34_0.contextData.treePanel:Destroy()
 
-		arg_33_0.contextData.treePanel = nil
+		arg_34_0.contextData.treePanel = nil
 	end
 end
 

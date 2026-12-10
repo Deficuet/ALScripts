@@ -23,8 +23,6 @@ end
 
 function var_0_0.init(arg_2_0)
 	arg_2_0:FindUI()
-
-	arg_2_0.loader = AutoLoader.New()
 end
 
 function var_0_0.FindUI(arg_3_0)
@@ -136,7 +134,7 @@ function var_0_0.UpdateView(arg_13_0)
 				var_13_1 = true
 			end
 		end)
-		arg_13_0.loader:GetSpriteQuiet("ui/SSSSMedalCollectionUI_atlas", var_13_0 == 2 and "point_green" or "point_red", arg_13_0.slots[iter_13_0].point)
+		arg_13_0._loader:GetImageSprite("ui/SSSSMedalCollectionUI_atlas", var_13_0 == 2 and "point_green" or "point_red", arg_13_0.slots[iter_13_0].point)
 		SetCompomentEnabled(arg_13_0.slots[iter_13_0].point, typeof(Animator), false)
 		setActive(arg_13_0.slots[iter_13_0].pointEffect, var_13_1)
 
@@ -147,9 +145,9 @@ function var_0_0.UpdateView(arg_13_0)
 		setActive(arg_13_0.slots[iter_13_0].char, var_13_0 ~= 0)
 
 		if var_13_0 == 1 then
-			arg_13_0.loader:GetSpriteQuiet("ui/SSSSMedalCollectionUI_atlas", "baimo_" .. var_0_1[var_13_2], arg_13_0.slots[iter_13_0].char)
+			arg_13_0._loader:GetImageSprite("ui/SSSSMedalCollectionUI_atlas", "baimo_" .. var_0_1[var_13_2], arg_13_0.slots[iter_13_0].char)
 		elseif var_13_0 == 2 then
-			arg_13_0.loader:GetSpriteQuiet("ui/SSSSMedalCollectionUI_atlas", "wancheng_" .. var_0_1[var_13_2], arg_13_0.slots[iter_13_0].char)
+			arg_13_0._loader:GetImageSprite("ui/SSSSMedalCollectionUI_atlas", "wancheng_" .. var_0_1[var_13_2], arg_13_0.slots[iter_13_0].char)
 		end
 
 		setActive(arg_13_0.slots[iter_13_0].selected, iter_13_0 == arg_13_0.contextData.GKIndex)
@@ -183,7 +181,7 @@ function var_0_0.UpdateInfo(arg_15_0)
 			local var_16_5 = i18n("ssssmedal_belonging") .. i18n("ssssmedal_belonging" .. (var_15_0 == 6 and 2 or 1))
 
 			setText(var_16_4:Find("Unlock/TextDetail"), var_16_5)
-			arg_15_0.loader:GetSpriteQuiet("ui/SSSSMedalCollectionUI_atlas", "icon_" .. var_0_1[var_15_0], arg_15_0.infoIcon)
+			arg_15_0._loader:GetImageSprite("ui/SSSSMedalCollectionUI_atlas", "icon_" .. var_0_1[var_15_0], arg_15_0.infoIcon)
 		elseif var_16_3 then
 			local var_16_6 = arg_15_0.activityData:getConfig("config_client").unlock_desc
 
@@ -212,7 +210,7 @@ function var_0_0.UpdateInfo(arg_15_0)
 end
 
 function var_0_0.willExit(arg_18_0)
-	arg_18_0.loader:Clear()
+	return
 end
 
 return var_0_0

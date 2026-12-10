@@ -243,14 +243,14 @@ function var_0_0.initAddButton(arg_12_0, arg_12_1, arg_12_2, arg_12_3, arg_12_4)
 
 		if type(var_12_10) == "number" then
 			if var_12_10 ~= 0 then
-				local var_12_14 = GetSpriteFromAtlas("shiptype", ShipType.Type2CNLabel(var_12_10))
+				local var_12_14 = LoadSprite("shiptype", ShipType.Type2CNLabel(var_12_10))
 
 				setImageSprite(var_12_12:Find("ship_type"), var_12_14, true)
 			else
 				setActive(var_12_12:Find("ship_type"), false)
 			end
 		elseif type(var_12_10) == "string" then
-			local var_12_15 = GetSpriteFromAtlas("shiptype", ShipType.BundleType2CNLabel(var_12_10))
+			local var_12_15 = LoadSprite("shiptype", ShipType.BundleType2CNLabel(var_12_10))
 
 			setImageSprite(var_12_12:Find("ship_type"), var_12_15, true)
 		end
@@ -331,7 +331,7 @@ function var_0_0.initCommander(arg_18_0, arg_18_1, arg_18_2, arg_18_3)
 		if var_18_2 then
 			local var_18_6 = Commander.rarity2Frame(var_18_2:getRarity())
 
-			setImageSprite(var_18_5:Find("frame"), GetSpriteFromAtlas("weaponframes", "commander_" .. var_18_6))
+			setImageSprite(var_18_5:Find("frame"), LoadSprite("weaponframes", "commander_" .. var_18_6))
 			GetImageSpriteFromAtlasAsync("CommanderHrz/" .. var_18_2:getPainting(), "", var_18_5:Find("mask/icon"))
 		end
 

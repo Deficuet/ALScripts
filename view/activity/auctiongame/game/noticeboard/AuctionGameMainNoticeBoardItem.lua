@@ -37,7 +37,7 @@ function var_0_0.didEnter(arg_4_0, arg_4_1)
 	if var_4_0 ~= nil then
 		local var_4_1 = pg.auction_event[var_4_0]
 
-		LoadSpriteAsync(var_4_1.icon, function(arg_5_0)
+		LoadSpriteAsync(var_4_1.icon, "", function(arg_5_0)
 			if not IsNil(arg_4_0.uiEventImage) then
 				arg_4_0.uiEventImage.sprite = arg_5_0
 			end

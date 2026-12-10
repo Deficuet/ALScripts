@@ -18,14 +18,14 @@ function var_0_0.Play(arg_2_0, arg_2_1, arg_2_2, arg_2_3)
 	end
 
 	setText(arg_2_0.nameTF, arg_2_3 or "")
-	ResourceMgr.Inst:getAssetAsync("neweducateicon/" .. arg_2_1, "", typeof(Sprite), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_3_0)
+	LoadAnyAsync("neweducateicon/" .. arg_2_1, "", typeof(Sprite), function(arg_3_0)
 		arg_2_0.imageCom.sprite = arg_3_0
 		arg_2_0.timer = Timer.New(function()
 			existCall(arg_2_2)
 		end, var_0_1)
 
 		arg_2_0.timer:Start()
-	end), true, true)
+	end)
 end
 
 function var_0_0.Reset(arg_5_0)

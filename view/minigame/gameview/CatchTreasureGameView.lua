@@ -2393,7 +2393,7 @@ function var_0_0.initUI(arg_70_0)
 
 		local var_70_5 = iter_70_0
 
-		GetSpriteFromAtlasAsync(var_0_8, "buttomDesc" .. var_70_5, function(arg_83_0)
+		LoadSpriteAsync(var_0_8, "buttomDesc" .. var_70_5, function(arg_83_0)
 			if arg_83_0 then
 				setImageSprite(findTF(var_70_4, "state_open/bg"), arg_83_0, true)
 				setImageSprite(findTF(var_70_4, "state_clear/bg"), arg_83_0, true)

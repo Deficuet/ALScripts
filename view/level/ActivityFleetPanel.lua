@@ -165,7 +165,7 @@ function var_0_0.updateCommanders(arg_15_0, arg_15_1, arg_15_2)
 		if var_15_0 then
 			local var_15_4 = Commander.rarity2Frame(var_15_0:getRarity())
 
-			setImageSprite(var_15_3:Find("frame"), GetSpriteFromAtlas("weaponframes", "commander_" .. var_15_4))
+			setImageSprite(var_15_3:Find("frame"), LoadSprite("weaponframes", "commander_" .. var_15_4))
 			GetImageSpriteFromAtlasAsync("CommanderHrz/" .. var_15_0:getPainting(), "", var_15_3:Find("mask/icon"))
 		end
 

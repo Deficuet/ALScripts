@@ -404,6 +404,11 @@ pg.task_meta_data_template.all = {
 	100623,
 	100624,
 	100625,
+	100631,
+	100632,
+	100633,
+	100634,
+	100635,
 	200001,
 	200002,
 	200003,
@@ -615,7 +620,11 @@ pg.task_meta_data_template.all = {
 	200531,
 	200532,
 	200533,
-	200534
+	200534,
+	200541,
+	200542,
+	200543,
+	200544
 }
 pg.base = pg.base or {}
 pg.base.task_meta_data_template = {}
@@ -3829,6 +3838,46 @@ end)()
 	}
 end)()
 ;(function()
+	pg.base.task_meta_data_template[100631] = {
+		target_id_2 = "970115",
+		sub_type = 180,
+		desc = "使用可怖·META获得1次胜利",
+		id = 100631,
+		target_num = 1,
+		target_id = ""
+	}
+	pg.base.task_meta_data_template[100632] = {
+		target_id_2 = "970115",
+		sub_type = 180,
+		desc = "使用可怖·META击破等级＞30的敌方1次",
+		id = 100632,
+		target_num = 1,
+		target_id = "30"
+	}
+	pg.base.task_meta_data_template[100633] = {
+		target_id_2 = "970115",
+		sub_type = 180,
+		desc = "使用可怖·META击破等级＞55的敌方1次",
+		id = 100633,
+		target_num = 1,
+		target_id = "55"
+	}
+	pg.base.task_meta_data_template[100634] = {
+		target_id_2 = "970115",
+		sub_type = 180,
+		desc = "使用可怖·META击破等级＞80的敌方1次",
+		id = 100634,
+		target_num = 1,
+		target_id = "80"
+	}
+	pg.base.task_meta_data_template[100635] = {
+		target_id_2 = "970115",
+		sub_type = 180,
+		desc = "使用可怖·META击破等级＞100的敌方1次",
+		id = 100635,
+		target_num = 1,
+		target_id = "100"
+	}
 	pg.base.task_meta_data_template[200001] = {
 		target_id_2 = "970101",
 		sub_type = 302,
@@ -4589,6 +4638,8 @@ end)()
 		target_num = 1,
 		target_id = "90"
 	}
+end)()
+;(function()
 	pg.base.task_meta_data_template[200244] = {
 		target_id_2 = "970405",
 		sub_type = 302,
@@ -4629,8 +4680,6 @@ end)()
 		target_num = 1,
 		target_id = "100"
 	}
-end)()
-;(function()
 	pg.base.task_meta_data_template[200261] = {
 		target_id_2 = "970507",
 		sub_type = 302,
@@ -5391,6 +5440,8 @@ end)()
 		target_num = 1,
 		target_id = "90"
 	}
+end)()
+;(function()
 	pg.base.task_meta_data_template[200494] = {
 		target_id_2 = "970213",
 		sub_type = 302,
@@ -5431,8 +5482,6 @@ end)()
 		target_num = 1,
 		target_id = "100"
 	}
-end)()
-;(function()
 	pg.base.task_meta_data_template[200501] = {
 		target_id_2 = "970710",
 		sub_type = 302,
@@ -5526,6 +5575,38 @@ end)()
 		sub_type = 302,
 		desc = "大型作战内使用凯尔圣·META击破等级＞100的敌方1次",
 		id = 200534,
+		target_num = 1,
+		target_id = "100"
+	}
+	pg.base.task_meta_data_template[200541] = {
+		target_id_2 = "970115",
+		sub_type = 302,
+		desc = "大型作战内使用可怖·META获得1次胜利",
+		id = 200541,
+		target_num = 1,
+		target_id = ""
+	}
+	pg.base.task_meta_data_template[200542] = {
+		target_id_2 = "970115",
+		sub_type = 302,
+		desc = "大型作战内使用可怖·META击破等级＞70的敌方1次",
+		id = 200542,
+		target_num = 1,
+		target_id = "70"
+	}
+	pg.base.task_meta_data_template[200543] = {
+		target_id_2 = "970115",
+		sub_type = 302,
+		desc = "大型作战内使用可怖·META击破等级＞90的敌方1次",
+		id = 200543,
+		target_num = 1,
+		target_id = "90"
+	}
+	pg.base.task_meta_data_template[200544] = {
+		target_id_2 = "970115",
+		sub_type = 302,
+		desc = "大型作战内使用可怖·META击破等级＞100的敌方1次",
+		id = 200544,
 		target_num = 1,
 		target_id = "100"
 	}

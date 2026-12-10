@@ -73,7 +73,7 @@ function var_0_0.update(arg_3_0, arg_3_1)
 	end
 
 	arg_3_0.descTxt.text = arg_3_1:getConfig("desc")
-	arg_3_0.tagTF.sprite = GetSpriteFromAtlas("ui/TaskUI_atlas", var_0_0.Type2Tag(arg_3_1:GetRealType()))
+	arg_3_0.tagTF.sprite = LoadSprite("ui/TaskUI_atlas", var_0_0.Type2Tag(arg_3_1:GetRealType()))
 
 	local var_3_0 = arg_3_1:getConfig("target_num")
 
@@ -104,7 +104,7 @@ function var_0_0.update(arg_3_0, arg_3_1)
 
 		var_3_4 = (not var_3_4 or var_3_4 == "") and "memoryicon/task_icon_default" or "shipmodels/" .. var_3_4
 
-		LoadSpriteAsync(var_3_4, function(arg_4_0)
+		LoadSpriteAsync(var_3_4, "", function(arg_4_0)
 			if arg_4_0 then
 				setImageSprite(arg_3_0.storyIcon, arg_4_0, true)
 				arg_3_0:UpdateStoryIconPosition(arg_3_1)

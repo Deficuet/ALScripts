@@ -57,11 +57,7 @@ local function var_0_2(arg_4_0)
 	print(var_4_0)
 
 	local var_4_1, var_4_2 = pcall(function()
-		ReflectionHelp.RefCallMethod(typeof(ResourceMgr), "WriteMarkedShortPathLog", ResourceMgr.Inst, {
-			typeof("System.String")
-		}, {
-			var_4_0
-		})
+		ResourceMgr.Inst:WriteMarkedShortPathLog(var_4_0)
 	end)
 
 	if not var_4_1 then
@@ -90,257 +86,265 @@ function var_0_0.Load(arg_8_0, arg_8_1)
 
 	arg_8_0._state = var_0_0.STATES.LOADING
 
+	arg_8_0:setAutoLoaderRegister(true)
 	pg.UIMgr.GetInstance():LoadingOn()
 
-	local var_8_0 = PoolMgr.GetInstance()
+	local var_8_0 = {}
 
-	seriesAsync({
-		function(arg_9_0)
-			local var_9_0 = arg_8_0:getResource(arg_8_0.contextData)
+	table.insert(var_8_0, function(arg_9_0)
+		local var_9_0 = arg_8_0:getResource(arg_8_0.contextData)
 
-			SplitPackConst.DownloadByLuaArr(var_9_0, arg_9_0)
-		end,
-		function(arg_10_0)
-			if arg_8_1 then
-				arg_8_0.noReturnPrefab = true
+		SplitPackConst.DownloadByLuaArr(var_9_0, arg_9_0)
+	end)
 
-				arg_10_0(arg_8_1)
-			else
-				var_8_0:GetUI(arg_8_0:getUIName(), true, arg_10_0)
-			end
-		end
-	}, function(arg_11_0)
-		if arg_8_0._state == var_0_0.STATES.DESTROY and not arg_8_0.noReturnPrefab then
-			pg.UIMgr.GetInstance():LoadingOff()
-			var_8_0:ReturnUI(arg_8_0:getUIName(), arg_11_0)
-		else
-			arg_8_0:Loaded(arg_11_0)
-			arg_8_0:Init()
-		end
+	if not arg_8_1 then
+		table.insert(var_8_0, function(arg_10_0)
+			arg_8_0._loader:GetPrefab("ui/" .. arg_8_0:getUIName(), "", true, function(arg_11_0)
+				arg_8_1 = arg_11_0
+
+				arg_10_0()
+			end)
+		end)
+	end
+
+	seriesAsync(var_8_0, function()
+		arg_8_0:Loaded(arg_8_1)
+		arg_8_0:Init()
 	end)
 end
 
-function var_0_0.Loaded(arg_12_0, arg_12_1)
+function var_0_0.Loaded(arg_13_0, arg_13_1)
 	pg.UIMgr.GetInstance():LoadingOff()
 
-	if arg_12_0._state ~= var_0_0.STATES.LOADING then
+	if arg_13_0._state ~= var_0_0.STATES.LOADING then
 		return
 	end
 
-	arg_12_0._state = var_0_0.STATES.LOADED
-	arg_12_0._go = arg_12_1
-	arg_12_0._tf = tf(arg_12_1)
+	arg_13_0._state = var_0_0.STATES.LOADED
+	arg_13_0._go = arg_13_1
+	arg_13_0._tf = tf(arg_13_1)
 
-	setActiveViaLayer(arg_12_0._tf, true)
-	pg.DelegateInfo.New(arg_12_0)
+	setActiveViaLayer(arg_13_0._tf, true)
+	pg.DelegateInfo.New(arg_13_0)
 
-	if arg_12_0._tf.parent ~= arg_12_0._parentTf then
-		SetParent(arg_12_0._tf, arg_12_0._parentTf, false)
+	if arg_13_0._tf.parent ~= arg_13_0._parentTf then
+		SetParent(arg_13_0._tf, arg_13_0._parentTf, false)
 	end
 
-	bindComponent(arg_12_0, arg_12_0._go)
-	arg_12_0:OnLoaded()
+	bindComponent(arg_13_0, arg_13_0._go)
+	arg_13_0:OnLoaded()
 end
 
-function var_0_0.Init(arg_13_0)
-	if arg_13_0._state ~= var_0_0.STATES.LOADED then
+function var_0_0.Init(arg_14_0)
+	if arg_14_0._state ~= var_0_0.STATES.LOADED then
 		return
 	end
 
-	arg_13_0._state = var_0_0.STATES.INITED
+	arg_14_0._state = var_0_0.STATES.INITED
 
-	arg_13_0:OnInit()
-	arg_13_0:HandleFuncQueue()
+	arg_14_0:OnInit()
+	arg_14_0:HandleFuncQueue()
 end
 
-function var_0_0.Destroy(arg_14_0)
-	if arg_14_0._state == var_0_0.STATES.DESTROY then
+function var_0_0.Destroy(arg_15_0)
+	if arg_15_0._state == var_0_0.STATES.DESTROY then
 		return
 	end
 
-	if not arg_14_0:GetLoaded() then
-		arg_14_0._state = var_0_0.STATES.DESTROY
+	if arg_15_0._state == var_0_0.STATES.LOADING then
+		pg.UIMgr.GetInstance():LoadingOff()
+	end
 
+	local var_15_0 = arg_15_0:GetLoaded()
+
+	arg_15_0._state = var_0_0.STATES.DESTROY
+
+	if not var_15_0 then
 		return
 	end
 
-	arg_14_0._state = var_0_0.STATES.DESTROY
+	pg.DelegateInfo.Dispose(arg_15_0)
+	arg_15_0:OnDestroy()
+	bindComponent(arg_15_0, arg_15_0._go, true)
+	arg_15_0:disposeEvent()
+	arg_15_0:cleanManagedTween()
 
-	pg.DelegateInfo.Dispose(arg_14_0)
-	arg_14_0:OnDestroy()
-	bindComponent(arg_14_0, arg_14_0._go, true)
-	arg_14_0:disposeEvent()
-	arg_14_0:cleanManagedTween()
+	arg_15_0._tf = nil
+	arg_15_0._go = nil
 
-	arg_14_0._tf = nil
-
-	if arg_14_0._go ~= nil and not arg_14_0.noReturnPrefab then
-		PoolMgr.GetInstance():ReturnUI(arg_14_0:getUIName(), arg_14_0._go)
-
-		arg_14_0._go = nil
-	end
-
-	arg_14_0.noReturnPrefab = nil
+	arg_15_0:setAutoLoaderRegister(false)
 end
 
-function var_0_0.HandleFuncQueue(arg_15_0)
-	if arg_15_0._state == var_0_0.STATES.INITED then
-		while #arg_15_0._funcQueue > 0 do
-			local var_15_0 = table.remove(arg_15_0._funcQueue, 1)
+function var_0_0.HandleFuncQueue(arg_16_0)
+	if arg_16_0._state == var_0_0.STATES.INITED then
+		while #arg_16_0._funcQueue > 0 do
+			local var_16_0 = table.remove(arg_16_0._funcQueue, 1)
 
-			var_15_0.func(unpackEx(var_15_0.params))
+			var_16_0.func(unpackEx(var_16_0.params))
 		end
 	end
 end
 
-function var_0_0.Reset(arg_16_0)
-	arg_16_0._state = var_0_0.STATES.NONE
-end
+function var_0_0.setAutoLoaderRegister(arg_17_0, arg_17_1)
+	local var_17_0, var_17_1 = arg_17_0:loaderInfo()
 
-function var_0_0.ActionInvoke(arg_17_0, arg_17_1, ...)
-	assert(arg_17_0[arg_17_1], "func not exist >>>" .. arg_17_1)
+	if arg_17_1 then
+		arg_17_0._loader = pg.AutoLoaderMgr.GetInstance():GetAutoLoader(var_17_0, var_17_1)
+	else
+		var_17_0 = var_17_0 or tostring(arg_17_0._loader)
 
-	arg_17_0._funcQueue[#arg_17_0._funcQueue + 1] = {
-		funcName = arg_17_1,
-		func = arg_17_0[arg_17_1],
-		params = packEx(arg_17_0, ...)
-	}
-
-	arg_17_0:HandleFuncQueue()
-end
-
-function var_0_0.ActionInvokeExclusive(arg_18_0, arg_18_1, ...)
-	local var_18_0 = #arg_18_0._funcQueue
-
-	while var_18_0 > 0 do
-		if arg_18_0._funcQueue[var_18_0].funcName == arg_18_1 then
-			table.remove(arg_18_0._funcQueue, var_18_0)
-		end
-
-		var_18_0 = var_18_0 - 1
+		pg.AutoLoaderMgr.GetInstance():ReleaseAutoLoader(var_17_0)
 	end
-
-	arg_18_0:ActionInvoke(arg_18_1, ...)
 end
 
-function var_0_0.CallbackInvoke(arg_19_0, arg_19_1, ...)
+function var_0_0.Reset(arg_18_0)
+	arg_18_0._state = var_0_0.STATES.NONE
+end
+
+function var_0_0.ActionInvoke(arg_19_0, arg_19_1, ...)
+	assert(arg_19_0[arg_19_1], "func not exist >>>" .. arg_19_1)
+
 	arg_19_0._funcQueue[#arg_19_0._funcQueue + 1] = {
-		func = arg_19_1,
-		params = packEx(...)
+		funcName = arg_19_1,
+		func = arg_19_0[arg_19_1],
+		params = packEx(arg_19_0, ...)
 	}
 
 	arg_19_0:HandleFuncQueue()
 end
 
-function var_0_0.ExecuteAction(arg_20_0, arg_20_1, ...)
-	arg_20_0:Load()
+function var_0_0.ActionInvokeExclusive(arg_20_0, arg_20_1, ...)
+	local var_20_0 = #arg_20_0._funcQueue
+
+	while var_20_0 > 0 do
+		if arg_20_0._funcQueue[var_20_0].funcName == arg_20_1 then
+			table.remove(arg_20_0._funcQueue, var_20_0)
+		end
+
+		var_20_0 = var_20_0 - 1
+	end
+
 	arg_20_0:ActionInvoke(arg_20_1, ...)
 end
 
-function var_0_0.GetLoaded(arg_21_0)
-	return arg_21_0._state >= var_0_0.STATES.LOADED
+function var_0_0.CallbackInvoke(arg_21_0, arg_21_1, ...)
+	arg_21_0._funcQueue[#arg_21_0._funcQueue + 1] = {
+		func = arg_21_1,
+		params = packEx(...)
+	}
+
+	arg_21_0:HandleFuncQueue()
 end
 
-function var_0_0.CheckState(arg_22_0, arg_22_1)
-	return arg_22_0._state == arg_22_1
+function var_0_0.ExecuteAction(arg_22_0, arg_22_1, ...)
+	arg_22_0:Load()
+	arg_22_0:ActionInvoke(arg_22_1, ...)
 end
 
-function var_0_0.Show(arg_23_0)
-	setActive(arg_23_0._tf, true)
-	arg_23_0:ShowOrHideResUI(true)
-	arg_23_0:PlayBGM()
+function var_0_0.GetLoaded(arg_23_0)
+	return arg_23_0._state >= var_0_0.STATES.LOADED
 end
 
-function var_0_0.Hide(arg_24_0)
-	setActive(arg_24_0._tf, false)
-	arg_24_0:ShowOrHideResUI(false)
-	arg_24_0:StopBgm()
+function var_0_0.CheckState(arg_24_0, arg_24_1)
+	return arg_24_0._state == arg_24_1
 end
 
-function var_0_0.isShowing(arg_25_0)
-	return arg_25_0._tf and isActive(arg_25_0._tf) or false
+function var_0_0.Show(arg_25_0)
+	setActive(arg_25_0._tf, true)
+	arg_25_0:ShowOrHideResUI(true)
+	arg_25_0:PlayBGM()
 end
 
-function var_0_0.getBGM(arg_26_0, arg_26_1)
-	return getBgm(arg_26_1 or arg_26_0.__cname)
+function var_0_0.Hide(arg_26_0)
+	setActive(arg_26_0._tf, false)
+	arg_26_0:ShowOrHideResUI(false)
+	arg_26_0:StopBgm()
 end
 
-function var_0_0.PlayBGM(arg_27_0)
-	local var_27_0 = arg_27_0:getBGM()
+function var_0_0.isShowing(arg_27_0)
+	return arg_27_0._tf and isActive(arg_27_0._tf) or false
+end
 
-	if var_27_0 then
-		pg.BgmMgr.GetInstance():Push(arg_27_0.__cname, var_27_0)
+function var_0_0.getBGM(arg_28_0, arg_28_1)
+	return getBgm(arg_28_1 or arg_28_0.__cname)
+end
+
+function var_0_0.PlayBGM(arg_29_0)
+	local var_29_0 = arg_29_0:getBGM()
+
+	if var_29_0 then
+		pg.BgmMgr.GetInstance():Push(arg_29_0.__cname, var_29_0)
 	end
 end
 
-function var_0_0.StopBgm(arg_28_0)
-	pg.BgmMgr.GetInstance():Pop(arg_28_0.__cname)
+function var_0_0.StopBgm(arg_30_0)
+	pg.BgmMgr.GetInstance():Pop(arg_30_0.__cname)
 end
 
-function var_0_0.getTpl(arg_29_0, arg_29_1, arg_29_2)
-	local var_29_0 = (arg_29_2 or arg_29_0._tf):Find(arg_29_1)
+function var_0_0.getTpl(arg_31_0, arg_31_1, arg_31_2)
+	local var_31_0 = (arg_31_2 or arg_31_0._tf):Find(arg_31_1)
 
-	var_29_0:SetParent(arg_29_0._tf, false)
-	SetActive(var_29_0, false)
+	var_31_0:SetParent(arg_31_0._tf, false)
+	SetActive(var_31_0, false)
 
-	return var_29_0
+	return var_31_0
 end
 
-function var_0_0.getUIName(arg_30_0)
+function var_0_0.getUIName(arg_32_0)
 	return nil
 end
 
-function var_0_0.getResource(arg_31_0)
+function var_0_0.loaderInfo(arg_33_0)
+	return nil, AutoLoader
+end
+
+function var_0_0.getResource(arg_34_0)
 	return {
-		"ui/" .. arg_31_0:getUIName()
+		"ui/" .. arg_34_0:getUIName()
 	}
 end
 
-function var_0_0.OnLoaded(arg_32_0)
+function var_0_0.OnLoaded(arg_35_0)
 	return
 end
 
-function var_0_0.OnInit(arg_33_0)
+function var_0_0.OnInit(arg_36_0)
 	return
 end
 
-function var_0_0.OnDestroy(arg_34_0)
+function var_0_0.OnDestroy(arg_37_0)
 	return
 end
 
-function var_0_0.ResUISettings(arg_35_0)
+function var_0_0.ResUISettings(arg_38_0)
 	return nil
 end
 
-function var_0_0.ShowOrHideResUI(arg_36_0, arg_36_1)
-	local var_36_0 = arg_36_0:ResUISettings()
+function var_0_0.ShowOrHideResUI(arg_39_0, arg_39_1)
+	local var_39_0 = arg_39_0:ResUISettings()
 
-	if not var_36_0 then
+	if not var_39_0 then
 		return
 	end
 
-	if var_36_0 == true then
-		var_36_0 = {
+	if var_39_0 == true then
+		var_39_0 = {
 			anim = true,
 			showType = PlayerResUI.TYPE_ALL
 		}
 	end
 
-	local var_36_1 = arg_36_0:getGroupName()
+	local var_39_1 = arg_39_0:getGroupName()
 
-	if arg_36_1 then
-		pg.playerResUI:SetSettings(var_36_1, setmetatable({
-			groupName = var_36_1
+	if arg_39_1 then
+		pg.playerResUI:SetSettings(var_39_1, setmetatable({
+			groupName = var_39_1
 		}, {
-			__index = var_36_0
+			__index = var_39_0
 		}))
 	else
-		pg.playerResUI:RemoveSettings(var_36_1)
+		pg.playerResUI:RemoveSettings(var_39_1)
 	end
-end
-
-function var_0_0.getGroupName(arg_37_0)
-	return arg_37_0.contextData.groupName or arg_37_0.__cname
 end
 
 return var_0_0

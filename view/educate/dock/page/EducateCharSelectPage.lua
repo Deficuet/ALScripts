@@ -79,14 +79,17 @@ end
 function var_0_0.InitLabel(arg_11_0)
 	local var_11_0 = arg_11_0.group
 
-	arg_11_0.labelTxt.sprite = GetSpriteFromAtlas("ui/EducateDockUI_atlas", var_11_0:GetSpriteName())
+	arg_11_0.labelTxt.sprite = LoadSprite("ui/EducateDockUI_atlas", var_11_0:GetSpriteName())
 
 	arg_11_0.labelTxt:SetNativeSize()
 end
 
 function var_0_0.FlushPainting(arg_12_0, arg_12_1)
-	arg_12_0:ReturnPainting()
-	setPaintingPrefabAsync(arg_12_0.paintingTr, arg_12_1, "tb1")
+	arg_12_0._loader:GetPaintingPrefab({
+		arg_12_0.paintingTr,
+		arg_12_1,
+		"tb1"
+	}, true, nil)
 
 	arg_12_0.paintingName = arg_12_1
 end
@@ -142,7 +145,11 @@ function var_0_0.UpdateCard(arg_18_0, arg_18_1, arg_18_2, arg_18_3)
 	local var_18_0 = arg_18_1:Find("anim_root")
 	local var_18_1 = pg.secretary_special_ship[arg_18_2]
 
-	setPaintingPrefab(var_18_0:Find("mask/painting"), var_18_1.prefab, "tb")
+	arg_18_0._loader:GetPaintingPrefab({
+		var_18_0:Find("mask/painting"),
+		var_18_1.prefab,
+		"tb"
+	}, false, nil)
 	setActive(var_18_0:Find("lock"), arg_18_0:IsLockCard(var_18_1.id))
 	setScrollText(var_18_0:Find("lock/desc/Text"), var_18_1.unlock_desc)
 
@@ -222,39 +229,30 @@ function var_0_0.ClearPrevSelected(arg_24_0)
 	end
 end
 
-function var_0_0.ReturnPainting(arg_25_0)
-	if arg_25_0.paintingName then
-		retPaintingPrefab(arg_25_0.paintingTr, arg_25_0.paintingName)
+function var_0_0.ReturnCardList(arg_25_0)
+	for iter_25_0, iter_25_1 in pairs(arg_25_0.cards or {}) do
+		local var_25_0 = pg.secretary_special_ship[iter_25_0]
 
-		arg_25_0.paintingName = nil
-	end
-end
-
-function var_0_0.ReturnCardList(arg_26_0)
-	for iter_26_0, iter_26_1 in pairs(arg_26_0.cards or {}) do
-		local var_26_0 = pg.secretary_special_ship[iter_26_0]
-
-		retPaintingPrefab(iter_26_1:Find("mask/painting"), var_26_0.prefab)
+		arg_25_0._loader:RemoveInst(iter_25_1:Find("mask/painting"))
 	end
 
-	arg_26_0.cards = {}
+	arg_25_0.cards = {}
 end
 
-function var_0_0.Hide(arg_27_0)
-	var_0_0.super.Hide(arg_27_0)
-	arg_27_0:ClearPrevSelected()
+function var_0_0.Hide(arg_26_0)
+	var_0_0.super.Hide(arg_26_0)
+	arg_26_0:ClearPrevSelected()
 
-	arg_27_0.selectedId = nil
+	arg_26_0.selectedId = nil
 
-	arg_27_0:ReturnCardList()
+	arg_26_0:ReturnCardList()
+	arg_26_0:RemoveAllTimer()
+end
+
+function var_0_0.OnDestroy(arg_27_0)
 	arg_27_0:RemoveAllTimer()
-end
-
-function var_0_0.OnDestroy(arg_28_0)
-	arg_28_0:RemoveAllTimer()
-	arg_28_0:ReturnPainting()
-	arg_28_0:ReturnCardList()
-	arg_28_0.dftAniEvent:SetEndEvent(nil)
+	arg_27_0:ReturnCardList()
+	arg_27_0.dftAniEvent:SetEndEvent(nil)
 end
 
 return var_0_0

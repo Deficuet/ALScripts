@@ -77,19 +77,14 @@ function var_0_0.LoadModel(arg_6_0, arg_6_1)
 
 	if not arg_6_0.tfModel then
 		table.insert(var_6_0, function(arg_7_0)
-			local var_7_0 = PoolMgr.GetInstance()
+			arg_6_0:GetLoader():RemoveInst(arg_6_0.tfMapModel)
+			arg_6_0:GetLoader():RegisterInst(arg_6_0.tfMapModel, arg_6_0:GetLoader():GetPrefab("model/worldmapmodel", "WorldMapModel", true, function(arg_8_0)
+				arg_6_0.tfModel = tf(arg_8_0)
 
-			var_7_0:GetPrefab("model/worldmapmodel", "WorldMapModel", true, function(arg_8_0)
-				if arg_6_0.transform then
-					arg_6_0.tfModel = tf(arg_8_0)
-
-					setParent(arg_6_0.tfModel, arg_6_0.tfMapModel, false)
-				else
-					var_7_0:ReturnPrefab("model/worldmapmodel", "WorldMapModel", arg_8_0, true)
-				end
+				setParent(arg_6_0.tfModel, arg_6_0.tfMapModel, false)
 
 				return arg_7_0()
-			end)
+			end))
 		end)
 	end
 
@@ -99,13 +94,10 @@ function var_0_0.LoadModel(arg_6_0, arg_6_1)
 end
 
 function var_0_0.ReturnModel(arg_10_0)
-	if arg_10_0.tfModel then
-		PoolMgr.GetInstance():ReturnPrefab("model/worldmapmodel", "WorldMapModel", go(arg_10_0.tfModel), true)
-	end
+	arg_10_0:GetLoader():RemoveInst(arg_10_0.tfMapModel)
 end
 
 function var_0_0.LoadScene(arg_11_0, arg_11_1)
-	gcAll(true)
 	SceneOpMgr.Inst:LoadSceneAsync("scenes/worldmap3d", "WorldMap3D", LoadSceneMode.Additive, function(arg_12_0, arg_12_1)
 		arg_11_0.transform = tf(arg_12_0:GetRootGameObjects()[0])
 

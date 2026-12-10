@@ -19,15 +19,15 @@ function var_0_0.Load(arg_3_0)
 	arg_3_0.state = var_0_2
 	arg_3_0.parentTF = arg_3_0:GetParent()
 
-	ResourceMgr.Inst:getAssetAsync("ui/" .. arg_3_0:GetUIName(), "", UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_4_0)
-		local var_4_0 = Object.Instantiate(arg_4_0, arg_3_0.parentTF)
+	LoadAnyAsync("ui/" .. arg_3_0:GetUIName(), "", nil, function(arg_4_0)
+		setParent(arg_4_0, arg_3_0.parentTF)
 
 		if arg_3_0:IsLoading() then
 			arg_3_0.state = var_0_3
 
-			arg_3_0:Init(var_4_0)
+			arg_3_0:Init(arg_4_0)
 		end
-	end), true, true)
+	end)
 end
 
 function var_0_0.GetParent(arg_5_0)

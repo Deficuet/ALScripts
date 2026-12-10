@@ -80,39 +80,33 @@ function var_0_0.didEnter(arg_3_0)
 end
 
 function var_0_0.setPainting(arg_8_0, arg_8_1, arg_8_2, arg_8_3)
-	setPaintingPrefabAsync(arg_8_1, arg_8_2, "biandui", arg_8_3)
+	arg_8_0._loader:GetPaintingPrefab({
+		arg_8_1,
+		arg_8_2,
+		"biandui"
+	}, true, arg_8_3)
 end
 
-function var_0_0.retPainting(arg_9_0, arg_9_1, arg_9_2)
-	retPaintingPrefab(arg_9_1, arg_9_2)
+function var_0_0.onBackPressed(arg_9_0)
+	triggerButton(arg_9_0._tf:Find("Confirm"))
 end
 
-function var_0_0.onBackPressed(arg_10_0)
-	triggerButton(arg_10_0._tf:Find("Confirm"))
+function var_0_0.willExit(arg_10_0)
+	pg.UIMgr.GetInstance():UnOverlayPanel(arg_10_0._tf)
 end
 
-function var_0_0.willExit(arg_11_0)
-	pg.UIMgr.GetInstance():UnOverlayPanel(arg_11_0._tf)
+function var_0_0.loadUI(arg_11_0)
+	local var_11_0 = getProxy(PlayerProxy):getRawData()
+	local var_11_1 = getProxy(UserProxy):getRawData()
+	local var_11_2 = getProxy(ServerProxy):getRawData()[var_11_1 and var_11_1.server or 0]
+	local var_11_3 = var_11_0 and var_11_0.name or ""
+	local var_11_4 = var_11_2 and var_11_2.name or ""
+	local var_11_5 = arg_11_0._tf:Find("share")
 
-	if arg_11_0.retPaintings and #arg_11_0.retPaintings > 0 then
-		for iter_11_0, iter_11_1 in ipairs(arg_11_0.retPaintings) do
-			arg_11_0:retPainting(iter_11_1[1], iter_11_1[2])
-		end
-	end
-end
-
-function var_0_0.loadUI(arg_12_0)
-	local var_12_0 = getProxy(PlayerProxy):getRawData()
-	local var_12_1 = getProxy(UserProxy):getRawData()
-	local var_12_2 = getProxy(ServerProxy):getRawData()[var_12_1 and var_12_1.server or 0]
-	local var_12_3 = var_12_0 and var_12_0.name or ""
-	local var_12_4 = var_12_2 and var_12_2.name or ""
-	local var_12_5 = arg_12_0._tf:Find("share")
-
-	setText(var_12_5:Find("name/value"), var_12_3)
-	setText(var_12_5:Find("server"), i18n("zengke_series_serverinfo"))
-	setText(var_12_5:Find("server/value"), var_12_4)
-	setText(var_12_5:Find("lv/value"), var_12_0.level)
+	setText(var_11_5:Find("name/value"), var_11_3)
+	setText(var_11_5:Find("server"), i18n("zengke_series_serverinfo"))
+	setText(var_11_5:Find("server/value"), var_11_4)
+	setText(var_11_5:Find("lv/value"), var_11_0.level)
 end
 
 return var_0_0

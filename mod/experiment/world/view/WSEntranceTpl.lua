@@ -1,13 +1,14 @@
 local var_0_0 = class("WSEntranceTpl", import("...BaseEntity"))
 
 var_0_0.Fields = {
-	markSigns = "table",
-	portCamp = "number",
+	markTFs = "table",
+	markRequests = "table",
 	world = "table",
 	transform = "userdata",
-	tfMap = "userdata",
+	portCamp = "number",
+	markSigns = "table",
 	entrance = "table",
-	markTFs = "table",
+	tfMap = "userdata",
 	tfArea = "userdata"
 }
 var_0_0.Listeners = {
@@ -77,12 +78,12 @@ function var_0_0.Dispose(arg_3_0)
 	pg.DelegateInfo.Dispose(arg_3_0)
 	arg_3_0:RemoveEntranceListener()
 
-	local var_3_0 = PoolMgr.GetInstance()
-
 	for iter_3_0, iter_3_1 in pairs(arg_3_0.markTFs) do
 		iter_3_1.localPosition = Vector3.zero
+	end
 
-		var_3_0:ReturnPrefab("world/mark/" .. var_0_0.prefabName[iter_3_0], var_0_0.prefabName[iter_3_0], go(iter_3_1), true)
+	for iter_3_2, iter_3_3 in pairs(arg_3_0.markRequests) do
+		arg_3_0:GetLoader():CancelRequest(iter_3_3)
 	end
 
 	Destroy(arg_3_0.transform)
@@ -91,6 +92,7 @@ end
 
 function var_0_0.Init(arg_4_0)
 	arg_4_0.markTFs = {}
+	arg_4_0.markRequests = {}
 end
 
 function var_0_0.UpdateEntrance(arg_5_0, arg_5_1, arg_5_2)
@@ -135,24 +137,24 @@ function var_0_0.RemoveEntranceListener(arg_9_0)
 end
 
 function var_0_0.LoadPrefab(arg_10_0, arg_10_1, arg_10_2)
-	local var_10_0 = PoolMgr.GetInstance()
+	if arg_10_0.markRequests[arg_10_1] then
+		arg_10_0:GetLoader():CancelRequest(arg_10_0.markRequests[arg_10_1])
 
-	var_10_0:GetPrefab("world/mark/" .. var_0_0.prefabName[arg_10_1], var_0_0.prefabName[arg_10_1], true, function(arg_11_0)
-		if arg_10_0.markTFs and not arg_10_0.markTFs[arg_10_1] then
-			arg_10_0.markTFs[arg_10_1] = tf(arg_11_0)
+		arg_10_0.markRequests[arg_10_1] = nil
+	end
 
-			SetParent(arg_10_0.markTFs[arg_10_1], arg_10_0.transform, false)
+	arg_10_0.markRequests[arg_10_1] = arg_10_0:GetLoader():GetPrefab("world/mark/" .. var_0_0.prefabName[arg_10_1], var_0_0.prefabName[arg_10_1], true, function(arg_11_0)
+		arg_10_0.markTFs[arg_10_1] = tf(arg_11_0)
 
-			arg_10_0.markTFs[arg_10_1].localPosition = arg_10_0:GetPrefabOffset(arg_10_1)
-
-			if arg_10_2 then
-				SetParent(arg_10_0.markTFs[arg_10_1], arg_10_2, true)
-			end
-
-			setActive(arg_10_0.markTFs[arg_10_1], true)
+		if arg_10_2 then
+			SetParent(arg_10_0.markTFs[arg_10_1], arg_10_2, true)
 		else
-			var_10_0:ReturnPrefab("world/mark/" .. var_0_0.prefabName[arg_10_1], var_0_0.prefabName[arg_10_1], arg_11_0, true)
+			SetParent(arg_10_0.markTFs[arg_10_1], arg_10_0.transform, false)
 		end
+
+		arg_10_0.markTFs[arg_10_1].localPosition = arg_10_0:GetPrefabOffset(arg_10_1)
+
+		setActive(arg_10_0.markTFs[arg_10_1], true)
 	end)
 end
 

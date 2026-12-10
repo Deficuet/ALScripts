@@ -67,7 +67,7 @@ function var_0_0.OnInit(arg_8_0)
 end
 
 function var_0_0.UpdateUseItemStyle(arg_9_0, arg_9_1)
-	arg_9_0._tf:Find("useItem/list/tpl"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("MetaWorldboss/" .. arg_9_1, "useitem")
+	arg_9_0._tf:Find("useItem/list/tpl"):GetComponent(typeof(Image)).sprite = LoadSprite("MetaWorldboss/" .. arg_9_1, "useitem")
 
 	arg_9_0._tf:Find("useItem/list/tpl"):GetComponent(typeof(Image)):SetNativeSize()
 end

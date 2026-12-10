@@ -25,15 +25,15 @@ function var_0_0.Update(arg_3_0)
 
 		arg_3_0.attachTw = LeanTween.moveY(rtf(arg_3_0.go), 40, 1.5):setEase(LeanTweenType.easeInOutSine):setLoopPingPong()
 
-		arg_3_0:GetLoader():GetPrefab("leveluiview/tpl_box", "tpl_box", function(arg_4_0)
+		arg_3_0:GetLoader():RegisterInst(arg_3_0.tf, arg_3_0:GetLoader():GetPrefab("leveluiview/tpl_box", "", true, function(arg_4_0)
 			arg_4_0.name = var_3_4
 
 			setParent(arg_4_0, arg_3_0.tf)
 			setAnchoredPosition(arg_4_0, Vector2.zero)
-			arg_3_0:GetLoader():GetPrefab("boxprefab/" .. var_3_4, var_3_4, function(arg_5_0)
+			arg_3_0:GetLoader():RegisterInst(arg_3_0.tf, arg_3_0:GetLoader():GetPrefab("boxprefab/" .. var_3_4, var_3_4, true, function(arg_5_0)
 				setParent(arg_5_0, tf(arg_4_0):Find("icon"))
-			end)
-		end)
+			end))
+		end))
 	end
 
 	local var_3_6 = var_3_0.flag == ChapterConst.CellFlagActive

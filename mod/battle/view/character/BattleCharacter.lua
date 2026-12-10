@@ -773,8 +773,8 @@ function var_0_7.PlayAction(arg_65_0, arg_65_1)
 	local var_65_0 = arg_65_1
 	local var_65_1 = false
 
-	if arg_65_0._skeleton then
-		var_65_0, var_65_1 = SpineAnimUtil.GetCharAnimDirect(arg_65_0._skeleton, math.sign(arg_65_0._modelScale.x), var_65_0)
+	if arg_65_0._skeletonRenderer then
+		var_65_0, var_65_1 = SpineAnimUtil.GetCharAnimDirect(arg_65_0._skeletonRenderer, math.sign(arg_65_0._modelScale.x), var_65_0)
 	end
 
 	if var_65_1 then
@@ -816,9 +816,10 @@ function var_0_7.PlayAction(arg_65_0, arg_65_1)
 end
 
 function var_0_7.SetAnimaSpeed(arg_66_0, arg_66_1)
-	arg_66_0._skeleton = arg_66_0._skeleton or arg_66_0:GetTf():GetComponent("SkeletonAnimation")
+	arg_66_0._skeletonRenderer = arg_66_0._skeletonRenderer or arg_66_0:GetTf():GetComponent("SkeletonRenderer")
+	arg_66_0._skeletonAnimation = arg_66_0._skeletonAnimation or arg_66_0:GetTf():GetComponent("SkeletonAnimation")
 	arg_66_1 = arg_66_1 or 1
-	arg_66_0._skeleton.timeScale = arg_66_1
+	arg_66_0._skeletonAnimation.timeScale = arg_66_1
 end
 
 function var_0_7.UpdatePosition(arg_67_0)
@@ -1044,7 +1045,8 @@ function var_0_7.Dispose(arg_80_0)
 		arg_80_0._animator = nil
 	end
 
-	arg_80_0._skeleton = nil
+	arg_80_0._skeletonRenderer = nil
+	arg_80_0._skeletonAnimation = nil
 	arg_80_0._posMatrix = nil
 	arg_80_0._shockFX = nil
 	arg_80_0._waveFX = nil
@@ -1069,7 +1071,8 @@ function var_0_7.AddModel(arg_81_0, arg_81_1)
 
 	arg_81_0._hpBarOffset = Vector3(0, arg_81_0._unitData:GetBoxSize().y, 0)
 	arg_81_0._animator = arg_81_0:GetTf():GetComponent(typeof(SpineAnim))
-	arg_81_0._skeleton = arg_81_0:GetTf():GetComponent("SkeletonAnimation")
+	arg_81_0._skeletonRenderer = arg_81_0:GetTf():GetComponent("SkeletonRenderer")
+	arg_81_0._skeletonAnimation = arg_81_0:GetTf():GetComponent("SkeletonAnimation")
 
 	if arg_81_0._animator then
 		arg_81_0._animator:Start()
@@ -1127,7 +1130,8 @@ function var_0_7.SwitchModel(arg_84_0, arg_84_1, arg_84_2)
 	arg_84_0:SetGO(arg_84_1)
 
 	arg_84_0._animator = arg_84_0:GetTf():GetComponent(typeof(SpineAnim))
-	arg_84_0._skeleton = arg_84_0:GetTf():GetComponent("SkeletonAnimation")
+	arg_84_0._skeletonRenderer = arg_84_0:GetTf():GetComponent("SkeletonRenderer")
+	arg_84_0._skeletonAnimation = arg_84_0:GetTf():GetComponent("SkeletonAnimation")
 
 	if arg_84_0._animator then
 		arg_84_0._animator:Start()
@@ -1419,11 +1423,11 @@ function var_0_7.onUpdateCloakLock(arg_108_0, arg_108_1)
 end
 
 function var_0_7.IsDoubleChar(arg_109_0)
-	if arg_109_0._skeleton then
-		local var_109_0 = arg_109_0._skeleton.skeleton:FindBoneIndex("char1_face")
-		local var_109_1 = arg_109_0._skeleton.skeleton:FindBoneIndex("char2_face")
+	if arg_109_0._skeletonRenderer then
+		local var_109_0 = arg_109_0._skeletonRenderer.skeleton:FindBone("char1_face")
+		local var_109_1 = arg_109_0._skeletonRenderer.skeleton:FindBone("char2_face")
 
-		if var_109_0 >= 0 and var_109_1 >= 0 then
+		if var_109_0 and var_109_1 then
 			return true
 		end
 	end

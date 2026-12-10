@@ -52,6 +52,9 @@ end
 function var_0_0.init(arg_9_0)
 	arg_9_0._playerResOb = arg_9_0._tf:Find("blur_panel/adapt/top/res")
 	arg_9_0.resPage = PublicGuildResPage.New(arg_9_0._playerResOb, arg_9_0.event)
+
+	arg_9_0.resPage:RegisterView(arg_9_0)
+
 	arg_9_0.backBtn = arg_9_0._tf:Find("blur_panel/adapt/top/back")
 	arg_9_0.helpBtn = arg_9_0._tf:Find("blur_panel/adapt/left_length/frame/help")
 	arg_9_0.toggles = {

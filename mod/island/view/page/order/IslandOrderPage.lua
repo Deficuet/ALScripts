@@ -187,7 +187,7 @@ function var_0_0.UpdateTrendBtn(arg_27_0, arg_27_1)
 		"icon_easy",
 		"icon_hard"
 	})[var_27_0 + 1]
-	local var_27_2 = GetSpriteFromAtlas("ui/IslandOrderUI_atlas", var_27_1)
+	local var_27_2 = LoadSprite("ui/IslandOrderUI_atlas", var_27_1)
 
 	arg_27_0.trendIco.sprite = var_27_2
 end

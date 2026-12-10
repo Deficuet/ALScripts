@@ -137,7 +137,7 @@ function var_0_0.didEnter(arg_5_0)
 
 			local var_13_1 = var_13_0 == 0 and "linghangyuan1_1" or pg.child2_data[var_13_0].head
 
-			LoadImageSpriteAsync("qicon/" .. var_13_1, arg_13_2:Find("icon"))
+			LoadImageSpriteAsync("qicon/" .. var_13_1, "", arg_13_2:Find("icon"))
 			onToggle(arg_5_0, arg_13_2, function(arg_14_0)
 				if arg_14_0 then
 					arg_5_0.contextData.id = var_13_0

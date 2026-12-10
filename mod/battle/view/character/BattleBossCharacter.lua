@@ -98,7 +98,7 @@ function var_0_2.SetTemplateInfo(arg_8_0)
 	arg_8_0._HPBarTf:Find("BossNameBG/BossLv"):GetComponent(typeof(Text)).text = "Lv." .. arg_8_0._unitData:GetLevel()
 
 	local var_8_2 = pg.enemy_data_by_type[var_8_0.type].type
-	local var_8_3 = GetSpriteFromAtlas("shiptype", shipType2Battleprint(var_8_2))
+	local var_8_3 = LoadSprite("shiptype", shipType2Battleprint(var_8_2))
 
 	setImageSprite(arg_8_0._HPBarTf:Find("BossIcon/typeIcon/icon"), var_8_3, true)
 

@@ -57,11 +57,11 @@ end
 function var_0_0.OnInit(arg_4_0)
 	local var_4_0 = "neweducateicon/" .. arg_4_0.contextData.char:getConfig("child2_data_personality_icon")[1]
 
-	LoadImageSpriteAsync(var_4_0, arg_4_0.personalityTF:Find("slider/handle/Image"), true)
+	LoadImageSpriteAsync(var_4_0, "", arg_4_0.personalityTF:Find("slider/handle/Image"), true)
 
 	local var_4_1 = "neweducateicon/" .. arg_4_0.contextData.char:getConfig("personality_bar_icon")
 
-	LoadImageSpriteAsync(var_4_1, arg_4_0.personalityTF, true)
+	LoadImageSpriteAsync(var_4_1, "", arg_4_0.personalityTF, true)
 	onButton(arg_4_0, arg_4_0.showBtn, function()
 		arg_4_0:ShowPanel()
 	end, SFX_PANEL)
@@ -82,7 +82,7 @@ function var_0_0.OnInit(arg_4_0)
 			local var_8_0 = arg_4_0.attrIds[arg_8_1 + 1]
 			local var_8_1 = pg.child2_attr[var_8_0]
 
-			LoadImageSpriteAsync("neweducateicon/" .. var_8_1.icon, arg_8_2:Find("icon_bg/icon"))
+			LoadImageSpriteAsync("neweducateicon/" .. var_8_1.icon, "", arg_8_2:Find("icon_bg/icon"))
 			setScrollText(arg_8_2:Find("name_mask/name"), var_8_1.name)
 		elseif arg_8_0 == UIItemList.EventUpdate then
 			arg_4_0:OnUpdateAttrItem(arg_8_1, arg_8_2)
@@ -188,7 +188,7 @@ function var_0_0.OnUpdateTalentItem(arg_18_0, arg_18_1, arg_18_2)
 	setActive(arg_18_2:Find("lock"), not var_18_0)
 
 	if var_18_0 then
-		LoadImageSpriteAsync("neweducateicon/" .. var_18_0:getConfig("item_icon_little"), arg_18_2:Find("unlock/icon"))
+		LoadImageSpriteAsync("neweducateicon/" .. var_18_0:getConfig("item_icon_little"), "", arg_18_2:Find("unlock/icon"))
 		setText(arg_18_2:Find("unlock/name"), shortenString(var_18_0:getConfig("name"), 5))
 		setText(arg_18_2:Find("unlock/info/content/name"), var_18_0:getConfig("name"))
 		setText(arg_18_2:Find("unlock/info/content/desc"), var_18_0:getConfig("desc"))
@@ -212,7 +212,7 @@ function var_0_0.OnUpdateStatusItem(arg_22_0, arg_22_1, arg_22_2)
 	if arg_22_2.name ~= tostring(var_22_0.id) then
 		arg_22_2.name = var_22_0.id
 
-		LoadImageSpriteAsync("neweducateicon/" .. var_22_0:getConfig("item_icon"), arg_22_2:Find("icon"))
+		LoadImageSpriteAsync("neweducateicon/" .. var_22_0:getConfig("item_icon"), "", arg_22_2:Find("icon"))
 	end
 
 	local var_22_1 = var_22_0:getConfig("during_time")
@@ -263,7 +263,7 @@ function var_0_0.FlushTarot(arg_27_0)
 	setActive(arg_27_0.tarotIconTF, arg_27_0.tarotId)
 
 	if arg_27_0.tarotId then
-		LoadImageSpriteAsync("neweducateicon/" .. pg.child2_benefit_list[arg_27_0.tarotId].item_icon_little, arg_27_0.tarotIconTF)
+		LoadImageSpriteAsync("neweducateicon/" .. pg.child2_benefit_list[arg_27_0.tarotId].item_icon_little, "", arg_27_0.tarotIconTF)
 	end
 
 	setText(arg_27_0.tarotNameTF, arg_27_0.tarotId and pg.child2_benefit_list[arg_27_0.tarotId].name or "EMPTY")

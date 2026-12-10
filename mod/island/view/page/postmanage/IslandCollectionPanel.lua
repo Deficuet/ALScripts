@@ -147,7 +147,7 @@ function var_0_0.UpdateShipItem(arg_16_0, arg_16_1, arg_16_2)
 
 	local var_16_4 = IslandShip.StaticGetPrefab(var_16_2)
 
-	LoadImageSpriteAsync("squareicon/" .. var_16_4, arg_16_2:Find("unlock/ship/mask/icon"))
+	LoadImageSpriteAsync("squareicon/" .. var_16_4, "", arg_16_2:Find("unlock/ship/mask/icon"))
 
 	local var_16_5 = arg_16_0.expAddlist[var_16_1]
 

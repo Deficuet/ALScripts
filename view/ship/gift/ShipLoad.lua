@@ -1,72 +1,70 @@
 local var_0_0 = class("ShipLoad")
 
-function var_0_0.Ctor(arg_1_0, arg_1_1, arg_1_2, arg_1_3)
-	arg_1_0.meshImageList = {}
-	arg_1_0.meshCallback = arg_1_1
-	arg_1_0.l2dCallback = arg_1_2
-	arg_1_0.spineCallback = arg_1_3
+function var_0_0.GetLoader(arg_1_0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
 end
 
-function var_0_0.LoadShip(arg_2_0, arg_2_1, arg_2_2, arg_2_3)
-	local var_2_0, var_2_1, var_2_2 = arg_2_0:GetShipPaintingName(arg_2_1)
+function var_0_0.Ctor(arg_2_0, arg_2_1, arg_2_2, arg_2_3)
+	arg_2_0.meshImageList = {}
+	arg_2_0.meshCallback = arg_2_1
+	arg_2_0.l2dCallback = arg_2_2
+	arg_2_0.spineCallback = arg_2_3
+end
 
-	if arg_2_0.spineCallback and MainPaintingView.Live2dIsDownload(var_2_1) and checkABExist(var_2_1) then
-		if arg_2_0.live2dClass then
-			arg_2_0.live2dClass:Dispose()
+function var_0_0.LoadShip(arg_3_0, arg_3_1, arg_3_2, arg_3_3)
+	local var_3_0, var_3_1, var_3_2 = arg_3_0:GetShipPaintingName(arg_3_1)
 
-			arg_2_0.live2dClass = nil
+	if arg_3_0.spineCallback and MainPaintingView.Live2dIsDownload(var_3_1) and checkABExist(var_3_1) then
+		if arg_3_0.live2dClass then
+			arg_3_0.live2dClass:Dispose()
+
+			arg_3_0.live2dClass = nil
 		end
 
-		local var_2_3 = Live2DPainting.GenerateData(arg_2_2)
+		local var_3_3 = Live2DPainting.GenerateData(arg_3_2)
 
-		arg_2_0.live2dClass = Live2DPainting.New(var_2_3, function(arg_3_0)
-			if arg_2_0.exit == true then
+		arg_3_0.live2dClass = Live2DPainting.New(var_3_3, function(arg_4_0)
+			if arg_3_0.exit == true then
 				return
 			end
 
-			arg_2_0.l2dCallback(arg_3_0)
+			arg_3_0.l2dCallback(arg_4_0)
 		end)
-	elseif arg_2_0.l2dCallback and checkABExist(var_2_2) then
-		if arg_2_0.spinePaintingClass then
-			arg_2_0.spinePaintingClass:Dispose()
+	elseif arg_3_0.l2dCallback and checkABExist(var_3_2) then
+		if arg_3_0.spinePaintingClass then
+			arg_3_0.spinePaintingClass:Dispose()
 
-			arg_2_0.spinePaintingClass = nil
+			arg_3_0.spinePaintingClass = nil
 		end
 
-		local var_2_4 = SpinePainting.GenerateData(arg_2_3)
+		local var_3_4 = SpinePainting.GenerateData(arg_3_3)
 
-		arg_2_0.spinePaintingClass = SpinePainting.New(var_2_4, function(arg_4_0)
-			if arg_2_0.exit == ture then
+		arg_3_0.spinePaintingClass = SpinePainting.New(var_3_4, function(arg_5_0)
+			if arg_3_0.exit == true then
 				return
 			end
 
-			arg_2_0.spineCallback(arg_4_0)
+			arg_3_0.spineCallback(arg_5_0)
 		end)
 	else
-		arg_2_0:LoadMeshShip(arg_2_1, arg_2_0.meshCallback)
+		arg_3_0:LoadMeshShip(arg_3_1, arg_3_0.meshCallback)
 	end
 end
 
-function var_0_0.LoadMeshShip(arg_5_0, arg_5_1, arg_5_2)
-	local var_5_0 = arg_5_0:GetShipPaintingName(arg_5_1)
+function var_0_0.LoadMeshShip(arg_6_0, arg_6_1, arg_6_2)
+	local var_6_0 = arg_6_0:GetShipPaintingName(arg_6_1)
 
-	PoolMgr:GetInstance():GetPainting(var_5_0, true, function(arg_6_0)
-		if arg_5_0.exit then
-			arg_5_0:ReturnPainting(arg_5_1)
-
-			return
-		end
-
-		arg_5_0.meshImageList[var_5_0] = arg_6_0
-
-		arg_5_2(arg_6_0)
-	end)
+	arg_6_0.meshImageList[var_6_0] = arg_6_0:GetLoader():GetPainting(var_6_0, true, arg_6_2)
 end
 
 function var_0_0.ReturnPainting(arg_7_0, arg_7_1)
 	local var_7_0 = arg_7_0:GetShipPaintingName(arg_7_1)
 
-	PoolMgr.GetInstance():ReturnPainting(arg_7_0.paintingName, arg_7_0.actorPainting)
+	if arg_7_0.meshImageList[var_7_0] then
+		arg_7_0:GetLoader():CancelRequest(arg_7_0.meshImageList[var_7_0])
+
+		arg_7_0.meshImageList[var_7_0] = nil
+	end
 end
 
 function var_0_0.GetLive2dClass(arg_8_0)
@@ -98,7 +96,7 @@ end
 
 function var_0_0.ClearShip(arg_12_0)
 	for iter_12_0, iter_12_1 in pairs(arg_12_0.meshImageList) do
-		PoolMgr.GetInstance():ReturnPainting(iter_12_0, iter_12_1)
+		arg_12_0:GetLoader():CancelRequest(iter_12_1)
 	end
 
 	arg_12_0.meshImageList = {}

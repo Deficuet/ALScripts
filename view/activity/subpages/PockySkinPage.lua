@@ -13,21 +13,19 @@ function var_0_0.OnInit(arg_2_0)
 	arg_2_0.taskDesc = arg_2_0.leftStage:Find("task")
 	arg_2_0.signDesc = arg_2_0.leftStage:Find("signin")
 	arg_2_0.spine = nil
-	arg_2_0.spineLRQ = GetSpineRequestPackage.New("beierfasite_4", function(arg_3_0)
+
+	arg_2_0._loader:GetSpine("beierfasite_4", function(arg_3_0)
 		SetParent(arg_3_0, arg_2_0.leftStage:Find("ship"))
 
 		arg_2_0.spine = arg_3_0
 		arg_2_0.spine.transform.localScale = Vector3.one
 
 		arg_2_0:SetAction("stand")
-
-		arg_2_0.spineLRQ = nil
-	end):Start()
+	end)
 
 	local var_2_0 = getProxy(PlayerProxy):getRawData().id
 
 	arg_2_0.startDay = PlayerPrefs.GetInt("PockySkinSignDay" .. (var_2_0 or "-1"), 0)
-	arg_2_0.usmLRQ = nil
 end
 
 function var_0_0.OnDataSetting(arg_4_0)
@@ -124,14 +122,14 @@ function var_0_0.OnUpdateFlush(arg_11_0)
 	local var_11_1 = "ui"
 	local var_11_2 = var_11_0 and "juu_factory_rest" or "juu_factory"
 
-	if arg_11_0.usmLRQ and arg_11_0.usmLRQ.name ~= var_11_2 then
-		arg_11_0.usmLRQ:Stop()
-
-		arg_11_0.usmLRQ = nil
-	end
-
 	if arg_11_0.usmName ~= var_11_2 then
-		arg_11_0.usmLRQ = LoadPrefabRequestPackage.New(var_11_1 .. "/" .. var_11_2, var_11_2, function(arg_12_0)
+		if arg_11_0.usmRequest then
+			arg_11_0._loader:CancelRequest(arg_11_0.usmRequest)
+
+			arg_11_0.usmRequest = nil
+		end
+
+		arg_11_0.usmRequest = arg_11_0._loader:GetPrefab(var_11_1 .. "/" .. var_11_2, "", true, function(arg_12_0)
 			if not IsNil(arg_11_0.usm) then
 				Destroy(arg_11_0.usm)
 			end
@@ -139,7 +137,7 @@ function var_0_0.OnUpdateFlush(arg_11_0)
 			arg_11_0.usm = arg_12_0
 
 			setParent(arg_12_0, arg_11_0.bg:Find("usm"))
-		end):Start()
+		end)
 		arg_11_0.usmName = var_11_2
 	end
 end
@@ -324,19 +322,12 @@ function var_0_0.UpdatePTList(arg_18_0)
 end
 
 function var_0_0.OnDestroy(arg_19_0)
-	if arg_19_0.spineLRQ then
-		arg_19_0.spineLRQ:Stop()
-
-		arg_19_0.spineLRQ = nil
-	end
-
 	if arg_19_0.spine then
 		arg_19_0.spine.transform.localScale = Vector3.one
-
-		pg.PoolMgr.GetInstance():ReturnSpineChar("beierfasite_4", arg_19_0.spine)
-
 		arg_19_0.spine = nil
 	end
+
+	arg_19_0.usmRequest = nil
 end
 
 return var_0_0

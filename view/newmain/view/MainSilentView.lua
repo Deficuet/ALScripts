@@ -208,7 +208,7 @@ function var_0_0.FlushTips(arg_25_0)
 	arg_25_0.tips:make(function(arg_26_0, arg_26_1, arg_26_2)
 		if UIItemList.EventUpdate == arg_26_0 then
 			local var_26_0 = var_25_0[arg_26_1 + 1]
-			local var_26_1 = GetSpriteFromAtlas("ui/MainUI_atlas", var_0_8[var_26_0.type])
+			local var_26_1 = LoadSprite("ui/MainUI_atlas", var_0_8[var_26_0.type])
 
 			arg_26_2:Find("icon"):GetComponent(typeof(Image)).sprite = var_26_1
 

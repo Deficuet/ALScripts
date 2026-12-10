@@ -87,13 +87,13 @@ function var_0_0.OnInit(arg_1_0)
 	arg_1_0.sdName = arg_1_0.sdNameList[math.random(#arg_1_0.sdNameList)]
 	arg_1_0.animChar = nil
 
-	GetSpineRequestPackage.New(arg_1_0.sdName, function(arg_6_0)
+	arg_1_0._loader:GetSpine(arg_1_0.sdName, function(arg_6_0)
 		arg_1_0.animChar = arg_6_0
 
 		arg_1_0.animChar:SetParent(arg_1_0.sdContainer)
 		arg_1_0.animChar:SetLocalScale(Vector3.one)
 		arg_1_0.animChar:SetAction("stand2", 0)
-	end):Start()
+	end)
 end
 
 function var_0_0.OnFirstFlush(arg_7_0)

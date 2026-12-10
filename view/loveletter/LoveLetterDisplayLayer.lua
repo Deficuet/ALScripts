@@ -5,7 +5,7 @@ function var_0_0.getUIName(arg_1_0)
 end
 
 function var_0_0.preload(arg_2_0, arg_2_1)
-	pg.PoolMgr.GetInstance():GetPrefab("LoveLetterStyle/" .. arg_2_0.contextData.prefab, "", true, function(arg_3_0)
+	arg_2_0._loader:GetPrefab("LoveLetterStyle/" .. arg_2_0.contextData.prefab, "", true, function(arg_3_0)
 		arg_2_0.rtStyle = arg_3_0.transform
 
 		arg_2_1()
@@ -130,35 +130,35 @@ function var_0_0.DoOpenLetter(arg_14_0)
 
 		parallelAsync({
 			function(arg_17_0)
-				pg.PoolMgr.GetInstance():GetPrefab("loveletteranim/loveletteranim", "", true, function(arg_18_0)
+				arg_14_0._loader:GetPrefab("loveletteranim/loveletteranim", "", true, function(arg_18_0)
 					arg_14_0.rtAnimation = arg_18_0.transform
 
 					arg_17_0()
 				end)
 			end,
 			function(arg_19_0)
-				LoadSpriteAtlasAsync("bg/" .. arg_14_0.contextData.bg, "", function(arg_20_0)
+				LoadSpriteAsync("bg/" .. arg_14_0.contextData.bg, "", function(arg_20_0)
 					arg_14_0.spriteBg = arg_20_0
 
 					arg_19_0()
 				end)
 			end,
 			function(arg_21_0)
-				LoadSpriteAtlasAsync("loveletterstyleatlas/mail_" .. arg_14_0.contextData.prefab, "", function(arg_22_0)
+				LoadSpriteAsync("loveletterstyleatlas/mail_" .. arg_14_0.contextData.prefab, "", function(arg_22_0)
 					arg_14_0.spriteMail = arg_22_0
 
 					arg_21_0()
 				end)
 			end,
 			function(arg_23_0)
-				LoadSpriteAtlasAsync("loveletterstyleatlas/" .. var_16_0.hand, "", function(arg_24_0)
+				LoadSpriteAsync("loveletterstyleatlas/" .. var_16_0.hand, "", function(arg_24_0)
 					arg_14_0.spriteHand = arg_24_0
 
 					arg_23_0()
 				end)
 			end,
 			function(arg_25_0)
-				LoadSpriteAtlasAsync("loveletterstyleatlas/" .. var_16_0.kiss, "", function(arg_26_0)
+				LoadSpriteAsync("loveletterstyleatlas/" .. var_16_0.kiss, "", function(arg_26_0)
 					arg_14_0.spriteKiss = arg_26_0
 
 					arg_25_0()
@@ -189,7 +189,11 @@ function var_0_0.DoOpenLetter(arg_14_0)
 		end)
 	end)
 	table.insert(var_14_0, function(arg_30_0)
-		setPaintingPrefab(arg_14_0.rtAnimation:Find("painting_root/paint"), arg_14_0.ll:GetPainting(), "mainNormal", nil, nil, arg_30_0)
+		arg_14_0._loader:GetPaintingPrefab({
+			arg_14_0.rtAnimation:Find("painting_root/paint"),
+			arg_14_0.ll:GetPainting(),
+			"mainNormal"
+		}, false, arg_30_0)
 	end)
 	table.insert(var_14_0, function(arg_31_0)
 		pg.UIMgr.GetInstance():LoadingOff()
@@ -239,7 +243,7 @@ function var_0_0.UpdateLetterDisplay(arg_37_0, arg_37_1)
 	setButtonEnabled(arg_37_0.rtStyle:Find("before"), not arg_37_1)
 
 	if not arg_37_1 then
-		setLoveLetterMedal(arg_37_0.rtStyle:Find("before/medal"), setmetatable({
+		arg_37_0._loader:GetLoveLetterMedal(arg_37_0.rtStyle:Find("before/medal"), setmetatable({
 			level = table.indexof(pg.lover_letter_content.get_id_list_by_ship_group[arg_37_0.ll.groupId], arg_37_0.contextData.letterId)
 		}, {
 			__index = arg_37_0.ll
@@ -280,21 +284,7 @@ function var_0_0.addRingDragListenter(arg_38_0)
 end
 
 function var_0_0.willExit(arg_42_0)
-	if arg_42_0.rtStyle then
-		eachChild(arg_42_0.rtStyle:Find("before/medal"), function(arg_43_0, arg_43_1)
-			returnLoveLetterMedal(arg_43_0)
-		end)
-		pg.PoolMgr.GetInstance():ReturnPrefab("LoveLetterStyle/" .. arg_42_0.contextData.prefab, "", arg_42_0.rtStyle.gameObject)
-
-		arg_42_0.rtStyle = nil
-	end
-
-	if arg_42_0.rtAnimation then
-		retPaintingPrefab(arg_42_0.rtAnimation:Find("painting_root/paint"), arg_42_0.ll:GetPainting(), "mainNormal")
-		pg.PoolMgr.GetInstance():ReturnPrefab("loveletteranim/loveletteranim", "", arg_42_0.rtAnimation.gameObject)
-
-		arg_42_0.rtAnimation = nil
-	end
+	return
 end
 
 return var_0_0

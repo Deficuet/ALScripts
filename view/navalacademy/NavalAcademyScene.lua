@@ -274,13 +274,13 @@ function var_0_0.willExit(arg_34_0)
 end
 
 function var_0_0.GetEffect(arg_35_0, arg_35_1, arg_35_2)
-	ResourceMgr.Inst:getAssetAsync("ui/" .. arg_35_1, "", UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_36_0)
+	LoadAnyAsync("ui/" .. arg_35_1, "", nil, function(arg_36_0)
 		if arg_35_0.exited then
 			return
 		end
 
-		arg_35_2(Instantiate(arg_36_0))
-	end), true, true)
+		arg_35_2(arg_36_0)
+	end)
 end
 
 return var_0_0

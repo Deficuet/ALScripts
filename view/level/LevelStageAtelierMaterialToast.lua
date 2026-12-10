@@ -40,7 +40,7 @@ function var_0_0.Play(arg_4_0, arg_4_1)
 	if var_4_0.icon then
 		local var_4_5 = var_4_0.iconScale or 1
 
-		LoadImageSpriteAtlasAsync("ui/ryzaicon_atlas", var_4_0.icon, arg_4_0._tf:Find("Image"))
+		LoadImageSpriteAsync("ui/ryzaicon_atlas", var_4_0.icon, arg_4_0._tf:Find("Image"))
 		setLocalScale(arg_4_0._tf:Find("Image"), {
 			x = var_4_5,
 			y = var_4_5

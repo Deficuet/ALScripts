@@ -171,7 +171,7 @@ function var_0_0.init(arg_7_0)
 	end
 
 	SetActive(arg_7_0._levelText, false)
-	LoadImageSpriteAsync("battlescore/grade_label_clear", arg_7_0._gradeLabel, true)
+	LoadImageSpriteAsync("battlescore/grade_label_clear", "", arg_7_0._gradeLabel, true)
 	setActive(arg_7_0._gradeLabel, true)
 	setActive(arg_7_0._grade:Find("Xyz"), false)
 	setActive(arg_7_0._grade:Find("chapterName"), false)
@@ -534,7 +534,7 @@ function var_0_0.displayShips(arg_28_0)
 			var_28_20:GetComponent(typeof(Image)).sprite = LoadSprite("herohrzicon/" .. iter_28_5:getPainting())
 
 			local var_28_22 = var_28_2[iter_28_5.id].output / var_28_4
-			local var_28_23 = GetSpriteFromAtlas("shiptype", shipType2print(iter_28_5:getShipType()))
+			local var_28_23 = LoadSprite("shiptype", shipType2print(iter_28_5:getShipType()))
 
 			setImageSprite(var_28_21, var_28_23, true)
 			arg_28_0:setAtkAnima(var_28_18, var_28_15, var_28_22, var_28_4, var_28_3 and iter_28_5.id == var_28_3.id, var_28_2[iter_28_5.id].output, var_28_2[iter_28_5.id].kill_count)
@@ -883,7 +883,11 @@ function var_0_0.showPainting(arg_52_0)
 
 	arg_52_0.paintingName = var_52_3:getPainting()
 
-	setPaintingPrefabAsync(arg_52_0._painting, arg_52_0.paintingName, "jiesuan", function()
+	arg_52_0._loader:GetPaintingPrefab({
+		arg_52_0._painting,
+		arg_52_0.paintingName,
+		"jiesuan"
+	}, true, function()
 		if findTF(arg_52_0._painting, "fitter").childCount > 0 then
 			ShipExpressionHelper.SetExpression(findTF(arg_52_0._painting, "fitter"):GetChild(0), arg_52_0.paintingName, "win_mvp")
 		end
@@ -1030,10 +1034,6 @@ function var_0_0.willExit(arg_72_0)
 
 	if arg_72_0._atkBG.gameObject.activeSelf then
 		pg.UIMgr.GetInstance():UnOverlayPanel(arg_72_0._blurConatiner, arg_72_0._tf)
-	end
-
-	if arg_72_0.paintingName then
-		retPaintingPrefab(arg_72_0._painting, arg_72_0.paintingName)
 	end
 
 	if arg_72_0._rightTimer then

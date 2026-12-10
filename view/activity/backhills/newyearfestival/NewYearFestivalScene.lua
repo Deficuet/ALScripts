@@ -43,7 +43,8 @@ function var_0_0.init(arg_2_0)
 	}
 	arg_2_0._shipTpl = arg_2_0._map:Find("ship")
 	arg_2_0.graphPath = GraphPath.New(import("GameCfg.BackHillGraphs.NewyearFestivalGraph"))
-	arg_2_0.effectReq = LoadPrefabRequestPackage.New("ui/xuedichangjing", "xuedichangjing", function(arg_3_0)
+
+	arg_2_0._loader:GetPrefab("ui/xuedichangjing", "", true, function(arg_3_0)
 		setParent(arg_3_0, arg_2_0._map, false)
 
 		local var_3_0 = GameObject.Find("UICamera/Canvas"):GetComponent(typeof(Canvas)).sortingOrder
@@ -52,133 +53,143 @@ function var_0_0.init(arg_2_0)
 		for iter_3_0, iter_3_1 in ipairs(var_3_1) do
 			iter_3_1.sortingOrder = var_3_0 + 1
 		end
-	end):Start()
+	end)
+	arg_2_0._loader:GetPrefab("ui/xuedichangjing", "xuedichangjing", true, function(arg_4_0)
+		setParent(arg_4_0, arg_2_0._map, false)
+
+		local var_4_0 = GameObject.Find("UICamera/Canvas"):GetComponent(typeof(Canvas)).sortingOrder
+		local var_4_1 = arg_4_0:GetComponentsInChildren(typeof(Renderer)):ToTable()
+
+		for iter_4_0, iter_4_1 in ipairs(var_4_1) do
+			iter_4_1.sortingOrder = var_4_0 + 1
+		end
+	end)
 end
 
-function var_0_0.didEnter(arg_4_0)
-	local var_4_0 = getProxy(MiniGameProxy)
+function var_0_0.didEnter(arg_5_0)
+	local var_5_0 = getProxy(MiniGameProxy)
 
-	onButton(arg_4_0, arg_4_0._closeBtn, function()
-		arg_4_0:emit(var_0_0.ON_BACK)
+	onButton(arg_5_0, arg_5_0._closeBtn, function()
+		arg_5_0:emit(var_0_0.ON_BACK)
 	end)
-	onButton(arg_4_0, arg_4_0._homeBtn, function()
-		arg_4_0:emit(var_0_0.ON_HOME)
+	onButton(arg_5_0, arg_5_0._homeBtn, function()
+		arg_5_0:emit(var_0_0.ON_HOME)
 	end)
-	onButton(arg_4_0, arg_4_0._helpBtn, function()
+	onButton(arg_5_0, arg_5_0._helpBtn, function()
 		pg.MsgboxMgr.GetInstance():ShowMsgBox({
 			type = MSGBOX_TYPE_HELP,
 			helps = pg.gametip.help_newyear_feast.tip
 		})
 	end)
-	onButton(arg_4_0, arg_4_0.yinhuace, function()
-		pg.UIMgr.GetInstance():OverlayPanel(arg_4_0.shouce)
-		setActive(arg_4_0.shouce, true)
+	onButton(arg_5_0, arg_5_0.yinhuace, function()
+		pg.UIMgr.GetInstance():OverlayPanel(arg_5_0.shouce)
+		setActive(arg_5_0.shouce, true)
 	end)
-	onButton(arg_4_0, arg_4_0.shouce_bg, function()
-		pg.UIMgr.GetInstance():UnOverlayPanel(arg_4_0.shouce, arg_4_0._tf)
-		setActive(arg_4_0.shouce, false)
+	onButton(arg_5_0, arg_5_0.shouce_bg, function()
+		pg.UIMgr.GetInstance():UnOverlayPanel(arg_5_0.shouce, arg_5_0._tf)
+		setActive(arg_5_0.shouce, false)
 	end)
-	onButton(arg_4_0, arg_4_0.btn_shouce_help, function()
+	onButton(arg_5_0, arg_5_0.btn_shouce_help, function()
 		pg.MsgboxMgr.GetInstance():ShowMsgBox({
 			type = MSGBOX_TYPE_HELP,
 			helps = pg.gametip.help_newyear_stamp.tip
 		})
 	end)
-	onButton(arg_4_0, arg_4_0.btn_receive, function()
-		local var_11_0 = var_4_0:GetHubByHubId(arg_4_0.HUB_ID)
+	onButton(arg_5_0, arg_5_0.btn_receive, function()
+		local var_12_0 = var_5_0:GetHubByHubId(arg_5_0.HUB_ID)
 
-		if var_11_0.ultimate ~= 0 or var_11_0.usedtime < var_11_0:getConfig("reward_need") then
+		if var_12_0.ultimate ~= 0 or var_12_0.usedtime < var_12_0:getConfig("reward_need") then
 			return
 		end
 
-		arg_4_0:emit(NewYearFestivalMediator.MINI_GAME_OPERATOR, {
-			hubid = var_11_0.id,
+		arg_5_0:emit(NewYearFestivalMediator.MINI_GAME_OPERATOR, {
+			hubid = var_12_0.id,
 			cmd = MiniGameOPCommand.CMD_ULTIMATE,
 			args1 = {}
 		})
 	end)
-	arg_4_0:InitFacility(arg_4_0.shrine, function()
+	arg_5_0:InitFacility(arg_5_0.shrine, function()
 		pg.m02:sendNotification(GAME.GO_MINI_GAME, 3)
 	end)
-	arg_4_0:InitFacility(arg_4_0.snack_street, function()
+	arg_5_0:InitFacility(arg_5_0.snack_street, function()
 		pg.m02:sendNotification(GAME.GO_MINI_GAME, 8)
 	end)
-	arg_4_0:InitFacility(arg_4_0.divination, function()
-		arg_4_0:emit(NewYearFestivalMediator.GO_SCENE, SCENE.ACTIVITY, {
+	arg_5_0:InitFacility(arg_5_0.divination, function()
+		arg_5_0:emit(NewYearFestivalMediator.GO_SCENE, SCENE.ACTIVITY, {
 			id = ActivityConst.CYGNET_BATHROBE_PAGE_ID
 		})
 	end)
-	arg_4_0:InitFacility(arg_4_0.shop, function()
-		arg_4_0:emit(NewYearFestivalMediator.GO_SCENE, SCENE.SKINSHOP)
+	arg_5_0:InitFacility(arg_5_0.shop, function()
+		arg_5_0:emit(NewYearFestivalMediator.GO_SCENE, SCENE.SKINSHOP)
 	end)
-	arg_4_0:InitFacility(arg_4_0.cube, function()
-		arg_4_0:emit(NewYearFestivalMediator.GO_SCENE, SCENE.GETBOAT, {
+	arg_5_0:InitFacility(arg_5_0.cube, function()
+		arg_5_0:emit(NewYearFestivalMediator.GO_SCENE, SCENE.GETBOAT, {
 			projectName = "new",
 			page = 1
 		})
 	end)
-	pg.UIMgr.GetInstance():OverlayPanel(arg_4_0.top)
+	pg.UIMgr.GetInstance():OverlayPanel(arg_5_0.top)
 
-	arg_4_0.academyStudents = {}
+	arg_5_0.academyStudents = {}
 
-	arg_4_0:InitStudents(ActivityConst.NEWYEAR_ACTIVITY, 3, 5)
-	arg_4_0:UpdateView()
+	arg_5_0:InitStudents(ActivityConst.NEWYEAR_ACTIVITY, 3, 5)
+	arg_5_0:UpdateView()
 
-	if arg_4_0.contextData.isOpenShrine then
-		arg_4_0.contextData.isOpenShrine = nil
+	if arg_5_0.contextData.isOpenShrine then
+		arg_5_0.contextData.isOpenShrine = nil
 
 		pg.m02:sendNotification(GAME.GO_MINI_GAME, 3)
 	end
 
-	local var_4_1 = var_4_0:GetMiniGameData(3)
+	local var_5_1 = var_5_0:GetMiniGameData(3)
 
-	if var_4_1 and not var_4_1:GetRuntimeData("isInited") then
-		arg_4_0:emit(NewYearFestivalMediator.MINIGAME_OPERATION, arg_4_0.HUB_ID, MiniGameOPCommand.CMD_SPECIAL_GAME, {
+	if var_5_1 and not var_5_1:GetRuntimeData("isInited") then
+		arg_5_0:emit(NewYearFestivalMediator.MINIGAME_OPERATION, arg_5_0.HUB_ID, MiniGameOPCommand.CMD_SPECIAL_GAME, {
 			3,
 			1
 		})
 	end
 end
 
-function var_0_0.UpdateView(arg_17_0)
-	local var_17_0 = getProxy(MiniGameProxy)
-	local var_17_1 = var_17_0:GetHubByHubId(arg_17_0.HUB_ID)
-	local var_17_2 = var_17_1.usedtime
+function var_0_0.UpdateView(arg_18_0)
+	local var_18_0 = getProxy(MiniGameProxy)
+	local var_18_1 = var_18_0:GetHubByHubId(arg_18_0.HUB_ID)
+	local var_18_2 = var_18_1.usedtime
 
-	setText(arg_17_0.ticketTimes, "X " .. var_17_1.count)
-	setText(arg_17_0.yinhuaceTimes, string.format("%02d", var_17_2))
+	setText(arg_18_0.ticketTimes, "X " .. var_18_1.count)
+	setText(arg_18_0.yinhuaceTimes, string.format("%02d", var_18_2))
 
-	for iter_17_0, iter_17_1 in ipairs(arg_17_0.group_get) do
-		setActive(iter_17_1, iter_17_0 <= var_17_2)
+	for iter_18_0, iter_18_1 in ipairs(arg_18_0.group_get) do
+		setActive(iter_18_1, iter_18_0 <= var_18_2)
 	end
 
-	local var_17_3 = var_17_2 >= #arg_17_0.group_get and var_17_1.ultimate == 0
+	local var_18_3 = var_18_2 >= #arg_18_0.group_get and var_18_1.ultimate == 0
 
-	setActive(arg_17_0.btn_receive, var_17_3)
-	setActive(arg_17_0.yinhuaceTips, var_17_3)
-	setActive(arg_17_0.img_get, var_17_1.ultimate ~= 0)
+	setActive(arg_18_0.btn_receive, var_18_3)
+	setActive(arg_18_0.yinhuaceTips, var_18_3)
+	setActive(arg_18_0.img_get, var_18_1.ultimate ~= 0)
 
-	if var_17_1.ultimate == 1 then
-		arg_17_0:TryPlayStory()
+	if var_18_1.ultimate == 1 then
+		arg_18_0:TryPlayStory()
 	end
 
-	local var_17_4 = arg_17_0.snack_street:Find("tip")
+	local var_18_4 = arg_18_0.snack_street:Find("tip")
 
-	setActive(var_17_4, var_17_1.count > 0)
+	setActive(var_18_4, var_18_1.count > 0)
 
-	local var_17_5 = arg_17_0.shrine:Find("tip")
-	local var_17_6 = var_17_0:GetMiniGameData(3)
-	local var_17_7 = false
+	local var_18_5 = arg_18_0.shrine:Find("tip")
+	local var_18_6 = var_18_0:GetMiniGameData(3)
+	local var_18_7 = false
 
-	if var_17_6 then
-		var_17_7 = (var_17_6:GetRuntimeData("count") or 0) > 0 and NewYearShrinePage.IsTip()
+	if var_18_6 then
+		var_18_7 = (var_18_6:GetRuntimeData("count") or 0) > 0 and NewYearShrinePage.IsTip()
 	end
 
-	setActive(var_17_5, var_17_7)
+	setActive(var_18_5, var_18_7)
 
-	local var_17_8 = arg_17_0.divination:Find("tip")
+	local var_18_8 = arg_18_0.divination:Find("tip")
 
-	setActive(var_17_8, CygnetBathrobePage.IsTip())
+	setActive(var_18_8, CygnetBathrobePage.IsTip())
 end
 
 var_0_0.edge2area = {
@@ -187,20 +198,19 @@ var_0_0.edge2area = {
 	["5_6"] = "front"
 }
 
-function var_0_0.TryPlayStory(arg_18_0)
+function var_0_0.TryPlayStory(arg_19_0)
 	return
 end
 
-function var_0_0.willExit(arg_19_0)
-	arg_19_0.effectReq:Stop()
-	pg.UIMgr.GetInstance():UnOverlayPanel(arg_19_0.top, arg_19_0._tf)
+function var_0_0.willExit(arg_20_0)
+	pg.UIMgr.GetInstance():UnOverlayPanel(arg_20_0.top, arg_20_0._tf)
 
-	if isActive(arg_19_0.shouce) then
-		pg.UIMgr.GetInstance():UnOverlayPanel(arg_19_0.shouce, arg_19_0._tf)
-		setActive(arg_19_0.shouce, false)
+	if isActive(arg_20_0.shouce) then
+		pg.UIMgr.GetInstance():UnOverlayPanel(arg_20_0.shouce, arg_20_0._tf)
+		setActive(arg_20_0.shouce, false)
 	end
 
-	arg_19_0:clearStudents()
+	arg_20_0:clearStudents()
 end
 
 return var_0_0

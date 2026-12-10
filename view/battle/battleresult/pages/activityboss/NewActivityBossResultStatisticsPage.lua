@@ -73,7 +73,7 @@ end
 
 function var_0_0.UpdateTicket(arg_10_0, arg_10_1)
 	local var_10_0 = arg_10_0:GetTicketItemID(arg_10_0.contextData.actId)
-	local var_10_1 = GetSpriteFromAtlas(Drop.New({
+	local var_10_1 = LoadSprite(Drop.New({
 		type = DROP_TYPE_RESOURCE,
 		id = var_10_0
 	}):getIcon(), "")
@@ -95,16 +95,15 @@ function var_0_0.UpdateTicket(arg_10_0, arg_10_1)
 end
 
 function var_0_0.LoadActivityBossRes(arg_11_0, arg_11_1)
-	ResourceMgr.Inst:getAssetAsync("BattleResultItems/Activityboss", "", UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_12_0)
+	LoadAnyAsync("BattleResultItems/Activityboss", "", nil, function(arg_12_0)
 		if arg_11_0.exited then
 			return
 		end
 
-		local var_12_0 = Object.Instantiate(arg_12_0, arg_11_0.bottomPanel)
-
-		arg_11_0:InitActivityPanel(var_12_0.transform)
+		setParent(arg_12_0, arg_11_0.bottomPanel)
+		arg_11_0:InitActivityPanel(arg_12_0.transform)
 		arg_11_1()
-	end), true, true)
+	end)
 end
 
 function var_0_0.RegisterEvent(arg_13_0, arg_13_1)

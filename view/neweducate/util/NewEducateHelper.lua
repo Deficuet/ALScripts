@@ -101,7 +101,7 @@ function var_0_0.UpdateVectorItem(arg_17_0, arg_17_1, arg_17_2)
 	local var_17_0 = arg_17_2 or ""
 	local var_17_1 = var_0_0.GetDropConfig(arg_17_1)
 
-	LoadImageSpriteAsync("neweducateicon/" .. var_17_1.icon, arg_17_0:Find("icon"))
+	LoadImageSpriteAsync("neweducateicon/" .. var_17_1.icon, "", arg_17_0:Find("icon"))
 	setText(arg_17_0:Find("name"), var_17_1.name)
 	setText(arg_17_0:Find("value"), var_17_0 .. arg_17_1.number)
 
@@ -115,7 +115,7 @@ end
 function var_0_0.UpdateItem(arg_18_0, arg_18_1)
 	local var_18_0 = var_0_0.GetDropConfig(arg_18_1)
 
-	LoadImageSpriteAsync("neweducateicon/" .. var_0_0.GetDropIcon(arg_18_1), arg_18_0:Find("frame/icon"))
+	LoadImageSpriteAsync("neweducateicon/" .. var_0_0.GetDropIcon(arg_18_1), "", arg_18_0:Find("frame/icon"))
 	setText(arg_18_0:Find("frame/count_bg/count"), arg_18_1.number)
 	setText(arg_18_0:Find("name_bg/name"), shortenString(var_18_0.name, 5))
 

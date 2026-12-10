@@ -11,14 +11,14 @@ function var_0_0.SetShip(arg_2_0, arg_2_1)
 	arg_2_0._paintingName = arg_2_1:getPainting()
 	arg_2_0._shipId = arg_2_1.id
 	arg_2_0._skinId = arg_2_1:getSkinId()
-	arg_2_0._uiName = nil
+	arg_2_0._uiName = "ui/"
 
 	local var_2_0 = SpinePaintingConst.painting_lit_data[arg_2_0._paintingName] and SpinePaintingConst.painting_lit_data[arg_2_0._paintingName].lit_ui
 
 	if var_2_0 and var_2_0 ~= "" then
-		arg_2_0._uiName = var_2_0
+		arg_2_0._uiName = arg_2_0._uiName .. var_2_0
 	else
-		arg_2_0._uiName = "mainpaintinglitui"
+		arg_2_0._uiName = arg_2_0._uiName .. "mainpaintinglitui"
 	end
 
 	arg_2_0._partNum = SpinePaintingConst.painting_lit_data[arg_2_0._paintingName] and SpinePaintingConst.painting_lit_data[arg_2_0._paintingName].part_num
@@ -41,9 +41,9 @@ function var_0_0.loadLitUI(arg_3_0)
 
 	arg_3_0._loading = true
 
-	PoolMgr.GetInstance():GetUI(arg_3_0._uiName, true, function(arg_4_0)
+	LoadAnyAsync(arg_3_0._uiName, "", typeof(GameObject), function(arg_4_0)
 		if arg_3_0._isDispose then
-			PoolMgr.GetInstance():ReturnUI(arg_3_0._uiName, arg_4_0)
+			Destroy(arg_4_0)
 
 			return
 		end
@@ -232,7 +232,7 @@ function var_0_0.Dispose(arg_22_0)
 	end
 
 	if arg_22_0._litUI then
-		PoolMgr.GetInstance():ReturnUI(arg_22_0._uiName, arg_22_0._tf)
+		Destroy(go(arg_22_0._litUI))
 
 		arg_22_0._litUI = nil
 		arg_22_0._uiName = nil

@@ -198,8 +198,8 @@ function var_0_0.updateSiteItem(arg_23_0, arg_23_1, arg_23_2)
 
 	arg_23_2.name = var_23_0.id
 
-	LoadImageSpriteAsync("educatesite/" .. var_23_0.icon, arg_23_2:Find("icon"), true)
-	LoadImageSpriteAsync("educatesite/" .. var_23_0.name_pic, arg_23_2:Find("name"), true)
+	LoadImageSpriteAsync("educatesite/" .. var_23_0.icon, "", arg_23_2:Find("icon"), true)
+	LoadImageSpriteAsync("educatesite/" .. var_23_0.name_pic, "", arg_23_2:Find("name"), true)
 
 	local var_23_1 = getProxy(EducateProxy):GetOptionsBySiteId(var_23_0.id)
 	local var_23_2 = underscore.any(var_23_1, function(arg_24_0)

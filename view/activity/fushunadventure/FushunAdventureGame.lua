@@ -46,9 +46,9 @@ function var_0_0.Init(arg_6_0)
 end
 
 function var_0_0.loadPrefab(arg_7_0, arg_7_1, arg_7_2)
-	ResourceMgr.Inst:getAssetAsync(arg_7_1, "", function(arg_8_0)
-		arg_7_2(instantiate(arg_8_0))
-	end, true, true)
+	LoadAnyAsync(arg_7_1, "", nil, function(arg_8_0)
+		arg_7_2(arg_8_0)
+	end)
 end
 
 function var_0_0.InitMainUI(arg_9_0)
@@ -81,7 +81,7 @@ function var_0_0.RefreshLevels(arg_13_0)
 
 	arg_13_0.levelList:make(function(arg_14_0, arg_14_1, arg_14_2)
 		if arg_14_0 == UIItemList.EventUpdate then
-			arg_14_2:Find("Text"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/minigameui/FushunAdventureGame_atlas", "level_" .. arg_14_1 + 1)
+			arg_14_2:Find("Text"):GetComponent(typeof(Image)).sprite = LoadSprite("ui/minigameui/FushunAdventureGame_atlas", "level_" .. arg_14_1 + 1)
 
 			local var_14_0 = arg_13_0.gameData.count > 0 and 1 or 0
 			local var_14_1 = arg_14_1 >= arg_13_0.gameData.usedtime + var_14_0

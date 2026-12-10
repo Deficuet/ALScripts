@@ -310,7 +310,11 @@ function var_0_0.updateMax(arg_17_0)
 
 		if var_17_2 then
 			setActive(var_17_4, true)
-			setPaintingPrefabAsync(var_17_4, Ship.getPaintingName(var_17_2), "biandui")
+			arg_17_0._loader:GetPaintingPrefab({
+				var_17_4,
+				Ship.getPaintingName(var_17_2),
+				"biandui"
+			}, true, nil)
 
 			if iter_17_0 == 2 then
 				setLocalRotation(var_17_4, {
@@ -508,7 +512,7 @@ function var_0_0.updateShipList(arg_21_0, arg_21_1)
 
 		local var_22_7 = arg_22_1:Find("BG")
 
-		setImageSprite(var_22_7, GetSpriteFromAtlas("weaponframes", "bg" .. var_22_6))
+		setImageSprite(var_22_7, LoadSprite("weaponframes", "bg" .. var_22_6))
 
 		local var_22_8 = pg.ship_data_statistics[var_22_0].name
 		local var_22_9 = arg_22_1:Find("NameBG/NameText")

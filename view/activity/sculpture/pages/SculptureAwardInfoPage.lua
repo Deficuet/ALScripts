@@ -39,7 +39,7 @@ function var_0_0.UpdateCard(arg_8_0, arg_8_1, arg_8_2)
 	local var_8_1 = arg_8_0.activity:GetResorceName(arg_8_1)
 	local var_8_2 = arg_8_2:Find("icon/mask/image"):GetComponent(typeof(Image))
 
-	LoadSpriteAtlasAsync("SculptureRole/" .. var_8_1 .. "_normal", nil, function(arg_9_0)
+	LoadSpriteAsync("SculptureRole/" .. var_8_1 .. "_normal", nil, function(arg_9_0)
 		if arg_8_0.exited then
 			return
 		end

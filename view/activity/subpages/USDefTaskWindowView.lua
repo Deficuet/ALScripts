@@ -93,7 +93,7 @@ function var_0_0.updateTaskList(arg_9_0)
 			local var_10_8 = pg.ship_data_statistics[var_10_7].skin_id
 			local var_10_9 = pg.ship_skin_template[var_10_8].painting
 
-			LoadImageSpriteAsync("SquareIcon/" .. var_10_9, var_10_4)
+			LoadImageSpriteAsync("SquareIcon/" .. var_10_9, "", var_10_4)
 
 			local var_10_10 = var_10_0:getTaskStatus()
 

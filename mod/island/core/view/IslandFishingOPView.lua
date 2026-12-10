@@ -259,11 +259,11 @@ function var_0_0.LoadQteUI(arg_37_0, arg_37_1)
 	arg_37_0:BlockEvent()
 	seriesAsync({
 		function(arg_38_0)
-			local var_38_0 = IslandAssetLoadDispatcher.Instance:Enqueue("island/FishRod/" .. arg_37_0.rodProfile, "", typeof(FishRodProfile), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_39_0)
+			local var_38_0 = IslandAssetLoadDispatcher.Instance:Enqueue("island/FishRod/" .. arg_37_0.rodProfile, "", typeof(FishRodProfile), function(arg_39_0)
 				var_37_0 = arg_39_0
 
 				arg_38_0()
-			end), true, true)
+			end)
 
 			arg_37_0:AddLoadingID(var_38_0)
 		end,
@@ -271,19 +271,19 @@ function var_0_0.LoadQteUI(arg_37_0, arg_37_1)
 			onNextTick(arg_40_0)
 		end,
 		function(arg_41_0)
-			local var_41_0 = IslandAssetLoadDispatcher.Instance:Enqueue("island/fishingcurve/" .. arg_37_0.fishPrifile, "", typeof(FishMotionProfile), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_42_0)
+			local var_41_0 = IslandAssetLoadDispatcher.Instance:Enqueue("island/fishingcurve/" .. arg_37_0.fishPrifile, "", typeof(FishMotionProfile), function(arg_42_0)
 				var_37_1 = arg_42_0
 
 				arg_41_0()
-			end), true, true)
+			end)
 
 			arg_37_0:AddLoadingID(var_41_0)
 		end,
 		function(arg_43_0)
-			local var_43_0 = IslandAssetLoadDispatcher.Instance:Enqueue("UI/IslandFishingQteUI", "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_44_0)
+			local var_43_0 = IslandAssetLoadDispatcher.Instance:Enqueue("UI/IslandFishingQteUI", "", typeof(GameObject), function(arg_44_0)
 				arg_37_0:OnLoadQTE(arg_44_0, var_37_1, var_37_0)
 				arg_43_0()
-			end), true, true)
+			end)
 
 			arg_37_0:AddLoadingID(var_43_0)
 		end,

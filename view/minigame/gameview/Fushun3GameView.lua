@@ -277,7 +277,7 @@ function var_0_0.initUI(arg_27_0)
 
 		local var_27_3 = iter_27_0
 
-		GetSpriteFromAtlasAsync("ui/minigameui/fushun3gameui_atlas", "battleDesc" .. var_27_3, function(arg_39_0)
+		LoadSpriteAsync("ui/minigameui/fushun3gameui_atlas", "battleDesc" .. var_27_3, function(arg_39_0)
 			setImageSprite(findTF(var_27_2, "state_open/buttomDesc"), arg_39_0, true)
 			setImageSprite(findTF(var_27_2, "state_clear/buttomDesc"), arg_39_0, true)
 			setImageSprite(findTF(var_27_2, "state_current/buttomDesc"), arg_39_0, true)

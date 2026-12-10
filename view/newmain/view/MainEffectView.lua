@@ -65,7 +65,7 @@ function var_0_0.LoadEffect(arg_7_0, arg_7_1, arg_7_2)
 		setActive(var_7_0, true)
 		arg_7_2(var_7_0)
 	else
-		ResourceMgr.Inst:getAssetAsync("Effect/" .. arg_7_1, "", UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_8_0)
+		LoadAnyAsync("Effect/" .. arg_7_1, "", nil, function(arg_8_0)
 			if arg_7_0.exited then
 				return
 			end
@@ -76,12 +76,12 @@ function var_0_0.LoadEffect(arg_7_0, arg_7_1, arg_7_2)
 				return
 			end
 
-			local var_8_0 = Object.Instantiate(arg_8_0, arg_7_0.tr)
+			setParent(arg_8_0, arg_7_0.tr)
 
-			arg_7_0.caches[arg_7_1] = var_8_0
+			arg_7_0.caches[arg_7_1] = arg_8_0
 
-			arg_7_2(var_8_0)
-		end), true, true)
+			arg_7_2(arg_8_0)
+		end)
 	end
 end
 

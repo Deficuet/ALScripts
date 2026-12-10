@@ -1,7 +1,7 @@
 local var_0_0 = class("CoreActivityBackHillTemplate", import("view.activity.CorePage.CoreActivityPage"))
 
 function var_0_0.OnInit(arg_1_0)
-	arg_1_0.loader = AutoLoader.New()
+	return
 end
 
 function var_0_0.InitFacility(arg_2_0, arg_2_1, arg_2_2)

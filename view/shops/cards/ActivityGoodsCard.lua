@@ -86,7 +86,7 @@ function var_0_0.updateSingle(arg_3_0, arg_3_1, arg_3_2, arg_3_3, arg_3_4)
 		end
 	end
 
-	GetSpriteFromAtlasAsync(Drop.New({
+	LoadSpriteAsync(Drop.New({
 		type = arg_3_1:getConfig("resource_category"),
 		id = arg_3_1:getConfig("resource_type")
 	}):getIcon(), "", function(arg_6_0)
@@ -131,7 +131,7 @@ function var_0_0.updateSelectable(arg_7_0, arg_7_1, arg_7_2, arg_7_3, arg_7_4)
 
 	removeOnButton(arg_7_0.mask)
 	setActive(arg_7_0.limitTimeSellTF, false)
-	GetSpriteFromAtlasAsync(Drop.New({
+	LoadSpriteAsync(Drop.New({
 		type = arg_7_1:getConfig("resource_category"),
 		id = arg_7_1:getConfig("resource_type")
 	}):getIcon(), "", function(arg_8_0)

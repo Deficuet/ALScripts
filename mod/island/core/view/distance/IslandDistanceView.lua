@@ -31,13 +31,13 @@ end
 
 function var_0_0.UpdateTrackerStyle(arg_6_0, arg_6_1)
 	local var_6_0 = IslandTaskType.GetTrackingIconName(arg_6_1 or IslandTaskType.MAIN)
-	local var_6_1 = GetSpriteFromAtlas("ui/IslandUI_atlas", var_6_0)
+	local var_6_1 = LoadSprite("ui/IslandUI_atlas", var_6_0)
 
 	arg_6_0.iconImg.sprite = var_6_1
 
 	arg_6_0.iconImg:SetNativeSize()
 
-	local var_6_2 = GetSpriteFromAtlas("ui/IslandUI_atlas", var_6_0 .. "_1")
+	local var_6_2 = LoadSprite("ui/IslandUI_atlas", var_6_0 .. "_1")
 
 	arg_6_0.arrImg.sprite = var_6_2
 

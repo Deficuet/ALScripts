@@ -5,7 +5,7 @@ function var_0_0.NeedCloseCamera(arg_1_0)
 end
 
 function var_0_0.NeedVibrate(arg_2_0)
-	local var_2_0 = PlayerPrefs.GetInt(AUTO_BATTLE_LABEL, 0) > 0
+	local var_2_0 = SettingsConst.GetConfigSettingsActivate(SettingsConst.VibrateOnAutoBattle)
 
 	return ys.Battle.BattleState.IsAutoBotActive() and var_2_0 and not arg_2_0
 end

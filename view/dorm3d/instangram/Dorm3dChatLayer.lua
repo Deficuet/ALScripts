@@ -103,13 +103,12 @@ function var_0_0.UpdateChatContent(arg_6_0, arg_6_1, arg_6_2)
 			end
 		end
 
-		if not arg_6_0.paintingName then
-			setPaintingPrefabAsync(var_6_2, var_6_4, "pifu")
-
-			arg_6_0.paintingName = var_6_4
-		elseif arg_6_0.paintingName and arg_6_0.paintingName ~= var_6_4 then
-			retPaintingPrefab(var_6_2, arg_6_0.paintingName)
-			setPaintingPrefabAsync(var_6_2, var_6_4, "pifu")
+		if arg_6_0.paintingName ~= var_6_4 then
+			arg_6_0._loader:GetPaintingPrefab({
+				var_6_2,
+				var_6_4,
+				"pifu"
+			}, true, nil)
 
 			arg_6_0.paintingName = var_6_4
 		end
@@ -118,7 +117,7 @@ function var_0_0.UpdateChatContent(arg_6_0, arg_6_1, arg_6_2)
 		SetActive(var_6_3, true)
 
 		if arg_6_0.paintingName then
-			retPaintingPrefab(var_6_2, arg_6_0.paintingName)
+			arg_6_0._loader:RemoveInst(var_6_2)
 
 			arg_6_0.paintingName = nil
 		end
@@ -618,423 +617,415 @@ function var_0_0.SetPlayerMessageCardActive(arg_36_0, arg_36_1, arg_36_2)
 end
 
 function var_0_0.SetEmoji(arg_37_0, arg_37_1, arg_37_2)
-	PoolMgr.GetInstance():GetPrefab("emoji/" .. arg_37_2, arg_37_2, true, function(arg_38_0)
-		if not IsNil(arg_37_1) then
-			arg_38_0.name = arg_37_2
-			tf(arg_38_0).sizeDelta = arg_37_1.sizeDelta
-			tf(arg_38_0).anchoredPosition = Vector2.zero
+	arg_37_0._loader:RegisterInst(arg_37_1, arg_37_0._loader:GetPrefab("emoji/" .. arg_37_2, "", true, function(arg_38_0)
+		arg_38_0.name = arg_37_2
+		tf(arg_38_0).sizeDelta = arg_37_1.sizeDelta
+		tf(arg_38_0).anchoredPosition = Vector2.zero
 
-			local var_38_0 = arg_38_0:GetComponent("Animator")
+		local var_38_0 = arg_38_0:GetComponent("Animator")
 
-			if var_38_0 then
-				var_38_0.enabled = true
-			end
-
-			setParent(arg_38_0, arg_37_1, false)
-		else
-			PoolMgr.GetInstance():ReturnPrefab("emoji/" .. arg_37_2, arg_37_2, arg_38_0)
+		if var_38_0 then
+			var_38_0.enabled = true
 		end
-	end)
+
+		setParent(arg_38_0, arg_37_1, false)
+	end))
 end
 
 function var_0_0.ClearEmoji(arg_39_0, arg_39_1)
-	eachChild(arg_39_1, function(arg_40_0)
-		local var_40_0 = go(arg_40_0)
-
-		PoolMgr.GetInstance():ReturnPrefab("emoji/" .. var_40_0.name, var_40_0.name, var_40_0)
-	end)
+	arg_39_0._loader:RemoveInst(arg_39_1)
 end
 
-function var_0_0.UpdateOptionPanel(arg_41_0, arg_41_1, arg_41_2)
-	local var_41_0 = arg_41_2[#arg_41_2].option
+function var_0_0.UpdateOptionPanel(arg_40_0, arg_40_1, arg_40_2)
+	local var_40_0 = arg_40_2[#arg_40_2].option
 
-	if var_41_0 and type(var_41_0) == "table" then
-		arg_41_0.shouldShowOption = true
-		arg_41_0.optionCount = #var_41_0
+	if var_40_0 and type(var_40_0) == "table" then
+		arg_40_0.shouldShowOption = true
+		arg_40_0.optionCount = #var_40_0
 
-		arg_41_0:SetOptionPanelActive(true)
-		arg_41_0.optionList:make(function(arg_42_0, arg_42_1, arg_42_2)
-			if arg_42_0 == UIItemList.EventUpdate then
-				local var_42_0 = var_41_0[arg_42_1 + 1]
+		arg_40_0:SetOptionPanelActive(true)
+		arg_40_0.optionList:make(function(arg_41_0, arg_41_1, arg_41_2)
+			if arg_41_0 == UIItemList.EventUpdate then
+				local var_41_0 = var_40_0[arg_41_1 + 1]
 
-				setText(arg_42_2:Find("Text"), HXSet.hxLan(var_42_0[2]))
-				onButton(arg_41_0, arg_42_2, function()
-					arg_41_0:emit(Dorm3dChatMediator.REPLY, arg_41_1.characterId, arg_41_1.topicId, arg_41_2[#arg_41_2].id, var_42_0[1])
+				setText(arg_41_2:Find("Text"), HXSet.hxLan(var_41_0[2]))
+				onButton(arg_40_0, arg_41_2, function()
+					arg_40_0:emit(Dorm3dChatMediator.REPLY, arg_40_1.characterId, arg_40_1.topicId, arg_40_2[#arg_40_2].id, var_41_0[1])
 				end, SFX_PANEL)
 			end
 		end)
-		arg_41_0.optionList:align(#var_41_0)
+		arg_40_0.optionList:align(#var_40_0)
 	else
-		arg_41_0:SetOptionPanelActive(false)
+		arg_40_0:SetOptionPanelActive(false)
 
-		arg_41_0.shouldShowOption = false
+		arg_40_0.shouldShowOption = false
 	end
 end
 
-function var_0_0.SetOptionPanelActive(arg_44_0, arg_44_1)
-	SetActive(arg_44_0.optionPanel, arg_44_1)
+function var_0_0.SetOptionPanelActive(arg_43_0, arg_43_1)
+	SetActive(arg_43_0.optionPanel, arg_43_1)
 
-	local var_44_0 = arg_44_0.rightPanel:Find("messageScroll/Viewport/Content"):GetComponent(typeof(VerticalLayoutGroup))
-	local var_44_1 = UnityEngine.RectOffset.New()
+	local var_43_0 = arg_43_0.rightPanel:Find("messageScroll/Viewport/Content"):GetComponent(typeof(VerticalLayoutGroup))
+	local var_43_1 = UnityEngine.RectOffset.New()
 
-	var_44_1.left = 0
-	var_44_1.right = 0
-	var_44_1.top = 0
+	var_43_1.left = 0
+	var_43_1.right = 0
+	var_43_1.top = 0
 
-	local var_44_2 = arg_44_0.rightPanel:Find("messageScroll/Scrollbar Vertical"):GetComponent(typeof(RectTransform))
+	local var_43_2 = arg_43_0.rightPanel:Find("messageScroll/Scrollbar Vertical"):GetComponent(typeof(RectTransform))
 
-	if arg_44_1 then
-		var_44_1.bottom = 42 + 88 * arg_44_0.optionCount
-		var_44_2.sizeDelta = Vector2(arg_44_0.messageScrollWidth, -var_44_1.bottom)
+	if arg_43_1 then
+		var_43_1.bottom = 42 + 88 * arg_43_0.optionCount
+		var_43_2.sizeDelta = Vector2(arg_43_0.messageScrollWidth, -var_43_1.bottom)
 	else
-		var_44_1.bottom = 50
-		var_44_2.sizeDelta = Vector2(arg_44_0.messageScrollWidth, 0)
+		var_43_1.bottom = 50
+		var_43_2.sizeDelta = Vector2(arg_43_0.messageScrollWidth, 0)
 	end
 
-	var_44_0.padding = var_44_1
+	var_43_0.padding = var_43_1
 
-	scrollToBottom(arg_44_0.rightPanel:Find("messageScroll"))
+	scrollToBottom(arg_43_0.rightPanel:Find("messageScroll"))
 end
 
-function var_0_0.SetTopicPanel(arg_45_0, arg_45_1)
-	SetActive(arg_45_0.topicBtn:Find("tip"), arg_45_1:GetCharacterEndFlagExceptCurrent() == 0)
-	onButton(arg_45_0, arg_45_0.topicBtn, function()
-		SetActive(arg_45_0.topicUI, true)
-		pg.UIMgr.GetInstance():BlurPanel(arg_45_0.topicUI)
+function var_0_0.SetTopicPanel(arg_44_0, arg_44_1)
+	SetActive(arg_44_0.topicBtn:Find("tip"), arg_44_1:GetCharacterEndFlagExceptCurrent() == 0)
+	onButton(arg_44_0, arg_44_0.topicBtn, function()
+		SetActive(arg_44_0.topicUI, true)
+		pg.UIMgr.GetInstance():BlurPanel(arg_44_0.topicUI)
 
-		arg_45_0.currentTopic = nil
+		arg_44_0.currentTopic = nil
 
-		local var_46_0 = UIItemList.New(arg_45_0.topicUI:Find("panel/topicScroll/Viewport/Content"), arg_45_0.topicUI:Find("panel/topicScroll/Viewport/Content/topic"))
+		local var_45_0 = UIItemList.New(arg_44_0.topicUI:Find("panel/topicScroll/Viewport/Content"), arg_44_0.topicUI:Find("panel/topicScroll/Viewport/Content/topic"))
 
-		var_46_0:make(function(arg_47_0, arg_47_1, arg_47_2)
-			if arg_47_0 == UIItemList.EventUpdate then
-				arg_45_1:SortTopicList()
+		var_45_0:make(function(arg_46_0, arg_46_1, arg_46_2)
+			if arg_46_0 == UIItemList.EventUpdate then
+				arg_44_1:SortTopicList()
 
-				local var_47_0 = arg_45_1.topics[arg_47_1 + 1]
+				local var_46_0 = arg_44_1.topics[arg_46_1 + 1]
 
-				setScrollText(arg_47_2:Find("mask/name"), HXSet.hxLan(var_47_0.name))
-				SetActive(arg_47_2:Find("lock"), not var_47_0.active)
-				SetActive(arg_47_2:Find("waiting"), var_47_0.active and var_47_0:isWaiting())
-				SetActive(arg_47_2:Find("complete"), var_47_0.active and var_47_0:IsCompleted())
-				SetActive(arg_47_2:Find("selectedFrame"), arg_45_1.currentTopicId == var_47_0.topicId)
-				SetActive(arg_47_2:Find("selected"), arg_45_1.currentTopicId == var_47_0.topicId)
-				SetActive(arg_47_2:Find("tip"), var_47_0.active and not var_47_0:IsCompleted())
+				setScrollText(arg_46_2:Find("mask/name"), HXSet.hxLan(var_46_0.name))
+				SetActive(arg_46_2:Find("lock"), not var_46_0.active)
+				SetActive(arg_46_2:Find("waiting"), var_46_0.active and var_46_0:isWaiting())
+				SetActive(arg_46_2:Find("complete"), var_46_0.active and var_46_0:IsCompleted())
+				SetActive(arg_46_2:Find("selectedFrame"), arg_44_1.currentTopicId == var_46_0.topicId)
+				SetActive(arg_46_2:Find("selected"), arg_44_1.currentTopicId == var_46_0.topicId)
+				SetActive(arg_46_2:Find("tip"), var_46_0.active and not var_46_0:IsCompleted())
 
-				if arg_45_1.currentTopicId == var_47_0.topicId then
-					arg_45_0.currentTopic = var_47_0
+				if arg_44_1.currentTopicId == var_46_0.topicId then
+					arg_44_0.currentTopic = var_46_0
 				end
 
-				if var_47_0.active then
-					onButton(arg_45_0, arg_47_2, function()
-						SetActive(arg_47_2:Find("selectedFrame"), true)
+				if var_46_0.active then
+					onButton(arg_44_0, arg_46_2, function()
+						SetActive(arg_46_2:Find("selectedFrame"), true)
 
-						for iter_48_0 = 1, #arg_45_1.topics do
-							if iter_48_0 ~= arg_47_1 + 1 then
-								SetActive(arg_45_0.topicUI:Find("panel/topicScroll/Viewport/Content"):GetChild(iter_48_0 - 1):Find("selectedFrame"), false)
+						for iter_47_0 = 1, #arg_44_1.topics do
+							if iter_47_0 ~= arg_46_1 + 1 then
+								SetActive(arg_44_0.topicUI:Find("panel/topicScroll/Viewport/Content"):GetChild(iter_47_0 - 1):Find("selectedFrame"), false)
 							end
 						end
 
-						arg_45_0.currentTopic = var_47_0
+						arg_44_0.currentTopic = var_46_0
 					end, SFX_PANEL)
 				else
-					onButton(arg_45_0, arg_47_2, function()
-						pg.TipsMgr.GetInstance():ShowTips(var_47_0.unlockDesc)
+					onButton(arg_44_0, arg_46_2, function()
+						pg.TipsMgr.GetInstance():ShowTips(var_46_0.unlockDesc)
 					end, SFX_PANEL)
 				end
 			end
 		end)
-		var_46_0:align(#arg_45_1.topics)
+		var_45_0:align(#arg_44_1.topics)
 	end, SFX_PANEL)
-	onButton(arg_45_0, arg_45_0.topicUI:Find("bg"), function()
-		arg_45_0:CloseTopicPanel()
+	onButton(arg_44_0, arg_44_0.topicUI:Find("bg"), function()
+		arg_44_0:CloseTopicPanel()
 	end, SFX_PANEL)
-	onButton(arg_45_0, arg_45_0.topicUI:Find("panel/bottom/close"), function()
-		arg_45_0:CloseTopicPanel()
+	onButton(arg_44_0, arg_44_0.topicUI:Find("panel/bottom/close"), function()
+		arg_44_0:CloseTopicPanel()
 	end, SFX_PANEL)
-	onButton(arg_45_0, arg_45_0.topicUI:Find("panel/bottom/ok"), function()
-		arg_45_0:emit(Dorm3dChatMediator.SET_CURRENT_TOPIC, arg_45_0.currentTopic.characterId, arg_45_0.currentTopic.topicId)
-		arg_45_0:CloseTopicPanel()
+	onButton(arg_44_0, arg_44_0.topicUI:Find("panel/bottom/ok"), function()
+		arg_44_0:emit(Dorm3dChatMediator.SET_CURRENT_TOPIC, arg_44_0.currentTopic.characterId, arg_44_0.currentTopic.topicId)
+		arg_44_0:CloseTopicPanel()
 
-		local var_52_0 = arg_45_0.rightPanel:GetComponent(typeof(Animation))
+		local var_51_0 = arg_44_0.rightPanel:GetComponent(typeof(Animation))
 
-		var_52_0:Stop()
-		var_52_0:Play("anim_newinstagram_chat_right_in")
+		var_51_0:Stop()
+		var_51_0:Play("anim_newinstagram_chat_right_in")
 	end, SFX_PANEL)
 end
 
-function var_0_0.CloseTopicPanel(arg_53_0)
-	pg.UIMgr.GetInstance():UnOverlayPanel(arg_53_0.topicUI, arg_53_0._tf:Find("subPages"))
-	SetActive(arg_53_0.topicUI, false)
+function var_0_0.CloseTopicPanel(arg_52_0)
+	pg.UIMgr.GetInstance():UnOverlayPanel(arg_52_0.topicUI, arg_52_0._tf:Find("subPages"))
+	SetActive(arg_52_0.topicUI, false)
 end
 
-function var_0_0.SetBackgroundPanel(arg_54_0, arg_54_1)
-	local var_54_0 = arg_54_1:GetPaintingId()
+function var_0_0.SetBackgroundPanel(arg_53_0, arg_53_1)
+	local var_53_0 = arg_53_1:GetPaintingId()
 
-	onButton(arg_54_0, arg_54_0.backgroundBtn, function()
-		SetActive(arg_54_0.backgroundUI, true)
-		pg.UIMgr.GetInstance():BlurPanel(arg_54_0.backgroundUI)
+	onButton(arg_53_0, arg_53_0.backgroundBtn, function()
+		SetActive(arg_53_0.backgroundUI, true)
+		pg.UIMgr.GetInstance():BlurPanel(arg_53_0.backgroundUI)
 
-		arg_54_0.currentBgId = nil
+		arg_53_0.currentBgId = nil
 
-		local var_55_0 = arg_54_1:GetSkins()
-		local var_55_1 = UIItemList.New(arg_54_0.backgroundUI:Find("panel/backgroundScroll/Viewport/Content"), arg_54_0.backgroundUI:Find("panel/backgroundScroll/Viewport/Content/background"))
+		local var_54_0 = arg_53_1:GetSkins()
+		local var_54_1 = UIItemList.New(arg_53_0.backgroundUI:Find("panel/backgroundScroll/Viewport/Content"), arg_53_0.backgroundUI:Find("panel/backgroundScroll/Viewport/Content/background"))
 
-		var_55_1:make(function(arg_56_0, arg_56_1, arg_56_2)
-			if arg_56_0 == UIItemList.EventUpdate then
-				local var_56_0 = var_55_0[arg_56_1 + 1]
-				local var_56_1 = 0
+		var_54_1:make(function(arg_55_0, arg_55_1, arg_55_2)
+			if arg_55_0 == UIItemList.EventUpdate then
+				local var_55_0 = var_54_0[arg_55_1 + 1]
+				local var_55_1 = 0
 
-				if var_56_0.id ~= var_54_0 then
-					var_56_1 = var_56_0.id
+				if var_55_0.id ~= var_53_0 then
+					var_55_1 = var_55_0.id
 				end
 
-				local var_56_2 = var_56_0.painting
+				local var_55_2 = var_55_0.painting
 
-				LoadImageSpriteAsync("herohrzicon/" .. var_56_2, arg_56_2:Find("skinMask/skin"), false)
-				setScrollText(arg_56_2:Find("skinMask/Panel/mask/Text"), var_56_0.name)
+				LoadImageSpriteAsync("herohrzicon/" .. var_55_2, "", arg_55_2:Find("skinMask/skin"), false)
+				setScrollText(arg_55_2:Find("skinMask/Panel/mask/Text"), var_55_0.name)
 
-				local var_56_3 = getProxy(ShipSkinProxy):hasSkin(var_56_0.id) or var_56_0.skin_type == ShipSkin.SKIN_TYPE_DEFAULT or var_56_0.skin_type == ShipSkin.SKIN_TYPE_PROPOSE or var_56_0.skin_type == ShipSkin.SKIN_TYPE_REMAKE
+				local var_55_3 = getProxy(ShipSkinProxy):hasSkin(var_55_0.id) or var_55_0.skin_type == ShipSkin.SKIN_TYPE_DEFAULT or var_55_0.skin_type == ShipSkin.SKIN_TYPE_PROPOSE or var_55_0.skin_type == ShipSkin.SKIN_TYPE_REMAKE
 
-				SetActive(arg_56_2:Find("lockFrame"), not var_56_3)
-				SetActive(arg_56_2:Find("selectedFrame"), arg_54_1.skinId == var_56_1)
-				SetActive(arg_56_2:Find("selected"), arg_54_1.skinId == var_56_1)
+				SetActive(arg_55_2:Find("lockFrame"), not var_55_3)
+				SetActive(arg_55_2:Find("selectedFrame"), arg_53_1.skinId == var_55_1)
+				SetActive(arg_55_2:Find("selected"), arg_53_1.skinId == var_55_1)
 
-				if arg_54_1.skinId == var_56_1 then
-					arg_54_0.currentBgId = var_56_1
+				if arg_53_1.skinId == var_55_1 then
+					arg_53_0.currentBgId = var_55_1
 				end
 
-				onButton(arg_54_0, arg_56_2, function()
-					if var_56_3 then
-						SetActive(arg_56_2:Find("selectedFrame"), true)
+				onButton(arg_53_0, arg_55_2, function()
+					if var_55_3 then
+						SetActive(arg_55_2:Find("selectedFrame"), true)
 
-						for iter_57_0 = 1, #var_55_0 do
-							if iter_57_0 ~= arg_56_1 + 1 then
-								local var_57_0 = arg_54_0.backgroundUI:Find("panel/backgroundScroll/Viewport/Content"):GetChild(iter_57_0 - 1)
+						for iter_56_0 = 1, #var_54_0 do
+							if iter_56_0 ~= arg_55_1 + 1 then
+								local var_56_0 = arg_53_0.backgroundUI:Find("panel/backgroundScroll/Viewport/Content"):GetChild(iter_56_0 - 1)
 
-								SetActive(var_57_0:Find("selectedFrame"), false)
+								SetActive(var_56_0:Find("selectedFrame"), false)
 							end
 						end
 
-						arg_54_0.currentBgId = var_56_1
+						arg_53_0.currentBgId = var_55_1
 					else
 						pg.TipsMgr.GetInstance():ShowTips(i18n("juuschat_background_tip2"))
 					end
 				end, SFX_PANEL)
 			end
 		end)
-		var_55_1:align(#var_55_0)
+		var_54_1:align(#var_54_0)
 	end, SFX_PANEL)
-	onButton(arg_54_0, arg_54_0.backgroundUI:Find("bg"), function()
-		arg_54_0:CloseBackgroundPanel()
+	onButton(arg_53_0, arg_53_0.backgroundUI:Find("bg"), function()
+		arg_53_0:CloseBackgroundPanel()
 	end, SFX_PANEL)
-	onButton(arg_54_0, arg_54_0.backgroundUI:Find("panel/bottom/close"), function()
-		arg_54_0:CloseBackgroundPanel()
+	onButton(arg_53_0, arg_53_0.backgroundUI:Find("panel/bottom/close"), function()
+		arg_53_0:CloseBackgroundPanel()
 	end, SFX_PANEL)
-	onButton(arg_54_0, arg_54_0.backgroundUI:Find("panel/bottom/ok"), function()
-		arg_54_0:emit(Dorm3dChatMediator.SET_CURRENT_BACKGROUND, arg_54_1.characterId, arg_54_0.currentBgId)
-		arg_54_0:CloseBackgroundPanel()
+	onButton(arg_53_0, arg_53_0.backgroundUI:Find("panel/bottom/ok"), function()
+		arg_53_0:emit(Dorm3dChatMediator.SET_CURRENT_BACKGROUND, arg_53_1.characterId, arg_53_0.currentBgId)
+		arg_53_0:CloseBackgroundPanel()
 	end, SFX_PANEL)
 end
 
-function var_0_0.CloseBackgroundPanel(arg_61_0)
-	pg.UIMgr.GetInstance():UnOverlayPanel(arg_61_0.backgroundUI, arg_61_0._tf:Find("subPages"))
-	SetActive(arg_61_0.backgroundUI, false)
+function var_0_0.CloseBackgroundPanel(arg_60_0)
+	pg.UIMgr.GetInstance():UnOverlayPanel(arg_60_0.backgroundUI, arg_60_0._tf:Find("subPages"))
+	SetActive(arg_60_0.backgroundUI, false)
 end
 
-function var_0_0.SetRedPacketPanel(arg_62_0, arg_62_1, arg_62_2, arg_62_3, arg_62_4, arg_62_5, arg_62_6, arg_62_7)
-	onButton(arg_62_0, arg_62_1, function()
-		SetActive(arg_62_0.redPacketUI, true)
-		pg.UIMgr.GetInstance():BlurPanel(arg_62_0.redPacketUI)
-		setImageSprite(arg_62_0.redPacketUI:Find("panel/charaBg/chara"), LoadSprite("qicon/" .. arg_62_4), false)
+function var_0_0.SetRedPacketPanel(arg_61_0, arg_61_1, arg_61_2, arg_61_3, arg_61_4, arg_61_5, arg_61_6, arg_61_7)
+	onButton(arg_61_0, arg_61_1, function()
+		SetActive(arg_61_0.redPacketUI, true)
+		pg.UIMgr.GetInstance():BlurPanel(arg_61_0.redPacketUI)
+		setImageSprite(arg_61_0.redPacketUI:Find("panel/charaBg/chara"), LoadSprite("qicon/" .. arg_61_4), false)
 
-		if not arg_62_3 then
-			SetActive(arg_62_0.redPacketUI:Find("panel/get"), true)
-			SetActive(arg_62_0.redPacketUI:Find("panel/got"), false)
-			SetActive(arg_62_0.redPacketUI:Find("panel/detail"), false)
-			setText(arg_62_0.redPacketUI:Find("panel/get/titleBg/title"), arg_62_2.desc)
-			onButton(arg_62_0, arg_62_0.redPacketUI:Find("panel/get/getBtn"), function()
-				arg_62_0:emit(Dorm3dChatMediator.GET_REDPACKET, arg_62_5, arg_62_6, arg_62_7, arg_62_2.id)
+		if not arg_61_3 then
+			SetActive(arg_61_0.redPacketUI:Find("panel/get"), true)
+			SetActive(arg_61_0.redPacketUI:Find("panel/got"), false)
+			SetActive(arg_61_0.redPacketUI:Find("panel/detail"), false)
+			setText(arg_61_0.redPacketUI:Find("panel/get/titleBg/title"), arg_61_2.desc)
+			onButton(arg_61_0, arg_61_0.redPacketUI:Find("panel/get/getBtn"), function()
+				arg_61_0:emit(Dorm3dChatMediator.GET_REDPACKET, arg_61_5, arg_61_6, arg_61_7, arg_61_2.id)
 			end, SFX_PANEL)
 		else
-			arg_62_0:UpdateRedPacketUI(arg_62_2.id)
+			arg_61_0:UpdateRedPacketUI(arg_61_2.id)
 		end
 	end, SFX_PANEL)
-	onButton(arg_62_0, arg_62_0.redPacketUI:Find("bg"), function()
-		arg_62_0:CloseRedPacketPanel()
+	onButton(arg_61_0, arg_61_0.redPacketUI:Find("bg"), function()
+		arg_61_0:CloseRedPacketPanel()
 
-		if arg_62_0.canFresh then
-			arg_62_0.canFresh = false
+		if arg_61_0.canFresh then
+			arg_61_0.canFresh = false
 
-			local var_65_0 = arg_62_0.currentChat.currentTopic:GetDisplayWordList()
+			local var_64_0 = arg_61_0.currentChat.currentTopic:GetDisplayWordList()
 
-			if var_65_0[#var_65_0].type == 0 then
-				arg_62_0:UpdateChat(false, false)
+			if var_64_0[#var_64_0].type == 0 then
+				arg_61_0:UpdateChat(false, false)
 			else
-				arg_62_0:UpdateChat(true, false)
+				arg_61_0:UpdateChat(true, false)
 			end
 		end
 	end, SFX_PANEL)
 end
 
-function var_0_0.UpdateRedPacketUI(arg_66_0, arg_66_1)
-	local var_66_0 = var_0_2[arg_66_1]
+function var_0_0.UpdateRedPacketUI(arg_65_0, arg_65_1)
+	local var_65_0 = var_0_2[arg_65_1]
 
-	SetActive(arg_66_0.redPacketUI:Find("panel/get"), false)
-	SetActive(arg_66_0.redPacketUI:Find("panel/got"), true)
-	SetActive(arg_66_0.redPacketUI:Find("panel/detail"), false)
+	SetActive(arg_65_0.redPacketUI:Find("panel/get"), false)
+	SetActive(arg_65_0.redPacketUI:Find("panel/got"), true)
+	SetActive(arg_65_0.redPacketUI:Find("panel/detail"), false)
 
-	local var_66_1 = Drop.Create(var_66_0.content)
+	local var_65_1 = Drop.Create(var_65_0.content)
 
-	var_66_1.count = 0
+	var_65_1.count = 0
 
-	updateDrop(arg_66_0.redPacketUI:Find("panel/got/item"), var_66_1)
-	onButton(arg_66_0, arg_66_0.redPacketUI:Find("panel/got/item"), function()
-		arg_66_0:emit(BaseUI.ON_DROP, var_66_1)
+	updateDrop(arg_65_0.redPacketUI:Find("panel/got/item"), var_65_1)
+	onButton(arg_65_0, arg_65_0.redPacketUI:Find("panel/got/item"), function()
+		arg_65_0:emit(BaseUI.ON_DROP, var_65_1)
 	end, SFX_PANEL)
 
-	arg_66_0.redPacketUI:Find("panel/got/item/icon_bg"):GetComponent(typeof(Image)).enabled = false
-	arg_66_0.redPacketUI:Find("panel/got/item/icon_bg/frame"):GetComponent(typeof(Image)).enabled = false
+	arg_65_0.redPacketUI:Find("panel/got/item/icon_bg"):GetComponent(typeof(Image)).enabled = false
+	arg_65_0.redPacketUI:Find("panel/got/item/icon_bg/frame"):GetComponent(typeof(Image)).enabled = false
 
-	setText(arg_66_0.redPacketUI:Find("panel/got/awardCount"), var_66_0.content[3])
+	setText(arg_65_0.redPacketUI:Find("panel/got/awardCount"), var_65_0.content[3])
 end
 
-function var_0_0.CloseRedPacketPanel(arg_68_0)
-	pg.UIMgr.GetInstance():UnOverlayPanel(arg_68_0.redPacketUI, arg_68_0._tf:Find("subPages"))
-	SetActive(arg_68_0.redPacketUI, false)
+function var_0_0.CloseRedPacketPanel(arg_67_0)
+	pg.UIMgr.GetInstance():UnOverlayPanel(arg_67_0.redPacketUI, arg_67_0._tf:Find("subPages"))
+	SetActive(arg_67_0.redPacketUI, false)
 end
 
-function var_0_0.SetPicturePanel(arg_69_0, arg_69_1, arg_69_2)
-	onButton(arg_69_0, arg_69_1, function()
-		setActive(arg_69_0.pictureUI, true)
-		pg.UIMgr.GetInstance():BlurPanel(arg_69_0.pictureUI)
-		setImageSprite(arg_69_0.pictureUI:Find("picture"), LoadSprite("dorm3dprivatechat/" .. arg_69_2), true)
+function var_0_0.SetPicturePanel(arg_68_0, arg_68_1, arg_68_2)
+	onButton(arg_68_0, arg_68_1, function()
+		setActive(arg_68_0.pictureUI, true)
+		pg.UIMgr.GetInstance():BlurPanel(arg_68_0.pictureUI)
+		setImageSprite(arg_68_0.pictureUI:Find("picture"), LoadSprite("dorm3dprivatechat/" .. arg_68_2), true)
 	end, SFX_PANEL)
-	onButton(arg_69_0, arg_69_0.pictureUI:Find("bg"), function()
-		arg_69_0:ClosePicturePanel()
+	onButton(arg_68_0, arg_68_0.pictureUI:Find("bg"), function()
+		arg_68_0:ClosePicturePanel()
 	end, SFX_PANEL)
-	onButton(arg_69_0, arg_69_0.pictureUI:Find("closeBtn"), function()
-		arg_69_0:ClosePicturePanel()
+	onButton(arg_68_0, arg_68_0.pictureUI:Find("closeBtn"), function()
+		arg_68_0:ClosePicturePanel()
 	end, SFX_PANEL)
 end
 
-function var_0_0.ClosePicturePanel(arg_73_0)
-	pg.UIMgr.GetInstance():UnOverlayPanel(arg_73_0.pictureUI, arg_73_0._tf:Find("subPages"))
-	SetActive(arg_73_0.pictureUI, false)
+function var_0_0.ClosePicturePanel(arg_72_0)
+	pg.UIMgr.GetInstance():UnOverlayPanel(arg_72_0.pictureUI, arg_72_0._tf:Find("subPages"))
+	SetActive(arg_72_0.pictureUI, false)
 end
 
-function var_0_0.SetData(arg_74_0)
-	arg_74_0.currentChat = getProxy(Dorm3dChatProxy):GetCharacterChatById(arg_74_0.contextData.chatId)
+function var_0_0.SetData(arg_73_0)
+	arg_73_0.currentChat = getProxy(Dorm3dChatProxy):GetCharacterChatById(arg_73_0.contextData.chatId)
 
-	getProxy(Dorm3dChatProxy):AutoChangeCurrentTopic(arg_74_0.currentChat)
+	getProxy(Dorm3dChatProxy):AutoChangeCurrentTopic(arg_73_0.currentChat)
 end
 
-function var_0_0.willExit(arg_75_0)
-	local var_75_0 = arg_75_0.rightPanel:Find("paintingMask/painting")
+function var_0_0.willExit(arg_74_0)
+	local var_74_0 = arg_74_0.rightPanel:Find("paintingMask/painting")
 
-	if arg_75_0.paintingName then
-		retPaintingPrefab(var_75_0, arg_75_0.paintingName)
+	if arg_74_0.paintingName then
+		arg_74_0._loader:RemoveInst(var_74_0)
 
-		arg_75_0.paintingName = nil
+		arg_74_0.paintingName = nil
 	end
 
-	arg_75_0:RemoveAllTimer()
+	arg_74_0:RemoveAllTimer()
 end
 
-function var_0_0.StartTimer(arg_76_0, arg_76_1, arg_76_2)
-	local var_76_0 = Timer.New(arg_76_1, arg_76_2, 1)
+function var_0_0.StartTimer(arg_75_0, arg_75_1, arg_75_2)
+	local var_75_0 = Timer.New(arg_75_1, arg_75_2, 1)
 
-	var_76_0:Start()
-	table.insert(arg_76_0.timerList, var_76_0)
+	var_75_0:Start()
+	table.insert(arg_75_0.timerList, var_75_0)
 end
 
-function var_0_0.RemoveAllTimer(arg_77_0)
-	for iter_77_0, iter_77_1 in ipairs(arg_77_0.timerList) do
-		iter_77_1:Stop()
+function var_0_0.RemoveAllTimer(arg_76_0)
+	for iter_76_0, iter_76_1 in ipairs(arg_76_0.timerList) do
+		iter_76_1:Stop()
 	end
 
-	arg_77_0.timerList = {}
+	arg_76_0.timerList = {}
 end
 
-function var_0_0.StartTimer2(arg_78_0, arg_78_1, arg_78_2)
-	arg_78_0.timer = Timer.New(arg_78_1, arg_78_2, 1)
+function var_0_0.StartTimer2(arg_77_0, arg_77_1, arg_77_2)
+	arg_77_0.timer = Timer.New(arg_77_1, arg_77_2, 1)
 
-	arg_78_0.timer:Start()
+	arg_77_0.timer:Start()
 end
 
-function var_0_0.SpeedUpMessage(arg_79_0)
-	local var_79_0 = pg.gameset.juuschat_dialogue_trigger_time.key_value / 1000
-	local var_79_1 = pg.gameset.juuschat_entering_time.key_value / 1000
+function var_0_0.SpeedUpMessage(arg_78_0)
+	local var_78_0 = pg.gameset.juuschat_dialogue_trigger_time.key_value / 1000
+	local var_78_1 = pg.gameset.juuschat_entering_time.key_value / 1000
 
-	for iter_79_0, iter_79_1 in ipairs(arg_79_0.timerList) do
-		if iter_79_1.running then
-			if iter_79_1.duration == var_79_1 then
-				iter_79_1.time = 0.05
-			elseif iter_79_1.time - var_79_0 < 0.05 then
-				iter_79_1.time = 0.05
+	for iter_78_0, iter_78_1 in ipairs(arg_78_0.timerList) do
+		if iter_78_1.running then
+			if iter_78_1.duration == var_78_1 then
+				iter_78_1.time = 0.05
+			elseif iter_78_1.time - var_78_0 < 0.05 then
+				iter_78_1.time = 0.05
 
-				arg_79_0:StartTimer2(function()
-					arg_79_0:SpeedUpWaiting()
+				arg_78_0:StartTimer2(function()
+					arg_78_0:SpeedUpWaiting()
 				end, 0.05)
 			else
-				iter_79_1.time = iter_79_1.time - var_79_0
+				iter_78_1.time = iter_78_1.time - var_78_0
 			end
 		end
 	end
 end
 
-function var_0_0.SpeedUpWaiting(arg_81_0)
-	local var_81_0 = pg.gameset.juuschat_entering_time.key_value / 1000
+function var_0_0.SpeedUpWaiting(arg_80_0)
+	local var_80_0 = pg.gameset.juuschat_entering_time.key_value / 1000
 
-	for iter_81_0, iter_81_1 in ipairs(arg_81_0.timerList) do
-		if iter_81_1.running and iter_81_1.duration == var_81_0 then
-			iter_81_1.time = 0.05
+	for iter_80_0, iter_80_1 in ipairs(arg_80_0.timerList) do
+		if iter_80_1.running and iter_80_1.duration == var_80_0 then
+			iter_80_1.time = 0.05
 
 			break
 		end
 	end
 end
 
-function var_0_0.ChangeFresh(arg_82_0)
-	arg_82_0.canFresh = true
+function var_0_0.ChangeFresh(arg_81_0)
+	arg_81_0.canFresh = true
 end
 
-function var_0_0.SetEndAniEvent(arg_83_0, arg_83_1, arg_83_2)
-	local var_83_0 = arg_83_1:GetComponent(typeof(DftAniEvent))
+function var_0_0.SetEndAniEvent(arg_82_0, arg_82_1, arg_82_2)
+	local var_82_0 = arg_82_1:GetComponent(typeof(DftAniEvent))
 
-	if var_83_0 then
-		var_83_0:SetEndEvent(function()
-			arg_83_2()
-			var_83_0:SetEndEvent(nil)
+	if var_82_0 then
+		var_82_0:SetEndEvent(function()
+			arg_82_2()
+			var_82_0:SetEndEvent(nil)
 		end)
 	end
 end
 
-function var_0_0.onBackPressed(arg_85_0)
-	if isActive(arg_85_0.topicUI) then
-		arg_85_0:CloseTopicPanel()
+function var_0_0.onBackPressed(arg_84_0)
+	if isActive(arg_84_0.topicUI) then
+		arg_84_0:CloseTopicPanel()
 
 		return
 	end
 
-	if isActive(arg_85_0.backgroundUI) then
-		arg_85_0:CloseBackgroundPanel()
+	if isActive(arg_84_0.backgroundUI) then
+		arg_84_0:CloseBackgroundPanel()
 
 		return
 	end
 
-	if isActive(arg_85_0.redPacketUI) then
-		arg_85_0:CloseRedPacketPanel()
+	if isActive(arg_84_0.redPacketUI) then
+		arg_84_0:CloseRedPacketPanel()
 
 		return
 	end
 
-	if isActive(arg_85_0.pictureUI) then
-		arg_85_0:ClosePicturePanel()
+	if isActive(arg_84_0.pictureUI) then
+		arg_84_0:ClosePicturePanel()
 
 		return
 	end
 
-	arg_85_0:closeView()
+	arg_84_0:closeView()
 end
 
 return var_0_0

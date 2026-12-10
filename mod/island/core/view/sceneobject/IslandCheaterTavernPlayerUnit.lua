@@ -100,9 +100,8 @@ function var_0_0.LoadEffect(arg_10_0, arg_10_1)
 
 	local var_10_1 = pg.island_unit_item[arg_10_1].model
 	local var_10_2 = LoadAny(var_10_1, nil)
-	local var_10_3 = Object.Instantiate(var_10_2)
 
-	arg_10_0.objTfList[arg_10_1] = var_10_3.transform
+	arg_10_0.objTfList[arg_10_1] = var_10_2.transform
 
 	setParent(arg_10_0.objTfList[arg_10_1], arg_10_0._tf)
 end

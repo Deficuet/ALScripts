@@ -14,7 +14,7 @@ function var_0_0.Update(arg_2_0, arg_2_1, arg_2_2)
 
 	local var_2_0 = pg.island_card_diy[arg_2_1].resource
 
-	LoadImageSpriteAsync(var_2_0, arg_2_0.iconTF, true)
+	LoadImageSpriteAsync(var_2_0, "", arg_2_0.iconTF, true)
 	arg_2_0:UpdateSelected(arg_2_2)
 end
 

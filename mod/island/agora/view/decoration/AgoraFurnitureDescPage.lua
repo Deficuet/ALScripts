@@ -41,7 +41,7 @@ function var_0_0.FlushInfo(arg_4_0, arg_4_1)
 	arg_4_0.descTxt.text = var_4_0:GetDesc()
 	arg_4_0.cntTxt.text = arg_4_1:GetAvailableCnt()
 
-	LoadSpriteAsync("island/IslandFurnitureIcon/" .. var_4_0:GetIcon(), function(arg_5_0)
+	LoadSpriteAsync("island/IslandFurnitureIcon/" .. var_4_0:GetIcon(), "", function(arg_5_0)
 		if not IsNil(arg_4_0.icon) then
 			arg_4_0.icon.sprite = arg_5_0
 		end

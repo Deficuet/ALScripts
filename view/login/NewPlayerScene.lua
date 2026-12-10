@@ -246,7 +246,11 @@ function var_0_0.selectCharacterByIdx(arg_16_0, arg_16_1, arg_16_2)
 
 	local var_16_0 = pg.ship_data_statistics[arg_16_2]
 
-	setPaintingPrefab(arg_16_0.paintTF, var_0_6[arg_16_2], "chuanwu")
+	arg_16_0._loader:GetPaintingPrefab({
+		arg_16_0.paintTF,
+		var_0_6[arg_16_2],
+		"chuanwu"
+	}, false, nil)
 	setText(arg_16_0.nameTF:Find("name_mask/Text"), var_16_0.name)
 	setText(arg_16_0.nameTF:Find("english_name"), var_16_0.english_name)
 	setText(arg_16_0.nameEnTF, string.upper(var_16_0.english_name))
@@ -261,7 +265,8 @@ function var_0_0.selectCharacterByIdx(arg_16_0, arg_16_1, arg_16_2)
 
 	arg_16_0:recycleSpineChar()
 	pg.UIMgr.GetInstance():LoadingOn()
-	PoolMgr.GetInstance():GetSpineChar(var_16_1, true, function(arg_17_0)
+
+	arg_16_0.requestChar = arg_16_0._loader:GetSpineChar(var_16_1, true, function(arg_17_0)
 		pg.UIMgr.GetInstance():LoadingOff()
 
 		arg_16_0.shipPrefab = var_16_1
@@ -292,7 +297,7 @@ function var_0_0.initSkills(arg_18_0)
 		onButton(arg_18_0, var_18_3, function()
 			arg_18_0:emit(NewPlayerMediator.ON_SKILLINFO, var_18_1.id)
 		end, SFX_PANEL)
-		LoadImageSpriteAsync("skillicon/" .. var_18_1.icon, findTF(var_18_3, "icon"))
+		LoadImageSpriteAsync("skillicon/" .. var_18_1.icon, "", findTF(var_18_3, "icon"))
 	end
 end
 
@@ -311,11 +316,10 @@ function var_0_0.closeNamedPanel(arg_21_0)
 end
 
 function var_0_0.recycleSpineChar(arg_22_0)
-	if arg_22_0.shipPrefab and arg_22_0.shipModel then
-		PoolMgr.GetInstance():ReturnSpineChar(arg_22_0.shipPrefab, arg_22_0.shipModel)
+	if arg_22_0.requestChar then
+		arg_22_0._loader:CancelRequest(arg_22_0.requestChar)
 
-		arg_22_0.shipPrefab = nil
-		arg_22_0.shipModel = nil
+		arg_22_0.requestChar = nil
 	end
 end
 

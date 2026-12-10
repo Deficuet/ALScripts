@@ -19,85 +19,65 @@ function var_0_0.Card(arg_1_0)
 		arg_2_0.mask = arg_2_0._tf:Find("info/mask")
 	end
 
-	function var_1_0.isEmpty(arg_3_0)
-		return not arg_3_0.attireFrame or arg_3_0.attireFrame.id == -1
+	function var_1_0.GetLoader(arg_3_0)
+		return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
 	end
 
-	local function var_1_2(arg_4_0, arg_4_1, arg_4_2)
-		arg_4_0.state = arg_4_1:getState()
+	function var_1_0.isEmpty(arg_4_0)
+		return not arg_4_0.attireFrame or arg_4_0.attireFrame.id == -1
+	end
 
-		_.each(arg_4_0.tags, function(arg_5_0)
-			setActive(arg_5_0, false)
+	local function var_1_2(arg_5_0, arg_5_1, arg_5_2)
+		arg_5_0.state = arg_5_1:getState()
+
+		_.each(arg_5_0.tags, function(arg_6_0)
+			setActive(arg_6_0, false)
 		end)
-		setActive(arg_4_0.mask, arg_4_0.state == AttireFrame.STATE_LOCK)
+		setActive(arg_5_0.mask, arg_5_0.state == AttireFrame.STATE_LOCK)
 
-		local var_4_0 = arg_4_2:getAttireByType(arg_4_1:getType())
+		local var_5_0 = arg_5_2:getAttireByType(arg_5_1:getType())
 
-		setActive(arg_4_0.tags[1], arg_4_0.state == AttireFrame.STATE_UNLOCK and var_4_0 == arg_4_1.id)
-		setActive(arg_4_0.tags[2], arg_4_0.state == AttireFrame.STATE_UNLOCK and arg_4_1:isNew())
+		setActive(arg_5_0.tags[1], arg_5_0.state == AttireFrame.STATE_UNLOCK and var_5_0 == arg_5_1.id)
+		setActive(arg_5_0.tags[2], arg_5_0.state == AttireFrame.STATE_UNLOCK and arg_5_1:isNew())
 	end
 
-	function var_1_0.Update(arg_6_0, arg_6_1, arg_6_2, arg_6_3)
-		arg_6_0:UpdateSelected(false)
+	function var_1_0.Update(arg_7_0, arg_7_1, arg_7_2, arg_7_3)
+		arg_7_0:UpdateSelected(false)
 
-		arg_6_0.attireFrame = arg_6_1
+		arg_7_0.attireFrame = arg_7_1
 
-		local var_6_0 = arg_6_0:isEmpty()
+		local var_7_0 = arg_7_0:isEmpty()
 
-		if not var_6_0 then
-			var_1_2(arg_6_0, arg_6_1, arg_6_2)
+		if not var_7_0 then
+			var_1_2(arg_7_0, arg_7_1, arg_7_2)
 		end
 
-		setActive(arg_6_0.infoTF, not var_6_0)
-		setActive(arg_6_0.emptyTF, var_6_0)
-		setActive(arg_6_0.print5, not arg_6_3)
-		setActive(arg_6_0.print6, not arg_6_3)
+		setActive(arg_7_0.infoTF, not var_7_0)
+		setActive(arg_7_0.emptyTF, var_7_0)
+		setActive(arg_7_0.print5, not arg_7_3)
+		setActive(arg_7_0.print6, not arg_7_3)
 	end
 
-	function var_1_0.LoadPrefab(arg_7_0, arg_7_1, arg_7_2)
-		local var_7_0 = arg_7_1:getType()
-		local var_7_1 = arg_7_1:getIcon()
-		local var_7_2 = arg_7_1:getPrefabName()
+	function var_1_0.LoadPrefab(arg_8_0, arg_8_1, arg_8_2)
+		local var_8_0 = arg_8_1:getType()
+		local var_8_1 = arg_8_1:getIcon()
+		local var_8_2 = arg_8_1:getPrefabName()
 
-		PoolMgr.GetInstance():GetPrefab(var_7_1, var_7_2, true, function(arg_8_0)
-			if not arg_7_0.icon then
-				local var_8_0
+		arg_8_0:GetLoader():RegisterInst(arg_8_0.icon, arg_8_0:GetLoader():GetPrefab(var_8_1, var_8_2, true, function(arg_9_0)
+			arg_9_0.name = var_8_2
 
-				if var_7_0 == AttireConst.TYPE_ICON_FRAME then
-					var_8_0 = IconFrame.GetIcon(var_7_2)
-				elseif var_7_0 == AttireConst.TYPE_CHAT_FRAME then
-					var_8_0 = ChatFrame.GetIcon(var_7_2)
-				end
+			setParent(arg_9_0, arg_8_0.icon, false)
 
-				PoolMgr.GetInstance():ReturnPrefab(var_8_0, var_7_2, arg_8_0)
-			else
-				arg_8_0.name = var_7_2
+			local var_9_0
 
-				setParent(arg_8_0, arg_7_0.icon, false)
+			var_9_0 = arg_8_1:getState() == AttireFrame.STATE_LOCK
 
-				local var_8_1
-
-				var_8_1 = arg_7_1:getState() == AttireFrame.STATE_LOCK
-
-				arg_7_2(arg_8_0)
-			end
-		end)
+			arg_8_2(arg_9_0)
+		end))
 	end
 
-	function var_1_0.ReturnIconFrame(arg_9_0, arg_9_1)
-		eachChild(arg_9_0.icon, function(arg_10_0)
-			local var_10_0 = arg_10_0.gameObject.name
-			local var_10_1
-
-			if arg_9_1 == AttireConst.TYPE_ICON_FRAME then
-				var_10_1 = IconFrame.GetIcon(var_10_0)
-			elseif arg_9_1 == AttireConst.TYPE_CHAT_FRAME then
-				var_10_1 = ChatFrame.GetIcon(var_10_0)
-			end
-
-			assert(var_10_1)
-			PoolMgr.GetInstance():ReturnPrefab(var_10_1, var_10_0, arg_10_0.gameObject)
-		end)
+	function var_1_0.ReturnIconFrame(arg_10_0, arg_10_1)
+		arg_10_0:GetLoader():RemoveInst(arg_10_0.icon)
 	end
 
 	function var_1_0.UpdateSelected(arg_11_0, arg_11_1)

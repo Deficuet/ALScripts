@@ -144,7 +144,7 @@ function var_0_0.loadMv(arg_17_0)
 	setActive(arg_17_0.btnPlay, false)
 	setActive(arg_17_0.btnStop, false)
 	setActive(arg_17_0.btnRepeat, false)
-	PoolMgr.GetInstance():GetUI(var_17_0, true, function(arg_18_0)
+	LoadAnyAsync("ui/" .. var_17_0, "", typeof(GameObject), function(arg_18_0)
 		arg_17_0.mvGo = arg_18_0
 		arg_17_0.mvName = var_17_0
 		arg_17_0.mvManaCpkUI = GetComponent(findTF(arg_17_0.mvGo, "video/cpk"), typeof(CriManaCpkUI))

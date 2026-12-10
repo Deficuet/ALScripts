@@ -43,7 +43,11 @@ function var_0_0.OnInit(arg_1_0)
 		configId = arg_1_0.summaryInfoVO.flagShipId
 	}):getPainting()
 
-	setPaintingPrefabAsync(var_1_3, var_1_12, "chuanwu")
+	arg_1_0:GetLoader():GetPaintingPrefab({
+		var_1_3,
+		var_1_12,
+		"chuanwu"
+	}, true, nil)
 	setActive(arg_1_0._go, false)
 end
 

@@ -18,7 +18,7 @@ local function var_0_1(arg_2_0)
 		var_2_3.text = "X" .. arg_3_0.count
 		var_2_4.text = arg_3_0.capacity
 
-		LoadSpriteAsync("island/IslandFurnitureIcon/" .. arg_3_0.icon, function(arg_4_0)
+		LoadSpriteAsync("island/IslandFurnitureIcon/" .. arg_3_0.icon, "", function(arg_4_0)
 			var_2_1.sprite = arg_4_0
 		end)
 	end

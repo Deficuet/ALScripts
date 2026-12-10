@@ -41,12 +41,11 @@ function var_0_0.preload(arg_8_0, arg_8_1)
 			name = "carwash_gameplay"
 		}
 	}
-	arg_8_0.loader = AutoLoader.New()
-	arg_8_0.hxHelper = Dorm3dHxHelper.New(arg_8_0.loader)
+	arg_8_0.hxHelper = Dorm3dHxHelper.New()
 
 	seriesAsync({
 		function(arg_9_0)
-			arg_8_0.hxHelper:LoadMaterials(arg_8_0.contextData.groupId, arg_9_0)
+			arg_8_0.hxHelper:LoadMaterials(arg_8_0._loader, arg_8_0.contextData.groupId, arg_9_0)
 		end,
 		function(arg_10_0)
 			SceneOpMgr.Inst:LoadSceneAsync(arg_8_0.sceneInfo[1].path, arg_8_0.sceneInfo[1].name, LoadSceneMode.Additive, function(arg_11_0, arg_11_1)
@@ -62,7 +61,7 @@ function var_0_0.preload(arg_8_0, arg_8_1)
 		function(arg_14_0)
 			local var_14_0 = pg.dorm3d_carwash[arg_8_0.contextData.groupId].character_prefab
 
-			arg_8_0.loader:GetPrefab(var_14_0, "", function(arg_15_0)
+			arg_8_0._loader:GetPrefab(var_14_0, "", true, function(arg_15_0)
 				arg_8_0.ladyGO = arg_15_0
 
 				arg_14_0()
@@ -79,8 +78,6 @@ function var_0_0.willExit(arg_16_0)
 
 		arg_16_0.updateHandler = nil
 	end
-
-	arg_16_0.loader:Clear()
 
 	arg_16_0.hxHelper = nil
 

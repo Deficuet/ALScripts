@@ -9,7 +9,7 @@ function var_0_0.Update(arg_2_0)
 
 	if IsNil(arg_2_0.go) then
 		arg_2_0:PrepareBase("transport_target")
-		arg_2_0:GetLoader():GetPrefab("leveluiview/Tpl_TransportTarget", "Tpl_TransportTarget", function(arg_3_0)
+		arg_2_0:GetLoader():RegisterInst(arg_2_0.tf, arg_2_0:GetLoader():GetPrefab("leveluiview/Tpl_TransportTarget", "Tpl_TransportTarget", true, function(arg_3_0)
 			setParent(arg_3_0, arg_2_0.tf)
 
 			tf(arg_3_0).anchoredPosition3D = Vector3.zero
@@ -20,7 +20,7 @@ function var_0_0.Update(arg_2_0)
 
 			arg_2_0:ResetCanvasOrder()
 			arg_2_0:Update()
-		end)
+		end))
 	end
 end
 

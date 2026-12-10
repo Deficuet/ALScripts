@@ -153,7 +153,7 @@ function var_0_0.load(arg_2_0, arg_2_1, arg_2_2)
 	for iter_2_0 = 1, arg_2_0.totalCount do
 		local var_2_0 = "pic_" .. iter_2_0
 
-		arg_2_0.pics[iter_2_0] = GetSpriteFromAtlas("puzzla/" .. arg_2_1, var_2_0)
+		arg_2_0.pics[iter_2_0] = LoadSprite("puzzla/" .. arg_2_1, var_2_0)
 	end
 
 	if #arg_2_0.pics > 0 then

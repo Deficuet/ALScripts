@@ -131,7 +131,7 @@ function var_0_0.SetClueGroup(arg_10_0, arg_10_1, arg_10_2)
 	setText(arg_10_2:Find("title/Text"), var_10_0.title)
 	setActive(arg_10_2:Find("title/Text"), var_10_3[1] or var_10_3[2] or var_10_3[3])
 	setActive(arg_10_2:Find("title/lock"), not var_10_3[1] and not var_10_3[2] and not var_10_3[3])
-	LoadImageSpriteAsync("cluepictures/" .. var_10_0.pic, arg_10_2:Find("picture"), false)
+	LoadImageSpriteAsync("cluepictures/" .. var_10_0.pic, "", arg_10_2:Find("picture"), false)
 	setActive(arg_10_2:Find("picture/lock"), not var_10_3[1] and not var_10_3[2] and not var_10_3[3])
 
 	local var_10_5 = false

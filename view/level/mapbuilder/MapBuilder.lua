@@ -62,8 +62,9 @@ function var_0_0.Load(arg_8_0)
 
 	arg_8_0._state = var_0_0.STATES.LOADING
 
+	arg_8_0:setAutoLoaderRegister(true)
 	pg.UIMgr.GetInstance():LoadingOn()
-	PoolMgr.GetInstance():GetUI(arg_8_0:getUIName(), true, function(arg_9_0)
+	arg_8_0._loader:GetPrefab("ui/" .. arg_8_0:getUIName(), "", true, function(arg_9_0)
 		arg_8_0:Loaded(arg_9_0)
 		arg_8_0:Init()
 	end)

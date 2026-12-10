@@ -191,7 +191,7 @@ function var_0_0.InitRightPanel(arg_19_0)
 			local var_20_0 = arg_19_0.attrIds[arg_20_1 + 1]
 			local var_20_1 = pg.child2_attr[var_20_0]
 
-			LoadImageSpriteAsync("neweducateicon/" .. var_20_1.icon, arg_20_2:Find("icon_bg/icon"))
+			LoadImageSpriteAsync("neweducateicon/" .. var_20_1.icon, "", arg_20_2:Find("icon_bg/icon"))
 			setScrollText(arg_20_2:Find("name_mask/name"), var_20_1.name)
 			setToggleEnabled(arg_20_2, arg_19_0.isTarotChar)
 
@@ -302,7 +302,7 @@ function var_0_0.UpdateCell(arg_28_0, arg_28_1)
 		setActive(var_28_0:Find("unlock/reduce"), var_28_1 and arg_28_1 + 1 == arg_28_0.selectedCellIdx)
 
 		if var_28_1 then
-			LoadImageSpriteAsync("neweducateicon/" .. var_28_1:getConfig("icon_square"), var_28_0:Find("unlock/icon"))
+			LoadImageSpriteAsync("neweducateicon/" .. var_28_1:getConfig("icon_square"), "", var_28_0:Find("unlock/icon"))
 		end
 	end
 
@@ -326,7 +326,7 @@ function var_0_0.UpdatePlan(arg_30_0, arg_30_1, arg_30_2)
 	onButton(arg_30_0, arg_30_2, function()
 		arg_30_0:OnClickPlan(var_30_0)
 	end, SFX_PANEL)
-	LoadImageSpriteAsync("neweducateicon/" .. var_30_0:getConfig("icon_rectangle"), arg_30_2:Find("icon"))
+	LoadImageSpriteAsync("neweducateicon/" .. var_30_0:getConfig("icon_rectangle"), "", arg_30_2:Find("icon"))
 
 	local var_30_2 = var_30_0:GetCostShowInfos()
 	local var_30_3 = var_30_0:GetCostWithBenefit(arg_30_0.discountInfos)
@@ -348,7 +348,7 @@ function var_0_0.UpdatePlan(arg_30_0, arg_30_1, arg_30_2)
 		end
 	end)
 	var_30_4:align(#var_30_2)
-	LoadImageSpriteAtlasAsync("ui/neweducatescheduleui_atlas", var_30_0:GetAwardBg(), arg_30_2:Find("normal/award"))
+	LoadImageSpriteAsync("ui/neweducatescheduleui_atlas", var_30_0:GetAwardBg(), arg_30_2:Find("normal/award"))
 
 	local var_30_5 = var_30_0:GetAwardShowInfos()
 	local var_30_6 = UIItemList.New(arg_30_2:Find("normal/award"), arg_30_2:Find("normal/award/tpl"))
@@ -432,7 +432,7 @@ function var_0_0.FlushTarot(arg_40_0)
 	setActive(arg_40_0.tarotIconTF, arg_40_0.tarotId)
 
 	if arg_40_0.tarotId then
-		LoadImageSpriteAsync("neweducateicon/" .. pg.child2_benefit_list[arg_40_0.tarotId].item_icon_little, arg_40_0.tarotIconTF)
+		LoadImageSpriteAsync("neweducateicon/" .. pg.child2_benefit_list[arg_40_0.tarotId].item_icon_little, "", arg_40_0.tarotIconTF)
 	end
 
 	setText(arg_40_0.tarotNameTF, arg_40_0.tarotId and pg.child2_benefit_list[arg_40_0.tarotId].name or "EMPTY")
@@ -456,7 +456,7 @@ function var_0_0.UpdateTalent(arg_42_0, arg_42_1, arg_42_2)
 	setImageAlpha(arg_42_2, var_42_0 and 1 or 0.4)
 
 	if var_42_0 then
-		LoadImageSpriteAsync("neweducateicon/" .. var_42_0:getConfig("item_icon_little"), arg_42_2:Find("unlock/icon"))
+		LoadImageSpriteAsync("neweducateicon/" .. var_42_0:getConfig("item_icon_little"), "", arg_42_2:Find("unlock/icon"))
 		setText(arg_42_2:Find("unlock/name"), shortenString(var_42_0:getConfig("name"), 5))
 		setText(arg_42_2:Find("unlock/info/content/name"), var_42_0:getConfig("name"))
 		setText(arg_42_2:Find("unlock/info/content/desc"), var_42_0:getConfig("desc"))
@@ -466,7 +466,7 @@ end
 function var_0_0.UpdateStatus(arg_43_0, arg_43_1, arg_43_2)
 	local var_43_0 = arg_43_0.status[arg_43_1 + 1]
 
-	LoadImageSpriteAsync("neweducateicon/" .. var_43_0:getConfig("item_icon"), arg_43_2:Find("icon"))
+	LoadImageSpriteAsync("neweducateicon/" .. var_43_0:getConfig("item_icon"), "", arg_43_2:Find("icon"))
 
 	local var_43_1 = var_43_0:getConfig("during_time")
 	local var_43_2 = var_43_0:GetEndRound() - arg_43_0.contextData.char:GetRoundData().round

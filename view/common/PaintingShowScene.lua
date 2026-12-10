@@ -246,7 +246,11 @@ function var_0_0.loadShowPaint(arg_14_0, arg_14_1, arg_14_2, arg_14_3)
 
 		local var_14_5 = var_14_0:getPainting()
 
-		LoadPaintingPrefabAsync(arg_14_0.paintTf, var_14_5, var_14_5, "mainNormal", function(arg_17_0)
+		arg_14_0._loader:GetPaintingPrefab({
+			arg_14_0.paintTf,
+			var_14_5,
+			"mainNormal"
+		}, true, function(arg_17_0)
 			arg_14_0.loading = false
 
 			local var_17_0 = findTF(arg_17_0, "shop_hx")
@@ -289,7 +293,11 @@ function var_0_0.loadShowPaint(arg_14_0, arg_14_1, arg_14_2, arg_14_3)
 
 		local var_14_7 = var_14_0:getPainting()
 
-		LoadPaintingPrefabAsync(arg_14_0.paintTf, var_14_7, var_14_7, "mainNormal", function()
+		arg_14_0._loader:GetPaintingPrefab({
+			arg_14_0.paintTf,
+			var_14_7,
+			"mainNormal"
+		}, true, function()
 			arg_14_0.loading = false
 		end)
 	end

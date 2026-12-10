@@ -3,7 +3,7 @@ local var_0_0 = class("NewWorldBossResultStatisticsPage", import("..NewBattleRes
 function var_0_0.UpdateGrade(arg_1_0)
 	local var_1_0 = "battlescore/grade_label_clear"
 
-	LoadImageSpriteAsync(var_1_0, arg_1_0.gradeTxt, false)
+	LoadImageSpriteAsync(var_1_0, "", arg_1_0.gradeTxt, false)
 	setActive(arg_1_0.gradeIcon, false)
 	setActive(arg_1_0.topPanel:Find("grade/label"), false)
 end
@@ -20,11 +20,10 @@ function var_0_0.LoadBG(arg_2_0, arg_2_1)
 			return
 		end
 
-		local var_3_0 = Object.Instantiate(arg_3_0, arg_2_0._tf)
+		setParent(arg_3_0, arg_2_0._tf)
+		arg_3_0.transform:SetAsFirstSibling()
 
-		var_3_0.transform:SetAsFirstSibling()
-
-		arg_2_0.effectTr = var_3_0.transform
+		arg_2_0.effectTr = arg_3_0.transform
 
 		if arg_2_1 then
 			arg_2_1()
@@ -44,9 +43,8 @@ function var_0_0.UpdateCommanders(arg_5_0, arg_5_1)
 			return
 		end
 
-		local var_6_0 = Object.Instantiate(arg_6_0, arg_5_0.topPanel)
-
-		arg_5_0:UpdateOutput(var_6_0.transform)
+		setParent(arg_6_0, arg_5_0.topPanel)
+		arg_5_0:UpdateOutput(arg_6_0.transform)
 		arg_5_1()
 	end)
 end

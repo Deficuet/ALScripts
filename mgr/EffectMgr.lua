@@ -66,7 +66,7 @@ end
 
 function var_0_1.BattleUIEffect(arg_6_0, arg_6_1, arg_6_2)
 	assert(string.sub(arg_6_1, -2, -1) == "UI", "UI效果不是以UI结尾，请检查")
-	LoadAndInstantiateAsync("UI", arg_6_1, function(arg_7_0)
+	LoadAnyAsync("ui/" .. arg_6_1, "", typeof(GameObject), function(arg_7_0)
 		local var_7_0 = ys.Battle.BattleState.GetInstance()
 
 		if var_7_0:GetState() ~= var_7_0.BATTLE_STATE_FIGHT then

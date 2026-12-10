@@ -20,7 +20,7 @@ function var_0_0.Ctor(arg_1_0, arg_1_1, arg_1_2, arg_1_3, arg_1_4, arg_1_5)
 		local var_2_1 = arg_1_0._animator:GetCurrentAnimatorClipInfo(0)
 
 		if var_2_1 and var_2_1.Length > 0 then
-			var_2_0 = ReflectionHelp.RefGetProperty(typeof("UnityEngine.AnimatorClipInfo"), "clip", var_2_1[0])
+			var_2_0 = var_2_1[0].clip
 		end
 
 		if var_2_0 then

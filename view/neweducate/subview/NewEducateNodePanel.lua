@@ -67,7 +67,7 @@ function var_0_0.OnInit(arg_4_0)
 			if var_6_0 then
 				local var_6_1 = "plan_type" .. pg.child2_plan[var_6_0].replace_type_show
 
-				LoadImageSpriteAtlasAsync("ui/neweducatecommonui_atlas", var_6_1, arg_6_2:Find("icon"))
+				LoadImageSpriteAsync("ui/neweducatecommonui_atlas", var_6_1, arg_6_2:Find("icon"))
 			end
 		elseif arg_6_0 == UIItemList.EventUpdate then
 			arg_6_1 = arg_6_1 + 1

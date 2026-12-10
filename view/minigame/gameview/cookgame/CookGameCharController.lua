@@ -516,7 +516,7 @@ function var_0_0.createAcCake(arg_16_0, arg_16_1)
 	local var_16_3 = arg_16_1.callback
 	local var_16_4 = tf(instantiate(arg_16_0._cakeTpl))
 
-	GetSpriteFromAtlasAsync(arg_16_0._gameData.path, "cake_" .. var_16_0, function(arg_17_0)
+	LoadSpriteAsync(arg_16_0._gameData.path, "cake_" .. var_16_0, function(arg_17_0)
 		setImageSprite(findTF(var_16_4, "img"), arg_17_0, true)
 	end)
 	SetParent(var_16_4, arg_16_0._scene)

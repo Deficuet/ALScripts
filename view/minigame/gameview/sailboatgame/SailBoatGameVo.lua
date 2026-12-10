@@ -156,15 +156,15 @@ function var_0_0.SetGameItems(arg_14_0)
 end
 
 function var_0_0.GetBulletSprite(arg_15_0)
-	return GetSpriteFromAtlas(var_0_0.ui_atlas, arg_15_0)
+	return LoadSprite(var_0_0.ui_atlas, arg_15_0)
 end
 
 function var_0_0.GetEquipIcon(arg_16_0)
-	return GetSpriteFromAtlas(var_0_0.ui_atlas, arg_16_0)
+	return LoadSprite(var_0_0.ui_atlas, arg_16_0)
 end
 
 function var_0_0.GetBgIcon(arg_17_0)
-	return GetSpriteFromAtlas(var_0_0.ui_atlas, arg_17_0)
+	return LoadSprite(var_0_0.ui_atlas, arg_17_0)
 end
 
 function var_0_0.GetGameBullet()

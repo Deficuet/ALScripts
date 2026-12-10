@@ -19,7 +19,7 @@ function var_0_0.Update(arg_2_0, arg_2_1)
 
 	setImageSprite(arg_2_0.iconTF, LoadSprite("qicon/" .. arg_2_1:GetIcon()), false)
 	setText(arg_2_0.nameTxt, arg_2_1:GetName())
-	LoadSpriteAsync("Dorm3dIns/" .. arg_2_1:GetPicture(), function(arg_3_0)
+	LoadSpriteAsync("Dorm3dIns/" .. arg_2_1:GetPicture(), "", function(arg_3_0)
 		setImageSprite(arg_2_0.image, arg_3_0, false)
 	end)
 	setActive(arg_2_0.likeMark, arg_2_1:IsGood())

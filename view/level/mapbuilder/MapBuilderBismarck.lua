@@ -40,8 +40,6 @@ function var_0_0.OnInit(arg_4_0)
 	pg.ViewUtils.SetSortingOrder(arg_4_0.effectDown:Find("zhongzhijiguang_jiasu"), ChapterConst.LayerWeightMap + 1)
 	arg_4_0:InitTransformMapBtn(arg_4_0.buttonDown, 1, arg_4_0.effectDown)
 	arg_4_0:InitTransformMapBtn(arg_4_0.buttonUp, -1, arg_4_0.effectUp)
-
-	arg_4_0.loader = AutoLoader.New()
 end
 
 function var_0_0.InitTransformMapBtn(arg_5_0, arg_5_1, arg_5_2, arg_5_3)
@@ -122,11 +120,11 @@ function var_0_0.UpdateMapItem(arg_11_0, arg_11_1, arg_11_2)
 	local var_11_9 = string.split(var_11_0.name, "|")
 	local var_11_10 = var_0_1[arg_11_0.data:GetConfigID()]
 
-	arg_11_0.loader:GetSpriteQuiet(arg_11_0:GetAtlasPath(), "stage_bar_" .. var_11_10, var_11_1:Find("info/bk"))
-	arg_11_0.loader:GetSpriteQuiet(arg_11_0:GetAtlasPath(), "chapter_progress_bg_" .. var_11_10, var_11_1:Find("circle/bk"))
-	arg_11_0.loader:GetSpriteQuiet(arg_11_0:GetAtlasPath(), "chapter_progress_circle_" .. var_11_10, var_11_1:Find("circle/progress/Fill/progress"))
-	arg_11_0.loader:GetSpriteQuiet(arg_11_0:GetAtlasPath(), "chapter_progress_wave_" .. var_11_10, var_11_1:Find("circle/progress/Mask/Handler/Wave"))
-	arg_11_0.loader:GetSpriteQuiet(arg_11_0:GetAtlasPath(), "clear_text_" .. var_11_10, var_11_1:Find("circle/clear_flag"))
+	arg_11_0._loader:GetImageSprite(arg_11_0:GetAtlasPath(), "stage_bar_" .. var_11_10, var_11_1:Find("info/bk"))
+	arg_11_0._loader:GetImageSprite(arg_11_0:GetAtlasPath(), "chapter_progress_bg_" .. var_11_10, var_11_1:Find("circle/bk"))
+	arg_11_0._loader:GetImageSprite(arg_11_0:GetAtlasPath(), "chapter_progress_circle_" .. var_11_10, var_11_1:Find("circle/progress/Fill/progress"))
+	arg_11_0._loader:GetImageSprite(arg_11_0:GetAtlasPath(), "chapter_progress_wave_" .. var_11_10, var_11_1:Find("circle/progress/Mask/Handler/Wave"))
+	arg_11_0._loader:GetImageSprite(arg_11_0:GetAtlasPath(), "clear_text_" .. var_11_10, var_11_1:Find("circle/clear_flag"))
 	setSlider(var_11_1:Find("circle/progress"), 0, 1, arg_11_2.progress / 100)
 
 	local var_11_11 = var_11_5 and "#737373" or "#FFFFFF"
@@ -219,7 +217,7 @@ function var_0_0.UpdateMapItem(arg_11_0, arg_11_1, arg_11_2)
 		local var_11_30 = var_11_26:GetComponent(typeof(CanvasGroup))
 		local var_11_31 = arg_11_2:GetDailyBonusIconName()
 
-		arg_11_0.sceneParent.loader:GetSprite("ui/levelmainscene_atlas", var_11_31, var_11_27)
+		arg_11_0._loader:GetImageSprite("ui/levelmainscene_atlas", var_11_31, var_11_27)
 
 		if var_11_28 and arg_11_0.bonusPtIconPath then
 			if var_11_29 then
@@ -263,11 +261,6 @@ function var_0_0.UpdateMapItem(arg_11_0, arg_11_1, arg_11_2)
 
 		arg_11_0:TryOpenChapterInfo(var_11_33, Vector3(var_14_0.x - 10, var_14_0.y + 150))
 	end, SFX_UI_WEIGHANCHOR_SELECT)
-end
-
-function var_0_0.OnDestroy(arg_15_0)
-	arg_15_0.loader:Clear()
-	var_0_0.super.OnDestroy(arg_15_0)
 end
 
 return var_0_0

@@ -745,7 +745,15 @@ function var_0_0.PlayOpenBox(arg_57_0, arg_57_1, arg_57_2)
 
 	if not arg_57_0[arg_57_1] then
 		table.insert(var_57_0, function(arg_58_0)
-			PoolMgr.GetInstance():GetPrefab("ui/" .. string.lower(arg_57_1), "", true, function(arg_59_0)
+			local var_58_0
+
+			var_58_0 = arg_57_0._loader:GetPrefab("ui/" .. string.lower(arg_57_1), "", true, function(arg_59_0)
+				if arg_57_0[arg_57_1] then
+					arg_57_0._loader:CancelRequest(var_58_0)
+
+					return
+				end
+
 				arg_59_0:SetActive(true)
 
 				arg_57_0[arg_57_1] = arg_59_0

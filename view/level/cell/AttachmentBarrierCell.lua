@@ -9,7 +9,7 @@ function var_0_0.Update(arg_2_0)
 
 	if IsNil(arg_2_0.go) then
 		arg_2_0:PrepareBase("zulanwangheng")
-		arg_2_0:GetLoader():GetPrefab("chapter/zulanwangheng", "zulanwangheng", function(arg_3_0)
+		arg_2_0:GetLoader():GetPrefab("chapter/zulanwangheng", "zulanwangheng", true, function(arg_3_0)
 			setParent(arg_3_0, arg_2_0.tf)
 			setActive(arg_3_0, true)
 

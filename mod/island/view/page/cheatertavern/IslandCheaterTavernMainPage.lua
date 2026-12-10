@@ -60,7 +60,7 @@ function var_0_0.Preload(arg_9_0, arg_9_1)
 	for iter_9_0 = 1, 10 do
 		local var_9_1 = iter_9_0 % 10
 
-		GetSpriteFromAtlasAsync("Island/IslandCheaterTavernIcon/" .. var_9_1, "", function(arg_10_0)
+		LoadSpriteAsync("Island/IslandCheaterTavernIcon/" .. var_9_1, "", function(arg_10_0)
 			arg_9_0.numDicCache[var_9_1] = arg_10_0
 			var_9_0 = var_9_0 + 1
 
@@ -266,7 +266,7 @@ function var_0_0.RefreshMessage(arg_32_0)
 
 	local var_32_1 = var_32_0[#var_32_0]
 
-	arg_32_0.uiChannelImage.sprite = GetSpriteFromAtlas("channel", ChatConst.GetChannelSprite(var_32_1.type) .. "_mel")
+	arg_32_0.uiChannelImage.sprite = LoadSprite("channel", ChatConst.GetChannelSprite(var_32_1.type) .. "_mel")
 
 	local var_32_2 = arg_32_0.uiChatText:GetComponent("RichText")
 

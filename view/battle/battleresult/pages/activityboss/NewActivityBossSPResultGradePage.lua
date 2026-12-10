@@ -15,16 +15,15 @@ function var_0_0.LoadBGAndGrade(arg_1_0, arg_1_1)
 end
 
 function var_0_0.LoadActivityBossSPRes(arg_5_0, arg_5_1)
-	ResourceMgr.Inst:getAssetAsync("BattleResultItems/ActivitybossSP", "", UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_6_0)
+	LoadAnyAsync("BattleResultItems/ActivitybossSP", "", nil, function(arg_6_0)
 		if arg_5_0.exited then
 			return
 		end
 
-		local var_6_0 = Object.Instantiate(arg_6_0, arg_5_0.bgTr)
-
-		arg_5_0:InitActivityPanel(var_6_0.transform)
+		setParent(arg_6_0, arg_5_0.bgTr)
+		arg_5_0:InitActivityPanel(arg_6_0.transform)
 		arg_5_1()
-	end), true, true)
+	end)
 end
 
 function var_0_0.InitActivityPanel(arg_7_0, arg_7_1)

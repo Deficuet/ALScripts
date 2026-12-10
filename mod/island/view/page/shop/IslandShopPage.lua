@@ -183,7 +183,7 @@ function var_0_0.SetThirdShopTpl(arg_14_0, arg_14_1, arg_14_2)
 	setActive(arg_14_1:Find("icon"), arg_14_2.tag_icon[3])
 
 	if arg_14_2.tag_icon[3] then
-		LoadImageSpriteAsync(arg_14_2.tag_icon[3], arg_14_1:Find("icon"), false)
+		LoadImageSpriteAsync(arg_14_2.tag_icon[3], "", arg_14_1:Find("icon"), false)
 	end
 
 	local var_14_0 = arg_14_0.shopAgency:GetShopById(arg_14_2.id):IsInTime()
@@ -1565,8 +1565,8 @@ function var_0_0.LoadFurniture(arg_124_0, arg_124_1, arg_124_2)
 
 	arg_124_0.isLoadingModel = true
 
-	local var_124_0 = IslandAssetLoadDispatcher.Instance:Enqueue(arg_124_1, "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_125_0)
-		arg_124_0.role = Object.Instantiate(arg_125_0)
+	local var_124_0 = IslandAssetLoadDispatcher.Instance:Enqueue(arg_124_1, "", typeof(GameObject), function(arg_125_0)
+		arg_124_0.role = arg_125_0
 
 		local var_125_0 = arg_124_0.role.name
 		local var_125_1 = GameObject.New(var_125_0)
@@ -1589,7 +1589,7 @@ function var_0_0.LoadFurniture(arg_124_0, arg_124_1, arg_124_2)
 		var_125_3:SetUp(arg_124_0.role.transform)
 
 		var_125_3.rotationSpeed = pg.island_set.character_detail_camera_speed.key_value_int
-	end), true, true)
+	end)
 
 	table.insert(arg_124_0.loadingIdList or {}, var_124_0)
 end

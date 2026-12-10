@@ -22,26 +22,22 @@ function var_0_0.Update(arg_3_0, arg_3_1)
 			local var_3_0 = pg.weather_data_template[iter_3_1].icon
 
 			if var_3_0 and #var_3_0 > 0 then
-				arg_3_0:GetLoader():GetPrefab("ui/" .. var_3_0, var_3_0, function(arg_4_0)
+				arg_3_0.weatherPrefabs[iter_3_1] = arg_3_0:GetLoader():GetPrefab("ui/" .. var_3_0, var_3_0, true, function(arg_4_0)
 					setParent(arg_4_0, arg_3_0.tf)
 					setActive(arg_4_0, true)
 					arg_3_0:OnLoadedPrefab(arg_4_0, iter_3_1)
-				end, "Weather" .. iter_3_1)
-			elseif IsUnityEditor then
-				local var_3_1 = GameObject("weatherID_" .. iter_3_1)
-
-				arg_3_0:GetLoader():RegisterLoaded("Weather" .. iter_3_1, var_3_1)
-				setParent(var_3_1, arg_3_0.tf)
-				setActive(var_3_1, true)
+				end)
 			end
 		end
 	end
 
 	for iter_3_2, iter_3_3 in pairs(arg_3_0.weatherPrefabs) do
 		if not table.contains(arg_3_1, iter_3_2) then
-			arg_3_0:GetLoader():ClearRequest("Weather" .. iter_3_2)
-
 			arg_3_0.weatherPrefabs[iter_3_2] = nil
+
+			if isa(iter_3_3, RequestPackage) then
+				arg_3_0:GetLoader():CancelRequest(iter_3_3)
+			end
 		end
 	end
 end

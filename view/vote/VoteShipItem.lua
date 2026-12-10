@@ -33,7 +33,7 @@ function var_0_0.update(arg_2_0, arg_2_1, arg_2_2)
 end
 
 function var_0_0.flush(arg_3_0)
-	LoadSpriteAsync("ShipYardIcon/" .. arg_3_0.voteShip:getPainting(), function(arg_4_0)
+	LoadSpriteAsync("ShipYardIcon/" .. arg_3_0.voteShip:getPainting(), "", function(arg_4_0)
 		if IsNil(arg_3_0.icon) then
 			return
 		end

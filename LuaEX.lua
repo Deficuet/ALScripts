@@ -107,6 +107,7 @@ function SendCmdCommand.execute(arg_4_0, arg_4_1)
 			if var_4_0.arg2 == "buffer" then
 				PlayerPrefs.DeleteAll()
 				PlayerPrefs.Save()
+				Live2dConst.ClearPrefsCache()
 			end
 		elseif var_4_0.arg1 == "enemykill" then
 			switch_chapter_skip_battle()

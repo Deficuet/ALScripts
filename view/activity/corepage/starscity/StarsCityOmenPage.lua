@@ -63,148 +63,144 @@ function var_0_0.OnFirstFlush(arg_4_0)
 	end, SFX_PANEL)
 end
 
-function var_0_0.OnShowFlush(arg_7_0)
-	var_0_0.super.OnShowFlush(arg_7_0)
-end
+function var_0_0.ShowScenarioLayer(arg_7_0, arg_7_1)
+	if arg_7_1 then
+		arg_7_0.coreActivityUI:ActiveScenarioLayer(true)
 
-function var_0_0.ShowScenarioLayer(arg_8_0, arg_8_1)
-	if arg_8_1 then
-		arg_8_0.coreActivityUI:ActiveScenarioLayer(true)
-
-		if arg_8_0.scenario then
-			arg_8_0.scenario:ActionInvoke("Show")
+		if arg_7_0.scenario then
+			arg_7_0.scenario:ActionInvoke("Show")
 		end
 	else
-		if arg_8_0.scenario then
-			arg_8_0.scenario:Hide()
+		if arg_7_0.scenario then
+			arg_7_0.scenario:Hide()
 		end
 
-		arg_8_0.coreActivityUI:ActiveScenarioLayer(false)
+		arg_7_0.coreActivityUI:ActiveScenarioLayer(false)
 	end
 end
 
-function var_0_0.IsShowingPopWindow(arg_9_0)
+function var_0_0.IsShowingPopWindow(arg_8_0)
+	if arg_8_0.scenario then
+		return arg_8_0.scenario:isShowing()
+	end
+end
+
+function var_0_0.ClosePopWindow(arg_9_0)
 	if arg_9_0.scenario then
-		return arg_9_0.scenario:isShowing()
+		arg_9_0.scenario:Hide()
+		arg_9_0:ShowScenarioLayer(false)
 	end
 end
 
-function var_0_0.ClosePopWindow(arg_10_0)
-	if arg_10_0.scenario then
-		arg_10_0.scenario:Hide()
-		arg_10_0:ShowScenarioLayer(false)
+function var_0_0.OnUpdateFlush(arg_10_0)
+	local var_10_0 = #arg_10_0.taskGroup
+
+	arg_10_0.nday = arg_10_0:getTaskIdx(arg_10_0.activity)
+
+	arg_10_0:PlayStory()
+	arg_10_0:refreshStoryPoint()
+
+	if arg_10_0.dayTF then
+		setText(arg_10_0.dayTF, "DAY " .. arg_10_0.nday)
+		setText(arg_10_0.maxDayTF, "/" .. var_10_0)
+	end
+
+	arg_10_0.uilist:align(#arg_10_0.taskGroup[arg_10_0.nday])
+
+	if arg_10_0.taskWindow:isShowing() then
+		arg_10_0.taskWindow:ExecuteAction("Show", arg_10_0.activity)
 	end
 end
 
-function var_0_0.OnUpdateFlush(arg_11_0)
-	local var_11_0 = #arg_11_0.taskGroup
+function var_0_0.UpdateTask(arg_11_0, arg_11_1, arg_11_2)
+	local var_11_0 = arg_11_1 + 1
+	local var_11_1 = arg_11_2:Find("item")
+	local var_11_2 = arg_11_0.taskGroup[arg_11_0.nday][var_11_0]
+	local var_11_3 = arg_11_0.taskProxy:getTaskById(var_11_2) or arg_11_0.taskProxy:getFinishTaskById(var_11_2)
 
-	arg_11_0.nday = arg_11_0:getTaskIdx(arg_11_0.activity)
+	assert(var_11_3, "without this task by id: " .. var_11_2)
 
-	arg_11_0:PlayStory()
-	arg_11_0:refreshStoryPoint()
+	local var_11_4 = Drop.Create(var_11_3:getConfig("award_display")[1])
 
-	if arg_11_0.dayTF then
-		setText(arg_11_0.dayTF, "DAY " .. arg_11_0.nday)
-		setText(arg_11_0.maxDayTF, "/" .. var_11_0)
-	end
-
-	arg_11_0.uilist:align(#arg_11_0.taskGroup[arg_11_0.nday])
-
-	if arg_11_0.taskWindow:isShowing() then
-		arg_11_0.taskWindow:ExecuteAction("Show", arg_11_0.activity)
-	end
-end
-
-function var_0_0.UpdateTask(arg_12_0, arg_12_1, arg_12_2)
-	local var_12_0 = arg_12_1 + 1
-	local var_12_1 = arg_12_2:Find("item")
-	local var_12_2 = arg_12_0.taskGroup[arg_12_0.nday][var_12_0]
-	local var_12_3 = arg_12_0.taskProxy:getTaskById(var_12_2) or arg_12_0.taskProxy:getFinishTaskById(var_12_2)
-
-	assert(var_12_3, "without this task by id: " .. var_12_2)
-
-	local var_12_4 = Drop.Create(var_12_3:getConfig("award_display")[1])
-
-	updateDrop(var_12_1, var_12_4)
-	onButton(arg_12_0, var_12_1, function()
-		arg_12_0:emit(BaseUI.ON_DROP, var_12_4)
+	updateDrop(var_11_1, var_11_4)
+	onButton(arg_11_0, var_11_1, function()
+		arg_11_0:emit(BaseUI.ON_DROP, var_11_4)
 	end, SFX_PANEL)
 
-	local var_12_5 = var_12_3:getProgress()
-	local var_12_6 = var_12_3:getConfig("target_num")
+	local var_11_5 = var_11_3:getProgress()
+	local var_11_6 = var_11_3:getConfig("target_num")
 
-	setScrollText(arg_12_2:Find("mask/description"), var_12_3:getConfig("desc"))
+	setScrollText(arg_11_2:Find("mask/description"), var_11_3:getConfig("desc"))
 
-	local var_12_7, var_12_8 = arg_12_0:GetProgressColor()
-	local var_12_9
+	local var_11_7, var_11_8 = arg_11_0:GetProgressColor()
+	local var_11_9
 
-	var_12_9 = var_12_7 and setColorStr(var_12_5, var_12_7) or var_12_5
+	var_11_9 = var_11_7 and setColorStr(var_11_5, var_11_7) or var_11_5
 
-	local var_12_10
+	local var_11_10
 
-	var_12_10 = var_12_8 and setColorStr("/" .. var_12_6, var_12_8) or "/" .. var_12_6
+	var_11_10 = var_11_8 and setColorStr("/" .. var_11_6, var_11_8) or "/" .. var_11_6
 
-	setText(arg_12_2:Find("progressText"), var_12_9 .. var_12_10)
-	setSlider(arg_12_2:Find("progress"), 0, var_12_6, var_12_5)
+	setText(arg_11_2:Find("progressText"), var_11_9 .. var_11_10)
+	setSlider(arg_11_2:Find("progress"), 0, var_11_6, var_11_5)
 
-	local var_12_11 = arg_12_2:Find("go_btn")
-	local var_12_12 = arg_12_2:Find("get_btn")
-	local var_12_13 = arg_12_2:Find("got_btn")
+	local var_11_11 = arg_11_2:Find("go_btn")
+	local var_11_12 = arg_11_2:Find("get_btn")
+	local var_11_13 = arg_11_2:Find("got_btn")
 
-	arg_12_0:SetBtnLocal(arg_12_2)
+	arg_11_0:SetBtnLocal(arg_11_2)
 
-	local var_12_14 = var_12_3:getTaskStatus()
+	local var_11_14 = var_11_3:getTaskStatus()
 
-	setActive(var_12_11, var_12_14 == 0)
-	setActive(var_12_12, var_12_14 == 1)
-	setActive(var_12_13, var_12_14 == 2)
-	onButton(arg_12_0, var_12_11, function()
-		arg_12_0:emit(ActivityMediator.ON_TASK_GO, var_12_3)
+	setActive(var_11_11, var_11_14 == 0)
+	setActive(var_11_12, var_11_14 == 1)
+	setActive(var_11_13, var_11_14 == 2)
+	onButton(arg_11_0, var_11_11, function()
+		arg_11_0:emit(ActivityMediator.ON_TASK_GO, var_11_3)
 	end, SFX_PANEL)
-	onButton(arg_12_0, var_12_12, function()
-		local var_15_0 = {}
-		local var_15_1 = var_12_3:getConfig("award_display")
-		local var_15_2 = getProxy(PlayerProxy):getRawData()
-		local var_15_3 = pg.gameset.urpt_chapter_max.description[1]
-		local var_15_4 = LOCK_UR_SHIP and 0 or getProxy(BagProxy):GetLimitCntById(var_15_3)
-		local var_15_5, var_15_6 = Task.StaticJudgeOverflow(var_15_2.gold, var_15_2.oil, var_15_4, true, true, var_15_1)
+	onButton(arg_11_0, var_11_12, function()
+		local var_14_0 = {}
+		local var_14_1 = var_11_3:getConfig("award_display")
+		local var_14_2 = getProxy(PlayerProxy):getRawData()
+		local var_14_3 = pg.gameset.urpt_chapter_max.description[1]
+		local var_14_4 = LOCK_UR_SHIP and 0 or getProxy(BagProxy):GetLimitCntById(var_14_3)
+		local var_14_5, var_14_6 = Task.StaticJudgeOverflow(var_14_2.gold, var_14_2.oil, var_14_4, true, true, var_14_1)
 
-		if var_15_5 then
-			table.insert(var_15_0, function(arg_16_0)
+		if var_14_5 then
+			table.insert(var_14_0, function(arg_15_0)
 				pg.MsgboxMgr.GetInstance():ShowMsgBox({
 					type = MSGBOX_TYPE_ITEM_BOX,
 					content = i18n("award_max_warning"),
-					items = var_15_6,
-					onYes = arg_16_0
+					items = var_14_6,
+					onYes = arg_15_0
 				})
 			end)
 		end
 
-		seriesAsync(var_15_0, function()
-			arg_12_0:emit(ActivityMediator.ON_TASK_SUBMIT, var_12_3)
+		seriesAsync(var_14_0, function()
+			arg_11_0:emit(ActivityMediator.ON_TASK_SUBMIT, var_11_3)
 		end)
 	end, SFX_PANEL)
 end
 
-function var_0_0.getTaskIdx(arg_18_0, arg_18_1)
-	local var_18_0 = 1
-	local var_18_1 = arg_18_1:getNDay()
-	local var_18_2 = #arg_18_0.taskGroup
-	local var_18_3 = math.min(var_18_1, var_18_2)
-	local var_18_4 = true
+function var_0_0.getTaskIdx(arg_17_0, arg_17_1)
+	local var_17_0 = 1
+	local var_17_1 = arg_17_1:getNDay()
+	local var_17_2 = #arg_17_0.taskGroup
+	local var_17_3 = math.min(var_17_1, var_17_2)
+	local var_17_4 = true
 
-	for iter_18_0 = 1, var_18_3 do
-		if not var_18_4 then
+	for iter_17_0 = 1, var_17_3 do
+		if not var_17_4 then
 			break
 		end
 
-		var_18_0 = iter_18_0
+		var_17_0 = iter_17_0
 
-		if iter_18_0 < var_18_3 then
-			for iter_18_1, iter_18_2 in ipairs(arg_18_0.taskGroup[iter_18_0]) do
-				if not arg_18_0:isTaskFinished(iter_18_2) then
-					var_18_4 = false
+		if iter_17_0 < var_17_3 then
+			for iter_17_1, iter_17_2 in ipairs(arg_17_0.taskGroup[iter_17_0]) do
+				if not arg_17_0:isTaskFinished(iter_17_2) then
+					var_17_4 = false
 
 					break
 				end
@@ -212,60 +208,60 @@ function var_0_0.getTaskIdx(arg_18_0, arg_18_1)
 		end
 	end
 
-	return math.min(var_18_0, var_18_2)
+	return math.min(var_17_0, var_17_2)
 end
 
-function var_0_0.isTaskFinished(arg_19_0, arg_19_1)
-	if not arg_19_0.taskProxy then
-		arg_19_0.taskProxy = getProxy(TaskProxy)
+function var_0_0.isTaskFinished(arg_18_0, arg_18_1)
+	if not arg_18_0.taskProxy then
+		arg_18_0.taskProxy = getProxy(TaskProxy)
 	end
 
-	local var_19_0 = arg_19_0.taskProxy:getTaskById(arg_19_1) or arg_19_0.taskProxy:getFinishTaskById(arg_19_1)
+	local var_18_0 = arg_18_0.taskProxy:getTaskById(arg_18_1) or arg_18_0.taskProxy:getFinishTaskById(arg_18_1)
 
-	return var_19_0 and var_19_0:getTaskStatus() == 2
+	return var_18_0 and var_18_0:getTaskStatus() == 2
 end
 
-function var_0_0.refreshStoryPoint(arg_20_0)
-	local var_20_0 = Activity.GetPlayerActivyIDKey(arg_20_0.activity.id)
-	local var_20_1 = PlayerPrefs.GetInt(var_20_0, 0) == 0
+function var_0_0.refreshStoryPoint(arg_19_0)
+	local var_19_0 = Activity.GetPlayerActivyIDKey(arg_19_0.activity.id)
+	local var_19_1 = PlayerPrefs.GetInt(var_19_0, 0) == 0
 
-	setActive(arg_20_0.redPoint, var_20_1)
+	setActive(arg_19_0.redPoint, var_19_1)
 end
 
-function var_0_0.GetProgressColor(arg_21_0)
+function var_0_0.GetProgressColor(arg_20_0)
 	return "#FFFFFF", "#C3C3C3"
 end
 
-function var_0_0.SetBtnLocal(arg_22_0, arg_22_1)
-	local var_22_0 = arg_22_1:Find("get_btn")
-	local var_22_1 = arg_22_1:Find("go_btn")
-	local var_22_2 = arg_22_1:Find("got_btn")
+function var_0_0.SetBtnLocal(arg_21_0, arg_21_1)
+	local var_21_0 = arg_21_1:Find("get_btn")
+	local var_21_1 = arg_21_1:Find("go_btn")
+	local var_21_2 = arg_21_1:Find("got_btn")
 
-	setText(var_22_0:Find("Text"), i18n("LiquorFloorTaskUI_get"))
-	setText(var_22_1:Find("Text"), i18n("LiquorFloorTaskUI_go"))
-	setText(var_22_2:Find("Text"), i18n("LiquorFloorTaskUI_got"))
+	setText(var_21_0:Find("Text"), i18n("LiquorFloorTaskUI_get"))
+	setText(var_21_1:Find("Text"), i18n("LiquorFloorTaskUI_go"))
+	setText(var_21_2:Find("Text"), i18n("LiquorFloorTaskUI_got"))
 end
 
-function var_0_0.OnHideFlush(arg_23_0)
-	if arg_23_0.taskWindow:isShowing() then
+function var_0_0.OnHideFlush(arg_22_0)
+	if arg_22_0.taskWindow:isShowing() then
+		arg_22_0.taskWindow:Hide()
+	end
+end
+
+function var_0_0.OnDestroy(arg_23_0)
+	if arg_23_0.taskWindow then
 		arg_23_0.taskWindow:Hide()
-	end
-end
+		arg_23_0.taskWindow:Destroy()
 
-function var_0_0.OnDestroy(arg_24_0)
-	if arg_24_0.taskWindow then
-		arg_24_0.taskWindow:Hide()
-		arg_24_0.taskWindow:Destroy()
-
-		arg_24_0.taskWindow = nil
+		arg_23_0.taskWindow = nil
 	end
 
-	if arg_24_0.scenario then
-		if arg_24_0.scenario:isShowing() then
-			arg_24_0.scenario:Hide()
+	if arg_23_0.scenario then
+		if arg_23_0.scenario:isShowing() then
+			arg_23_0.scenario:Hide()
 		end
 
-		arg_24_0.scenario:Destroy()
+		arg_23_0.scenario:Destroy()
 	end
 end
 

@@ -30,14 +30,14 @@ function var_0_0.didEnter(arg_3_0, arg_3_1)
 	arg_3_0.uiIconImage.sprite = nil
 
 	setActive(arg_3_0.uiIconImage, false)
-	LoadSpriteAsync(var_3_0.icon, function(arg_4_0)
+	LoadSpriteAsync(var_3_0.icon, "", function(arg_4_0)
 		if not IsNil(arg_3_0.uiIconImage) then
 			arg_3_0.uiIconImage.sprite = arg_4_0
 
 			setActive(arg_3_0.uiIconImage, true)
 		end
 	end)
-	LoadSpriteAtlasAsync("ui/auctiongameui_atlas", string.format("rarity%s", var_3_0.rarity), function(arg_5_0)
+	LoadSpriteAsync("ui/auctiongameui_atlas", string.format("rarity%s", var_3_0.rarity), function(arg_5_0)
 		if not IsNil(arg_3_0.uiRarityImage) then
 			arg_3_0.uiRarityImage.sprite = arg_5_0
 		end

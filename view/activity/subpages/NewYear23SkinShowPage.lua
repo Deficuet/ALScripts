@@ -36,7 +36,7 @@ function var_0_0.OnFirstFlush(arg_6_0)
 
 	arg_6_0.index = 1
 
-	GetSpriteFromAtlasAsync("clutter/newyear23skinshowpage_" .. arg_6_0.showList[arg_6_0.index], "", function(arg_7_0)
+	LoadSpriteAsync("clutter/newyear23skinshowpage_" .. arg_6_0.showList[arg_6_0.index], "", function(arg_7_0)
 		if arg_6_0._state == var_0_0.STATES.DESTROY then
 			return
 		end
@@ -57,7 +57,7 @@ function var_0_0.DelayCall(arg_8_0)
 	table.insert(var_8_0, function(arg_10_0)
 		arg_8_0.index = arg_8_0.index % #arg_8_0.showList + 1
 
-		GetSpriteFromAtlasAsync("clutter/newyear23skinshowpage_" .. arg_8_0.showList[arg_8_0.index], "", function(arg_11_0)
+		LoadSpriteAsync("clutter/newyear23skinshowpage_" .. arg_8_0.showList[arg_8_0.index], "", function(arg_11_0)
 			if arg_8_0._state == var_0_0.STATES.DESTROY then
 				return
 			end

@@ -47,20 +47,19 @@ end
 function var_0_0.LoadLine(arg_8_0, arg_8_1)
 	local var_8_0 = arg_8_0.activity:GetResorceName(arg_8_0.id)
 
-	ResourceMgr.Inst:getAssetAsync("ui/" .. var_8_0 .. "_puzzle_line", "", UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_9_0)
-		local var_9_0 = Object.Instantiate(arg_9_0, arg_8_0.lineTr)
-
-		eachChild(var_9_0, function(arg_10_0)
+	LoadAnyAsync("ui/" .. var_8_0 .. "_puzzle_line", "", nil, function(arg_9_0)
+		setParent(arg_9_0, arg_8_0.lineTr)
+		eachChild(arg_9_0, function(arg_10_0)
 			arg_8_0.slots[arg_10_0.gameObject.name] = {
 				flag = false,
 				tr = arg_10_0
 			}
 		end)
 
-		arg_8_0.puzzleLine = var_9_0
+		arg_8_0.puzzleLine = arg_9_0
 
 		arg_8_1()
-	end), true, true)
+	end)
 end
 
 function Screen2Local(arg_11_0, arg_11_1)
@@ -135,15 +134,14 @@ end
 function var_0_0.LoadPuzzle(arg_19_0, arg_19_1)
 	local var_19_0 = arg_19_0.activity:GetResorceName(arg_19_0.id)
 
-	ResourceMgr.Inst:getAssetAsync("ui/" .. var_19_0 .. "_puzzle", "", UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_20_0)
-		local var_20_0 = Object.Instantiate(arg_20_0, arg_19_0.frameTr)
+	LoadAnyAsync("ui/" .. var_19_0 .. "_puzzle", "", nil, function(arg_20_0)
+		setParent(arg_20_0, arg_19_0.frameTr)
+		arg_19_0:HandlePuzzlePart(arg_20_0.transform)
 
-		arg_19_0:HandlePuzzlePart(var_20_0.transform)
-
-		arg_19_0.puzzle = var_20_0
+		arg_19_0.puzzle = arg_20_0
 
 		arg_19_1()
-	end), true, true)
+	end)
 end
 
 function var_0_0.RegisterEvent(arg_21_0)

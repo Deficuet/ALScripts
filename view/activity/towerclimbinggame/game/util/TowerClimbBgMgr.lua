@@ -154,184 +154,177 @@ function var_0_0.Ctor(arg_1_0, arg_1_1)
 	arg_1_0.tr = arg_1_1
 end
 
-function var_0_0.Init(arg_2_0, arg_2_1, arg_2_2)
-	var_0_0.bgMaps = var_0_1[arg_2_1]
+function var_0_0.GetLoader(arg_2_0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
 
-	assert(var_0_0.bgMaps, arg_2_1)
+function var_0_0.Init(arg_3_0, arg_3_1, arg_3_2)
+	var_0_0.bgMaps = var_0_1[arg_3_1]
 
-	arg_2_0.list = {
-		arg_2_0.tr:Find("Image1"),
-		arg_2_0.tr:Find("Image2"),
-		arg_2_0.tr:Find("Image3")
+	assert(var_0_0.bgMaps, arg_3_1)
+
+	arg_3_0.list = {
+		arg_3_0.tr:Find("Image1"),
+		arg_3_0.tr:Find("Image2"),
+		arg_3_0.tr:Find("Image3")
 	}
-	arg_2_0.names = {}
+	arg_3_0.names = {}
 
-	local var_2_0 = {}
+	local var_3_0 = {}
 
-	for iter_2_0 = 1, 2 do
-		setActive(arg_2_0.list[iter_2_0], false)
-		table.insert(var_2_0, function(arg_3_0)
-			local var_3_0 = arg_2_0:GetBg(iter_2_0)
+	for iter_3_0 = 1, 2 do
+		setActive(arg_3_0.list[iter_3_0], false)
+		table.insert(var_3_0, function(arg_4_0)
+			local var_4_0 = arg_3_0:GetBg(iter_3_0)
 
-			arg_2_0:LoadImage(var_3_0, function(arg_4_0)
-				setActive(arg_2_0.list[iter_2_0], true)
+			arg_3_0:LoadImage(var_4_0, function(arg_5_0)
+				setActive(arg_3_0.list[iter_3_0], true)
 
-				arg_2_0.list[iter_2_0]:GetComponent(typeof(Image)).sprite = arg_4_0
+				arg_3_0.list[iter_3_0]:GetComponent(typeof(Image)).sprite = arg_5_0
 
-				arg_2_0.list[iter_2_0]:GetComponent(typeof(Image)):SetNativeSize()
-				arg_3_0()
+				arg_3_0.list[iter_3_0]:GetComponent(typeof(Image)):SetNativeSize()
+				arg_4_0()
 			end)
 
-			arg_2_0.names[arg_2_0.list[iter_2_0]] = var_3_0
+			arg_3_0.names[arg_3_0.list[iter_3_0]] = var_4_0
 
-			arg_2_0:LoadEffect(var_3_0, arg_2_0.list[iter_2_0])
+			arg_3_0:LoadEffect(var_4_0, arg_3_0.list[iter_3_0])
 		end)
 	end
 
-	seriesAsync(var_2_0, function()
-		local var_5_0 = 0
+	seriesAsync(var_3_0, function()
+		local var_6_0 = 0
 
-		for iter_5_0, iter_5_1 in ipairs(arg_2_0.list) do
-			local var_5_1 = arg_2_0.list[iter_5_0 - 1]
+		for iter_6_0, iter_6_1 in ipairs(arg_3_0.list) do
+			local var_6_1 = arg_3_0.list[iter_6_0 - 1]
 
-			if var_5_1 then
-				var_5_0 = var_5_0 + var_5_1.rect.height
+			if var_6_1 then
+				var_6_0 = var_6_0 + var_6_1.rect.height
 			end
 
-			setAnchoredPosition(iter_5_1, {
+			setAnchoredPosition(iter_6_1, {
 				x = 0,
 				z = 0,
-				y = var_5_0
+				y = var_6_0
 			})
 		end
 
-		arg_2_2()
+		arg_3_2()
 	end)
 end
 
-function var_0_0.DoMove(arg_6_0, arg_6_1, arg_6_2)
-	local var_6_0 = {}
-	local var_6_1
+function var_0_0.DoMove(arg_7_0, arg_7_1, arg_7_2)
+	local var_7_0 = {}
+	local var_7_1
 
-	for iter_6_0, iter_6_1 in ipairs(arg_6_0.list) do
-		if iter_6_1 then
-			var_6_1 = var_6_1 or iter_6_0
+	for iter_7_0, iter_7_1 in ipairs(arg_7_0.list) do
+		if iter_7_1 then
+			var_7_1 = var_7_1 or iter_7_0
 
-			table.insert(var_6_0, function(arg_7_0)
-				local var_7_0 = getAnchoredPosition(iter_6_1)
+			table.insert(var_7_0, function(arg_8_0)
+				local var_8_0 = getAnchoredPosition(iter_7_1)
 
-				LeanTween.value(iter_6_1.gameObject, iter_6_1.anchoredPosition.y, var_7_0.y - arg_6_1 * 0.8, 0.2):setOnUpdate(System.Action_float(function(arg_8_0)
-					setAnchoredPosition(iter_6_1, {
-						y = arg_8_0
+				LeanTween.value(iter_7_1.gameObject, iter_7_1.anchoredPosition.y, var_8_0.y - arg_7_1 * 0.8, 0.2):setOnUpdate(System.Action_float(function(arg_9_0)
+					setAnchoredPosition(iter_7_1, {
+						y = arg_9_0
 					})
-				end)):setEase(LeanTweenType.easeOutQuad):setOnComplete(System.Action(arg_7_0))
+				end)):setEase(LeanTweenType.easeOutQuad):setOnComplete(System.Action(arg_8_0))
 			end)
 		end
 	end
 
-	parallelAsync(var_6_0, function()
-		arg_6_0:DoCheck(var_6_1)
-		arg_6_2()
+	parallelAsync(var_7_0, function()
+		arg_7_0:DoCheck(var_7_1)
+		arg_7_2()
 	end)
 end
 
-function var_0_0.DoCheck(arg_10_0, arg_10_1)
-	local var_10_0 = arg_10_0.list[arg_10_1]
-	local var_10_1 = arg_10_0.list[arg_10_1 + 2]
-	local var_10_2 = getAnchoredPosition(var_10_0)
+function var_0_0.DoCheck(arg_11_0, arg_11_1)
+	local var_11_0 = arg_11_0.list[arg_11_1]
+	local var_11_1 = arg_11_0.list[arg_11_1 + 2]
+	local var_11_2 = getAnchoredPosition(var_11_0)
 
-	if var_10_2.y + var_10_0.rect.height + arg_10_0.list[arg_10_1 + 1].rect.height - arg_10_0.tr.rect.height >= 50 then
-		local var_10_3 = var_10_1:GetComponent(typeof(Image))
-		local var_10_4 = arg_10_0:GetBg(arg_10_1 + 2)
+	if var_11_2.y + var_11_0.rect.height + arg_11_0.list[arg_11_1 + 1].rect.height - arg_11_0.tr.rect.height >= 50 then
+		local var_11_3 = var_11_1:GetComponent(typeof(Image))
+		local var_11_4 = arg_11_0:GetBg(arg_11_1 + 2)
 
-		if arg_10_0.names[var_10_1] ~= var_10_4 then
-			arg_10_0:LoadImage(var_10_4, function(arg_11_0)
-				setActive(var_10_1, true)
+		if arg_11_0.names[var_11_1] ~= var_11_4 then
+			arg_11_0:LoadImage(var_11_4, function(arg_12_0)
+				setActive(var_11_1, true)
 
-				var_10_3.sprite = arg_11_0
+				var_11_3.sprite = arg_12_0
 
-				var_10_3:SetNativeSize()
+				var_11_3:SetNativeSize()
 			end)
-			arg_10_0:LoadEffect(var_10_4, var_10_1)
+			arg_11_0:LoadEffect(var_11_4, var_11_1)
 
-			arg_10_0.names[var_10_1] = var_10_4
+			arg_11_0.names[var_11_1] = var_11_4
 		end
 	end
 
-	if math.abs(var_10_2.y) >= var_10_0.rect.height then
-		var_10_0:GetComponent(typeof(Image)).sprite = nil
-		arg_10_0.names[var_10_0] = nil
+	if math.abs(var_11_2.y) >= var_11_0.rect.height then
+		var_11_0:GetComponent(typeof(Image)).sprite = nil
+		arg_11_0.names[var_11_0] = nil
 
-		var_10_0:SetAsFirstSibling()
+		var_11_0:SetAsFirstSibling()
 
-		arg_10_0.list[arg_10_1 + 3] = var_10_0
-		arg_10_0.list[arg_10_1] = false
+		arg_11_0.list[arg_11_1 + 3] = var_11_0
+		arg_11_0.list[arg_11_1] = false
 
-		local var_10_5 = getAnchoredPosition(var_10_1)
+		local var_11_5 = getAnchoredPosition(var_11_1)
 
-		setAnchoredPosition(var_10_0, {
-			y = var_10_5.y + var_10_1.rect.height
+		setAnchoredPosition(var_11_0, {
+			y = var_11_5.y + var_11_1.rect.height
 		})
-		arg_10_0:ReturnEffect(var_10_0)
+		arg_11_0:ReturnEffect(var_11_0)
 	end
 end
 
-function var_0_0.GetBg(arg_12_0, arg_12_1)
-	return var_0_0.bgMaps[arg_12_1] or var_0_0.bgMaps[#var_0_0.bgMaps]
+function var_0_0.GetBg(arg_13_0, arg_13_1)
+	return var_0_0.bgMaps[arg_13_1] or var_0_0.bgMaps[#var_0_0.bgMaps]
 end
 
-function var_0_0.LoadImage(arg_13_0, arg_13_1, arg_13_2)
-	LoadSpriteAtlasAsync("clutter/towerclimbing_bg" .. arg_13_1, nil, function(arg_14_0)
-		arg_13_2(arg_14_0)
+function var_0_0.LoadImage(arg_14_0, arg_14_1, arg_14_2)
+	LoadSpriteAsync("clutter/towerclimbing_bg" .. arg_14_1, nil, function(arg_15_0)
+		arg_14_2(arg_15_0)
 	end)
 end
 
-function var_0_0.LoadEffect(arg_15_0, arg_15_1, arg_15_2)
-	local var_15_0 = var_0_0.effects[tonumber(arg_15_1)]
+function var_0_0.LoadEffect(arg_16_0, arg_16_1, arg_16_2)
+	local var_16_0 = var_0_0.effects[tonumber(arg_16_1)]
 
-	if var_15_0 then
-		for iter_15_0, iter_15_1 in ipairs(var_15_0) do
-			local var_15_1 = iter_15_1[1]
-			local var_15_2 = iter_15_1[2]
+	if var_16_0 then
+		for iter_16_0, iter_16_1 in ipairs(var_16_0) do
+			local var_16_1 = iter_16_1[1]
+			local var_16_2 = iter_16_1[2]
 
-			PoolMgr.GetInstance():GetUI(var_15_1, true, function(arg_16_0)
-				if not arg_15_0.list then
-					PoolMgr.GetInstance():ReturnUI(var_15_1, arg_16_0)
-				else
-					arg_16_0.name = var_15_1
+			arg_16_0:GetLoader():RemoveInst(arg_16_2)
+			arg_16_0:GetLoader():RegisterInst(arg_16_2, arg_16_0:GetLoader():GetPrefab("ui/" .. var_16_1, "", true, function(arg_17_0)
+				arg_17_0.name = var_16_1
 
-					SetParent(arg_16_0, arg_15_2)
+				SetParent(arg_17_0, arg_16_2)
 
-					arg_16_0.transform.anchoredPosition3D = Vector3(var_15_2[1], var_15_2[2], -200)
+				arg_17_0.transform.anchoredPosition3D = Vector3(var_16_2[1], var_16_2[2], -200)
 
-					setActive(arg_16_0, true)
-				end
-			end)
+				setActive(arg_17_0, true)
+			end))
 		end
 	end
 end
 
-function var_0_0.ReturnEffect(arg_17_0, arg_17_1)
-	local var_17_0 = arg_17_1.childCount
-
-	if var_17_0 > 0 then
-		for iter_17_0 = 1, var_17_0 do
-			local var_17_1 = arg_17_1:GetChild(iter_17_0 - 1)
-
-			PoolMgr.GetInstance():ReturnUI(var_17_1.name, var_17_1.gameObject)
-		end
-	end
+function var_0_0.ReturnEffect(arg_18_0, arg_18_1)
+	arg_18_0:GetLoader():RemoveInst(arg_18_1)
 end
 
-function var_0_0.Clear(arg_18_0)
-	eachChild(arg_18_0.tr, function(arg_19_0)
-		arg_19_0:GetComponent(typeof(Image)).sprite = nil
+function var_0_0.Clear(arg_19_0)
+	eachChild(arg_19_0.tr, function(arg_20_0)
+		arg_20_0:GetComponent(typeof(Image)).sprite = nil
 
-		arg_18_0:ReturnEffect(arg_19_0)
+		arg_19_0:ReturnEffect(arg_20_0)
 	end)
 
-	arg_18_0.list = nil
-	arg_18_0.names = nil
+	arg_19_0.list = nil
+	arg_19_0.names = nil
 end
 
 return var_0_0

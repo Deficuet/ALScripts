@@ -69,28 +69,30 @@ var_0_1.COLOR_MAP = {
 	["#92[Ff][Cc]63"] = "#238c40"
 }
 
-function var_0_1.Init(arg_1_0, arg_1_1)
+function var_0_1.GetLoader(arg_1_0)
+	return var_0_0.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
+function var_0_1.Init(arg_2_0, arg_2_1)
 	print("initializing new style msgbox manager...")
 
-	arg_1_0.showList = {}
-	arg_1_0.rtDic = {}
-	arg_1_0.richTextSprites = {}
+	arg_2_0.showList = {}
+	arg_2_0.rtDic = {}
+	arg_2_0.richTextSprites = {}
 
-	local var_1_0 = {}
+	local var_2_0 = {}
 
-	for iter_1_0, iter_1_1 in pairs(var_0_1.RES_LIST) do
-		table.insert(var_1_0, function(arg_2_0)
-			LoadSpriteAtlasAsync(iter_1_1[1], iter_1_1[2], function(arg_3_0)
-				arg_1_0.richTextSprites[iter_1_0] = arg_3_0
+	for iter_2_0, iter_2_1 in pairs(var_0_1.RES_LIST) do
+		table.insert(var_2_0, function(arg_3_0)
+			arg_2_0:GetLoader():GetAsset(iter_2_1[1], iter_2_1[2], typeof(Sprite), true, function(arg_4_0)
+				arg_2_0.richTextSprites[iter_2_0] = arg_4_0
 
-				arg_2_0()
+				arg_3_0()
 			end)
 		end)
 	end
 
-	seriesAsync(var_1_0, function()
-		existCall(arg_1_1)
-	end)
+	parallelAsync(var_2_0, arg_2_1)
 end
 
 function var_0_1.Show(arg_5_0, ...)
@@ -116,7 +118,7 @@ function var_0_1.DoShow(arg_7_0, arg_7_1, arg_7_2)
 	if not arg_7_0.rtDic[arg_7_1] then
 		table.insert(var_7_0, function(arg_8_0)
 			var_0_0.UIMgr.GetInstance():LoadingOn()
-			PoolMgr.GetInstance():GetUI(var_0_1.UI_NAME_DIC[arg_7_1], true, function(arg_9_0)
+			LoadAnyAsync("ui/" .. var_0_1.UI_NAME_DIC[arg_7_1], "", typeof(GameObject), function(arg_9_0)
 				setParent(arg_9_0, var_0_0.UIMgr.GetInstance().OverlayMain, false)
 
 				arg_7_0.rtDic[arg_7_1] = arg_9_0.transform

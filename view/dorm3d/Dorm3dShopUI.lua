@@ -434,7 +434,7 @@ function var_0_0.SetBannnerCard(arg_26_0)
 		setActive(var_26_2:Find("zhuanshu"), var_26_4)
 		setActive(var_26_2:Find("tedian"), var_26_5)
 		setActive(var_26_2:Find("favor"), iter_26_1.type == 2)
-		LoadImageSpriteAsync("dorm3dbanner/" .. iter_26_1.banners[1] .. "_shopCard1", var_26_2:Find("bannerMask/banner"), true)
+		LoadImageSpriteAsync("dorm3dbanner/" .. iter_26_1.banners[1] .. "_shopCard1", "", var_26_2:Find("bannerMask/banner"), true)
 		setText(var_26_2:Find("name"), iter_26_1.name)
 
 		local var_26_20 = var_0_3[iter_26_1.shop_id[1]].time
@@ -591,7 +591,7 @@ function var_0_0.SetGiftCard(arg_29_0)
 	setText(var_29_0:Find("normal/countLimit"), var_29_4)
 	setText(var_29_0:Find("zhuanshu/countLimit"), var_29_4)
 	setText(var_29_0:Find("tedian/countLimit"), var_29_4)
-	LoadImageSpriteAsync("dorm3dbanner/" .. var_29_1.banners[1] .. "_shopCard2", var_29_0:Find("mask/item"), true)
+	LoadImageSpriteAsync("dorm3dbanner/" .. var_29_1.banners[1] .. "_shopCard2", "", var_29_0:Find("mask/item"), true)
 	setScrollText(var_29_0:Find("name/text"), var_29_1.name)
 	setActive(var_29_0:Find("favor"), var_29_1.type == 2)
 	setActive(var_29_0:Find("consume"), not var_29_3)
@@ -1154,7 +1154,7 @@ function var_0_0.SetBubbles(arg_45_0, arg_45_1, arg_45_2)
 			local var_46_0 = arg_46_1 + 1
 			local var_46_1 = arg_45_2[var_46_0]
 
-			LoadImageSpriteAtlasAsync("ui/shoptip_atlas", "icon_" .. var_46_1, arg_46_2:Find("icon/icon"), true)
+			LoadImageSpriteAsync("ui/shoptip_atlas", "icon_" .. var_46_1, arg_46_2:Find("icon/icon"), true)
 			setText(arg_46_2:Find("bubble/Text"), i18n("dorm3d_shop_tag" .. var_46_1))
 			setActive(arg_46_2:Find("bubble"), false)
 			onToggle(arg_45_0, arg_46_2, function(arg_47_0)

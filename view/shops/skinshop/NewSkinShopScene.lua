@@ -416,7 +416,7 @@ function var_0_0.UpdateTitle(arg_43_0, arg_43_1)
 		"title_01"
 	}
 
-	arg_43_0.title.sprite = GetSpriteFromAtlas("ui/SkinShopUI_atlas", var_43_0[arg_43_1])
+	arg_43_0.title.sprite = LoadSprite("ui/SkinShopUI_atlas", var_43_0[arg_43_1])
 
 	arg_43_0.title:SetNativeSize()
 
@@ -426,7 +426,7 @@ function var_0_0.UpdateTitle(arg_43_0, arg_43_1)
 		"title_en_01"
 	}
 
-	arg_43_0.titleEn.sprite = GetSpriteFromAtlas("ui/SkinShopUI_atlas", var_43_1[arg_43_1])
+	arg_43_0.titleEn.sprite = LoadSprite("ui/SkinShopUI_atlas", var_43_1[arg_43_1])
 
 	arg_43_0.titleEn:SetNativeSize()
 end
@@ -445,7 +445,7 @@ local function var_0_8(arg_44_0, arg_44_1)
 		var_44_2, var_44_3 = "text_" .. var_44_0[var_44_1].res, var_44_0[var_44_1].english_name
 	end
 
-	LoadSpriteAtlasAsync("SkinClassified", var_44_2 .. "01", function(arg_45_0)
+	LoadSpriteAsync("SkinClassified", var_44_2 .. "01", function(arg_45_0)
 		if arg_44_0.exited then
 			return
 		end
@@ -456,7 +456,7 @@ local function var_0_8(arg_44_0, arg_44_1)
 
 		var_45_0:SetNativeSize()
 	end)
-	LoadSpriteAtlasAsync("SkinClassified", var_44_2, function(arg_46_0)
+	LoadSpriteAsync("SkinClassified", var_44_2, function(arg_46_0)
 		if arg_44_0.exited then
 			return
 		end
@@ -717,7 +717,6 @@ function var_0_0.OnInitItem(arg_67_0, arg_67_1)
 
 		var_67_0:UpdateSelected(true)
 		arg_67_0:UpdateMainView(var_67_0.commodity)
-		arg_67_0:GCHandle()
 	end, SFX_PANEL)
 
 	arg_67_0.cards[arg_67_1] = var_67_0
@@ -750,129 +749,119 @@ function var_0_0.OnUpdateItem(arg_69_0, arg_69_1, arg_69_2)
 	end
 end
 
-function var_0_0.GCHandle(arg_70_0)
-	var_0_0.GCCNT = (var_0_0.GCCNT or 0) + 1
-
-	if var_0_0.GCCNT == 3 then
-		gcAll()
-
-		var_0_0.GCCNT = 0
-	end
+function var_0_0.UpdateMainView(arg_70_0, arg_70_1)
+	arg_70_0.mainView:Flush(arg_70_1)
 end
 
-function var_0_0.UpdateMainView(arg_71_0, arg_71_1)
-	arg_71_0.mainView:Flush(arg_71_1)
-end
-
-function var_0_0.GetCommodityIndex(arg_72_0, arg_72_1)
-	for iter_72_0, iter_72_1 in ipairs(arg_72_0.displays) do
-		if iter_72_1.id == arg_72_1 then
-			return iter_72_0
+function var_0_0.GetCommodityIndex(arg_71_0, arg_71_1)
+	for iter_71_0, iter_71_1 in ipairs(arg_71_0.displays) do
+		if iter_71_1.id == arg_71_1 then
+			return iter_71_0
 		end
 	end
 end
 
-function var_0_0.OnPrevCommodity(arg_73_0)
+function var_0_0.OnPrevCommodity(arg_72_0)
+	if not arg_72_0.selectedId then
+		return
+	end
+
+	local var_72_0 = arg_72_0:GetCommodityIndex(arg_72_0.selectedId)
+
+	if var_72_0 - 1 > 0 then
+		arg_72_0:TriggerCommodity(var_72_0, -1)
+	end
+end
+
+function var_0_0.OnNextCommodity(arg_73_0)
 	if not arg_73_0.selectedId then
 		return
 	end
 
 	local var_73_0 = arg_73_0:GetCommodityIndex(arg_73_0.selectedId)
 
-	if var_73_0 - 1 > 0 then
-		arg_73_0:TriggerCommodity(var_73_0, -1)
+	if var_73_0 + 1 <= #arg_73_0.displays then
+		arg_73_0:TriggerCommodity(var_73_0, 1)
 	end
 end
 
-function var_0_0.OnNextCommodity(arg_74_0)
-	if not arg_74_0.selectedId then
-		return
-	end
+function var_0_0.CheckCardBound(arg_74_0, arg_74_1, arg_74_2, arg_74_3, arg_74_4)
+	local var_74_0 = getBounds(arg_74_0.scrollrect.gameObject.transform)
 
-	local var_74_0 = arg_74_0:GetCommodityIndex(arg_74_0.selectedId)
+	if arg_74_3 then
+		local var_74_1 = getBounds(arg_74_2._tf)
+		local var_74_2 = getBounds(arg_74_1._tf)
 
-	if var_74_0 + 1 <= #arg_74_0.displays then
-		arg_74_0:TriggerCommodity(var_74_0, 1)
-	end
-end
+		if math.ceil(var_74_2:GetMax().x - var_74_0:GetMax().x) > var_74_1.size.x then
+			local var_74_3 = arg_74_0.scrollrect:HeadIndexToValue(arg_74_4 - 1) - arg_74_0.scrollrect:HeadIndexToValue(arg_74_4)
+			local var_74_4 = arg_74_0.scrollrect.value - var_74_3
 
-function var_0_0.CheckCardBound(arg_75_0, arg_75_1, arg_75_2, arg_75_3, arg_75_4)
-	local var_75_0 = getBounds(arg_75_0.scrollrect.gameObject.transform)
-
-	if arg_75_3 then
-		local var_75_1 = getBounds(arg_75_2._tf)
-		local var_75_2 = getBounds(arg_75_1._tf)
-
-		if math.ceil(var_75_2:GetMax().x - var_75_0:GetMax().x) > var_75_1.size.x then
-			local var_75_3 = arg_75_0.scrollrect:HeadIndexToValue(arg_75_4 - 1) - arg_75_0.scrollrect:HeadIndexToValue(arg_75_4)
-			local var_75_4 = arg_75_0.scrollrect.value - var_75_3
-
-			arg_75_0.scrollrect:SetNormalizedPosition(var_75_4, 0)
+			arg_74_0.scrollrect:SetNormalizedPosition(var_74_4, 0)
 		end
 	else
-		local var_75_5 = getBounds(arg_75_1._tf)
+		local var_74_5 = getBounds(arg_74_1._tf)
 
-		if getBounds(arg_75_1._tf.parent):GetMin().x < var_75_0:GetMin().x and var_75_5:GetMin().x < var_75_0:GetMin().x then
-			local var_75_6 = arg_75_0.scrollrect:HeadIndexToValue(arg_75_4 - 1)
+		if getBounds(arg_74_1._tf.parent):GetMin().x < var_74_0:GetMin().x and var_74_5:GetMin().x < var_74_0:GetMin().x then
+			local var_74_6 = arg_74_0.scrollrect:HeadIndexToValue(arg_74_4 - 1)
 
-			arg_75_0.scrollrect:SetNormalizedPosition(var_75_6, 0)
+			arg_74_0.scrollrect:SetNormalizedPosition(var_74_6, 0)
 		end
 	end
 end
 
-function var_0_0.TriggerCommodity(arg_76_0, arg_76_1, arg_76_2)
-	local var_76_0 = arg_76_0.displays[arg_76_1]
-	local var_76_1 = arg_76_0.displays[arg_76_1 + arg_76_2]
-	local var_76_2
-	local var_76_3
+function var_0_0.TriggerCommodity(arg_75_0, arg_75_1, arg_75_2)
+	local var_75_0 = arg_75_0.displays[arg_75_1]
+	local var_75_1 = arg_75_0.displays[arg_75_1 + arg_75_2]
+	local var_75_2
+	local var_75_3
 
-	for iter_76_0, iter_76_1 in pairs(arg_76_0.cards) do
-		if iter_76_1._tf.gameObject.name ~= "-1" then
-			if iter_76_1.commodity.id == var_76_1.id then
-				var_76_2 = iter_76_1
-			elseif iter_76_1.commodity.id == var_76_0.id then
-				var_76_3 = iter_76_1
+	for iter_75_0, iter_75_1 in pairs(arg_75_0.cards) do
+		if iter_75_1._tf.gameObject.name ~= "-1" then
+			if iter_75_1.commodity.id == var_75_1.id then
+				var_75_2 = iter_75_1
+			elseif iter_75_1.commodity.id == var_75_0.id then
+				var_75_3 = iter_75_1
 			end
 		end
 	end
 
-	if var_76_2 then
-		triggerButton(var_76_2._tf)
+	if var_75_2 then
+		triggerButton(var_75_2._tf)
 	end
 
-	if var_76_2 and var_76_3 then
-		arg_76_0:CheckCardBound(var_76_2, var_76_3, arg_76_2 > 0, arg_76_1 + arg_76_2)
+	if var_75_2 and var_75_3 then
+		arg_75_0:CheckCardBound(var_75_2, var_75_3, arg_75_2 > 0, arg_75_1 + arg_75_2)
 	end
 end
 
-function var_0_0.ClearCards(arg_77_0)
-	if not arg_77_0.cards then
+function var_0_0.ClearCards(arg_76_0)
+	if not arg_76_0.cards then
 		return
 	end
 
-	for iter_77_0, iter_77_1 in pairs(arg_77_0.cards) do
-		iter_77_1:Dispose()
+	for iter_76_0, iter_76_1 in pairs(arg_76_0.cards) do
+		iter_76_1:Dispose()
 	end
 
-	arg_77_0.cards = nil
+	arg_76_0.cards = nil
 end
 
-function var_0_0.willExit(arg_78_0)
-	arg_78_0:ClearCards()
-	ClearLScrollrect(arg_78_0.scrollrect)
+function var_0_0.willExit(arg_77_0)
+	arg_77_0:ClearCards()
+	ClearLScrollrect(arg_77_0.scrollrect)
 
-	if arg_78_0.rollingCircleRect then
-		arg_78_0.rollingCircleRect:Dispose()
+	if arg_77_0.rollingCircleRect then
+		arg_77_0.rollingCircleRect:Dispose()
 
-		arg_78_0.rollingCircleRect = nil
+		arg_77_0.rollingCircleRect = nil
 	end
 
 	Input.multiTouchEnabled = true
 
-	if arg_78_0.mainView then
-		arg_78_0.mainView:Dispose()
+	if arg_77_0.mainView then
+		arg_77_0.mainView:Dispose()
 
-		arg_78_0.mainView = nil
+		arg_77_0.mainView = nil
 	end
 
 	var_0_0.shopTypeIdList = nil

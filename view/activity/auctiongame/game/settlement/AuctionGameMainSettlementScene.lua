@@ -56,10 +56,15 @@ function var_0_0.didEnter(arg_6_0)
 		skin_id = var_6_3.skinId
 	})
 
-	setPaintingPrefabAsync(arg_6_0.uiPaintingTf, var_6_4:getPainting(), "chuanwu", nil, {
-		skinID = var_6_4:getSkinId(),
-		rotateZ = arg_6_0.paintingDefaultAngle.z
-	})
+	arg_6_0._loader:GetPaintingPrefab({
+		arg_6_0.uiPaintingTf,
+		var_6_4:getPainting(),
+		"chuanwu",
+		[6] = {
+			skinID = var_6_4:getSkinId(),
+			rotateZ = arg_6_0.paintingDefaultAngle.z
+		}
+	}, true, nil)
 
 	arg_6_0.shipVO = var_6_4
 
@@ -91,7 +96,7 @@ function var_0_0.didEnter(arg_6_0)
 	LoadSpriteAsync(Drop.New({
 		type = DROP_TYPE_VITEM,
 		id = var_6_6
-	}):getIcon(), function(arg_7_0)
+	}):getIcon(), "", function(arg_7_0)
 		if not IsNil(arg_6_0.uiCurrencyIcon) then
 			arg_6_0.uiCurrencyIcon.sprite = arg_7_0
 		end
@@ -146,7 +151,7 @@ function var_0_0.willExit(arg_11_0)
 		arg_11_0:disconnect(iter_11_1)
 	end
 
-	retPaintingPrefab(arg_11_0.uiPaintingTf, arg_11_0.shipVO:getPainting())
+	arg_11_0._loader:RemoveInst(arg_11_0.uiPaintingTf)
 	arg_11_0.storeView:willExit()
 
 	arg_11_0.storeView = nil

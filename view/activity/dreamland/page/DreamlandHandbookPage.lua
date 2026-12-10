@@ -130,7 +130,7 @@ end
 function var_0_0.InitArea(arg_14_0, arg_14_1, arg_14_2)
 	local var_14_0
 
-	var_14_0.sprite, var_14_0 = GetSpriteFromAtlas("ui/DlHandBookUI_atlas", "area" .. arg_14_1), arg_14_2:GetComponent(typeof(Image))
+	var_14_0.sprite, var_14_0 = LoadSprite("ui/DlHandBookUI_atlas", "area" .. arg_14_1), arg_14_2:GetComponent(typeof(Image))
 
 	var_14_0:SetNativeSize()
 
@@ -247,7 +247,7 @@ function var_0_0.InitExplore(arg_25_0, arg_25_1, arg_25_2)
 	local var_25_0 = arg_25_0.gameData:FindMap(arg_25_2)
 	local var_25_1
 
-	var_25_1.sprite, var_25_1 = GetSpriteFromAtlas("ui/DlHandBookUI_atlas", "ex_print" .. arg_25_2), arg_25_1:Find("num"):GetComponent(typeof(Image))
+	var_25_1.sprite, var_25_1 = LoadSprite("ui/DlHandBookUI_atlas", "ex_print" .. arg_25_2), arg_25_1:Find("num"):GetComponent(typeof(Image))
 
 	var_25_1:SetNativeSize()
 
@@ -327,7 +327,7 @@ function var_0_0.UpdateExploreObj(arg_33_0, arg_33_1, arg_33_2, arg_33_3)
 
 	local var_33_4 = var_33_3:Find("icon"):GetComponent(typeof(Image))
 
-	LoadSpriteAsync("exploreObj/" .. var_33_0.pic, function(arg_34_0)
+	LoadSpriteAsync("exploreObj/" .. var_33_0.pic, "", function(arg_34_0)
 		var_33_4.sprite = arg_34_0
 	end)
 

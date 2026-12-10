@@ -1,6 +1,5 @@
 local var_0_0 = class("BaseSubPanel", import("view.base.BaseSubView"))
 local var_0_1 = import("view.util.FuncBuffer")
-local var_0_2 = import("view.util.AutoLoader")
 
 function var_0_0.Ctor(arg_1_0, arg_1_1)
 	assert(arg_1_1, "NIL Parent View")
@@ -12,7 +11,6 @@ function var_0_0.Ctor(arg_1_0, arg_1_1)
 	var_0_0.super.Ctor(arg_1_0, var_1_0, var_1_1, var_1_2)
 
 	arg_1_0.buffer = var_0_1.New()
-	arg_1_0.loader = var_0_2.New()
 	arg_1_0.viewParent = arg_1_1
 end
 
@@ -36,18 +34,21 @@ function var_0_0.Destroy(arg_3_0)
 		return
 	end
 
-	if not arg_3_0:GetLoaded() then
-		arg_3_0._state = var_0_0.STATES.DESTROY
-
-		return
+	if arg_3_0._state == var_0_0.STATES.LOADING then
+		pg.UIMgr.GetInstance():LoadingOff()
 	end
 
+	local var_3_0 = arg_3_0:GetLoaded()
+
 	arg_3_0._state = var_0_0.STATES.DESTROY
+
+	if not var_3_0 then
+		return
+	end
 
 	pg.DelegateInfo.Dispose(arg_3_0)
 	arg_3_0:Hide()
 	arg_3_0:OnDestroy()
-	arg_3_0.loader:Clear()
 	arg_3_0.buffer:Clear()
 	bindComponent(arg_3_0, arg_3_0._go, true)
 	arg_3_0:disposeEvent()
@@ -55,14 +56,7 @@ function var_0_0.Destroy(arg_3_0)
 
 	arg_3_0._tf = nil
 
-	local var_3_0 = PoolMgr.GetInstance()
-	local var_3_1 = arg_3_0:getUIName()
-
-	if arg_3_0._go ~= nil and var_3_1 then
-		var_3_0:ReturnUI(var_3_1, arg_3_0._go)
-
-		arg_3_0._go = nil
-	end
+	arg_3_0:setAutoLoaderRegister(false)
 end
 
 function var_0_0.Hide(arg_4_0)

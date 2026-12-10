@@ -77,7 +77,7 @@ function var_0_0.UpdateItem(arg_9_0, arg_9_1, arg_9_2)
 	setActive(arg_9_2:Find("unlock"), var_9_2)
 
 	if var_9_2 then
-		LoadImageSpriteAsync("neweducateicon/" .. var_9_1.pic, arg_9_2:Find("unlock/mask/Image"), true)
+		LoadImageSpriteAsync("neweducateicon/" .. var_9_1.pic, "", arg_9_2:Find("unlock/mask/Image"), true)
 		setText(arg_9_2:Find("unlock/name"), var_9_1.title)
 		onButton(arg_9_0, arg_9_2, function()
 			arg_9_0:ShowPerformWindow(var_9_0)
@@ -99,7 +99,7 @@ end
 function var_0_0.UpdatePerform(arg_14_0, arg_14_1)
 	local var_14_0 = arg_14_0.config[arg_14_1]
 
-	LoadImageSpriteAsync("neweducateicon/" .. var_14_0.pic_2, arg_14_0.performTF:Find("bg/mask/Image"), true)
+	LoadImageSpriteAsync("neweducateicon/" .. var_14_0.pic_2, "", arg_14_0.performTF:Find("bg/mask/Image"), true)
 	setText(arg_14_0.performTF:Find("bg/Text"), var_14_0.title)
 end
 

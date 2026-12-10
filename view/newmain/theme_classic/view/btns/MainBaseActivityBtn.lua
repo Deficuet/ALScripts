@@ -114,7 +114,7 @@ function var_0_0.InitImage(arg_13_0, arg_13_1)
 
 	arg_13_0.imgName = var_13_0
 
-	LoadSpriteAtlasAsync(arg_13_0:ResPath() .. "/" .. var_13_0, "", function(arg_14_0)
+	LoadSpriteAsync(arg_13_0:ResPath() .. "/" .. var_13_0, "", function(arg_14_0)
 		if IsNil(arg_13_0.image) then
 			return
 		end
@@ -163,10 +163,14 @@ function var_0_0.InitTipImage(arg_17_0)
 end
 
 function var_0_0.UpdatePosition(arg_18_0, arg_18_1)
-	local var_18_0 = -20
-	local var_18_1 = -150 - (arg_18_1 - 1) * (arg_18_0._tf.sizeDelta.y + var_18_0)
+	local var_18_0 = math.max(arg_18_1 - 5, 0)
 
-	arg_18_0._tf.anchoredPosition = Vector2(arg_18_0._tf.anchoredPosition.x, var_18_1, 0)
+	arg_18_1 = arg_18_1 - var_18_0
+
+	local var_18_1 = -20
+	local var_18_2 = -150 - (arg_18_1 - 1) * (arg_18_0._tf.sizeDelta.y + var_18_1)
+
+	arg_18_0._tf.anchoredPosition = Vector2(-6 - 200 * var_18_0, var_18_2, 0)
 end
 
 function var_0_0.Clear(arg_19_0)

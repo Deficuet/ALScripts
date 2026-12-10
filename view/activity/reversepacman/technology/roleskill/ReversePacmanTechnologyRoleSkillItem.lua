@@ -52,7 +52,7 @@ function var_0_0.RefreshUI(arg_6_0)
 	setText(arg_6_0.uiNameText, var_6_1:getConfig("name") .. string.format("(%s/%s)", var_6_3:getBuyCount(), var_6_0.num_limit))
 	setText(arg_6_0.uiDescText, var_6_1:getConfig("display"))
 
-	local var_6_4 = GetSpriteFromAtlas(var_6_1:getIcon(), "")
+	local var_6_4 = LoadSprite(var_6_1:getIcon(), "")
 
 	setImageSprite(arg_6_0.uiIconImage, var_6_4)
 
@@ -81,7 +81,7 @@ function var_0_0.RefreshUI(arg_6_0)
 		setActive(arg_6_0.uiBuyGo, true)
 	end
 
-	setImageSprite(arg_6_0.uiCurrencyImage, GetSpriteFromAtlas(var_6_5:getIcon(), ""))
+	setImageSprite(arg_6_0.uiCurrencyImage, LoadSprite(var_6_5:getIcon(), ""))
 end
 
 function var_0_0.willExit(arg_7_0)

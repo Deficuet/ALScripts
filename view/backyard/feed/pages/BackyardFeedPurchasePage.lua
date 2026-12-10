@@ -53,7 +53,7 @@ function var_0_0.Show(arg_7_0, arg_7_1)
 
 	arg_7_0.total.text = var_7_3 * var_7_4
 
-	LoadSpriteAtlasAsync("props/" .. id2res(var_7_2), "", function(arg_9_0)
+	LoadSpriteAsync("props/" .. id2res(var_7_2), "", function(arg_9_0)
 		arg_7_0.totalIcon.sprite = arg_9_0
 		tf(arg_7_0.totalIcon.gameObject).sizeDelta = Vector2(50, 50)
 	end)

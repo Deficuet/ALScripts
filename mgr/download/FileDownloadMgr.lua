@@ -9,7 +9,7 @@ local var_0_2 = FileDownloadConst
 
 function var_0_1.Init(arg_1_0, arg_1_1)
 	print("initializing filedownloadmgr manager...")
-	LoadAndInstantiateAsync("ui", "FileDownloadUI", function(arg_2_0)
+	LoadAnyAsync("ui/FileDownloadUI", "", typeof(GameObject), function(arg_2_0)
 		arg_1_0._go = arg_2_0
 
 		arg_1_0._go:SetActive(false)

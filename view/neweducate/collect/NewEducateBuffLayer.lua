@@ -247,10 +247,10 @@ function var_0_0.UpdateItem(arg_28_0, arg_28_1, arg_28_2)
 		[NewEducateBuff.TYPE.TALENT] = function()
 			local var_33_0 = arg_28_0.config[arg_28_1]
 
-			LoadImageSpriteAsync("neweducateicon/" .. var_33_0.item_icon, arg_28_2:Find("unlock/icon"))
+			LoadImageSpriteAsync("neweducateicon/" .. var_33_0.item_icon, "", arg_28_2:Find("unlock/icon"))
 			setText(arg_28_2:Find("lock/Text"), var_33_0.get)
 			setText(arg_28_2:Find("name"), var_33_0.name)
-			LoadImageSpriteAtlasAsync("ui/neweducatebuffui_atlas", "rarity_" .. var_33_0.rare, arg_28_2:Find("unlock"))
+			LoadImageSpriteAsync("ui/neweducatebuffui_atlas", "rarity_" .. var_33_0.rare, arg_28_2:Find("unlock"))
 			onButton(arg_28_0, arg_28_2, function()
 				if not var_28_0 then
 					return
@@ -284,11 +284,11 @@ function var_0_0.ShowDetailBox(arg_35_0, arg_35_1, arg_35_2)
 			local var_39_0 = arg_35_0.config[arg_35_1]
 			local var_39_1 = var_35_0:Find("bg/talent")
 
-			LoadImageSpriteAsync("neweducateicon/" .. var_39_0.item_icon, var_39_1:Find("rarity/icon"))
+			LoadImageSpriteAsync("neweducateicon/" .. var_39_0.item_icon, "", var_39_1:Find("rarity/icon"))
 			setText(var_39_1:Find("name"), var_39_0.name)
 			setText(var_39_1:Find("level"), "LV." .. var_39_0.benefit_level)
 			setText(var_39_1:Find("desc/Text"), var_39_0.desc)
-			LoadImageSpriteAtlasAsync("ui/neweducatebuffui_atlas", "rarity_" .. var_39_0.rare, var_39_1:Find("rarity"))
+			LoadImageSpriteAsync("ui/neweducatebuffui_atlas", "rarity_" .. var_39_0.rare, var_39_1:Find("rarity"))
 		end
 	})
 end

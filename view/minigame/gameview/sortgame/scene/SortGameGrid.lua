@@ -367,7 +367,7 @@ function var_0_0.SetItemIcon(arg_33_0, arg_33_1, arg_33_2, arg_33_3)
 	local var_33_1 = findTF(var_33_0, arg_33_3 .. "/icon")
 
 	setActive(var_33_1, false)
-	GetSpriteFromAtlasAsync(SortGameConst.ui_atlas, "item_" .. arg_33_2, function(arg_34_0)
+	LoadSpriteAsync(SortGameConst.ui_atlas, "item_" .. arg_33_2, function(arg_34_0)
 		if var_33_1 then
 			setImageSprite(var_33_1, arg_34_0, true)
 			setActive(var_33_1, true)

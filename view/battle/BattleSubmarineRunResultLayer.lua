@@ -64,8 +64,8 @@ function var_0_0.init(arg_4_0)
 		var_4_4 = "battlescore/battle_score_" .. var_4_9 .. "/label_" .. var_4_9
 	end
 
-	LoadImageSpriteAsync(var_4_3, var_4_1, false)
-	LoadImageSpriteAsync(var_4_4, var_4_2, false)
+	LoadImageSpriteAsync(var_4_3, "", var_4_1, false)
+	LoadImageSpriteAsync(var_4_4, "", var_4_2, false)
 	SetActive(arg_4_0._levelText, false)
 	SetActive(arg_4_0._tf:Find("main/conditions"), false)
 
@@ -119,7 +119,11 @@ function var_0_0.showPainting(arg_10_0)
 
 	arg_10_0.paintingName = "u556"
 
-	setPaintingPrefabAsync(arg_10_0._painting, arg_10_0.paintingName, "jiesuan", function()
+	arg_10_0._loader:GetPaintingPrefab({
+		arg_10_0._painting,
+		arg_10_0.paintingName,
+		"jiesuan"
+	}, true, function()
 		if findTF(arg_10_0._painting, "fitter").childCount > 0 then
 			ShipExpressionHelper.SetExpression(findTF(arg_10_0._painting, "fitter"):GetChild(0), arg_10_0.paintingName, "win_mvp")
 		end

@@ -53,7 +53,9 @@ function var_0_0.register(arg_1_0)
 	end)
 	arg_1_0:on(10999, function(arg_5_0)
 		if arg_5_0.reason == LOGOUT_NEW_VERSION then
-			getProxy(SettingsProxy).lastRequestVersionTime = nil
+			originalPrint("new version kick flag")
+
+			getProxy(SettingsProxy).newVersionKickFlag = true
 		else
 			arg_1_0:sendNotification(GAME.LOGOUT, {
 				code = arg_5_0.reason
@@ -88,7 +90,7 @@ function var_0_0.register(arg_1_0)
 	arg_1_0:on(11802, function(arg_8_0)
 		local var_8_0 = arg_1_0.data:clone()
 
-		var_8_0:SetCommonFlag(arg_8_0.id, arg_8_0.value == 1)
+		var_8_0:UpdateCommonFlag(arg_8_0.id, arg_8_0.value == 1)
 		arg_1_0:updatePlayer(var_8_0)
 	end)
 end

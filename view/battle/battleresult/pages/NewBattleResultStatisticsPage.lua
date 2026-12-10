@@ -117,7 +117,7 @@ function var_0_0.InitMainView(arg_10_0, arg_10_1)
 end
 
 function var_0_0.PlayEnterAnimation(arg_14_0, arg_14_1)
-	if not getProxy(SettingsProxy):IsDisplayResultPainting() then
+	if not SettingsConst.GetConfigSettingsActivate(SettingsConst.DisplayBattleResultPainting) then
 		if arg_14_0.resultPaintingData == nil then
 			arg_14_1()
 
@@ -180,11 +180,10 @@ function var_0_0.LoadBG(arg_15_0, arg_15_1)
 				return
 			end
 
-			local var_16_0 = Object.Instantiate(arg_16_0, arg_15_0._tf)
+			setParent(arg_16_0, arg_15_0._tf)
+			arg_16_0.transform:SetSiblingIndex(2)
 
-			var_16_0.transform:SetSiblingIndex(2)
-
-			arg_15_0.effectTr = var_16_0.transform
+			arg_15_0.effectTr = arg_16_0.transform
 
 			if arg_15_1 then
 				arg_15_1()
@@ -263,9 +262,8 @@ function var_0_0.UpdateMetaBtn(arg_28_0)
 				return
 			end
 
-			local var_29_0 = Object.Instantiate(arg_29_0, arg_28_0._tf)
-
-			var_0_5(arg_28_0, var_29_0.transform)
+			setParent(arg_29_0, arg_28_0._tf)
+			var_0_5(arg_28_0, arg_29_0.transform)
 		end)
 	end
 end
@@ -367,7 +365,9 @@ local function var_0_7(arg_39_0, arg_39_1)
 				return
 			end
 
-			Object.Instantiate(arg_40_0, arg_39_1).name = "MVP"
+			setParent(arg_40_0, arg_39_1)
+
+			arg_40_0.name = "MVP"
 		end)
 	end
 
@@ -379,11 +379,11 @@ local function var_0_7(arg_39_0, arg_39_1)
 				return
 			end
 
-			local var_41_0 = Object.Instantiate(arg_41_0, arg_39_1)
+			setParent(arg_41_0, arg_39_1)
 
-			var_41_0.name = "MVPBG"
+			arg_41_0.name = "MVPBG"
 
-			var_41_0.transform:SetAsFirstSibling()
+			arg_41_0.transform:SetAsFirstSibling()
 		end)
 	end
 end
@@ -397,7 +397,9 @@ local function var_0_8(arg_42_0, arg_42_1)
 				return
 			end
 
-			Object.Instantiate(arg_43_0, arg_42_1).name = "LevelUp"
+			setParent(arg_43_0, arg_42_1)
+
+			arg_43_0.name = "LevelUp"
 		end)
 	end
 end
@@ -406,13 +408,15 @@ local function var_0_9(arg_44_0, arg_44_1)
 	local var_44_0 = arg_44_1:Find("Intmacy")
 
 	if IsNil(var_44_0) then
-		ResourceMgr.Inst:getAssetAsync("ui/zhandoujiesuan_xingxing", "", UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_45_0)
+		LoadAnyAsync("ui/zhandoujiesuan_xingxing", "", nil, function(arg_45_0)
 			if arg_44_0.exited or IsNil(arg_45_0) then
 				return
 			end
 
-			Object.Instantiate(arg_45_0, arg_44_1).name = "Intmacy"
-		end), true, true)
+			setParent(arg_45_0, arg_44_1)
+
+			arg_45_0.name = "Intmacy"
+		end)
 	end
 end
 
@@ -422,7 +426,7 @@ local function var_0_10(arg_46_0, arg_46_1, arg_46_2, arg_46_3, arg_46_4, arg_46
 	var_46_0.sprite = LoadSprite("herohrzicon/" .. arg_46_2:getPainting())
 	var_46_0.gameObject.transform.sizeDelta = Vector2(432, 96)
 
-	setImageSprite(arg_46_1:Find("type"), GetSpriteFromAtlas("shiptype", shipType2print(arg_46_2:getShipType())), true)
+	setImageSprite(arg_46_1:Find("type"), LoadSprite("shiptype", shipType2print(arg_46_2:getShipType())), true)
 
 	local var_46_1 = arg_46_2:getStar()
 	local var_46_2 = arg_46_2:getMaxStar()
@@ -495,340 +499,334 @@ function var_0_0.LoadShipTpls(arg_52_0, arg_52_1, arg_52_2, arg_52_3)
 	local var_52_0 = {}
 
 	if #arg_52_1 < #arg_52_2 then
-		table.insert(var_52_0, function(arg_53_0)
-			LoadAnyAsync("BattleResultItems/Ship", "", nil, function(arg_54_0)
-				if arg_52_0.exited then
+		for iter_52_0 = #arg_52_1 + 1, #arg_52_2 do
+			table.insert(var_52_0, function(arg_53_0)
+				LoadAnyAsync("BattleResultItems/Ship", "", nil, function(arg_54_0)
+					setParent(arg_54_0, arg_52_0.shipContainer)
+
+					local var_54_0 = arg_54_0.transform
+
+					var_54_0:GetComponent(typeof(CanvasGroup)).alpha = 0
+
+					table.insert(arg_52_1, var_54_0)
 					arg_53_0()
-
-					return
-				end
-
-				arg_53_0(arg_54_0)
+				end)
 			end)
-		end)
-		table.insert(var_52_0, function(arg_55_0, arg_55_1)
-			if not arg_55_1 then
-				arg_55_0()
-
-				return
-			end
-
-			for iter_55_0 = #arg_52_1 + 1, #arg_52_2 do
-				local var_55_0 = Object.Instantiate(arg_55_1, arg_52_0.shipContainer).transform
-
-				var_55_0:GetComponent(typeof(CanvasGroup)).alpha = 0
-
-				table.insert(arg_52_1, var_55_0)
-			end
-
-			arg_55_0()
-		end)
+		end
 	end
 
-	seriesAsync(var_52_0, arg_52_3)
+	parallelAsync(var_52_0, arg_52_3)
 end
 
-function var_0_0.StartShipsEnterAnimation(arg_56_0, arg_56_1, arg_56_2, arg_56_3)
-	if arg_56_2 <= 0 then
-		for iter_56_0, iter_56_1 in ipairs(arg_56_1) do
-			iter_56_1.anchoredPosition = arg_56_0:GetShipSlotShrinkPosition(iter_56_0)
+function var_0_0.StartShipsEnterAnimation(arg_55_0, arg_55_1, arg_55_2, arg_55_3)
+	if arg_55_2 <= 0 then
+		for iter_55_0, iter_55_1 in ipairs(arg_55_1) do
+			iter_55_1.anchoredPosition = arg_55_0:GetShipSlotShrinkPosition(iter_55_0)
 		end
 
 		return
 	end
 
-	local var_56_0 = {}
+	local var_55_0 = {}
 
-	for iter_56_2, iter_56_3 in ipairs(arg_56_1) do
-		local var_56_1 = iter_56_3:GetComponent(typeof(CanvasGroup))
+	for iter_55_2, iter_55_3 in ipairs(arg_55_1) do
+		local var_55_1 = iter_55_3:GetComponent(typeof(CanvasGroup))
 
-		var_56_1.alpha = 0
+		var_55_1.alpha = 0
 
-		local var_56_2 = arg_56_0:GetShipSlotExpandPosition(iter_56_2)
-		local var_56_3 = arg_56_0:GetShipSlotShrinkPosition(iter_56_2)
+		local var_55_2 = arg_55_0:GetShipSlotExpandPosition(iter_55_2)
+		local var_55_3 = arg_55_0:GetShipSlotShrinkPosition(iter_55_2)
 
-		table.insert(var_56_0, function(arg_57_0)
-			if arg_56_0.exited then
+		table.insert(var_55_0, function(arg_56_0)
+			if arg_55_0.exited then
 				return
 			end
 
-			var_56_1.alpha = 1
+			var_55_1.alpha = 1
 
-			LeanTween.value(iter_56_3.gameObject, var_56_2.x, var_56_3.x, arg_56_2 - (iter_56_2 - 1) * 0.1):setOnUpdate(System.Action_float(function(arg_58_0)
-				iter_56_3.anchoredPosition = Vector3(arg_58_0, iter_56_3.anchoredPosition.y, 0)
+			LeanTween.value(iter_55_3.gameObject, var_55_2.x, var_55_3.x, arg_55_2 - (iter_55_2 - 1) * 0.1):setOnUpdate(System.Action_float(function(arg_57_0)
+				iter_55_3.anchoredPosition = Vector3(arg_57_0, iter_55_3.anchoredPosition.y, 0)
 			end))
-			onDelayTick(arg_57_0, 0.1)
+			onDelayTick(arg_56_0, 0.1)
 		end)
 	end
 
-	seriesAsync(var_56_0, arg_56_3)
+	seriesAsync(var_55_0, arg_55_3)
 end
 
-function var_0_0.UpdateSwitchBtn(arg_59_0)
-	local var_59_0 = NewBattleResultUtil.HasSubShip(arg_59_0.contextData.oldMainShips)
-	local var_59_1 = NewBattleResultUtil.HasSurfaceShip(arg_59_0.contextData.oldMainShips)
+function var_0_0.UpdateSwitchBtn(arg_58_0)
+	local var_58_0 = NewBattleResultUtil.HasSubShip(arg_58_0.contextData.oldMainShips)
+	local var_58_1 = NewBattleResultUtil.HasSurfaceShip(arg_58_0.contextData.oldMainShips)
 
-	setActive(arg_59_0.mainFleetBtn, arg_59_0.teamType == var_0_2 and var_59_1 and var_59_0)
-	setActive(arg_59_0.subFleetBtn, arg_59_0.teamType == var_0_1 and var_59_1 and var_59_0)
+	setActive(arg_58_0.mainFleetBtn, arg_58_0.teamType == var_0_2 and var_58_1 and var_58_0)
+	setActive(arg_58_0.subFleetBtn, arg_58_0.teamType == var_0_1 and var_58_1 and var_58_0)
 
-	if not var_59_1 then
-		arg_59_0.teamType = var_0_2
+	if not var_58_1 then
+		arg_58_0.teamType = var_0_2
 	end
 end
 
-function var_0_0.UpdateMvpPainting(arg_60_0, arg_60_1)
-	local var_60_0 = arg_60_0.contextData.oldMainShips
-	local var_60_1, var_60_2, var_60_3, var_60_4 = NewBattleResultUtil.SeparateMvpShip(var_60_0, arg_60_0.contextData.statistics.mvpShipID, arg_60_0.contextData.statistics._flagShipID)
+function var_0_0.UpdateMvpPainting(arg_59_0, arg_59_1)
+	local var_59_0 = arg_59_0.contextData.oldMainShips
+	local var_59_1, var_59_2, var_59_3, var_59_4 = NewBattleResultUtil.SeparateMvpShip(var_59_0, arg_59_0.contextData.statistics.mvpShipID, arg_59_0.contextData.statistics._flagShipID)
 
-	var_60_4 = var_60_4 or var_60_0[#var_60_0 - 1]
+	var_59_4 = var_59_4 or var_59_0[#var_59_0 - 1]
 
-	local var_60_5 = arg_60_0.resultPaintingTr
-	local var_60_6 = var_60_4:getPainting()
+	local var_59_5 = arg_59_0.resultPaintingTr
+	local var_59_6 = var_59_4:getPainting()
 
-	setPaintingPrefabAsync(var_60_5, var_60_6, "jiesuan", function()
-		ShipExpressionHelper.SetExpression(findTF(var_60_5, "fitter"):GetChild(0), var_60_6, ShipWordHelper.WORD_TYPE_MVP, var_60_4:getCVIntimacy())
-		arg_60_0:RecordPainting(arg_60_1)
+	arg_59_0._loader:GetPaintingPrefab({
+		var_59_5,
+		var_59_6,
+		"jiesuan"
+	}, true, function()
+		ShipExpressionHelper.SetExpression(findTF(var_59_5, "fitter"):GetChild(0), var_59_6, ShipWordHelper.WORD_TYPE_MVP, var_59_4:getCVIntimacy())
+		arg_59_0:RecordPainting(arg_59_1)
 	end)
-	arg_60_0:DisplayShipDialogue(var_60_4)
+	arg_59_0:DisplayShipDialogue(var_59_4)
 end
 
-function var_0_0.RecordPainting(arg_62_0, arg_62_1)
+function var_0_0.RecordPainting(arg_61_0, arg_61_1)
 	onNextTick(function()
-		local var_63_0 = arg_62_0.resultPaintingTr:Find("fitter"):GetChild(0)
+		local var_62_0 = arg_61_0.resultPaintingTr:Find("fitter"):GetChild(0)
 
-		if not IsNil(var_63_0) then
-			arg_62_0.resultPaintingData = {
-				position = Vector2(var_63_0.position.x, var_63_0.position.y),
-				pivot = rtf(var_63_0).pivot,
-				scale = Vector2(var_63_0.localScale.x, var_63_0.localScale.y)
+		if not IsNil(var_62_0) then
+			arg_61_0.resultPaintingData = {
+				position = Vector2(var_62_0.position.x, var_62_0.position.y),
+				pivot = rtf(var_62_0).pivot,
+				scale = Vector2(var_62_0.localScale.x, var_62_0.localScale.y)
 			}
 
-			SetParent(var_63_0, arg_62_0.paintingTr:Find("painting/fitter"), true)
+			SetParent(var_62_0, arg_61_0.paintingTr:Find("painting/fitter"), true)
 		end
 
-		arg_62_1()
+		arg_61_1()
 	end)
 end
 
-function var_0_0.UpdateFailedPainting(arg_64_0, arg_64_1)
-	local var_64_0 = arg_64_0.contextData.oldMainShips
+function var_0_0.UpdateFailedPainting(arg_63_0, arg_63_1)
+	local var_63_0 = arg_63_0.contextData.oldMainShips
 
-	LoadAnyAsync("BattleResultItems/FailedPainting", "", nil, function(arg_65_0)
-		if arg_64_0.exited or IsNil(arg_65_0) then
-			arg_64_1()
+	LoadAnyAsync("BattleResultItems/FailedPainting", "", nil, function(arg_64_0)
+		if arg_63_0.exited or IsNil(arg_64_0) then
+			arg_63_1()
 
 			return
 		end
 
-		Object.Instantiate(arg_65_0, arg_64_0.paintingTr).transform:SetAsFirstSibling()
-		arg_64_1()
+		local var_64_0 = arg_64_0
+
+		setParent(var_64_0.transform, arg_63_0.paintingTr, true)
+		var_64_0.transform:SetAsFirstSibling()
+		arg_63_1()
 	end)
-	arg_64_0:DisplayShipDialogue(var_64_0[math.random(#var_64_0)])
+	arg_63_0:DisplayShipDialogue(var_63_0[math.random(#var_63_0)])
 end
 
-function var_0_0.GetPaintingPosition(arg_66_0)
-	local var_66_0 = arg_66_0.contextData.oldMainShips
+function var_0_0.GetPaintingPosition(arg_65_0)
+	local var_65_0 = arg_65_0.contextData.oldMainShips
 
-	return (NewBattleResultDisplayPaintingsPage.StaticGetFinalExpandPosition(#var_66_0))
+	return (NewBattleResultDisplayPaintingsPage.StaticGetFinalExpandPosition(#var_65_0))
 end
 
-function var_0_0.UpdatePaintingPosition(arg_67_0)
-	local var_67_0 = arg_67_0:GetPaintingPosition()
+function var_0_0.UpdatePaintingPosition(arg_66_0)
+	local var_66_0 = arg_66_0:GetPaintingPosition()
 
-	arg_67_0.paintingTr.localPosition = var_67_0
+	arg_66_0.paintingTr.localPosition = var_66_0
 end
 
-function var_0_0.UpdatePainting(arg_68_0, arg_68_1)
-	arg_68_0:UpdatePaintingPosition()
+function var_0_0.UpdatePainting(arg_67_0, arg_67_1)
+	arg_67_0:UpdatePaintingPosition()
+
+	if arg_67_0.contextData.score > 1 then
+		arg_67_0:UpdateMvpPainting(arg_67_1)
+	else
+		arg_67_0:UpdateFailedPainting(arg_67_1)
+	end
+end
+
+function var_0_0.DisplayShipDialogue(arg_68_0, arg_68_1)
+	local var_68_0
+	local var_68_1
+	local var_68_2
 
 	if arg_68_0.contextData.score > 1 then
-		arg_68_0:UpdateMvpPainting(arg_68_1)
+		local var_68_3, var_68_4
+
+		var_68_3, var_68_4, var_68_1 = ShipWordHelper.GetWordAndCV(arg_68_1.skinId, ShipWordHelper.WORD_TYPE_MVP, nil, nil, arg_68_1:getCVIntimacy())
 	else
-		arg_68_0:UpdateFailedPainting(arg_68_1)
-	end
-end
+		local var_68_5, var_68_6
 
-function var_0_0.DisplayShipDialogue(arg_69_0, arg_69_1)
-	local var_69_0
-	local var_69_1
-	local var_69_2
-
-	if arg_69_0.contextData.score > 1 then
-		local var_69_3, var_69_4
-
-		var_69_3, var_69_4, var_69_1 = ShipWordHelper.GetWordAndCV(arg_69_1.skinId, ShipWordHelper.WORD_TYPE_MVP, nil, nil, arg_69_1:getCVIntimacy())
-	else
-		local var_69_5, var_69_6
-
-		var_69_5, var_69_6, var_69_1 = ShipWordHelper.GetWordAndCV(arg_69_1.skinId, ShipWordHelper.WORD_TYPE_LOSE, nil, nil, arg_69_1:getCVIntimacy())
+		var_68_5, var_68_6, var_68_1 = ShipWordHelper.GetWordAndCV(arg_68_1.skinId, ShipWordHelper.WORD_TYPE_LOSE, nil, nil, arg_68_1:getCVIntimacy())
 	end
 
-	arg_69_0.chatText.text = var_69_1
-	arg_69_0.chatText.alignment = #var_69_1 > CHAT_POP_STR_LEN and TextAnchor.MiddleLeft or TextAnchor.MiddleCenter
+	arg_68_0.chatText.text = var_68_1
+	arg_68_0.chatText.alignment = #var_68_1 > CHAT_POP_STR_LEN and TextAnchor.MiddleLeft or TextAnchor.MiddleCenter
 
-	arg_69_0:PlayMvpShipVoice()
+	arg_68_0:PlayMvpShipVoice()
 end
 
-function var_0_0.PlayMvpShipVoice(arg_70_0)
-	if not arg_70_0.contextData.statistics.mvpShipID or type(arg_70_0.contextData.statistics.mvpShipID) == "number" and arg_70_0.contextData.statistics.mvpShipID <= 0 then
+function var_0_0.PlayMvpShipVoice(arg_69_0)
+	if not arg_69_0.contextData.statistics.mvpShipID or type(arg_69_0.contextData.statistics.mvpShipID) == "number" and arg_69_0.contextData.statistics.mvpShipID <= 0 then
 		return
 	end
 
-	local var_70_0 = _.detect(arg_70_0.contextData.oldMainShips, function(arg_71_0)
-		return arg_71_0.id == arg_70_0.contextData.statistics.mvpShipID
+	local var_69_0 = _.detect(arg_69_0.contextData.oldMainShips, function(arg_70_0)
+		return arg_70_0.id == arg_69_0.contextData.statistics.mvpShipID
 	end)
 
-	assert(var_70_0)
+	assert(var_69_0)
 
-	local var_70_1
-	local var_70_2
-	local var_70_3
+	local var_69_1
+	local var_69_2
+	local var_69_3
 
-	if arg_70_0.contextData.score > 1 then
-		local var_70_4, var_70_5
+	if arg_69_0.contextData.score > 1 then
+		local var_69_4, var_69_5
 
-		var_70_4, var_70_3, var_70_5 = ShipWordHelper.GetWordAndCV(var_70_0.skinId, ShipWordHelper.WORD_TYPE_MVP, nil, nil, var_70_0:getCVIntimacy())
+		var_69_4, var_69_3, var_69_5 = ShipWordHelper.GetWordAndCV(var_69_0.skinId, ShipWordHelper.WORD_TYPE_MVP, nil, nil, var_69_0:getCVIntimacy())
 	else
-		local var_70_6, var_70_7
+		local var_69_6, var_69_7
 
-		var_70_6, var_70_3, var_70_7 = ShipWordHelper.GetWordAndCV(var_70_0.skinId, ShipWordHelper.WORD_TYPE_LOSE)
+		var_69_6, var_69_3, var_69_7 = ShipWordHelper.GetWordAndCV(var_69_0.skinId, ShipWordHelper.WORD_TYPE_LOSE)
 	end
 
-	if var_70_3 then
-		arg_70_0:StopVoice()
-		pg.CriMgr.GetInstance():PlaySoundEffect_V3(var_70_3, function(arg_72_0)
-			arg_70_0._currentVoice = arg_72_0
+	if var_69_3 then
+		arg_69_0:StopVoice()
+		pg.CriMgr.GetInstance():PlaySoundEffect_V3(var_69_3, function(arg_71_0)
+			arg_69_0._currentVoice = arg_71_0
 		end)
 	end
 end
 
-function var_0_0.StopVoice(arg_73_0)
-	if arg_73_0._currentVoice then
-		arg_73_0._currentVoice:PlaybackStop()
+function var_0_0.StopVoice(arg_72_0)
+	if arg_72_0._currentVoice then
+		arg_72_0._currentVoice:PlaybackStop()
 
-		arg_73_0._currentVoice = nil
+		arg_72_0._currentVoice = nil
 	end
 end
 
-function var_0_0.UpdateGrade(arg_74_0)
-	local var_74_0, var_74_1 = NewBattleResultUtil.Score2Grade(arg_74_0.contextData.score, arg_74_0.contextData._scoreMark)
+function var_0_0.UpdateGrade(arg_73_0)
+	local var_73_0, var_73_1 = NewBattleResultUtil.Score2Grade(arg_73_0.contextData.score, arg_73_0.contextData._scoreMark)
 
-	LoadImageSpriteAsync(var_74_0, arg_74_0.gradeIcon, false)
-	LoadImageSpriteAsync(var_74_1, arg_74_0.gradeTxt, false)
+	LoadImageSpriteAsync(var_73_0, "", arg_73_0.gradeIcon, false)
+	LoadImageSpriteAsync(var_73_1, "", arg_73_0.gradeTxt, false)
 end
 
-function var_0_0.UpdateChapterName(arg_75_0)
-	local var_75_0 = NewBattleResultUtil.GetChapterName(arg_75_0.contextData)
+function var_0_0.UpdateChapterName(arg_74_0)
+	local var_74_0 = NewBattleResultUtil.GetChapterName(arg_74_0.contextData)
 
-	arg_75_0.chapterName.text = var_75_0
+	arg_74_0.chapterName.text = var_74_0
 
-	setActive(arg_75_0.opBonus, NewBattleResultUtil.IsOpBonus(arg_75_0.contextData.extraBuffList))
+	setActive(arg_74_0.opBonus, NewBattleResultUtil.IsOpBonus(arg_74_0.contextData.extraBuffList))
 end
 
-function var_0_0.UpdatePlayer(arg_76_0)
-	local var_76_0 = arg_76_0.contextData.oldPlayer
-	local var_76_1 = getProxy(PlayerProxy):getRawData()
+function var_0_0.UpdatePlayer(arg_75_0)
+	local var_75_0 = arg_75_0.contextData.oldPlayer
+	local var_75_1 = getProxy(PlayerProxy):getRawData()
 
-	arg_76_0.playerName.text = var_76_1:GetName()
+	arg_75_0.playerName.text = var_75_1:GetName()
 
-	local function var_76_2()
-		arg_76_0.playerLv.text = "Lv." .. var_76_1.level
+	local function var_75_2()
+		arg_75_0.playerLv.text = "Lv." .. var_75_1.level
 
-		local var_77_0 = NewBattleResultUtil.GetPlayerExpOffset(var_76_0, var_76_1)
+		local var_76_0 = NewBattleResultUtil.GetPlayerExpOffset(var_75_0, var_75_1)
 
-		arg_76_0.playerExp.text = "+" .. var_77_0
-		arg_76_0.playerExpLabel.text = "EXP"
-		arg_76_0.playerExpBar.fillAmount = var_76_1.level == var_76_1:getMaxLevel() and 1 or var_76_1.exp / getConfigFromLevel1(pg.user_level, var_76_1.level).exp_interval
+		arg_75_0.playerExp.text = "+" .. var_76_0
+		arg_75_0.playerExpLabel.text = "EXP"
+		arg_75_0.playerExpBar.fillAmount = var_75_1.level == var_75_1:getMaxLevel() and 1 or var_75_1.exp / getConfigFromLevel1(pg.user_level, var_75_1.level).exp_interval
 	end
 
-	if not arg_76_0.contextData.autoSkipFlag then
-		local var_76_3 = NewBattleResultPlayerAniamtion.New(arg_76_0.playerLv, arg_76_0.playerExp, arg_76_0.playerExpBar, var_76_1, var_76_0)
+	if not arg_75_0.contextData.autoSkipFlag then
+		local var_75_3 = NewBattleResultPlayerAniamtion.New(arg_75_0.playerLv, arg_75_0.playerExp, arg_75_0.playerExpBar, var_75_1, var_75_0)
 
-		var_76_3:SetUp(var_76_2)
+		var_75_3:SetUp(var_75_2)
 
-		arg_76_0.playerAniamtion = var_76_3
+		arg_75_0.playerAniamtion = var_75_3
 	else
-		var_76_2()
+		var_75_2()
 	end
 end
 
-local function var_0_11(arg_78_0, arg_78_1, arg_78_2)
-	GetImageSpriteFromAtlasAsync("commandericon/" .. arg_78_2:getPainting(), "", arg_78_0:Find("icon"))
-	setText(arg_78_0:Find("name_text"), arg_78_2:getName())
-	setText(arg_78_0:Find("lv_text"), "Lv." .. arg_78_2.level)
-	setText(arg_78_0:Find("exp"), "+" .. arg_78_1.exp)
+local function var_0_11(arg_77_0, arg_77_1, arg_77_2)
+	GetImageSpriteFromAtlasAsync("commandericon/" .. arg_77_2:getPainting(), "", arg_77_0:Find("icon"))
+	setText(arg_77_0:Find("name_text"), arg_77_2:getName())
+	setText(arg_77_0:Find("lv_text"), "Lv." .. arg_77_2.level)
+	setText(arg_77_0:Find("exp"), "+" .. arg_77_1.exp)
 
-	local var_78_0 = arg_78_2:isMaxLevel() and 1 or arg_78_1.curExp / arg_78_2:getNextLevelExp()
+	local var_77_0 = arg_77_2:isMaxLevel() and 1 or arg_77_1.curExp / arg_77_2:getNextLevelExp()
 
-	arg_78_0:Find("exp_bar/progress"):GetComponent(typeof(Image)).fillAmount = var_78_0
+	arg_77_0:Find("exp_bar/progress"):GetComponent(typeof(Image)).fillAmount = var_77_0
 end
 
-function var_0_0.UpdateCommanders(arg_79_0, arg_79_1)
-	local var_79_0 = arg_79_0.teamType
-	local var_79_1 = arg_79_0.contextData.commanderExps or {}
-	local var_79_2 = var_79_0 == var_0_1 and var_79_1.surfaceCMD or var_79_1.submarineCMD
+function var_0_0.UpdateCommanders(arg_78_0, arg_78_1)
+	local var_78_0 = arg_78_0.teamType
+	local var_78_1 = arg_78_0.contextData.commanderExps or {}
+	local var_78_2 = var_78_0 == var_0_1 and var_78_1.surfaceCMD or var_78_1.submarineCMD
 
-	var_79_2 = var_79_2 or {}
+	var_78_2 = var_78_2 or {}
 
-	local function var_79_3()
-		for iter_80_0 = 1, #var_79_2 do
-			local var_80_0 = getProxy(CommanderProxy):getCommanderById(var_79_2[iter_80_0].commander_id)
+	local function var_78_3()
+		for iter_79_0 = 1, #var_78_2 do
+			local var_79_0 = getProxy(CommanderProxy):getCommanderById(var_78_2[iter_79_0].commander_id)
 
-			setActive(arg_79_0.commaderTpls[iter_80_0], true)
-			var_0_11(arg_79_0.commaderTpls[iter_80_0], var_79_2[iter_80_0], var_80_0)
+			setActive(arg_78_0.commaderTpls[iter_79_0], true)
+			var_0_11(arg_78_0.commaderTpls[iter_79_0], var_78_2[iter_79_0], var_79_0)
 		end
 
-		for iter_80_1 = #arg_79_0.commaderTpls, #var_79_2 + 1, -1 do
-			setActive(arg_79_0.commaderTpls[iter_80_1], false)
+		for iter_79_1 = #arg_78_0.commaderTpls, #var_78_2 + 1, -1 do
+			setActive(arg_78_0.commaderTpls[iter_79_1], false)
 		end
 	end
 
-	for iter_79_0 = 1, #arg_79_0.emptyTpls do
-		setActive(arg_79_0.emptyTpls[iter_79_0], var_79_2[iter_79_0] == nil)
+	for iter_78_0 = 1, #arg_78_0.emptyTpls do
+		setActive(arg_78_0.emptyTpls[iter_78_0], var_78_2[iter_78_0] == nil)
 	end
 
-	arg_79_0:LoadCommanderTpls(#var_79_2, var_79_3)
-	arg_79_1()
+	arg_78_0:LoadCommanderTpls(#var_78_2, var_78_3)
+	arg_78_1()
 end
 
-function var_0_0.LoadCommanderTpls(arg_81_0, arg_81_1, arg_81_2)
-	local var_81_0 = {}
+function var_0_0.LoadCommanderTpls(arg_80_0, arg_80_1, arg_80_2)
+	local var_80_0 = {}
 
-	if arg_81_1 > #arg_81_0.commaderTpls then
-		table.insert(var_81_0, function(arg_82_0)
-			LoadAnyAsync("BattleResultItems/Commander", "", nil, function(arg_83_0)
-				if arg_81_0.exited then
-					arg_82_0()
+	if arg_80_1 > #arg_80_0.commaderTpls then
+		table.insert(var_80_0, function(arg_81_0)
+			LoadAnyAsync("BattleResultItems/Commander", "", nil, function(arg_82_0)
+				if arg_80_0.exited then
+					arg_81_0()
 
 					return
 				end
 
-				arg_82_0(arg_83_0)
+				arg_81_0(arg_82_0)
 			end)
 		end)
-		table.insert(var_81_0, function(arg_84_0, arg_84_1)
-			if not arg_84_1 then
-				arg_84_0()
+		table.insert(var_80_0, function(arg_83_0, arg_83_1)
+			if not arg_83_1 then
+				arg_83_0()
 
 				return
 			end
 
-			for iter_84_0 = #arg_81_0.commaderTpls + 1, arg_81_1 do
-				table.insert(arg_81_0.commaderTpls, Object.Instantiate(arg_84_1, arg_81_0.commmanderContainer).transform)
+			for iter_83_0 = #arg_80_0.commaderTpls + 1, arg_80_1 do
+				setParent(arg_83_1, arg_80_0.commmanderContainer, true)
+				table.insert(arg_80_0.commaderTpls, arg_83_1.transform)
 			end
 
-			arg_84_0()
+			arg_83_0()
 		end)
 	end
 
-	seriesAsync(var_81_0, arg_81_2)
+	seriesAsync(var_80_0, arg_80_2)
 end
 
-function var_0_0.onBackPressed(arg_85_0)
-	if arg_85_0.metaExpView then
-		arg_85_0.metaExpView:closePanel()
+function var_0_0.onBackPressed(arg_84_0)
+	if arg_84_0.metaExpView then
+		arg_84_0.metaExpView:closePanel()
 
-		arg_85_0.metaExpView = nil
+		arg_84_0.metaExpView = nil
 
 		return true
 	end
@@ -836,59 +834,59 @@ function var_0_0.onBackPressed(arg_85_0)
 	return false
 end
 
-function var_0_0.OnDestroy(arg_86_0)
-	arg_86_0.exited = true
+function var_0_0.OnDestroy(arg_85_0)
+	arg_85_0.exited = true
 
-	if arg_86_0.metaExpView then
-		arg_86_0.metaExpView:Destroy()
+	if arg_85_0.metaExpView then
+		arg_85_0.metaExpView:Destroy()
 
-		arg_86_0.metaExpView = nil
+		arg_85_0.metaExpView = nil
 	end
 
-	if arg_86_0:isShowing() then
-		arg_86_0:Hide()
+	if arg_85_0:isShowing() then
+		arg_85_0:Hide()
 	end
 
-	if arg_86_0.animation then
-		arg_86_0.animation:Dispose()
+	if arg_85_0.animation then
+		arg_85_0.animation:Dispose()
 	end
 
-	arg_86_0.animation = nil
+	arg_85_0.animation = nil
 
-	if LeanTween.isTweening(arg_86_0.topPanel.gameObject) then
-		LeanTween.cancel(arg_86_0.topPanel.gameObject)
+	if LeanTween.isTweening(arg_85_0.topPanel.gameObject) then
+		LeanTween.cancel(arg_85_0.topPanel.gameObject)
 	end
 
-	if LeanTween.isTweening(arg_86_0.bottomPanel.gameObject) then
-		LeanTween.cancel(arg_86_0.bottomPanel.gameObject)
+	if LeanTween.isTweening(arg_85_0.bottomPanel.gameObject) then
+		LeanTween.cancel(arg_85_0.bottomPanel.gameObject)
 	end
 
-	if arg_86_0.surfaceShipTpls then
-		for iter_86_0, iter_86_1 in ipairs(arg_86_0.surfaceShipTpls) do
-			if LeanTween.isTweening(iter_86_1.gameObject) then
-				LeanTween.cancel(iter_86_1.gameObject)
+	if arg_85_0.surfaceShipTpls then
+		for iter_85_0, iter_85_1 in ipairs(arg_85_0.surfaceShipTpls) do
+			if LeanTween.isTweening(iter_85_1.gameObject) then
+				LeanTween.cancel(iter_85_1.gameObject)
 			end
 		end
 	end
 
-	if arg_86_0.subShipTpls then
-		for iter_86_2, iter_86_3 in ipairs(arg_86_0.subShipTpls) do
-			if LeanTween.isTweening(iter_86_3.gameObject) then
-				LeanTween.cancel(iter_86_3.gameObject)
+	if arg_85_0.subShipTpls then
+		for iter_85_2, iter_85_3 in ipairs(arg_85_0.subShipTpls) do
+			if LeanTween.isTweening(iter_85_3.gameObject) then
+				LeanTween.cancel(iter_85_3.gameObject)
 			end
 		end
 	end
 
-	if arg_86_0.numeberAnimations then
-		for iter_86_4, iter_86_5 in ipairs(arg_86_0.numeberAnimations) do
-			iter_86_5:Dispose()
+	if arg_85_0.numeberAnimations then
+		for iter_85_4, iter_85_5 in ipairs(arg_85_0.numeberAnimations) do
+			iter_85_5:Dispose()
 		end
 	end
 
-	if arg_86_0.playerAniamtion then
-		arg_86_0.playerAniamtion:Dispose()
+	if arg_85_0.playerAniamtion then
+		arg_85_0.playerAniamtion:Dispose()
 
-		arg_86_0.playerAniamtion = nil
+		arg_85_0.playerAniamtion = nil
 	end
 end
 

@@ -111,7 +111,7 @@ function var_0_0.UpdateRyzaItem(arg_19_0, arg_19_1, arg_19_2)
 
 	local var_19_0 = ItemRarity.Rarity2Print(arg_19_1:GetRarity())
 
-	setImageSprite(findTF(arg_19_0, "icon_bg"), GetSpriteFromAtlas("weaponframes", "bg" .. var_19_0))
+	setImageSprite(findTF(arg_19_0, "icon_bg"), LoadSprite("weaponframes", "bg" .. var_19_0))
 	setFrame(findTF(arg_19_0, "icon_bg/frame"), var_19_0)
 
 	local var_19_1 = findTF(arg_19_0, "icon_bg/icon")

@@ -1,77 +1,81 @@
 local var_0_0 = class("BasePanel")
 
-function var_0_0.Ctor(arg_1_0, arg_1_1)
-	assert(arg_1_1)
+function var_0_0.GetLoader(arg_1_0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
 
-	arg_1_0._go = arg_1_1
-	arg_1_0._tf = arg_1_1.transform
+function var_0_0.Ctor(arg_2_0, arg_2_1)
+	assert(arg_2_1)
 
-	function arg_1_0.emit()
+	arg_2_0._go = arg_2_1
+	arg_2_0._tf = arg_2_1.transform
+
+	function arg_2_0.emit()
 		assert(false, "can not emit event beforce attach to a parent ui.")
 	end
 
-	bindComponent(arg_1_0, arg_1_0._go)
-	arg_1_0:init()
+	bindComponent(arg_2_0, arg_2_0._go)
+	arg_2_0:init()
 end
 
-function var_0_0.init(arg_3_0)
+function var_0_0.init(arg_4_0)
 	return
 end
 
-function var_0_0.attach(arg_4_0, arg_4_1)
-	assert(arg_4_1)
+function var_0_0.attach(arg_5_0, arg_5_1)
+	assert(arg_5_1)
 
-	arg_4_0.exited = false
-	arg_4_0.parent = arg_4_1
-	arg_4_0.contextData = arg_4_1.contextData
+	arg_5_0.exited = false
+	arg_5_0.parent = arg_5_1
+	arg_5_0.contextData = arg_5_1.contextData
 
-	function arg_4_0.emit(arg_5_0, arg_5_1, ...)
-		if arg_5_0.parent then
-			arg_5_0.parent:emit(arg_5_1, ...)
-		end
-	end
-
-	function arg_4_0.bind(arg_6_0, ...)
+	function arg_5_0.emit(arg_6_0, arg_6_1, ...)
 		if arg_6_0.parent then
-			return arg_6_0.parent:bind(...)
+			arg_6_0.parent:emit(arg_6_1, ...)
 		end
 	end
 
-	function arg_4_0.disconnect(arg_7_0, arg_7_1)
+	function arg_5_0.bind(arg_7_0, ...)
 		if arg_7_0.parent then
-			arg_7_0.parent:disconnect(arg_7_1)
+			return arg_7_0.parent:bind(...)
 		end
 	end
 
-	setActive(arg_4_0._go, true)
-	pg.DelegateInfo.New(arg_4_0)
+	function arg_5_0.disconnect(arg_8_0, arg_8_1)
+		if arg_8_0.parent then
+			arg_8_0.parent:disconnect(arg_8_1)
+		end
+	end
+
+	setActive(arg_5_0._go, true)
+	pg.DelegateInfo.New(arg_5_0)
 end
 
-function var_0_0.detach(arg_8_0)
-	if not arg_8_0.exited then
-		setActive(arg_8_0._go, false)
-		pg.DelegateInfo.Dispose(arg_8_0)
-		arg_8_0:clear()
-		bindComponent(arg_8_0, arg_8_0._go, true)
+function var_0_0.detach(arg_9_0)
+	if not arg_9_0.exited then
+		setActive(arg_9_0._go, false)
+		pg.DelegateInfo.Dispose(arg_9_0)
+		arg_9_0:clear()
+		bindComponent(arg_9_0, arg_9_0._go, true)
 
-		arg_8_0.parent = nil
-		arg_8_0.emit = nil
-		arg_8_0.bind = nil
-		arg_8_0.disconnect = nil
-		arg_8_0.exited = true
+		arg_9_0.parent = nil
+		arg_9_0.emit = nil
+		arg_9_0.bind = nil
+		arg_9_0.disconnect = nil
+		arg_9_0.exited = true
 	end
 end
 
-function var_0_0.getTpl(arg_9_0, arg_9_1, arg_9_2)
-	local var_9_0 = arg_9_2:Find(arg_9_1)
+function var_0_0.getTpl(arg_10_0, arg_10_1, arg_10_2)
+	local var_10_0 = arg_10_2:Find(arg_10_1)
 
-	var_9_0:SetParent(arg_9_0._tf, false)
-	SetActive(var_9_0, false)
+	var_10_0:SetParent(arg_10_0._tf, false)
+	SetActive(var_10_0, false)
 
-	return var_9_0
+	return var_10_0
 end
 
-function var_0_0.clear(arg_10_0)
+function var_0_0.clear(arg_11_0)
 	return
 end
 

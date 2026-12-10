@@ -44,11 +44,10 @@ function var_0_0.share(arg_6_0)
 end
 
 function var_0_0.initShare(arg_7_0)
-	PoolMgr.GetInstance():GetUI("TWCelebrationShare", false, function(arg_8_0)
-		local var_8_0 = GameObject.Find("UICamera"):GetComponent(typeof(Camera)).transform:GetChild(0)
+	local var_7_0 = LoadAny("ui/TWCelebrationShare", "", typeof(GameObject))
+	local var_7_1 = GameObject.Find("UICamera"):GetComponent(typeof(Camera)).transform:GetChild(0)
 
-		SetParent(arg_8_0, var_8_0, false)
-	end)
+	SetParent(var_7_0, var_7_1, false)
 end
 
 return var_0_0

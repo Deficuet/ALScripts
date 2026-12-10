@@ -57,8 +57,6 @@ function var_0_0.downloadLevelInfoViewResList(arg_6_0, arg_6_1, arg_6_2)
 end
 
 function var_0_0.OnInit(arg_8_0)
-	arg_8_0.loader = AutoLoader.New()
-
 	arg_8_0:InitUI()
 end
 
@@ -75,8 +73,6 @@ function var_0_0.OnDestroy(arg_9_0)
 
 		arg_9_0.LTid = nil
 	end
-
-	arg_9_0.loader:Clear()
 end
 
 function var_0_0.Show(arg_10_0)
@@ -208,12 +204,12 @@ function var_0_0.setAfterResDownload(arg_19_0, arg_19_1, arg_19_2, arg_19_3)
 	local var_19_2 = string.split(var_19_1.name, "|")
 	local var_19_3 = arg_19_3:getPlayType() == ChapterConst.TypeDefence
 
-	GetSpriteFromAtlasAsync("ui/levelstageinfoview_atlas", var_19_3 and "title_print_defense" or "title_print", function(arg_20_0)
+	LoadSpriteAsync("ui/levelstageinfoview_atlas", var_19_3 and "title_print_defense" or "title_print", function(arg_20_0)
 		if not IsNil(arg_19_0.titleBGDecoration) then
 			arg_19_0.titleBGDecoration:GetComponent(typeof(Image)).sprite = arg_20_0
 		end
 	end)
-	GetSpriteFromAtlasAsync("ui/levelstageinfoview_atlas", var_19_3 and "titlebar_bg_defense" or "titlebar_bg", function(arg_21_0)
+	LoadSpriteAsync("ui/levelstageinfoview_atlas", var_19_3 and "titlebar_bg_defense" or "titlebar_bg", function(arg_21_0)
 		if not IsNil(arg_19_0.titleBG) then
 			arg_19_0.titleBG:GetComponent(typeof(Image)).sprite = arg_21_0
 		end
@@ -258,7 +254,7 @@ function var_0_0.setAfterResDownload(arg_19_0, arg_19_1, arg_19_2, arg_19_3)
 		if var_19_6 then
 			local var_19_7 = arg_19_3:getRiskLevel()
 
-			setImageSprite(arg_19_0.passState, GetSpriteFromAtlas("passstate", var_19_7), true)
+			setImageSprite(arg_19_0.passState, LoadSprite("passstate", var_19_7), true)
 		end
 
 		setWidgetText(arg_19_0.progress, i18n("levelScene_threat_to_rule_out", ": "))

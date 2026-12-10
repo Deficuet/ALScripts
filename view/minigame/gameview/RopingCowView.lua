@@ -108,7 +108,7 @@ local function var_0_33(arg_1_0, arg_1_1, arg_1_2)
 
 			local var_2_0 = "jiu-work"
 
-			PoolMgr.GetInstance():GetSpineChar(var_2_0, true, function(arg_3_0)
+			arg_2_0.requestGift = arg_2_0._loader:GetSpineChar(var_2_0, true, function(arg_3_0)
 				arg_3_0.transform.localScale = Vector3.one
 				arg_3_0.transform.localPosition = Vector3.zero
 
@@ -124,7 +124,6 @@ local function var_0_33(arg_1_0, arg_1_1, arg_1_2)
 
 				arg_2_0:changeWorkerAction(var_0_19, 0, nil)
 			end)
-
 			arg_2_0.selectedGifts = {}
 			arg_2_0.gifts = {}
 			arg_2_0.delegateGifts = {}
@@ -262,7 +261,11 @@ local function var_0_33(arg_1_0, arg_1_1, arg_1_2)
 				arg_12_0.delegateGifts = {}
 			end
 
-			PoolMgr.GetInstance():ReturnSpineChar(arg_12_0.wokerSpine.name, arg_12_0.wokerSpine.model)
+			if arg_12_0.requestGift then
+				arg_12_0._loader:CancelRequest(arg_12_0.requestGift)
+
+				arg_12_0.requestGift = nil
+			end
 		end
 	}
 
@@ -292,7 +295,7 @@ local function var_0_34(arg_13_0, arg_13_1, arg_13_2, arg_13_3)
 				skin_id = arg_15_2
 			}):getPrefab()
 
-			PoolMgr.GetInstance():GetSpineChar(var_15_0, true, function(arg_16_0)
+			arg_15_0.requestIdol = arg_15_0._loader:GetSpineChar(var_15_0, true, function(arg_16_0)
 				arg_16_0.transform.localScale = Vector3.one
 				arg_16_0.transform.localPosition = Vector3.zero
 
@@ -357,7 +360,7 @@ local function var_0_34(arg_13_0, arg_13_1, arg_13_2, arg_13_3)
 			local var_19_1 = arg_19_0.fans[#arg_19_0.fans]
 			local var_19_2 = "jiu-fan" .. math.random(1, 4)
 
-			PoolMgr.GetInstance():GetSpineChar(var_19_2, true, function(arg_20_0)
+			var_19_1.request = arg_19_0._loader:GetSpineChar(var_19_2, true, function(arg_20_0)
 				arg_20_0.transform.localScale = Vector3.one
 				arg_20_0.transform.localPosition = Vector3.zero
 
@@ -406,9 +409,14 @@ local function var_0_34(arg_13_0, arg_13_1, arg_13_2, arg_13_3)
 			return nil
 		end,
 		clearFans = function(arg_24_0)
-			for iter_24_0 = 1, #arg_24_0.fans do
-				PoolMgr.GetInstance():ReturnSpineChar(arg_24_0.fans[iter_24_0].modelData.modelName, arg_24_0.fans[iter_24_0].modelData.model)
-				Destroy(arg_24_0.fans[iter_24_0].tf)
+			for iter_24_0, iter_24_1 in ipairs(arg_24_0.fans) do
+				if iter_24_1.request then
+					arg_24_0._loader:CancelRequest(iter_24_1.request)
+
+					iter_24_1.request = nil
+				end
+
+				Destroy(iter_24_1.tf)
 			end
 
 			arg_24_0.fans = {}
@@ -548,7 +556,12 @@ local function var_0_34(arg_13_0, arg_13_1, arg_13_2, arg_13_3)
 			end
 
 			arg_32_0:changeFansAction(arg_32_1, var_32_0, 1, function()
-				PoolMgr.GetInstance():ReturnSpineChar(arg_32_1.modelData.modelName, arg_32_1.modelData.model)
+				if arg_32_1.request then
+					arg_32_0._loader:CancelRequest(arg_32_1.request)
+
+					arg_32_1.request = nil
+				end
+
 				arg_32_0._event:emit(var_0_12, arg_32_2)
 				Destroy(arg_32_1.tf)
 				arg_32_3()
@@ -560,8 +573,10 @@ local function var_0_34(arg_13_0, arg_13_1, arg_13_2, arg_13_3)
 			arg_34_0.wantedData = {}
 		end,
 		destroy = function(arg_35_0)
-			if arg_35_0.modelData then
-				PoolMgr.GetInstance():ReturnSpineChar(arg_35_0.modelData.id, arg_35_0.modelData.model)
+			if arg_35_0.requestIdol then
+				arg_35_0._loader:CancelRequest(arg_35_0.requestIdol)
+
+				arg_35_0.requestIdol = nil
 			end
 		end
 	}
@@ -831,12 +846,12 @@ function var_0_0.initUI(arg_53_0)
 
 		local var_53_3 = iter_53_0
 
-		GetSpriteFromAtlasAsync("ui/minigameui/idolmasterui_atlas", "tx_" .. var_53_3, function(arg_65_0)
+		LoadSpriteAsync("ui/minigameui/idolmasterui_atlas", "tx_" .. var_53_3, function(arg_65_0)
 			setImageSprite(findTF(var_53_2, "state_open/icon"), arg_65_0, true)
 			setImageSprite(findTF(var_53_2, "state_clear/icon"), arg_65_0, true)
 			setImageSprite(findTF(var_53_2, "state_current/icon"), arg_65_0, true)
 		end)
-		GetSpriteFromAtlasAsync("ui/minigameui/idolmasterui_atlas", "battleDesc" .. var_53_3, function(arg_66_0)
+		LoadSpriteAsync("ui/minigameui/idolmasterui_atlas", "battleDesc" .. var_53_3, function(arg_66_0)
 			setImageSprite(findTF(var_53_2, "state_open/buttomDesc"), arg_66_0, true)
 			setImageSprite(findTF(var_53_2, "state_clear/buttomDesc"), arg_66_0, true)
 			setImageSprite(findTF(var_53_2, "state_current/buttomDesc"), arg_66_0, true)

@@ -27,7 +27,7 @@ function var_0_0.UpdateItem(arg_3_0, arg_3_1, arg_3_2)
 	local var_3_1 = getProxy(IslandProxy):GetIsland():GetTechnologyAgency():GetTechnology(var_3_0)
 
 	setText(arg_3_2:Find("corner/Text"), var_3_1:getConfig("tech_level"))
-	LoadImageSpriteAsync("island/IslandTechnology/" .. var_3_1:getConfig("tech_icon"), arg_3_2:Find("icon"), true)
+	LoadImageSpriteAsync("island/IslandTechnology/" .. var_3_1:getConfig("tech_icon"), "", arg_3_2:Find("icon"), true)
 	setActive(arg_3_2:Find("line"), arg_3_1 + 1 ~= #arg_3_0.ids)
 
 	local var_3_2 = var_3_1:GetStatus()

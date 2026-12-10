@@ -443,15 +443,15 @@ local function var_0_13(arg_33_0, arg_33_1)
 end
 
 function var_0_0.UpdateRaceState(arg_34_0, arg_34_1, arg_34_2, arg_34_3)
-	arg_34_1:Find("border"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/VoteScheduleUI_atlas", var_0_11(arg_34_2, arg_34_3))
-	arg_34_1:Find("title"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/VoteScheduleUI_atlas", var_0_12(arg_34_2, arg_34_3))
+	arg_34_1:Find("border"):GetComponent(typeof(Image)).sprite = LoadSprite("ui/VoteScheduleUI_atlas", var_0_11(arg_34_2, arg_34_3))
+	arg_34_1:Find("title"):GetComponent(typeof(Image)).sprite = LoadSprite("ui/VoteScheduleUI_atlas", var_0_12(arg_34_2, arg_34_3))
 
 	local var_34_0 = var_0_13(arg_34_2, arg_34_3)
 
 	setActive(arg_34_1:Find("title/content/icon"), var_34_0)
 
 	if var_34_0 then
-		arg_34_1:Find("title/content/icon"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/VoteScheduleUI_atlas", var_34_0)
+		arg_34_1:Find("title/content/icon"):GetComponent(typeof(Image)).sprite = LoadSprite("ui/VoteScheduleUI_atlas", var_34_0)
 	end
 
 	local var_34_1 = arg_34_3 ~= var_0_9 and arg_34_2.type == VoteConst.RACE_TYPE_RESURGENCE and "#074e51" or COLOR_WHITE

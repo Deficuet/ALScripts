@@ -151,11 +151,11 @@ function var_0_0.UpdateMedals(arg_16_0)
 			setActive(var_17_3, var_17_4)
 
 			if var_17_4 then
-				setLoveLetterMedal(var_17_3:Find("medal"), var_17_1, {
+				arg_16_0._loader:GetLoveLetterMedal(var_17_3:Find("medal"), var_17_1, {
 					hideMark = true
 				})
 			else
-				LoadImageSpriteAsync("medal/s_" .. var_17_1:getConfig("icon"), var_17_2, true)
+				arg_16_0._loader:GetImageSprite("medal/s_" .. var_17_1:getConfig("icon"), "", var_17_2, true)
 			end
 
 			local var_17_5 = var_16_2 - (arg_17_1 - 1) * (var_16_3 + arg_17_2.sizeDelta.x)
@@ -169,12 +169,12 @@ function var_0_0.UpdatePower(arg_18_0)
 	local var_18_0 = getProxy(MilitaryExerciseProxy):RawGetSeasonInfo()
 	local var_18_1 = SeasonInfo.getEmblem(var_18_0.score, var_18_0.rank)
 
-	LoadSpriteAsync("emblem/" .. var_18_1, function(arg_19_0)
+	LoadSpriteAsync("emblem/" .. var_18_1, "", function(arg_19_0)
 		arg_18_0.emblemIcon.sprite = arg_19_0
 
 		arg_18_0.emblemIcon:SetNativeSize()
 	end)
-	LoadSpriteAsync("emblem/n_" .. var_18_1, function(arg_20_0)
+	LoadSpriteAsync("emblem/n_" .. var_18_1, "", function(arg_20_0)
 		if arg_18_0.exited then
 			return
 		end
@@ -277,12 +277,6 @@ function var_0_0.OnDestroy(arg_25_0)
 			LeanTween.cancel(iter_25_1.gameObject)
 		end
 	end
-
-	eachChild(arg_25_0.medalTpl.parent, function(arg_26_0, arg_26_1)
-		if arg_26_0:Find("now/medal").childCount > 0 then
-			returnLoveLetterMedal(arg_26_0:Find("now/medal"):GetChild(0))
-		end
-	end)
 
 	arg_25_0.exited = true
 end

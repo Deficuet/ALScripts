@@ -100,7 +100,7 @@ function var_0_0.UpdateTitle(arg_12_0, arg_12_1)
 	arg_12_0.descTxt.text = string.gsub(arg_12_0.config.desc, "$1", arg_12_1:getConfig("name"))
 
 	local var_12_0 = "icon" .. arg_12_0.config.id
-	local var_12_1 = GetSpriteFromAtlas("ui/islandpostmsgboxui_atlas", var_12_0)
+	local var_12_1 = LoadSprite("ui/islandpostmsgboxui_atlas", var_12_0)
 
 	arg_12_0.icon.sprite = var_12_1
 end
@@ -134,7 +134,7 @@ function var_0_0.UpdateMainView(arg_13_0, arg_13_1)
 
 	local var_13_2 = (arg_13_1:getConfig("aera_group") or 1) .. arg_13_0.config.id
 
-	LoadSpriteAsync("island/islandrestevent/" .. var_13_2, function(arg_16_0)
+	LoadSpriteAsync("island/islandrestevent/" .. var_13_2, "", function(arg_16_0)
 		if IsNil(arg_13_0.bigIcon) then
 			return
 		end

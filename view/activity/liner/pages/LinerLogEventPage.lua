@@ -104,7 +104,7 @@ end
 function var_0_0.FlushPage(arg_9_0)
 	arg_9_0.anim:Play()
 	arg_9_0.toggleUIList:align(#arg_9_0.groupIds)
-	setImageSprite(arg_9_0.eventIconTF, GetSpriteFromAtlas("ui/linermainui_atlas", "event_title" .. arg_9_0.groups[arg_9_0.curIdx].id), true)
+	setImageSprite(arg_9_0.eventIconTF, LoadSprite("ui/linermainui_atlas", "event_title" .. arg_9_0.groups[arg_9_0.curIdx].id), true)
 
 	local var_9_0 = false
 	local var_9_1 = arg_9_0.groups[arg_9_0.curIdx]:GetIds()
@@ -127,7 +127,7 @@ function var_0_0.FlushPage(arg_9_0)
 
 		local var_9_7 = var_9_6 and "clue" .. iter_9_1 or "empty" .. iter_9_0
 
-		setImageSprite(var_9_2:Find("icon"), GetSpriteFromAtlas("ui/linermainui_atlas", var_9_7), true)
+		setImageSprite(var_9_2:Find("icon"), LoadSprite("ui/linermainui_atlas", var_9_7), true)
 		setText(var_9_4, var_9_6 and var_9_5:GetLogDesc() or "")
 		setActive(var_9_2:Find("empty"), not var_9_6)
 	end

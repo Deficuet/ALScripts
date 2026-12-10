@@ -29,7 +29,6 @@ function var_0_0.OnInit(arg_2_0)
 	arg_2_0:MemoryFilter()
 
 	arg_2_0.memoryItems = {}
-	arg_2_0.loader = AutoLoader.New()
 
 	setText(arg_2_0.AD:Find("progress/Text"), i18n("memory_filter_option_2"))
 end
@@ -116,7 +115,7 @@ function var_0_0.onUpdateMemoryGroup(arg_11_0, arg_11_1, arg_11_2)
 		end
 
 		setText(var_11_1:Find("BG/lock/Text"), var_11_5)
-		LoadImageSpriteAsync("MemoryIcon/" .. var_11_6, var_11_1:Find("BG/bg/bg/icon"), true)
+		LoadImageSpriteAsync("MemoryIcon/" .. var_11_6, "", var_11_1:Find("BG/bg/bg/icon"), true)
 	end
 end
 

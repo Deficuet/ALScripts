@@ -89,6 +89,10 @@ function var_0_1.ExitManualMode(arg_8_0)
 end
 
 function var_0_1.IsPermissionGranted(arg_9_0)
+	if IsUnityEditor or PLATFORM == PLATFORM_OPENHARMONY then
+		return false
+	end
+
 	return var_0_2.CanWriteSetting()
 end
 

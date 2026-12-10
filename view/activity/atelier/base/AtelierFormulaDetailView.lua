@@ -1,5 +1,4 @@
 local var_0_0 = class("AtelierFormulaDetailView", import("view.base.BasePanel"))
-local var_0_1 = import("Mgr.Pool.PoolPlural")
 
 function var_0_0.Ctor(arg_1_0, arg_1_1, arg_1_2)
 	arg_1_0._go = arg_1_1.gameObject
@@ -57,10 +56,10 @@ function var_0_0.Show(arg_9_0, arg_9_1)
 
 	if not arg_9_0.nodePools then
 		arg_9_0.nodePools = {
-			circle = var_0_1.New(arg_9_0._tf:Find("CircleNode").gameObject, 100),
-			hexagon = var_0_1.New(arg_9_0._tf:Find("HexagonNode").gameObject, 100),
-			anyHexagon = var_0_1.New(arg_9_0._tf:Find("AnyHexagonNode").gameObject, 100),
-			doubleHexagon = var_0_1.New(arg_9_0._tf:Find("DoubleHexagonNode").gameObject, 100)
+			circle = PoolUtil.New(arg_9_0._tf:Find("CircleNode").gameObject, 100),
+			hexagon = PoolUtil.New(arg_9_0._tf:Find("HexagonNode").gameObject, 100),
+			anyHexagon = PoolUtil.New(arg_9_0._tf:Find("AnyHexagonNode").gameObject, 100),
+			doubleHexagon = PoolUtil.New(arg_9_0._tf:Find("DoubleHexagonNode").gameObject, 100)
 		}
 
 		table.Foreach(arg_9_0.nodePools, function(arg_10_0, arg_10_1)
@@ -76,9 +75,9 @@ function var_0_0.Show(arg_9_0, arg_9_1)
 		local var_11_1 = tf(arg_11_0.GO)
 
 		SetComponentEnabled(var_11_1:Find("Item"), typeof(Image), false)
-		arg_9_0._parentClass.loader:ClearRequest(var_11_1:Find("Ring"))
+		arg_9_0._parentClass._loader:RemoveInst(var_11_1:Find("Ring"))
 		arg_9_0:CleanNodeLinks(arg_11_0)
-		arg_9_0._parentClass.loader:ClearRequest(var_11_1)
+		arg_9_0._parentClass._loader:RemoveInst(var_11_1)
 
 		if not var_11_0:Enqueue(go(arg_11_0.GO)) then
 			setParent(go(arg_11_0.GO), arg_9_0.pluralRoot)
@@ -362,7 +361,7 @@ function var_0_0.FillNodeAndPlayAnim(arg_34_0, arg_34_1, arg_34_2, arg_34_3, arg
 				"ui/laisha_ui_wupinzhiru",
 				"ui/laisha_ui_baoshi"
 			}, function(arg_36_0, arg_36_1, arg_36_2)
-				var_34_0[arg_36_0] = arg_34_0._parentClass.loader:GetPrefab(arg_36_1, "", function(arg_37_0)
+				var_34_0[arg_36_0] = arg_34_0._parentClass._loader:GetPrefab(arg_36_1, "", true, function(arg_37_0)
 					setParent(arg_37_0, tf(arg_34_1.GO))
 					setAnchoredPosition(arg_37_0, Vector2.zero)
 
@@ -395,8 +394,8 @@ function var_0_0.FillNodeAndPlayAnim(arg_34_0, arg_34_1, arg_34_2, arg_34_3, arg
 			end, 0.5, nil)
 		end,
 		function(arg_42_0)
-			arg_34_0._parentClass.loader:ClearRequest(var_34_0[1])
-			arg_34_0._parentClass.loader:ClearRequest(var_34_0[2])
+			arg_34_0._parentClass._loader:CancelRequest(var_34_0[1])
+			arg_34_0._parentClass._loader:CancelRequest(var_34_0[2])
 			arg_34_0._parentClass:LoadingOff()
 			arg_34_0:RefreshBtn()
 			existCall(arg_34_3)
@@ -411,7 +410,7 @@ function var_0_0.DisPlayUnlockEffect(arg_43_0, arg_43_1, arg_43_2)
 
 	for iter_43_0, iter_43_1 in ipairs(arg_43_0.nodeLayer[arg_43_1]) do
 		local var_43_1 = arg_43_0.nodeList[iter_43_1]
-		local var_43_2 = arg_43_0._parentClass.loader:GetPrefab("ui/" .. arg_43_0.unlockEffect, "", function(arg_44_0)
+		local var_43_2 = arg_43_0._parentClass._loader:GetPrefab("ui/" .. arg_43_0.unlockEffect, "", true, function(arg_44_0)
 			setParent(arg_44_0, tf(var_43_1.GO))
 			setAnchoredPosition(arg_44_0, Vector2.zero)
 		end)
@@ -423,9 +422,10 @@ function var_0_0.DisPlayUnlockEffect(arg_43_0, arg_43_1, arg_43_2)
 		arg_43_0._parentClass:PlaySoundEffect(arg_43_0._parentClass.soundStr.formulaDetailUnlock)
 	end, 0.7, nil)
 	arg_43_0._parentClass:managedTween(LeanTween.delayedCall, function()
-		_.each(var_43_0, function(arg_47_0)
-			arg_43_0._parentClass.loader:ClearRequest(arg_47_0)
-		end)
+		for iter_46_0, iter_46_1 in ipairs(var_43_0) do
+			arg_43_0._parentClass._loader:CancelRequest(iter_46_1)
+		end
+
 		arg_43_0._parentClass:LoadingOff()
 
 		arg_43_0.unLockLayerIndex = arg_43_1
@@ -434,189 +434,189 @@ function var_0_0.DisPlayUnlockEffect(arg_43_0, arg_43_1, arg_43_2)
 	end, 1.7, nil)
 end
 
-function var_0_0.UpdateFormulaDetail(arg_48_0)
-	_.each(arg_48_0.nodeList, function(arg_49_0)
-		arg_48_0:UpdateNodeView(arg_49_0)
+function var_0_0.UpdateFormulaDetail(arg_47_0)
+	_.each(arg_47_0.nodeList, function(arg_48_0)
+		arg_47_0:UpdateNodeView(arg_48_0)
 	end)
-	arg_48_0:RefreshBtn()
+	arg_47_0:RefreshBtn()
 end
 
-function var_0_0.RefreshBtn(arg_50_0)
-	local var_50_0 = #arg_50_0.nodeList
-	local var_50_1 = #_.select(arg_50_0.nodeList, function(arg_51_0)
-		return arg_51_0.Instance ~= nil
+function var_0_0.RefreshBtn(arg_49_0)
+	local var_49_0 = #arg_49_0.nodeList
+	local var_49_1 = #_.select(arg_49_0.nodeList, function(arg_50_0)
+		return arg_50_0.Instance ~= nil
 	end)
 
-	setText(arg_50_0._tf:Find("Bar/Text"), i18n("ryza_tip_put_materials", var_50_1, var_50_0))
-	setGray(arg_50_0._tf:Find("AutoFill"), not arg_50_0.activity:GetFormulas()[arg_50_0.contextData.formulaId]:IsAvaliable())
-	setActive(arg_50_0._tf:Find("Composite/Disabled"), var_50_1 < var_50_0)
+	setText(arg_49_0._tf:Find("Bar/Text"), i18n("ryza_tip_put_materials", var_49_1, var_49_0))
+	setGray(arg_49_0._tf:Find("AutoFill"), not arg_49_0.activity:GetFormulas()[arg_49_0.contextData.formulaId]:IsAvaliable())
+	setActive(arg_49_0._tf:Find("Composite/Disabled"), var_49_1 < var_49_0)
 end
 
-function var_0_0.UpdateNodeView(arg_52_0, arg_52_1)
-	arg_52_0:RefreshNodeLinks(arg_52_1)
+function var_0_0.UpdateNodeView(arg_51_0, arg_51_1)
+	arg_51_0:RefreshNodeLinks(arg_51_1)
 
-	local var_52_0 = tf(arg_52_1.GO)
-	local var_52_1 = arg_52_1.Data
-	local var_52_2 = var_52_1:GetElementName()
-	local var_52_3 = arg_52_0:IsLockNode(arg_52_1)
+	local var_51_0 = tf(arg_51_1.GO)
+	local var_51_1 = arg_51_1.Data
+	local var_51_2 = var_51_1:GetElementName()
+	local var_51_3 = arg_51_0:IsLockNode(arg_51_1)
 
-	setActive(var_52_0:Find("Lock"), var_52_3)
+	setActive(var_51_0:Find("Lock"), var_51_3)
 
-	if var_52_3 then
-		if var_52_1:GetType() ~= AtelierFormulaCircle.TYPE.ANY then
-			arg_52_0._parentClass.loader:GetSpriteQuiet(arg_52_0.commonBundleName, "element_" .. var_52_2, var_52_0:Find("Lock/Require/Icon"))
+	if var_51_3 then
+		if var_51_1:GetType() ~= AtelierFormulaCircle.TYPE.ANY then
+			arg_51_0._parentClass._loader:GetImageSrpte(arg_51_0.commonBundleName, "element_" .. var_51_2, var_51_0:Find("Lock/Require/Icon"))
 		end
 
-		setText(var_52_0:Find("Lock/Require/Text"), "X" .. var_52_1:GetLevel())
+		setText(var_51_0:Find("Lock/Require/Text"), "X" .. var_51_1:GetLevel())
 	end
 
-	for iter_52_0 = 3, var_52_1:GetLevel() + 1, -1 do
-		local var_52_4 = var_52_0:Find("Slots"):GetChild(iter_52_0 - 1)
+	for iter_51_0 = 3, var_51_1:GetLevel() + 1, -1 do
+		local var_51_4 = var_51_0:Find("Slots"):GetChild(iter_51_0 - 1)
 
-		arg_52_0._parentClass.loader:GetSpriteQuiet(arg_52_0.bundleName, "slot_BLOCKED", var_52_4:Find("Image"))
+		arg_51_0._parentClass._loader:GetImageSrpte(arg_51_0.bundleName, "slot_BLOCKED", var_51_4:Find("Image"))
 	end
 
-	local var_52_5 = arg_52_1.Instance
-	local var_52_6 = var_52_0:Find("Item")
+	local var_51_5 = arg_51_1.Instance
+	local var_51_6 = var_51_0:Find("Item")
 
-	if not var_52_5 then
-		if var_52_1:GetType() == AtelierFormulaCircle.TYPE.ANY then
-			setActive(var_52_0:Find("All"), true)
+	if not var_51_5 then
+		if var_51_1:GetType() == AtelierFormulaCircle.TYPE.ANY then
+			setActive(var_51_0:Find("All"), true)
 		else
-			setActive(var_52_0:Find("Icon"), true)
-			arg_52_0._parentClass.loader:GetSpriteQuiet(arg_52_0.bundleName, "icon_" .. var_52_2, var_52_0:Find("Icon"), true)
+			setActive(var_51_0:Find("Icon"), true)
+			arg_51_0._parentClass._loader:GetImageSrpte(arg_51_0.bundleName, "icon_" .. var_51_2, var_51_0:Find("Icon"), true)
 		end
 
-		setActive(var_52_6, false)
+		setActive(var_51_6, false)
 
-		if var_52_1:GetType() == AtelierFormulaCircle.TYPE.BASE or var_52_1:GetType() == AtelierFormulaCircle.TYPE.SAIREN then
-			local var_52_7 = AtelierMaterial.New({
-				configId = var_52_1:GetLimitItemID()
+		if var_51_1:GetType() == AtelierFormulaCircle.TYPE.BASE or var_51_1:GetType() == AtelierFormulaCircle.TYPE.SAIREN then
+			local var_51_7 = AtelierMaterial.New({
+				configId = var_51_1:GetLimitItemID()
 			})
 
-			setActive(var_52_0:Find("Name"), true)
-			setScrollText(var_52_0:Find("Name/Rect/Text"), var_52_7:GetName())
+			setActive(var_51_0:Find("Name"), true)
+			setScrollText(var_51_0:Find("Name/Rect/Text"), var_51_7:GetName())
 		else
-			setActive(var_52_0:Find("Name"), false)
+			setActive(var_51_0:Find("Name"), false)
 		end
 
-		for iter_52_1 = 1, var_52_1:GetLevel() do
-			local var_52_8 = var_52_0:Find("Slots"):GetChild(iter_52_1 - 1)
+		for iter_51_1 = 1, var_51_1:GetLevel() do
+			local var_51_8 = var_51_0:Find("Slots"):GetChild(iter_51_1 - 1)
 
-			arg_52_0._parentClass.loader:GetSpriteQuiet(arg_52_0.bundleName, "slot_NULL", var_52_8:Find("Image"))
+			arg_51_0._parentClass._loader:GetImageSrpte(arg_51_0.bundleName, "slot_NULL", var_51_8:Find("Image"))
 		end
 	else
-		local var_52_9 = var_52_1:GetRingElement(var_52_5)
-		local var_52_10 = AtelierFormulaCircle.ELEMENT_NAME[var_52_9]
+		local var_51_9 = var_51_1:GetRingElement(var_51_5)
+		local var_51_10 = AtelierFormulaCircle.ELEMENT_NAME[var_51_9]
 
-		if var_52_1:GetType() == AtelierFormulaCircle.TYPE.ANY then
-			setActive(var_52_0:Find("All"), false)
+		if var_51_1:GetType() == AtelierFormulaCircle.TYPE.ANY then
+			setActive(var_51_0:Find("All"), false)
 		else
-			setActive(var_52_0:Find("Icon"), false)
+			setActive(var_51_0:Find("Icon"), false)
 		end
 
-		setActive(var_52_6, true)
+		setActive(var_51_6, true)
 
-		local var_52_11
+		local var_51_11
 
-		if var_52_1:GetType() == AtelierFormulaCircle.TYPE.BASE or var_52_1:GetType() == AtelierFormulaCircle.TYPE.SAIREN then
-			var_52_11 = var_52_5:GetBaseCircleTransform()
+		if var_51_1:GetType() == AtelierFormulaCircle.TYPE.BASE or var_51_1:GetType() == AtelierFormulaCircle.TYPE.SAIREN then
+			var_51_11 = var_51_5:GetBaseCircleTransform()
 		else
-			var_52_11 = var_52_5:GetNormalCircleTransform()
+			var_51_11 = var_51_5:GetNormalCircleTransform()
 		end
 
-		setLocalScale(var_52_6, Vector3.New(unpack(var_52_11, 1, 3)))
-		setAnchoredPosition(var_52_6, Vector2.New(unpack(var_52_11, 4, 5)))
-		arg_52_0._parentClass.loader:GetSpriteQuiet(var_52_5:GetIconPath(), "", var_52_6, true)
-		setActive(var_52_0:Find("Name"), true)
-		setScrollText(var_52_0:Find("Name/Rect/Text"), var_52_5:GetName())
+		setLocalScale(var_51_6, Vector3.New(unpack(var_51_11, 1, 3)))
+		setAnchoredPosition(var_51_6, Vector2.New(unpack(var_51_11, 4, 5)))
+		arg_51_0._parentClass._loader:GetImageSrpte(var_51_5:GetIconPath(), "", var_51_6, true)
+		setActive(var_51_0:Find("Name"), true)
+		setScrollText(var_51_0:Find("Name/Rect/Text"), var_51_5:GetName())
 
-		for iter_52_2 = 1, var_52_1:GetLevel() do
-			local var_52_12 = var_52_0:Find("Slots"):GetChild(iter_52_2 - 1)
+		for iter_51_2 = 1, var_51_1:GetLevel() do
+			local var_51_12 = var_51_0:Find("Slots"):GetChild(iter_51_2 - 1)
 
-			arg_52_0._parentClass.loader:GetSpriteQuiet(arg_52_0.bundleName, "slot_" .. var_52_10, var_52_12:Find("Image"))
+			arg_51_0._parentClass._loader:GetImageSrpte(arg_51_0.bundleName, "slot_" .. var_51_10, var_51_12:Find("Image"))
 		end
 	end
 
-	local var_52_13 = var_52_0:Find("Ring")
+	local var_51_13 = var_51_0:Find("Ring")
 
-	setImageColor(var_52_13, var_52_1:GetElementRingColor(var_52_5))
+	setImageColor(var_51_13, var_51_1:GetElementRingColor(var_51_5))
 
-	if arg_52_1.Change then
-		local var_52_14 = arg_52_1.Data:GetRingElement(var_52_5)
+	if arg_51_1.Change then
+		local var_51_14 = arg_51_1.Data:GetRingElement(var_51_5)
 
-		if var_52_3 then
-			var_52_14 = nil
+		if var_51_3 then
+			var_51_14 = nil
 		end
 
-		if arg_52_0.ringEffect[var_52_14] then
-			local var_52_15 = arg_52_1.Data:GetType() == AtelierFormulaCircle.TYPE.BASE and "_o" or "_6"
+		arg_51_0._parentClass._loader:RemoveInst(var_51_13)
 
-			arg_52_0._parentClass.loader:GetPrefab("ui/" .. arg_52_0.ringEffect[var_52_14] .. var_52_15, "", function(arg_53_0)
-				setParent(arg_53_0, var_52_13)
+		if arg_51_0.ringEffect[var_51_14] then
+			local var_51_15 = arg_51_1.Data:GetType() == AtelierFormulaCircle.TYPE.BASE and "_o" or "_6"
+
+			arg_51_0._parentClass._loader:RegisterInst(var_51_13, arg_51_0._parentClass._loader:GetPrefab("ui/" .. arg_51_0.ringEffect[var_51_14] .. var_51_15, "", true, function(arg_52_0)
+				setParent(arg_52_0, var_51_13)
+				setAnchoredPosition(arg_52_0, Vector2.zero)
+			end))
+		end
+
+		arg_51_0:RefreshNodeLinkEffects(var_51_0, arg_51_1, var_51_3)
+
+		arg_51_1.Change = nil
+	end
+
+	if arg_51_1.ChangeInstance then
+		arg_51_0._parentClass._loader:RemoveInst(var_51_0)
+
+		if var_51_5 then
+			arg_51_0._parentClass._loader:RegisterInst(var_51_0, arg_51_0._parentClass._loader:GetPrefab("ui/" .. arg_51_0.deployEffect, "", true, function(arg_53_0)
+				setParent(arg_53_0, var_51_6)
 				setAnchoredPosition(arg_53_0, Vector2.zero)
-			end, var_52_13)
-		else
-			arg_52_0._parentClass.loader:ClearRequest(var_52_13)
+			end))
 		end
 
-		arg_52_0:RefreshNodeLinkEffects(var_52_0, arg_52_1, var_52_3)
-
-		arg_52_1.Change = nil
+		arg_51_1.ChangeInstance = nil
 	end
 
-	if arg_52_1.ChangeInstance then
-		if var_52_5 then
-			arg_52_0._parentClass.loader:GetPrefab("ui/" .. arg_52_0.deployEffect, "", function(arg_54_0)
-				setParent(arg_54_0, var_52_6)
-				setAnchoredPosition(arg_54_0, Vector2.zero)
-			end, var_52_0)
-		else
-			arg_52_0._parentClass.loader:ClearRequest(var_52_0)
-		end
-
-		arg_52_1.ChangeInstance = nil
-	end
-
-	onButton(arg_52_0, var_52_0, function()
-		if var_52_3 then
+	onButton(arg_51_0, var_51_0, function()
+		if var_51_3 then
 			return
 		end
 
-		arg_52_0._parentClass:ShowMaterialSelectWindow(var_52_0, arg_52_1, arg_52_0.nodeList)
+		arg_51_0._parentClass:ShowMaterialSelectWindow(var_51_0, arg_51_1, arg_51_0.nodeList)
 	end, SFX_PANEL)
 end
 
-function var_0_0.IsLockNode(arg_56_0, arg_56_1)
-	local var_56_0 = 1
+function var_0_0.IsLockNode(arg_55_0, arg_55_1)
+	local var_55_0 = 1
 
-	for iter_56_0, iter_56_1 in ipairs(arg_56_0.nodeLayer) do
-		if _.detect(iter_56_1, function(arg_57_0)
-			return arg_56_0.nodeList[arg_57_0] == arg_56_1
+	for iter_55_0, iter_55_1 in ipairs(arg_55_0.nodeLayer) do
+		if _.detect(iter_55_1, function(arg_56_0)
+			return arg_55_0.nodeList[arg_56_0] == arg_55_1
 		end) ~= ni then
-			var_56_0 = iter_56_0
+			var_55_0 = iter_55_0
 
 			break
 		end
 	end
 
-	if var_56_0 > arg_56_0.unLockLayerIndex then
+	if var_55_0 > arg_55_0.unLockLayerIndex then
 		return true
 	end
 
 	return false
 end
 
-function var_0_0.willExit(arg_58_0)
-	arg_58_0.atelierFormulaOverlayView:willExit()
+function var_0_0.willExit(arg_57_0)
+	arg_57_0.atelierFormulaOverlayView:willExit()
 
-	arg_58_0.atelierFormulaOverlayView = nil
+	arg_57_0.atelierFormulaOverlayView = nil
 
-	arg_58_0:detach()
+	arg_57_0:detach()
 end
 
-function var_0_0.InitStr(arg_59_0)
-	arg_59_0.poolNames = {
+function var_0_0.InitStr(arg_58_0)
+	arg_58_0.poolNames = {
 		[AtelierFormulaCircle.TYPE.BASE] = "circle",
 		[AtelierFormulaCircle.TYPE.NORMAL] = "hexagon",
 		[AtelierFormulaCircle.TYPE.SAIREN] = "doubleHexagon",
@@ -626,21 +626,21 @@ function var_0_0.InitStr(arg_59_0)
 		[AtelierFormulaCircle.TYPE.CATEGORY] = "doubleHexagon",
 		[AtelierFormulaCircle.TYPE.ELEMENT_CATEGORY] = "doubleHexagon"
 	}
-	arg_59_0.lineEffect = {
+	arg_58_0.lineEffect = {
 		"laisha_ui_lianjie01",
 		"laisha_ui_lianjie02",
 		"laisha_ui_lianjie_qiehuan"
 	}
-	arg_59_0.ringEffect = {
+	arg_58_0.ringEffect = {
 		[AtelierFormulaCircle.ELEMENT_TYPE.PYRO] = "laisha_ui_huo",
 		[AtelierFormulaCircle.ELEMENT_TYPE.CRYO] = "laisha_ui_bing",
 		[AtelierFormulaCircle.ELEMENT_TYPE.ELECTRO] = "laisha_ui_lei",
 		[AtelierFormulaCircle.ELEMENT_TYPE.ANEMO] = "laisha_ui_feng",
 		[AtelierFormulaCircle.ELEMENT_TYPE.SAIREN] = "laisha_ui_sairen"
 	}
-	arg_59_0.deployEffect = "laisha_ui_wupinshanguang"
-	arg_59_0.unlockEffect = "laisha_ui_jiesuo"
-	arg_59_0.circleTypeList = {
+	arg_58_0.deployEffect = "laisha_ui_wupinshanguang"
+	arg_58_0.unlockEffect = "laisha_ui_jiesuo"
+	arg_58_0.circleTypeList = {
 		AtelierFormulaCircle.TYPE.BASE,
 		AtelierFormulaCircle.TYPE.NORMAL,
 		AtelierFormulaCircle.TYPE.SAIREN,
@@ -648,44 +648,44 @@ function var_0_0.InitStr(arg_59_0)
 	}
 end
 
-function var_0_0.InitNodeLayer(arg_60_0)
-	arg_60_0.nodeLayer = {
+function var_0_0.InitNodeLayer(arg_59_0)
+	arg_59_0.nodeLayer = {
 		{}
 	}
 
-	for iter_60_0, iter_60_1 in pairs(arg_60_0.nodeList) do
-		local var_60_0 = iter_60_1.Data:GetType()
+	for iter_59_0, iter_59_1 in pairs(arg_59_0.nodeList) do
+		local var_59_0 = iter_59_1.Data:GetType()
 
-		if var_60_0 == AtelierFormulaCircle.TYPE.BASE or var_60_0 == AtelierFormulaCircle.TYPE.SAIREN then
-			arg_60_0.nodeLayer[1] = arg_60_0.nodeLayer[1] or {}
+		if var_59_0 == AtelierFormulaCircle.TYPE.BASE or var_59_0 == AtelierFormulaCircle.TYPE.SAIREN then
+			arg_59_0.nodeLayer[1] = arg_59_0.nodeLayer[1] or {}
 
-			table.insert(arg_60_0.nodeLayer[1], iter_60_0)
+			table.insert(arg_59_0.nodeLayer[1], iter_59_0)
 		else
-			arg_60_0.nodeLayer[2] = arg_60_0.nodeLayer[2] or {}
+			arg_59_0.nodeLayer[2] = arg_59_0.nodeLayer[2] or {}
 
-			table.insert(arg_60_0.nodeLayer[2], iter_60_0)
+			table.insert(arg_59_0.nodeLayer[2], iter_59_0)
 		end
 	end
 
-	for iter_60_2 = #arg_60_0.nodeLayer, 1, -1 do
-		if #arg_60_0.nodeLayer[iter_60_2] == 0 then
-			table.remove(arg_60_0.nodeLayer, iter_60_2)
+	for iter_59_2 = #arg_59_0.nodeLayer, 1, -1 do
+		if #arg_59_0.nodeLayer[iter_59_2] == 0 then
+			table.remove(arg_59_0.nodeLayer, iter_59_2)
 		end
 	end
 end
 
-function var_0_0.SetCirclePanel(arg_61_0)
-	local var_61_0 = 280
-	local var_61_1 = math.deg2Rad * 30
+function var_0_0.SetCirclePanel(arg_60_0)
+	local var_60_0 = 280
+	local var_60_1 = math.deg2Rad * 30
 
-	arg_61_0.axisX, arg_61_0.axisY = var_61_0 * Vector2.New(math.cos(var_61_1), math.sin(var_61_1)), var_61_0 * Vector2(0, 1)
-	arg_61_0.viewMax = Vector2.zero
+	arg_60_0.axisX, arg_60_0.axisY = var_60_0 * Vector2.New(math.cos(var_60_1), math.sin(var_60_1)), var_60_0 * Vector2(0, 1)
+	arg_60_0.viewMax = Vector2.zero
 
-	arg_61_0:SetCirclePosition(arg_61_0.nodeList[1], Vector2.zero)
-	setSizeDelta(arg_61_0.viewContent, (arg_61_0.viewMax + Vector2.New(var_61_0, var_61_0)) * 2)
+	arg_60_0:SetCirclePosition(arg_60_0.nodeList[1], Vector2.zero)
+	setSizeDelta(arg_60_0.viewContent, (arg_60_0.viewMax + Vector2.New(var_60_0, var_60_0)) * 2)
 end
 
-local var_0_2 = {
+local var_0_1 = {
 	{
 		0,
 		1
@@ -712,74 +712,75 @@ local var_0_2 = {
 	}
 }
 
-function var_0_0.SetCirclePosition(arg_62_0, arg_62_1, arg_62_2)
-	setAnchoredPosition(arg_62_1.GO, arg_62_2)
+function var_0_0.SetCirclePosition(arg_61_0, arg_61_1, arg_61_2)
+	setAnchoredPosition(arg_61_1.GO, arg_61_2)
 
-	local var_62_0 = arg_62_1.Data:GetNeighbors()
+	local var_61_0 = arg_61_1.Data:GetNeighbors()
 
-	arg_62_1.links = {}
+	arg_61_1.links = {}
 
-	_.each(var_62_0, function(arg_63_0)
-		local var_63_0 = arg_63_0[1]
-		local var_63_1 = arg_63_0[2]
-		local var_63_2 = var_0_2[var_63_0]
-		local var_63_3 = var_63_2[1] * arg_62_0.axisX + var_63_2[2] * arg_62_0.axisY
-		local var_63_4 = _.detect(arg_62_0.nodeList, function(arg_64_0)
-			return arg_64_0.Data:GetConfigID() == var_63_1
+	_.each(var_61_0, function(arg_62_0)
+		local var_62_0 = arg_62_0[1]
+		local var_62_1 = arg_62_0[2]
+		local var_62_2 = var_0_1[var_62_0]
+		local var_62_3 = var_62_2[1] * arg_61_0.axisX + var_62_2[2] * arg_61_0.axisY
+		local var_62_4 = _.detect(arg_61_0.nodeList, function(arg_63_0)
+			return arg_63_0.Data:GetConfigID() == var_62_1
 		end)
 
-		var_63_4.prevLink = {
-			(var_63_0 + 2) % 5 + 1,
-			arg_62_1
+		var_62_4.prevLink = {
+			(var_62_0 + 2) % 5 + 1,
+			arg_61_1
 		}
-		arg_62_1.links[var_63_0] = var_63_4
+		arg_61_1.links[var_62_0] = var_62_4
 
-		local var_63_5 = arg_62_2 + var_63_3
+		local var_62_5 = arg_61_2 + var_62_3
 
-		arg_62_0:SetCirclePosition(var_63_4, var_63_5)
+		arg_61_0:SetCirclePosition(var_62_4, var_62_5)
 
-		arg_62_0.viewMax = Vector2.Max(arg_62_0.viewMax, -var_63_5)
-		arg_62_0.viewMax = Vector2.Max(arg_62_0.viewMax, var_63_5)
+		arg_61_0.viewMax = Vector2.Max(arg_61_0.viewMax, -var_62_5)
+		arg_61_0.viewMax = Vector2.Max(arg_61_0.viewMax, var_62_5)
 	end)
 end
 
-function var_0_0.RefreshNodeLinks(arg_65_0, arg_65_1)
-	local var_65_0 = tf(arg_65_1.GO)
+function var_0_0.RefreshNodeLinks(arg_64_0, arg_64_1)
+	local var_64_0 = tf(arg_64_1.GO)
 
-	for iter_65_0 = 1, 6 do
-		setActive(var_65_0:Find("Links"):GetChild(iter_65_0 - 1), false)
+	for iter_64_0 = 1, 6 do
+		setActive(var_64_0:Find("Links"):GetChild(iter_64_0 - 1), false)
 	end
 
-	local var_65_1 = arg_65_1.Data
+	local var_64_1 = arg_64_1.Data
 
-	_.each(var_65_1:GetNeighbors(), function(arg_66_0)
-		setActive(var_65_0:Find("Links"):GetChild(arg_66_0[1] - 1), true)
+	_.each(var_64_1:GetNeighbors(), function(arg_65_0)
+		setActive(var_64_0:Find("Links"):GetChild(arg_65_0[1] - 1), true)
 	end)
 end
 
-function var_0_0.RefreshNodeLinkEffects(arg_67_0, arg_67_1, arg_67_2, arg_67_3)
-	table.Foreach(arg_67_2.links, function(arg_68_0, arg_68_1)
-		local var_68_0 = arg_67_1:Find("Links/" .. arg_68_0)
-		local var_68_1 = arg_67_0.lineEffect[3]
+function var_0_0.RefreshNodeLinkEffects(arg_66_0, arg_66_1, arg_66_2, arg_66_3)
+	table.Foreach(arg_66_2.links, function(arg_67_0, arg_67_1)
+		local var_67_0 = arg_66_1:Find("Links/" .. arg_67_0)
+		local var_67_1 = arg_66_0.lineEffect[3]
 
-		if arg_68_1.Lock and arg_67_3 then
-			var_68_1 = arg_67_0.lineEffect[1]
-		elseif not arg_68_1.Lock and not arg_67_3 then
-			var_68_1 = arg_67_0.lineEffect[2]
+		if arg_67_1.Lock and arg_66_3 then
+			var_67_1 = arg_66_0.lineEffect[1]
+		elseif not arg_67_1.Lock and not arg_66_3 then
+			var_67_1 = arg_66_0.lineEffect[2]
 		end
 
-		arg_67_0._parentClass.loader:GetPrefab("ui/" .. var_68_1, "", function(arg_69_0)
-			setParent(arg_69_0, var_68_0:Find("Link"))
-			setAnchoredPosition(arg_69_0, Vector2.New(0, -15))
-		end, var_68_0)
+		arg_66_0._parentClass._loader:RemoveInst(var_67_0)
+		arg_66_0._parentClass._loader:RegisterInst(var_67_0, arg_66_0._parentClass._loader:GetPrefab("ui/" .. var_67_1, "", true, function(arg_68_0)
+			setParent(arg_68_0, var_67_0:Find("Link"))
+			setAnchoredPosition(arg_68_0, Vector2.New(0, -15))
+		end))
 	end)
 end
 
-function var_0_0.CleanNodeLinks(arg_70_0, arg_70_1)
-	table.Foreach(arg_70_1.links, function(arg_71_0)
-		local var_71_0 = nodeTF:Find("Links/" .. arg_71_0)
+function var_0_0.CleanNodeLinks(arg_69_0, arg_69_1)
+	table.Foreach(arg_69_1.links, function(arg_70_0)
+		local var_70_0 = nodeTF:Find("Links/" .. arg_70_0)
 
-		arg_70_0._parentClass.loader:ClearRequest(var_71_0)
+		arg_69_0._parentClass._loader:RemoveInst(var_70_0)
 	end)
 end
 

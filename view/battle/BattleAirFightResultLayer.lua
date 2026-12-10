@@ -59,8 +59,8 @@ function var_0_0.setGradeLabel(arg_4_0)
 	local var_4_9 = "battlescore/battle_score_" .. var_4_8 .. "/letter_" .. var_4_8
 	local var_4_10 = "battlescore/battle_score_" .. var_4_8 .. "/label_" .. var_4_8
 
-	LoadImageSpriteAsync(var_4_9, var_4_1, false)
-	LoadImageSpriteAsync(var_4_10, var_4_2, false)
+	LoadImageSpriteAsync(var_4_9, "", var_4_1, false)
+	LoadImageSpriteAsync(var_4_10, "", var_4_2, false)
 end
 
 function var_0_0.didEnter(arg_5_0)
@@ -153,7 +153,11 @@ function var_0_0.showPainting(arg_14_0)
 
 	arg_14_0.paintingName = "yanzhan"
 
-	setPaintingPrefabAsync(arg_14_0._painting, arg_14_0.paintingName, "jiesuan", function()
+	arg_14_0._loader:GetPaintingPrefab({
+		arg_14_0._painting,
+		arg_14_0.paintingName,
+		"jiesuan"
+	}, true, function()
 		if findTF(arg_14_0._painting, "fitter").childCount > 0 then
 			ShipExpressionHelper.SetExpression(findTF(arg_14_0._painting, "fitter"):GetChild(0), arg_14_0.paintingName, "win_mvp")
 		end

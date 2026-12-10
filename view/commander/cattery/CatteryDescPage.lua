@@ -165,27 +165,33 @@ function var_0_0.UpdateCatteryStyle(arg_18_0)
 	local var_18_1 = var_18_0:_GetStyle_()
 
 	if var_18_0:ExistCommander() then
-		arg_18_0.styleIcon.sprite = GetSpriteFromAtlas("CatteryStyle/" .. var_18_1:GetName(var_18_0:IsDirty()), "")
+		arg_18_0.styleIcon.sprite = LoadSprite("CatteryStyle/" .. var_18_1:GetName(var_18_0:IsDirty()), "")
 	else
-		arg_18_0.styleIcon.sprite = GetSpriteFromAtlas("CatteryStyle/" .. var_18_1:GetName(false), "")
+		arg_18_0.styleIcon.sprite = LoadSprite("CatteryStyle/" .. var_18_1:GetName(false), "")
 	end
 end
 
 function var_0_0.PreviewCatteryStyle(arg_19_0, arg_19_1)
 	local var_19_0 = pg.commander_home_style[arg_19_1].name
 
-	arg_19_0.styleIcon.sprite = GetSpriteFromAtlas("CatteryStyle/" .. var_19_0, "")
+	arg_19_0.styleIcon.sprite = LoadSprite("CatteryStyle/" .. var_19_0, "")
 end
 
 function var_0_0.LoadChar(arg_20_0, arg_20_1)
 	arg_20_0.painting = arg_20_1:getPainting()
 
-	setCommanderPaintingPrefab(arg_20_0.char, arg_20_0.painting, "info")
+	arg_20_0._loader:GetPaintingPrefab({
+		arg_20_0.char,
+		arg_20_0.painting,
+		"info",
+		nil,
+		"commanderpainting/"
+	}, false, nil)
 end
 
 function var_0_0.ReturnChar(arg_21_0)
 	if arg_21_0.painting then
-		retCommanderPaintingPrefab(arg_21_0.char, arg_21_0.painting)
+		arg_21_0._loader:RemoveInst(arg_21_0.char)
 
 		arg_21_0.painting = nil
 	end

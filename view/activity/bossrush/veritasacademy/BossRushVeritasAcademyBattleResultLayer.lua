@@ -78,9 +78,14 @@ function var_0_0.didEnter(arg_2_0)
 end
 
 function var_0_0.setPainting(arg_7_0, arg_7_1, arg_7_2, arg_7_3, arg_7_4)
-	setPaintingPrefabAsync(arg_7_1, arg_7_2, "biandui", arg_7_4, arg_7_3 and {
-		skinID = arg_7_3:getSkinId()
-	})
+	arg_7_0._loader:GetPaintingPrefab({
+		arg_7_1,
+		arg_7_2,
+		"biandui",
+		[6] = arg_7_3 and {
+			skinID = arg_7_3:getSkinId()
+		}
+	}, true, arg_7_4)
 end
 
 return var_0_0

@@ -16,7 +16,7 @@ function var_0_1.Init(arg_2_0, arg_2_1)
 	arg_2_0._count = 0
 	arg_2_0._tipTable = {}
 
-	PoolMgr.GetInstance():GetUI("TrophyRemindPanel", true, function(arg_3_0)
+	LoadAnyAsync("ui/TrophyRemindPanel", "", typeof(GameObject), function(arg_3_0)
 		arg_2_0._go = arg_3_0
 
 		arg_2_0._go:SetActive(false)
@@ -42,7 +42,7 @@ function var_0_1.ShowTips(arg_4_0, arg_4_1)
 	local var_4_0 = cloneTplTo(arg_4_0._tips, arg_4_0._grid)
 	local var_4_1 = var_0_0.medal_template[arg_4_1]
 
-	LoadImageSpriteAsync("medal/s_" .. var_4_1.icon, var_4_0.transform:Find("content/icon"), true)
+	LoadImageSpriteAsync("medal/s_" .. var_4_1.icon, var_4_0.transform:Find("content/icon"), "", true)
 	setText(var_4_0.transform:Find("content/name"), var_4_1.name)
 	setText(var_4_0.transform:Find("content/label"), i18n("trophy_achieved"))
 

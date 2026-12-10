@@ -124,10 +124,10 @@ function var_0_0.Update(arg_9_0)
 end
 
 function var_0_0.UpdatePlayer(arg_10_0, arg_10_1)
-	LoadSpriteAtlasAsync("qicon/" .. arg_10_1, nil, function(arg_11_0)
+	LoadSpriteAsync("qicon/" .. arg_10_1, nil, function(arg_11_0)
 		setImageSprite(arg_10_0._wantedPlayerIcon, arg_11_0, true)
 	end)
-	LoadSpriteAtlasAsync("qicon/" .. arg_10_1, nil, function(arg_12_0)
+	LoadSpriteAsync("qicon/" .. arg_10_1, nil, function(arg_12_0)
 		setImageSprite(arg_10_0._playerSpeakIcon, arg_12_0, true)
 	end)
 end
@@ -272,7 +272,7 @@ end
 function var_0_0.RefreshWantedItem(arg_18_0, arg_18_1, arg_18_2)
 	if arg_18_1 then
 		setActive(arg_18_0._wantedTF, true)
-		GetSpriteFromAtlasAsync(SortGameConst.ui_atlas, "item_" .. arg_18_1, function(arg_19_0)
+		LoadSpriteAsync(SortGameConst.ui_atlas, "item_" .. arg_18_1, function(arg_19_0)
 			if arg_19_0 then
 				arg_18_0._wantedStepTime = SortGameConst.wanted_step_time
 

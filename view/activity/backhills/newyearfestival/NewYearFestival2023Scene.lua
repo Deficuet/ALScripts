@@ -44,8 +44,6 @@ function var_0_0.init(arg_2_0)
 	end)
 
 	pg.ViewUtils.SetSortingOrder(arg_2_0._map:GetChild(arg_2_0._map.childCount - 1), 1)
-
-	arg_2_0.loader = AutoLoader.New()
 end
 
 function var_0_0.didEnter(arg_4_0)

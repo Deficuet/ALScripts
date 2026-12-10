@@ -34,8 +34,6 @@ function var_0_0.init(arg_2_0)
 
 	setText(var_2_0:Find("Field/Text"), i18n("equipment_upgrade_quick_interface_source_chosen"))
 	setText(var_2_1:Find("Text"), i18n("equipment_upgrade_quick_interface_materials_consume"))
-
-	arg_2_0.loader = AutoLoader.New()
 end
 
 var_0_0.SortType = {
@@ -159,7 +157,7 @@ function var_0_0.UpdateSort(arg_8_0)
 		return var_9_4 * var_9_1 > 0
 	end)
 	setText(arg_8_0.orderText, i18n(var_0_3[arg_8_0.contextData.sortOrder]))
-	arg_8_0.loader:GetSprite("ui/equipmenttracebackui_atlas", var_0_2[arg_8_0.contextData.sortType], arg_8_0.sortImg)
+	arg_8_0._loader:GetImageSprite("ui/equipmenttracebackui_atlas", var_0_2[arg_8_0.contextData.sortType], arg_8_0.sortImg)
 end
 
 function var_0_0.didEnter(arg_10_0)
@@ -270,7 +268,7 @@ function var_0_0.UpdateSourceListItem(arg_19_0, arg_19_1, arg_19_2)
 	if var_19_1.shipId then
 		local var_19_7 = getProxy(BayProxy):getShipById(var_19_1.shipId)
 
-		arg_19_0.loader:GetSprite("qicon/" .. var_19_7:getPainting(), "", arg_19_2:Find("EquipShip/Image"))
+		arg_19_0._loader:GetImageSprite("qicon/" .. var_19_7:getPainting(), "", arg_19_2:Find("EquipShip/Image"))
 	end
 
 	arg_19_2:Find("Mask/NameText"):GetComponent(typeof(ScrollText)):SetText(var_19_1:getConfig("name"))
@@ -342,7 +340,7 @@ function var_0_0.UpdateFormula(arg_23_0)
 		local var_23_3 = arg_23_0.contextData.sourceEquipmentFormulaList
 		local var_23_4 = not var_23_3 or #var_23_3 <= 1
 
-		arg_23_0.loader:GetSprite("ui/equipmenttracebackui_atlas", var_23_4 and "wire" or "wire2", arg_23_0.formulaWire)
+		arg_23_0._loader:GetImageSprite("ui/equipmenttracebackui_atlas", var_23_4 and "wire" or "wire2", arg_23_0.formulaWire)
 		arg_23_0:UpdateFormulaMaterials()
 	else
 		arg_23_0:UpdateConsumeComparer()
@@ -420,7 +418,6 @@ function var_0_0.UpdateFormulaMaterialItem(arg_27_0, arg_27_1, arg_27_2)
 end
 
 function var_0_0.willExit(arg_29_0)
-	arg_29_0.loader:Clear()
 	pg.UIMgr.GetInstance():UnOverlayPanel(arg_29_0._tf)
 end
 

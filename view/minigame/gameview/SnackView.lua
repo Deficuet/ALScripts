@@ -84,13 +84,6 @@ function var_0_0.willExit(arg_9_0)
 	if arg_9_0.timer then
 		arg_9_0.timer:Stop()
 	end
-
-	if arg_9_0.prefab and arg_9_0.model then
-		PoolMgr.GetInstance():ReturnSpineChar(arg_9_0.prefab, arg_9_0.model)
-
-		arg_9_0.prefab = nil
-		arg_9_0.model = nil
-	end
 end
 
 function var_0_0.findUI(arg_10_0)
@@ -221,7 +214,7 @@ function var_0_0.updateSDModel(arg_21_0)
 	local var_21_1 = getProxy(BayProxy):getShipById(var_21_0.character):getPrefab()
 
 	pg.UIMgr.GetInstance():LoadingOn()
-	PoolMgr.GetInstance():GetSpineChar(var_21_1, true, function(arg_22_0)
+	arg_21_0._loader:GetSpineChar(var_21_1, true, function(arg_22_0)
 		pg.UIMgr.GetInstance():LoadingOff()
 
 		arg_21_0.prefab = var_21_1
@@ -250,7 +243,7 @@ function var_0_0.updateSelectedList(arg_23_0, arg_23_1)
 		setActive(var_23_1, not var_23_4)
 
 		if var_23_4 then
-			setImageSprite(var_23_3, GetSpriteFromAtlas("ui/snackui_atlas", "snack_" .. var_23_4))
+			setImageSprite(var_23_3, LoadSprite("ui/snackui_atlas", "snack_" .. var_23_4))
 		end
 	end
 end
@@ -261,7 +254,7 @@ function var_0_0.updateSnackList(arg_24_0, arg_24_1)
 		local var_24_1 = var_24_0:Find("SnackImg")
 		local var_24_2 = arg_24_1[iter_24_0]
 
-		setImageSprite(var_24_1, GetSpriteFromAtlas("ui/snackui_atlas", "snack_" .. var_24_2))
+		setImageSprite(var_24_1, LoadSprite("ui/snackui_atlas", "snack_" .. var_24_2))
 
 		local var_24_3 = var_24_0:Find("SelectedTag")
 
@@ -285,7 +278,7 @@ function var_0_0.updateSelectedOrderTag(arg_26_0, arg_26_1)
 		else
 			local var_26_1 = table.indexof(arg_26_0.selectedIDList, iter_26_0, 1)
 
-			setImageSprite(var_26_0, GetSpriteFromAtlas("ui/snackui_atlas", "order_" .. var_26_1))
+			setImageSprite(var_26_0, LoadSprite("ui/snackui_atlas", "order_" .. var_26_1))
 		end
 	end
 end

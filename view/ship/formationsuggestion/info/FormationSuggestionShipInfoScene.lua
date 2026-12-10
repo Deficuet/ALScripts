@@ -128,7 +128,7 @@ function var_0_0.didEnter(arg_5_0)
 
 			local var_6_10 = getSkillConfig(var_6_1)
 
-			LoadImageSpriteAsync("skillicon/" .. var_6_10.icon, findTF(arg_6_2, "icon"))
+			LoadImageSpriteAsync("skillicon/" .. var_6_10.icon, "", findTF(arg_6_2, "icon"))
 			setScrollText(findTF(arg_6_2, "mask/name"), getSkillName(var_6_10.id))
 		end
 	end)

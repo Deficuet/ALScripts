@@ -101,7 +101,7 @@ function var_0_0.UpdateFeastShips(arg_15_0, arg_15_1)
 			local var_16_0 = arg_15_1[arg_16_1 + 1]
 			local var_16_1 = var_16_0:GetPrefab()
 
-			LoadSpriteAsync("FeastIcon/" .. var_16_1, function(arg_17_0)
+			LoadSpriteAsync("FeastIcon/" .. var_16_1, "", function(arg_17_0)
 				local var_17_0 = arg_16_2:Find("icon"):GetComponent(typeof(Image))
 
 				var_17_0.sprite = arg_17_0
@@ -133,12 +133,12 @@ function var_0_0.UpdateMain(arg_19_0, arg_19_1)
 
 	local var_19_0 = arg_19_1:GetPrefab()
 
-	LoadSpriteAsync("FeastPainting/" .. var_19_0, function(arg_20_0)
+	LoadSpriteAsync("FeastPainting/" .. var_19_0, "", function(arg_20_0)
 		arg_19_0.painting.sprite = arg_20_0
 
 		arg_19_0.painting:SetNativeSize()
 	end)
-	LoadSpriteAsync("FeastCharGift/" .. var_19_0, function(arg_21_0)
+	LoadSpriteAsync("FeastCharGift/" .. var_19_0, "", function(arg_21_0)
 		arg_19_0.giftImg.sprite = arg_21_0
 
 		arg_19_0.giftImg:SetNativeSize()

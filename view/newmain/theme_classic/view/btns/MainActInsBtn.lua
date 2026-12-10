@@ -31,7 +31,7 @@ function var_0_0.OnInit(arg_6_0)
 
 	arg_6_0._tf.localScale = arg_6_0.isScale and Vector3(0.85, 0.85, 1) or Vector3(1, 1, 1)
 
-	local var_6_1 = arg_6_0.isOverflow and arg_6_0.initX - 200 or arg_6_0.initX
+	local var_6_1 = arg_6_0.initX - 200 * arg_6_0.isOverflow
 
 	setAnchoredPosition(arg_6_0._tf, {
 		x = var_6_1,

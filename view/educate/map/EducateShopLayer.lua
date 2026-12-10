@@ -207,7 +207,7 @@ function var_0_0.updateDetail(arg_19_0)
 	setText(arg_19_0.detailName, var_19_1.name)
 	setText(arg_19_0.detailDesc, var_19_1.desc)
 	setText(arg_19_0.countValueTF, arg_19_0.countValue)
-	LoadImageSpriteAsync("educateprops/" .. var_19_1.icon, arg_19_0.detailIcon)
+	LoadImageSpriteAsync("educateprops/" .. var_19_1.icon, "", arg_19_0.detailIcon)
 
 	local var_19_2 = EducateHelper.GetItemAddDrops(var_19_0)
 

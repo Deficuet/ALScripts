@@ -7,7 +7,7 @@ function var_0_0.Ctor(arg_1_0, arg_1_1, arg_1_2)
 	onButton(arg_1_0._event, findTF(arg_1_0._tf, "ad/go"), function()
 		arg_1_0:onClickGo()
 	end, SFX_CONFIRM)
-	LoadImageSpriteAtlasAsync(IslandWorldMapConst.build_panel_pic_path, "build_1", findTF(arg_1_0._tf, "ad/buildPic"), false)
+	LoadImageSpriteAsync(IslandWorldMapConst.build_panel_pic_path, "build_1", findTF(arg_1_0._tf, "ad/buildPic"), false)
 end
 
 function var_0_0.setData(arg_3_0, arg_3_1)

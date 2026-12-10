@@ -13,6 +13,7 @@ function var_0_0.Ctor(arg_1_0, arg_1_1, arg_1_2)
 	arg_1_0.titleStarting = arg_1_0.startingTF:Find("title_starting")
 	arg_1_0.titleFinish = arg_1_0.startingTF:Find("title_finish")
 	arg_1_0.quicklyTool = arg_1_0.startingTF:Find("quickly_tool")
+	arg_1_0._loader = pg.AutoLoaderMgr.GetInstance():GetAutoLoader(nil, AutoLoader)
 end
 
 function var_0_0.Update(arg_2_0, arg_2_1)
@@ -117,13 +118,7 @@ function var_0_0.loadBox(arg_10_0, arg_10_1, arg_10_2, arg_10_3)
 
 		local var_10_0 = arg_10_1
 
-		PoolMgr.GetInstance():GetSpineChar(var_10_0, true, function(arg_11_0)
-			if arg_10_0.exited or var_10_0 ~= arg_10_0.prefabName then
-				PoolMgr.GetInstance():ReturnSpineChar(var_10_0, arg_11_0)
-
-				return
-			end
-
+		arg_10_0.requestChar = arg_10_0._loader:GetSpineChar(var_10_0, true, function(arg_11_0)
 			arg_10_0.modelTf = tf(arg_11_0)
 			arg_10_0.modelTf.localScale = Vector3(0.7, 0.7, 1)
 			arg_10_0.modelTf.localPosition = Vector3(0, -123, 0)
@@ -159,11 +154,10 @@ function var_0_0.removeWaitingTimer(arg_13_0)
 end
 
 function var_0_0.returnChar(arg_14_0)
-	if arg_14_0.modelTf and arg_14_0.prefabName then
-		PoolMgr.GetInstance():ReturnSpineChar(arg_14_0.prefabName, arg_14_0.modelTf.gameObject)
+	if arg_14_0.requestChar then
+		arg_14_0._loader:CancelRequest(arg_14_0.requestChar)
 
-		arg_14_0.modelTf = nil
-		arg_14_0.prefabName = nil
+		arg_14_0.requestChar = nil
 	end
 end
 
@@ -176,8 +170,15 @@ function var_0_0.Clear(arg_15_0)
 end
 
 function var_0_0.Destroy(arg_16_0)
-	arg_16_0:Clear()
 	arg_16_0:returnChar()
+
+	if arg_16_0._loader then
+		pg.AutoLoaderMgr.GetInstance():ReleaseAutoLoader(tostring(arg_16_0._loader))
+
+		arg_16_0._loader = nil
+	end
+
+	arg_16_0:Clear()
 
 	arg_16_0.exited = true
 	arg_16_0.boxVO = nil

@@ -287,8 +287,6 @@ end
 
 function var_0_0.recycleChar(arg_25_0)
 	if arg_25_0.shipPrefab and arg_25_0.shipModel then
-		PoolMgr.GetInstance():ReturnSpineChar(arg_25_0.shipPrefab, arg_25_0.shipModel)
-
 		arg_25_0.shipPrefab = nil
 		arg_25_0.shipModel = nil
 	end

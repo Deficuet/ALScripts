@@ -168,20 +168,20 @@ function var_0_0.InitPageFooter(arg_19_0)
 		local var_19_0 = cloneTplTo(arg_19_0.btnTpl, arg_19_0.btnContainer)
 		local var_19_1 = var_19_0:Find("unsel"):GetComponent(typeof(Image))
 
-		var_19_1.sprite = GetSpriteFromAtlas("ui/NewBackYardShopUI_atlas", "text_tag" .. iter_19_0 - 1)
+		var_19_1.sprite = LoadSprite("ui/NewBackYardShopUI_atlas", "text_tag" .. iter_19_0 - 1)
 
 		var_19_1:SetNativeSize()
 
 		local var_19_2 = var_19_0:Find("sel/Text"):GetComponent(typeof(Image))
 
-		var_19_2.sprite = GetSpriteFromAtlas("ui/NewBackYardShopUI_atlas", "text_tag" .. iter_19_0 - 1)
+		var_19_2.sprite = LoadSprite("ui/NewBackYardShopUI_atlas", "text_tag" .. iter_19_0 - 1)
 
 		var_19_2:SetNativeSize()
 
 		local var_19_3 = var_0_11[iter_19_0]
 		local var_19_4 = var_19_0:Find("sel/icon"):GetComponent(typeof(Image))
 
-		LoadSpriteAtlasAsync("ui/CourtyardUI_atlas", "icon_" .. var_19_3, function(arg_20_0)
+		LoadSpriteAsync("ui/CourtyardUI_atlas", "icon_" .. var_19_3, function(arg_20_0)
 			if arg_19_0.exited then
 				return
 			end

@@ -186,18 +186,18 @@ function var_0_0.UpdatePageFooter(arg_18_0, arg_18_1, arg_18_2)
 		x = var_18_0
 	})
 
-	local var_18_1 = GetSpriteFromAtlas("ui/newservershopui_atlas", "p" .. arg_18_2)
+	local var_18_1 = LoadSprite("ui/newservershopui_atlas", "p" .. arg_18_2)
 
 	arg_18_1:Find("Text"):GetComponent(typeof(Image)).sprite = var_18_1
 
-	local var_18_2 = GetSpriteFromAtlas("ui/newservershopui_atlas", "p" .. arg_18_2 .. "_s")
+	local var_18_2 = LoadSprite("ui/newservershopui_atlas", "p" .. arg_18_2 .. "_s")
 
 	arg_18_1:Find("mark"):GetComponent(typeof(Image)).sprite = var_18_2
 
 	local var_18_3 = arg_18_1:Find("lock")
 
 	if arg_18_2 ~= 1 then
-		local var_18_4 = GetSpriteFromAtlas("ui/newservershopui_atlas", "p" .. arg_18_2 .. "_l")
+		local var_18_4 = LoadSprite("ui/newservershopui_atlas", "p" .. arg_18_2 .. "_l")
 
 		var_18_3:GetComponent(typeof(Image)).sprite = var_18_4
 	end

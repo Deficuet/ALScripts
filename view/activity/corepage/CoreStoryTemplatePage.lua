@@ -8,8 +8,6 @@ function var_0_0.OnInit(arg_1_0)
 
 	arg_1_0.scenario:SetCoreStoryPage(arg_1_0)
 
-	arg_1_0.loader = AutoLoader.New()
-	arg_1_0.mapGroup = {}
 	arg_1_0.currentBG = nil
 end
 
@@ -46,41 +44,31 @@ function var_0_0.SwitchBG(arg_5_0, arg_5_1, arg_5_2, arg_5_3)
 
 	arg_5_0.currentBG = arg_5_1
 
-	for iter_5_0, iter_5_1 in ipairs(arg_5_0.mapGroup) do
-		arg_5_0.loader:ClearRequest(iter_5_1)
-	end
-
-	table.clear(arg_5_0.mapGroup)
-
-	local var_5_0 = arg_5_0.loader:GetSpriteDirect("bg/" .. arg_5_1[1].BG, "", function(arg_6_0)
-		setImageSprite(arg_5_0.bg, arg_6_0)
-		SetActive(arg_5_0.bg, true)
-	end)
-
-	table.insert(arg_5_0.mapGroup, var_5_0)
+	SetActive(arg_5_0.bg, true)
+	arg_5_0._loader:GetImageSprite("bg/" .. arg_5_1[1].BG, "", arg_5_0.bg, false)
 end
 
-function var_0_0.ShowScenarioLayer(arg_7_0, arg_7_1)
-	if arg_7_1 then
-		arg_7_0.scenario:ActionInvoke("Show")
-		arg_7_0.coreActivityUI:ActiveScenarioLayer(true)
-		SetActive(arg_7_0.ad, false)
-		SetActive(arg_7_0.bg, true)
+function var_0_0.ShowScenarioLayer(arg_6_0, arg_6_1)
+	if arg_6_1 then
+		arg_6_0.scenario:ActionInvoke("Show")
+		arg_6_0.coreActivityUI:ActiveScenarioLayer(true)
+		SetActive(arg_6_0.ad, false)
+		SetActive(arg_6_0.bg, true)
 	else
-		arg_7_0.scenario:Hide()
-		arg_7_0.coreActivityUI:ActiveScenarioLayer(false)
-		SetActive(arg_7_0.ad, true)
-		SetActive(arg_7_0.bg, false)
+		arg_6_0.scenario:Hide()
+		arg_6_0.coreActivityUI:ActiveScenarioLayer(false)
+		SetActive(arg_6_0.ad, true)
+		SetActive(arg_6_0.bg, false)
 	end
 end
 
-function var_0_0.IsShowingPopWindow(arg_8_0)
-	return arg_8_0.scenario:isShowing()
+function var_0_0.IsShowingPopWindow(arg_7_0)
+	return arg_7_0.scenario:isShowing()
 end
 
-function var_0_0.ClosePopWindow(arg_9_0)
-	arg_9_0.scenario:Hide()
-	arg_9_0:ShowScenarioLayer(false)
+function var_0_0.ClosePopWindow(arg_8_0)
+	arg_8_0.scenario:Hide()
+	arg_8_0:ShowScenarioLayer(false)
 end
 
 return var_0_0

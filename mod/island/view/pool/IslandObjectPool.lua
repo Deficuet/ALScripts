@@ -34,7 +34,7 @@ end
 
 function var_0_0.Load(arg_7_0, arg_7_1)
 	arg_7_0.isLoading = true
-	arg_7_0.loadingId = IslandAssetLoadDispatcher.Instance:Enqueue(arg_7_0.assetPath, "", arg_7_0.assetType, UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_8_0)
+	arg_7_0.loadingId = IslandAssetLoadDispatcher.Instance:Enqueue(arg_7_0.assetPath, "", arg_7_0.assetType, function(arg_8_0)
 		assert(arg_8_0, "asset is nil >>>" .. arg_7_0.assetPath)
 
 		arg_7_0.asset = arg_8_0
@@ -44,7 +44,7 @@ function var_0_0.Load(arg_7_0, arg_7_1)
 		end
 
 		arg_7_0.isLoading = false
-	end), true, true)
+	end)
 end
 
 function var_0_0.NewItem(arg_9_0)

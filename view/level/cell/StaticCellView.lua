@@ -23,10 +23,6 @@ function var_0_0.PrepareBase(arg_2_0, arg_2_1)
 end
 
 function var_0_0.DestroyGO(arg_3_0)
-	if arg_3_0.loader then
-		arg_3_0.loader:ClearRequests()
-	end
-
 	if not IsNil(arg_3_0.go) then
 		Destroy(arg_3_0.go)
 
@@ -40,6 +36,8 @@ function var_0_0.Update(arg_4_0)
 end
 
 function var_0_0.Clear(arg_5_0)
+	arg_5_0:ClearLoader()
+
 	arg_5_0.parent = nil
 	arg_5_0.info = nil
 

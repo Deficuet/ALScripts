@@ -263,33 +263,24 @@ end
 function var_0_0.loadPainting(arg_32_0, arg_32_1)
 	local var_32_0 = checkABExist("painting/" .. arg_32_1.paintingName .. "_n")
 
-	setPaintingPrefabAsync(arg_32_1.painting, arg_32_1.paintingName, "pifu", nil, {
-		rotateZ = 0,
-		skinID = arg_32_1.skinID
-	})
+	arg_32_0._loader:GetPaintingPrefab({
+		arg_32_1.painting,
+		arg_32_1.paintingName,
+		"pifu",
+		[6] = {
+			rotateZ = 0,
+			skinID = arg_32_1.skinID
+		}
+	}, true, nil)
 end
 
-function var_0_0.clearPainting(arg_33_0, arg_33_1)
-	if arg_33_1.paintingName then
-		retPaintingPrefab(arg_33_1.painting, arg_33_1.paintingName)
-
-		arg_33_1.paintingName = nil
-	end
-end
-
-function var_0_0.OnDestroy(arg_34_0)
-	if arg_34_0:isShowing() then
-		arg_34_0:Hide()
+function var_0_0.OnDestroy(arg_33_0)
+	if arg_33_0:isShowing() then
+		arg_33_0:Hide()
 	end
 
-	if arg_34_0.paintingInfo then
-		for iter_34_0, iter_34_1 in pairs(arg_34_0.paintingInfo) do
-			arg_34_0:clearPainting(iter_34_1)
-		end
-	end
-
-	arg_34_0.shipCards = nil
-	arg_34_0.selectIds = nil
+	arg_33_0.shipCards = nil
+	arg_33_0.selectIds = nil
 end
 
 return var_0_0

@@ -37,7 +37,6 @@ function var_0_0.init(arg_2_0)
 	setImageAlpha(arg_2_0.currentFighterImage, 0)
 
 	arg_2_0.BattleTimes = arg_2_0._tf:Find("BattleTimes")
-	arg_2_0.loader = AutoLoader.New()
 end
 
 function var_0_0.SetActivityData(arg_3_0, arg_3_1)
@@ -127,7 +126,6 @@ function var_0_0.willExit(arg_12_0)
 	LeanTween.cancel(go(arg_12_0.currentFighterImage))
 	LeanTween.cancel(go(arg_12_0.currentFighterDesc:Find("Desc/Text")))
 	LeanTween.cancel(go(arg_12_0.currentFighterDesc:Find("Progress")))
-	arg_12_0.loader:Clear()
 end
 
 function var_0_0.UpdateView(arg_13_0)
@@ -201,18 +199,20 @@ function var_0_0.SwitchIndex(arg_14_0, arg_14_1)
 				LeanTween.alpha(var_15_5, 0, var_17_0 * 0.2):setOnComplete(System.Action(arg_17_0))
 			end,
 			function(arg_18_0)
-				arg_14_0.loader:GetSpriteDirect("ui/AirForceOfDragonEmperyUI_atlas", var_0_1[arg_14_1], function(arg_19_0)
+				arg_14_0._loader:RemoveInst(arg_14_0.currentFighterImage)
+				arg_14_0._loader:RegisterInst(arg_14_0.currentFighterImage, arg_14_0._loader:GetAsset("ui/AirForceOfDragonEmperyUI_atlas", var_0_1[arg_14_1], typeof(Sprite), true, function(arg_19_0)
 					var_15_0 = arg_19_0
 
 					arg_18_0()
-				end, arg_14_0.currentFighterImage)
+				end))
 			end,
 			function(arg_20_0)
-				arg_14_0.loader:GetSpriteDirect("ui/AirForceOfDragonEmperyUI_atlas", var_0_1[arg_14_1] .. "_BG", function(arg_21_0)
+				arg_14_0._loader:RemoveInst(arg_14_0.currentNameImage)
+				arg_14_0._loader:RegisterInst(arg_14_0.currentNameImage, arg_14_0._loader:GetAsset("ui/AirForceOfDragonEmperyUI_atlas", var_0_1[arg_14_1] .. "_BG", typeof(Sprite), true, function(arg_21_0)
 					var_15_3 = arg_21_0
 
 					arg_20_0()
-				end, arg_14_0.currentNameImage)
+				end))
 			end
 		}, function()
 			var_15_1.enabled = true
@@ -256,7 +256,7 @@ function var_0_0.SwitchIndex(arg_14_0, arg_14_1)
 			var_25_0:GetChild(0).localScale = Vector3(var_25_1, 1, 1)
 		end
 	end))
-	arg_14_0.loader:GetSprite("ui/AirForceOfDragonEmperyUI_atlas", var_0_1[arg_14_1] .. "_Text", arg_14_0.currentFighterDesc:Find("Name"), true)
+	arg_14_0._loader:GetImageSprite("ui/AirForceOfDragonEmperyUI_atlas", var_0_1[arg_14_1] .. "_Text", arg_14_0.currentFighterDesc:Find("Name"), true)
 end
 
 function var_0_0.UpdateFighter(arg_26_0, arg_26_1)

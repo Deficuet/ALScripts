@@ -104,7 +104,7 @@ function var_0_0.didEnter(arg_3_0)
 		local var_13_1 = NewEducateHelper.GetDropConfig(var_13_0)
 
 		if arg_13_0 == UIItemList.EventInit then
-			LoadImageSpriteAtlasAsync("ui/neweducatecommonui_atlas", var_13_1.icon, arg_13_2:Find("Image"), true)
+			LoadImageSpriteAsync("ui/neweducatecommonui_atlas", var_13_1.icon, arg_13_2:Find("Image"), true)
 		elseif arg_13_0 == UIItemList.EventUpdate then
 			local var_13_2 = arg_3_0.summaryToggleTF:GetComponent(typeof(Toggle)).isOn
 			local var_13_3 = arg_3_0.showPctList[arg_13_1 + 1].a

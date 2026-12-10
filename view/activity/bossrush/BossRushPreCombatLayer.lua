@@ -127,7 +127,7 @@ function var_0_0.Register(arg_6_0)
 
 		if var_8_2 then
 			local var_8_4, var_8_5 = arg_8_1:getEnergyPrint()
-			local var_8_6 = GetSpriteFromAtlas("energy", var_8_4)
+			local var_8_6 = LoadSprite("energy", var_8_4)
 
 			if not var_8_6 then
 				warning("找不到疲劳")
@@ -144,7 +144,7 @@ function var_0_0.Register(arg_6_0)
 			cloneTplTo(arg_6_0._starTpl, var_8_1)
 		end
 
-		local var_8_8 = GetSpriteFromAtlas("shiptype", shipType2print(arg_8_1:getShipType()))
+		local var_8_8 = LoadSprite("shiptype", shipType2print(arg_8_1:getShipType()))
 
 		if not var_8_8 then
 			warning("找不到船形, shipConfigId: " .. arg_8_1.configId)
@@ -544,7 +544,7 @@ function var_0_0.didEnter(arg_37_0)
 
 		if var_49_7 then
 			setActive(var_49_7, true)
-			setImageSprite(var_49_7, GetSpriteFromAtlas("shiptype", shipType2print(var_37_3[arg_49_1 + 1][2])))
+			setImageSprite(var_49_7, LoadSprite("shiptype", shipType2print(var_37_3[arg_49_1 + 1][2])))
 		end
 	end)
 	arg_37_0:SetFleetStepper()

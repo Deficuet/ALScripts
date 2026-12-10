@@ -314,7 +314,7 @@ function var_0_0.didEnter(arg_8_0)
 			setActive(arg_8_0.centerPanel, arg_34_0)
 			setActive(arg_8_0._tf:Find("RightTop"), arg_34_0)
 
-			if PlayerPrefs.GetInt(SHOW_TOUCH_EFFECT, 1) > 0 then
+			if SettingsConst.GetConfigSettingsActivate(SettingsConst.ShowTouchEffect) then
 				setActive(pg.UIMgr.GetInstance().OverlayEffect, arg_34_0)
 			end
 		end

@@ -50,7 +50,11 @@ function var_0_0.OnLoad(arg_4_0, arg_4_1)
 		return
 	end
 
-	LoadPaintingPrefabAsync(arg_4_0.container, arg_4_0.paintingName, var_4_0, "mainNormal", function(arg_5_0)
+	arg_4_0:GetLoader():GetPaintingPrefab({
+		arg_4_0.container,
+		var_4_0,
+		"mainNormal"
+	}, true, function(arg_5_0)
 		if arg_4_0:IsExited() then
 			arg_4_0:Unload()
 
@@ -201,7 +205,7 @@ function var_0_0.SwitchToVariant(arg_17_0, arg_17_1)
 		function(arg_18_0)
 			local var_18_0 = arg_17_0:GetPaintingName()
 
-			PoolMgr.GetInstance():PreloadPainting(var_18_0, arg_18_0)
+			pg.PoolMgr.GetInstance():PreloadAsset("painting/" .. var_18_0, "", nil, true, arg_18_0)
 		end,
 		function(arg_19_0)
 			arg_17_0:PlayVariantEffect(arg_17_1, arg_19_0)
@@ -226,7 +230,13 @@ function var_0_0.PlayVariantEffect(arg_24_0, arg_24_1, arg_24_2)
 	local var_24_0 = getProxy(SettingsProxy):GetMainPaintingVariantFlag(arg_24_0.paintingName) == var_0_0.PAINTING_VARIANT_EX
 	local var_24_1 = var_24_0 and "lihui_qiehuan01" or "lihui_qiehuan02"
 
-	pg.PoolMgr.GetInstance():GetPrefab("ui/" .. var_24_1, "", true, function(arg_25_0)
+	if arg_24_0.effectRequest then
+		arg_24_0:GetLoader():CancelRequest(arg_24_0.effectRequest)
+
+		arg_24_0.effectRequest = nil
+	end
+
+	arg_24_0.effectRequest = arg_24_0:GetLoader():GetPrefab("ui/" .. var_24_1, "", true, function(arg_25_0)
 		pg.ViewUtils.SetLayer(arg_25_0.transform, Layer.UI)
 
 		arg_24_0.effectGo = arg_25_0
@@ -259,10 +269,10 @@ function var_0_0.ClearEffect(arg_26_0)
 		arg_26_0.effectTimer = nil
 	end
 
-	if arg_26_0.effectGo then
-		pg.PoolMgr.GetInstance():ReturnPrefab("ui/" .. arg_26_0.effectGo.name, "", arg_26_0.effectGo)
+	if arg_26_0.effectRequest then
+		arg_26_0:GetLoader():CancelRequest(arg_26_0.effectRequest)
 
-		arg_26_0.effectGo = nil
+		arg_26_0.effectRequest = nil
 	end
 end
 
@@ -446,7 +456,7 @@ function var_0_0.OnUnload(arg_48_0)
 		local var_48_0 = arg_48_0._paintingGO.transform.parent.parent
 
 		if var_48_0 then
-			retPaintingPrefab(var_48_0, arg_48_0.loadPaintingName)
+			arg_48_0:GetLoader():RemoveInst(var_48_0)
 		else
 			Destroy(arg_48_0._paintingGO)
 		end

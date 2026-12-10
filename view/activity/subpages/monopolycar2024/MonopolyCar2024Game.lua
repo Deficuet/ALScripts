@@ -25,6 +25,7 @@ function var_0_0.Ctor(arg_1_0, arg_1_1, arg_1_2, arg_1_3)
 
 	pg.DelegateInfo.New(arg_1_0)
 
+	arg_1_0._loader = pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
 	arg_1_0.cg = GetOrAddComponent(arg_1_0._tf, typeof(CanvasGroup))
 	arg_1_0.maskTr = findTF(arg_1_0._tf.parent, "mask")
 	arg_1_0.pickPage = arg_1_0:NewPickPage(arg_1_2, arg_1_3)
@@ -142,10 +143,11 @@ function var_0_0.InitCheerLeaders(arg_21_0, arg_21_1)
 	local var_21_0 = {}
 
 	arg_21_0.cheerLeaders = {}
+	arg_21_0.requestDic = {}
 
 	for iter_21_0, iter_21_1 in ipairs(var_0_6) do
 		table.insert(var_21_0, function(arg_22_0)
-			PoolMgr.GetInstance():GetSpineChar(iter_21_1, true, function(arg_23_0)
+			arg_21_0.requestDic[iter_21_1] = arg_21_0._loader:GetSpineChar(iter_21_1, true, function(arg_23_0)
 				local var_23_0 = arg_23_0
 
 				var_23_0.transform.localScale = Vector3(0.6, 0.6, 1)
@@ -847,7 +849,7 @@ function var_0_0.InitMap(arg_101_0)
 				var_101_5.localPosition = var_101_6
 
 				local var_101_7 = pg.activity_event_monopoly_map[var_101_4].icon
-				local var_101_8 = GetSpriteFromAtlas("ui/MonopolyCar2024_atlas", var_101_7)
+				local var_101_8 = LoadSprite("ui/MonopolyCar2024_atlas", var_101_7)
 
 				var_101_5:GetComponent(typeof(Image)).sprite = var_101_8
 
@@ -873,7 +875,7 @@ function var_0_0.InitMap(arg_101_0)
 end
 
 function var_0_0.InitCar(arg_103_0, arg_103_1)
-	PoolMgr.GetInstance():GetSpineChar(var_0_3, true, function(arg_104_0)
+	arg_103_0.reqeustCard = arg_103_0._loader:GetSpineChar(var_0_3, true, function(arg_104_0)
 		arg_103_0.model = arg_104_0
 		arg_103_0.model.transform.localScale = Vector3.one
 		arg_103_0.model.transform.localPosition = Vector3.zero
@@ -967,8 +969,16 @@ function var_0_0.UpdateActivity(arg_108_0, arg_108_1)
 end
 
 function var_0_0.Dispose(arg_109_0)
-	for iter_109_0, iter_109_1 in pairs(arg_109_0.cheerLeaders or {}) do
-		PoolMgr.GetInstance():ReturnSpineChar(iter_109_0, iter_109_1)
+	for iter_109_0, iter_109_1 in pairs(arg_109_0.requestDic) do
+		arg_109_0._loader:CancelRequest(iter_109_1)
+	end
+
+	arg_109_0.requestDic = nil
+
+	if arg_109_0.reqeustCard then
+		arg_109_0._loader:CancelRequest(arg_109_0.reqeustCard)
+
+		arg_109_0.reqeustCard = nil
 	end
 
 	if arg_109_0.handle then
@@ -1007,7 +1017,6 @@ function var_0_0.Dispose(arg_109_0)
 
 	arg_109_0.bubblePage:Dispose()
 	pg.DelegateInfo.Dispose(arg_109_0)
-	PoolMgr.GetInstance():ReturnSpineChar(var_0_3, arg_109_0.model)
 end
 
 return var_0_0

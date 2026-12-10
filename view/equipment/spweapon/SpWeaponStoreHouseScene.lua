@@ -303,7 +303,7 @@ function var_0_0.initSort(arg_23_0)
 		local var_23_0 = iter_23_0 <= arg_23_0.sortContain.childCount and arg_23_0.sortContain:GetChild(iter_23_0 - 1) or cloneTplTo(arg_23_0.sortTpl, arg_23_0.sortContain)
 
 		setActive(var_23_0, true)
-		setImageSprite(findTF(var_23_0, "Image"), GetSpriteFromAtlas("ui/equipmentui_atlas", iter_23_1.spr), true)
+		setImageSprite(findTF(var_23_0, "Image"), LoadSprite("ui/equipmentui_atlas", iter_23_1.spr), true)
 		onToggle(arg_23_0, var_23_0, function(arg_26_0)
 			if arg_26_0 then
 				arg_23_0.contextData.sortData = iter_23_1
@@ -424,7 +424,7 @@ end
 function var_0_0.filterEquipment(arg_36_0)
 	local var_36_0 = arg_36_0:isDefaultStatus() and "shaixuan_off" or "shaixuan_on"
 
-	GetSpriteFromAtlasAsync("ui/share/index_atlas", var_36_0, function(arg_37_0)
+	LoadSpriteAsync("ui/share/index_atlas", var_36_0, function(arg_37_0)
 		setImageSprite(arg_36_0.indexBtn, arg_37_0, true)
 	end)
 
@@ -478,7 +478,7 @@ function var_0_0.filterEquipment(arg_36_0)
 		end
 	end)()
 	arg_36_0:UpdateCraftCount()
-	setImageSprite(arg_36_0.sortBtn:Find("Image"), GetSpriteFromAtlas("ui/equipmentui_atlas", var_36_1.spr), true)
+	setImageSprite(arg_36_0.sortBtn:Find("Image"), LoadSprite("ui/equipmentui_atlas", var_36_1.spr), true)
 	setActive(arg_36_0.sortImgAsc, arg_36_0.asc)
 	setActive(arg_36_0.sortImgDec, not arg_36_0.asc)
 end

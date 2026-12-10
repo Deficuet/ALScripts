@@ -79,7 +79,7 @@ function var_0_0.updateLimitItem(arg_5_0, arg_5_1, arg_5_2)
 	local var_5_0 = arg_5_0.limitCfg[arg_5_1 + 1]
 	local var_5_1 = var_5_0[2]
 
-	LoadImageSpriteAtlasAsync("ui/educatecommonui_atlas", "attr_" .. var_5_1, findTF(arg_5_2, "icon_bg/icon"), true)
+	LoadImageSpriteAsync("ui/educatecommonui_atlas", "attr_" .. var_5_1, findTF(arg_5_2, "icon_bg/icon"), true)
 	setText(findTF(arg_5_2, "value"), var_5_0[3])
 	setText(findTF(arg_5_2, "name"), pg.child_attr[var_5_1].name)
 
@@ -92,7 +92,7 @@ end
 function var_0_0.updateCostItem(arg_6_0, arg_6_1, arg_6_2)
 	local var_6_0 = arg_6_0.costCfg[arg_6_1 + 1]
 
-	LoadImageSpriteAtlasAsync("ui/educatecommonui_atlas", "res_" .. var_6_0.id, findTF(arg_6_2, "icon"), true)
+	LoadImageSpriteAsync("ui/educatecommonui_atlas", "res_" .. var_6_0.id, findTF(arg_6_2, "icon"), true)
 	setText(findTF(arg_6_2, "value"), "-" .. var_6_0.num)
 	setText(findTF(arg_6_2, "name"), pg.child_resource[var_6_0.id].name)
 end
@@ -111,7 +111,7 @@ end
 function var_0_0.update(arg_8_0, arg_8_1, arg_8_2)
 	setActive(arg_8_0.selectedTF, arg_8_1.id == arg_8_2)
 	GetImageSpriteFromAtlasAsync("ui/educatescheduleui_atlas", arg_8_1:GetIconBgName(), arg_8_0.iconBgTF, true)
-	LoadImageSpriteAsync("educateprops/" .. arg_8_1:getConfig("icon"), arg_8_0.iconTF, true)
+	LoadImageSpriteAsync("educateprops/" .. arg_8_1:getConfig("icon"), "", arg_8_0.iconTF, true)
 
 	local var_8_0 = arg_8_1:getConfig("pre_next")
 

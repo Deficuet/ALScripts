@@ -15,6 +15,7 @@ function var_0_0.Load(arg_3_0)
 
 	arg_3_0._state = var_0_0.STATES.LOADING
 
+	arg_3_0:setAutoLoaderRegister(true)
 	pg.UIMgr.GetInstance():LoadingOn()
 
 	local var_3_0 = arg_3_0.float:Find("levels").gameObject
@@ -28,9 +29,15 @@ function var_0_0.Destroy(arg_4_0)
 		return
 	end
 
-	if not arg_4_0:GetLoaded() then
-		arg_4_0._state = var_0_0.STATES.DESTROY
+	if arg_4_0._state == var_0_0.STATES.LOADING then
+		pg.UIMgr.GetInstance():LoadingOff()
+	end
 
+	local var_4_0 = arg_4_0:GetLoaded()
+
+	arg_4_0._state = var_0_0.STATES.DESTROY
+
+	if not var_4_0 then
 		return
 	end
 
@@ -42,8 +49,7 @@ function var_0_0.Destroy(arg_4_0)
 
 	arg_4_0:disposeEvent()
 	arg_4_0:cleanManagedTween()
-
-	arg_4_0._state = var_0_0.STATES.DESTROY
+	arg_4_0:setAutoLoaderRegister(false)
 end
 
 function var_0_0.OnInit(arg_5_0)
@@ -90,7 +96,7 @@ function var_0_0.UpdateView(arg_8_0)
 
 	local var_8_1 = arg_8_0.contextData.map:getMapTitleNumber()
 
-	arg_8_0.sceneParent.loader:GetSpriteQuiet("chapterno", "chapter" .. var_8_1, arg_8_0.sceneParent.chapterNoTitle, true)
+	arg_8_0._loader:GetImageSprite("chapterno", "chapter" .. var_8_1, arg_8_0.sceneParent.chapterNoTitle, true)
 	var_0_0.super.UpdateView(arg_8_0)
 end
 
@@ -371,7 +377,7 @@ function var_0_0.UpdateMapItem(arg_16_0, arg_16_1, arg_16_2)
 		local var_16_32 = var_16_28:GetComponent(typeof(CanvasGroup))
 		local var_16_33 = arg_16_2:GetDailyBonusIconName()
 
-		arg_16_0.sceneParent.loader:GetSprite("ui/levelmainscene_atlas", var_16_33, var_16_29)
+		arg_16_0._loader:GetImageSprite("ui/levelmainscene_atlas", var_16_33, var_16_29)
 
 		if var_16_30 and arg_16_0.bonusPtIconPath then
 			if var_16_31 then
@@ -526,7 +532,7 @@ function var_0_0.UpdateMapStory(arg_28_0, arg_28_1, arg_28_2)
 
 	local var_28_1, var_28_2 = arg_28_2:GetIcon()
 
-	arg_28_0.sceneParent.loader:GetSpriteQuiet(var_28_1, var_28_2, arg_28_1:Find("Icon"), true)
+	arg_28_0._loader:GetImageSprite(var_28_1, var_28_2, arg_28_1:Find("Icon"), true)
 
 	local var_28_3 = arg_28_2:GetStoryName()
 

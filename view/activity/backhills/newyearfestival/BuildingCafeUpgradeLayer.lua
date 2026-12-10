@@ -55,7 +55,7 @@ function var_0_0.Set(arg_1_0, arg_1_1, arg_1_2)
 		setText(arg_1_0._tf:Find("window/frame/content/preview/next"), var_1_16.desc)
 	end
 
-	arg_1_0.loader:GetSprite(Item.getConfigData(var_1_4).icon, "", arg_1_0._tf:Find("window/frame/costback/icon"))
+	arg_1_0._loader:GetImageSprite(Item.getConfigData(var_1_4).icon, "", arg_1_0._tf:Find("window/frame/costback/icon"))
 	setText(arg_1_0._tf:Find("window/frame/costback/cost"), var_1_0.material[var_1_2] or 0)
 	onButton(arg_1_0, arg_1_0.btnUpgrade, function()
 		if not var_1_11 then

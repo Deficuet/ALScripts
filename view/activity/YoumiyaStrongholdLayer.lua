@@ -414,7 +414,7 @@ function var_0_0.ShowMakePanel(arg_24_0, arg_24_1)
 	local var_24_4, var_24_5 = HXSet.autoHxShiftPath("furnitures/" .. var_24_1.picture, "")
 	local var_24_6 = arg_24_0.makeFurniturePanel:Find("panel/icon"):GetComponent(typeof(Image))
 
-	GetSpriteFromAtlasAsync(var_24_4, var_24_5, function(arg_28_0)
+	LoadSpriteAsync(var_24_4, var_24_5, function(arg_28_0)
 		var_24_6.sprite = arg_28_0
 
 		var_24_6:SetNativeSize()

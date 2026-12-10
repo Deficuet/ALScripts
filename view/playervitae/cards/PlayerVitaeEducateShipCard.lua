@@ -16,7 +16,11 @@ function var_0_0.Flush(arg_2_0)
 	local var_2_0 = getProxy(PlayerProxy):getRawData()
 	local var_2_1 = VirtualEducateCharShip.New(var_2_0:GetEducateCharacter())
 
-	setPaintingPrefabAsync(arg_2_0.paintingTr, var_2_1:getPainting(), "biandui")
+	arg_2_0:GetLoader():GetPaintingPrefab({
+		arg_2_0.paintingTr,
+		var_2_1:getPainting(),
+		"biandui"
+	}, true, nil)
 	arg_2_0.nameTxt:SetText(var_2_1.name)
 
 	arg_2_0.ship = var_2_1
@@ -24,7 +28,7 @@ end
 
 function var_0_0.Clear(arg_4_0)
 	if arg_4_0.ship then
-		retPaintingPrefab(arg_4_0.paintingTr, arg_4_0.ship:getPainting())
+		arg_4_0:GetLoader():RemoveInst(arg_4_0.paintingTr)
 	end
 
 	removeOnButton(arg_4_0._tf)

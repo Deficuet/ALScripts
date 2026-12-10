@@ -262,7 +262,7 @@ function var_0_0.UpdateTaskTF(arg_14_0, arg_14_1)
 end
 
 local function var_0_1(arg_18_0, arg_18_1)
-	LoadSpriteAsync("qicon/" .. arg_18_1:getPainting(), function(arg_19_0)
+	LoadSpriteAsync("qicon/" .. arg_18_1:getPainting(), "", function(arg_19_0)
 		if not IsNil(arg_18_0) then
 			arg_18_0:GetComponent(typeof(Image)).sprite = arg_19_0
 		end

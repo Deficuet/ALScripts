@@ -48,7 +48,7 @@ function var_0_0.Recycle(arg_10_0, arg_10_1, arg_10_2)
 end
 
 function var_0_0.LoadOtherPart(arg_11_0, arg_11_1, arg_11_2, arg_11_3, arg_11_4)
-	local var_11_0 = IslandAssetLoadDispatcher.Instance:Enqueue("Island/Effect/Prefab/game/bar/vfx_bar_heidong", "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_12_0)
+	local var_11_0 = IslandAssetLoadDispatcher.Instance:Enqueue("Island/Effect/Prefab/game/bar/vfx_bar_heidong", "", typeof(GameObject), function(arg_12_0)
 		local var_12_0 = FrameAsyncInstantiateManager.Instance:EnqueueInstantiate(arg_12_0, function(arg_13_0)
 			setActive(arg_13_0, false)
 
@@ -60,7 +60,7 @@ function var_0_0.LoadOtherPart(arg_11_0, arg_11_1, arg_11_2, arg_11_3, arg_11_4)
 		end)
 
 		table.insert(arg_11_0.insIdList, var_12_0)
-	end), true, true)
+	end)
 
 	arg_11_0:AddLoadingID(var_11_0)
 end

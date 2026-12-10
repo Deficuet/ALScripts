@@ -68,7 +68,7 @@ function var_0_0.update(arg_5_0, arg_5_1)
 	setActive(arg_5_0.limitCountLabelTF, true)
 	setActive(arg_5_0.discountTF, false)
 	setText(arg_5_0.countTF, math.ceil(var_5_4))
-	GetSpriteFromAtlasAsync("ui/ShopsUI_atlas", "minigameRes", function(arg_6_0)
+	LoadSpriteAsync("ui/ShopsUI_atlas", "minigameRes", function(arg_6_0)
 		arg_5_0.resIconTF:GetComponent(typeof(Image)).sprite = arg_6_0
 	end)
 	setActive(arg_5_0.groupLocked, arg_5_0.itemTF:Find("group_locked").gameObject.activeSelf)

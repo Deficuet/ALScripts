@@ -121,7 +121,7 @@ function var_0_0.UpdateItem(arg_13_0, arg_13_1, arg_13_2)
 			if var_15_1 and var_15_1 ~= 0 then
 				local var_15_2 = IslandShip.StaticGetPrefab(var_15_1)
 
-				LoadImageSpriteAsync("squareicon/" .. var_15_2, arg_15_2:Find("icon"))
+				LoadImageSpriteAsync("squareicon/" .. var_15_2, "", arg_15_2:Find("icon"))
 			end
 		end
 	end)
@@ -155,7 +155,7 @@ function var_0_0.UpdateItem(arg_13_0, arg_13_1, arg_13_2)
 
 		setText(arg_13_2:Find("btns/prepare/Text"), string.format("%s(%d/%d)", i18n("island_manage_prepare"), var_13_8, var_13_7))
 		setText(arg_13_2:Find("btns/end/Text"), string.format("%s(%d/%d)", i18n("island_manage_daily_cnt_tip"), var_13_8, var_13_7))
-		LoadImageSpriteAsync("island/islandrestaurant/" .. var_13_2:GetRankIcon(), arg_13_2:Find("rank"), true)
+		LoadImageSpriteAsync("island/islandrestaurant/" .. var_13_2:GetRankIcon(), "", arg_13_2:Find("rank"), true)
 		arg_13_0:UpdataStatusInfo(arg_13_2, var_13_2)
 	end
 end

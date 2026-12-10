@@ -66,7 +66,7 @@ end
 function var_0_0.Load(arg_11_0, arg_11_1)
 	arg_11_0.state = var_0_2
 
-	ResourceMgr.Inst:getAssetAsync(arg_11_0:GetAssetPath(), "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_12_0)
+	LoadAnyAsync(arg_11_0:GetAssetPath(), "", typeof(GameObject), function(arg_12_0)
 		if arg_11_0:IsExit() or IsNil(arg_12_0) then
 			return
 		end
@@ -83,12 +83,11 @@ function var_0_0.Load(arg_11_0, arg_11_1)
 
 		arg_11_0.state = var_0_4
 
-		local var_12_0 = Object.Instantiate(arg_12_0, arg_11_0:GetParent())
+		setParent(arg_12_0, arg_11_0:GetParent())
+		arg_11_0:OnLoaded(arg_12_0)
 
-		arg_11_0:OnLoaded(var_12_0)
-
-		arg_11_0.asset = var_12_0
-	end), true, true)
+		arg_11_0.asset = arg_12_0
+	end)
 end
 
 function var_0_0.GetParent(arg_13_0)

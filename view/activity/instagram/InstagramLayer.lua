@@ -303,7 +303,7 @@ function var_0_0.UpdateCommentList(arg_27_0)
 			if var_29_0:GetType() == Instagram.TYPE_PLAYER_COMMENT then
 				local var_29_4, var_29_5 = var_29_0:GetIcon()
 
-				setImageSprite(arg_29_2:Find("main/head/icon"), GetSpriteFromAtlas(var_29_4, var_29_5))
+				setImageSprite(arg_29_2:Find("main/head/icon"), LoadSprite(var_29_4, var_29_5))
 			else
 				setImageSprite(arg_29_2:Find("main/head/icon"), LoadSprite("qicon/" .. var_29_0:GetIcon()), false)
 			end

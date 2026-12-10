@@ -23,34 +23,4 @@ function var_0_0.getTargetUI(arg_2_0)
 	assert(false)
 end
 
-function var_0_0.Destroy(arg_3_0)
-	if arg_3_0._state == var_0_0.STATES.DESTROY then
-		return
-	end
-
-	if not arg_3_0:GetLoaded() then
-		arg_3_0._state = var_0_0.STATES.DESTROY
-
-		return
-	end
-
-	arg_3_0._state = var_0_0.STATES.DESTROY
-
-	pg.DelegateInfo.Dispose(arg_3_0)
-	arg_3_0:OnDestroy()
-	arg_3_0:disposeEvent()
-	arg_3_0:cleanManagedTween()
-
-	arg_3_0._tf = nil
-
-	local var_3_0 = PoolMgr.GetInstance()
-	local var_3_1 = arg_3_0.uiname
-
-	if arg_3_0._go ~= nil and var_3_1 then
-		var_3_0:ReturnUI(var_3_1, arg_3_0._go)
-
-		arg_3_0._go = nil
-	end
-end
-
 return var_0_0

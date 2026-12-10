@@ -79,7 +79,6 @@ function var_0_0.init(arg_2_0)
 		arg_2_0.map_middle
 	}
 	arg_2_0.graphPath = GraphPath.New(import("GameCfg.BackHillGraphs.SpringFestival2023Graph"))
-	arg_2_0.loader = AutoLoader.New()
 end
 
 function var_0_0.didEnter(arg_4_0)
@@ -213,7 +212,7 @@ function var_0_0.PlayerOneFirework(arg_21_0)
 		setActive(var_21_1, true)
 		pg.CriMgr.GetInstance():PlaySoundEffect_V3(var_0_0.SFX_LIST[var_21_2])
 	else
-		arg_21_0.loader:GetPrefab("ui/" .. var_0_0.Id2EffectName[var_21_0], "", function(arg_23_0)
+		arg_21_0._loader:GetPrefab("ui/" .. var_0_0.Id2EffectName[var_21_0], "", true, function(arg_23_0)
 			pg.ViewUtils.SetSortingOrder(arg_23_0, 1)
 
 			arg_23_0.name = var_21_0
@@ -286,7 +285,6 @@ function var_0_0.willExit(arg_29_0)
 	arg_29_0:clearStudents()
 	arg_29_0:StopFireworksTimer()
 	arg_29_0:cleanManagedTween()
-	arg_29_0.loader:Clear()
 end
 
 function var_0_0.CheckTip(arg_30_0)

@@ -114,7 +114,7 @@ function var_0_0.UpdateSchedule(arg_9_0)
 		var_9_1 = "schedule_bg_kid"
 	end
 
-	arg_9_0.scheduleImg.sprite = GetSpriteFromAtlas("ui/Vote2023MainUI_atlas", var_9_1)
+	arg_9_0.scheduleImg.sprite = LoadSprite("ui/Vote2023MainUI_atlas", var_9_1)
 end
 
 function var_0_0.UpdateVotes(arg_10_0)
@@ -140,7 +140,7 @@ end
 
 function var_0_0.UpdateMainEntrance(arg_11_0)
 	local var_11_0 = arg_11_0:GetMainStageState()
-	local var_11_1 = GetSpriteFromAtlas("ui/Vote2023MainUI_atlas", "icon_main_" .. var_11_0)
+	local var_11_1 = LoadSprite("ui/Vote2023MainUI_atlas", "icon_main_" .. var_11_0)
 
 	arg_11_0.mainTr.sprite = var_11_1
 
@@ -207,7 +207,7 @@ end
 
 function var_0_0.UpdateSubEntrance(arg_15_0)
 	local var_15_0 = arg_15_0:GetSubStageState()
-	local var_15_1 = GetSpriteFromAtlas("ui/Vote2023MainUI_atlas", "icon_sub_" .. var_15_0)
+	local var_15_1 = LoadSprite("ui/Vote2023MainUI_atlas", "icon_sub_" .. var_15_0)
 
 	arg_15_0.subTr.sprite = var_15_1
 
@@ -241,7 +241,7 @@ end
 
 function var_0_0.UpdateExchangeEntrance(arg_18_0)
 	local var_18_0 = arg_18_0:GetExchangeState()
-	local var_18_1 = GetSpriteFromAtlas("ui/Vote2023MainUI_atlas", "icon_exchange_" .. var_18_0)
+	local var_18_1 = LoadSprite("ui/Vote2023MainUI_atlas", "icon_exchange_" .. var_18_0)
 
 	arg_18_0.exchangeTr.sprite = var_18_1
 
@@ -280,7 +280,7 @@ end
 
 function var_0_0.UpdateBillboardEntrance(arg_21_0)
 	local var_21_0 = arg_21_0:GetBillboardState()
-	local var_21_1 = GetSpriteFromAtlas("ui/Vote2023MainUI_atlas", "icon_billboard_" .. var_21_0)
+	local var_21_1 = LoadSprite("ui/Vote2023MainUI_atlas", "icon_billboard_" .. var_21_0)
 
 	arg_21_0.billboardTr.sprite = var_21_1
 

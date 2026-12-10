@@ -107,7 +107,6 @@ function var_0_0.OnInit(arg_2_0)
 		overlayType = LayerWeightConst.OVERLAY_UI_ADAPT
 	})
 
-	arg_2_0.loader = AutoLoader.New()
 	arg_2_0.searchBtn = arg_2_0._tf:Find("ActivityToggle/search_btn/btn")
 	arg_2_0.nameSearchInput = arg_2_0._tf:Find("ActivityToggle/search_btn/search")
 	arg_2_0.closeSearch = arg_2_0._tf:Find("ActivityToggle/search_btn/icon")
@@ -307,7 +306,7 @@ function var_0_0.onUpdateMemoryGroup(arg_28_0, arg_28_1, arg_28_2)
 	arg_28_0.memoryGroupInfos[arg_28_2] = var_28_0
 
 	setText(tf(arg_28_2):Find("title"), var_28_0.title)
-	arg_28_0.loader:GetSpriteQuiet("memoryicon/" .. var_28_0.icon, "", tf(arg_28_2):Find("BG"))
+	arg_28_0._loader:GetImageSprite("memoryicon/" .. var_28_0.icon, "", tf(arg_28_2):Find("BG"))
 
 	local var_28_1 = getProxy(PlayerProxy):getRawData().id
 	local var_28_2 = PlayerPrefs.GetInt("MEMORY_GROUP_NOTIFICATION" .. var_28_1 .. " " .. var_28_0.id, 0) == 1

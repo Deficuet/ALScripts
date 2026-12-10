@@ -16,7 +16,7 @@ end
 function var_0_0.Update(arg_2_0, arg_2_1, arg_2_2)
 	arg_2_0.themeVO = arg_2_1
 
-	LoadSpriteAtlasAsync("BackYardTheme/" .. arg_2_1.id, "", function(arg_3_0)
+	LoadSpriteAsync("BackYardTheme/" .. arg_2_1.id, "", function(arg_3_0)
 		arg_2_0.icon.sprite = arg_3_0
 	end)
 

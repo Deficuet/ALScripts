@@ -108,7 +108,7 @@ end
 
 function var_0_0.SetTransport(arg_10_0, arg_10_1, arg_10_2)
 	setText(arg_10_1:Find("name"), arg_10_2.name)
-	LoadImageSpriteAsync(arg_10_2.icon, arg_10_1:Find("picture"))
+	LoadImageSpriteAsync(arg_10_2.icon, "", arg_10_1:Find("picture"))
 
 	local var_10_0 = arg_10_0.taskProxy:getTaskById(arg_10_2.cost_task_id):getConfig("target_id_2")[1][2]
 

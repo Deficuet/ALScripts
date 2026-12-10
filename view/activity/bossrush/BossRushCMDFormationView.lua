@@ -223,7 +223,7 @@ function var_0_0.updateCommander(arg_26_0, arg_26_1, arg_26_2, arg_26_3, arg_26_
 
 		local var_26_5 = Commander.rarity2Frame(arg_26_3:getRarity())
 
-		setImageSprite(var_26_3, GetSpriteFromAtlas("weaponframes", "commander_" .. var_26_5))
+		setImageSprite(var_26_3, LoadSprite("weaponframes", "commander_" .. var_26_5))
 	end
 
 	if arg_26_4 then

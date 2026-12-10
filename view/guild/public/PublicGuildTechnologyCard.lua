@@ -6,7 +6,7 @@ function var_0_0.Update(arg_1_0, arg_1_1)
 	local var_1_2 = arg_1_1:getConfig("name")
 
 	arg_1_0.titleImg.text = var_1_2
-	arg_1_0.iconImag.sprite = GetSpriteFromAtlas("GuildTechnology", var_1_0)
+	arg_1_0.iconImag.sprite = LoadSprite("GuildTechnology", var_1_0)
 
 	local var_1_3 = arg_1_1:GetMaxLevel()
 	local var_1_4 = arg_1_1:GetLevel()

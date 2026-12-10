@@ -23,6 +23,10 @@ function var_0_0.didEnter(arg_3_0)
 	onButton(arg_3_0, arg_3_0._tf, function()
 		arg_3_0:emit(var_0_0.ON_CLOSE)
 	end, SFX_CANCEL)
+
+	if arg_3_0.contextData.newShip and arg_3_0.contextData.oldShip then
+		arg_3_0:updateStatistics()
+	end
 end
 
 local var_0_1 = {
@@ -87,8 +91,16 @@ function var_0_0.updateStatistics(arg_5_0)
 		setActive(var_5_16:GetChild(iter_5_3 - 1), true)
 	end
 
-	setPaintingPrefabAsync(arg_5_0.paintContain, var_5_0:getPainting(), "chuanwu")
-	setPaintingPrefabAsync(arg_5_0._paintingShadowTF, var_5_0:getPainting(), "chuanwu", function()
+	arg_5_0._loader:GetPaintingPrefab({
+		arg_5_0.paintContain,
+		var_5_0:getPainting(),
+		"chuanwu"
+	}, true, nil)
+	arg_5_0._loader:GetPaintingPrefab({
+		arg_5_0._paintingShadowTF,
+		var_5_0:getPainting(),
+		"chuanwu"
+	}, true, function()
 		local var_6_0 = findTF(arg_5_0._paintingShadowTF, "fitter"):GetChild(0)
 
 		var_6_0:GetComponent("Image").color = Color.New(0, 0, 0)
@@ -127,7 +139,7 @@ function var_0_0.updateStatistics(arg_5_0)
 		arg_7_0:SetParent(arg_5_0.qCharaContain)
 		arg_7_0:SetAction("stand", 0)
 	end)
-	GetSpriteFromAtlasAsync("newshipbg/bg_" .. var_5_0:rarity2bgPrintForGet(), "", function(arg_8_0)
+	LoadSpriteAsync("newshipbg/bg_" .. var_5_0:rarity2bgPrintForGet(), "", function(arg_8_0)
 		setImageSprite(arg_5_0._tf, arg_8_0, false)
 	end)
 
@@ -150,7 +162,7 @@ function var_0_0.updateStatistics(arg_5_0)
 	local var_5_25 = var_5_24:isBluePrintShip()
 	local var_5_26 = var_5_24:isMetaShip()
 
-	GetSpriteFromAtlasAsync("newshipbg/bg_" .. var_5_24:rarity2bgPrintForGet(), "", function(arg_10_0)
+	LoadSpriteAsync("newshipbg/bg_" .. var_5_24:rarity2bgPrintForGet(), "", function(arg_10_0)
 		setImageSprite(arg_5_0._bg, arg_10_0)
 	end)
 
@@ -159,16 +171,16 @@ function var_0_0.updateStatistics(arg_5_0)
 			setActive(arg_5_0.metaBg, false)
 		end
 
-		if arg_5_0.designBg and arg_5_0.designName ~= "raritydesign" .. var_5_24:getRarity() then
-			PoolMgr.GetInstance():ReturnUI(arg_5_0.designName, arg_5_0.designBg)
+		if not arg_5_0.requestDesign or arg_5_0.designName ~= "raritydesign" .. var_5_24:getRarity() then
+			if arg_5_0.requestDesign then
+				arg_5_0._loader:CancelRequest(arg_5_0.requestDesign)
 
-			arg_5_0.designBg = nil
-		end
+				arg_5_0.requestDesign = nil
+			end
 
-		if not arg_5_0.designBg then
-			PoolMgr.GetInstance():GetUI("raritydesign" .. var_5_24:getRarity(), true, function(arg_11_0)
+			arg_5_0.designName = "raritydesign" .. var_5_24:getRarity()
+			arg_5_0.requestDesign = arg_5_0._loader:GetPrefab("ui/" .. arg_5_0.designName, "", true, function(arg_11_0)
 				arg_5_0.designBg = arg_11_0
-				arg_5_0.designName = "raritydesign" .. var_5_24:getRarity()
 
 				arg_11_0.transform:SetParent(arg_5_0._shake, false)
 
@@ -178,7 +190,7 @@ function var_0_0.updateStatistics(arg_5_0)
 				arg_11_0.transform:SetSiblingIndex(1)
 				setActive(arg_11_0, true)
 			end)
-		else
+		elseif arg_5_0.designBg then
 			setActive(arg_5_0.designBg, true)
 		end
 	elseif var_5_26 then
@@ -186,16 +198,16 @@ function var_0_0.updateStatistics(arg_5_0)
 			setActive(arg_5_0.designBg, false)
 		end
 
-		if arg_5_0.metaBg and arg_5_0.metaName ~= "raritymeta" .. var_5_24:getRarity() then
-			PoolMgr.GetInstance():ReturnUI(arg_5_0.metaName, arg_5_0.metaBg)
+		if not arg_5_0.requestMeta or arg_5_0.metaName ~= "raritymeta" .. var_5_24:getRarity() then
+			if arg_5_0.requestMeta then
+				arg_5_0._loader:CancelRequest(arg_5_0.requestMeta)
 
-			arg_5_0.metaBg = nil
-		end
+				arg_5_0.requestMeta = nil
+			end
 
-		if not arg_5_0.metaBg then
-			PoolMgr.GetInstance():GetUI("raritymeta" .. var_5_24:getRarity(), true, function(arg_12_0)
+			arg_5_0.metaName = "raritymeta" .. var_5_24:getRarity()
+			arg_5_0.requestMeta = arg_5_0._loader:GetPrefab("ui/" .. arg_5_0.metaName, "", true, function(arg_12_0)
 				arg_5_0.metaBg = arg_12_0
-				arg_5_0.metaName = "raritymeta" .. var_5_24:getRarity()
 
 				arg_12_0.transform:SetParent(arg_5_0._shake, false)
 
@@ -205,7 +217,7 @@ function var_0_0.updateStatistics(arg_5_0)
 				arg_12_0.transform:SetSiblingIndex(1)
 				setActive(arg_12_0, true)
 			end)
-		else
+		elseif arg_5_0.metaBg then
 			setActive(arg_5_0.metaBg, true)
 		end
 	else
@@ -218,7 +230,7 @@ function var_0_0.updateStatistics(arg_5_0)
 		end
 	end
 
-	PoolMgr.GetInstance():GetUI("tupo_" .. var_5_24:getRarity(), true, function(arg_13_0)
+	arg_5_0._loader:GetPrefab("ui/tupo_" .. var_5_24:getRarity(), "", true, function(arg_13_0)
 		arg_13_0.transform:SetParent(arg_5_0._tf, false)
 
 		arg_13_0.transform.localPosition = Vector3(1, 1, 1)
@@ -227,7 +239,7 @@ function var_0_0.updateStatistics(arg_5_0)
 		arg_13_0.transform:SetSiblingIndex(4)
 		setActive(arg_13_0, true)
 	end)
-	PoolMgr.GetInstance():GetUI(var_5_24:isMetaShip() and "tupo_meta" or "tupo", true, function(arg_14_0)
+	arg_5_0._loader:GetPrefab("ui/" .. (var_5_24:isMetaShip() and "tupo_meta" or "tupo"), "", true, function(arg_14_0)
 		arg_14_0.transform:SetParent(arg_5_0._tf, false)
 
 		arg_14_0.transform.localPosition = Vector3(1, 1, 1)
@@ -272,15 +284,6 @@ function var_0_0.willExit(arg_18_0)
 	end
 
 	arg_18_0:recycleSpineChar()
-
-	if arg_18_0.designBg then
-		PoolMgr.GetInstance():ReturnUI(arg_18_0.designName, arg_18_0.designBg)
-	end
-
-	if arg_18_0.metaBg then
-		PoolMgr.GetInstance():ReturnUI(arg_18_0.metaName, arg_18_0.metaBg)
-	end
-
 	arg_18_0:stopVoice()
 
 	if arg_18_0.loadedCVBankName then

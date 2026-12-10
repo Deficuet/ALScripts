@@ -310,7 +310,7 @@ function var_0_0.displayBBAnim(arg_24_0, arg_24_1)
 		local var_24_4 = getProxy(PlayerProxy):getRawData()
 		local var_24_5 = getProxy(BayProxy):getShipById(var_24_4.character)
 
-		PoolMgr.GetInstance():GetSpineChar(var_24_5:getPrefab(), false, function(arg_27_0)
+		arg_24_0._loader:GetSpineChar(var_24_5:getPrefab(), false, function(arg_27_0)
 			arg_24_0.model = arg_27_0
 			arg_24_0.model.transform.localScale = Vector3(0.5, 0.5, 1)
 

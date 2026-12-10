@@ -13,6 +13,8 @@ function var_0_0.Ctor(arg_1_0)
 	arg_1_0.checkHandle = UpdateBeat:CreateListener(arg_1_0.WatchStep, arg_1_0)
 end
 
+local var_0_1 = 0
+
 function var_0_0.GC(arg_2_0, arg_2_1)
 	arg_2_0.needUnityGC = true
 
@@ -44,8 +46,7 @@ function var_0_0.GCFinal(arg_4_0)
 		arg_4_0.needUnityGC = false
 
 		Canvas.ForceUpdateCanvases()
-		PoolMgr.GetInstance():DestroyAllSprite()
-		ResourceMgr.Inst:ResUnloadAsync()
+		pg.PoolMgr.GetInstance():GCHandle()
 		LuaHelper.UnityGC()
 	end
 

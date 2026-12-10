@@ -112,7 +112,11 @@ function var_0_0.UpdateView(arg_18_0)
 	if arg_18_0.paintName ~= "" then
 		arg_18_0.paintingName = checkABExist("painting/" .. arg_18_0.paintName .. "_n") and arg_18_0.paintName .. "_n" or arg_18_0.paintName
 
-		setPaintingPrefab(arg_18_0.uiPaintTF, arg_18_0.paintingName, "duihua")
+		arg_18_0._loader:GetPaintingPrefab({
+			arg_18_0.uiPaintTF,
+			arg_18_0.paintingName,
+			"duihua"
+		}, false, nil)
 		setText(arg_18_0.uiOrderDescText, pg.activity_mall_custom_order[arg_18_0.showId].desc)
 		setText(arg_18_0.uiOrderNameText, i18n("mall_order_char_header") .. arg_18_0.showName)
 	end
@@ -189,7 +193,11 @@ end
 function var_0_0.ShowCompleteDialogue(arg_28_0, arg_28_1)
 	arg_28_0.completeCb = arg_28_1
 
-	setPaintingPrefab(arg_28_0.uiDialogueTF:Find("paint"), arg_28_0.paintName, "duihua")
+	arg_28_0._loader:GetPaintingPrefab({
+		arg_28_0.uiDialogueTF:Find("paint"),
+		arg_28_0.paintName,
+		"duihua"
+	}, false, nil)
 
 	local var_28_0 = pg.activity_mall_custom_order[arg_28_0.showId].word.finished_word[1]
 

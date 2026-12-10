@@ -18,7 +18,7 @@ var_0_0.Fields = {
 	rtEffectB = "userdata",
 	twTimerId = "number",
 	wsMapArtifacts = "table",
-	displayRangeTimer = "table",
+	wsMapItems = "table",
 	wsMapFleets = "table",
 	transform = "userdata",
 	wsMapResource = "table",
@@ -26,11 +26,12 @@ var_0_0.Fields = {
 	rtCells = "userdata",
 	displayRangeLines = "table",
 	wsTimer = "table",
-	wsMapItems = "table",
+	panelRequest = "table",
 	transportDisplay = "number",
 	wsCarryItems = "table",
 	rangeVisible = "boolean",
 	wsMapTransports = "table",
+	displayRangeTimer = "table",
 	rtEffectC = "userdata"
 }
 var_0_0.Listeners = {
@@ -99,14 +100,20 @@ function var_0_0.Unload(arg_7_0)
 	arg_7_0.wsMapResource:Unload()
 
 	if arg_7_0.transform then
-		PoolMgr.GetInstance():ReturnPrefab("world/object/world_plane", "world_plane", arg_7_0.transform.gameObject, true)
-
 		arg_7_0.transform = nil
+	end
+
+	if arg_7_0.panelRequest then
+		arg_7_0:GetLoader():CancelRequest(arg_7_0.panelRequest)
+
+		arg_7_0.panelRequest = nil
 	end
 end
 
 function var_0_0.InitPlane(arg_8_0, arg_8_1)
-	PoolMgr.GetInstance():GetPrefab("world/object/world_plane", "world_plane", true, function(arg_9_0)
+	assert(not arg_8_0.panelRequest)
+
+	arg_8_0.panelRequest = arg_8_0:GetLoader():GetPrefab("world/object/world_plane", "world_plane", true, function(arg_9_0)
 		arg_8_0.transform = arg_9_0.transform
 
 		setActive(arg_8_0.transform, false)
@@ -133,7 +140,7 @@ function var_0_0.InitPlane(arg_8_0, arg_8_1)
 		local var_9_4 = var_9_3:Find("mask/sea")
 
 		setImageAlpha(var_9_4, 0)
-		GetSpriteFromAtlasAsync("chapter/pic/" .. var_9_1.assetSea, var_9_1.assetSea, function(arg_10_0)
+		LoadSpriteAsync("chapter/pic/" .. var_9_1.assetSea, var_9_1.assetSea, function(arg_10_0)
 			if var_9_4 then
 				setImageSprite(var_9_4, arg_10_0, false)
 				setImageAlpha(var_9_4, 1)

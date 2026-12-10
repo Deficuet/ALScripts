@@ -195,10 +195,15 @@ function var_0_0.UpdateShip(arg_17_0, arg_17_1)
 	end)
 	arg_17_0.UIlist:align(var_17_0)
 	setScrollText(arg_17_0.nameTxt, arg_17_1:GetColorName())
-	setPaintingPrefabAsync(arg_17_0.paintingTr, arg_17_1:getPainting(), "biandui", nil, {
-		skinID = arg_17_1:getSkinId(),
-		rotateZ = arg_17_0.paintingDefaultAngle.z
-	})
+	arg_17_0:GetLoader():GetPaintingPrefab({
+		arg_17_0.paintingTr,
+		arg_17_1:getPainting(),
+		"biandui",
+		[6] = {
+			skinID = arg_17_1:getSkinId(),
+			rotateZ = arg_17_0.paintingDefaultAngle.z
+		}
+	}, true, nil)
 
 	local var_17_2 = arg_17_1:rarity2bgPrint()
 
@@ -206,7 +211,7 @@ function var_0_0.UpdateShip(arg_17_0, arg_17_1)
 
 	local var_17_3 = arg_17_1:getShipType()
 
-	setImageSprite(arg_17_0.shipType, GetSpriteFromAtlas("shiptype", shipType2print(var_17_3)))
+	setImageSprite(arg_17_0.shipType, LoadSprite("shiptype", shipType2print(var_17_3)))
 
 	local var_17_4, var_17_5 = arg_17_1:GetFrameAndEffect(true)
 
@@ -364,10 +369,8 @@ function var_0_0.Disable(arg_32_0)
 end
 
 function var_0_0.OnDispose(arg_33_0)
-	local var_33_0 = arg_33_0.displayShip
-
-	if var_33_0 then
-		retPaintingPrefab(arg_33_0.paintingTr, var_33_0:getPainting())
+	if arg_33_0.displayShip then
+		arg_33_0:GetLoader():RemoveInst(arg_33_0.paintingTr)
 	end
 
 	ClearEventTrigger(arg_33_0.eventTrigger)

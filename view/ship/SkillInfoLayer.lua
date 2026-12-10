@@ -100,7 +100,7 @@ function var_0_0.showBase(arg_13_0)
 
 	local var_13_2 = getSkillConfig(var_13_0)
 
-	LoadImageSpriteAsync("skillicon/" .. var_13_2.icon, arg_13_0.skillInfoIcon)
+	LoadImageSpriteAsync("skillicon/" .. var_13_2.icon, "", arg_13_0.skillInfoIcon)
 
 	local var_13_3 = not arg_13_0.contextData.fromNewShip and var_13_1 and var_13_1.level < #var_13_2 and var_13_1.id ~= 22262 and var_13_1.id ~= 22261
 

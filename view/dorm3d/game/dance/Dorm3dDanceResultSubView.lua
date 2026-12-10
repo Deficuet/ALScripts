@@ -63,8 +63,8 @@ function var_0_0.Flush(arg_5_0)
 	for iter_5_1 = 1, #arg_5_0.contextData.cucoloris do
 		local var_5_6 = arg_5_0.resultCucoloris:GetChild(iter_5_1 - 1)
 
-		LoadImageSpriteAtlasAsync(arg_5_0.contextData.cucoloris[iter_5_1]:GetIcon(), "", var_5_6:Find("Image"), true)
-		LoadImageSpriteAtlasAsync(arg_5_0.contextData.cucoloris[iter_5_1]:GetOutline(), "", var_5_6:Find("outline"), true)
+		LoadImageSpriteAsync(arg_5_0.contextData.cucoloris[iter_5_1]:GetIcon(), "", var_5_6:Find("Image"), true)
+		LoadImageSpriteAsync(arg_5_0.contextData.cucoloris[iter_5_1]:GetOutline(), "", var_5_6:Find("outline"), true)
 		setText(var_5_6:Find("match"), i18n("dorm3d_cafe_minigame6", var_5_1[iter_5_1].match))
 		setActive(var_5_6:Find("match"), false)
 		setImageAlpha(var_5_6:Find("Image"), 1)

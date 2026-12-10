@@ -205,7 +205,7 @@ function var_0_0.didEnter(arg_5_0)
 
 		if var_17_7 then
 			setActive(var_17_7, true)
-			setImageSprite(var_17_7, GetSpriteFromAtlas("shiptype", shipType2print(var_5_5[arg_17_1 + 1][2])))
+			setImageSprite(var_17_7, LoadSprite("shiptype", shipType2print(var_5_5[arg_17_1 + 1][2])))
 		end
 	end)
 
@@ -560,7 +560,7 @@ function var_0_0.initCommander(arg_45_0, arg_45_1, arg_45_2)
 		if var_45_2 then
 			local var_45_6 = Commander.rarity2Frame(var_45_2:getRarity())
 
-			setImageSprite(var_45_5:Find("frame"), GetSpriteFromAtlas("weaponframes", "commander_" .. var_45_6))
+			setImageSprite(var_45_5:Find("frame"), LoadSprite("weaponframes", "commander_" .. var_45_6))
 			GetImageSpriteFromAtlasAsync("CommanderHrz/" .. var_45_2:getPainting(), "", var_45_5:Find("mask/icon"))
 		end
 

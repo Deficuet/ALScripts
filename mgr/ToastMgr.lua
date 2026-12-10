@@ -2,7 +2,6 @@ pg = pg or {}
 pg.ToastMgr = singletonClass("ToastMgr")
 
 local var_0_0 = pg.ToastMgr
-local var_0_1 = require("Mgr/Pool/PoolPlural")
 
 var_0_0.TYPE_ATTIRE = "Attire"
 var_0_0.TYPE_TECPOINT = "Tecpoint"
@@ -46,7 +45,7 @@ var_0_0.ToastInfo = {
 }
 
 function var_0_0.Init(arg_1_0, arg_1_1)
-	LoadAndInstantiateAsync("ui", "ToastUI", function(arg_2_0)
+	LoadAnyAsync("ui/ToastUI", "", typeof(GameObject), function(arg_2_0)
 		arg_1_0._go = arg_2_0
 
 		arg_1_0._go:SetActive(false)
@@ -83,7 +82,7 @@ function var_0_0.Init(arg_1_0, arg_1_1)
 
 			local var_2_4 = var_2_1.gameObject
 
-			arg_1_0.pools[iter_2_4] = var_0_1.New(var_2_4, 5)
+			arg_1_0.pools[iter_2_4] = PoolUtil.New(var_2_4, 5)
 		end
 
 		arg_1_0:ResetUIDandHistory()
@@ -91,7 +90,7 @@ function var_0_0.Init(arg_1_0, arg_1_1)
 		if arg_1_1 then
 			arg_1_1()
 		end
-	end, true, true)
+	end)
 end
 
 function var_0_0.ResetUIDandHistory(arg_3_0)
@@ -151,7 +150,7 @@ function var_0_0.Toast(arg_5_0)
 			setActive(arg_5_0._tf, false)
 
 			for iter_7_0, iter_7_1 in pairs(arg_5_0.pools) do
-				iter_7_1:ClearItems(false)
+				iter_7_1:ClearItems()
 			end
 		end
 	end)
@@ -204,7 +203,7 @@ function var_0_0.UpdateCombatUI(arg_12_0, arg_12_1, arg_12_2, arg_12_3)
 	local var_12_0 = arg_12_0:GetAndSet(arg_12_1.type, arg_12_0.container)
 	local var_12_1 = pg.item_data_battleui[arg_12_1.info.id]
 
-	LoadImageSpriteAsync("Props/" .. var_12_1.display_icon, var_12_0.transform:Find("content/icon"), true)
+	LoadImageSpriteAsync("Props/" .. var_12_1.display_icon, "", var_12_0.transform:Find("content/icon"), true)
 	setText(var_12_0.transform:Find("content/name"), var_12_1.name)
 	setText(var_12_0.transform:Find("content/label"), i18n("battle_ui_unlock"))
 
@@ -284,7 +283,7 @@ function var_0_0.UpdateTecpoint(arg_17_0, arg_17_1, arg_17_2, arg_17_3)
 			local var_17_9 = var_17_7.transform:Find("AttrText")
 			local var_17_10 = var_17_7.transform:Find("ValueText")
 			local var_17_11 = var_17_2[iter_17_0]
-			local var_17_12 = GetSpriteFromAtlas("ShipType", "buffitem_tec_" .. var_17_11)
+			local var_17_12 = LoadSprite("ShipType", "buffitem_tec_" .. var_17_11)
 
 			setImageSprite(var_17_8.transform, var_17_12)
 			setText(var_17_9.transform, AttributeType.Type2Name(pg.attribute_info_by_type[var_17_3].name))
@@ -364,7 +363,7 @@ function var_0_0.UpdateTrophy(arg_29_0, arg_29_1, arg_29_2, arg_29_3)
 	local var_29_0 = arg_29_0:GetAndSet(arg_29_1.type, arg_29_0.container)
 	local var_29_1 = pg.medal_template[arg_29_1.info.id]
 
-	LoadImageSpriteAsync("medal/s_" .. var_29_1.icon, var_29_0.transform:Find("content/icon"), true)
+	LoadImageSpriteAsync("medal/s_" .. var_29_1.icon, "", var_29_0.transform:Find("content/icon"), true)
 	setText(var_29_0.transform:Find("content/name"), var_29_1.name)
 	setText(var_29_0.transform:Find("content/label"), i18n("trophy_achieved"))
 
@@ -521,7 +520,7 @@ function var_0_0.UpdateCrusing(arg_42_0, arg_42_1, arg_42_2, arg_42_3)
 		id = var_42_1
 	})
 
-	LoadImageSpriteAtlasAsync(var_42_4:getIcon(), "", var_42_3:Find("PointIcon"), true)
+	LoadImageSpriteAsync(var_42_4:getIcon(), "", var_42_3:Find("PointIcon"), true)
 	setText(var_42_3:Find("info/name"), var_42_4:getName())
 	setText(var_42_3:Find("info/pt"), "+" .. var_42_2)
 	setAnchoredPosition(var_42_3, {
@@ -556,7 +555,7 @@ function var_0_0.UpdateVote(arg_45_0, arg_45_1, arg_45_2, arg_45_3)
 	})
 	local var_45_4 = tf(arg_45_0:GetAndSet(arg_45_1.type, arg_45_0.container))
 
-	LoadImageSpriteAtlasAsync(var_45_3:getIcon(), "", var_45_4:Find("PointIcon"), true)
+	LoadImageSpriteAsync(var_45_3:getIcon(), "", var_45_4:Find("PointIcon"), true)
 	setText(var_45_4:Find("info/name"), var_45_3:getName())
 	setText(var_45_4:Find("info/pt"), "+" .. var_45_2)
 	setAnchoredPosition(var_45_4, {
@@ -613,6 +612,6 @@ function var_0_0.Dispose(arg_51_0)
 	arg_51_0:ResetUIDandHistory()
 
 	for iter_51_0, iter_51_1 in pairs(arg_51_0.pools) do
-		iter_51_1:Clear(false)
+		iter_51_1:Clear()
 	end
 end

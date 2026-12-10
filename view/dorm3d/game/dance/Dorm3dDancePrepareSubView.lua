@@ -19,7 +19,7 @@ function var_0_0.Flush(arg_2_0)
 	for iter_2_0 = 1, #arg_2_0.contextData.cucoloris do
 		local var_2_0 = arg_2_0.prepareCucoloris:GetChild(iter_2_0 - 1)
 
-		LoadImageSpriteAtlasAsync(arg_2_0.contextData.cucoloris[iter_2_0]:GetIcon(), "", var_2_0:Find("Image"), true)
+		LoadImageSpriteAsync(arg_2_0.contextData.cucoloris[iter_2_0]:GetIcon(), "", var_2_0:Find("Image"), true)
 	end
 end
 

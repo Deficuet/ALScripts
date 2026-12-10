@@ -1,5 +1,4 @@
 local var_0_0 = class("MapBuilderSP", import(".MapBuilder"))
-local var_0_1 = import("Mgr/Pool/PoolPlural")
 
 var_0_0.DISPLAY = {
 	STORY = 2,
@@ -59,16 +58,16 @@ function var_0_0.OnInit(arg_4_0)
 	setActive(arg_4_0.unreleasedNodeTpl, false)
 
 	arg_4_0.pools = {
-		[arg_4_0.storyNodeTpl] = var_0_1.New(go(arg_4_0.storyNodeTpl), 0),
-		[arg_4_0.oneLineTpl] = var_0_1.New(go(arg_4_0.oneLineTpl), 0),
-		[arg_4_0.branchHeadTpl] = var_0_1.New(go(arg_4_0.branchHeadTpl), 0),
-		[arg_4_0.branchCenterTpl] = var_0_1.New(go(arg_4_0.branchCenterTpl), 0),
-		[arg_4_0.branchUpTpl] = var_0_1.New(go(arg_4_0.branchUpTpl), 0),
-		[arg_4_0.branchDownTpl] = var_0_1.New(go(arg_4_0.branchDownTpl), 0),
-		[arg_4_0.unionTailTpl] = var_0_1.New(go(arg_4_0.unionTailTpl), 0),
-		[arg_4_0.unionCenterTpl] = var_0_1.New(go(arg_4_0.unionCenterTpl), 0),
-		[arg_4_0.unionUpTpl] = var_0_1.New(go(arg_4_0.unionUpTpl), 0),
-		[arg_4_0.unionDownTpl] = var_0_1.New(go(arg_4_0.unionDownTpl), 0)
+		[arg_4_0.storyNodeTpl] = PoolUtil.New(go(arg_4_0.storyNodeTpl), 0),
+		[arg_4_0.oneLineTpl] = PoolUtil.New(go(arg_4_0.oneLineTpl), 0),
+		[arg_4_0.branchHeadTpl] = PoolUtil.New(go(arg_4_0.branchHeadTpl), 0),
+		[arg_4_0.branchCenterTpl] = PoolUtil.New(go(arg_4_0.branchCenterTpl), 0),
+		[arg_4_0.branchUpTpl] = PoolUtil.New(go(arg_4_0.branchUpTpl), 0),
+		[arg_4_0.branchDownTpl] = PoolUtil.New(go(arg_4_0.branchDownTpl), 0),
+		[arg_4_0.unionTailTpl] = PoolUtil.New(go(arg_4_0.unionTailTpl), 0),
+		[arg_4_0.unionCenterTpl] = PoolUtil.New(go(arg_4_0.unionCenterTpl), 0),
+		[arg_4_0.unionUpTpl] = PoolUtil.New(go(arg_4_0.unionUpTpl), 0),
+		[arg_4_0.unionDownTpl] = PoolUtil.New(go(arg_4_0.unionDownTpl), 0)
 	}
 	arg_4_0.nodeTplWidth = arg_4_0.storyNodeTpl.rect.width
 	arg_4_0.oneLineWidth = arg_4_0.oneLineTpl.rect.width
@@ -304,7 +303,7 @@ function var_0_0.UpdateView(arg_24_0)
 
 	local var_24_2 = var_24_0:getMapTitleNumber()
 
-	arg_24_0.sceneParent.loader:GetSpriteQuiet("chapterno", "chapter" .. var_24_2, arg_24_0.sceneParent.chapterNoTitle, true)
+	arg_24_0._loader:GetImageSprite("chapterno", "chapter" .. var_24_2, arg_24_0.sceneParent.chapterNoTitle, true)
 
 	arg_24_0.contextData.displayMode = arg_24_0.contextData.displayMode or var_0_0.DISPLAY.BATTLE
 
@@ -569,7 +568,7 @@ function var_0_0.UpdateMapItem(arg_29_0, arg_29_1, arg_29_2)
 		local var_29_40 = var_29_36:GetComponent(typeof(CanvasGroup))
 		local var_29_41 = arg_29_2:GetDailyBonusIconName()
 
-		arg_29_0.sceneParent.loader:GetSprite("ui/levelmainscene_atlas", var_29_41, var_29_37)
+		arg_29_0._loader:GetImageSprite("ui/levelmainscene_atlas", var_29_41, var_29_37)
 
 		if var_29_38 and arg_29_0.bonusPtIconPath then
 			if var_29_39 then
@@ -673,9 +672,9 @@ function var_0_0.RecyclePools(arg_35_0)
 	arg_35_0.storyNodeTFsById = {}
 end
 
-local var_0_2 = 1
-local var_0_3 = 2
-local var_0_4 = 3
+local var_0_1 = 1
+local var_0_2 = 2
+local var_0_3 = 3
 
 function var_0_0.UpdateStoryNodeStatus(arg_36_0)
 	local var_36_0 = 0
@@ -694,8 +693,8 @@ function var_0_0.UpdateStoryNodeStatus(arg_36_0)
 		local var_36_6 = var_36_5:GetConfigID()
 		local var_36_7 = var_36_5:GetPreEvent()
 		local var_36_8 = false
-		local var_36_9 = var_36_7 == 0 and true or var_36_3[var_36_7].status == var_0_4
-		local var_36_10 = var_0_2
+		local var_36_9 = var_36_7 == 0 and true or var_36_3[var_36_7].status == var_0_3
+		local var_36_10 = var_0_1
 		local var_36_11 = var_36_5:GetStoryName()
 		local var_36_12 = false
 
@@ -743,9 +742,9 @@ function var_0_0.UpdateStoryNodeStatus(arg_36_0)
 		end
 
 		if var_36_12 then
-			var_36_10 = var_0_4
-		elseif var_36_9 then
 			var_36_10 = var_0_3
+		elseif var_36_9 then
+			var_36_10 = var_0_2
 		end
 
 		var_36_3[var_36_6].status = var_36_10
@@ -1148,14 +1147,14 @@ function var_0_0.UpdateStory(arg_40_0)
 			x = var_40_2
 		})
 		setText(var_40_16:Find("text"), arg_40_0.spStoryUnreleasedNode:GetDisplayName())
-		ResourceMgr.Inst:getAssetAsync("ui/" .. arg_40_0.spStoryUnreleasedNode:GetCleanAnimator(), "", UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_56_0)
-			local var_56_0 = Instantiate(arg_56_0)
+		LoadAnyAsync("ui/" .. arg_40_0.spStoryUnreleasedNode:GetCleanAnimator(), nil, typeof(GameObject), function(arg_56_0)
+			local var_56_0 = arg_56_0
 			local var_56_1 = Vector3.New(-525, 0, 380)
 
 			tf(var_56_0).localPosition = var_56_1
 
 			setParent(var_56_0, var_40_16)
-		end), true, true)
+		end)
 	end
 
 	local var_40_17 = arg_40_0.spStoryNodes
@@ -1167,7 +1166,7 @@ function var_0_0.UpdateStory(arg_40_0)
 		local var_40_21 = arg_40_0.storyNodeTFsById[var_40_19].nodeTF
 		local var_40_22 = var_40_21:Find("info/bk/title_form/title")
 
-		if var_40_20 == var_0_2 then
+		if var_40_20 == var_0_1 then
 			local var_40_23 = var_40_18:GetUnlockDesc()
 			local var_40_24 = ""
 
@@ -1196,9 +1195,9 @@ function var_0_0.UpdateStory(arg_40_0)
 
 		local var_40_26 = var_40_18:GetType()
 
-		setActive(var_40_21:Find("circle/lock"), var_40_20 == var_0_2)
+		setActive(var_40_21:Find("circle/lock"), var_40_20 == var_0_1)
 
-		if var_40_20 == var_0_2 then
+		if var_40_20 == var_0_1 then
 			setActive(var_40_21:Find("circle/Story"), false)
 			setActive(var_40_21:Find("circle/Battle"), false)
 			setActive(var_40_21:Find("circle/Option"), false)
@@ -1207,20 +1206,20 @@ function var_0_0.UpdateStory(arg_40_0)
 			setActive(var_40_21:Find("circle/Option"), false)
 			setActive(var_40_21:Find("circle/Story"), true)
 			setActive(var_40_21:Find("circle/Battle"), false)
-			setActive(var_40_21:Find("circle/Story/Done"), var_40_20 == var_0_4)
+			setActive(var_40_21:Find("circle/Story/Done"), var_40_20 == var_0_3)
 		elseif var_40_26 == ActivitySpStoryNode.NODE_TYPE.OPTION_BRANCH then
 			setActive(var_40_21:Find("circle/Option"), true)
 			setActive(var_40_21:Find("circle/Story"), false)
 			setActive(var_40_21:Find("circle/Battle"), false)
-			setActive(var_40_21:Find("circle/Option/Done"), var_40_20 == var_0_4)
+			setActive(var_40_21:Find("circle/Option/Done"), var_40_20 == var_0_3)
 		elseif var_40_26 == ActivitySpStoryNode.NODE_TYPE.BATTLE then
 			setActive(var_40_21:Find("circle/Story"), false)
 			setActive(var_40_21:Find("circle/Option"), false)
 			setActive(var_40_21:Find("circle/Battle"), var_40_26 == ActivitySpStoryNode.NODE_TYPE.BATTLE)
-			setActive(var_40_21:Find("circle/Battle/Done"), var_40_20 == var_0_4)
+			setActive(var_40_21:Find("circle/Battle/Done"), var_40_20 == var_0_3)
 		end
 
-		local var_40_27 = var_40_20 == var_0_4
+		local var_40_27 = var_40_20 == var_0_3
 
 		setActive(var_40_21:Find("circle/progress"), var_40_27)
 
@@ -1237,7 +1236,7 @@ function var_0_0.UpdateStory(arg_40_0)
 		end
 
 		onButton(arg_40_0, var_40_21, function()
-			if var_40_20 == var_0_2 then
+			if var_40_20 == var_0_1 then
 				return
 			end
 
@@ -1305,7 +1304,7 @@ function var_0_0.Move2UnlockStory(arg_61_0)
 	for iter_61_0 = #var_61_0, 1, -1 do
 		local var_61_2 = var_61_0[iter_61_0]:GetConfigID()
 
-		if arg_61_0.storyNodeStatus[var_61_2].status > var_0_2 then
+		if arg_61_0.storyNodeStatus[var_61_2].status > var_0_1 then
 			var_61_1 = var_61_2
 
 			break
@@ -1332,7 +1331,7 @@ function var_0_0.SwitchStoryMapAndBGM(arg_62_0)
 		local var_62_4 = var_62_3[iter_62_0]
 		local var_62_5 = var_62_4:GetConfigID()
 
-		if arg_62_0.storyNodeStatus[var_62_5].status == var_0_4 then
+		if arg_62_0.storyNodeStatus[var_62_5].status == var_0_3 then
 			var_62_0, var_62_1 = var_62_4:GetCleanBG(), var_62_4:GetCleanBGM()
 			var_62_2 = var_62_4:GetCleanAnimator()
 		else

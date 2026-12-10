@@ -977,7 +977,7 @@ function long2int(arg_116_0)
 end
 
 function OnSliderWithButton(arg_117_0, arg_117_1, arg_117_2)
-	local var_117_0 = arg_117_1:GetComponent("Slider")
+	local var_117_0 = arg_117_1:GetComponent(typeof(Slider))
 
 	var_117_0.onValueChanged:RemoveAllListeners()
 	pg.DelegateInfo.Add(arg_117_0, var_117_0.onValueChanged)

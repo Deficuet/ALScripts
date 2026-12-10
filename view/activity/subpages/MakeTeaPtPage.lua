@@ -312,7 +312,7 @@ function var_0_0.loadMv(arg_24_0)
 
 	arg_24_0.isLoading = true
 
-	PoolMgr.GetInstance():GetUI(var_24_0, true, function(arg_25_0)
+	arg_24_0._loader:GetPrefab("ui/" .. var_24_0, "", true, function(arg_25_0)
 		arg_24_0.mvGo = arg_25_0
 		arg_24_0.mvName = var_24_0
 		arg_24_0.mvManaCpkUI = GetComponent(findTF(arg_24_0.mvGo, "video/cpk"), typeof(CriManaCpkUI))

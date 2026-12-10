@@ -3478,6 +3478,2896 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.weapon_property_3[2987000] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 8,
+		base = 1009,
+		id = 2987000,
+		queue = 1,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667019,
+			29667019
+		},
+		barrage_ID = {
+			29667013,
+			29667014
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987001] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 9,
+		base = 1009,
+		id = 2987001,
+		queue = 1,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667019,
+			29667019
+		},
+		barrage_ID = {
+			29667013,
+			29667014
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987002] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 10,
+		base = 1009,
+		id = 2987002,
+		queue = 1,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667019,
+			29667019
+		},
+		barrage_ID = {
+			29667013,
+			29667014
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987003] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 12,
+		base = 1009,
+		id = 2987003,
+		queue = 1,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667019,
+			29667019
+		},
+		barrage_ID = {
+			29667013,
+			29667014
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987004] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 14,
+		base = 1009,
+		id = 2987004,
+		queue = 1,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667019,
+			29667019
+		},
+		barrage_ID = {
+			29667013,
+			29667014
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987005] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 8,
+		base = 1009,
+		id = 2987005,
+		queue = 2,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667022,
+			29667022
+		},
+		barrage_ID = {
+			29667017,
+			29667018
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987006] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 9,
+		base = 1009,
+		id = 2987006,
+		queue = 2,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667022,
+			29667022
+		},
+		barrage_ID = {
+			29667017,
+			29667018
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987007] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 10,
+		base = 1009,
+		id = 2987007,
+		queue = 2,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667022,
+			29667022
+		},
+		barrage_ID = {
+			29667017,
+			29667018
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987008] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 12,
+		base = 1009,
+		id = 2987008,
+		queue = 2,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667022,
+			29667022
+		},
+		barrage_ID = {
+			29667017,
+			29667018
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987009] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 14,
+		base = 1009,
+		id = 2987009,
+		queue = 2,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667022,
+			29667022
+		},
+		barrage_ID = {
+			29667017,
+			29667018
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987010] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 8,
+		base = 1009,
+		id = 2987010,
+		queue = 1,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667029,
+			29667029,
+			29667029,
+			29667029
+		},
+		barrage_ID = {
+			29667019,
+			29667020,
+			29667021,
+			29667022
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987011] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 9,
+		base = 1009,
+		id = 2987011,
+		queue = 1,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667029,
+			29667029,
+			29667029,
+			29667029
+		},
+		barrage_ID = {
+			29667019,
+			29667020,
+			29667021,
+			29667022
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987012] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 10,
+		base = 1009,
+		id = 2987012,
+		queue = 1,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667029,
+			29667029,
+			29667029,
+			29667029
+		},
+		barrage_ID = {
+			29667019,
+			29667020,
+			29667021,
+			29667022
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987013] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 12,
+		base = 1009,
+		id = 2987013,
+		queue = 1,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667029,
+			29667029,
+			29667029,
+			29667029
+		},
+		barrage_ID = {
+			29667019,
+			29667020,
+			29667021,
+			29667022
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987014] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 14,
+		base = 1009,
+		id = 2987014,
+		queue = 1,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667029,
+			29667029,
+			29667029,
+			29667029
+		},
+		barrage_ID = {
+			29667019,
+			29667020,
+			29667021,
+			29667022
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987015] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 8,
+		base = 1009,
+		id = 2987015,
+		queue = 2,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667030,
+			29667031,
+			29667030,
+			29667031
+		},
+		barrage_ID = {
+			29667023,
+			29667024,
+			29667025,
+			29667026
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987016] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 9,
+		base = 1009,
+		id = 2987016,
+		queue = 2,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667030,
+			29667031,
+			29667030,
+			29667031
+		},
+		barrage_ID = {
+			29667023,
+			29667024,
+			29667025,
+			29667026
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987017] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 10,
+		base = 1009,
+		id = 2987017,
+		queue = 2,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667030,
+			29667031,
+			29667030,
+			29667031
+		},
+		barrage_ID = {
+			29667023,
+			29667024,
+			29667025,
+			29667026
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987018] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 12,
+		base = 1009,
+		id = 2987018,
+		queue = 2,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667030,
+			29667031,
+			29667030,
+			29667031
+		},
+		barrage_ID = {
+			29667023,
+			29667024,
+			29667025,
+			29667026
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987019] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 14,
+		base = 1009,
+		id = 2987019,
+		queue = 2,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667030,
+			29667031,
+			29667030,
+			29667031
+		},
+		barrage_ID = {
+			29667023,
+			29667024,
+			29667025,
+			29667026
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987020] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 8,
+		base = 1009,
+		id = 2987020,
+		queue = 1,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667032,
+			29667032
+		},
+		barrage_ID = {
+			29667027,
+			29667028
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987021] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 9,
+		base = 1009,
+		id = 2987021,
+		queue = 1,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667032,
+			29667032
+		},
+		barrage_ID = {
+			29667027,
+			29667028
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987022] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 10,
+		base = 1009,
+		id = 2987022,
+		queue = 1,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667032,
+			29667032
+		},
+		barrage_ID = {
+			29667027,
+			29667028
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987023] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 12,
+		base = 1009,
+		id = 2987023,
+		queue = 1,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667032,
+			29667032
+		},
+		barrage_ID = {
+			29667027,
+			29667028
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987024] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 14,
+		base = 1009,
+		id = 2987024,
+		queue = 1,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667032,
+			29667032
+		},
+		barrage_ID = {
+			29667027,
+			29667028
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987025] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 8,
+		base = 1009,
+		id = 2987025,
+		queue = 2,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667036,
+			29667036,
+			29667035,
+			29667035
+		},
+		barrage_ID = {
+			29667031,
+			29667032,
+			29667033,
+			29667034
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987026] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 9,
+		base = 1009,
+		id = 2987026,
+		queue = 2,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667036,
+			29667036,
+			29667035,
+			29667035
+		},
+		barrage_ID = {
+			29667031,
+			29667032,
+			29667033,
+			29667034
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987027] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 10,
+		base = 1009,
+		id = 2987027,
+		queue = 2,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667036,
+			29667036,
+			29667035,
+			29667035
+		},
+		barrage_ID = {
+			29667031,
+			29667032,
+			29667033,
+			29667034
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987028] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 12,
+		base = 1009,
+		id = 2987028,
+		queue = 2,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667036,
+			29667036,
+			29667035,
+			29667035
+		},
+		barrage_ID = {
+			29667031,
+			29667032,
+			29667033,
+			29667034
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987029] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 14,
+		base = 1009,
+		id = 2987029,
+		queue = 2,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667036,
+			29667036,
+			29667035,
+			29667035
+		},
+		barrage_ID = {
+			29667031,
+			29667032,
+			29667033,
+			29667034
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987030] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 12,
+		base = 1009,
+		id = 2987030,
+		queue = 2,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667038,
+			29667039,
+			29667040,
+			29667041
+		},
+		barrage_ID = {
+			29667035,
+			29667036,
+			29667037,
+			29667038
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987031] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 14,
+		base = 1009,
+		id = 2987031,
+		queue = 2,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667038,
+			29667039,
+			29667040,
+			29667041
+		},
+		barrage_ID = {
+			29667035,
+			29667036,
+			29667037,
+			29667038
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987032] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 16,
+		base = 1009,
+		id = 2987032,
+		queue = 2,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667038,
+			29667039,
+			29667040,
+			29667041
+		},
+		barrage_ID = {
+			29667035,
+			29667036,
+			29667037,
+			29667038
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987033] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 18,
+		base = 1009,
+		id = 2987033,
+		queue = 2,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667038,
+			29667039,
+			29667040,
+			29667041
+		},
+		barrage_ID = {
+			29667035,
+			29667036,
+			29667037,
+			29667038
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987034] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 20,
+		base = 1009,
+		id = 2987034,
+		queue = 2,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667038,
+			29667039,
+			29667040,
+			29667041
+		},
+		barrage_ID = {
+			29667035,
+			29667036,
+			29667037,
+			29667038
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987035] = {
+		reload_max = 200,
+		suppress = 1,
+		damage = 2,
+		base = 1003,
+		id = 2987035,
+		queue = 1,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037
+		},
+		barrage_ID = {
+			29667039,
+			29667040,
+			29667041,
+			29667042,
+			29667043,
+			29667044,
+			29667045,
+			29667046,
+			29667047,
+			29667048
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987036] = {
+		reload_max = 200,
+		suppress = 1,
+		damage = 3,
+		base = 1003,
+		id = 2987036,
+		queue = 1,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037
+		},
+		barrage_ID = {
+			29667039,
+			29667040,
+			29667041,
+			29667042,
+			29667043,
+			29667044,
+			29667045,
+			29667046,
+			29667047,
+			29667048
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987037] = {
+		reload_max = 200,
+		suppress = 1,
+		damage = 4,
+		base = 1003,
+		id = 2987037,
+		queue = 1,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037
+		},
+		barrage_ID = {
+			29667039,
+			29667040,
+			29667041,
+			29667042,
+			29667043,
+			29667044,
+			29667045,
+			29667046,
+			29667047,
+			29667048
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987038] = {
+		reload_max = 200,
+		suppress = 1,
+		damage = 5,
+		base = 1003,
+		id = 2987038,
+		queue = 1,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037
+		},
+		barrage_ID = {
+			29667039,
+			29667040,
+			29667041,
+			29667042,
+			29667043,
+			29667044,
+			29667045,
+			29667046,
+			29667047,
+			29667048
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987039] = {
+		reload_max = 200,
+		suppress = 1,
+		damage = 6,
+		base = 1003,
+		id = 2987039,
+		queue = 1,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037,
+			29667037
+		},
+		barrage_ID = {
+			29667039,
+			29667040,
+			29667041,
+			29667042,
+			29667043,
+			29667044,
+			29667045,
+			29667046,
+			29667047,
+			29667048
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987040] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 8,
+		base = 1009,
+		id = 2987040,
+		queue = 1,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667054,
+			29667055,
+			29667055,
+			29667055,
+			29667055,
+			29667054,
+			29667055,
+			29667055,
+			29667055,
+			29667055
+		},
+		barrage_ID = {
+			29667050,
+			29667051,
+			29667052,
+			29667053,
+			29667054,
+			29667055,
+			29667056,
+			29667057,
+			29667058,
+			29667059
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987041] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 9,
+		base = 1009,
+		id = 2987041,
+		queue = 1,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667054,
+			29667055,
+			29667055,
+			29667055,
+			29667055,
+			29667054,
+			29667055,
+			29667055,
+			29667055,
+			29667055
+		},
+		barrage_ID = {
+			29667050,
+			29667051,
+			29667052,
+			29667053,
+			29667054,
+			29667055,
+			29667056,
+			29667057,
+			29667058,
+			29667059
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987042] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 10,
+		base = 1009,
+		id = 2987042,
+		queue = 1,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667054,
+			29667055,
+			29667055,
+			29667055,
+			29667055,
+			29667054,
+			29667055,
+			29667055,
+			29667055,
+			29667055
+		},
+		barrage_ID = {
+			29667050,
+			29667051,
+			29667052,
+			29667053,
+			29667054,
+			29667055,
+			29667056,
+			29667057,
+			29667058,
+			29667059
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987043] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 12,
+		base = 1009,
+		id = 2987043,
+		queue = 1,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667054,
+			29667055,
+			29667055,
+			29667055,
+			29667055,
+			29667054,
+			29667055,
+			29667055,
+			29667055,
+			29667055
+		},
+		barrage_ID = {
+			29667050,
+			29667051,
+			29667052,
+			29667053,
+			29667054,
+			29667055,
+			29667056,
+			29667057,
+			29667058,
+			29667059
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987044] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 14,
+		base = 1009,
+		id = 2987044,
+		queue = 1,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667054,
+			29667055,
+			29667055,
+			29667055,
+			29667055,
+			29667054,
+			29667055,
+			29667055,
+			29667055,
+			29667055
+		},
+		barrage_ID = {
+			29667050,
+			29667051,
+			29667052,
+			29667053,
+			29667054,
+			29667055,
+			29667056,
+			29667057,
+			29667058,
+			29667059
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987045] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 8,
+		base = 1009,
+		id = 2987045,
+		queue = 2,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667065,
+			29667056
+		},
+		barrage_ID = {
+			29667060,
+			29667061
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987046] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 9,
+		base = 1009,
+		id = 2987046,
+		queue = 2,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667065,
+			29667056
+		},
+		barrage_ID = {
+			29667060,
+			29667061
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987047] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 10,
+		base = 1009,
+		id = 2987047,
+		queue = 2,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667065,
+			29667056
+		},
+		barrage_ID = {
+			29667060,
+			29667061
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987048] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 12,
+		base = 1009,
+		id = 2987048,
+		queue = 2,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667065,
+			29667056
+		},
+		barrage_ID = {
+			29667060,
+			29667061
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987049] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 14,
+		base = 1009,
+		id = 2987049,
+		queue = 2,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667065,
+			29667056
+		},
+		barrage_ID = {
+			29667060,
+			29667061
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987050] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 8,
+		base = 1009,
+		id = 2987050,
+		queue = 1,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667066,
+			29667066,
+			29667071,
+			29667071
+		},
+		barrage_ID = {
+			29667066,
+			29667067,
+			29667068,
+			29667069
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987051] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 9,
+		base = 1009,
+		id = 2987051,
+		queue = 1,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667066,
+			29667066,
+			29667071,
+			29667071
+		},
+		barrage_ID = {
+			29667066,
+			29667067,
+			29667068,
+			29667069
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987052] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 10,
+		base = 1009,
+		id = 2987052,
+		queue = 1,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667066,
+			29667066,
+			29667071,
+			29667071
+		},
+		barrage_ID = {
+			29667066,
+			29667067,
+			29667068,
+			29667069
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987053] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 12,
+		base = 1009,
+		id = 2987053,
+		queue = 1,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667066,
+			29667066,
+			29667071,
+			29667071
+		},
+		barrage_ID = {
+			29667066,
+			29667067,
+			29667068,
+			29667069
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987054] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 14,
+		base = 1009,
+		id = 2987054,
+		queue = 1,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667066,
+			29667066,
+			29667071,
+			29667071
+		},
+		barrage_ID = {
+			29667066,
+			29667067,
+			29667068,
+			29667069
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987055] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 8,
+		base = 1009,
+		id = 2987055,
+		queue = 2,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667076,
+			29667079
+		},
+		barrage_ID = {
+			29667072,
+			29667078
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987056] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 9,
+		base = 1009,
+		id = 2987056,
+		queue = 2,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667076,
+			29667079
+		},
+		barrage_ID = {
+			29667072,
+			29667078
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987057] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 10,
+		base = 1009,
+		id = 2987057,
+		queue = 2,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667076,
+			29667079
+		},
+		barrage_ID = {
+			29667072,
+			29667078
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987058] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 12,
+		base = 1009,
+		id = 2987058,
+		queue = 2,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667076,
+			29667079
+		},
+		barrage_ID = {
+			29667072,
+			29667078
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987059] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 14,
+		base = 1009,
+		id = 2987059,
+		queue = 2,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667076,
+			29667079
+		},
+		barrage_ID = {
+			29667072,
+			29667078
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987060] = {
+		reload_max = 600,
+		suppress = 1,
+		damage = 2,
+		base = 1003,
+		id = 2987060,
+		queue = 3,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081
+		},
+		barrage_ID = {
+			29667080,
+			29667081,
+			29667082,
+			29667083,
+			29667084,
+			29667085,
+			29667086,
+			29667087,
+			29667088,
+			29667089
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987061] = {
+		reload_max = 600,
+		suppress = 1,
+		damage = 3,
+		base = 1003,
+		id = 2987061,
+		queue = 3,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081
+		},
+		barrage_ID = {
+			29667080,
+			29667081,
+			29667082,
+			29667083,
+			29667084,
+			29667085,
+			29667086,
+			29667087,
+			29667088,
+			29667089
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987062] = {
+		reload_max = 600,
+		suppress = 1,
+		damage = 4,
+		base = 1003,
+		id = 2987062,
+		queue = 3,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081
+		},
+		barrage_ID = {
+			29667080,
+			29667081,
+			29667082,
+			29667083,
+			29667084,
+			29667085,
+			29667086,
+			29667087,
+			29667088,
+			29667089
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987063] = {
+		reload_max = 600,
+		suppress = 1,
+		damage = 5,
+		base = 1003,
+		id = 2987063,
+		queue = 3,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081
+		},
+		barrage_ID = {
+			29667080,
+			29667081,
+			29667082,
+			29667083,
+			29667084,
+			29667085,
+			29667086,
+			29667087,
+			29667088,
+			29667089
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987064] = {
+		reload_max = 600,
+		suppress = 1,
+		damage = 6,
+		base = 1003,
+		id = 2987064,
+		queue = 3,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081,
+			29667081
+		},
+		barrage_ID = {
+			29667080,
+			29667081,
+			29667082,
+			29667083,
+			29667084,
+			29667085,
+			29667086,
+			29667087,
+			29667088,
+			29667089
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987065] = {
+		reload_max = 600,
+		suppress = 1,
+		damage = 2,
+		base = 1003,
+		id = 2987065,
+		queue = 4,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082
+		},
+		barrage_ID = {
+			29667080,
+			29667081,
+			29667082,
+			29667083,
+			29667084,
+			29667085,
+			29667086,
+			29667087,
+			29667088,
+			29667089
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987066] = {
+		reload_max = 600,
+		suppress = 1,
+		damage = 3,
+		base = 1003,
+		id = 2987066,
+		queue = 4,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082
+		},
+		barrage_ID = {
+			29667080,
+			29667081,
+			29667082,
+			29667083,
+			29667084,
+			29667085,
+			29667086,
+			29667087,
+			29667088,
+			29667089
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987067] = {
+		reload_max = 600,
+		suppress = 1,
+		damage = 4,
+		base = 1003,
+		id = 2987067,
+		queue = 4,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082
+		},
+		barrage_ID = {
+			29667080,
+			29667081,
+			29667082,
+			29667083,
+			29667084,
+			29667085,
+			29667086,
+			29667087,
+			29667088,
+			29667089
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987068] = {
+		reload_max = 600,
+		suppress = 1,
+		damage = 5,
+		base = 1003,
+		id = 2987068,
+		queue = 4,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082
+		},
+		barrage_ID = {
+			29667080,
+			29667081,
+			29667082,
+			29667083,
+			29667084,
+			29667085,
+			29667086,
+			29667087,
+			29667088,
+			29667089
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987069] = {
+		reload_max = 600,
+		suppress = 1,
+		damage = 6,
+		base = 1003,
+		id = 2987069,
+		queue = 4,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082,
+			29667082
+		},
+		barrage_ID = {
+			29667080,
+			29667081,
+			29667082,
+			29667083,
+			29667084,
+			29667085,
+			29667086,
+			29667087,
+			29667088,
+			29667089
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987100] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 8,
+		base = 1009,
+		id = 2987100,
+		queue = 5,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667001,
+			29667002
+		},
+		barrage_ID = {
+			29667001,
+			29667002
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987101] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 9,
+		base = 1009,
+		id = 2987101,
+		queue = 5,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667001,
+			29667002
+		},
+		barrage_ID = {
+			29667001,
+			29667002
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987102] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 10,
+		base = 1009,
+		id = 2987102,
+		queue = 5,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667001,
+			29667002
+		},
+		barrage_ID = {
+			29667001,
+			29667002
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987103] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 12,
+		base = 1009,
+		id = 2987103,
+		queue = 5,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667001,
+			29667002
+		},
+		barrage_ID = {
+			29667001,
+			29667002
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987104] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 14,
+		base = 1009,
+		id = 2987104,
+		queue = 5,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667001,
+			29667002
+		},
+		barrage_ID = {
+			29667001,
+			29667002
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987105] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 8,
+		base = 1009,
+		id = 2987105,
+		queue = 6,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667003,
+			29667003
+		},
+		barrage_ID = {
+			29667003,
+			29667004
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987106] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 9,
+		base = 1009,
+		id = 2987106,
+		queue = 6,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667003,
+			29667003
+		},
+		barrage_ID = {
+			29667003,
+			29667004
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987107] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 10,
+		base = 1009,
+		id = 2987107,
+		queue = 6,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667003,
+			29667003
+		},
+		barrage_ID = {
+			29667003,
+			29667004
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987108] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 12,
+		base = 1009,
+		id = 2987108,
+		queue = 6,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667003,
+			29667003
+		},
+		barrage_ID = {
+			29667003,
+			29667004
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987109] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 14,
+		base = 1009,
+		id = 2987109,
+		queue = 6,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667003,
+			29667003
+		},
+		barrage_ID = {
+			29667003,
+			29667004
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987110] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 8,
+		base = 1009,
+		id = 2987110,
+		queue = 5,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667004,
+			29667005
+		},
+		barrage_ID = {
+			29667005,
+			29667006
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987111] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 9,
+		base = 1009,
+		id = 2987111,
+		queue = 5,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667004,
+			29667005
+		},
+		barrage_ID = {
+			29667005,
+			29667006
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987112] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 10,
+		base = 1009,
+		id = 2987112,
+		queue = 5,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667004,
+			29667005
+		},
+		barrage_ID = {
+			29667005,
+			29667006
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987113] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 12,
+		base = 1009,
+		id = 2987113,
+		queue = 5,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667004,
+			29667005
+		},
+		barrage_ID = {
+			29667005,
+			29667006
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987114] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 14,
+		base = 1009,
+		id = 2987114,
+		queue = 5,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667004,
+			29667005
+		},
+		barrage_ID = {
+			29667005,
+			29667006
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987115] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 8,
+		base = 1009,
+		id = 2987115,
+		queue = 6,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667009
+		},
+		barrage_ID = {
+			29667008
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987116] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 9,
+		base = 1009,
+		id = 2987116,
+		queue = 6,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667009
+		},
+		barrage_ID = {
+			29667008
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987117] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 10,
+		base = 1009,
+		id = 2987117,
+		queue = 6,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667009
+		},
+		barrage_ID = {
+			29667008
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987118] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 12,
+		base = 1009,
+		id = 2987118,
+		queue = 6,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667009
+		},
+		barrage_ID = {
+			29667008
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987119] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 14,
+		base = 1009,
+		id = 2987119,
+		queue = 6,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667009
+		},
+		barrage_ID = {
+			29667008
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987120] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 10,
+		base = 1009,
+		id = 2987120,
+		queue = 5,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667010,
+			29667011,
+			29667010,
+			29667011
+		},
+		barrage_ID = {
+			29667009,
+			29667009,
+			29667010,
+			29667010
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987121] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 12,
+		base = 1009,
+		id = 2987121,
+		queue = 5,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667010,
+			29667011,
+			29667010,
+			29667011
+		},
+		barrage_ID = {
+			29667009,
+			29667009,
+			29667010,
+			29667010
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987122] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 14,
+		base = 1009,
+		id = 2987122,
+		queue = 5,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667010,
+			29667011,
+			29667010,
+			29667011
+		},
+		barrage_ID = {
+			29667009,
+			29667009,
+			29667010,
+			29667010
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987123] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 16,
+		base = 1009,
+		id = 2987123,
+		queue = 5,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667010,
+			29667011,
+			29667010,
+			29667011
+		},
+		barrage_ID = {
+			29667009,
+			29667009,
+			29667010,
+			29667010
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987124] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 18,
+		base = 1009,
+		id = 2987124,
+		queue = 5,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			29667010,
+			29667011,
+			29667010,
+			29667011
+		},
+		barrage_ID = {
+			29667009,
+			29667009,
+			29667010,
+			29667010
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987125] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 8,
+		base = 1009,
+		id = 2987125,
+		queue = 6,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667013,
+			29667014
+		},
+		barrage_ID = {
+			29667011,
+			29667012
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987126] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 10,
+		base = 1009,
+		id = 2987126,
+		queue = 6,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667013,
+			29667014
+		},
+		barrage_ID = {
+			29667011,
+			29667012
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987127] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 12,
+		base = 1009,
+		id = 2987127,
+		queue = 6,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667013,
+			29667014
+		},
+		barrage_ID = {
+			29667011,
+			29667012
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987128] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 14,
+		base = 1009,
+		id = 2987128,
+		queue = 6,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667013,
+			29667014
+		},
+		barrage_ID = {
+			29667011,
+			29667012
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987129] = {
+		reload_max = 6000,
+		suppress = 1,
+		damage = 16,
+		base = 1009,
+		id = 2987129,
+		queue = 6,
+		action_index = "",
+		aim_type = 1,
+		bullet_ID = {
+			29667013,
+			29667014
+		},
+		barrage_ID = {
+			29667011,
+			29667012
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987201] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 5,
+		base = 1009,
+		id = 2987201,
+		queue = 8,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			730154
+		},
+		barrage_ID = {
+			730226
+		},
+		precast_param = {
+			fx = "jinengenemy",
+			armor = 4000,
+			time = 5
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987202] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 5,
+		base = 1009,
+		id = 2987202,
+		queue = 8,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			730154
+		},
+		barrage_ID = {
+			730226
+		},
+		precast_param = {
+			fx = "jinengenemy",
+			armor = 4500,
+			time = 5
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987203] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 5,
+		base = 1009,
+		id = 2987203,
+		queue = 8,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			730154
+		},
+		barrage_ID = {
+			730226
+		},
+		precast_param = {
+			fx = "jinengenemy",
+			armor = 5500,
+			time = 5
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987204] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 5,
+		base = 1009,
+		id = 2987204,
+		queue = 8,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			730154
+		},
+		barrage_ID = {
+			730226
+		},
+		precast_param = {
+			fx = "jinengenemy",
+			armor = 6500,
+			time = 5
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987205] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 5,
+		base = 1009,
+		id = 2987205,
+		queue = 8,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			730154
+		},
+		barrage_ID = {
+			730226
+		},
+		precast_param = {
+			fx = "jinengenemy",
+			armor = 7500,
+			time = 5
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987206] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 5,
+		base = 1009,
+		id = 2987206,
+		queue = 8,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			730154
+		},
+		barrage_ID = {
+			730226
+		},
+		precast_param = {
+			fx = "jinengenemy",
+			armor = 10000,
+			time = 5
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987207] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 5,
+		base = 1009,
+		id = 2987207,
+		queue = 8,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			730154
+		},
+		barrage_ID = {
+			730226
+		},
+		precast_param = {
+			fx = "jinengenemy",
+			armor = 12500,
+			time = 5
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987208] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 5,
+		base = 1009,
+		id = 2987208,
+		queue = 8,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			730154
+		},
+		barrage_ID = {
+			730226
+		},
+		precast_param = {
+			fx = "jinengenemy",
+			armor = 15000,
+			time = 5
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987209] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 5,
+		base = 1009,
+		id = 2987209,
+		queue = 8,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			730154
+		},
+		barrage_ID = {
+			730226
+		},
+		precast_param = {
+			fx = "jinengenemy",
+			armor = 17500,
+			time = 5
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987210] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 5,
+		base = 1009,
+		id = 2987210,
+		queue = 8,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			730154
+		},
+		barrage_ID = {
+			730226
+		},
+		precast_param = {
+			fx = "jinengenemy",
+			armor = 20000,
+			time = 5
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987211] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 5,
+		base = 1009,
+		id = 2987211,
+		queue = 8,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			730154
+		},
+		barrage_ID = {
+			730226
+		},
+		precast_param = {
+			fx = "jinengenemy",
+			armor = 25000,
+			time = 5
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987212] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 5,
+		base = 1009,
+		id = 2987212,
+		queue = 8,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			730154
+		},
+		barrage_ID = {
+			730226
+		},
+		precast_param = {
+			fx = "jinengenemy",
+			armor = 30000,
+			time = 5
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987213] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 5,
+		base = 1009,
+		id = 2987213,
+		queue = 8,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			730154
+		},
+		barrage_ID = {
+			730226
+		},
+		precast_param = {
+			fx = "jinengenemy",
+			armor = 35000,
+			time = 5
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987214] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 5,
+		base = 1009,
+		id = 2987214,
+		queue = 8,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			730154
+		},
+		barrage_ID = {
+			730226
+		},
+		precast_param = {
+			fx = "jinengenemy",
+			armor = 40000,
+			time = 5
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.weapon_property_3[2987215] = {
+		reload_max = 6000,
+		suppress = 0,
+		damage = 5,
+		base = 1009,
+		id = 2987215,
+		queue = 8,
+		action_index = "",
+		aim_type = 0,
+		bullet_ID = {
+			730154
+		},
+		barrage_ID = {
+			730226
+		},
+		precast_param = {
+			fx = "jinengenemy",
+			armor = 45000,
+			time = 5
+		}
+	}
+end)()
+
+(function()
 	_G.pg.base.weapon_property_3[3390001] = {
 		reload_max = 750,
 		suppress = 0,

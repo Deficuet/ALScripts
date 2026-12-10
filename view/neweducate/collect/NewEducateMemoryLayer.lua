@@ -27,7 +27,7 @@ function var_0_0.UpdateItem(arg_4_0, arg_4_1, arg_4_2)
 	setActive(arg_4_2:Find("unlock/new"), false)
 
 	if var_4_1 then
-		LoadImageSpriteAsync("bg/" .. var_4_0.pic, arg_4_2:Find("unlock/mask/Image"))
+		LoadImageSpriteAsync("bg/" .. var_4_0.pic, "", arg_4_2:Find("unlock/mask/Image"))
 		setText(arg_4_2:Find("unlock/name"), var_4_0.desc)
 		onButton(arg_4_0, arg_4_2, function()
 			arg_4_0:ShowPerformWindow(var_4_0)
@@ -41,7 +41,7 @@ end
 function var_0_0.ShowPerformWindow(arg_6_0, arg_6_1)
 	local var_6_0 = arg_6_0.performTF:Find("Image")
 
-	LoadImageSpriteAsync("bg/" .. arg_6_1.pic, var_6_0)
+	LoadImageSpriteAsync("bg/" .. arg_6_1.pic, "", var_6_0)
 	setActive(arg_6_0.performTF, true)
 	onButton(arg_6_0, var_6_0, function()
 		setActive(arg_6_0.performTF, false)

@@ -216,7 +216,7 @@ function var_0_0.FlushLikeTFs(arg_27_0)
 end
 
 function var_0_0.UpdateGrayLabel(arg_28_0, arg_28_1)
-	LoadImageSpriteAtlasAsync("ui/islandcardui_atlas", "bg_label_gray", arg_28_1, true)
+	LoadImageSpriteAsync("ui/islandcardui_atlas", "bg_label_gray", arg_28_1, true)
 	setTextColor(arg_28_1:Find("name"), Color.NewHex("#F7F7F7"))
 	setText(arg_28_1:Find("name"), i18n("island_card_edit_label"))
 	setText(arg_28_1:Find("value"), "")

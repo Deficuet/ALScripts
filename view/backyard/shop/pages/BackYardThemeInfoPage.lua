@@ -179,7 +179,7 @@ function var_0_0.UpdateThemeInfo(arg_26_0)
 
 	arg_26_0.nameTxt.text = HXSet.hxLan(var_26_0:getConfig("name"))
 
-	GetSpriteFromAtlasAsync("BackYardTheme/theme_" .. var_26_0.id, "", function(arg_27_0)
+	LoadSpriteAsync("BackYardTheme/theme_" .. var_26_0.id, "", function(arg_27_0)
 		if IsNil(arg_26_0.icon) then
 			return
 		end

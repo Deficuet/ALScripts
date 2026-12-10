@@ -144,7 +144,7 @@ function var_0_0.didEnter(arg_5_0)
 	end
 
 	arg_5_0:updatePhaseInfo()
-	LoadImageSpriteAtlasAsync(Drop.New({
+	LoadImageSpriteAsync(Drop.New({
 		type = DROP_TYPE_VITEM,
 		id = arg_5_0.ptId
 	}):getIcon(), "", arg_5_0.sliderPt:Find("icon"), true)
@@ -155,7 +155,7 @@ function var_0_0.didEnter(arg_5_0)
 			id = Item.QUICK_TASK_PASS_TICKET_ID
 		})
 	end, SFX_PANEL)
-	LoadImageSpriteAtlasAsync(Drop.New({
+	LoadImageSpriteAsync(Drop.New({
 		type = DROP_TYPE_ITEM,
 		id = Item.QUICK_TASK_PASS_TICKET_ID
 	}):getIcon(), "", arg_5_0.itemQuick:Find("icon"), true)
@@ -232,7 +232,7 @@ end
 function var_0_0.updateTaskGroup(arg_27_0, arg_27_1, arg_27_2)
 	local var_27_0 = arg_27_1:Find("info")
 
-	LoadImageSpriteAtlasAsync("ui/crusingtaskui_atlas", tostring(arg_27_0.weekToggle), var_27_0:Find("week"), true)
+	LoadImageSpriteAsync("ui/crusingtaskui_atlas", tostring(arg_27_0.weekToggle), var_27_0:Find("week"), true)
 
 	local var_27_1 = {}
 

@@ -235,7 +235,7 @@ function var_0_0.updateNormalProgressPanel(arg_19_0, arg_19_1, arg_19_2, arg_19_
 	end
 
 	arg_19_0.normalProgressPanel:Find("Slider"):GetComponent(typeof(Slider)).value = var_19_0.progress / var_19_0:getConfig("target_num")
-	arg_19_0.normalProgressPanel:Find("Icon"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/trainingcampui_atlas", "panel_phase_award_" .. arg_19_1)
+	arg_19_0.normalProgressPanel:Find("Icon"):GetComponent(typeof(Image)).sprite = LoadSprite("ui/trainingcampui_atlas", "panel_phase_award_" .. arg_19_1)
 
 	setText(arg_19_0.normalProgressPanel:Find("TipText"), i18n("newplayer_notice_" .. 3 + arg_19_1))
 	onButton(arg_19_0, var_19_1, function()

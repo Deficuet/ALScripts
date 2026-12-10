@@ -47,7 +47,7 @@ function var_0_0.updateItem(arg_6_0, arg_6_1, arg_6_2)
 	local var_6_0 = var_0_1[arg_6_2.name]
 
 	GetImageSpriteFromAtlasAsync("ui/educateendingui_atlas", var_6_0 .. "_" .. arg_6_1.sp_bg, arg_6_2)
-	LoadImageSpriteAsync("bg/" .. arg_6_1.pic, arg_6_2:Find("icon/Image"))
+	LoadImageSpriteAsync("bg/" .. arg_6_1.pic, "", arg_6_2:Find("icon/Image"))
 	setText(arg_6_2:Find("unlock/name"), arg_6_1.name)
 	setText(arg_6_2:Find("lock/name"), arg_6_1.lock_name)
 
@@ -123,7 +123,7 @@ end
 function var_0_0.showPerformWindow(arg_10_0, arg_10_1)
 	local var_10_0 = arg_10_0.performTF:Find("Image")
 
-	LoadImageSpriteAsync("bg/" .. arg_10_1.pic, var_10_0)
+	LoadImageSpriteAsync("bg/" .. arg_10_1.pic, "", var_10_0)
 	setActive(arg_10_0.performTF, true)
 	onButton(arg_10_0, var_10_0, function()
 		setActive(arg_10_0.performTF, false)

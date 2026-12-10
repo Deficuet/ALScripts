@@ -16,7 +16,7 @@ end
 function var_0_0.preload(arg_3_0, arg_3_1)
 	local var_3_0 = pg.dorm3d_collection_template[arg_3_0.contextData.itemId]
 
-	GetSpriteFromAtlasAsync("dorm3dcollection/" .. var_3_0.icon, "", function(arg_4_0)
+	LoadSpriteAsync("dorm3dcollection/" .. var_3_0.icon, "", function(arg_4_0)
 		arg_3_0.iconSprite = arg_4_0
 
 		arg_3_1()
@@ -60,7 +60,7 @@ function var_0_0.didEnter(arg_8_0)
 		setActive(arg_8_0._tf:Find("panel/favor"), false)
 	end
 
-	setImageSprite(arg_8_0._tf:Find("panel/icon"), GetSpriteFromAtlas("dorm3dcollection/" .. var_8_0.icon, ""), true)
+	setImageSprite(arg_8_0._tf:Find("panel/icon"), LoadSprite("dorm3dcollection/" .. var_8_0.icon, ""), true)
 	LeanTween.delayedCall(1.5, System.Action(function()
 		arg_8_0.isBlock = false
 	end))

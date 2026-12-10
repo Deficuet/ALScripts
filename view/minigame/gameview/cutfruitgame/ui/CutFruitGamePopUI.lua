@@ -30,7 +30,7 @@ function var_0_0.initSelectUI(arg_2_0)
 			setActive(findTF(arg_2_0.selectGridList[arg_3_0], "ad/use"), true)
 		end
 
-		GetSpriteFromAtlasAsync(CutFruitGameConst.ui_atlas, "char_" .. arg_3_0, function(arg_4_0)
+		LoadSpriteAsync(CutFruitGameConst.ui_atlas, "char_" .. arg_3_0, function(arg_4_0)
 			setImageSprite(arg_2_0.selectCharTF, arg_4_0, true)
 		end)
 
@@ -56,7 +56,7 @@ function var_0_0.initSelectUI(arg_2_0)
 		onButton(arg_2_0._event, var_2_4, function()
 			var_2_0(var_2_3)
 		end, SFX_CONFIRM)
-		GetSpriteFromAtlasAsync(CutFruitGameConst.ui_atlas, "char_grid_" .. var_2_3, function(arg_6_0)
+		LoadSpriteAsync(CutFruitGameConst.ui_atlas, "char_grid_" .. var_2_3, function(arg_6_0)
 			setImageSprite(findTF(var_2_4, "ad/char"), arg_6_0, true)
 		end)
 		table.insert(arg_2_0.selectGridList, var_2_4)
@@ -92,7 +92,7 @@ function var_0_0.updateSelectUI(arg_9_0)
 
 		if arg_9_0.selectChar and arg_9_0.selectChar == var_9_1 then
 			setActive(findTF(var_9_0, "ad/use"), true)
-			GetSpriteFromAtlasAsync(CutFruitGameConst.ui_atlas, "char_" .. var_9_1, function(arg_10_0)
+			LoadSpriteAsync(CutFruitGameConst.ui_atlas, "char_" .. var_9_1, function(arg_10_0)
 				setImageSprite(arg_9_0.selectCharTF, arg_10_0, true)
 			end)
 		else

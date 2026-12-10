@@ -256,7 +256,7 @@ end
 function var_0_0.Init(arg_25_0, arg_25_1)
 	arg_25_0.state = var_0_1
 
-	LoadAndInstantiateAsync("ui", "NewStoryUI", function(arg_26_0)
+	LoadAnyAsync("ui/NewStoryUI", "", typeof(GameObject), function(arg_26_0)
 		arg_25_0.UIOverlay = GameObject.Find("Overlay/UIOverlay")
 
 		arg_26_0.transform:SetParent(arg_25_0.UIOverlay.transform, false)
@@ -562,9 +562,9 @@ function var_0_0.CheckResDownload(arg_58_0, arg_58_1, arg_58_2)
 end
 
 local function var_0_15(arg_59_0, arg_59_1)
-	ResourceMgr.Inst:getAssetAsync("ui/" .. arg_59_0, "", UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_60_0)
+	LoadAnyAsync("ui/" .. arg_59_0, "", nil, function(arg_60_0)
 		arg_59_1(arg_60_0)
-	end), true, true)
+	end)
 end
 
 function var_0_0.CheckAndLoadDialogue(arg_61_0, arg_61_1, arg_61_2)
@@ -572,7 +572,9 @@ function var_0_0.CheckAndLoadDialogue(arg_61_0, arg_61_1, arg_61_2)
 
 	if not arg_61_0.dialogueContainer:Find(var_61_0) then
 		var_0_15("NewStoryDialogue" .. var_61_0, function(arg_62_0)
-			Object.Instantiate(arg_62_0, arg_61_0.dialogueContainer).name = var_61_0
+			setParent(arg_62_0, arg_61_0.dialogueContainer)
+
+			arg_62_0.name = var_61_0
 
 			arg_61_2()
 		end)

@@ -52,7 +52,7 @@ function var_0_0.UpdateApplyPanel(arg_8_0)
 		configId = var_8_0:getCommader().icon
 	})
 
-	LoadSpriteAsync("QIcon/" .. var_8_1:getPainting(), function(arg_9_0)
+	LoadSpriteAsync("QIcon/" .. var_8_1:getPainting(), "", function(arg_9_0)
 		arg_8_0.iconTF.sprite = arg_9_0
 	end)
 
@@ -81,31 +81,18 @@ function var_0_0.UpdateApplyPanel(arg_8_0)
 	local var_8_5 = var_8_0:getCommader()
 	local var_8_6 = AttireFrame.attireFrameRes(var_8_5, var_8_5.id == getProxy(PlayerProxy):getRawData().id, AttireConst.TYPE_ICON_FRAME, var_8_5.propose)
 
-	PoolMgr.GetInstance():GetPrefab("IconFrame/" .. var_8_6, var_8_6, true, function(arg_10_0)
-		if IsNil(arg_8_0._tf) then
-			return
-		end
+	arg_8_0._loader:RegisterInst(arg_8_0.circle, arg_8_0._loader:GetPrefab("IconFrame/" .. var_8_6, var_8_6, true, function(arg_10_0)
+		arg_10_0.name = var_8_6
+		findTF(arg_10_0.transform, "icon"):GetComponent(typeof(Image)).raycastTarget = false
 
-		if arg_8_0.circle then
-			arg_10_0.name = var_8_6
-			findTF(arg_10_0.transform, "icon"):GetComponent(typeof(Image)).raycastTarget = false
-
-			setParent(arg_10_0, arg_8_0.circle, false)
-		else
-			PoolMgr.GetInstance():ReturnPrefab("IconFrame/" .. var_8_6, var_8_6, arg_10_0)
-		end
-	end)
+		setParent(arg_10_0, arg_8_0.circle, false)
+	end))
 end
 
 function var_0_0.Hide(arg_11_0)
 	var_0_0.super.Hide(arg_11_0)
 	pg.UIMgr.GetInstance():UnOverlayPanel(arg_11_0._tf, arg_11_0._parentTf)
-
-	if arg_11_0.circle.childCount > 0 then
-		local var_11_0 = arg_11_0.circle:GetChild(0).gameObject
-
-		PoolMgr.GetInstance():ReturnPrefab("IconFrame/" .. var_11_0.name, var_11_0.name, var_11_0)
-	end
+	arg_11_0._loader:RemoveInst(arg_11_0.circle)
 end
 
 function var_0_0.OnDestroy(arg_12_0)

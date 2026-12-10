@@ -60,6 +60,10 @@ pg.ship_meta_breakout.all = {
 	9701142,
 	9701143,
 	9701144,
+	9701151,
+	9701152,
+	9701153,
+	9701154,
 	9702011,
 	9702012,
 	9702013,
@@ -1159,6 +1163,69 @@ pg.base.ship_meta_breakout = {}
 		pre_id = 9701143,
 		weapon_ids = {}
 	}
+	pg.base.ship_meta_breakout[9701151] = {
+		breakout_view = "习得技能【逐光之焰·可怖】/主炮效率提高5%",
+		gold = 1000,
+		breakout_id = 9701152,
+		repair = 0,
+		item2 = 21068,
+		item1_num = 1,
+		level = 10,
+		item2_num = 0,
+		id = 9701151,
+		item1 = 21068,
+		pre_id = 0,
+		weapon_ids = {
+			80751
+		}
+	}
+	pg.base.ship_meta_breakout[9701152] = {
+		breakout_view = "鱼雷底座+1/鱼雷预装填+1/主炮效率提高10%",
+		gold = 3000,
+		breakout_id = 9701153,
+		repair = 0,
+		item2 = 21068,
+		item1_num = 1,
+		level = 30,
+		item2_num = 0,
+		id = 9701152,
+		item1 = 21068,
+		pre_id = 9701151,
+		weapon_ids = {
+			106,
+			106
+		}
+	}
+	pg.base.ship_meta_breakout[9701153] = {
+		breakout_view = "【逐光之焰·可怖】升级/全武器效率提高5%",
+		gold = 10000,
+		breakout_id = 9701154,
+		repair = 0,
+		item2 = 21068,
+		item1_num = 2,
+		level = 70,
+		item2_num = 0,
+		id = 9701153,
+		item1 = 21068,
+		pre_id = 9701152,
+		weapon_ids = {
+			80752
+		}
+	}
+	pg.base.ship_meta_breakout[9701154] = {
+		breakout_view = "无",
+		gold = 0,
+		breakout_id = 0,
+		repair = 0,
+		item2 = 21068,
+		item1_num = 0,
+		level = 0,
+		item2_num = 0,
+		id = 9701154,
+		item1 = 21068,
+		pre_id = 9701153,
+		weapon_ids = {}
+	}
 	pg.base.ship_meta_breakout[9702011] = {
 		breakout_view = "习得技能【破敌之炬·海伦娜】/主炮效率提高5%",
 		gold = 1000,
@@ -1789,6 +1856,8 @@ pg.base.ship_meta_breakout = {}
 		pre_id = 9702103,
 		weapon_ids = {}
 	}
+end)()
+;(function()
 	pg.base.ship_meta_breakout[9702111] = {
 		breakout_view = "习得技能【逐光之焰·{namecode:516}】/主炮效率提高5%",
 		gold = 1000,
@@ -1852,8 +1921,6 @@ pg.base.ship_meta_breakout = {}
 		pre_id = 9702113,
 		weapon_ids = {}
 	}
-end)()
-;(function()
 	pg.base.ship_meta_breakout[9702121] = {
 		breakout_view = "习得技能【逐光之焰·{namecode:421}】/全武器效率提高2%",
 		gold = 500,
@@ -3423,6 +3490,8 @@ end)()
 		pre_id = 9705103,
 		weapon_ids = {}
 	}
+end)()
+;(function()
 	pg.base.ship_meta_breakout[9706011] = {
 		breakout_view = "习得技能【破敌之炬·{namecode:220}】/所有鱼雷机+1/舰载机效率提高3%",
 		gold = 500,
@@ -3492,8 +3561,6 @@ end)()
 		pre_id = 9706013,
 		weapon_ids = {}
 	}
-end)()
-;(function()
 	pg.base.ship_meta_breakout[9706021] = {
 		breakout_view = "习得技能【破敌之炬·{namecode:221}】/所有轰炸机+1/舰载机效率提高3%",
 		gold = 500,

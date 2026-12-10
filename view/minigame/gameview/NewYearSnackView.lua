@@ -24,7 +24,7 @@ function var_0_0.updateSDModel(arg_5_0)
 	local var_5_2 = "Z28"
 
 	pg.UIMgr.GetInstance():LoadingOn()
-	PoolMgr.GetInstance():GetSpineChar(var_5_2, true, function(arg_6_0)
+	arg_5_0._loader:GetSpineChar(var_5_2, true, function(arg_6_0)
 		pg.UIMgr.GetInstance():LoadingOff()
 
 		arg_5_0.prefab = var_5_2
@@ -53,7 +53,7 @@ function var_0_0.updateSelectedList(arg_7_0, arg_7_1)
 		setActive(var_7_1, not var_7_4)
 
 		if var_7_4 then
-			setImageSprite(var_7_3, GetSpriteFromAtlas("ui/minigameui/newyearsnackui_atlas", "snack_" .. var_7_4))
+			setImageSprite(var_7_3, LoadSprite("ui/minigameui/newyearsnackui_atlas", "snack_" .. var_7_4))
 		end
 	end
 end
@@ -64,7 +64,7 @@ function var_0_0.updateSnackList(arg_8_0, arg_8_1)
 		local var_8_1 = var_8_0:Find("SnackImg")
 		local var_8_2 = arg_8_1[iter_8_0]
 
-		setImageSprite(var_8_1, GetSpriteFromAtlas("ui/minigameui/newyearsnackui_atlas", "snack_" .. var_8_2))
+		setImageSprite(var_8_1, LoadSprite("ui/minigameui/newyearsnackui_atlas", "snack_" .. var_8_2))
 
 		local var_8_3 = var_8_0:Find("SelectedTag")
 
@@ -84,7 +84,7 @@ function var_0_0.updateSelectedOrderTag(arg_9_0, arg_9_1)
 		else
 			local var_9_1 = table.indexof(arg_9_0.selectedIDList, iter_9_0, 1)
 
-			setImageSprite(var_9_0, GetSpriteFromAtlas("ui/minigameui/newyearsnackui_atlas", "order_" .. var_9_1))
+			setImageSprite(var_9_0, LoadSprite("ui/minigameui/newyearsnackui_atlas", "order_" .. var_9_1))
 		end
 	end
 end

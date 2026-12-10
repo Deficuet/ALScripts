@@ -101,7 +101,7 @@ function var_0_0.UpdataRest(arg_19_0, arg_19_1, arg_19_2)
 
 	arg_19_2.name = var_19_0
 
-	LoadImageSpriteAsync("island/islandrestaurant/" .. var_19_1.icon, arg_19_2:Find("bg"))
+	LoadImageSpriteAsync("island/islandrestaurant/" .. var_19_1.icon, "", arg_19_2:Find("bg"))
 	setText(arg_19_2:Find("bg/name/Text"), var_19_1.name)
 	setText(arg_19_2:Find("bg/name_en/Text"), var_19_1.name_en)
 
@@ -120,7 +120,7 @@ function var_0_0.UpdataRest(arg_19_0, arg_19_1, arg_19_2)
 
 		setText(arg_19_2:Find("btns/prepare/Text"), string.format("%s(%d/%d)", i18n("island_manage_prepare"), var_19_5, var_19_4))
 		setText(arg_19_2:Find("btns/end/Text"), string.format("%s(%d/%d)", i18n("island_manage_daily_cnt_tip"), var_19_5, var_19_4))
-		LoadImageSpriteAsync("island/islandrestaurant/" .. var_19_2:GetRankIcon(), arg_19_2:Find("bg/rank"))
+		LoadImageSpriteAsync("island/islandrestaurant/" .. var_19_2:GetRankIcon(), "", arg_19_2:Find("bg/rank"))
 
 		local var_19_6 = var_19_2:GetEventInfo()
 

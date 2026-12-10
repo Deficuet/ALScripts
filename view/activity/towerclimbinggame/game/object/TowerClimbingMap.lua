@@ -6,409 +6,403 @@ function var_0_0.Ctor(arg_1_0, arg_1_1, arg_1_2)
 	arg_1_0.map = arg_1_2
 end
 
-function var_0_0.Init(arg_2_0, arg_2_1)
-	arg_2_0.blocks = {}
-	arg_2_0.groundContainer = arg_2_0._tf:Find("game")
-	arg_2_0.blockPlayCon = arg_2_0.groundContainer:Find("block_play_con")
+function var_0_0.GetLoader(arg_2_0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
 
-	setAnchoredPosition(arg_2_0.blockPlayCon, {
+function var_0_0.Init(arg_3_0, arg_3_1)
+	arg_3_0.blocks = {}
+	arg_3_0.groundContainer = arg_3_0._tf:Find("game")
+	arg_3_0.blockPlayCon = arg_3_0.groundContainer:Find("block_play_con")
+
+	setAnchoredPosition(arg_3_0.blockPlayCon, {
 		x = 0,
 		y = 0
 	})
 
-	arg_2_0.blockContainer = arg_2_0.blockPlayCon:Find("blocks")
-	arg_2_0.hearts = {
-		arg_2_0._tf:Find("prints/score/hearts/1"),
-		arg_2_0._tf:Find("prints/score/hearts/2"),
-		arg_2_0._tf:Find("prints/score/hearts/3")
+	arg_3_0.blockContainer = arg_3_0.blockPlayCon:Find("blocks")
+	arg_3_0.hearts = {
+		arg_3_0._tf:Find("prints/score/hearts/1"),
+		arg_3_0._tf:Find("prints/score/hearts/2"),
+		arg_3_0._tf:Find("prints/score/hearts/3")
 	}
-	arg_2_0.score = arg_2_0._tf:Find("prints/score/Text"):GetComponent(typeof(Text))
-	arg_2_0.heartProgress = arg_2_0._tf:Find("prints/score/progress")
-	arg_2_0.heartProgressTxt = arg_2_0._tf:Find("prints/score/progress/Text"):GetComponent(typeof(Text))
-	arg_2_0.bg = TowerClimbBgMgr.New(arg_2_0._tf:Find("bgs"))
+	arg_3_0.score = arg_3_0._tf:Find("prints/score/Text"):GetComponent(typeof(Text))
+	arg_3_0.heartProgress = arg_3_0._tf:Find("prints/score/progress")
+	arg_3_0.heartProgressTxt = arg_3_0._tf:Find("prints/score/progress/Text"):GetComponent(typeof(Text))
+	arg_3_0.bg = TowerClimbBgMgr.New(arg_3_0._tf:Find("bgs"))
 
-	arg_2_0.bg:Init(arg_2_0.map.id, arg_2_1)
+	arg_3_0.bg:Init(arg_3_0.map.id, arg_3_1)
 
-	arg_2_0.npc = arg_2_0._tf:Find("prints/npc")
+	arg_3_0.npc = arg_3_0._tf:Find("prints/npc")
 
-	arg_2_0:LoadEffect(arg_2_0.map.id)
+	arg_3_0:LoadEffect(arg_3_0.map.id)
 
-	arg_2_0.tip = arg_2_0._tf:Find("prints/tip")
+	arg_3_0.tip = arg_3_0._tf:Find("prints/tip")
 
-	setActive(arg_2_0.tip, false)
+	setActive(arg_3_0.tip, false)
 
-	arg_2_0.timers = {}
+	arg_3_0.requestDic = {}
+	arg_3_0.timers = {}
 end
 
-function var_0_0.LoadEffect(arg_3_0, arg_3_1)
-	local var_3_0 = TowerClimbingGameSettings.MAPID2EFFECT[arg_3_1]
+function var_0_0.LoadEffect(arg_4_0, arg_4_1)
+	local var_4_0 = TowerClimbingGameSettings.MAPID2EFFECT[arg_4_1]
 
-	if var_3_0 then
-		for iter_3_0, iter_3_1 in ipairs(var_3_0) do
-			local var_3_1 = iter_3_1[1]
-			local var_3_2 = iter_3_1[2]
+	if var_4_0 then
+		for iter_4_0, iter_4_1 in ipairs(var_4_0) do
+			local var_4_1 = iter_4_1[1]
+			local var_4_2 = iter_4_1[2]
 
-			arg_3_0:LoadSingleEffect(var_3_1, var_3_2)
+			arg_4_0:LoadSingleEffect(var_4_1, var_4_2)
 		end
 	end
 end
 
-function var_0_0.LoadSingleEffect(arg_4_0, arg_4_1, arg_4_2, arg_4_3)
-	PoolMgr.GetInstance():GetUI(arg_4_1, true, function(arg_5_0)
-		if not arg_4_0.groundContainer then
-			PoolMgr.GetInstance():ReturnUI(arg_4_1, arg_5_0)
-		else
-			arg_5_0.name = arg_4_1
+function var_0_0.LoadSingleEffect(arg_5_0, arg_5_1, arg_5_2, arg_5_3)
+	arg_5_0.requestDic[arg_5_1] = arg_5_0:GetLoader():GetPrefab("ui/" .. arg_5_1, "", true, function(arg_6_0)
+		arg_6_0.name = arg_5_1
 
-			SetParent(arg_5_0, arg_4_0.groundContainer)
+		SetParent(arg_6_0, arg_5_0.groundContainer)
 
-			arg_5_0.transform.anchoredPosition3D = Vector3(arg_4_2[1], arg_4_2[2], -200)
+		arg_6_0.transform.anchoredPosition3D = Vector3(arg_5_2[1], arg_5_2[2], -200)
 
-			setActive(arg_5_0, true)
-
-			if arg_4_3 then
-				arg_4_3(arg_5_0)
-			end
-		end
+		setActive(arg_6_0, true)
+		existCall(arg_5_3, arg_6_0)
 	end)
 end
 
-function var_0_0.ReturnEffect(arg_6_0, arg_6_1)
-	local var_6_0 = TowerClimbingGameSettings.MAPID2EFFECT[arg_6_1]
+function var_0_0.ReturnEffect(arg_7_0, arg_7_1)
+	local var_7_0 = TowerClimbingGameSettings.MAPID2EFFECT[arg_7_1]
 
-	if var_6_0 then
-		for iter_6_0, iter_6_1 in ipairs(var_6_0) do
-			local var_6_1 = iter_6_1[1]
-			local var_6_2 = arg_6_0.groundContainer:Find(var_6_1)
+	if var_7_0 then
+		for iter_7_0, iter_7_1 in ipairs(var_7_0) do
+			local var_7_1 = iter_7_1[1]
 
-			if var_6_2 then
-				PoolMgr.GetInstance():ReturnUI(var_6_1, var_6_2.gameObject)
+			if arg_7_0.requestDic[var_7_1] then
+				arg_7_0:GetLoader():CancelRequest(arg_7_0.requestDic[var_7_1])
+
+				arg_7_0.requestDic[var_7_1] = nil
 			end
 		end
 	end
 end
 
-function var_0_0.OnReachAwardScore(arg_7_0)
+function var_0_0.OnReachAwardScore(arg_8_0)
 	if LOCK_TOWERCLIMBING_AWARD then
 		return
 	end
 
-	if arg_7_0.tipTimer then
-		arg_7_0.tipTimer:Stop()
+	if arg_8_0.tipTimer then
+		arg_8_0.tipTimer:Stop()
 
-		arg_7_0.tipTimer = nil
+		arg_8_0.tipTimer = nil
 	end
 
-	setActive(arg_7_0.tip, true)
+	setActive(arg_8_0.tip, true)
 
-	arg_7_0.tipTimer = Timer.New(function()
-		setActive(arg_7_0.tip, false)
-		arg_7_0.tipTimer:Stop()
+	arg_8_0.tipTimer = Timer.New(function()
+		setActive(arg_8_0.tip, false)
+		arg_8_0.tipTimer:Stop()
 
-		arg_7_0.tipTimer = nil
+		arg_8_0.tipTimer = nil
 	end, 3, 1)
 
-	arg_7_0.tipTimer:Start()
+	arg_8_0.tipTimer:Start()
 
-	local var_7_0 = arg_7_0.groundContainer:InverseTransformPoint(arg_7_0.npc.position)
-	local var_7_1 = arg_7_0.groundContainer:InverseTransformPoint(arg_7_0.player._tf.position)
+	local var_8_0 = arg_8_0.groundContainer:InverseTransformPoint(arg_8_0.npc.position)
+	local var_8_1 = arg_8_0.groundContainer:InverseTransformPoint(arg_8_0.player._tf.position)
 
-	local function var_7_2()
-		local function var_9_0()
-			setActive(arg_7_0.awardEffect1, true)
+	local function var_8_2()
+		local function var_10_0()
+			setActive(arg_8_0.awardEffect1, true)
 
-			arg_7_0.awardTimer = Timer.New(function()
-				setActive(arg_7_0.awardEffect1, false)
+			arg_8_0.awardTimer = Timer.New(function()
+				setActive(arg_8_0.awardEffect1, false)
 			end, 2, 1)
 
-			arg_7_0.awardTimer:Start()
+			arg_8_0.awardTimer:Start()
 		end
 
-		if not arg_7_0.awardEffect1 then
-			local var_9_1 = {
-				var_7_0.x,
-				var_7_0.y
+		if not arg_8_0.awardEffect1 then
+			local var_10_1 = {
+				var_8_0.x,
+				var_8_0.y
 			}
 
-			arg_7_0:LoadSingleEffect(TowerClimbingGameSettings.AWARDEFFECT1, var_9_1, function(arg_12_0)
-				arg_7_0.awardEffect1 = arg_12_0
+			arg_8_0:LoadSingleEffect(TowerClimbingGameSettings.AWARDEFFECT1, var_10_1, function(arg_13_0)
+				arg_8_0.awardEffect1 = arg_13_0
 
-				var_9_0()
+				var_10_0()
 			end)
 		else
-			var_9_0()
+			var_10_0()
 		end
 	end
 
-	local function var_7_3()
-		local var_13_0 = Vector3(var_7_0.x, var_7_1.y + 200, -200)
-		local var_13_1 = {}
+	local function var_8_3()
+		local var_14_0 = Vector3(var_8_0.x, var_8_1.y + 200, -200)
+		local var_14_1 = {}
 
-		table.insert(var_13_1, Vector3(var_7_1.x, var_7_1.y, -200))
-		table.insert(var_13_1, var_13_0)
-		table.insert(var_13_1, var_13_0)
-		table.insert(var_13_1, Vector3(var_7_0.x, var_7_0.y, -200))
+		table.insert(var_14_1, Vector3(var_8_1.x, var_8_1.y, -200))
+		table.insert(var_14_1, var_14_0)
+		table.insert(var_14_1, var_14_0)
+		table.insert(var_14_1, Vector3(var_8_0.x, var_8_0.y, -200))
 
-		arg_7_0.awardEffect.transform.localPosition = Vector3(var_7_1.x, var_7_1.y, -200)
+		arg_8_0.awardEffect.transform.localPosition = Vector3(var_8_1.x, var_8_1.y, -200)
 
-		setActive(arg_7_0.awardEffect, true)
-		LeanTween.moveLocal(arg_7_0.awardEffect, var_13_1, 1):setOnComplete(System.Action(function()
-			setActive(arg_7_0.awardEffect, false)
-			var_7_2()
+		setActive(arg_8_0.awardEffect, true)
+		LeanTween.moveLocal(arg_8_0.awardEffect, var_14_1, 1):setOnComplete(System.Action(function()
+			setActive(arg_8_0.awardEffect, false)
+			var_8_2()
 		end))
 	end
 
-	if not arg_7_0.awardEffect then
-		local var_7_4 = {
-			var_7_1.x,
-			var_7_1.y
+	if not arg_8_0.awardEffect then
+		local var_8_4 = {
+			var_8_1.x,
+			var_8_1.y
 		}
 
-		arg_7_0:LoadSingleEffect(TowerClimbingGameSettings.AWARDEFFECT, var_7_4, function(arg_15_0)
-			arg_7_0.awardEffect = arg_15_0
+		arg_8_0:LoadSingleEffect(TowerClimbingGameSettings.AWARDEFFECT, var_8_4, function(arg_16_0)
+			arg_8_0.awardEffect = arg_16_0
 
-			var_7_3()
+			var_8_3()
 		end)
 	else
-		var_7_3()
+		var_8_3()
 	end
 end
 
-function var_0_0.GetFirstBlock(arg_16_0)
-	return arg_16_0.blocks[1]
+function var_0_0.GetFirstBlock(arg_17_0)
+	return arg_17_0.blocks[1]
 end
 
-function var_0_0.GetHitBlock(arg_17_0, arg_17_1)
-	local var_17_0 = _.detect(arg_17_0.blocks, function(arg_18_0)
-		return arg_18_0.go == arg_17_1
+function var_0_0.GetHitBlock(arg_18_0, arg_18_1)
+	local var_18_0 = _.detect(arg_18_0.blocks, function(arg_19_0)
+		return arg_19_0.go == arg_18_1
 	end)
 
-	if var_17_0 then
-		return var_17_0
+	if var_18_0 then
+		return var_18_0
 	end
 end
 
-function var_0_0.OnCreateGround(arg_19_0, arg_19_1, arg_19_2)
-	arg_19_0.ground = arg_19_1
+function var_0_0.OnCreateGround(arg_20_0, arg_20_1, arg_20_2)
+	arg_20_0.ground = arg_20_1
 
-	TowerClimbingResMgr.GetGround(arg_19_1.name, function(arg_20_0)
-		arg_19_0.groundGo = arg_20_0
-		arg_20_0.name = "manjuu"
+	TowerClimbingResMgr.GetGround(arg_20_1.name, function(arg_21_0)
+		arg_20_0.groundGo = arg_21_0
+		arg_21_0.name = "manjuu"
 
-		SetParent(arg_20_0.transform, arg_19_0.groundContainer)
+		SetParent(arg_21_0.transform, arg_20_0.groundContainer)
 
-		arg_20_0.transform.anchoredPosition = arg_19_1.position
+		arg_21_0.transform.anchoredPosition = arg_20_1.position
 
-		setActive(arg_20_0, true)
-		arg_20_0:GetComponent("SpineAnimUI"):SetAction("normal", 0)
-		setText(arg_19_0.groundGo.transform:Find("Text"), "")
-		arg_19_2()
+		setActive(arg_21_0, true)
+		arg_21_0:GetComponent("SpineAnimUI"):SetAction("normal", 0)
+		setText(arg_20_0.groundGo.transform:Find("Text"), "")
+		arg_20_2()
 	end)
 end
 
-function var_0_0.TranslateBlockPosition(arg_21_0, arg_21_1)
-	return arg_21_0.blockContainer:InverseTransformVector(arg_21_0.groundContainer:TransformVector(arg_21_1))
+function var_0_0.TranslateBlockPosition(arg_22_0, arg_22_1)
+	return arg_22_0.blockContainer:InverseTransformVector(arg_22_0.groundContainer:TransformVector(arg_22_1))
 end
 
-function var_0_0.OnCreateBlock(arg_22_0, arg_22_1, arg_22_2)
-	TowerClimbingResMgr.GetBlock(arg_22_1.type, function(arg_23_0)
-		SetParent(arg_23_0, arg_22_0.blockContainer)
+function var_0_0.OnCreateBlock(arg_23_0, arg_23_1, arg_23_2)
+	TowerClimbingResMgr.GetBlock(arg_23_1.type, function(arg_24_0)
+		SetParent(arg_24_0, arg_23_0.blockContainer)
 
-		arg_23_0.transform.anchoredPosition = arg_22_0:TranslateBlockPosition(arg_22_1.position)
-		arg_23_0.name = TowerClimbingGameSettings.BLOCK_NAME
+		arg_24_0.transform.anchoredPosition = arg_23_0:TranslateBlockPosition(arg_23_1.position)
+		arg_24_0.name = TowerClimbingGameSettings.BLOCK_NAME
 
-		setActive(arg_23_0, true)
+		setActive(arg_24_0, true)
 
-		local var_23_0 = arg_23_0:GetComponentsInChildren(typeof(UnityEngine.Collider2D)):ToTable()
+		local var_24_0 = arg_24_0:GetComponentsInChildren(typeof(UnityEngine.Collider2D)):ToTable()
 
-		table.insert(arg_22_0.blocks, {
-			go = arg_23_0,
-			block = arg_22_1,
-			colliders = var_23_0
+		table.insert(arg_23_0.blocks, {
+			go = arg_24_0,
+			block = arg_23_1,
+			colliders = var_24_0
 		})
-		arg_22_0:OnActiveBlock(arg_22_1)
+		arg_23_0:OnActiveBlock(arg_23_1)
 
-		local var_23_1 = TowerClimbingGameSettings.FIRE_TIME[1]
-		local var_23_2 = TowerClimbingGameSettings.FIRE_TIME[2]
-		local var_23_3 = math.random(var_23_1, var_23_2)
-		local var_23_4 = arg_23_0.transform:Find("firer")
+		local var_24_1 = TowerClimbingGameSettings.FIRE_TIME[1]
+		local var_24_2 = TowerClimbingGameSettings.FIRE_TIME[2]
+		local var_24_3 = math.random(var_24_1, var_24_2)
+		local var_24_4 = arg_24_0.transform:Find("firer")
 
-		if var_23_4 then
-			local var_23_5 = var_23_4:GetComponent(typeof(Animation))
+		if var_24_4 then
+			local var_24_5 = var_24_4:GetComponent(typeof(Animation))
 
-			arg_22_0.timers[arg_22_1.level] = Timer.New(function()
-				var_23_5:Play("action")
-			end, var_23_3, -1)
+			arg_23_0.timers[arg_23_1.level] = Timer.New(function()
+				var_24_5:Play("action")
+			end, var_24_3, -1)
 
-			arg_22_0.timers[arg_22_1.level]:Start()
+			arg_23_0.timers[arg_23_1.level]:Start()
 		end
 
-		arg_22_2()
+		arg_23_2()
 	end)
 end
 
-function var_0_0.OnActiveBlock(arg_25_0, arg_25_1)
-	local var_25_0 = _.detect(arg_25_0.blocks, function(arg_26_0)
-		return arg_26_0.block.level == arg_25_1.level
+function var_0_0.OnActiveBlock(arg_26_0, arg_26_1)
+	local var_26_0 = _.detect(arg_26_0.blocks, function(arg_27_0)
+		return arg_27_0.block.level == arg_26_1.level
 	end)
 
-	for iter_25_0, iter_25_1 in ipairs(var_25_0.colliders) do
-		iter_25_1.enabled = arg_25_1.isActive
+	for iter_26_0, iter_26_1 in ipairs(var_26_0.colliders) do
+		iter_26_1.enabled = arg_26_1.isActive
 	end
 end
 
-function var_0_0.SinkHandler(arg_27_0, arg_27_1, arg_27_2)
-	local var_27_0 = arg_27_0.blockPlayCon.anchoredPosition.y
-	local var_27_1 = arg_27_0.blockPlayCon.anchoredPosition.y - arg_27_1
+function var_0_0.SinkHandler(arg_28_0, arg_28_1, arg_28_2)
+	local var_28_0 = arg_28_0.blockPlayCon.anchoredPosition.y
+	local var_28_1 = arg_28_0.blockPlayCon.anchoredPosition.y - arg_28_1
 
-	LeanTween.value(arg_27_0.blockPlayCon.gameObject, var_27_0, var_27_1, 0.2):setOnUpdate(System.Action_float(function(arg_28_0)
-		setAnchoredPosition(arg_27_0.blockPlayCon, {
-			y = arg_28_0
+	LeanTween.value(arg_28_0.blockPlayCon.gameObject, var_28_0, var_28_1, 0.2):setOnUpdate(System.Action_float(function(arg_29_0)
+		setAnchoredPosition(arg_28_0.blockPlayCon, {
+			y = arg_29_0
 		})
-	end)):setEase(LeanTweenType.easeOutQuad):setOnComplete(System.Action(arg_27_2))
+	end)):setEase(LeanTweenType.easeOutQuad):setOnComplete(System.Action(arg_28_2))
 end
 
-function var_0_0.OnBlockDestory(arg_29_0, arg_29_1)
-	if arg_29_0.timers[arg_29_1] then
-		arg_29_0.timers[arg_29_1]:Stop()
+function var_0_0.OnBlockDestory(arg_30_0, arg_30_1)
+	if arg_30_0.timers[arg_30_1] then
+		arg_30_0.timers[arg_30_1]:Stop()
 
-		arg_29_0.timers[arg_29_1] = nil
+		arg_30_0.timers[arg_30_1] = nil
 	end
 
-	local var_29_0 = _.detect(arg_29_0.blocks, function(arg_30_0)
-		return arg_30_0.block.level == arg_29_1
+	local var_30_0 = _.detect(arg_30_0.blocks, function(arg_31_0)
+		return arg_31_0.block.level == arg_30_1
 	end)
 
-	TowerClimbingResMgr.ReturnBlock(var_29_0.block.type, var_29_0.go)
+	TowerClimbingResMgr.ReturnBlock(var_30_0.block.type, var_30_0.go)
 end
 
-function var_0_0.OnSink(arg_31_0, arg_31_1, arg_31_2)
-	arg_31_0.bg:DoMove(arg_31_1, arg_31_2)
-	arg_31_2()
+function var_0_0.OnSink(arg_32_0, arg_32_1, arg_32_2)
+	arg_32_0.bg:DoMove(arg_32_1, arg_32_2)
+	arg_32_2()
 end
 
-function var_0_0.OnPlayerLifeUpdate(arg_32_0, arg_32_1)
-	triggerToggle(arg_32_0.hearts[3], arg_32_1 >= 3)
-	triggerToggle(arg_32_0.hearts[2], arg_32_1 >= 2)
-	triggerToggle(arg_32_0.hearts[1], arg_32_1 >= 1)
+function var_0_0.OnPlayerLifeUpdate(arg_33_0, arg_33_1)
+	triggerToggle(arg_33_0.hearts[3], arg_33_1 >= 3)
+	triggerToggle(arg_33_0.hearts[2], arg_33_1 >= 2)
+	triggerToggle(arg_33_0.hearts[1], arg_33_1 >= 1)
 
-	arg_32_0.heartProgressTxt.text = arg_32_1 .. "/" .. 3
+	arg_33_0.heartProgressTxt.text = arg_33_1 .. "/" .. 3
 
-	setFillAmount(arg_32_0.heartProgress, arg_32_1 / 3)
+	setFillAmount(arg_33_0.heartProgress, arg_33_1 / 3)
 end
 
-function var_0_0.OnScoreUpdate(arg_33_0, arg_33_1)
-	arg_33_0.score.text = arg_33_1
+function var_0_0.OnScoreUpdate(arg_34_0, arg_34_1)
+	arg_34_0.score.text = arg_34_1
 end
 
-function var_0_0.OnCreatePlayer(arg_34_0, arg_34_1, arg_34_2)
-	arg_34_0.player = TowerClimbingPlayer.New(arg_34_0, arg_34_1)
+function var_0_0.OnCreatePlayer(arg_35_0, arg_35_1, arg_35_2)
+	arg_35_0.player = TowerClimbingPlayer.New(arg_35_0, arg_35_1)
 
-	arg_34_0.player:Init(arg_34_2)
+	arg_35_0.player:Init(arg_35_2)
 end
 
-function var_0_0.OnEnableStab(arg_35_0, arg_35_1, arg_35_2)
-	local var_35_0 = _.detect(arg_35_0.blocks, function(arg_36_0)
-		return arg_36_0.block.level == arg_35_1.level
+function var_0_0.OnEnableStab(arg_36_0, arg_36_1, arg_36_2)
+	local var_36_0 = _.detect(arg_36_0.blocks, function(arg_37_0)
+		return arg_37_0.block.level == arg_36_1.level
 	end)
 
-	assert(var_35_0)
+	assert(var_36_0)
 
-	local var_35_1 = var_35_0.go:GetComponent(typeof(UnityEngine.Collider2D))
+	local var_36_1 = var_36_0.go:GetComponent(typeof(UnityEngine.Collider2D))
 
-	for iter_35_0, iter_35_1 in ipairs(var_35_0.colliders) do
-		if iter_35_1 ~= var_35_1 then
-			iter_35_1.enabled = arg_35_2
+	for iter_36_0, iter_36_1 in ipairs(var_36_0.colliders) do
+		if iter_36_1 ~= var_36_1 then
+			iter_36_1.enabled = arg_36_2
 		end
 	end
 end
 
-function var_0_0.OnEnableGround(arg_37_0, arg_37_1)
-	arg_37_0.groundGo:GetComponent(typeof(UnityEngine.Collider2D)).enabled = arg_37_1
+function var_0_0.OnEnableGround(arg_38_0, arg_38_1)
+	arg_38_0.groundGo:GetComponent(typeof(UnityEngine.Collider2D)).enabled = arg_38_1
 end
 
-function var_0_0.GetPlayer(arg_38_0)
-	return arg_38_0.player
+function var_0_0.GetPlayer(arg_39_0)
+	return arg_39_0.player
 end
 
-function var_0_0.SendEvent(arg_39_0, arg_39_1, ...)
-	local var_39_0 = arg_39_0.view.controller
+function var_0_0.SendEvent(arg_40_0, arg_40_1, ...)
+	local var_40_0 = arg_40_0.view.controller
 
-	var_39_0[arg_39_1](var_39_0, unpack({
+	var_40_0[arg_40_1](var_40_0, unpack({
 		...
 	}))
 end
 
-function var_0_0.OnGroundRuning(arg_40_0)
-	arg_40_0.groundGo:GetComponent("SpineAnimUI"):SetAction("up", 0)
+function var_0_0.OnGroundRuning(arg_41_0)
+	arg_41_0.groundGo:GetComponent("SpineAnimUI"):SetAction("up", 0)
 end
 
-function var_0_0.OnGroundPositionChange(arg_41_0, arg_41_1)
-	setAnchoredPosition(arg_41_0.groundGo.transform, arg_41_1)
+function var_0_0.OnGroundPositionChange(arg_42_0, arg_42_1)
+	setAnchoredPosition(arg_42_0.groundGo.transform, arg_42_1)
 end
 
-function var_0_0.OnGroundSleepTimeChange(arg_42_0, arg_42_1)
-	local var_42_0 = math.ceil(arg_42_1)
+function var_0_0.OnGroundSleepTimeChange(arg_43_0, arg_43_1)
+	local var_43_0 = math.ceil(arg_43_1)
 
-	if var_42_0 > 0 then
-		setText(arg_42_0.groundGo.transform:Find("Text"), var_42_0)
+	if var_43_0 > 0 then
+		setText(arg_43_0.groundGo.transform:Find("Text"), var_43_0)
 	else
-		setText(arg_42_0.groundGo.transform:Find("Text"), "")
+		setText(arg_43_0.groundGo.transform:Find("Text"), "")
 	end
 end
 
-function var_0_0.Dispose(arg_43_0)
-	if arg_43_0.awardTimer then
-		arg_43_0.awardTimer:Stop()
+function var_0_0.Dispose(arg_44_0)
+	if arg_44_0.awardTimer then
+		arg_44_0.awardTimer:Stop()
 
-		arg_43_0.awardTimer = nil
+		arg_44_0.awardTimer = nil
 	end
 
-	arg_43_0.bg:Clear()
-	arg_43_0:ReturnEffect(arg_43_0.map.id)
+	arg_44_0.bg:Clear()
 
-	if arg_43_0.awardEffect then
-		PoolMgr.GetInstance():ReturnUI(arg_43_0.awardEffect.name, arg_43_0.awardEffect)
+	if arg_44_0.requestDic then
+		for iter_44_0, iter_44_1 in pairs(arg_44_0.requestDic) do
+			arg_44_0:GetLoader():CancelRequest(iter_44_1)
+		end
 
-		arg_43_0.awardEffect = nil
+		arg_44_0.requestDic = nil
 	end
 
-	if arg_43_0.awardEffect1 then
-		PoolMgr.GetInstance():ReturnUI(arg_43_0.awardEffect1.name, arg_43_0.awardEffect1)
-
-		arg_43_0.awardEffect1 = nil
+	if arg_44_0.tipTimer then
+		arg_44_0.tipTimer:Stop()
 	end
 
-	if arg_43_0.tipTimer then
-		arg_43_0.tipTimer:Stop()
+	arg_44_0.tipTimer = nil
+
+	for iter_44_2, iter_44_3 in pairs(arg_44_0.timers or {}) do
+		iter_44_3:Stop()
 	end
 
-	arg_43_0.tipTimer = nil
+	arg_44_0.timers = nil
 
-	for iter_43_0, iter_43_1 in pairs(arg_43_0.timers or {}) do
-		iter_43_1:Stop()
+	if arg_44_0.player then
+		arg_44_0.player:Dispose()
+
+		arg_44_0.player = nil
 	end
 
-	arg_43_0.timers = nil
-
-	if arg_43_0.player then
-		arg_43_0.player:Dispose()
-
-		arg_43_0.player = nil
+	if arg_44_0.ground and not IsNil(arg_44_0.groundGo) then
+		TowerClimbingResMgr.ReturnGround(arg_44_0.ground.name, arg_44_0.groundGo)
 	end
 
-	if arg_43_0.ground and not IsNil(arg_43_0.groundGo) then
-		TowerClimbingResMgr.ReturnGround(arg_43_0.ground.name, arg_43_0.groundGo)
-	end
-
-	if arg_43_0.blocks then
-		for iter_43_2, iter_43_3 in ipairs(arg_43_0.blocks) do
-			if not IsNil(iter_43_3.go) then
-				TowerClimbingResMgr.ReturnBlock(iter_43_3.block.type, iter_43_3.go)
+	if arg_44_0.blocks then
+		for iter_44_4, iter_44_5 in ipairs(arg_44_0.blocks) do
+			if not IsNil(iter_44_5.go) then
+				TowerClimbingResMgr.ReturnBlock(iter_44_5.block.type, iter_44_5.go)
 			end
 		end
 
-		arg_43_0.blocks = nil
+		arg_44_0.blocks = nil
 	end
 end
 

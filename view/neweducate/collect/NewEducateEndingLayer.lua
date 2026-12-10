@@ -44,7 +44,7 @@ function var_0_0.UpdateItem(arg_6_0, arg_6_1, arg_6_2)
 	setText(arg_6_2:Find("name"), var_6_1 and var_6_0.name or "???")
 
 	if var_6_1 then
-		LoadImageSpriteAsync("bg/" .. var_6_0.pic, arg_6_2:Find("unlock/mask/Image"))
+		LoadImageSpriteAsync("bg/" .. var_6_0.pic, "", arg_6_2:Find("unlock/mask/Image"))
 		onButton(arg_6_0, arg_6_2, function()
 			arg_6_0:ShowPerformWindow(var_6_0)
 		end, SFX_PANEL)
@@ -98,7 +98,7 @@ end
 function var_0_0.ShowPerformWindow(arg_9_0, arg_9_1)
 	local var_9_0 = arg_9_0.performTF:Find("Image")
 
-	LoadImageSpriteAsync("bg/" .. arg_9_1.pic, var_9_0)
+	LoadImageSpriteAsync("bg/" .. arg_9_1.pic, "", var_9_0)
 	setActive(arg_9_0.performTF, true)
 	onButton(arg_9_0, var_9_0, function()
 		setActive(arg_9_0.performTF, false)

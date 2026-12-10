@@ -39,7 +39,7 @@ function var_0_0.InitLocalText(arg_3_0)
 	setText(arg_3_0.titleTxt2, i18n("doa3_activityPageUI_4"))
 	setText(arg_3_0.playShowTxt, i18n("doa3_activityPageUI_5"))
 
-	local var_3_0 = GetSpriteFromAtlas("ui/DOADailyStoryPage_atlas", "icon")
+	local var_3_0 = LoadSprite("ui/DOADailyStoryPage_atlas", "icon")
 
 	arg_3_0.lockTxt:AddSprite(var_0_1, var_3_0)
 end

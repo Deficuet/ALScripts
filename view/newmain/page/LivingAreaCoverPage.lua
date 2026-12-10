@@ -47,7 +47,7 @@ function var_0_0.updateItem(arg_8_0, arg_8_1, arg_8_2, arg_8_3)
 	local var_8_1 = arg_8_3 == "unlock"
 	local var_8_2 = var_8_1 and arg_8_0.unlockList[var_8_0] or arg_8_0.lockList[var_8_0]
 
-	LoadImageSpriteAsync(var_8_2:GetIcon(), arg_8_2:Find("icon"), true)
+	LoadImageSpriteAsync(var_8_2:GetIcon(), "", arg_8_2:Find("icon"), true)
 	setText(arg_8_2:Find("lock/Image/Text"), var_8_2:GetUnlockText())
 	setActive(arg_8_2:Find("lock"), not var_8_1)
 	setActive(arg_8_2:Find("selected"), var_8_1)

@@ -382,10 +382,10 @@ function var_0_0.initPlayerInfo(arg_39_0)
 
 	local var_39_6 = SeasonInfo.getEmblem(var_39_0, arg_39_0.seasonInfo.rank)
 
-	LoadImageSpriteAsync("emblem/" .. var_39_6, findTF(var_39_1, "medal_bg/medal"), true)
-	LoadImageSpriteAsync("emblem/n_" .. var_39_6, findTF(var_39_1, "medal_bg/Text"), true)
+	LoadImageSpriteAsync("emblem/" .. var_39_6, "", findTF(var_39_1, "medal_bg/medal"), true)
+	LoadImageSpriteAsync("emblem/n_" .. var_39_6, "", findTF(var_39_1, "medal_bg/Text"), true)
 
-	local var_39_7 = findTF(var_39_1, "exp_slider"):GetComponent("Slider")
+	local var_39_7 = findTF(var_39_1, "exp_slider"):GetComponent(typeof(Slider))
 	local var_39_8, var_39_9, var_39_10 = SeasonInfo.getNextMilitaryRank(var_39_0, arg_39_0.seasonInfo.rank)
 	local var_39_11 = math.min(var_39_9, var_39_0)
 
@@ -424,8 +424,8 @@ function var_0_0.updateRival(arg_41_0, arg_41_1)
 	local var_41_3 = findTF(var_41_0, "shiptpl")
 	local var_41_4 = SeasonInfo.getEmblem(var_41_1.score, var_41_1.rank)
 
-	LoadImageSpriteAsync("emblem/" .. var_41_4, findTF(var_41_0, "medal"), true)
-	LoadImageSpriteAsync("emblem/n_" .. var_41_4, findTF(var_41_0, "Text"), true)
+	LoadImageSpriteAsync("emblem/" .. var_41_4, "", findTF(var_41_0, "medal"), true)
+	LoadImageSpriteAsync("emblem/n_" .. var_41_4, "", findTF(var_41_0, "Text"), true)
 	updateDrop(var_41_3, {
 		type = DROP_TYPE_SHIP,
 		id = var_41_1.icon,

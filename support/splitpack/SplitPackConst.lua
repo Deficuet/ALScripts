@@ -27,11 +27,7 @@ function var_0_0.DownloadByLuaArr(arg_1_0, arg_1_1, arg_1_2)
 			var_1_3[iter_1_2] = var_1_0[iter_1_2 + 1]
 		end
 
-		ReflectionHelp.RefCallMethod(typeof(ResourceMgr), "UpdateMarkedShortPathList", ResourceMgr.Inst, {
-			typeof("System.String[]")
-		}, {
-			var_1_3
-		})
+		ResourceMgr.Inst:UpdateMarkedShortPathList(var_1_3)
 		existCall(arg_1_1)
 	elseif #var_1_0 > 0 then
 		local var_1_4 = {}

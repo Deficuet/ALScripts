@@ -172,7 +172,7 @@ local function var_0_1(arg_13_0, arg_13_1, arg_13_2)
 
 	local var_13_6 = arg_13_1:Find("icon")
 
-	GetSpriteFromAtlasAsync(arg_13_2:GetIcon(), "", function(arg_16_0)
+	LoadSpriteAsync(arg_13_2:GetIcon(), "", function(arg_16_0)
 		setImageSprite(var_13_6, arg_16_0)
 	end)
 
@@ -248,13 +248,13 @@ function var_0_0.updatePanel(arg_28_0)
 	local var_28_1 = var_28_0:getActiveBannerByType(GAMEUI_BANNER_9)
 
 	if var_28_1 ~= nil then
-		LoadImageSpriteAsync("activitybanner/" .. var_28_1.pic, arg_28_0.skinShopBtn)
+		LoadImageSpriteAsync("activitybanner/" .. var_28_1.pic, "", arg_28_0.skinShopBtn)
 	end
 
 	local var_28_2 = var_28_0:getActiveBannerByType(GAMEUI_BANNER_11)
 
 	if var_28_2 ~= nil then
-		LoadImageSpriteAsync("activitybanner/" .. var_28_2.pic, arg_28_0.giftShopBtn:Find("BG"))
+		LoadImageSpriteAsync("activitybanner/" .. var_28_2.pic, "", arg_28_0.giftShopBtn:Find("BG"))
 	end
 
 	local var_28_3 = MonthCardOutDateTipPanel.GetShowMonthCardTag()

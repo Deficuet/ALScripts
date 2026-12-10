@@ -63,7 +63,7 @@ function var_0_0.preload(arg_3_0, arg_3_1)
 	arg_3_0._preloadBgFitMode = PlayerPrefs.GetInt("bgFitMode", 0)
 
 	if arg_3_0._preloadPicPath then
-		LoadSpriteAsync(arg_3_0._preloadPicPath, function(arg_4_0)
+		LoadSpriteAsync(arg_3_0._preloadPicPath, "", function(arg_4_0)
 			arg_3_0._preloadPicSprite = arg_4_0
 
 			arg_3_1()
@@ -103,7 +103,7 @@ function var_0_0.init(arg_5_0)
 		SetActive(var_5_1, var_5_3 ~= 1)
 		SetActive(var_5_2, var_5_3 == 1)
 		SetActive(var_5_4, false)
-		setImageSprite(arg_5_0.bg, arg_7_0 or LoadSprite("loadingbg/login"))
+		setImageSprite(arg_5_0.bg, arg_7_0 or LoadSprite("loadingbg/login", ""))
 	end
 
 	if arg_5_0._preloadPicType == AppreciatePicConst.TYPE_MANGA and arg_5_0._preloadPicSprite then
@@ -127,8 +127,6 @@ function var_0_0.onBackPressed(arg_9_0)
 end
 
 function var_0_0.Preload(arg_10_0)
-	PoolMgr.GetInstance():DestroyAllSprite()
-
 	arg_10_0._loadObs = {}
 
 	ys.Battle.BattleFXPool.GetInstance():Init()

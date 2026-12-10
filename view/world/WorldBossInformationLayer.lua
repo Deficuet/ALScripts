@@ -13,9 +13,9 @@ function var_0_0.init(arg_2_0)
 	arg_2_0.backBtn = arg_2_0.top:Find("back_btn")
 	arg_2_0.homeBtn = arg_2_0.top:Find("option")
 	arg_2_0.playerResOb = arg_2_0.top:Find("playerRes")
-	arg_2_0.resPanel = WorldResource.New()
+	arg_2_0.resPanel = WorldResource.New(arg_2_0.playerResOb, arg_2_0.event)
 
-	tf(arg_2_0.resPanel._go):SetParent(tf(arg_2_0.playerResOb), false)
+	arg_2_0.resPanel:ExecuteAction("Show")
 
 	arg_2_0.startBtn = arg_2_0.layer:Find("battle")
 	arg_2_0.retreatBtn = arg_2_0.layer:Find("retreat")
@@ -61,7 +61,6 @@ function var_0_0.init(arg_2_0)
 	arg_2_0.saomiaoxian = arg_2_0.layer:Find("saomiao")
 	arg_2_0.bosssprite = arg_2_0.saomiaoxian:Find("qimage")
 	arg_2_0.dangerMark = arg_2_0.layer:Find("danger_mark")
-	arg_2_0.loader = AutoLoader.New()
 	arg_2_0.dungeonDict = {}
 end
 
@@ -103,7 +102,7 @@ function var_0_0.didEnter(arg_3_0)
 		arg_3_0:GetAwardPanel().buffer:UpdateView(arg_3_0:GetCurrentAttachment())
 	end, SFX_PANEL)
 	arg_3_0:updateStageView()
-	arg_3_0.loader:LoadPrefab("ui/xuetiao01", "", nil, function(arg_11_0)
+	arg_3_0._loader:GetPrefab("ui/xuetiao01", "", true, function(arg_11_0)
 		setParent(arg_11_0, arg_3_0.layer)
 
 		local var_11_0 = tf(arg_11_0):Find("qipao")
@@ -140,7 +139,7 @@ function var_0_0.didEnter(arg_3_0)
 end
 
 function var_0_0.setPlayerInfo(arg_12_0, arg_12_1)
-	arg_12_0.resPanel:setPlayer(arg_12_1)
+	arg_12_0.resPanel:ActionInvoke("setPlayer", arg_12_1)
 	setActive(arg_12_0.resPanel._tf, nowWorld():IsSystemOpen(WorldConst.SystemResource))
 end
 
@@ -223,7 +222,7 @@ function var_0_0.UpdateHpbar(arg_16_0)
 
 		local var_17_2 = var_16_12 <= var_17_0[1] and "reward_empty" or "reward"
 
-		arg_16_0.loader:GetSprite("ui/worldbossinformationui_atlas", var_17_2, arg_17_2)
+		arg_16_0._loader:GetImageSprite("ui/worldbossinformationui_atlas", var_17_2, arg_17_2, false)
 	end)
 
 	local var_16_13 = arg_16_0.hpbar:Find("kedu")
@@ -363,7 +362,7 @@ function var_0_0.updateStageView(arg_22_0)
 			setActive(arg_29_2, var_29_0)
 
 			if var_29_0 then
-				arg_22_0.loader:GetSprite("world/buff/" .. var_29_0.config.icon, "", arg_29_2:Find("icon"))
+				arg_22_0._loader:GetImageSprite("world/buff/" .. var_29_0.config.icon, "", arg_29_2:Find("icon"), false)
 				setText(arg_29_2:Find("desc"), var_29_0.config.desc)
 			end
 		end)
@@ -398,7 +397,7 @@ function var_0_0.updateStageView(arg_22_0)
 			setActive(arg_32_2, var_32_0)
 
 			if var_32_0 then
-				arg_22_0.loader:GetSprite("world/buff/" .. var_32_0.icon, "", arg_32_2:Find("icon"))
+				arg_22_0._loader:GetImageSprite("world/buff/" .. var_32_0.icon, "", arg_32_2:Find("icon"), false)
 				setText(arg_32_2:Find("desc"), var_32_0.desc)
 			end
 		end)
@@ -423,7 +422,7 @@ function var_0_0.updateStageView(arg_22_0)
 		var_22_16[3] * (1 + var_22_4.expedition_sairenvalueC / 10000)
 	}
 	local var_22_18 = var_22_15:GetWorldMapBuffLevel()
-	local var_22_19, var_22_20, var_22_21 = var_22_14.WorldMapRewardAttrEnhance(var_22_17, var_22_18)
+	local var_22_19, var_22_20, var_22_21 = var_22_14.WorldMapRewardAttrEnhance(var_22_17, FleetMapRewaloaderrds)
 	local var_22_22 = 1 - var_22_14.WorldMapRewardHealingRate(var_22_17, var_22_18)
 	local var_22_23 = {
 		var_22_19,
@@ -487,7 +486,7 @@ function var_0_0.updateStageView(arg_22_0)
 	var_22_33 = var_22_34 and var_22_33 or "world_boss_0"
 	arg_22_0.bg:GetComponent(typeof(Image)).enabled = true
 
-	setImageSprite(arg_22_0.bg, GetSpriteFromAtlas("commonbg/" .. var_22_33, var_22_33))
+	setImageSprite(arg_22_0.bg, LoadSprite("commonbg/" .. var_22_33, var_22_33))
 	;(function()
 		local var_35_0 = var_22_3.name
 
@@ -513,7 +512,7 @@ function var_0_0.updateStageView(arg_22_0)
 		local var_35_3 = arg_22_0:GetDungeonBossData(var_22_0).monsterTemplateID
 		local var_35_4 = ys.Battle.BattleDataFunction.GetMonsterTmpDataFromID(var_35_3)
 
-		arg_22_0.loader:GetSprite("shiptype", ShipType.Type2BattlePrint(var_35_4.type), arg_22_0.bossTypeIcon, true)
+		arg_22_0._loader:GetImageSprite("shiptype", ShipType.Type2BattlePrint(var_35_4.type), arg_22_0.bossTypeIcon, true)
 		setText(arg_22_0.bossArmorText, ArmorType.Type2Name(var_35_4.armor_type))
 	end)()
 
@@ -531,11 +530,12 @@ function var_0_0.updateStageView(arg_22_0)
 		local var_22_36 = var_22_3.icon_type
 
 		if var_22_36 == 1 then
-			arg_22_0.loader:GetSprite("enemies/" .. var_22_3.icon, nil, arg_22_0.bosssprite)
+			arg_22_0._loader:GetImageSprite("enemies/" .. var_22_3.icon, "", arg_22_0.bosssprite)
 		elseif var_22_36 == 2 then
 			arg_22_0.bosssprite:GetComponent(typeof(Image)).enabled = false
 
-			arg_22_0.loader:GetSpine(var_22_3.icon, function(arg_36_0)
+			arg_22_0._loader:RemoveInst(arg_22_0.bosssprite)
+			arg_22_0._loader:RegisterInst(arg_22_0.bosssprite, arg_22_0._loader:GetSpine(var_22_3.icon, function(arg_36_0)
 				local var_36_0 = var_22_4.battle_spine_size * 0.01
 
 				arg_36_0:SetLocalScale(Vector3(var_36_0, var_36_0, 1))
@@ -545,7 +545,7 @@ function var_0_0.updateStageView(arg_22_0)
 				arg_36_0:GetSkeletonGraphic().raycastTarget = false
 
 				arg_36_0:SetParent(arg_22_0.bosssprite)
-			end, arg_22_0.bosssprite)
+			end))
 		end
 	end
 end
@@ -564,19 +564,15 @@ function var_0_0.willExit(arg_38_0)
 	arg_38_0:DestroyAwardPanel()
 	pg.UIMgr.GetInstance():UnOverlayPanel(arg_38_0.layer, arg_38_0._tf)
 	pg.UIMgr.GetInstance():UnOverlayPanel(arg_38_0._tf)
+	arg_38_0.resPanel:Destroy()
 
-	if arg_38_0.resPanel then
-		arg_38_0.resPanel:exit()
-
-		arg_38_0.resPanel = nil
-	end
+	arg_38_0.resPanel = nil
 
 	for iter_38_0, iter_38_1 in pairs(arg_38_0.dungeonDict) do
 		ys.Battle.BattleDataFunction.ClearDungeonCfg(iter_38_0)
 	end
 
 	table.clear(arg_38_0.dungeonDict)
-	arg_38_0.loader:Clear()
 end
 
 function var_0_0.GetAwardPanel(arg_39_0)

@@ -195,10 +195,9 @@ function var_0_0.HideSpineEffect(arg_9_0, arg_9_1)
 		local var_10_0 = arg_10_0:GetComponentsInChildren(typeof("UnityEngine.ParticleSystemRenderer")):ToTable()
 
 		for iter_10_0, iter_10_1 in ipairs(var_10_0) do
-			local var_10_1 = ReflectionHelp.RefGetProperty(typeof("UnityEngine.ParticleSystemRenderer"), "sortingOrder", iter_10_1)
+			local var_10_1 = iter_10_1.sortingOrder
 
-			ReflectionHelp.RefSetProperty(typeof("UnityEngine.ParticleSystemRenderer"), "sortingOrder", iter_10_1, -1)
-
+			iter_10_1.sortingOrder = -1
 			arg_9_0.spineEffectOrderCaches[iter_10_1] = var_10_1
 		end
 	end
@@ -219,9 +218,7 @@ function var_0_0.RevertSpineEffect(arg_11_0, arg_11_1, arg_11_2)
 		local var_12_0 = arg_12_0:GetComponentsInChildren(typeof("UnityEngine.ParticleSystemRenderer")):ToTable()
 
 		for iter_12_0, iter_12_1 in ipairs(var_12_0) do
-			local var_12_1 = arg_11_2[iter_12_1] or 950
-
-			ReflectionHelp.RefSetProperty(typeof("UnityEngine.ParticleSystemRenderer"), "sortingOrder", iter_12_1, var_12_1)
+			iter_12_1.sortingOrder = arg_11_2[iter_12_1] or 950
 		end
 	end
 
@@ -269,7 +266,7 @@ function var_0_0.UpdatePortrait(arg_21_0, arg_21_1, arg_21_2)
 
 	local var_21_0 = arg_21_1:GetPortrait()
 
-	LoadSpriteAsync("StoryIcon/" .. var_21_0, function(arg_22_0)
+	LoadSpriteAsync("StoryIcon/" .. var_21_0, "", function(arg_22_0)
 		setImageSprite(arg_21_0.portraitTr, arg_22_0, true)
 		setActive(arg_21_0.portraitTr, true)
 		arg_21_0:AdjustPortraitPosition(arg_21_1)
@@ -407,14 +404,14 @@ function var_0_0.UpdateCanMarkNode(arg_33_0, arg_33_1, arg_33_2)
 				return
 			end
 
-			local var_36_0 = Object.Instantiate(arg_36_0, arg_33_0.backPanel)
+			setParent(arg_36_0, arg_33_0.backPanel)
 
 			arg_33_0.canMarkNode = {
 				name = var_33_1.name,
-				go = var_36_0
+				go = arg_36_0
 			}
 
-			var_33_2(var_36_0)
+			var_33_2(arg_36_0)
 			arg_33_2()
 		end)
 	else
@@ -750,7 +747,7 @@ local function var_0_7(arg_57_0, arg_57_1, arg_57_2)
 	local var_57_6 = {}
 
 	for iter_57_4, iter_57_5 in ipairs(var_57_5) do
-		local var_57_7 = ReflectionHelp.RefGetProperty(typeof("UnityEngine.ParticleSystemRenderer"), "sortingOrder", iter_57_5)
+		local var_57_7 = iter_57_5.sortingOrder
 
 		var_57_6[iter_57_4] = var_57_7
 
@@ -782,7 +779,7 @@ local function var_0_7(arg_57_0, arg_57_1, arg_57_2)
 	for iter_57_10, iter_57_11 in ipairs(var_57_5) do
 		local var_57_12 = var_57_9 + (var_57_6[iter_57_10] - var_57_1)
 
-		ReflectionHelp.RefSetProperty(typeof("UnityEngine.ParticleSystemRenderer"), "sortingOrder", iter_57_11, var_57_12)
+		iter_57_11.sortingOrder = var_57_12
 
 		if var_57_9 < var_57_12 then
 			var_57_10 = var_57_12
@@ -812,7 +809,7 @@ local function var_0_8(arg_58_0, arg_58_1, arg_58_2)
 	local var_58_4 = {}
 
 	for iter_58_2, iter_58_3 in ipairs(var_58_1) do
-		local var_58_5 = ReflectionHelp.RefGetProperty(typeof("UnityEngine.ParticleSystemRenderer"), "sortingOrder", iter_58_3)
+		local var_58_5 = iter_58_3.sortingOrder
 
 		var_58_4[iter_58_2] = var_58_5
 
@@ -837,7 +834,7 @@ local function var_0_8(arg_58_0, arg_58_1, arg_58_2)
 	for iter_58_6, iter_58_7 in ipairs(var_58_1) do
 		local var_58_9 = var_58_7 + var_58_4[iter_58_6]
 
-		ReflectionHelp.RefSetProperty(typeof("UnityEngine.ParticleSystemRenderer"), "sortingOrder", iter_58_7, var_58_9)
+		iter_58_7.sortingOrder = var_58_9
 
 		if var_58_6 < var_58_9 then
 			var_58_6 = var_58_9
@@ -921,7 +918,11 @@ function var_0_0.UpdateMeshPainting(arg_63_0, arg_63_1, arg_63_2, arg_63_3, arg_
 			var_63_0 = var_63_0 .. "_wjz"
 		end
 
-		setPaintingPrefab(arg_63_2, var_63_0, "duihua")
+		arg_63_0:GetLoader():GetPaintingPrefab({
+			arg_63_2,
+			var_63_0,
+			"duihua"
+		}, false, nil)
 	end
 
 	if var_63_0 then
@@ -986,7 +987,11 @@ function var_0_0.InitSubPainting(arg_66_0, arg_66_1, arg_66_2, arg_66_3)
 	local function var_66_0(arg_67_0, arg_67_1)
 		local var_67_0 = var_0_9(arg_67_0)
 
-		setPaintingPrefab(arg_67_1, var_67_0, "duihua")
+		arg_66_0:GetLoader():GetPaintingPrefab({
+			arg_67_1,
+			var_67_0,
+			"duihua"
+		}, false, nil)
 
 		local var_67_1 = findTF(arg_67_1, "fitter"):GetChild(0)
 		local var_67_2 = findTF(var_67_1, "face")
@@ -999,7 +1004,7 @@ function var_0_0.InitSubPainting(arg_66_0, arg_66_1, arg_66_2, arg_66_3)
 		if var_67_3 then
 			setActive(var_67_2, true)
 
-			local var_67_4 = GetSpriteFromAtlas("paintingface/" .. arg_67_0.name, arg_67_0.expression)
+			local var_67_4 = LoadSprite("paintingface/" .. arg_67_0.name, arg_67_0.expression)
 
 			setImageSprite(var_67_2, var_67_4)
 		end
@@ -1078,7 +1083,7 @@ function var_0_0.UpdateExpression(arg_74_0, arg_74_1, arg_74_2)
 
 	if var_74_0 then
 		local var_74_2 = arg_74_2:GetPainting()
-		local var_74_3 = GetSpriteFromAtlas("paintingface/" .. var_74_2, var_74_0)
+		local var_74_3 = LoadSprite("paintingface/" .. var_74_2, var_74_0)
 
 		setActive(var_74_1, true)
 		setImageSprite(var_74_1, var_74_3)
@@ -1298,7 +1303,11 @@ function var_0_0.StartMovePrevPaintingToSide(arg_97_0, arg_97_1, arg_97_2, arg_9
 		local var_97_7 = arg_97_2:GetPainting()
 
 		if var_97_7 then
-			setPaintingPrefab(var_97_4, var_97_7, "duihua")
+			arg_97_0:GetLoader():GetPaintingPrefab({
+				var_97_4,
+				var_97_7,
+				"duihua"
+			}, false, nil)
 		end
 	end
 
@@ -1515,7 +1524,7 @@ local function var_0_12(arg_108_0)
 		end
 
 		setGray(var_108_0, false, true)
-		retPaintingPrefab(arg_108_0, var_108_0.name)
+		self:GetLoader():RemoveInst(arg_108_0)
 
 		local var_108_4 = var_108_0:Find("temp_mask")
 
@@ -1527,16 +1536,7 @@ end
 
 function var_0_0.ClearMeshPainting(arg_109_0, arg_109_1)
 	arg_109_0:ResetMeshPainting(arg_109_1)
-
-	if arg_109_1:Find("fitter").childCount == 0 then
-		return
-	end
-
-	local var_109_0 = arg_109_1:Find("fitter"):GetChild(0)
-
-	if var_109_0 then
-		retPaintingPrefab(arg_109_1, var_109_0.name)
-	end
+	arg_109_0:GetLoader():RemoveInst(arg_109_1)
 end
 
 function var_0_0.ResetMeshPainting(arg_110_0, arg_110_1)

@@ -49,15 +49,17 @@ end
 
 function var_0_0.MakeAttachments(arg_6_0, arg_6_1, arg_6_2, arg_6_3)
 	if arg_6_2:GetShipType() == CourtYardConst.SHIP_TYPE_FEAST then
-		ResourceMgr.Inst:getAssetAsync("ui/CourtYardFeastAttachments", "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_7_0)
+		LoadAnyAsync("ui/CourtYardFeastAttachments", "", typeof(GameObject), function(arg_7_0)
 			if arg_6_0.exited then
 				return
 			end
 
-			Object.Instantiate(arg_7_0, arg_6_1.transform).name = "feastAttachments"
+			setParent(arg_7_0, arg_6_1.transform)
+
+			arg_7_0.name = "feastAttachments"
 
 			arg_6_3()
-		end), true, true)
+		end)
 	elseif arg_6_2:GetShipType() == CourtYardConst.SHIP_TYPE_REVERSE_PACMAN then
 		ResourceMgr.Inst:getAssetAsync("ui/CourtYardReversePacmanAttachments", "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_8_0)
 			if arg_6_0.exited then

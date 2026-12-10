@@ -117,7 +117,7 @@ end
 function var_0_0.UpdateCommonItem(arg_10_0, arg_10_1, arg_10_2)
 	local var_10_0 = pg.island_item_data_template[arg_10_2.id].icon
 
-	LoadImageSpriteAsync("island/" .. var_10_0, arg_10_1:Find("bg/icon"))
+	LoadImageSpriteAsync("island/" .. var_10_0, "", arg_10_1:Find("bg/icon"))
 	setText(arg_10_1:Find("count/Text"), arg_10_2.num)
 
 	local var_10_1 = arg_10_0:GetAttrsFactorsRatio(arg_10_2.id)

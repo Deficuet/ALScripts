@@ -143,7 +143,7 @@ function var_0_0.UpdateExpression(arg_8_0, arg_8_1, arg_8_2)
 end
 
 function var_0_0._UpdateExpression(arg_9_0, arg_9_1, arg_9_2)
-	local var_9_0 = GetSpriteFromAtlas("paintingface/" .. arg_9_1, arg_9_2)
+	local var_9_0 = LoadSprite("paintingface/" .. arg_9_1, arg_9_2)
 
 	setImageSprite(arg_9_0, var_9_0)
 	setActive(arg_9_0, true)
@@ -151,7 +151,7 @@ function var_0_0._UpdateExpression(arg_9_0, arg_9_1, arg_9_2)
 	local var_9_1 = findTF(arg_9_0, "face_sub")
 
 	if var_9_1 then
-		local var_9_2 = GetSpriteFromAtlas("paintingface/" .. arg_9_1, arg_9_2 .. "_sub")
+		local var_9_2 = LoadSprite("paintingface/" .. arg_9_1, arg_9_2 .. "_sub")
 
 		setActive(var_9_1, var_9_2)
 

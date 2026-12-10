@@ -40,7 +40,7 @@ function var_0_0.init(arg_2_0)
 
 				local var_3_4 = getProxy(LoveLetterProxy):GetGroupData(arg_2_0.giftGroupList[var_3_1])
 
-				setLoveLetterMedal(arg_3_2:Find("now/medal"), var_3_4)
+				arg_2_0._loader:GetLoveLetterMedal(arg_3_2:Find("now/medal"), var_3_4)
 			end
 
 			setActive(arg_3_2:Find("active/active_off"), not var_3_1)
@@ -218,13 +218,6 @@ end
 
 function var_0_0.willExit(arg_20_0)
 	arg_20_0:UnOverlayPanel(arg_20_0._tf)
-	arg_20_0.itemList:each(function(arg_21_0, arg_21_1)
-		arg_21_0 = arg_21_0 + 1
-
-		eachChild(arg_21_1:Find("now/medal"), function(arg_22_0, arg_22_1)
-			returnLoveLetterMedal(arg_22_0)
-		end)
-	end)
 end
 
 return var_0_0

@@ -14,7 +14,7 @@ end
 function var_0_0.Init(arg_2_0, arg_2_1, arg_2_2)
 	pg.UIMgr.GetInstance():LoadingOn(false)
 	setActive(arg_2_0._tf, false)
-	ResourceMgr.Inst:getAssetAsync("furnitrues/" .. arg_2_2:GetPicture(), "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_3_0)
+	LoadAnyAsync("furnitrues/" .. arg_2_2:GetPicture(), "", typeof(GameObject), function(arg_3_0)
 		pg.UIMgr.GetInstance():LoadingOff()
 
 		if arg_2_0.exited then
@@ -29,7 +29,7 @@ function var_0_0.Init(arg_2_0, arg_2_1, arg_2_2)
 
 		arg_2_0:OnUpdateScale(arg_2_1)
 		arg_2_0:OnReset()
-	end), true, true)
+	end)
 end
 
 function var_0_0.OnInit(arg_4_0, arg_4_1, arg_4_2)

@@ -91,7 +91,7 @@ function var_0_0.load(arg_6_0, arg_6_1, arg_6_2, arg_6_3, arg_6_4)
 			var_8_1.localPosition = var_0_1
 			var_8_1.localEulerAngles = var_0_3
 			arg_6_0.seaAnimator = var_8_1:GetComponent("SpineAnim")
-			arg_6_0.skeletonAnimation = var_8_1:GetComponent("SkeletonAnimation")
+			arg_6_0.skeletonRenderer = var_8_1:GetComponent("SkeletonRenderer")
 			arg_6_0.characterAction = ys.Battle.BattleConst.ActionName.MOVE
 
 			arg_6_0:setSeaAction(arg_6_0.characterAction, 0, true)
@@ -162,8 +162,8 @@ function var_0_0.load(arg_6_0, arg_6_1, arg_6_2, arg_6_3, arg_6_4)
 		end)
 	end
 
-	var_6_0:StartPreload(var_6_2, nil)
 	pg.UIMgr.GetInstance():LoadingOn()
+	var_6_0:StartPreload(var_6_2, nil)
 end
 
 function var_0_0.attachOrbit(arg_10_0)
@@ -174,36 +174,34 @@ function var_0_0.attachOrbit(arg_10_0)
 
 		local var_10_1 = ys.Battle.BattleResourceManager.GetOrbitPath(var_10_0.orbit_combat)
 
-		ResourceMgr.Inst:getAssetAsync(var_10_1, "", UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_11_0)
+		LoadAnyAsync(var_10_1, "", nil, function(arg_11_0)
 			if arg_10_0.seaCharacter then
-				local var_11_0 = Object.Instantiate(arg_11_0)
+				table.insert(arg_10_0.orbitList, arg_11_0)
 
-				table.insert(arg_10_0.orbitList, var_11_0)
+				local var_11_0 = var_10_0.orbit_combat_bound[1]
+				local var_11_1 = var_10_0.orbit_combat_bound[2]
 
-				local var_11_1 = var_10_0.orbit_combat_bound[1]
-				local var_11_2 = var_10_0.orbit_combat_bound[2]
+				arg_11_0.transform.localPosition = Vector3(var_11_1[1], var_11_1[2], var_11_1[3])
 
-				var_11_0.transform.localPosition = Vector3(var_11_2[1], var_11_2[2], var_11_2[3])
-
-				local var_11_3 = SpineAnim.AddFollower(var_11_1, arg_10_0.seaCharacter.transform, var_11_0.transform):GetComponent("Spine.Unity.BoneFollower")
+				local var_11_2 = SpineAnim.AddFollower(var_11_0, arg_10_0.seaCharacter.transform, arg_11_0.transform):GetComponent("Spine.Unity.BoneFollower")
 
 				if var_10_0.orbit_rotate then
-					var_11_3.followBoneRotation = true
+					var_11_2.followBoneRotation = true
 
-					local var_11_4 = var_11_0.transform.localEulerAngles
+					local var_11_3 = arg_11_0.transform.localEulerAngles
 
-					var_11_0.transform.localEulerAngles = Vector3(var_11_4.x, var_11_4.y, var_11_4.z - 90)
+					arg_11_0.transform.localEulerAngles = Vector3(var_11_3.x, var_11_3.y, var_11_3.z - 90)
 				else
-					var_11_3.followBoneRotation = false
+					var_11_2.followBoneRotation = false
 				end
 			end
-		end), true, true)
+		end)
 	end
 end
 
 function var_0_0.setSeaAction(arg_12_0, arg_12_1, arg_12_2, arg_12_3)
 	if arg_12_0.seaAnimator then
-		local var_12_0 = SpineAnimUtil.GetCharAnimDirect(arg_12_0.skeletonAnimation, 1, arg_12_1)
+		local var_12_0 = SpineAnimUtil.GetCharAnimDirect(arg_12_0.skeletonRenderer, 1, arg_12_1)
 
 		arg_12_0.seaAnimator:SetAction(var_12_0, 0, arg_12_3)
 	end

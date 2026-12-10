@@ -32,7 +32,7 @@ function var_0_0.Update(arg_4_0, arg_4_1, arg_4_2)
 		arg_4_0.nextTxt.text = "<color=#A9F548FF>" .. arg_4_1.exp .. "</color>/" .. arg_4_1:GetNextLevelExp()
 	end
 
-	LoadSpriteAsync("skillicon/" .. arg_4_1:GetIcon(), function(arg_5_0)
+	LoadSpriteAsync("skillicon/" .. arg_4_1:GetIcon(), "", function(arg_5_0)
 		arg_4_0.icon.sprite = arg_5_0
 	end)
 end

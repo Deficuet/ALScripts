@@ -5,8 +5,6 @@ function var_0_0.getUIName(arg_1_0)
 end
 
 function var_0_0.init(arg_2_0)
-	arg_2_0.loader = AutoLoader.New()
-
 	arg_2_0:InitData()
 	arg_2_0:InitUI()
 	arg_2_0:updateGiftWindow()
@@ -18,7 +16,6 @@ function var_0_0.didEnter(arg_3_0)
 end
 
 function var_0_0.willExit(arg_4_0)
-	arg_4_0.loader:Clear()
 	UpdateBeat:RemoveListener(arg_4_0.handle)
 	arg_4_0:ClearPreviewer()
 	pg.UIMgr.GetInstance():UnOverlayPanel(arg_4_0._tf)
@@ -200,21 +197,21 @@ function var_0_0.InitBattleShow(arg_19_0)
 
 		seriesAsync({
 			function(arg_21_0)
-				PoolMgr.GetInstance():GetUI(var_20_1, true, function(arg_22_0)
+				arg_19_0._loader:GetPrefab("ui/" .. var_20_1, "", true, function(arg_22_0)
 					var_20_3 = arg_22_0
 
 					arg_21_0()
 				end)
 			end,
 			function(arg_23_0)
-				PoolMgr.GetInstance():GetUI(var_20_1, true, function(arg_24_0)
+				arg_19_0._loader:GetPrefab("ui/" .. var_20_1, "", true, function(arg_24_0)
 					var_20_4 = arg_24_0
 
 					arg_23_0()
 				end)
 			end,
 			function(arg_25_0)
-				PoolMgr.GetInstance():GetUI(var_20_0, true, function(arg_26_0)
+				arg_19_0._loader:GetPrefab("ui/" .. var_20_0, "", true, function(arg_26_0)
 					var_20_2 = arg_26_0
 
 					arg_25_0()
@@ -257,13 +254,13 @@ function var_0_0.InitTitle(arg_29_0, arg_29_1)
 			local var_29_1 = pg.item_data_battleui[var_29_0]
 			local var_29_2 = var_29_1.rare
 
-			arg_29_0.loader:GetSpriteQuiet("ui/combatskinrare", string.format("rare_%s", var_29_2), arg_29_0._tf:Find("mainPanel/topBar/left/rareImage"))
+			arg_29_0._loader:GetImageSprite("ui/combatskinrare", string.format("rare_%s", var_29_2), arg_29_0._tf:Find("mainPanel/topBar/left/rareImage"))
 			arg_29_0.toggleList:make(function(arg_30_0, arg_30_1, arg_30_2)
 				if arg_30_0 == UIItemList.EventUpdate then
 					local var_30_0 = var_29_1.rare_display[arg_30_1 + 1]
 
-					arg_29_0.loader:GetSpriteQuiet("ui/combatskinrare", CombatSkinConst.TYPE_ICON_NAME[var_30_0], findTF(arg_30_2, "on"))
-					arg_29_0.loader:GetSpriteQuiet("ui/combatskinrare", string.format("%s_unselected", CombatSkinConst.TYPE_ICON_NAME[var_30_0]), findTF(arg_30_2, "off"))
+					arg_29_0._loader:GetImageSprite("ui/combatskinrare", CombatSkinConst.TYPE_ICON_NAME[var_30_0], findTF(arg_30_2, "on"))
+					arg_29_0._loader:GetImageSprite("ui/combatskinrare", string.format("%s_unselected", CombatSkinConst.TYPE_ICON_NAME[var_30_0]), findTF(arg_30_2, "off"))
 					onToggle(arg_29_0, arg_30_2, function(arg_31_0)
 						setText(arg_29_0.tipsText, i18n("battleui_display" .. var_30_0))
 

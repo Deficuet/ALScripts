@@ -157,7 +157,7 @@ end
 function var_0_0.RefreshRoundText(arg_22_0, arg_22_1)
 	local var_22_0 = pg.auction_round[arg_22_1]
 
-	LoadSpriteAtlasAsync("ui/auctiongameui_atlas", string.format("main_round_%s", arg_22_1), function(arg_23_0)
+	LoadSpriteAsync("ui/auctiongameui_atlas", string.format("main_round_%s", arg_22_1), function(arg_23_0)
 		if not IsNil(arg_22_0.uiRoundImage) then
 			arg_22_0.uiRoundImage.sprite = arg_23_0
 		end

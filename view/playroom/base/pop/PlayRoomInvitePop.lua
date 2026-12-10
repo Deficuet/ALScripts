@@ -105,7 +105,7 @@ function var_0_0.RefreshUI(arg_12_0, arg_12_1)
 		configId = var_12_0.display.icon
 	})
 
-	LoadSpriteAsync("qicon/" .. var_12_2:getPrefab(), function(arg_13_0)
+	LoadSpriteAsync("qicon/" .. var_12_2:getPrefab(), "", function(arg_13_0)
 		arg_12_0.uiIcon.sprite = arg_13_0
 	end)
 end

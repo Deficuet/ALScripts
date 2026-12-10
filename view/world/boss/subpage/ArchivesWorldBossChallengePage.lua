@@ -51,9 +51,9 @@ function var_0_0.UpdateEmptyCard(arg_9_0)
 		local var_9_1 = WorldBossConst.GetArchivesId()
 		local var_9_2 = WorldBossConst.BossId2MetaId(var_9_1)
 
-		var_9_0.sprite = GetSpriteFromAtlas("MetaWorldboss/" .. var_9_2, "item_04")
+		var_9_0.sprite = LoadSprite("MetaWorldboss/" .. var_9_2, "item_04")
 	else
-		var_9_0.sprite = GetSpriteFromAtlas("MetaWorldboss/extra_empty", "")
+		var_9_0.sprite = LoadSprite("MetaWorldboss/extra_empty", "")
 	end
 
 	var_9_0:SetNativeSize()

@@ -81,7 +81,7 @@ function var_0_0.refresh(arg_13_0, arg_13_1)
 	arg_13_1 = arg_13_1 or {}
 	arg_13_0.cardTFList = {}
 
-	arg_13_0.resLoader:Clear()
+	arg_13_0.resLoader:ClearRequests()
 	arg_13_0.scrollRect:SetTotalCount(#arg_13_1, -1)
 end
 
@@ -146,10 +146,10 @@ function var_0_0.updateCardImg(arg_18_0, arg_18_1, arg_18_2)
 		local var_18_3 = var_18_2.name
 
 		if string.lower(var_18_3) ~= string.lower(var_18_1) then
-			arg_18_0.resLoader:LoadSprite(var_18_0, var_18_1, arg_18_2, false)
+			arg_18_0.resLoader:GetImageSprite(var_18_0, var_18_1, arg_18_2, false)
 		end
 	else
-		arg_18_0.resLoader:LoadSprite(var_18_0, var_18_1, arg_18_2, false)
+		arg_18_0.resLoader:GetImageSprite(var_18_0, var_18_1, arg_18_2, false)
 	end
 end
 

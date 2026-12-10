@@ -1827,8 +1827,6 @@ function var_0_0.handleNotification(arg_62_0, arg_62_1)
 	elseif var_62_0 == GAME.RESUME_BATTLE then
 		var_62_2:Resume()
 	elseif var_62_0 == GAME.FINISH_STAGE_ERROR then
-		gcAll(true)
-
 		local var_62_7 = getProxy(ContextProxy)
 		local var_62_8 = var_62_7:getContextByMediator(DailyLevelMediator)
 		local var_62_9 = var_62_7:getContextByMediator(LevelMediator2)

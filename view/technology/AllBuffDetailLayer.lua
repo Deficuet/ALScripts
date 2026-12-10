@@ -67,8 +67,8 @@ function var_0_0.updateDetail(arg_11_0)
 			local var_12_2 = arg_12_2:Find("Container")
 			local var_12_3 = arg_11_0.typeOrder[arg_12_1 + 1]
 
-			setImageSprite(var_12_1, GetSpriteFromAtlas("ShipType", "ch_title_" .. var_12_3))
-			setImageSprite(var_12_0, GetSpriteFromAtlas("ShipType", "buffitem_tec_" .. var_12_3), true)
+			setImageSprite(var_12_1, LoadSprite("ShipType", "ch_title_" .. var_12_3))
+			setImageSprite(var_12_0, LoadSprite("ShipType", "buffitem_tec_" .. var_12_3), true)
 			Canvas.ForceUpdateCanvases()
 			arg_11_0:updateBuffList(var_12_2, var_12_3)
 		end

@@ -151,17 +151,17 @@ end
 function var_0_0.LoadSculpture(arg_18_0, arg_18_1)
 	local var_18_0 = arg_18_0.activity:GetResorceName(arg_18_0.id)
 
-	ResourceMgr.Inst:getAssetAsync("ui/" .. var_18_0 .. "_puzzle_whole", "", UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_19_0)
-		local var_19_0 = Object.Instantiate(arg_19_0, arg_18_0.container)
+	LoadAnyAsync("ui/" .. var_18_0 .. "_puzzle_whole", "", nil, function(arg_19_0)
+		setParent(arg_19_0, arg_18_0.frame)
 
-		var_19_0.transform.localScale = arg_18_0.activity:GetScale(arg_18_0.id)
+		arg_19_0.transform.localScale = arg_18_0.activity:GetScale(arg_18_0.id)
 
-		arg_18_0:InitSculpture(var_19_0.transform)
+		arg_18_0:InitSculpture(arg_19_0.transform)
 
-		arg_18_0.puzzle = var_19_0
+		arg_18_0.puzzle = arg_19_0
 
 		arg_18_1()
-	end), true, true)
+	end)
 end
 
 function var_0_0.InitSculpture(arg_20_0, arg_20_1)
@@ -199,7 +199,8 @@ function var_0_0.UpdateRole(arg_24_0, arg_24_1, arg_24_2, arg_24_3, arg_24_4)
 	end
 
 	arg_24_0:ClearChar()
-	PoolMgr.GetInstance():GetSpineChar("takegift_" .. arg_24_1, true, function(arg_25_0)
+
+	arg_24_0.requestChar = arg_24_0._loader:GetSpineChar("takegift_" .. arg_24_1, true, function(arg_25_0)
 		arg_25_0.transform:SetParent(arg_24_0.roleImg.gameObject.transform.parent)
 
 		arg_25_0.transform.localScale = Vector3(1, 1, 0)
@@ -225,23 +226,24 @@ function var_0_0.UpdateRole(arg_24_0, arg_24_1, arg_24_2, arg_24_3, arg_24_4)
 			arg_24_4()
 		end
 	end)
-
 	arg_24_0.charName = arg_24_1
 end
 
 function var_0_0.ClearChar(arg_27_0)
-	if arg_27_0.charName and arg_27_0.charGo then
-		if arg_27_0.spineAnimUI then
-			arg_27_0.spineAnimUI:SetActionCallBack(nil)
+	if arg_27_0.charName and arg_27_0.charGo and arg_27_0.spineAnimUI then
+		arg_27_0.spineAnimUI:SetActionCallBack(nil)
 
-			arg_27_0.spineAnimUI = nil
-		end
-
-		PoolMgr.GetInstance():ReturnSpineChar(arg_27_0.charName, arg_27_0.charGo)
-
-		arg_27_0.charName = nil
-		arg_27_0.charGo = nil
+		arg_27_0.spineAnimUI = nil
 	end
+
+	if arg_27_0.requestChar then
+		arg_27_0._loader:CancelRequest(arg_27_0.requestChar)
+
+		arg_27_0.requestChar = nil
+	end
+
+	arg_27_0.charName = nil
+	arg_27_0.charGo = nil
 end
 
 function var_0_0.RegisterEvent(arg_28_0)

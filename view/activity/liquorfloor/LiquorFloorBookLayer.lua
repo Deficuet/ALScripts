@@ -213,7 +213,7 @@ function var_0_0.updatePage1(arg_12_0, arg_12_1, arg_12_2)
 
 			local var_12_4 = var_12_3:Find("icon")
 
-			LoadImageSpriteAsync("bg/" .. var_12_2.icon, var_12_4)
+			LoadImageSpriteAsync("bg/" .. var_12_2.icon, "", var_12_4)
 
 			local var_12_5 = var_12_3:Find("desc_bg/desc")
 
@@ -275,9 +275,11 @@ function var_0_0.updatePage3(arg_13_0, arg_13_1, arg_13_2)
 				local var_13_8 = var_13_6.painting
 				local var_13_9 = var_0_0.StaticGetPaintingName(var_13_8)
 
-				LoadPaintingPrefabAsync(var_13_4, var_13_8, var_13_9, "biandui", function()
-					return
-				end)
+				arg_13_0._loader:GetPaintingPrefab({
+					var_13_4,
+					var_13_9,
+					"biandui"
+				}, true, nil)
 			else
 				print("skin_id no exist" .. var_13_5)
 			end
@@ -320,96 +322,96 @@ function var_0_0.updatePage3(arg_13_0, arg_13_1, arg_13_2)
 	end
 end
 
-function var_0_0.getSiteOpen(arg_17_0, arg_17_1)
-	return table.contains(arg_17_0.collectInfo, arg_17_1)
+function var_0_0.getSiteOpen(arg_16_0, arg_16_1)
+	return table.contains(arg_16_0.collectInfo, arg_16_1)
 end
 
-function var_0_0.getCollectDataBySiteId(arg_18_0, arg_18_1)
-	for iter_18_0, iter_18_1 in ipairs(pg.activity_town_collection_2.all) do
-		if pg.activity_town_collection_2[iter_18_1].id == arg_18_1 then
-			return pg.activity_town_collection_2[iter_18_1]
+function var_0_0.getCollectDataBySiteId(arg_17_0, arg_17_1)
+	for iter_17_0, iter_17_1 in ipairs(pg.activity_town_collection_2.all) do
+		if pg.activity_town_collection_2[iter_17_1].id == arg_17_1 then
+			return pg.activity_town_collection_2[iter_17_1]
 		end
 	end
 
 	return nil
 end
 
-function var_0_0.StaticGetPaintingName(arg_19_0)
-	local var_19_0 = arg_19_0
+function var_0_0.StaticGetPaintingName(arg_18_0)
+	local var_18_0 = arg_18_0
 
-	if checkABExist("painting/" .. var_19_0 .. "_n") and PlayerPrefs.GetInt("paint_hide_other_obj_" .. var_19_0, 0) ~= 0 then
-		var_19_0 = var_19_0 .. "_n"
+	if checkABExist("painting/" .. var_18_0 .. "_n") and PlayerPrefs.GetInt("paint_hide_other_obj_" .. var_18_0, 0) ~= 0 then
+		var_18_0 = var_18_0 .. "_n"
 	end
 
 	if HXSet.isHx() then
-		return var_19_0
+		return var_18_0
 	end
 
-	local var_19_1 = getProxy(SettingsProxy):GetMainPaintingVariantFlag(arg_19_0) == var_0_0.PAINTING_VARIANT_EX
+	local var_18_1 = getProxy(SettingsProxy):GetMainPaintingVariantFlag(arg_18_0) == var_0_0.PAINTING_VARIANT_EX
 
-	if var_19_1 and not checkABExist("painting/" .. var_19_0 .. "_ex") then
-		return var_19_0
+	if var_18_1 and not checkABExist("painting/" .. var_18_0 .. "_ex") then
+		return var_18_0
 	end
 
-	return var_19_1 and var_19_0 .. "_ex" or var_19_0
+	return var_18_1 and var_18_0 .. "_ex" or var_18_0
 end
 
-function var_0_0.updateAwardPanel(arg_20_0)
-	local var_20_0 = arg_20_0.taskIds[arg_20_0.selectTagIndex]
-	local var_20_1 = getProxy(TaskProxy):getTaskVO(var_20_0)
-	local var_20_2 = arg_20_0.awardPanelTf:Find("awardIcon")
-	local var_20_3 = var_20_1:getConfig("award_display")[1]
-	local var_20_4 = {
-		type = var_20_3[1],
-		id = var_20_3[2],
-		count = var_20_3[3]
+function var_0_0.updateAwardPanel(arg_19_0)
+	local var_19_0 = arg_19_0.taskIds[arg_19_0.selectTagIndex]
+	local var_19_1 = getProxy(TaskProxy):getTaskVO(var_19_0)
+	local var_19_2 = arg_19_0.awardPanelTf:Find("awardIcon")
+	local var_19_3 = var_19_1:getConfig("award_display")[1]
+	local var_19_4 = {
+		type = var_19_3[1],
+		id = var_19_3[2],
+		count = var_19_3[3]
 	}
 
-	updateDrop(var_20_2, var_20_4)
-	onButton(arg_20_0, var_20_2, function()
-		arg_20_0:emit(var_0_0.ON_DROP, var_20_4)
+	updateDrop(var_19_2, var_19_4)
+	onButton(arg_19_0, var_19_2, function()
+		arg_19_0:emit(var_0_0.ON_DROP, var_19_4)
 	end, SFX_PANEL)
 
-	local var_20_5 = findTF(arg_20_0.awardPanelTf, "progress")
+	local var_19_5 = findTF(arg_19_0.awardPanelTf, "progress")
 
-	setText(var_20_5, var_20_1:getProgress() .. "/" .. var_20_1:getConfig("target_num"))
+	setText(var_19_5, var_19_1:getProgress() .. "/" .. var_19_1:getConfig("target_num"))
 
-	local var_20_6 = findTF(arg_20_0.awardPanelTf, "Slider")
+	local var_19_6 = findTF(arg_19_0.awardPanelTf, "Slider")
 
-	setSlider(var_20_6, 0, 1, var_20_1:getProgress() / var_20_1:getConfig("target_num"))
+	setSlider(var_19_6, 0, 1, var_19_1:getProgress() / var_19_1:getConfig("target_num"))
 
-	local var_20_7 = findTF(arg_20_0.awardPanelTf, "desc")
+	local var_19_7 = findTF(arg_19_0.awardPanelTf, "desc")
 
-	setText(var_20_7, var_20_1:getConfig("desc"))
+	setText(var_19_7, var_19_1:getConfig("desc"))
 
-	local var_20_8 = findTF(arg_20_0.awardPanelTf, "btnGet")
-	local var_20_9 = findTF(arg_20_0.awardPanelTf, "btnGot")
-	local var_20_10 = findTF(arg_20_0.awardPanelTf, "btnGo")
+	local var_19_8 = findTF(arg_19_0.awardPanelTf, "btnGet")
+	local var_19_9 = findTF(arg_19_0.awardPanelTf, "btnGot")
+	local var_19_10 = findTF(arg_19_0.awardPanelTf, "btnGo")
 
-	setText(findTF(var_20_8, "text"), i18n("LiquorFloor_story_get"))
-	setText(findTF(var_20_9, "text"), i18n("LiquorFloor_story_got"))
-	setText(findTF(var_20_10, "text"), i18n("LiquorFloor_story_go"))
-	setActive(var_20_8, false)
-	setActive(var_20_9, false)
+	setText(findTF(var_19_8, "text"), i18n("LiquorFloor_story_get"))
+	setText(findTF(var_19_9, "text"), i18n("LiquorFloor_story_got"))
+	setText(findTF(var_19_10, "text"), i18n("LiquorFloor_story_go"))
+	setActive(var_19_8, false)
+	setActive(var_19_9, false)
 	setActive(imgGot, false)
-	setActive(var_20_10, false)
+	setActive(var_19_10, false)
 
-	if var_20_1:getTaskStatus() == 0 then
-		setActive(var_20_10, true)
-	elseif var_20_1:getTaskStatus() == 1 then
-		setActive(var_20_8, true)
-	elseif var_20_1:getTaskStatus() == 2 then
-		setActive(var_20_9, true)
+	if var_19_1:getTaskStatus() == 0 then
+		setActive(var_19_10, true)
+	elseif var_19_1:getTaskStatus() == 1 then
+		setActive(var_19_8, true)
+	elseif var_19_1:getTaskStatus() == 2 then
+		setActive(var_19_9, true)
 		setActive(imgGot, true)
 	end
 
-	onButton(arg_20_0, var_20_10, function()
-		arg_20_0:closeView()
+	onButton(arg_19_0, var_19_10, function()
+		arg_19_0:closeView()
 	end, SFX_CANCEL)
 end
 
-function var_0_0.willExit(arg_23_0)
-	pg.UIMgr.GetInstance():UnOverlayPanel(arg_23_0._ad, arg_23_0._tf)
+function var_0_0.willExit(arg_22_0)
+	pg.UIMgr.GetInstance():UnOverlayPanel(arg_22_0._ad, arg_22_0._tf)
 end
 
 return var_0_0

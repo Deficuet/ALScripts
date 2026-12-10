@@ -71,6 +71,7 @@ function var_0_0.init(arg_4_0)
 	arg_4_0.piece_nowl_aloneflag = false
 	arg_4_0.piece_nowr_aloneflag = false
 	arg_4_0.SDmodel = {}
+	arg_4_0.requestSD = {}
 	arg_4_0.SDmodel_idolflag = false
 	arg_4_0.musicgame_nowtime = 0
 	arg_4_0.musicgame_lasttime = 0
@@ -108,7 +109,7 @@ function var_0_0.init(arg_4_0)
 
 	local var_4_2 = findTF(arg_4_0.selectview, "bg")
 
-	LoadSpriteAtlasAsync("ui/minigameui/musicgameother_atlas", "selectbg", function(arg_6_0)
+	LoadSpriteAsync("ui/minigameui/musicgameother_atlas", "selectbg", function(arg_6_0)
 		GetComponent(var_4_2, typeof(Image)).sprite = arg_6_0
 
 		setActive(var_4_2, true)
@@ -205,7 +206,7 @@ function var_0_0.didEnter(arg_7_0)
 		arg_7_0.game_playingflag = false
 
 		arg_7_0:effect_play("nothing")
-		LoadSpriteAtlasAsync("ui/minigameui/musicgameother_atlas", "pause_" .. arg_7_0.musicData.picture, function(arg_15_0)
+		LoadSpriteAsync("ui/minigameui/musicgameother_atlas", "pause_" .. arg_7_0.musicData.picture, function(arg_15_0)
 			setImageSprite(arg_7_0.pauseview:Find("bottom/song"), arg_15_0, true)
 		end)
 		GetComponent(arg_7_0.pauseview:Find("bottom/img"), typeof(Image)):SetNativeSize()
@@ -355,7 +356,12 @@ function var_0_0.updateBg(arg_24_0)
 
 	if arg_24_0.bgGo and arg_24_0.bgName then
 		arg_24_0:dynamicBgHandler(arg_24_0.bgGo)
-		PoolMgr.GetInstance():ReturnUI(arg_24_0.bgName, arg_24_0.bgGo)
+
+		if arg_24_0.requestBg then
+			arg_24_0._loader:CancelRequest(arg_24_0.requestBg)
+
+			arg_24_0.requestBg = nil
+		end
 	end
 
 	arg_24_0.bgName = "musicgamebg" .. arg_24_0.musicBg
@@ -363,18 +369,12 @@ function var_0_0.updateBg(arg_24_0)
 
 	local var_24_0 = arg_24_0.bgName
 
-	PoolMgr.GetInstance():GetUI("" .. var_24_0, true, function(arg_26_0)
+	arg_24_0.requestBg = arg_24_0._loader:GetPrefab("ui/" .. var_24_0, "", true, function(arg_26_0)
 		arg_24_0.bgGo = arg_26_0
+		arg_24_0.isLoading = false
 
-		if arg_24_0.isLoading == false then
-			arg_24_0:dynamicBgHandler(arg_24_0.bgGo)
-			PoolMgr.GetInstance():ReturnUI(var_24_0, arg_24_0.bgGo)
-		else
-			arg_24_0.isLoading = false
-
-			setParent(arg_24_0.bgGo, arg_24_0.bg)
-			setActive(arg_24_0.bgGo, true)
-		end
+		setParent(arg_24_0.bgGo, arg_24_0.bg)
+		setActive(arg_24_0.bgGo, true)
 	end)
 end
 
@@ -408,11 +408,6 @@ end
 
 function var_0_0.willExit(arg_30_0)
 	arg_30_0.isLoading = false
-
-	if arg_30_0.bgGo and arg_30_0.bgName then
-		arg_30_0:dynamicBgHandler(arg_30_0.bgGo)
-		PoolMgr.GetInstance():ReturnUI(arg_30_0.bgName, arg_30_0.bgGo)
-	end
 
 	if arg_30_0.timer then
 		if arg_30_0.timer.running then
@@ -482,7 +477,7 @@ function var_0_0.willExit(arg_30_0)
 	arg_30_0.piece_nowr = {}
 
 	if arg_30_0.painting then
-		retPaintingPrefab(arg_30_0.scoreview:Find("paint"), arg_30_0.painting)
+		arg_30_0._loader:RemoveInst(arg_30_0.scoreview:Find("paint"))
 
 		arg_30_0.painting = nil
 	end
@@ -515,14 +510,14 @@ function var_0_0.willExit(arg_30_0)
 end
 
 function var_0_0.clearSDModel(arg_31_0)
-	if not arg_31_0.SDmodel or not arg_31_0.SDname or arg_31_0.SDname == "" or arg_31_0.SDname == "none" then
-		return
+	for iter_31_0, iter_31_1 in pairs(arg_31_0.requestSD) do
+		arg_31_0._loader:CancelRequest(iter_31_1)
 	end
 
-	for iter_31_0 = 1, #arg_31_0.SDmodel do
-		if arg_31_0.SDmodel[iter_31_0] then
-			PoolMgr.GetInstance():ReturnSpineChar(arg_31_0.SDname[iter_31_0], arg_31_0.SDmodel[iter_31_0])
-		end
+	arg_31_0.requestSD = {}
+
+	if not arg_31_0.SDmodel or not arg_31_0.SDname or arg_31_0.SDname == "" or arg_31_0.SDname == "none" then
+		return
 	end
 
 	arg_31_0.SDmodel = {}
@@ -753,7 +748,7 @@ function var_0_0.loadSDModel(arg_43_0, arg_43_1)
 			local var_43_3 = iter_43_0
 
 			if arg_43_0.musicData.ships[iter_43_0] and arg_43_0.musicData.ships[iter_43_0] ~= "" and arg_43_0.musicData.ships[iter_43_0] ~= "none" then
-				LoadSpriteAtlasAsync("ui/minigameui/musicgameother_atlas", "light" .. arg_43_0.musicLight, function(arg_44_0)
+				LoadSpriteAsync("ui/minigameui/musicgameother_atlas", "light" .. arg_43_0.musicLight, function(arg_44_0)
 					setActive(findTF(arg_43_0._tf, "Spinelist/" .. var_43_3 .. "/light"), true)
 					setImageSprite(findTF(arg_43_0._tf, "Spinelist/" .. var_43_3 .. "/light"), arg_44_0, true)
 				end)
@@ -763,7 +758,7 @@ function var_0_0.loadSDModel(arg_43_0, arg_43_1)
 		setActive(findTF(arg_43_0._tf, "Spinelist/" .. arg_43_1 .. "/light"), false)
 	end
 
-	PoolMgr.GetInstance():GetSpineChar(arg_43_0.SDname[arg_43_1], true, function(arg_45_0)
+	arg_43_0.requestSD[arg_43_1] = arg_43_0._loader:GetSpineChar(arg_43_0.SDname[arg_43_1], true, function(arg_45_0)
 		arg_43_0.SDmodel[arg_43_1] = arg_45_0
 		tf(arg_45_0).localScale = Vector3(1, 1, 1)
 
@@ -1495,10 +1490,10 @@ function var_0_0.Firstshow(arg_85_0, arg_85_1, arg_85_2, arg_85_3)
 	arg_85_0.count = 0
 
 	setActive(arg_85_1, true)
-	LoadSpriteAtlasAsync("ui/minigameui/musicgameother_atlas", "help1", function(arg_86_0)
+	LoadSpriteAsync("ui/minigameui/musicgameother_atlas", "help1", function(arg_86_0)
 		GetComponent(findTF(arg_85_0.firstview, "num/img1"), typeof(Image)).sprite = arg_86_0
 	end)
-	LoadSpriteAtlasAsync("ui/minigameui/musicgameother_atlas", "help2", function(arg_87_0)
+	LoadSpriteAsync("ui/minigameui/musicgameother_atlas", "help2", function(arg_87_0)
 		GetComponent(findTF(arg_85_0.firstview, "num/img2"), typeof(Image)).sprite = arg_87_0
 	end)
 
@@ -1625,7 +1620,7 @@ function var_0_0.locadScoreView(arg_93_0)
 	local var_93_0 = findTF(arg_93_0.scoreview, "bg")
 
 	setImageColor(var_93_0, Color(0, 0, 0))
-	LoadSpriteAtlasAsync("ui/minigameui/musicgameother_atlas", "scoreBg" .. arg_93_0.musicBg, function(arg_94_0)
+	LoadSpriteAsync("ui/minigameui/musicgameother_atlas", "scoreBg" .. arg_93_0.musicBg, function(arg_94_0)
 		if var_93_0 then
 			GetComponent(var_93_0, typeof(Image)).sprite = arg_94_0
 
@@ -1658,7 +1653,7 @@ function var_0_0.locadScoreView(arg_93_0)
 	local var_93_5 = arg_93_0.game_music
 
 	if arg_93_0.painting then
-		retPaintingPrefab(arg_93_0.scoreview:Find("paint"), arg_93_0.painting)
+		arg_93_0._loader:RemoveInst(arg_93_0.scoreview:Find("paint"))
 	end
 
 	local var_93_6 = {}
@@ -1681,11 +1676,19 @@ function var_0_0.locadScoreView(arg_93_0)
 			isShowBox = false,
 			paintingNameList = var_93_8,
 			finishFunc = function()
-				setPaintingPrefabAsync(arg_93_0.scoreview:Find("paint"), arg_93_0.painting, "mainNormal")
+				arg_93_0._loader:GetPaintingPrefab({
+					arg_93_0.scoreview:Find("paint"),
+					arg_93_0.painting,
+					"mainNormal"
+				}, true, nil)
 			end
 		})
 	else
-		setPaintingPrefabAsync(arg_93_0.scoreview:Find("paint"), arg_93_0.painting, "mainNormal")
+		arg_93_0._loader:GetPaintingPrefab({
+			arg_93_0.scoreview:Find("paint"),
+			arg_93_0.painting,
+			"mainNormal"
+		}, true, nil)
 	end
 
 	setActive(arg_93_0.scoreUIContent:Find("scoreImg/square/easy"), var_93_4 == 1)
@@ -1806,7 +1809,7 @@ function var_0_0.locadScoreView(arg_93_0)
 		arg_93_0:setScoceview_pj("e")
 
 		if arg_93_0.painting then
-			retPaintingPrefab(arg_93_0.scoreview:Find("paint"), arg_93_0.painting)
+			arg_93_0._loader:RemoveInst(arg_93_0.scoreview:Find("paint"))
 
 			arg_93_0.painting = nil
 		end
@@ -1831,7 +1834,7 @@ function var_0_0.locadScoreView(arg_93_0)
 		arg_93_0:setScoceview_pj("e")
 
 		if arg_93_0.painting then
-			retPaintingPrefab(arg_93_0.scoreview:Find("paint"), arg_93_0.painting)
+			arg_93_0._loader:RemoveInst(arg_93_0.scoreview:Find("paint"))
 
 			arg_93_0.painting = nil
 		end

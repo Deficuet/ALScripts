@@ -85,7 +85,7 @@ end
 
 function var_0_0.ReplaceBg(arg_13_0)
 	arg_13_0.isReplaceBG = true
-	arg_13_0.bgImg.sprite = GetSpriteFromAtlas("ui/activityuipage/LinkDunhuangPage_atlas", "bg_finish")
+	arg_13_0.bgImg.sprite = LoadSprite("ui/activityuipage/LinkDunhuangPage_atlas", "bg_finish")
 end
 
 return var_0_0

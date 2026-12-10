@@ -28,7 +28,7 @@ function var_0_0.initPageUI(arg_4_0)
 	local var_4_0 = arg_4_0.rtTitlePage:Find("main/res_bar")
 	local var_4_1 = pg.activity_template[ActivityConst.ISLAND_GAME_ID].config_client.item_id
 
-	LoadImageSpriteAsync(Item.getConfigData(var_4_1).icon, var_4_0:Find("icon"), true)
+	LoadImageSpriteAsync(Item.getConfigData(var_4_1).icon, "", var_4_0:Find("icon"), true)
 	setText(var_4_0:Find("num"), arg_4_0:GetMGHubData().count)
 	onButton(arg_4_0, var_4_0, function()
 		arg_4_0:emit(BaseMiniGameMediator.OPEN_SUB_LAYER, {

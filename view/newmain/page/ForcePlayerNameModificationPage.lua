@@ -30,7 +30,7 @@ function var_0_0.OnLoaded(arg_2_0)
 	var_2_0.alignment = TextAnchor.MiddleCenter
 	var_2_0.fontSize = 27
 	var_2_0.lineSpacing = 0.8
-	var_2_0.verticalOverflow = ReflectionHelp.RefGetField(typeof("UnityEngine.VerticalWrapMode"), "Overflow")
+	var_2_0.verticalOverflow = UnityEngine.VerticalWrapMode.Overflow
 end
 
 function var_0_0.OnInit(arg_3_0)

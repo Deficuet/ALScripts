@@ -69,9 +69,9 @@ function var_0_0.InitBanner(arg_8_0)
 		local var_8_2 = arg_8_0.scrollSnap:AddChild()
 
 		if var_8_1.id == 3 then
-			LoadImageSpriteAsync("activitybanner/island_temp4", var_8_2)
+			LoadImageSpriteAsync("activitybanner/island_temp4", "", var_8_2)
 		else
-			LoadImageSpriteAsync("island/islandbanner/" .. var_8_1.pic, var_8_2)
+			LoadImageSpriteAsync("island/islandbanner/" .. var_8_1.pic, "", var_8_2)
 		end
 
 		onButton(arg_8_0, var_8_2, function()

@@ -37,6 +37,8 @@ function var_0_0.register(arg_1_0)
 			end
 		end
 	end)
+
+	arg_1_0.isSwitchMaProcess = false
 end
 
 function var_0_0.AddChatMsg(arg_3_0, arg_3_1, arg_3_2)

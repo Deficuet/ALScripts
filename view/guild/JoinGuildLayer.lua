@@ -122,7 +122,7 @@ local var_0_4 = {}
 function var_0_0.initSort(arg_14_0)
 	for iter_14_0, iter_14_1 in ipairs(var_0_3) do
 		local var_14_0 = cloneTplTo(arg_14_0.sortBtnTpl, arg_14_0.sortBtnContainer)
-		local var_14_1 = GetSpriteFromAtlas("ui/joinguildui_atlas", iter_14_1[1])
+		local var_14_1 = LoadSprite("ui/joinguildui_atlas", iter_14_1[1])
 
 		setImageSprite(var_14_0:Find("Image"), var_14_1, true)
 		onToggle(arg_14_0, var_14_0, function(arg_15_0)
@@ -203,7 +203,7 @@ function var_0_0.filter(arg_23_0, arg_23_1)
 	if not var_23_0 or #var_23_0 < 2 then
 		arg_23_0.sortVOs = arg_23_0.guildVOs or {}
 
-		local var_23_1 = GetSpriteFromAtlas("ui/joinguildui_atlas", "index_all")
+		local var_23_1 = LoadSprite("ui/joinguildui_atlas", "index_all")
 
 		setImageSprite(arg_23_0.sortBtn:Find("Image"), var_23_1, true)
 	else
@@ -213,7 +213,7 @@ function var_0_0.filter(arg_23_0, arg_23_1)
 			end
 		end
 
-		local var_23_2 = GetSpriteFromAtlas("ui/joinguildui_atlas", var_23_0[1])
+		local var_23_2 = LoadSprite("ui/joinguildui_atlas", var_23_0[1])
 
 		setImageSprite(arg_23_0.sortBtn:Find("Image"), var_23_2, true)
 	end
@@ -263,7 +263,6 @@ end
 function var_0_0.willExit(arg_29_0)
 	arg_29_0.applyBluePage:Destroy()
 	arg_29_0.applyRedPage:Destroy()
-	PoolMgr.GetInstance():DestroySprite("ui/JoinGuildUI_atlas")
 end
 
 return var_0_0

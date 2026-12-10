@@ -301,7 +301,7 @@ function var_0_0.InitStoryNodes(arg_30_0)
 				x = var_31_3,
 				y = var_31_4
 			})
-			setImageSprite(arg_31_2:Find("type"), GetSpriteFromAtlas("ui/otherworldmapui_atlas", var_31_2:GetIconName()))
+			setImageSprite(arg_31_2:Find("type"), LoadSprite("ui/otherworldmapui_atlas", var_31_2:GetIconName()))
 			setText(arg_31_2:Find("title"), var_31_2:GetName())
 			onButton(arg_30_0, arg_31_2, function()
 				if arg_30_0.eventAct:CheckTrigger(var_31_1) then
@@ -322,7 +322,7 @@ function var_0_0.InitStoryNodes(arg_30_0)
 
 			arg_33_2.name = var_33_0
 
-			setImageSprite(arg_33_2:Find("type"), GetSpriteFromAtlas("ui/otherworldmapui_atlas", var_33_1:GetIconName()))
+			setImageSprite(arg_33_2:Find("type"), LoadSprite("ui/otherworldmapui_atlas", var_33_1:GetIconName()))
 			onButton(arg_30_0, arg_33_2, function()
 				arg_30_0:FocusNode(arg_30_0.eventIds[arg_33_1])
 			end, SFX_PANEL)
@@ -865,7 +865,7 @@ function var_0_0.PlaySwithAnim(arg_84_0, arg_84_1)
 	seriesAsync({
 		function(arg_85_0)
 			if not arg_84_0.swithAnimTF then
-				PoolMgr.GetInstance():GetUI("OtherworldCoverUI", true, function(arg_86_0)
+				arg_84_0._loader:GetPrefab("ui/OtherworldCoverUI", "", true, function(arg_86_0)
 					arg_84_0.swithAnimTF = arg_86_0.transform
 
 					setParent(arg_84_0.swithAnimTF, arg_84_0._tf, false)

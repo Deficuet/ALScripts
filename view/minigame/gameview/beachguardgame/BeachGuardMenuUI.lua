@@ -187,7 +187,7 @@ function var_0_0.Ctor(arg_1_0, arg_1_1, arg_1_2, arg_1_3)
 
 		local var_1_3 = iter_1_0
 
-		GetSpriteFromAtlasAsync(arg_1_0._gameData.path, "battleDesc" .. var_1_3, function(arg_8_0)
+		LoadSpriteAsync(arg_1_0._gameData.path, "battleDesc" .. var_1_3, function(arg_8_0)
 			if arg_8_0 then
 				setImageSprite(findTF(var_1_2, "state_open/desc"), arg_8_0, true)
 				setImageSprite(findTF(var_1_2, "state_clear/desc"), arg_8_0, true)
@@ -281,7 +281,7 @@ function var_0_0.selectBookTag(arg_13_0, arg_13_1)
 
 			if iter_13_1 <= #arg_13_0.bookDatas then
 				local var_13_1 = arg_13_0.bookDatas[iter_13_1]
-				local var_13_2 = GetSpriteFromAtlas(arg_13_0._gameData.path, var_13_1.icon)
+				local var_13_2 = LoadSprite(arg_13_0._gameData.path, var_13_1.icon)
 				local var_13_3
 
 				if var_13_1.id then
@@ -321,7 +321,7 @@ function var_0_0.selectGrid(arg_14_0, arg_14_1)
 		end
 
 		if var_14_0.img then
-			local var_14_2 = GetSpriteFromAtlas(arg_14_0._gameData.path, var_14_0.img)
+			local var_14_2 = LoadSprite(arg_14_0._gameData.path, var_14_0.img)
 
 			setImageSprite(arg_14_0.iconImage, var_14_2, true)
 			setActive(arg_14_0.iconImage, true)
@@ -330,7 +330,7 @@ function var_0_0.selectGrid(arg_14_0, arg_14_1)
 		end
 
 		if var_14_0.img_desc then
-			local var_14_3 = GetSpriteFromAtlas(arg_14_0._gameData.path, var_14_0.img_desc)
+			local var_14_3 = LoadSprite(arg_14_0._gameData.path, var_14_0.img_desc)
 
 			setImageSprite(arg_14_0.iconDesc, var_14_3, true)
 			setActive(arg_14_0.iconDesc, true)

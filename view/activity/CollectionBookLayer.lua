@@ -139,7 +139,7 @@ function var_0_0.updatePage1(arg_11_0, arg_11_1, arg_11_2)
 
 			local var_11_4 = findTF(var_11_3, "place/mask/icon")
 
-			LoadImageSpriteAsync(pg.activity_holiday_site[var_11_2.site_id].jumpto[3][1], var_11_4, true)
+			LoadImageSpriteAsync(pg.activity_holiday_site[var_11_2.site_id].jumpto[3][1], "", var_11_4, true)
 
 			local var_11_5 = findTF(var_11_3, "bg_title/text")
 
@@ -215,7 +215,7 @@ function var_0_0.updatePage2(arg_12_0, arg_12_1, arg_12_2)
 
 			local var_12_4 = findTF(var_12_3, "mask/icon")
 
-			LoadImageSpriteAsync("bg/" .. var_12_2.icon, var_12_4, true)
+			LoadImageSpriteAsync("bg/" .. var_12_2.icon, "", var_12_4, true)
 
 			local var_12_5 = arg_12_0:getMemoryData(var_12_2.luaID)
 			local var_12_6 = findTF(var_12_3, "desc")
@@ -312,9 +312,11 @@ function var_0_0.updatePage3(arg_16_0, arg_16_1, arg_16_2)
 				local var_16_8 = var_16_6.painting
 				local var_16_9 = var_0_0.StaticGetPaintingName(var_16_8)
 
-				LoadPaintingPrefabAsync(var_16_4, var_16_8, var_16_9, "biandui", function()
-					return
-				end)
+				arg_16_0._loader:GetPaintingPrefab({
+					var_16_4,
+					var_16_9,
+					"biandui"
+				}, true, nil)
 			else
 				print("skin_id no exist" .. var_16_5)
 			end
@@ -359,111 +361,111 @@ function var_0_0.updatePage3(arg_16_0, arg_16_1, arg_16_2)
 	end
 end
 
-function var_0_0.getSiteOpen(arg_21_0, arg_21_1)
-	return table.contains(arg_21_0.collectInfo, arg_21_1)
+function var_0_0.getSiteOpen(arg_20_0, arg_20_1)
+	return table.contains(arg_20_0.collectInfo, arg_20_1)
 end
 
-function var_0_0.getCollectDataBySiteId(arg_22_0, arg_22_1)
-	for iter_22_0, iter_22_1 in ipairs(pg.activity_holiday_collection.all) do
-		if pg.activity_holiday_collection[iter_22_1].site_id == arg_22_1 then
-			return pg.activity_holiday_collection[iter_22_1]
+function var_0_0.getCollectDataBySiteId(arg_21_0, arg_21_1)
+	for iter_21_0, iter_21_1 in ipairs(pg.activity_holiday_collection.all) do
+		if pg.activity_holiday_collection[iter_21_1].site_id == arg_21_1 then
+			return pg.activity_holiday_collection[iter_21_1]
 		end
 	end
 
 	return nil
 end
 
-function var_0_0.StaticGetPaintingName(arg_23_0)
-	local var_23_0 = arg_23_0
+function var_0_0.StaticGetPaintingName(arg_22_0)
+	local var_22_0 = arg_22_0
 
-	if checkABExist("painting/" .. var_23_0 .. "_n") and PlayerPrefs.GetInt("paint_hide_other_obj_" .. var_23_0, 0) ~= 0 then
-		var_23_0 = var_23_0 .. "_n"
+	if checkABExist("painting/" .. var_22_0 .. "_n") and PlayerPrefs.GetInt("paint_hide_other_obj_" .. var_22_0, 0) ~= 0 then
+		var_22_0 = var_22_0 .. "_n"
 	end
 
 	if HXSet.isHx() then
-		return var_23_0
+		return var_22_0
 	end
 
-	local var_23_1 = getProxy(SettingsProxy):GetMainPaintingVariantFlag(arg_23_0) == var_0_0.PAINTING_VARIANT_EX
+	local var_22_1 = getProxy(SettingsProxy):GetMainPaintingVariantFlag(arg_22_0) == var_0_0.PAINTING_VARIANT_EX
 
-	if var_23_1 and not checkABExist("painting/" .. var_23_0 .. "_ex") then
-		return var_23_0
+	if var_22_1 and not checkABExist("painting/" .. var_22_0 .. "_ex") then
+		return var_22_0
 	end
 
-	return var_23_1 and var_23_0 .. "_ex" or var_23_0
+	return var_22_1 and var_22_0 .. "_ex" or var_22_0
 end
 
-function var_0_0.setNumText(arg_24_0, arg_24_1, arg_24_2, arg_24_3)
-	local var_24_0 = tostring(math.floor(arg_24_3 / 10))
-	local var_24_1 = tostring(arg_24_3 % 10)
+function var_0_0.setNumText(arg_23_0, arg_23_1, arg_23_2, arg_23_3)
+	local var_23_0 = tostring(math.floor(arg_23_3 / 10))
+	local var_23_1 = tostring(arg_23_3 % 10)
 
-	arg_24_0:setChildVisible(arg_24_1, false)
-	arg_24_0:setChildVisible(arg_24_2, false)
-	setActive(findTF(arg_24_1, "num_" .. var_24_1), true)
-	setActive(findTF(arg_24_2, "num_" .. var_24_0), true)
+	arg_23_0:setChildVisible(arg_23_1, false)
+	arg_23_0:setChildVisible(arg_23_2, false)
+	setActive(findTF(arg_23_1, "num_" .. var_23_1), true)
+	setActive(findTF(arg_23_2, "num_" .. var_23_0), true)
 end
 
-function var_0_0.setChildVisible(arg_25_0, arg_25_1, arg_25_2)
-	for iter_25_0 = 1, arg_25_1.childCount do
-		local var_25_0 = arg_25_1:GetChild(iter_25_0 - 1)
+function var_0_0.setChildVisible(arg_24_0, arg_24_1, arg_24_2)
+	for iter_24_0 = 1, arg_24_1.childCount do
+		local var_24_0 = arg_24_1:GetChild(iter_24_0 - 1)
 
-		setActive(var_25_0, arg_25_2)
+		setActive(var_24_0, arg_24_2)
 	end
 end
 
-function var_0_0.updateAwardPanel(arg_26_0)
-	local var_26_0 = arg_26_0.taskIds[arg_26_0.selectTagIndex]
-	local var_26_1 = getProxy(TaskProxy):getTaskById(var_26_0) or getProxy(TaskProxy):getFinishTaskById(var_26_0)
-	local var_26_2 = findTF(arg_26_0.awardPanelTf, "awardIcon")
-	local var_26_3 = var_26_1:getConfig("award_display")[1]
-	local var_26_4 = {
-		type = var_26_3[1],
-		id = var_26_3[2],
-		count = var_26_3[3]
+function var_0_0.updateAwardPanel(arg_25_0)
+	local var_25_0 = arg_25_0.taskIds[arg_25_0.selectTagIndex]
+	local var_25_1 = getProxy(TaskProxy):getTaskById(var_25_0) or getProxy(TaskProxy):getFinishTaskById(var_25_0)
+	local var_25_2 = findTF(arg_25_0.awardPanelTf, "awardIcon")
+	local var_25_3 = var_25_1:getConfig("award_display")[1]
+	local var_25_4 = {
+		type = var_25_3[1],
+		id = var_25_3[2],
+		count = var_25_3[3]
 	}
 
-	updateDrop(var_26_2, var_26_4)
-	onButton(arg_26_0, var_26_2, function()
-		arg_26_0:emit(var_0_0.ON_DROP, var_26_4)
+	updateDrop(var_25_2, var_25_4)
+	onButton(arg_25_0, var_25_2, function()
+		arg_25_0:emit(var_0_0.ON_DROP, var_25_4)
 	end, SFX_PANEL)
 
-	local var_26_5 = findTF(arg_26_0.awardPanelTf, "progress")
+	local var_25_5 = findTF(arg_25_0.awardPanelTf, "progress")
 
-	setText(var_26_5, var_26_1:getProgress() .. "/" .. var_26_1:getConfig("target_num"))
+	setText(var_25_5, var_25_1:getProgress() .. "/" .. var_25_1:getConfig("target_num"))
 
-	local var_26_6 = findTF(arg_26_0.awardPanelTf, "desc")
+	local var_25_6 = findTF(arg_25_0.awardPanelTf, "desc")
 
-	setText(var_26_6, var_26_1:getConfig("desc"))
+	setText(var_25_6, var_25_1:getConfig("desc"))
 
-	local var_26_7 = findTF(arg_26_0.awardPanelTf, "btnGet")
-	local var_26_8 = findTF(arg_26_0.awardPanelTf, "btnGot")
-	local var_26_9 = findTF(arg_26_0.awardPanelTf, "btnGo")
-	local var_26_10 = findTF(arg_26_0.awardPanelTf, "imgGot")
+	local var_25_7 = findTF(arg_25_0.awardPanelTf, "btnGet")
+	local var_25_8 = findTF(arg_25_0.awardPanelTf, "btnGot")
+	local var_25_9 = findTF(arg_25_0.awardPanelTf, "btnGo")
+	local var_25_10 = findTF(arg_25_0.awardPanelTf, "imgGot")
 
-	setText(findTF(var_26_7, "text"), i18n("task_get"))
-	setText(findTF(var_26_8, "text"), i18n("avatarframe_got"))
-	setText(findTF(var_26_9, "text"), i18n("task_get"))
-	setActive(var_26_7, false)
-	setActive(var_26_8, false)
-	setActive(var_26_10, false)
-	setActive(var_26_9, false)
+	setText(findTF(var_25_7, "text"), i18n("task_get"))
+	setText(findTF(var_25_8, "text"), i18n("avatarframe_got"))
+	setText(findTF(var_25_9, "text"), i18n("task_get"))
+	setActive(var_25_7, false)
+	setActive(var_25_8, false)
+	setActive(var_25_10, false)
+	setActive(var_25_9, false)
 
-	if var_26_1:getTaskStatus() == 0 then
-		var_26_9:GetComponent("UIGrayScale").enabled = false
-		var_26_9:GetComponent("UIGrayScale").enabled = true
+	if var_25_1:getTaskStatus() == 0 then
+		var_25_9:GetComponent("UIGrayScale").enabled = false
+		var_25_9:GetComponent("UIGrayScale").enabled = true
 
-		setActive(var_26_9, true)
-	elseif var_26_1:getTaskStatus() == 1 then
-		setActive(var_26_7, true)
-	elseif var_26_1:getTaskStatus() == 2 then
-		setActive(var_26_8, true)
-		setActive(var_26_10, true)
+		setActive(var_25_9, true)
+	elseif var_25_1:getTaskStatus() == 1 then
+		setActive(var_25_7, true)
+	elseif var_25_1:getTaskStatus() == 2 then
+		setActive(var_25_8, true)
+		setActive(var_25_10, true)
 	end
 end
 
-function var_0_0.willExit(arg_28_0)
-	arg_28_0.page3ScrollRect.onValueChanged:RemoveAllListeners()
-	pg.UIMgr.GetInstance():UnOverlayPanel(arg_28_0._ad, arg_28_0._tf)
+function var_0_0.willExit(arg_27_0)
+	arg_27_0.page3ScrollRect.onValueChanged:RemoveAllListeners()
+	pg.UIMgr.GetInstance():UnOverlayPanel(arg_27_0._ad, arg_27_0._tf)
 end
 
 return var_0_0

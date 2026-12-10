@@ -14,7 +14,7 @@ function var_0_0.LoadSpriteAsync(arg_2_0, arg_2_1, arg_2_2)
 		return
 	end
 
-	LoadSpriteAsync(arg_2_1, function(arg_3_0)
+	LoadSpriteAsync(arg_2_1, "", function(arg_3_0)
 		arg_2_0.cache[arg_2_1] = arg_3_0
 
 		table.insert(arg_2_0.paths, arg_2_1)

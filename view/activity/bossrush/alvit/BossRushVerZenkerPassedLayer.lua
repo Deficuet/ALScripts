@@ -38,8 +38,6 @@ function var_0_0.didEnter(arg_2_0)
 end
 
 function var_0_0.combatPreload(arg_9_0, arg_9_1)
-	PoolMgr.GetInstance():DestroyAllSprite()
-
 	arg_9_0._loadObs = {}
 
 	ys.Battle.BattleFXPool.GetInstance():Init()

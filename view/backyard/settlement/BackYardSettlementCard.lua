@@ -20,7 +20,7 @@ function var_0_0.UpdateInfo(arg_3_0, arg_3_1)
 	arg_3_0.levelText.text = "LEVEL" .. arg_3_1.level
 
 	arg_3_0.nameTxt:SetText(arg_3_1:getName())
-	LoadSpriteAtlasAsync("HeroHrzIcon/" .. arg_3_1:getPainting(), "", function(arg_4_0)
+	LoadSpriteAsync("HeroHrzIcon/" .. arg_3_1:getPainting(), "", function(arg_4_0)
 		if arg_3_0.exited then
 			return
 		end

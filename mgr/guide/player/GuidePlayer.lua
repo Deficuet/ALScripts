@@ -273,9 +273,9 @@ function var_0_0.LoadCounsellor(arg_33_0, arg_33_1, arg_33_2)
 				return
 			end
 
-			local var_34_0 = Object.Instantiate(arg_34_0, arg_33_0.charContainer)
+			SetParent(arg_34_0, arg_33_0.charContainer)
 
-			arg_33_0.counsellors[arg_33_1] = var_34_0.transform
+			arg_33_0.counsellors[arg_33_1] = arg_34_0.transform
 
 			arg_33_2()
 		end)
@@ -290,9 +290,9 @@ function var_0_0.LoadDialogueWindow(arg_35_0, arg_35_1, arg_35_2)
 			return
 		end
 
-		local var_36_0 = Object.Instantiate(arg_36_0, arg_35_0.windowContainer)
+		setParent(arg_36_0, arg_35_0.windowContainer)
 
-		arg_35_0.dialogueWindows[arg_35_1] = var_36_0.transform
+		arg_35_0.dialogueWindows[arg_35_1] = arg_36_0.transform
 
 		if arg_35_2 then
 			arg_35_2()

@@ -99,7 +99,7 @@ function var_0_0.UpdateAttrs(arg_15_0, arg_15_1, arg_15_2)
 			local var_16_1 = arg_15_2:GetAttrGrade(var_16_0)
 			local var_16_2 = IslandShipAttr.Grade2Img(var_16_1)
 
-			arg_16_2:Find("grade_bg"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/IslandShipUI_atlas", var_16_2[2])
+			arg_16_2:Find("grade_bg"):GetComponent(typeof(Image)).sprite = LoadSprite("ui/IslandShipUI_atlas", var_16_2[2])
 
 			setText(arg_16_2:Find("name"), IslandShipAttr.ToChinese(var_16_0))
 			setText(arg_16_2:Find("value"), "+" .. (var_15_1[var_16_0] or 0) .. "  >>>  +" .. (var_15_0[var_16_0] or 0))

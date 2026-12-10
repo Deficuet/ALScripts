@@ -16,14 +16,14 @@ function var_0_0.preload(arg_2_0, arg_2_1)
 
 		for iter_2_0, iter_2_1 in ipairs(var_2_0:getConfig("config_data")[1]) do
 			table.insert(var_2_1, function(arg_3_0)
-				LoadSpriteAtlasAsync("actgiftpackages/skin_card_name_" .. iter_2_1, "", function(arg_4_0)
+				LoadSpriteAsync("actgiftpackages/skin_card_name_" .. iter_2_1, "", function(arg_4_0)
 					arg_2_0.spriteDic.name[iter_2_1] = arg_4_0
 
 					arg_3_0()
 				end)
 			end)
 			table.insert(var_2_1, function(arg_5_0)
-				LoadSpriteAtlasAsync("actgiftpackages/skin_card_" .. iter_2_1, "", function(arg_6_0)
+				LoadSpriteAsync("actgiftpackages/skin_card_" .. iter_2_1, "", function(arg_6_0)
 					arg_2_0.spriteDic.icon[iter_2_1] = arg_6_0
 
 					arg_5_0()

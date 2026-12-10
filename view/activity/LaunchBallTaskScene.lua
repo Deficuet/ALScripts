@@ -31,7 +31,7 @@ function var_0_0.init(arg_3_0)
 		end
 
 		setActive(findTF(var_3_0, "lock"), not var_3_4)
-		GetSpriteFromAtlasAsync("ui/launchballtaskui_atlas", "playerIcon" .. arg_3_0.taskDatas[iter_3_0].player, function(arg_4_0)
+		LoadSpriteAsync("ui/launchballtaskui_atlas", "playerIcon" .. arg_3_0.taskDatas[iter_3_0].player, function(arg_4_0)
 			if arg_4_0 then
 				setImageSprite(findTF(var_3_0, "img"), arg_4_0, true)
 			end

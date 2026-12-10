@@ -49,7 +49,7 @@ function var_0_0.OnLoaded(arg_2_0)
 	arg_2_0.sellAllFlagTF = arg_2_0.sellAllBtn:Find("flag")
 	arg_2_0.sellPriceTxt = arg_2_0._tf:Find("window/sell_panel/price/Text"):GetComponent(typeof(Text))
 
-	LoadImageSpriteAsync("island/" .. getIslandSeasonPtInfo().icon, arg_2_0._tf:Find("window/sell_panel/price/Text/icon"))
+	LoadImageSpriteAsync("island/" .. getIslandSeasonPtInfo().icon, "", arg_2_0._tf:Find("window/sell_panel/price/Text/icon"))
 
 	arg_2_0.oneKeyPanel = arg_2_0._tf:Find("window/one_key_panel")
 	arg_2_0.onekeyBtn = arg_2_0._tf:Find("window/one_key_panel/fetch_btn")

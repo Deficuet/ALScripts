@@ -701,7 +701,7 @@ function var_0_0.initSort(arg_59_0)
 		local var_59_0 = iter_59_0 <= arg_59_0.sortContain.childCount and arg_59_0.sortContain:GetChild(iter_59_0 - 1) or cloneTplTo(arg_59_0.sortTpl, arg_59_0.sortContain)
 
 		setActive(var_59_0, true)
-		setImageSprite(findTF(var_59_0, "Image"), GetSpriteFromAtlas("ui/equipmentui_atlas", iter_59_1.spr), true)
+		setImageSprite(findTF(var_59_0, "Image"), LoadSprite("ui/equipmentui_atlas", iter_59_1.spr), true)
 		onToggle(arg_59_0, var_59_0, function(arg_62_0)
 			if arg_62_0 then
 				if arg_59_0.page == var_0_2 then
@@ -912,7 +912,7 @@ function var_0_0.filterEquipment(arg_81_0)
 
 	local var_81_0 = arg_81_0:isDefaultStatus() and "shaixuan_off" or "shaixuan_on"
 
-	GetSpriteFromAtlasAsync("ui/share/index_atlas", var_81_0, function(arg_82_0)
+	LoadSpriteAsync("ui/share/index_atlas", var_81_0, function(arg_82_0)
 		setImageSprite(arg_81_0.indexBtn, arg_82_0, true)
 	end)
 
@@ -969,7 +969,7 @@ function var_0_0.filterEquipment(arg_81_0)
 
 	arg_81_0:updateSelected()
 	arg_81_0:updateEquipmentCount()
-	setImageSprite(arg_81_0.sortBtn:Find("Image"), GetSpriteFromAtlas("ui/equipmentui_atlas", var_81_5.spr), true)
+	setImageSprite(arg_81_0.sortBtn:Find("Image"), LoadSprite("ui/equipmentui_atlas", var_81_5.spr), true)
 	setActive(arg_81_0.sortImgAsc, arg_81_0.asc)
 	setActive(arg_81_0.sortImgDec, not arg_81_0.asc)
 	arg_81_0:updateCapacity()
@@ -1036,7 +1036,7 @@ function var_0_0.filterSpWeapon(arg_85_0)
 
 	local var_85_0 = arg_85_0:isDefaultSpWeaponIndexData() and "shaixuan_off" or "shaixuan_on"
 
-	GetSpriteFromAtlasAsync("ui/share/index_atlas", var_85_0, function(arg_86_0)
+	LoadSpriteAsync("ui/share/index_atlas", var_85_0, function(arg_86_0)
 		setImageSprite(arg_85_0.indexBtn, arg_86_0, true)
 	end)
 
@@ -1075,7 +1075,7 @@ function var_0_0.filterSpWeapon(arg_85_0)
 
 	arg_85_0:updateSelected()
 	arg_85_0:updateEquipmentCount()
-	setImageSprite(arg_85_0.sortBtn:Find("Image"), GetSpriteFromAtlas("ui/equipmentui_atlas", var_85_5.spr), true)
+	setImageSprite(arg_85_0.sortBtn:Find("Image"), LoadSprite("ui/equipmentui_atlas", var_85_5.spr), true)
 	setActive(arg_85_0.sortImgAsc, arg_85_0.asc)
 	setActive(arg_85_0.sortImgDec, not arg_85_0.asc)
 	arg_85_0:UpdateSpweaponCapacity()

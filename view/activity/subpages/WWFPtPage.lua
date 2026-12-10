@@ -235,7 +235,7 @@ function var_0_0.OnFirstFlush(arg_8_0)
 
 	if not arg_8_0.model1 then
 		pg.UIMgr.GetInstance():LoadingOn()
-		PoolMgr.GetInstance():GetSpineChar(var_8_0, true, function(arg_21_0)
+		arg_8_0._loader:GetSpineChar(var_8_0, true, function(arg_21_0)
 			pg.UIMgr.GetInstance():LoadingOff()
 
 			arg_8_0.prefab1 = var_8_0
@@ -249,7 +249,7 @@ function var_0_0.OnFirstFlush(arg_8_0)
 
 	if not arg_8_0.model2 then
 		pg.UIMgr.GetInstance():LoadingOn()
-		PoolMgr.GetInstance():GetSpineChar(var_8_1, true, function(arg_22_0)
+		arg_8_0._loader:GetSpineChar(var_8_1, true, function(arg_22_0)
 			pg.UIMgr.GetInstance():LoadingOff()
 
 			arg_8_0.prefab2 = var_8_1
@@ -653,15 +653,11 @@ end
 
 function var_0_0.OnDestroy(arg_62_0)
 	if arg_62_0.prefab1 and arg_62_0.model1 then
-		PoolMgr.GetInstance():ReturnSpineChar(arg_62_0.prefab1, arg_62_0.model1)
-
 		arg_62_0.prefab1 = nil
 		arg_62_0.model1 = nil
 	end
 
 	if arg_62_0.prefab2 and arg_62_0.model2 then
-		PoolMgr.GetInstance():ReturnSpineChar(arg_62_0.prefab2, arg_62_0.model2)
-
 		arg_62_0.prefab2 = nil
 		arg_62_0.model2 = nil
 	end

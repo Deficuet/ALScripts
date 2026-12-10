@@ -30,7 +30,7 @@ function var_0_0.StatusCheck(arg_4_0)
 	if not arg_4_0.status or arg_4_0.status ~= var_4_0 then
 		arg_4_0.status = var_4_0
 
-		LoadImageSpriteAtlasAsync("island/islandbtnicon", var_0_0.STATUS2ICON[arg_4_0.status], arg_4_0.iconTF, true)
+		LoadImageSpriteAsync("island/islandbtnicon", var_0_0.STATUS2ICON[arg_4_0.status], arg_4_0.iconTF, true)
 	end
 end
 

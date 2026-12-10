@@ -78,7 +78,7 @@ end
 function var_0_0.UpdateCost(arg_12_0, arg_12_1, arg_12_2)
 	local var_12_0 = NewEducateHelper.GetDropConfig(arg_12_2).icon
 
-	LoadImageSpriteAsync("neweducateicon/" .. var_12_0, arg_12_1:Find("Image"))
+	LoadImageSpriteAsync("neweducateicon/" .. var_12_0, "", arg_12_1:Find("Image"))
 	setText(arg_12_1:Find("Text"), "-" .. arg_12_2.number)
 end
 
@@ -86,7 +86,7 @@ function var_0_0.ShowNormal(arg_13_0, arg_13_1)
 	setActive(arg_13_0.shopTF, false)
 	setActive(arg_13_0.normalTF, true)
 	setText(arg_13_0.titleTF, arg_13_1.title)
-	LoadImageSpriteAsync("neweducateicon/" .. arg_13_1.banner, arg_13_0.picTF, true)
+	LoadImageSpriteAsync("neweducateicon/" .. arg_13_1.banner, "", arg_13_0.picTF, true)
 	setText(arg_13_0.nameTF, arg_13_1.title)
 	setText(arg_13_0.descTF, arg_13_1.desc)
 
@@ -208,7 +208,7 @@ function var_0_0.UpdateGoodsItem(arg_30_0, arg_30_1, arg_30_2)
 
 	arg_30_2.name = var_30_0.id
 
-	LoadImageSpriteAsync("neweducateicon/" .. var_30_0:getConfig("icon"), arg_30_2:Find("frame/icon"))
+	LoadImageSpriteAsync("neweducateicon/" .. var_30_0:getConfig("icon"), "", arg_30_2:Find("frame/icon"))
 	setText(arg_30_2:Find("name"), var_30_0:getConfig("name"))
 	setText(arg_30_2:Find("frame/count_bg/count"), "x" .. var_30_0:getConfig("goods_num"))
 	setText(arg_30_2:Find("desc"), var_30_0:getConfig("desc"))

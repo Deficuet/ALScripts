@@ -185,7 +185,7 @@ function var_0_0.UpdateNodes(arg_20_0)
 				local var_21_1 = var_21_0:GetPosition()
 				local var_21_2 = arg_20_0.nodeLength * (var_21_1 / 100)
 
-				arg_21_2:GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/GuildMissionInfoUI_atlas", var_21_1)
+				arg_21_2:GetComponent(typeof(Image)).sprite = LoadSprite("ui/GuildMissionInfoUI_atlas", var_21_1)
 
 				setAnchoredPosition(arg_21_2, {
 					x = var_21_2

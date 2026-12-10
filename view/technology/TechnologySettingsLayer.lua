@@ -116,8 +116,6 @@ function var_0_0.willExit(arg_7_0)
 	for iter_7_0, iter_7_1 in pairs(arg_7_0.catchupPanels) do
 		iter_7_1:willExit()
 	end
-
-	arg_7_0.loader:Clear()
 end
 
 function var_0_0.initData(arg_8_0)
@@ -130,7 +128,6 @@ function var_0_0.initData(arg_8_0)
 	arg_8_0.reSelectTag = false
 	arg_8_0.actCatchup = getProxy(ActivityProxy):getActivityByType(ActivityConst.ACTIVITY_TYPE_BLUEPRINT_CATCHUP)
 	arg_8_0.isShowActCatchup = arg_8_0.actCatchup and not arg_8_0.actCatchup:isEnd()
-	arg_8_0.loader = AutoLoader.New()
 end
 
 function var_0_0.findUI(arg_9_0)
@@ -381,7 +378,7 @@ function var_0_0.initActCatchupPage(arg_28_0)
 	if arg_28_0.isShowActCatchup then
 		local var_28_0 = arg_28_0.actCatchup:getConfig("page_info").ui_name
 
-		arg_28_0.loader:GetPrefab("ui/" .. var_28_0, "", function(arg_29_0)
+		arg_28_0._loader:GetPrefab("ui/" .. var_28_0, "", true, function(arg_29_0)
 			setParent(arg_29_0, arg_28_0.actCatchupPanel)
 			setLocalScale(arg_29_0, {
 				x = 0.925,

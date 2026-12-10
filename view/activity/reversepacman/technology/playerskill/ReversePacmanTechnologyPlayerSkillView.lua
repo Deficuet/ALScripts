@@ -10,7 +10,7 @@ function var_0_0.Init(arg_1_0)
 	end
 
 	setText(arg_1_0.uiFrontText, i18n("reverse_pacman_owned"))
-	setImageSprite(arg_1_0.uiIconImage, GetSpriteFromAtlas(ReversePacmanTools.GetTechnologyPTDrop():getIcon(), ""))
+	setImageSprite(arg_1_0.uiIconImage, LoadSprite(ReversePacmanTools.GetTechnologyPTDrop():getIcon(), ""))
 	onButton(arg_1_0, arg_1_0.uiCurrencyBtn, function()
 		local var_2_0 = ReversePacmanTools.GetTechnologyPTDrop()
 

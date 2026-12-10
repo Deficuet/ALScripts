@@ -8,339 +8,365 @@ function var_0_0.Ctor(arg_1_0)
 	arg_1_0.dormCallbackList = {}
 end
 
-function var_0_0.Init(arg_2_0, arg_2_1)
+function var_0_0.GetLoader(arg_2_0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
+end
+
+function var_0_0.Init(arg_3_0, arg_3_1)
 	print("initializing sceneanim manager...")
-	LoadAndInstantiateAsync("ui", "SceneAnimUI", function(arg_3_0)
-		arg_2_0._go = arg_3_0
+	LoadAnyAsync("ui/SceneAnimUI", "", typeof(GameObject), function(arg_4_0)
+		arg_3_0._go = arg_4_0
 
-		arg_2_0._go:SetActive(false)
+		arg_3_0._go:SetActive(false)
 
-		arg_2_0._tf = arg_2_0._go.transform
+		arg_3_0._tf = arg_3_0._go.transform
 
-		arg_2_0._tf:SetParent(pg.UIMgr.GetInstance().OverlayToast, false)
+		arg_3_0._tf:SetParent(pg.UIMgr.GetInstance().OverlayToast, false)
 
-		arg_2_0.container = arg_2_0._tf:Find("container")
+		arg_3_0.container = arg_3_0._tf:Find("container")
 
-		if arg_2_1 then
-			arg_2_1()
+		if arg_3_1 then
+			arg_3_1()
 		end
 	end, true, true)
 end
 
-function var_0_0.SixthAnniversaryJPCoverGoScene(arg_4_0, arg_4_1)
-	arg_4_0.playing = true
+function var_0_0.SixthAnniversaryJPCoverGoScene(arg_5_0, arg_5_1)
+	arg_5_0.playing = true
 
-	setActive(arg_4_0._tf, true)
+	setActive(arg_5_0._tf, true)
 
-	local var_4_0 = "SixthAnniversaryJPCoverUI"
+	local var_5_0 = "SixthAnniversaryJPCoverUI"
+	local var_5_1
 
-	PoolMgr.GetInstance():GetUI(var_4_0, true, function(arg_5_0)
-		local var_5_0 = arg_5_0.transform
+	var_5_1 = arg_5_0:GetLoader():GetPrefab("ui/" .. var_5_0, "", true, function(arg_6_0)
+		local var_6_0 = arg_6_0.transform
 
-		setParent(var_5_0, arg_4_0.container, false)
-		setActive(var_5_0, true)
+		setParent(var_6_0, arg_5_0.container, false)
+		setActive(var_6_0, true)
 
-		local var_5_1 = var_5_0:Find("houshanyunwu"):GetComponent(typeof(SpineAnimUI))
+		local var_6_1 = var_6_0:Find("houshanyunwu"):GetComponent(typeof(SpineAnimUI))
 
-		var_5_1:SetActionCallBack(function(arg_6_0)
-			if arg_6_0 == "finish" then
-				PoolMgr.GetInstance():ReturnUI(var_4_0, arg_5_0)
+		var_6_1:SetActionCallBack(function(arg_7_0)
+			if arg_7_0 == "finish" then
+				if var_5_1 then
+					arg_5_0:GetLoader():CancelRequest(var_5_1)
 
-				arg_4_0.playing = nil
+					var_5_1 = nil
+				end
 
-				setActive(var_5_0, false)
-				setActive(arg_4_0._tf, false)
-			elseif arg_6_0 == "action" then
-				pg.m02:sendNotification(GAME.GO_SCENE, arg_4_1)
+				arg_5_0.playing = nil
+
+				setActive(var_6_0, false)
+				setActive(arg_5_0._tf, false)
+			elseif arg_7_0 == "action" then
+				pg.m02:sendNotification(GAME.GO_SCENE, arg_5_1)
 			end
 		end)
-		var_5_1:SetAction("action", 0)
+		var_6_1:SetAction("action", 0)
 	end)
 end
 
-function var_0_0.OtherWorldCoverGoScene(arg_7_0, arg_7_1, arg_7_2)
-	arg_7_0.playing = true
+function var_0_0.OtherWorldCoverGoScene(arg_8_0, arg_8_1, arg_8_2)
+	arg_8_0.playing = true
 
-	setActive(arg_7_0._tf, true)
+	setActive(arg_8_0._tf, true)
 
-	local var_7_0 = "OtherworldCoverUI"
+	local var_8_0 = "OtherworldCoverUI"
+	local var_8_1
 
-	PoolMgr.GetInstance():GetUI(var_7_0, true, function(arg_8_0)
-		local var_8_0 = arg_8_0.transform
+	var_8_1 = arg_8_0:GetLoader():GetPrefab("ui/" .. var_8_0, "", true, function(arg_9_0)
+		local var_9_0 = arg_9_0.transform
 
-		setParent(var_8_0, arg_7_0.container, false)
-		setActive(var_8_0, true)
+		setParent(var_9_0, arg_8_0.container, false)
+		setActive(var_9_0, true)
 
-		local var_8_1 = var_8_0:Find("yuncaizhuanchang"):GetComponent(typeof(SpineAnimUI))
+		local var_9_1 = var_9_0:Find("yuncaizhuanchang"):GetComponent(typeof(SpineAnimUI))
 
-		var_8_1:SetActionCallBack(function(arg_9_0)
-			if arg_9_0 == "finish" then
-				PoolMgr.GetInstance():ReturnUI(var_7_0, arg_8_0)
+		var_9_1:SetActionCallBack(function(arg_10_0)
+			if arg_10_0 == "finish" then
+				if var_8_1 then
+					arg_8_0:GetLoader():CancelRequest(var_8_1)
 
-				arg_7_0.playing = nil
+					var_8_1 = nil
+				end
 
-				setActive(var_8_0, false)
-				setActive(arg_7_0._tf, false)
-			elseif arg_9_0 == "action" then
-				pg.m02:sendNotification(GAME.GO_SCENE, arg_7_1, arg_7_2)
+				arg_8_0.playing = nil
+
+				setActive(var_9_0, false)
+				setActive(arg_8_0._tf, false)
+			elseif arg_10_0 == "action" then
+				pg.m02:sendNotification(GAME.GO_SCENE, arg_8_1, arg_8_2)
 			end
 		end)
-		var_8_1:SetAction("action", 0)
+		var_9_1:SetAction("action", 0)
 	end)
 end
 
-function var_0_0.CommonSceneChange(arg_10_0, arg_10_1, arg_10_2)
-	table.insert(arg_10_0.loadingList, {
-		arg_10_1,
-		arg_10_2
+function var_0_0.CommonSceneChange(arg_11_0, arg_11_1, arg_11_2)
+	table.insert(arg_11_0.loadingList, {
+		arg_11_1,
+		arg_11_2
 	})
 
-	if not arg_10_0.playing then
-		arg_10_0:DoSceneChange()
+	if not arg_11_0.playing then
+		arg_11_0:DoSceneChange()
 	end
 end
 
-function var_0_0.DoSceneChange(arg_11_0)
-	arg_11_0.playing = true
+function var_0_0.DoSceneChange(arg_12_0)
+	arg_12_0.playing = true
 
-	setActive(arg_11_0._tf, true)
+	setActive(arg_12_0._tf, true)
 	pg.UIMgr.GetInstance():LoadingOn(false)
 
-	local var_11_0, var_11_1 = unpack(table.remove(arg_11_0.loadingList, 1))
-	local var_11_2 = arg_11_0.container:Find(var_11_0)
-	local var_11_3 = {}
+	local var_12_0, var_12_1 = unpack(table.remove(arg_12_0.loadingList, 1))
+	local var_12_2 = arg_12_0.container:Find(var_12_0)
+	local var_12_3
+	local var_12_4 = {}
 
-	if not var_11_2 then
-		table.insert(var_11_3, function(arg_12_0)
-			PoolMgr.GetInstance():GetUI(var_11_0, true, function(arg_13_0)
-				var_11_2 = arg_13_0.transform
+	if not var_12_2 then
+		table.insert(var_12_4, function(arg_13_0)
+			var_12_3 = arg_12_0:GetLoader():GetPrefab("ui/" .. var_12_0, "", true, function(arg_14_0)
+				var_12_2 = arg_14_0.transform
 
-				setParent(var_11_2, arg_11_0.container, false)
-				arg_12_0()
+				setParent(var_12_2, arg_12_0.container, false)
+				arg_13_0()
 			end)
 		end)
 	end
 
-	table.insert(var_11_3, function(arg_14_0)
-		arg_11_0:StartLoading(var_11_0, var_11_2, arg_14_0)
+	table.insert(var_12_4, function(arg_15_0)
+		arg_12_0:StartLoading(var_12_0, var_12_2, arg_15_0)
 	end)
-	table.insert(var_11_3, function(arg_15_0)
-		local var_15_0
+	table.insert(var_12_4, function(arg_16_0)
+		local var_16_0
 
-		local function var_15_1()
-			if #arg_11_0.loadingList > 0 and arg_11_0.loadingList[1][1] == var_11_0 then
-				var_11_0, var_11_1 = unpack(table.remove(arg_11_0.loadingList, 1))
+		local function var_16_1()
+			if #arg_12_0.loadingList > 0 and arg_12_0.loadingList[1][1] == var_12_0 then
+				var_12_0, var_12_1 = unpack(table.remove(arg_12_0.loadingList, 1))
 
-				var_11_1(var_15_1)
+				var_12_1(var_16_1)
 			else
-				arg_15_0()
+				arg_16_0()
 			end
 		end
 
-		var_11_1(var_15_1)
-		arg_11_0:LoopLoading(var_11_0, var_11_2)
+		var_12_1(var_16_1)
+		arg_12_0:LoopLoading(var_12_0, var_12_2)
 	end)
-	table.insert(var_11_3, function(arg_17_0)
-		arg_11_0:EndLoading(var_11_0, var_11_2, arg_17_0)
+	table.insert(var_12_4, function(arg_18_0)
+		arg_12_0:EndLoading(var_12_0, var_12_2, arg_18_0)
 	end)
-	seriesAsync(var_11_3, function()
-		PoolMgr.GetInstance():ReturnUI(var_11_0, var_11_2.gameObject)
+	seriesAsync(var_12_4, function()
+		if var_12_3 then
+			arg_12_0:GetLoader():CancelRequest(var_12_3)
+
+			var_12_3 = nil
+		end
+
 		pg.UIMgr.GetInstance():LoadingOff()
 
-		if #arg_11_0.loadingList > 0 then
-			arg_11_0:DoSceneChange()
+		if #arg_12_0.loadingList > 0 then
+			arg_12_0:DoSceneChange()
 		else
-			arg_11_0.playing = nil
+			arg_12_0.playing = nil
 
-			setActive(arg_11_0._tf, false)
+			setActive(arg_12_0._tf, false)
 		end
 	end)
 end
 
-function var_0_0.StartLoading(arg_19_0, arg_19_1, arg_19_2, arg_19_3)
-	switch(arg_19_1, {
+function var_0_0.StartLoading(arg_20_0, arg_20_1, arg_20_2, arg_20_3)
+	switch(arg_20_1, {
 		Dorm3DLoading = function()
-			GetComponent(arg_19_2, typeof(Animator)):SetBool("Finish", false)
+			GetComponent(arg_20_2, typeof(Animator)):SetBool("Finish", false)
 
-			local var_20_0 = arg_19_2:Find("bg"):GetComponent(typeof(Image)).material
+			local var_21_0 = arg_20_2:Find("bg"):GetComponent(typeof(Image)).material
 
-			var_20_0:SetInt("_DissolveTexFlip", 1)
-			LeanTween.value(1, 0, 0.6):setOnUpdate(System.Action_float(function(arg_21_0)
-				var_20_0:SetFloat("_Dissolve", arg_21_0)
+			var_21_0:SetInt("_DissolveTexFlip", 1)
+			LeanTween.value(1, 0, 0.6):setOnUpdate(System.Action_float(function(arg_22_0)
+				var_21_0:SetFloat("_Dissolve", arg_22_0)
 			end)):setEase(LeanTweenType.easeOutCubic)
-			arg_19_2:GetComponent("DftAniEvent"):SetTriggerEvent(arg_19_3)
-			quickPlayAnimator(arg_19_2, "anim_dorm3d_loading_in")
+			arg_20_2:GetComponent("DftAniEvent"):SetTriggerEvent(arg_20_3)
+			quickPlayAnimator(arg_20_2, "anim_dorm3d_loading_in")
 		end,
 		IslandplaneLoading = function()
-			arg_19_2:GetComponent("DftAniEvent"):SetTriggerEvent(arg_19_3)
-			quickPlayAnimation(arg_19_2, "anim_planeLoading_in")
-			arg_19_2:Find("load"):GetComponent("SkeletonAnimation").state:SetAnimation(0, "cut_in", false)
+			arg_20_2:GetComponent("DftAniEvent"):SetTriggerEvent(arg_20_3)
+			quickPlayAnimation(arg_20_2, "anim_planeLoading_in")
+			arg_20_2:Find("load"):GetComponent("SkeletonAnimation").AnimationState:SetAnimation(0, "cut_in", false)
 		end,
 		IslandcarLoading = function()
-			arg_19_2:GetComponent("DftAniEvent"):SetTriggerEvent(arg_19_3)
-			quickPlayAnimation(arg_19_2, "anim_planeLoading_in")
-			arg_19_2:Find("load"):GetComponent("SkeletonAnimation").state:SetAnimation(0, "cut_in", false)
+			arg_20_2:GetComponent("DftAniEvent"):SetTriggerEvent(arg_20_3)
+			quickPlayAnimation(arg_20_2, "anim_planeLoading_in")
+			arg_20_2:Find("load"):GetComponent("SkeletonAnimation").AnimationState:SetAnimation(0, "cut_in", false)
 		end,
 		jufengyuziyouqundao = function()
-			arg_19_2 = arg_19_2:Find("scale")
+			arg_20_2 = arg_20_2:Find("scale")
 
-			arg_19_2:GetComponent("DftAniEvent"):SetTriggerEvent(arg_19_3)
-			quickPlayAnimator(arg_19_2, "jufeng")
+			arg_20_2:GetComponent("DftAniEvent"):SetTriggerEvent(arg_20_3)
+			quickPlayAnimator(arg_20_2, "jufeng")
 		end,
 		jufengyuziyouqundao_fullscreen = function()
-			arg_19_2 = arg_19_2:Find("scale")
+			arg_20_2 = arg_20_2:Find("scale")
 
-			arg_19_2:GetComponent("DftAniEvent"):SetTriggerEvent(arg_19_3)
-			quickPlayAnimator(arg_19_2, "jufeng")
+			arg_20_2:GetComponent("DftAniEvent"):SetTriggerEvent(arg_20_3)
+			quickPlayAnimator(arg_20_2, "jufeng")
 		end,
 		jiarihangxianshanyaohaibin = function()
-			arg_19_2 = arg_19_2:Find("scale")
+			arg_20_2 = arg_20_2:Find("scale")
 
-			arg_19_2:GetComponent("DftAniEvent"):SetTriggerEvent(arg_19_3)
-			quickPlayAnimator(arg_19_2, "manyou")
+			arg_20_2:GetComponent("DftAniEvent"):SetTriggerEvent(arg_20_3)
+			quickPlayAnimator(arg_20_2, "manyou")
 		end
 	}, function()
 		return
 	end)
 end
 
-function var_0_0.LoopLoading(arg_28_0, arg_28_1, arg_28_2)
-	switch(arg_28_1, {
+function var_0_0.LoopLoading(arg_29_0, arg_29_1, arg_29_2)
+	warning("loop loading style = " .. tostring(arg_29_1))
+	switch(arg_29_1, {
 		Dorm3DLoading = function()
 			pg.CriMgr.GetInstance():PlaySE_V3("ui-dorm_loading_loop")
 		end,
 		IslandplaneLoading = function()
-			arg_28_2:Find("load"):GetComponent("SkeletonAnimation").state:SetAnimation(0, "normal", true)
+			arg_29_2:Find("load"):GetComponent("SkeletonAnimation").AnimationState:SetAnimation(0, "normal", true)
 		end,
 		IslandcarLoading = function()
-			arg_28_2:Find("load"):GetComponent("SkeletonAnimation").state:SetAnimation(0, "normal", true)
+			arg_29_2:Find("load"):GetComponent("SkeletonAnimation").AnimationState:SetAnimation(0, "normal", true)
 		end
 	}, function()
 		return
 	end)
 end
 
-function var_0_0.EndLoading(arg_33_0, arg_33_1, arg_33_2, arg_33_3)
-	switch(arg_33_1, {
+function var_0_0.EndLoading(arg_34_0, arg_34_1, arg_34_2, arg_34_3)
+	switch(arg_34_1, {
 		Dorm3DLoading = function()
-			local var_34_0 = arg_33_2:Find("bg"):GetComponent(typeof(Image)).material
+			local var_35_0 = arg_34_2:Find("bg"):GetComponent(typeof(Image)).material
 
-			var_34_0:SetInt("_DissolveTexFlip", 0)
-			LeanTween.value(0, 1, 0.6):setOnUpdate(System.Action_float(function(arg_35_0)
-				var_34_0:SetFloat("_Dissolve", arg_35_0)
+			var_35_0:SetInt("_DissolveTexFlip", 0)
+			LeanTween.value(0, 1, 0.6):setOnUpdate(System.Action_float(function(arg_36_0)
+				var_35_0:SetFloat("_Dissolve", arg_36_0)
 			end)):setEase(LeanTweenType.easeInOutCubic)
-			arg_33_2:GetComponent("DftAniEvent"):SetEndEvent(arg_33_3)
-			GetComponent(arg_33_2, typeof(Animator)):SetBool("Finish", true)
+			arg_34_2:GetComponent("DftAniEvent"):SetEndEvent(arg_34_3)
+			GetComponent(arg_34_2, typeof(Animator)):SetBool("Finish", true)
 		end,
 		IslandplaneLoading = function()
-			arg_33_2:GetComponent("DftAniEvent"):SetEndEvent(arg_33_3)
-			quickPlayAnimation(arg_33_2, "anim_planeLoading_out")
+			arg_34_2:GetComponent("DftAniEvent"):SetEndEvent(arg_34_3)
+			quickPlayAnimation(arg_34_2, "anim_planeLoading_out")
 		end,
 		IslandcarLoading = function()
-			arg_33_2:GetComponent("DftAniEvent"):SetEndEvent(arg_33_3)
-			quickPlayAnimation(arg_33_2, "anim_planeLoading_out")
+			arg_34_2:GetComponent("DftAniEvent"):SetEndEvent(arg_34_3)
+			quickPlayAnimation(arg_34_2, "anim_planeLoading_out")
 		end,
 		jufengyuziyouqundao = function()
-			arg_33_3()
+			arg_34_3()
 		end,
 		jufengyuziyouqundao_fullscreen = function()
-			arg_33_3()
+			arg_34_3()
 		end,
 		jiarihangxianshanyaohaibin = function()
-			arg_33_3()
+			arg_34_3()
 		end
 	}, function()
 		return
 	end)
 end
 
-function var_0_0.RegisterDormNextCall(arg_42_0, arg_42_1)
-	function arg_42_0.dormNextCall()
-		arg_42_0.dormNextCall = nil
+function var_0_0.RegisterDormNextCall(arg_43_0, arg_43_1)
+	function arg_43_0.dormNextCall()
+		arg_43_0.dormNextCall = nil
 
-		return arg_42_1()
+		return arg_43_1()
 	end
 end
 
-function var_0_0.Dorm3DSceneChange(arg_44_0, arg_44_1)
-	table.insert(arg_44_0.dormCallbackList, arg_44_1)
+function var_0_0.Dorm3DSceneChange(arg_45_0, arg_45_1)
+	table.insert(arg_45_0.dormCallbackList, arg_45_1)
 
-	if not arg_44_0.playing then
+	if not arg_45_0.playing then
 		pg.UIMgr.GetInstance():LoadingOn(false)
-		arg_44_0:DoDorm3DSceneChange()
+		arg_45_0:DoDorm3DSceneChange()
 	end
 
-	existCall(arg_44_0.dormNextCall)
+	existCall(arg_45_0.dormNextCall)
 end
 
-function var_0_0.DoDorm3DSceneChange(arg_45_0, arg_45_1)
-	arg_45_0.playing = true
+function var_0_0.DoDorm3DSceneChange(arg_46_0, arg_46_1)
+	arg_46_0.playing = true
 
-	setActive(arg_45_0._tf, true)
+	setActive(arg_46_0._tf, true)
 
-	local var_45_0 = "Dorm3DLoading"
-	local var_45_1 = {}
+	local var_46_0 = "Dorm3DLoading"
+	local var_46_1
+	local var_46_2 = {}
 
-	if not arg_45_1 then
-		table.insert(var_45_1, function(arg_46_0)
-			PoolMgr.GetInstance():GetUI(var_45_0, true, function(arg_47_0)
-				arg_45_1 = arg_47_0.transform
+	if not arg_46_1 then
+		table.insert(var_46_2, function(arg_47_0)
+			var_46_1 = arg_46_0:GetLoader():GetPrefab("ui/" .. var_46_0, "", true, function(arg_48_0)
+				arg_46_1 = arg_48_0.transform
 
-				setParent(arg_45_1, arg_45_0.container, false)
-				arg_46_0()
+				setParent(arg_46_1, arg_46_0.container, false)
+				arg_47_0()
 			end)
 		end)
 	end
 
-	seriesAsync(var_45_1, function()
-		local var_48_0 = arg_45_1:Find("bg"):GetComponent(typeof(Image)).material
-		local var_48_1 = arg_45_1:GetComponent("DftAniEvent")
+	seriesAsync(var_46_2, function()
+		local var_49_0 = arg_46_1:Find("bg"):GetComponent(typeof(Image)).material
+		local var_49_1 = arg_46_1:GetComponent("DftAniEvent")
 
-		var_48_1:SetTriggerEvent(function(arg_49_0)
-			local var_49_0
+		var_49_1:SetTriggerEvent(function(arg_50_0)
+			local var_50_0
 
-			local function var_49_1()
-				if #arg_45_0.dormCallbackList > 0 then
-					table.remove(arg_45_0.dormCallbackList, 1)(var_49_1)
+			local function var_50_1()
+				if #arg_46_0.dormCallbackList > 0 then
+					table.remove(arg_46_0.dormCallbackList, 1)(var_50_1)
 				else
-					GetComponent(arg_45_1, typeof(Animator)):SetBool("Finish", true)
-					var_48_0:SetInt("_DissolveTexFlip", 0)
-					LeanTween.value(0, 1, 0.6):setOnUpdate(System.Action_float(function(arg_51_0)
-						var_48_0:SetFloat("_Dissolve", arg_51_0)
+					GetComponent(arg_46_1, typeof(Animator)):SetBool("Finish", true)
+					var_49_0:SetInt("_DissolveTexFlip", 0)
+					LeanTween.value(0, 1, 0.6):setOnUpdate(System.Action_float(function(arg_52_0)
+						var_49_0:SetFloat("_Dissolve", arg_52_0)
 					end)):setEase(LeanTweenType.easeInOutCubic)
 				end
 			end
 
-			var_49_1()
+			var_50_1()
 			pg.CriMgr.GetInstance():PlaySE_V3("ui-dorm_loading_loop")
 		end)
-		var_48_1:SetEndEvent(function(arg_52_0)
-			if #arg_45_0.dormCallbackList > 0 then
-				quickPlayAnimator(arg_45_1, "anim_dorm3d_loading_in")
-				arg_45_0:DoDorm3DSceneChange(arg_45_1)
+		var_49_1:SetEndEvent(function(arg_53_0)
+			if #arg_46_0.dormCallbackList > 0 then
+				quickPlayAnimator(arg_46_1, "anim_dorm3d_loading_in")
+				arg_46_0:DoDorm3DSceneChange(arg_46_1)
 			else
-				PoolMgr.GetInstance():ReturnUI(var_45_0, arg_45_1.gameObject)
+				if var_46_1 then
+					arg_46_0:GetLoader():CancelRequest(var_46_1)
 
-				arg_45_0.playing = nil
+					var_46_1 = nil
+				end
 
-				setActive(arg_45_0._tf, false)
+				arg_46_0.playing = nil
+
+				setActive(arg_46_0._tf, false)
 				pg.UIMgr.GetInstance():LoadingOff()
 			end
 		end)
-		GetComponent(arg_45_1, typeof(Animator)):SetBool("Finish", false)
-		var_48_0:SetInt("_DissolveTexFlip", 1)
-		LeanTween.value(1, 0, 0.6):setOnUpdate(System.Action_float(function(arg_53_0)
-			var_48_0:SetFloat("_Dissolve", arg_53_0)
+		GetComponent(arg_46_1, typeof(Animator)):SetBool("Finish", false)
+		var_49_0:SetInt("_DissolveTexFlip", 1)
+		LeanTween.value(1, 0, 0.6):setOnUpdate(System.Action_float(function(arg_54_0)
+			var_49_0:SetFloat("_Dissolve", arg_54_0)
 		end)):setEase(LeanTweenType.easeOutCubic)
 	end)
 end
 
-function var_0_0.IsPlaying(arg_54_0)
-	return arg_54_0.playing
+function var_0_0.IsPlaying(arg_55_0)
+	return arg_55_0.playing
 end
 
-function var_0_0.Dispose(arg_55_0)
-	setActive(arg_55_0._tf, false)
+function var_0_0.Dispose(arg_56_0)
+	setActive(arg_56_0._tf, false)
 
-	arg_55_0.playing = nil
+	arg_56_0.playing = nil
 end

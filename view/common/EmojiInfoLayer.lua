@@ -35,7 +35,7 @@ function var_0_0.Flush(arg_5_0)
 end
 
 function var_0_0.LoadEmoji(arg_6_0, arg_6_1)
-	PoolMgr.GetInstance():GetPrefab("emoji/" .. arg_6_1.pic, arg_6_1.pic, true, function(arg_7_0)
+	arg_6_0._loader:RegisterInst(arg_6_0.emojiContainer, arg_6_0._loader:GetPrefab("emoji/" .. arg_6_1.pic, arg_6_1.pic, true, function(arg_7_0)
 		local var_7_0 = arg_7_0:GetComponent("Animator")
 
 		if var_7_0 then
@@ -45,20 +45,13 @@ function var_0_0.LoadEmoji(arg_6_0, arg_6_1)
 		setParent(arg_7_0, arg_6_0.emojiContainer, false)
 
 		arg_6_0.emoji = arg_7_0
-	end)
+	end))
 
 	arg_6_0.template = arg_6_1
 end
 
 function var_0_0.ReturnEmoji(arg_8_0)
-	if arg_8_0.template and arg_8_0.emoji then
-		local var_8_0 = arg_8_0.template
-
-		PoolMgr.GetInstance():ReturnPrefab("emoji/" .. var_8_0.pic, var_8_0.pic, arg_8_0.emoji)
-
-		arg_8_0.template = nil
-		arg_8_0.emoji = nil
-	end
+	arg_8_0._loader:RemoveInst(arg_8_0.emojiContainer)
 end
 
 function var_0_0.onBackPressed(arg_9_0)

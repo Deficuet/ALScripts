@@ -5,7 +5,7 @@ function var_0_0.getUIName(arg_1_0)
 end
 
 function var_0_0.init(arg_2_0)
-	arg_2_0.loader = AutoLoader.New()
+	return
 end
 
 function var_0_0.didEnter(arg_3_0)
@@ -25,7 +25,7 @@ function var_0_0.didEnter(arg_3_0)
 	local var_3_2
 
 	pg.UIMgr.GetInstance():BlurPanel(arg_3_0._tf)
-	arg_3_0.loader:GetPrefab("ui/equipupgradeAni", "", function(arg_5_0)
+	arg_3_0._loader:GetPrefab("ui/equipupgradeAni", "", true, function(arg_5_0)
 		setParent(arg_5_0, arg_3_0._tf)
 		setActive(arg_5_0, true)
 
@@ -56,8 +56,6 @@ function var_0_0.willExit(arg_10_0)
 	if arg_10_0.unloadEffect then
 		arg_10_0.unloadEffect()
 	end
-
-	arg_10_0.loader:Clear()
 end
 
 return var_0_0

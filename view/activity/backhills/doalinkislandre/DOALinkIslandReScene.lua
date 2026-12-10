@@ -47,7 +47,6 @@ function var_0_0.init(arg_2_0)
 	pg.ViewUtils.SetSortingOrder(var_2_6, var_2_5 - 2)
 
 	arg_2_0.mgProxy = getProxy(MiniGameProxy)
-	arg_2_0.loader = AutoLoader.New()
 end
 
 function var_0_0.didEnter(arg_3_0)
@@ -129,7 +128,7 @@ function var_0_0.UpdateView(arg_15_0)
 	local var_15_3 = getProxy(MiniGameProxy):GetHubByHubId(var_15_2:getConfig("config_id"))
 
 	assert(var_15_3)
-	arg_15_0.loader:GetSpriteQuiet("ui/DOALinkIslandUI_atlas", tostring(var_15_3.usedtime or 0), arg_15_0.map_shatanpaiqiu:Find("Digit"), true)
+	arg_15_0._loader:GetImageSprite("ui/DOALinkIslandUI_atlas", tostring(var_15_3.usedtime or 0), arg_15_0.map_shatanpaiqiu:Find("Digit"), true)
 
 	local var_15_4 = var_15_0:getActivityById(ActivityConst.DOA_PT_ID)
 

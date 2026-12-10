@@ -73,7 +73,7 @@ function var_0_0.showBase(arg_11_0)
 	local var_11_3 = getSkillConfig(var_11_0)
 
 	assert(var_11_3)
-	LoadImageSpriteAsync("skillicon/" .. var_11_3.icon, arg_11_0.skillInfoIcon)
+	LoadImageSpriteAsync("skillicon/" .. var_11_3.icon, "", arg_11_0.skillInfoIcon)
 	setActive(arg_11_0.upgradeBtn, false)
 	setActive(arg_11_0.metaBtn, false)
 end

@@ -59,7 +59,7 @@ function var_0_0.showRightBottomPanel(arg_1_0)
 			type = DROP_TYPE_RESOURCE,
 			id = var_1_10
 		}):getIcon()
-		local var_1_18 = GetSpriteFromAtlas(var_1_17, "")
+		local var_1_18 = LoadSprite(var_1_17, "")
 
 		setImageSprite(var_1_5:Find("icon"), var_1_18)
 

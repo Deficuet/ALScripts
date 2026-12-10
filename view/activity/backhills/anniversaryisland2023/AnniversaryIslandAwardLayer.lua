@@ -8,8 +8,6 @@ function var_0_0.init(arg_2_0)
 	arg_2_0.window = arg_2_0._tf:Find("Window")
 
 	setText(arg_2_0.window:Find("Text"), i18n("expedition_award_tip"))
-
-	arg_2_0.loader = AutoLoader.New()
 end
 
 function var_0_0.didEnter(arg_3_0)
@@ -43,7 +41,6 @@ function var_0_0.didEnter(arg_3_0)
 end
 
 function var_0_0.willExit(arg_9_0)
-	arg_9_0.loader:Clear()
 	pg.UIMgr.GetInstance():UnOverlayPanel(arg_9_0._tf)
 end
 

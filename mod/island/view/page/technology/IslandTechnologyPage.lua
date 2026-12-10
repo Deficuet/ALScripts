@@ -142,7 +142,7 @@ function var_0_0.InitTypeItem(arg_20_0, arg_20_1, arg_20_2)
 
 	setText(arg_20_2:Find("unsel"), var_20_1)
 	setText(arg_20_2:Find("sel/content/Text"), var_20_1)
-	LoadImageSpriteAsync("island/islandtechnology/tech_type_" .. IslandTechBelong.Fields[var_20_0], arg_20_2:Find("sel/content/Image"), true)
+	LoadImageSpriteAsync("island/islandtechnology/tech_type_" .. IslandTechBelong.Fields[var_20_0], "", arg_20_2:Find("sel/content/Image"), true)
 	onToggle(arg_20_0, arg_20_2, function(arg_21_0)
 		if arg_21_0 and arg_20_0.curPage ~= var_20_0 then
 			arg_20_0.curPage = var_20_0

@@ -46,7 +46,7 @@ function var_0_0.ShowNextPainting(arg_4_0)
 			end))
 		end,
 		function(arg_8_0)
-			GetSpriteFromAtlasAsync("ui/activityuipage/idolv3mainpage_atlas", var_4_0, function(arg_9_0)
+			LoadSpriteAsync("ui/activityuipage/idolv3mainpage_atlas", var_4_0, function(arg_9_0)
 				arg_4_0.paintTF:GetComponent(typeof(Image)).sprite = arg_9_0
 
 				arg_8_0()

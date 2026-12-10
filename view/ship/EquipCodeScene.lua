@@ -420,7 +420,7 @@ function var_0_0.init(arg_14_0)
 			onButton(arg_14_0, var_40_0, function()
 				local var_41_0 = {}
 
-				if var_40_1 and PlayerPrefs.GetInt("QUICK_CHANGE_EQUIP", 1) == 1 then
+				if var_40_1 and SettingsConst.GetConfigSettingsActivate(SettingsConst.ConfirmOnQuickChangeEquip) then
 					table.insert(var_41_0, function(arg_42_0)
 						arg_14_0:emit(var_0_0.ON_SPWEAPON, {
 							quickFlag = true,
@@ -459,7 +459,7 @@ function var_0_0.init(arg_14_0)
 
 				local var_45_0 = {}
 
-				if var_40_1 and PlayerPrefs.GetInt("QUICK_CHANGE_EQUIP", 1) == 1 then
+				if var_40_1 and SettingsConst.GetConfigSettingsActivate(SettingsConst.ConfirmOnQuickChangeEquip) then
 					table.insert(var_45_0, function(arg_46_0)
 						arg_14_0:emit(var_0_0.ON_EQUIPMENT, {
 							quickFlag = true,

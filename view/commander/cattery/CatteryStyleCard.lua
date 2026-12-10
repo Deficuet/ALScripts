@@ -10,7 +10,7 @@ end
 
 function var_0_0.Update(arg_2_0, arg_2_1, arg_2_2)
 	arg_2_0.style = arg_2_1
-	arg_2_0.styleIcon.sprite = GetSpriteFromAtlas("CatteryStyle/" .. arg_2_1:getConfig("name"), "")
+	arg_2_0.styleIcon.sprite = LoadSprite("CatteryStyle/" .. arg_2_1:getConfig("name"), "")
 
 	local var_2_0 = arg_2_1:IsOwn()
 

@@ -50,26 +50,22 @@ function var_0_0.didEnter(arg_5_0, arg_5_1)
 
 		local var_5_0 = AuctionGameTools.GetRevealItemEffectName(arg_5_1.id)
 
-		PoolMgr.GetInstance():GetPrefab(var_5_0, "", true, function(arg_6_0)
-			if not IsNil(arg_5_0._go) then
-				arg_5_0.effectGo = arg_6_0
+		arg_5_0.request = arg_5_0:GetLoader():GetPrefab(var_5_0, "", true, function(arg_6_0)
+			arg_5_0.effectGo = arg_6_0
 
-				setParent(arg_6_0, arg_5_0._tf)
-				setActive(arg_6_0, true)
+			setParent(arg_6_0, arg_5_0._tf)
+			setActive(arg_6_0, true)
 
-				local var_6_0 = pg.auction_collection[arg_5_1.id].icon
+			local var_6_0 = pg.auction_collection[arg_5_1.id].icon
 
-				LoadSpriteAsync(var_6_0, function(arg_7_0)
-					if not IsNil(arg_5_0.uiIconImage) then
-						arg_5_0.uiIconImage.sprite = arg_7_0
+			LoadSpriteAsync(var_6_0, "", function(arg_7_0)
+				if not IsNil(arg_5_0.uiIconImage) then
+					arg_5_0.uiIconImage.sprite = arg_7_0
 
-						setActive(arg_5_0.uiIconImage, true)
-					end
-				end)
-				setActive(arg_5_0._go, true)
-			else
-				PoolMgr.GetInstance():ReturnPrefab(var_5_0, "", arg_6_0, true)
-			end
+					setActive(arg_5_0.uiIconImage, true)
+				end
+			end)
+			setActive(arg_5_0._go, true)
 		end)
 	else
 		setActive(arg_5_0.uiPosGo, false)
@@ -136,7 +132,7 @@ function var_0_0.ShowRarity(arg_10_0, arg_10_1)
 	if arg_10_1.showContour then
 		setActive(arg_10_0.uiRarityImage, true)
 		setActive(arg_10_0.uiRarityContourImage, false)
-		LoadSpriteAtlasAsync("ui/auctiongameui_atlas", string.format("main_cell_item_rarity_%s", arg_10_1.rarity), function(arg_11_0)
+		LoadSpriteAsync("ui/auctiongameui_atlas", string.format("main_cell_item_rarity_%s", arg_10_1.rarity), function(arg_11_0)
 			if not IsNil(arg_10_0.uiRarityImage) then
 				arg_10_0.uiRarityImage.sprite = arg_11_0
 			end
@@ -144,14 +140,14 @@ function var_0_0.ShowRarity(arg_10_0, arg_10_1)
 	else
 		setActive(arg_10_0.uiRarityImage, false)
 		setActive(arg_10_0.uiRarityContourImage, true)
-		LoadSpriteAtlasAsync("ui/auctiongameui_atlas", string.format("main_cell_item_contour_rarity_%s", arg_10_1.rarity), function(arg_12_0)
+		LoadSpriteAsync("ui/auctiongameui_atlas", string.format("main_cell_item_contour_rarity_%s", arg_10_1.rarity), function(arg_12_0)
 			if not IsNil(arg_10_0.uiRarityContourImage) then
 				arg_10_0.uiRarityContourImage.sprite = arg_12_0
 			end
 		end)
 	end
 
-	LoadSpriteAtlasAsync("ui/auctiongameui_atlas", string.format("main_cell_item_frame_rarity_%s", arg_10_1.rarity), function(arg_13_0)
+	LoadSpriteAsync("ui/auctiongameui_atlas", string.format("main_cell_item_frame_rarity_%s", arg_10_1.rarity), function(arg_13_0)
 		if not IsNil(arg_10_0.uiRarityFrameImage) then
 			arg_10_0.uiRarityFrameImage.sprite = arg_13_0
 		end
@@ -174,8 +170,10 @@ end
 function var_0_0.willExit(arg_17_0)
 	arg_17_0:detach()
 
-	if arg_17_0.effectGo then
-		PoolMgr.GetInstance():ReturnPrefab(AuctionGameTools.GetRevealItemEffectName(arg_17_0.data.id), "", arg_17_0.effectGo, true)
+	if arg_17_0.request then
+		arg_17_0:GetLoader():CancelRequest(arg_17_0.request)
+
+		arg_17_0.request = nil
 	end
 
 	Object.Destroy(arg_17_0._go)

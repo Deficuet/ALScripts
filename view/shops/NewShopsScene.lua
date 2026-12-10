@@ -254,31 +254,31 @@ local function var_0_3(arg_19_0, arg_19_1)
 	local var_19_3 = arg_19_0:Find("selected/selected")
 	local var_19_4 = var_19_1:GetComponent(typeof(Image))
 
-	var_19_4.sprite = GetSpriteFromAtlas("ui/ShopsUI_atlas", var_19_0 .. "_lock")
+	var_19_4.sprite = LoadSprite("ui/ShopsUI_atlas", var_19_0 .. "_lock")
 
 	var_19_4:SetNativeSize()
 
 	local var_19_5 = var_19_2:GetComponent(typeof(Image))
 
-	var_19_5.sprite = GetSpriteFromAtlas("ui/ShopsUI_atlas", var_19_0)
+	var_19_5.sprite = LoadSprite("ui/ShopsUI_atlas", var_19_0)
 
 	var_19_5:SetNativeSize()
 
 	local var_19_6 = var_19_2:Find("en"):GetComponent(typeof(Image))
 
-	var_19_6.sprite = GetSpriteFromAtlas("ui/ShopsUI_atlas", var_19_0 .. "_label")
+	var_19_6.sprite = LoadSprite("ui/ShopsUI_atlas", var_19_0 .. "_label")
 
 	var_19_6:SetNativeSize()
 
 	local var_19_7 = var_19_3:GetComponent(typeof(Image))
 
-	var_19_7.sprite = GetSpriteFromAtlas("ui/ShopsUI_atlas", var_19_0 .. "_selected")
+	var_19_7.sprite = LoadSprite("ui/ShopsUI_atlas", var_19_0 .. "_selected")
 
 	var_19_7:SetNativeSize()
 
 	local var_19_8 = var_19_3.parent:Find("en"):GetComponent(typeof(Image))
 
-	var_19_8.sprite = GetSpriteFromAtlas("ui/ShopsUI_atlas", var_19_0 .. "_label_selected")
+	var_19_8.sprite = LoadSprite("ui/ShopsUI_atlas", var_19_0 .. "_label_selected")
 
 	var_19_8:SetNativeSize()
 end

@@ -18,7 +18,7 @@ function var_0_0.Update(arg_2_0, arg_2_1, arg_2_2, arg_2_3)
 
 	local var_2_0 = arg_2_1:ShipIcon()
 
-	PoolMgr.GetInstance():GetSprite("SquareIcon/" .. var_2_0, var_2_0, true, function(arg_3_0)
+	LoadSpriteAsync("SquareIcon/" .. var_2_0, var_2_0, function(arg_3_0)
 		if arg_2_0.exited then
 			return
 		end
@@ -60,7 +60,7 @@ function var_0_0.Update(arg_2_0, arg_2_1, arg_2_2, arg_2_3)
 
 		local var_2_6 = var_2_3 and "list_panel_lock" or "list_panel_download"
 
-		arg_2_0.stateIcon.sprite = GetSpriteFromAtlas("ui/CryptolaliaUI_atlas", var_2_6)
+		arg_2_0.stateIcon.sprite = LoadSprite("ui/CryptolaliaUI_atlas", var_2_6)
 	end
 end
 

@@ -16,7 +16,7 @@ function var_0_0.Flush(arg_4_0, arg_4_1)
 end
 
 function var_0_0.FlushL2d(arg_5_0)
-	if not getProxy(SettingsProxy):ShowL2dResetInMainScene() then
+	if not SettingsConst.GetConfigSettingsActivate(SettingsConst.ShowL2dResetInMainScene) then
 		setActive(arg_5_0._tf, false)
 
 		return

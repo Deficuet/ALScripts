@@ -45,16 +45,15 @@ function var_0_0.Play(arg_3_0, arg_3_1, arg_3_2, arg_3_3)
 
 	if checkABExist("educateanim/" .. var_3_0) then
 		LoadAnyAsync("educateanim/" .. var_3_0, "", nil, function(arg_4_0)
-			local var_4_0 = Object.Instantiate(arg_4_0, arg_3_0.cpkParentTF)
-
+			setParent(arg_4_0, arg_3_0.root)
 			setActive(arg_3_0.bgTF, true)
 
-			arg_3_0.player = var_4_0.transform:Find("usm"):GetComponent(typeof(CriManaCpkUI))
+			arg_3_0.player = arg_4_0.transform:Find("usm"):GetComponent(typeof(CriManaCpkUI))
 			arg_3_0.time = var_3_1
 
-			local var_4_1 = arg_3_0.cpkTF
+			local var_4_0 = arg_3_0.cpkTF
 
-			arg_3_0.cpkTF = var_4_0
+			arg_3_0.cpkTF = arg_4_0
 
 			arg_3_0.player:SetPlayEndHandler(function()
 				if arg_3_2 then
@@ -77,8 +76,8 @@ function var_0_0.Play(arg_3_0, arg_3_1, arg_3_2, arg_3_3)
 			arg_3_0.player:PlayerManualUpdate()
 			arg_3_0.player:PlayCpk()
 
-			if not IsNil(var_4_1) then
-				Destroy(var_4_1)
+			if not IsNil(var_4_0) then
+				Destroy(var_4_0)
 			end
 		end)
 	elseif arg_3_2 then

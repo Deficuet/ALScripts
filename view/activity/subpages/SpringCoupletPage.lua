@@ -147,7 +147,7 @@ function var_0_0.OnInit(arg_1_0)
 		skin_id = 502010
 	}):getPrefab()
 
-	PoolMgr.GetInstance():GetSpineChar(var_1_2, true, function(arg_10_0)
+	arg_1_0._loader:GetSpineChar(var_1_2, true, function(arg_10_0)
 		arg_1_0.model = arg_10_0
 		arg_1_0.model.transform.localScale = Vector3(0.7, 0.7, 0.7)
 		arg_1_0.model.transform.localPosition = Vector3.zero
@@ -402,7 +402,7 @@ function var_0_0.selectCoupletChange(arg_23_0)
 end
 
 function var_0_0.updateCoupletWord(arg_24_0)
-	local var_24_0 = GetSpriteFromAtlas(var_0_7, "couplet_" .. arg_24_0.coupletIndex .. "_list")
+	local var_24_0 = LoadSprite(var_0_7, "couplet_" .. arg_24_0.coupletIndex .. "_list")
 
 	setImageSprite(arg_24_0.coupletUpImg, var_24_0)
 	setActive(arg_24_0.coupletUpContents, arg_24_0.coupletUnLock)
@@ -429,7 +429,7 @@ function var_0_0.updateCoupletWord(arg_24_0)
 		var_24_2.swapIndex = var_24_3
 		var_24_2.tf.anchoredPosition = arg_24_0:getWordPosition(var_24_3)
 
-		setImageSprite(findTF(var_24_2.tf, "img"), GetSpriteFromAtlas(var_0_7, "couplet_" .. arg_24_0.coupletIndex .. "_" .. var_24_2.index), true)
+		setImageSprite(findTF(var_24_2.tf, "img"), LoadSprite(var_0_7, "couplet_" .. arg_24_0.coupletIndex .. "_" .. var_24_2.index), true)
 
 		local var_24_4 = false
 		local var_24_5 = arg_24_0.coupletDatas[arg_24_0.coupletIndex].repeated_jp
@@ -596,10 +596,6 @@ function var_0_0.OnDestroy(arg_37_0)
 		arg_37_0.timer:Stop()
 
 		arg_37_0.timer = nil
-	end
-
-	if arg_37_0.model then
-		PoolMgr.GetInstance():ReturnSpineChar(502011, arg_37_0.model)
 	end
 
 	arg_37_0:clearTween()

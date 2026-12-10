@@ -23,4 +23,14 @@ function var_0_0.initTplVar(arg_2_0)
 	setText(var_2_1, i18n("winter_cruise_pay_reward"))
 end
 
+function var_0_0.didEnter(arg_3_0)
+	var_0_0.super.didEnter(arg_3_0)
+	arg_3_0:OverlayPanel(arg_3_0._tf)
+end
+
+function var_0_0.willExit(arg_4_0)
+	var_0_0.super.willExit(arg_4_0)
+	arg_4_0:UnOverlayPanel(arg_4_0._tf, arg_4_0._parentTf)
+end
+
 return var_0_0

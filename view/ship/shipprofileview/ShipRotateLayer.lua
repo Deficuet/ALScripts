@@ -22,7 +22,6 @@ end
 
 function var_0_0.willExit(arg_5_0)
 	arg_5_0.paintingView:Dispose()
-	arg_5_0:RecyclePainting()
 end
 
 function var_0_0.initData(arg_6_0)
@@ -40,11 +39,13 @@ function var_0_0.findUI(arg_7_0)
 end
 
 function var_0_0.SetPainting(arg_8_0, arg_8_1, arg_8_2)
-	arg_8_0:RecyclePainting()
-
 	local var_8_0 = pg.ship_skin_template[arg_8_1].painting
 
-	setPaintingPrefabAsync(arg_8_0.painting, var_8_0, "chuanwu")
+	arg_8_0._loader:GetPaintingPrefab({
+		arg_8_0.painting,
+		var_8_0,
+		"chuanwu"
+	}, true, nil)
 
 	arg_8_0.paintingName = var_8_0
 
@@ -55,12 +56,6 @@ function var_0_0.SetPainting(arg_8_0, arg_8_1, arg_8_2)
 		x = var_8_1.x,
 		y = var_8_1.y
 	})
-end
-
-function var_0_0.RecyclePainting(arg_9_0)
-	if arg_9_0.paintingName then
-		retPaintingPrefab(arg_9_0.painting, arg_9_0.paintingName)
-	end
 end
 
 return var_0_0

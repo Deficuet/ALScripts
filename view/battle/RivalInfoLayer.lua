@@ -36,7 +36,7 @@ function var_0_0.didEnter(arg_3_0)
 
 		arg_3_0:UpdateNames()
 	end, SFX_PANEL)
-	setActive(arg_3_0.realNameToggle, pg.PushNotificationMgr.GetInstance():isEnableShipName())
+	setActive(arg_3_0.realNameToggle, SettingsConst.GetConfigSettingsActivate(SettingsConst.DisplayCustomShipName))
 end
 
 function var_0_0.UpdateNames(arg_7_0)
@@ -64,12 +64,12 @@ function var_0_0.initRivalInfo(arg_8_0)
 		local var_8_2 = findTF(arg_8_0._tf, "info/medal/Text"):GetComponent(typeof(Image))
 		local var_8_3 = SeasonInfo.getEmblem(arg_8_0.rivalVO.score, arg_8_0.rivalVO.rank)
 
-		LoadSpriteAsync("emblem/" .. var_8_3, function(arg_9_0)
+		LoadSpriteAsync("emblem/" .. var_8_3, "", function(arg_9_0)
 			var_8_1.sprite = arg_9_0
 
 			var_8_2:SetNativeSize()
 		end)
-		LoadSpriteAsync("emblem/n_" .. var_8_3, function(arg_10_0)
+		LoadSpriteAsync("emblem/n_" .. var_8_3, "", function(arg_10_0)
 			var_8_2.sprite = arg_10_0
 
 			var_8_2:SetNativeSize()

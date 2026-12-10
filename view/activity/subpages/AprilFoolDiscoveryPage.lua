@@ -12,7 +12,6 @@ function var_0_0.OnInit(arg_1_0)
 	arg_1_0.tip = arg_1_0.bg:Find("tip")
 	arg_1_0.slider = arg_1_0.bg:Find("slider")
 	arg_1_0.leftTime = arg_1_0.slider:Find("time")
-	arg_1_0.loader = AutoLoader.New()
 end
 
 function var_0_0.OnDataSetting(arg_2_0)
@@ -147,7 +146,7 @@ function var_0_0.OnUpdateFlush(arg_7_0)
 				})
 			end
 		end)
-		arg_7_0.loader:GetSprite("UI/ActivityUIPage/AprilFoolDiscoveryPage_atlas", var_0_1[var_7_6], iter_7_1:Find("state"))
+		arg_7_0._loader:GetImageSprite("UI/ActivityUIPage/AprilFoolDiscoveryPage_atlas", var_0_1[var_7_6], iter_7_1:Find("state"))
 		setActive(iter_7_1:Find("character"), var_7_6 == 3)
 	end
 
@@ -213,7 +212,6 @@ function var_0_0.RemoveCDTimer(arg_13_0)
 end
 
 function var_0_0.OnDestroy(arg_14_0)
-	arg_14_0.loader:Clear()
 	arg_14_0:RemoveCDTimer()
 	var_0_0.super.OnDestroy(arg_14_0)
 end

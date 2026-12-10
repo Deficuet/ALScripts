@@ -19,14 +19,16 @@ function var_0_0.Init(arg_2_0, arg_2_1, arg_2_2)
 	if not arg_2_0._tf then
 		arg_2_0.isloading = true
 
-		ResourceMgr.Inst:getAssetAsync("ui/" .. arg_2_0:GetUIName(), "", UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_3_0)
+		LoadAnyAsync("ui/" .. arg_2_0:GetUIName(), "", nil, function(arg_3_0)
 			arg_2_0.isloading = false
 
 			if arg_2_0.exited then
 				return
 			end
 
-			arg_2_0._tf = Object.Instantiate(arg_3_0, arg_2_0:GetContainer()).transform
+			setParent(arg_3_0, arg_2_0:GetContainer())
+
+			arg_2_0._tf = arg_3_0.transform
 
 			arg_2_0:OnRegister()
 			arg_2_0:OnInit()
@@ -37,7 +39,7 @@ function var_0_0.Init(arg_2_0, arg_2_1, arg_2_2)
 			if arg_2_0.shouldHide then
 				setActive(arg_2_0._tf, false)
 			end
-		end), true, true)
+		end)
 	else
 		arg_2_0:OnInit()
 	end

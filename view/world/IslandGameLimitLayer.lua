@@ -31,7 +31,7 @@ end
 
 function var_0_0.showWindow(arg_3_0, arg_3_1)
 	if not arg_3_0.allWindows[arg_3_1] then
-		local var_3_0 = LoadAndInstantiateSync("ui", arg_3_1)
+		local var_3_0 = LoadAny("ui/" .. arg_3_1, "", typeof(GameObject))
 
 		arg_3_0:prepareWindow(var_3_0)
 		setParent(var_3_0, findTF(arg_3_0._tf, "ad"))

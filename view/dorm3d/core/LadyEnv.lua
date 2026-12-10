@@ -182,7 +182,7 @@ end
 
 function var_0_0.InitCharacterEffects(arg_20_0)
 	local function var_20_0(arg_21_0, arg_21_1, arg_21_2)
-		arg_20_0:Get("loader"):GetPrefab(arg_21_0, arg_21_1, function(arg_22_0)
+		arg_20_0:Get("_loader"):GetPrefab(arg_21_0, arg_21_1, true, function(arg_22_0)
 			arg_22_0.name = arg_21_2
 			arg_20_0[arg_21_2] = tf(arg_22_0)
 
@@ -377,7 +377,13 @@ function var_0_0.PlaySingleAction(arg_39_0, arg_39_1, arg_39_2, arg_39_3)
 
 			local var_41_0 = string.lower("dorm3d/furniture/item/" .. var_39_5.item_prefab)
 
-			arg_39_0:Get("loader"):GetPrefab(var_41_0, "", function(arg_42_0)
+			if arg_39_0.requestAnimExtraItem then
+				arg_39_0:Get("_loader"):CancelRequest(arg_39_0.requestAnimExtraItem)
+
+				arg_39_0.requestAnimExtraItem = nil
+			end
+
+			arg_39_0.requestAnimExtraItem = arg_39_0:Get("_loader"):GetPrefab(var_41_0, "", true, function(arg_42_0)
 				setParent(arg_42_0, arg_39_0.lady)
 
 				if var_39_5.item_shield ~= "" then
@@ -397,7 +403,11 @@ function var_0_0.PlaySingleAction(arg_39_0, arg_39_1, arg_39_2, arg_39_3)
 				end
 
 				function arg_39_0.animExtraItemCallback()
-					arg_39_0:Get("loader"):ClearRequest("AnimExtraItem")
+					if arg_39_0.requestAnimExtraItem then
+						arg_39_0:Get("_loader"):CancelRequest(arg_39_0.requestAnimExtraItem)
+
+						arg_39_0.requestAnimExtraItem = nil
+					end
 
 					if var_39_6 then
 						for iter_43_0, iter_43_1 in pairs(var_39_6) do
@@ -407,7 +417,7 @@ function var_0_0.PlaySingleAction(arg_39_0, arg_39_1, arg_39_2, arg_39_3)
 				end
 
 				arg_41_0()
-			end, "AnimExtraItem")
+			end)
 		end,
 		function(arg_44_0)
 			arg_39_0.nowState = arg_39_1

@@ -4,10 +4,14 @@ function var_0_0.execute(arg_1_0, arg_1_1)
 	local var_1_0 = arg_1_1:getBody()
 	local var_1_1 = var_1_0.callback
 
+	getProxy(IslandProxy).isSwitchMaProcess = true
+
 	pg.ConnectionMgr.GetInstance():Send(21213, {
 		island_id = var_1_0.islandId,
 		map_id = var_1_0.mapId
 	}, 21214, function(arg_2_0)
+		getProxy(IslandProxy).isSwitchMaProcess = false
+
 		if arg_2_0.result == 0 then
 			local var_2_0 = arg_1_0:IsSelf(var_1_0.islandId)
 			local var_2_1 = var_2_0 and getProxy(IslandProxy):GetIsland() or getProxy(IslandProxy):GetSharedIsland()

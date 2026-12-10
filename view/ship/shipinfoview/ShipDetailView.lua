@@ -408,7 +408,7 @@ function var_0_0.changeEquip(arg_37_0, arg_37_1)
 	}
 
 	if var_37_2 then
-		if PlayerPrefs.GetInt("QUICK_CHANGE_EQUIP", 1) == 1 then
+		if SettingsConst.GetConfigSettingsActivate(SettingsConst.ConfirmOnQuickChangeEquip) then
 			arg_37_0:emit(BaseUI.ON_EQUIPMENT, var_37_2)
 		else
 			local var_37_3, var_37_4 = var_37_1:canEquipAtPos(arg_37_1, var_37_0)

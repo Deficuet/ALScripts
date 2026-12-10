@@ -544,7 +544,11 @@ function var_0_0.updatePaintingUI(arg_67_0)
 	local var_67_1 = LoadSprite("bg/" .. arg_67_0.bgName)
 
 	setImageSprite(arg_67_0.bgTF, var_67_1, false)
-	setPaintingPrefab(arg_67_0.paintTF, arg_67_0.paintingName, "yangcheng")
+	arg_67_0._loader:GetPaintingPrefab({
+		arg_67_0.paintTF,
+		arg_67_0.paintingName,
+		"yangcheng"
+	}, false, nil)
 end
 
 function var_0_0.ShowDialogue(arg_68_0)
@@ -563,7 +567,7 @@ function var_0_0.ShowDialogue(arg_68_0)
 
 	setText(arg_68_0.dialogueContent, var_68_2)
 
-	local var_68_3 = GetSpriteFromAtlas("paintingface/" .. arg_68_0.paintingName, arg_68_0.faceList[var_68_0])
+	local var_68_3 = LoadSprite("paintingface/" .. arg_68_0.paintingName, arg_68_0.faceList[var_68_0])
 	local var_68_4 = arg_68_0.paintTF:Find("fitter"):GetChild(0):Find("face")
 
 	if var_68_4 and var_68_3 then

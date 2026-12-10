@@ -80,7 +80,7 @@ function var_0_0.UpdateSlotTpl(arg_10_0, arg_10_1, arg_10_2)
 	setActive(arg_10_2:Find("Text"), false)
 
 	if not var_10_2 then
-		LoadImageSpriteAsync(pg.activity_chasing_skill[var_10_1].icon, arg_10_2:Find("icon"))
+		LoadImageSpriteAsync(pg.activity_chasing_skill[var_10_1].icon, "", arg_10_2:Find("icon"))
 	end
 end
 
@@ -97,7 +97,7 @@ function var_0_0.InitBuffTpl(arg_11_0, arg_11_1, arg_11_2)
 
 	setText(arg_11_2:Find("content/desc"), var_11_3)
 	setText(arg_11_2:Find("content/count"), var_11_1)
-	LoadImageSpriteAsync(var_11_2.icon, arg_11_2:Find("icon"))
+	LoadImageSpriteAsync(var_11_2.icon, "", arg_11_2:Find("icon"))
 end
 
 function var_0_0.UpdateBuffTpl(arg_12_0, arg_12_1, arg_12_2)

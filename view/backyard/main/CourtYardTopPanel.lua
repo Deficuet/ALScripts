@@ -110,7 +110,7 @@ function var_0_0.FlushComfortable(arg_16_0)
 
 	local var_16_2 = var_16_0:GetComfortableLevel(var_16_1)
 
-	LoadSpriteAtlasAsync("ui/CourtyardUI_atlas", "express_" .. var_16_2, function(arg_17_0)
+	LoadSpriteAsync("ui/CourtyardUI_atlas", "express_" .. var_16_2, function(arg_17_0)
 		if arg_16_0.exited then
 			return
 		end

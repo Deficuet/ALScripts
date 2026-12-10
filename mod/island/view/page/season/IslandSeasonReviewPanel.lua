@@ -78,8 +78,8 @@ function var_0_0.Flush(arg_7_0, arg_7_1)
 		arg_7_0:Flush(arg_9_0)
 	end)
 
-	arg_7_0.titleImg.sprite = GetSpriteFromAtlas("ui/IslandSeasonTheme" .. arg_7_1 .. "_atlas", "title")
-	arg_7_0.seasonNumImg.sprite = GetSpriteFromAtlas("ui/IslandSeasonTheme" .. arg_7_1 .. "_atlas", "num")
+	arg_7_0.titleImg.sprite = LoadSprite("ui/IslandSeasonTheme" .. arg_7_1 .. "_atlas", "title")
+	arg_7_0.seasonNumImg.sprite = LoadSprite("ui/IslandSeasonTheme" .. arg_7_1 .. "_atlas", "num")
 end
 
 function var_0_0.UpdateRankVOs(arg_10_0, arg_10_1, arg_10_2, arg_10_3)

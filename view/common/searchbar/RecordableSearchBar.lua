@@ -59,7 +59,7 @@ function var_0_0.Load(arg_6_0)
 
 	local var_6_0 = arg_6_0.data
 
-	LoadAndInstantiateAsync("ui", var_6_0.uiName, function(arg_7_0)
+	LoadAnyAsync("ui/" .. var_6_0.uiName, "", typeof(GameObject), function(arg_7_0)
 		if arg_6_0:IsDestory() then
 			arg_6_0:Unload(arg_7_0)
 

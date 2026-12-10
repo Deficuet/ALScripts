@@ -2,7 +2,7 @@ local var_0_0 = class("CygentSwimsuitPage", import(".TemplatePage.SkinTemplatePa
 
 function var_0_0.OnFirstFlush(arg_1_0)
 	var_0_0.super.OnFirstFlush(arg_1_0)
-	PoolMgr.GetInstance():GetSpineChar("xiaotiane_2", false, function(arg_2_0)
+	arg_1_0._loader:GetSpineChar("xiaotiane_2", false, function(arg_2_0)
 		arg_2_0.transform.localScale = Vector3(0.7, 0.7, 1)
 
 		arg_2_0.transform:SetParent(arg_1_0.bg:Find("char"), false)
@@ -23,9 +23,6 @@ function var_0_0.OnDestroy(arg_4_0)
 
 	if arg_4_0.model then
 		arg_4_0.model.transform.localScale = Vector3.one
-
-		PoolMgr.GetInstance():ReturnSpineChar("xiaotiane_2", arg_4_0.model)
-
 		arg_4_0.model = nil
 	end
 end

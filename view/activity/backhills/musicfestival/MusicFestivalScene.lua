@@ -30,11 +30,8 @@ function var_0_0.init(arg_2_0)
 	setActive(arg_2_0._modeltip, false)
 
 	arg_2_0.graphPath = GraphPath.New(import("GameCfg/BackHillGraphs/MusicFestivalGraph"))
-	arg_2_0._loadingRequest = {}
-	arg_2_0._ReturnRequest = {}
 
-	local var_2_0 = "ouxiangxiaoditu"
-	local var_2_1 = LoadPrefabRequestPackage.New("ui/" .. var_2_0, var_2_0, function(arg_3_0)
+	arg_2_0._loader:GetPrefab("ui/ouxiangxiaoditu", "", true, function(arg_3_0)
 		setParent(arg_3_0, arg_2_0._map)
 
 		local var_3_0 = GameObject.Find("UICamera/Canvas"):GetComponent(typeof(Canvas)).sortingOrder
@@ -43,9 +40,7 @@ function var_0_0.init(arg_2_0)
 		for iter_3_0, iter_3_1 in ipairs(var_3_1) do
 			iter_3_1.sortingOrder = var_3_0 + 1
 		end
-	end):Start()
-
-	table.insert(arg_2_0._loadingRequest, var_2_1)
+	end)
 end
 
 function var_0_0.didEnter(arg_4_0)
@@ -274,19 +269,14 @@ function var_0_0.updateStageShip(arg_27_0)
 	local var_27_0, var_27_1 = arg_27_0:getStageShip()
 
 	if var_27_0 then
-		local var_27_2 = GetSpineRequestPackage.New(var_27_0, function(arg_28_0)
+		arg_27_0._loader:GetSpine(var_27_0, function(arg_28_0)
 			arg_28_0:SetLocalScale(Vector3(0.5, 0.5, 1))
 			arg_28_0:SetLocalPosition(Vector3.zero)
 			arg_28_0:SetParent(arg_27_0._stageShip)
 			arg_28_0:SetSiblingIndex(1)
 			setActive(arg_27_0._stageShip, true)
 			arg_28_0:SetAction(var_27_1, 0)
-
-			arg_27_0._loadingRequest[var_27_0] = nil
-			arg_27_0._ReturnRequest[var_27_0] = ReturnSpineRequestPackage.New(var_27_0, arg_28_0)
-		end):Start()
-
-		arg_27_0._loadingRequest[var_27_0] = var_27_2
+		end)
 	end
 end
 
@@ -358,18 +348,6 @@ end
 
 function var_0_0.willExit(arg_34_0)
 	arg_34_0:clearStudents()
-
-	for iter_34_0, iter_34_1 in pairs(arg_34_0._loadingRequest) do
-		iter_34_1:Stop()
-	end
-
-	table.clear(arg_34_0._loadingRequest)
-
-	for iter_34_2, iter_34_3 in pairs(arg_34_0._ReturnRequest) do
-		iter_34_3()
-	end
-
-	table.clear(arg_34_0._ReturnRequest)
 end
 
 return var_0_0

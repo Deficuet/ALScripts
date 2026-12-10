@@ -16,7 +16,7 @@ end
 function var_0_0.Update(arg_2_0, arg_2_1, arg_2_2, arg_2_3, arg_2_4)
 	arg_2_0.furniture = arg_2_1
 
-	LoadSpriteAtlasAsync("furnitureicon/" .. arg_2_1:getConfig("icon"), "", function(arg_3_0)
+	LoadSpriteAsync("furnitureicon/" .. arg_2_1:getConfig("icon"), "", function(arg_3_0)
 		if IsNil(arg_2_0.iconImg) then
 			return
 		end

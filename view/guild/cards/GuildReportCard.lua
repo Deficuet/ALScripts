@@ -26,8 +26,8 @@ function var_0_0.Update(arg_3_0, arg_3_1)
 
 	local var_3_0 = arg_3_1:GetType()
 
-	arg_3_0.bg.sprite = GetSpriteFromAtlas("ui/GuildEventReportUI_atlas", "bg_" .. var_3_0)
-	arg_3_0.label.sprite = GetSpriteFromAtlas("ui/GuildEventReportUI_atlas", "text_" .. var_3_0)
+	arg_3_0.bg.sprite = LoadSprite("ui/GuildEventReportUI_atlas", "bg_" .. var_3_0)
+	arg_3_0.label.sprite = LoadSprite("ui/GuildEventReportUI_atlas", "text_" .. var_3_0)
 
 	local var_3_1 = arg_3_1:IsSubmited()
 

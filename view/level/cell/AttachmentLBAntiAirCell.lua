@@ -13,15 +13,15 @@ function var_0_0.Update(arg_2_0)
 		local var_2_1 = pg.land_based_template[var_2_0.attachmentId]
 
 		assert(var_2_1, "land_based_template not exist: " .. var_2_0.attachmentId)
-		arg_2_0:GetLoader():GetPrefab("leveluiview/Tpl_AntiAirGun", "Tpl_AntiAirGun", function(arg_3_0)
+		arg_2_0:GetLoader():RegisterInst(arg_2_0.tf, arg_2_0:GetLoader():GetPrefab("leveluiview/Tpl_AntiAirGun", "Tpl_AntiAirGun", true, function(arg_3_0)
 			setParent(arg_3_0, arg_2_0.tf)
 
 			tf(arg_3_0).anchoredPosition3D = Vector3(0, 10, 0)
 			arg_2_0.antiAirGun = arg_3_0
 
 			arg_2_0:Update()
-		end)
-		arg_2_0:GetLoader():GetPrefab("leveluiview/Tpl_AntiAirGunArea", "Tpl_AntiAirGunArea", function(arg_4_0)
+		end))
+		arg_2_0:GetLoader():RegisterInst(arg_2_0.tf, arg_2_0:GetLoader():GetPrefab("leveluiview/Tpl_AntiAirGunArea", "Tpl_AntiAirGunArea", true, function(arg_4_0)
 			setParent(arg_4_0, arg_2_0.grid.restrictMap)
 
 			arg_4_0.name = "chapter_cell_mark_" .. var_2_0.row .. "_" .. var_2_0.column .. "#AntiAirGunArea"
@@ -37,7 +37,7 @@ function var_0_0.Update(arg_2_0)
 			local var_4_5 = (var_4_3 * 2 + 1) * var_4_0.cellSize.y + var_4_3 * 2 * var_4_0.cellSpace.y
 
 			tf(arg_4_0).sizeDelta = Vector2(var_4_4, var_4_5)
-		end)
+		end))
 	end
 
 	if arg_2_0.antiAirGun and var_2_0.flag ~= ChapterConst.CellFlagDisabled then

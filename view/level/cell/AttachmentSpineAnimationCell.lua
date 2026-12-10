@@ -11,6 +11,7 @@ function var_0_0.Ctor(arg_1_0, arg_1_1)
 	arg_1_0.AnimIndex = nil
 	arg_1_0.group = {}
 	arg_1_0.timer = nil
+	arg_1_0.requestDic = {}
 end
 
 function var_0_0.GetOrder(arg_2_0)
@@ -33,7 +34,16 @@ function var_0_0.Set(arg_3_0, arg_3_1)
 		arg_3_0:ResetCanvasOrder()
 	end
 
-	arg_3_0:GetLoader():GetSpine(arg_3_1, function(arg_4_0)
+	local var_3_0
+
+	var_3_0 = arg_3_0:GetLoader():GetSpine(arg_3_1, function(arg_4_0)
+		if arg_3_0.requestDic.SD then
+			arg_3_0:GetLoader():CancelRequest(arg_3_0.requestDic.SD)
+
+			arg_3_0.requestDic.SD = nil
+		end
+
+		arg_3_0.requestDic.SD = var_3_0
 		arg_3_0.spineChar = arg_4_0
 		arg_3_0.model = arg_4_0:GetModel()
 
@@ -41,7 +51,7 @@ function var_0_0.Set(arg_3_0, arg_3_1)
 		arg_4_0:SetAnchoredPosition(arg_3_0.SDPosition)
 		arg_4_0:SetLocalScale(arg_3_0.SDScale)
 		arg_3_0:PlayAction(arg_3_0.AnimIndex)
-	end, "SD")
+	end)
 end
 
 function var_0_0.SetRoutine(arg_5_0, arg_5_1)
@@ -70,7 +80,7 @@ function var_0_0.PlayAction(arg_6_0, arg_6_1)
 
 	arg_6_0.AnimIndex = arg_6_1
 
-	if not arg_6_0.loader or arg_6_0.loader:GetLoadingRP("SD") or not arg_6_0.spineChar then
+	if not arg_6_0.spineChar then
 		return
 	end
 

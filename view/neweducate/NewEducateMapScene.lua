@@ -131,8 +131,8 @@ function var_0_0.didEnter(arg_9_0)
 
 			local var_13_1 = pg.child2_site_display[var_13_0]
 
-			LoadImageSpriteAsync("neweducateicon/" .. var_13_1.event_icon, arg_13_2, true)
-			LoadImageSpriteAsync("neweducateicon/" .. var_13_1.event_title, arg_13_2:Find("name"), true)
+			LoadImageSpriteAsync("neweducateicon/" .. var_13_1.event_icon, "", arg_13_2, true)
+			LoadImageSpriteAsync("neweducateicon/" .. var_13_1.event_title, "", arg_13_2:Find("name"), true)
 			setAnchoredPosition(arg_13_2, {
 				x = var_13_1.position[1],
 				y = var_13_1.position[2]
@@ -318,8 +318,8 @@ end
 function var_0_0.InitPermanent(arg_35_0, arg_35_1, arg_35_2)
 	local var_35_0 = pg.child2_site_display[arg_35_1]
 
-	LoadImageSpriteAsync("neweducateicon/" .. var_35_0.event_icon, arg_35_2, true)
-	LoadImageSpriteAsync("neweducateicon/" .. var_35_0.event_title, arg_35_2:Find("name"), true)
+	LoadImageSpriteAsync("neweducateicon/" .. var_35_0.event_icon, "", arg_35_2, true)
+	LoadImageSpriteAsync("neweducateicon/" .. var_35_0.event_title, "", arg_35_2:Find("name"), true)
 	setAnchoredPosition(arg_35_2, {
 		x = var_35_0.position[1],
 		y = var_35_0.position[2]
@@ -389,7 +389,7 @@ function var_0_0.UpdateShipSite(arg_43_0, arg_43_1, arg_43_2)
 		x = var_43_1.position[1],
 		y = var_43_1.position[2]
 	})
-	LoadImageSpriteAsync("squareicon/" .. var_43_1.icon, arg_43_2:Find("top/mask/icon"), true)
+	LoadImageSpriteAsync("squareicon/" .. var_43_1.icon, "", arg_43_2:Find("top/mask/icon"), true)
 
 	local var_43_3 = pg.child2_site_character[var_43_1.param].level
 

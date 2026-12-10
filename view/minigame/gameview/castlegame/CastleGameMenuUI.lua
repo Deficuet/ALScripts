@@ -49,7 +49,7 @@ function var_0_0.Ctor(arg_1_0, arg_1_1, arg_1_2)
 
 		local var_1_3 = iter_1_0
 
-		GetSpriteFromAtlasAsync(CastleGameVo.ui_atlas, "battleDesc" .. var_1_3, function(arg_7_0)
+		LoadSpriteAsync(CastleGameVo.ui_atlas, "battleDesc" .. var_1_3, function(arg_7_0)
 			if arg_7_0 then
 				setImageSprite(findTF(var_1_2, "state_open/desc"), arg_7_0, true)
 				setImageSprite(findTF(var_1_2, "state_clear/desc"), arg_7_0, true)

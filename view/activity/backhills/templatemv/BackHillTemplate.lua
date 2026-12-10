@@ -5,11 +5,11 @@ function var_0_0.getUIName(arg_1_0)
 end
 
 function var_0_0.init(arg_2_0)
-	arg_2_0.loader = AutoLoader.New()
+	return
 end
 
 function var_0_0.willExit(arg_3_0)
-	arg_3_0.loader:Clear()
+	return
 end
 
 function var_0_0.InitFacility(arg_4_0, arg_4_1, arg_4_2)

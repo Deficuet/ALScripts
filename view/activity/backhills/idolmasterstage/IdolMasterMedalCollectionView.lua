@@ -78,12 +78,12 @@ function var_0_0.findUI(arg_6_0)
 	for iter_6_0 = 1, var_0_0.PAGE_NUM do
 		local var_6_2 = tf(instantiate(go(arg_6_0.tplButtom)))
 
-		LoadSpriteAtlasAsync("ui/idolmastermedalcollectionui_atlas", "icon" .. iter_6_0, function(arg_7_0)
+		LoadSpriteAsync("ui/idolmastermedalcollectionui_atlas", "icon" .. iter_6_0, function(arg_7_0)
 			if var_6_2 then
 				setImageSprite(findTF(var_6_2, "icon"), arg_7_0, true)
 			end
 		end)
-		LoadSpriteAtlasAsync("ui/idolmastermedalcollectionui_atlas", "iconSelect" .. iter_6_0, function(arg_8_0)
+		LoadSpriteAsync("ui/idolmastermedalcollectionui_atlas", "iconSelect" .. iter_6_0, function(arg_8_0)
 			if var_6_2 then
 				setImageSprite(findTF(var_6_2, "iconSelect"), arg_8_0, true)
 			end
@@ -156,7 +156,7 @@ function var_0_0.updatePhotoNode(arg_16_0, arg_16_1, arg_16_2)
 	local var_16_4 = (arg_16_0.curPage - 1) * var_0_0.MEDAL_NUM_PER_PAGE + 1
 
 	if var_16_3 == var_0_0.MEDAL_STATUS_UNACTIVATED then
-		LoadSpriteAtlasAsync("ui/idolmastermedalcollectionui_atlas", "task" .. var_16_4, function(arg_17_0)
+		LoadSpriteAsync("ui/idolmastermedalcollectionui_atlas", "task" .. var_16_4, function(arg_17_0)
 			setImageSprite(var_16_0, arg_17_0, true)
 			setActive(var_16_0, true)
 		end)
@@ -167,7 +167,7 @@ function var_0_0.updatePhotoNode(arg_16_0, arg_16_1, arg_16_2)
 	if var_16_3 == var_0_0.MEDAL_STATUS_ACTIVATED then
 		if arg_16_2 then
 			setActive(arg_16_0.photo, false)
-			LoadSpriteAtlasAsync("ui/idolmastermedalcollectionui_atlas", "photo" .. arg_16_0.curPage, function(arg_18_0)
+			LoadSpriteAsync("ui/idolmastermedalcollectionui_atlas", "photo" .. arg_16_0.curPage, function(arg_18_0)
 				setImageSprite(arg_16_0.photo, arg_18_0, true)
 
 				if LeanTween.isTweening(go(arg_16_0.photo)) then
@@ -182,7 +182,7 @@ function var_0_0.updatePhotoNode(arg_16_0, arg_16_1, arg_16_2)
 				setActive(arg_16_0.photo, true)
 			end)
 		else
-			LoadSpriteAtlasAsync("ui/idolmastermedalcollectionui_atlas", "photo" .. arg_16_0.curPage, function(arg_20_0)
+			LoadSpriteAsync("ui/idolmastermedalcollectionui_atlas", "photo" .. arg_16_0.curPage, function(arg_20_0)
 				setImageSprite(arg_16_0.photo, arg_20_0, true)
 				setActive(arg_16_0.photo, true)
 			end)
@@ -211,7 +211,7 @@ function var_0_0.updateInfoNode(arg_22_0, arg_22_1)
 	local var_22_4 = (arg_22_0.curPage - 1) * var_0_0.MEDAL_NUM_PER_PAGE + 2
 
 	if var_22_3 == var_0_0.MEDAL_STATUS_UNACTIVATED then
-		LoadSpriteAtlasAsync("ui/idolmastermedalcollectionui_atlas", "task" .. var_22_4, function(arg_23_0)
+		LoadSpriteAsync("ui/idolmastermedalcollectionui_atlas", "task" .. var_22_4, function(arg_23_0)
 			setImageSprite(var_22_0, arg_23_0, true)
 			setActive(var_22_0, true)
 		end)
@@ -220,7 +220,7 @@ function var_0_0.updateInfoNode(arg_22_0, arg_22_1)
 	end
 
 	if var_22_3 == var_0_0.MEDAL_STATUS_ACTIVATED then
-		LoadSpriteAtlasAsync("ui/idolmastermedalcollectionui_atlas", "info" .. arg_22_0.curPage, function(arg_24_0)
+		LoadSpriteAsync("ui/idolmastermedalcollectionui_atlas", "info" .. arg_22_0.curPage, function(arg_24_0)
 			setImageSprite(var_22_2, arg_24_0, true)
 			setActive(var_22_2, true)
 		end)

@@ -461,17 +461,17 @@ function var_0_0.onClassItemUpdate(arg_34_0, arg_34_1, arg_34_2)
 		setActive(var_34_3, false)
 
 		if var_34_12 then
-			var_34_14 = GetSpriteFromAtlas("TecNation", "bg_nation_meta")
+			var_34_14 = LoadSprite("TecNation", "bg_nation_meta")
 		elseif var_34_13 then
-			var_34_14 = GetSpriteFromAtlas("TecNation", "bg_nation_mot")
+			var_34_14 = LoadSprite("TecNation", "bg_nation_mot")
 		end
 	else
-		setImageSprite(var_34_2, GetSpriteFromAtlas("TecClassLevelIcon", "T" .. var_34_10), true)
-		setImageSprite(var_34_3, GetSpriteFromAtlas("ShipType", "ch_title_" .. var_34_9), true)
+		setImageSprite(var_34_2, LoadSprite("TecClassLevelIcon", "T" .. var_34_10), true)
+		setImageSprite(var_34_3, LoadSprite("ShipType", "ch_title_" .. var_34_9), true)
 		setActive(var_34_2, true)
 		setActive(var_34_3, true)
 
-		var_34_14 = GetSpriteFromAtlas("TecNation", "bg_nation_" .. var_34_8)
+		var_34_14 = LoadSprite("TecNation", "bg_nation_" .. var_34_8)
 	end
 
 	setImageSprite(var_34_1, var_34_14)
@@ -576,8 +576,8 @@ function var_0_0.updateShipItemList(arg_41_0, arg_41_1, arg_41_2)
 
 			local var_42_24 = var_42_23 * 10 + 1
 
-			setImageSprite(var_42_0, GetSpriteFromAtlas("shipraritybaseicon", "base_" .. pg.ship_data_statistics[var_42_24].rarity))
-			LoadSpriteAsync("shipmodels/" .. Ship.getPaintingName(var_42_24), function(arg_43_0)
+			setImageSprite(var_42_0, LoadSprite("shipraritybaseicon", "base_" .. pg.ship_data_statistics[var_42_24].rarity))
+			LoadSpriteAsync("shipmodels/" .. Ship.getPaintingName(var_42_24), "", function(arg_43_0)
 				if arg_43_0 and not arg_41_0.exited then
 					setImageSprite(var_42_1, arg_43_0, true)
 
@@ -590,8 +590,8 @@ function var_0_0.updateShipItemList(arg_41_0, arg_41_1, arg_41_2)
 				local var_42_26 = pg.fleet_tech_ship_template[var_42_23].add_get_attr
 				local var_42_27 = pg.fleet_tech_ship_template[var_42_23].add_get_value
 
-				setImageSprite(var_42_10, GetSpriteFromAtlas("ui/technologytreeui_atlas", "label_" .. var_42_25))
-				setImageSprite(var_42_11, GetSpriteFromAtlas("attricon", pg.attribute_info_by_type[var_42_26].name))
+				setImageSprite(var_42_10, LoadSprite("ui/technologytreeui_atlas", "label_" .. var_42_25))
+				setImageSprite(var_42_11, LoadSprite("attricon", pg.attribute_info_by_type[var_42_26].name))
 				setText(var_42_12, "+" .. var_42_27)
 				setActive(var_42_9, true)
 
@@ -601,7 +601,7 @@ function var_0_0.updateShipItemList(arg_41_0, arg_41_1, arg_41_2)
 					setActive(var_42_20, true)
 					setActive(var_42_19, false)
 					setActive(var_42_14, false)
-					setImageSprite(var_42_4, GetSpriteFromAtlas("ui/technologytreeui_atlas", "card_bg_normal"))
+					setImageSprite(var_42_4, LoadSprite("ui/technologytreeui_atlas", "card_bg_normal"))
 					setActive(var_42_18, true)
 					setActive(var_42_21, true)
 					setActive(var_42_13, true)
@@ -617,14 +617,14 @@ function var_0_0.updateShipItemList(arg_41_0, arg_41_1, arg_41_2)
 					local var_42_30 = pg.fleet_tech_ship_template[var_42_23].add_level_attr
 					local var_42_31 = pg.fleet_tech_ship_template[var_42_23].add_level_value
 
-					setImageSprite(var_42_15, GetSpriteFromAtlas("ui/technologytreeui_atlas", "label_" .. var_42_29))
-					setImageSprite(var_42_16, GetSpriteFromAtlas("attricon", pg.attribute_info_by_type[var_42_30].name))
+					setImageSprite(var_42_15, LoadSprite("ui/technologytreeui_atlas", "label_" .. var_42_29))
+					setImageSprite(var_42_16, LoadSprite("attricon", pg.attribute_info_by_type[var_42_30].name))
 					setText(var_42_17, "+" .. var_42_31)
 					setActive(var_42_14, true)
 
 					if var_42_28.star == pg.fleet_tech_ship_template[var_42_23].max_star then
 						setText(var_42_8, "+" .. pg.fleet_tech_ship_template[var_42_23].pt_get + pg.fleet_tech_ship_template[var_42_23].pt_level + pg.fleet_tech_ship_template[var_42_23].pt_upgrage)
-						setImageSprite(var_42_4, GetSpriteFromAtlas("ui/technologytreeui_atlas", "card_bg_finished"))
+						setImageSprite(var_42_4, LoadSprite("ui/technologytreeui_atlas", "card_bg_finished"))
 						setActive(var_42_18, false)
 						setActive(var_42_21, false)
 						setActive(var_42_20, false)
@@ -632,7 +632,7 @@ function var_0_0.updateShipItemList(arg_41_0, arg_41_1, arg_41_2)
 						setActive(var_42_22, true)
 					else
 						setText(var_42_8, "+" .. pg.fleet_tech_ship_template[var_42_23].pt_get + pg.fleet_tech_ship_template[var_42_23].pt_level)
-						setImageSprite(var_42_4, GetSpriteFromAtlas("ui/technologytreeui_atlas", "card_bg_normal"))
+						setImageSprite(var_42_4, LoadSprite("ui/technologytreeui_atlas", "card_bg_normal"))
 						setActive(var_42_18, true)
 						setActive(var_42_21, true)
 						setActive(var_42_20, true)
@@ -658,7 +658,7 @@ function var_0_0.updateShipItemList(arg_41_0, arg_41_1, arg_41_2)
 					arg_41_0:emit(TechnologyConst.OPEN_SHIP_BUFF_DETAIL, var_42_23, var_42_28.maxLV, var_42_28.star)
 				end)
 			else
-				setImageSprite(var_42_4, GetSpriteFromAtlas("ui/technologytreeui_atlas", "card_bg_normal"))
+				setImageSprite(var_42_4, LoadSprite("ui/technologytreeui_atlas", "card_bg_normal"))
 				setImageColor(var_42_1, Color.New(0, 0, 0, 0.4))
 				setActive(var_42_21, false)
 				setActive(var_42_2, false)

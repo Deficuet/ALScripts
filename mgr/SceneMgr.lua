@@ -8,7 +8,7 @@ local var_0_1 = var_0_0.SceneMgr
 
 function var_0_1.Ctor(arg_1_0)
 	arg_1_0._cacheUI = {}
-	arg_1_0._gcLimit = 7
+	arg_1_0._gcLimit = 15
 	arg_1_0._gcCounter = 0
 end
 
@@ -32,16 +32,8 @@ local function var_0_3(arg_3_0, arg_3_1)
 	print(var_3_0)
 
 	local var_3_1, var_3_2 = pcall(function()
-		ReflectionHelp.RefCallMethod(typeof(ResourceMgr), "WriteMarkedShortPathLog", ResourceMgr.Inst, {
-			typeof("System.String")
-		}, {
-			var_3_0
-		})
-		ReflectionHelp.RefCallMethod(typeof(ResourceMgr), "WriteExtraShortPathFilterLog", ResourceMgr.Inst, {
-			typeof("System.String")
-		}, {
-			var_3_0
-		})
+		ResourceMgr.Inst:WriteMarkedShortPathLog(var_3_0)
+		ResourceMgr.Inst:WriteExtraShortPathFilterLog(var_3_0)
 	end)
 
 	if not var_3_1 then
@@ -245,7 +237,7 @@ function var_0_1.removeLayerMediator(arg_16_0, arg_16_1, arg_16_2, arg_16_3)
 			local var_16_7 = var_16_6:getViewComponent()
 
 			if var_16_7:CheckTempCache() then
-				PoolMgr.GetInstance():KeepUICache(var_16_7:getUIName(), false)
+				var_0_0.PoolMgr.GetInstance():KeepAssetCache(string.lower("ui/" .. var_16_7:getUIName()), "", false)
 			end
 
 			table.insert(var_16_4, {

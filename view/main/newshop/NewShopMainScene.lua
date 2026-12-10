@@ -691,7 +691,11 @@ function var_0_0.LoadMingshi(arg_53_0)
 			configId = 312011
 		}):getPainting()
 
-		LoadPaintingPrefabAsync(arg_53_0.painting, var_53_0, var_53_0, "mainNormal", function()
+		arg_53_0._loader:GetPaintingPrefab({
+			arg_53_0.painting,
+			var_53_0,
+			"mainNormal"
+		}, true, function()
 			arg_53_0.loading = false
 		end)
 	else
@@ -737,7 +741,7 @@ function var_0_0.ShowChargeWarp(arg_58_0, arg_58_1)
 
 			arg_58_0.curSubViewNum = 0
 		else
-			var_58_0:ShowPanel(arg_58_1)
+			var_58_0:ExecuteAction("ShowPanel", arg_58_1)
 		end
 	end
 end
@@ -906,7 +910,7 @@ function var_0_0.switchSubView(arg_66_0, arg_66_1)
 	local var_66_0 = arg_66_0.subViewList[arg_66_0.curSubViewNum]
 
 	if var_66_0 then
-		var_66_0:Destroy()
+		var_66_0:ExecuteAction("Destroy")
 	end
 
 	arg_66_0.curSubViewNum = arg_66_1

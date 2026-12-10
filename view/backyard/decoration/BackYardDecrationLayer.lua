@@ -31,7 +31,7 @@ function var_0_0.init(arg_2_0)
 	arg_2_0.orderBtnIcon = arg_2_0.orderBtn:Find("icon")
 	arg_2_0.filterBtn = arg_2_0._tf:Find("adpter/bottom/animroot/root/fliter_container/filter")
 	arg_2_0.filterBtnTxt = arg_2_0.filterBtn:Find("Text"):GetComponent(typeof(Image))
-	arg_2_0.filterBtnTxt.sprite = GetSpriteFromAtlas("ui/NewBackYardDecorateUI_atlas", "text_default")
+	arg_2_0.filterBtnTxt.sprite = LoadSprite("ui/NewBackYardDecorateUI_atlas", "text_default")
 
 	arg_2_0.filterBtnTxt:SetNativeSize()
 
@@ -90,7 +90,7 @@ function var_0_0.didEnter(arg_5_0)
 			arg_5_0.orderBtnIcon.localEulerAngles = Vector3(0, 0, 180)
 		end
 
-		arg_5_0.orderBtnTxt.sprite = GetSpriteFromAtlas("ui/NewBackYardDecorateUI_atlas", var_6_0)
+		arg_5_0.orderBtnTxt.sprite = LoadSprite("ui/NewBackYardDecorateUI_atlas", var_6_0)
 
 		arg_5_0.orderBtnTxt:SetNativeSize()
 	end
@@ -130,7 +130,7 @@ function var_0_0.didEnter(arg_5_0)
 			local var_14_0
 			local var_14_1 = i18n("backyard_sort_tag_price") == arg_14_0 and "text_price" or i18n("backyard_sort_tag_comfortable") == arg_14_0 and "text_comfortable" or i18n("backyard_sort_tag_size") == arg_14_0 and "text_area" or "text_default"
 
-			arg_5_0.filterBtnTxt.sprite = GetSpriteFromAtlas("ui/NewBackYardDecorateUI_atlas", var_14_1)
+			arg_5_0.filterBtnTxt.sprite = LoadSprite("ui/NewBackYardDecorateUI_atlas", var_14_1)
 
 			arg_5_0.filterBtnTxt:SetNativeSize()
 		end)

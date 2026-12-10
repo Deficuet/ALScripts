@@ -6,6 +6,10 @@ function var_0_0.register(arg_1_0)
 			return
 		end
 
+		if getProxy(IslandProxy).isSwitchMaProcess then
+			return
+		end
+
 		for iter_2_0, iter_2_1 in ipairs(arg_2_0.player_list) do
 			arg_1_0:HandlePlayerData(iter_2_1)
 		end

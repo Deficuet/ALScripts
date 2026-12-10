@@ -365,7 +365,7 @@ function var_0_0.BuildVisterPart(arg_59_0, arg_59_1, arg_59_2, arg_59_3, arg_59_
 end
 
 function var_0_0.LoadAnimator(arg_63_0, arg_63_1, arg_63_2, arg_63_3, arg_63_4, arg_63_5)
-	local var_63_0 = IslandAssetLoadDispatcher.Instance:Enqueue(arg_63_3, "", typeof(RuntimeAnimatorController), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_64_0)
+	local var_63_0 = IslandAssetLoadDispatcher.Instance:Enqueue(arg_63_3, "", typeof(RuntimeAnimatorController), function(arg_64_0)
 		local var_64_0 = GetOrAddComponent(arg_63_1.transform, typeof(Animator))
 
 		var_64_0.runtimeAnimatorController = arg_64_0
@@ -382,16 +382,16 @@ function var_0_0.LoadAnimator(arg_63_0, arg_63_1, arg_63_2, arg_63_3, arg_63_4, 
 			return
 		end
 
-		local var_64_3 = IslandAssetLoadDispatcher.Instance:Enqueue(var_64_2, "", typeof(UnityEngine.RuntimeAnimatorController), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_65_0)
+		local var_64_3 = IslandAssetLoadDispatcher.Instance:Enqueue(var_64_2, "", typeof(UnityEngine.RuntimeAnimatorController), function(arg_65_0)
 			if not IsNil(arg_63_1) then
 				var_64_0.runtimeAnimatorController = arg_65_0
 			end
 
 			arg_63_4()
-		end), true, true)
+		end)
 
 		table.insert(arg_63_0.loadingIdList, var_64_3)
-	end), true, true)
+	end)
 
 	table.insert(arg_63_0.loadingIdList, var_63_0)
 end
@@ -412,11 +412,11 @@ function var_0_0.GetPreviewModel(arg_67_0, arg_67_1, arg_67_2, arg_67_3, arg_67_
 	local var_67_1
 
 	table.insert(var_67_0, function(arg_68_0)
-		local var_68_0 = IslandAssetLoadDispatcher.Instance:Enqueue(arg_67_1.model, "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_69_0)
-			var_67_1 = Object.Instantiate(arg_69_0)
+		local var_68_0 = IslandAssetLoadDispatcher.Instance:Enqueue(arg_67_1.model, "", typeof(GameObject), function(arg_69_0)
+			var_67_1 = arg_69_0
 
 			arg_68_0()
-		end), true, true)
+		end)
 
 		table.insert(arg_67_0.loadingIdList, var_68_0)
 	end)
@@ -441,11 +441,11 @@ function var_0_0.GetCommanderModel(arg_74_0, arg_74_1, arg_74_2, arg_74_3, arg_7
 	local var_74_1
 
 	table.insert(var_74_0, function(arg_75_0)
-		local var_75_0 = IslandAssetLoadDispatcher.Instance:Enqueue(arg_74_1.model, "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_76_0)
+		local var_75_0 = IslandAssetLoadDispatcher.Instance:Enqueue(arg_74_1.model, "", typeof(GameObject), function(arg_76_0)
 			var_74_1 = Object.Instantiate(arg_76_0)
 
 			arg_75_0()
-		end), true, true)
+		end)
 
 		table.insert(arg_74_0.loadingIdList, var_75_0)
 	end)

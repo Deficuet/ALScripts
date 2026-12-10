@@ -132,7 +132,7 @@ function var_0_0.onGridDrag(arg_12_0, arg_12_1, arg_12_2, arg_12_3)
 		var_12_0:SetItemAlpha(arg_12_2, true)
 
 		if var_12_1 and var_12_1 > 0 then
-			GetSpriteFromAtlasAsync(SortGameConst.ui_atlas, "item_" .. var_12_1, function(arg_13_0)
+			LoadSpriteAsync(SortGameConst.ui_atlas, "item_" .. var_12_1, function(arg_13_0)
 				setImageSprite(arg_12_0._dragGridTF, arg_13_0, true)
 			end)
 		end

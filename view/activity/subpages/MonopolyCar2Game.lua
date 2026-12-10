@@ -91,6 +91,7 @@ function var_0_0.Ctor(arg_1_0, arg_1_1, arg_1_2, arg_1_3)
 	arg_1_0._binder = arg_1_1
 	arg_1_0._tf = arg_1_2
 	arg_1_0._event = arg_1_3
+	arg_1_0._loader = pg.AutoLoaderMgr.GetInstance():GetAutoLoader(nil, AutoLoader)
 
 	arg_1_0:initData()
 	arg_1_0:initUI()
@@ -256,7 +257,7 @@ function var_0_0.showRollAnimated(arg_10_0, arg_10_1)
 		arg_10_0.step = arg_10_1
 
 		if arg_10_0.step > 0 then
-			local var_25_0 = GetSpriteFromAtlas(var_0_9, arg_10_0.step)
+			local var_25_0 = LoadSprite(var_0_9, arg_10_0.step)
 		end
 
 		arg_10_0:updataUI()
@@ -318,7 +319,7 @@ function var_0_0.initMap(arg_29_0)
 				var_29_6.localPosition = var_29_7
 
 				local var_29_8 = pg.activity_event_monopoly_map[var_29_5].icon
-				local var_29_9 = GetSpriteFromAtlas(var_0_9, var_29_8)
+				local var_29_9 = LoadSprite(var_0_9, var_29_8)
 
 				findTF(var_29_6, "image"):GetComponent(typeof(Image)).sprite = var_29_9
 
@@ -344,7 +345,7 @@ function var_0_0.initMap(arg_29_0)
 end
 
 function var_0_0.initChar(arg_31_0)
-	PoolMgr.GetInstance():GetSpineChar(var_0_3, true, function(arg_32_0)
+	arg_31_0._loader:GetSpineChar(var_0_3, true, function(arg_32_0)
 		arg_31_0.model = arg_32_0
 		arg_31_0.model.transform.localScale = Vector3.one
 		arg_31_0.model.transform.localPosition = Vector3.zero
@@ -365,7 +366,7 @@ function var_0_0.initChar(arg_31_0)
 	for iter_31_0 = 1, #arg_31_0.showCharNames do
 		local var_31_0 = arg_31_0.showCharNames[iter_31_0]
 
-		PoolMgr.GetInstance():GetSpineChar(var_31_0, true, function(arg_33_0)
+		arg_31_0._loader:GetSpineChar(var_31_0, true, function(arg_33_0)
 			arg_33_0.transform.localScale = Vector3.one
 			arg_33_0.transform.localPosition = Vector3.zero
 
@@ -751,13 +752,7 @@ function var_0_0.moveCharWithPaths(arg_65_0, arg_65_1, arg_65_2, arg_65_3)
 end
 
 function var_0_0.dispose(arg_69_0)
-	PoolMgr.GetInstance():ReturnSpineChar(var_0_3, arg_69_0.showModel)
-
-	for iter_69_0 = 1, 3 do
-		if arg_69_0.showCharNames[iter_69_0] then
-			PoolMgr.GetInstance():ReturnSpineChar(arg_69_0.showCharNames[iter_69_0], arg_69_0.showCharMods[iter_69_0])
-		end
-	end
+	pg.AutoLoaderMgr.GetInstance():ReleaseAutoLoader(tostring(arg_69_0._loader))
 end
 
 return var_0_0

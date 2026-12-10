@@ -222,7 +222,13 @@ end
 function var_0_0.UpdateMain(arg_22_0, arg_22_1)
 	local var_22_0 = arg_22_1.progress.id
 
-	setMetaPaintingPrefabAsync(arg_22_0.paintingTr, var_22_0, "archives")
+	arg_22_0._loader:GetPaintingPrefab({
+		arg_22_0.paintingTr,
+		var_22_0,
+		"archives",
+		nil,
+		"metapainting/"
+	}, true, nil)
 
 	local var_22_1 = WorldBossConst.GetArchivesId()
 	local var_22_2 = arg_22_1.progress.metaPtData:IsMaxPt()

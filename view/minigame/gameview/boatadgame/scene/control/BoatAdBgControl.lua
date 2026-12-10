@@ -116,7 +116,7 @@ function var_0_0.setSpineStop(arg_7_0, arg_7_1)
 	local var_7_1 = arg_7_1 and 0 or BoatAdGameConst.spine_scale_time
 
 	for iter_7_0 = 1, #arg_7_0.graphicUI do
-		arg_7_0.graphicUI[iter_7_0].AnimationState.TimeScale = var_7_1
+		arg_7_0.graphicUI[iter_7_0].Animation.AnimationState.TimeScale = var_7_1
 	end
 end
 

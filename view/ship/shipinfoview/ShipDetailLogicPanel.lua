@@ -439,7 +439,7 @@ function var_0_0.updateSkillTF(arg_11_0, arg_11_1, arg_11_2, arg_11_3)
 		setActive(var_11_0, true)
 		setActive(var_11_2, false)
 		setActive(var_11_1, not arg_11_3)
-		LoadImageSpriteAsync("skillicon/" .. arg_11_2.icon, findTF(var_11_0, "icon"))
+		LoadImageSpriteAsync("skillicon/" .. arg_11_2.icon, "", findTF(var_11_0, "icon"))
 
 		findTF(var_11_0, "mask/name").anchoredPosition = Vector2(0, 0)
 

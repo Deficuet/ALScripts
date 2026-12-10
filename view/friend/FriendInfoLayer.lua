@@ -234,10 +234,10 @@ function var_0_0.initInfo(arg_18_0)
 	local var_18_1 = pg.ship_skin_template[var_18_0.skin_id]
 
 	assert(var_18_1, "skinCfg is nil >> id ==" .. var_18_0.skin_id)
-	LoadSpriteAsync("qicon/" .. var_18_1.painting, function(arg_19_0)
+	LoadSpriteAsync("qicon/" .. var_18_1.painting, "", function(arg_19_0)
 		if not IsNil(arg_18_0.iconTF) then
 			if not arg_19_0 then
-				arg_18_0.iconTF.sprite = GetSpriteFromAtlas("heroicon/unknown", "")
+				arg_18_0.iconTF.sprite = LoadSprite("heroicon/unknown", "")
 			else
 				arg_18_0.iconTF.sprite = arg_19_0
 			end
@@ -260,7 +260,7 @@ function var_0_0.initInfo(arg_18_0)
 	local var_18_3 = SeasonInfo.getMilitaryRank(arg_18_0.friend.score, arg_18_0.friend.rank)
 	local var_18_4 = SeasonInfo.getEmblem(arg_18_0.friend.score, arg_18_0.friend.rank)
 
-	LoadImageSpriteAsync("emblem/" .. var_18_4, arg_18_0.resumeEmblem)
+	LoadImageSpriteAsync("emblem/" .. var_18_4, "", arg_18_0.resumeEmblem)
 end
 
 function var_0_0.updateBlack(arg_20_0)

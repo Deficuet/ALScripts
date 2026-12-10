@@ -11,17 +11,17 @@ function var_0_0.GenPool(arg_1_0, arg_1_1)
 
 	for iter_1_0, iter_1_1 in ipairs(var_1_1) do
 		table.insert(var_1_0, function(arg_2_0)
-			ResourceMgr.Inst:getAssetAsync("Effect/" .. iter_1_1, "", typeof(Object), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_3_0)
+			LoadAnyAsync("Effect/" .. iter_1_1, "", typeof(Object), function(arg_3_0)
 				if arg_1_0.exited then
 					return
 				end
 
-				if arg_3_0 then
-					arg_1_0.pools[iter_1_1] = CourtYardEffectPool.New(arg_1_1, arg_3_0, 0, 3, CourtYardConst.FEAST_EFFECT_TIME)
+				if go then
+					arg_1_0.pools[iter_1_1] = CourtYardEffectPool.New(arg_1_1, go, 0, 3, CourtYardConst.FEAST_EFFECT_TIME)
 				end
 
 				arg_2_0()
-			end), true, true)
+			end)
 		end)
 	end
 

@@ -246,8 +246,8 @@ end
 
 function var_0_0.updateBuff(arg_23_0, arg_23_1)
 	if arg_23_1 then
-		setImageSprite(arg_23_0.buffImg, GetSpriteFromAtlas("ui/newyearshrineui_atlas", "buff_type_" .. arg_23_1))
-		setImageSprite(arg_23_0.buffRope, GetSpriteFromAtlas("ui/newyearshrineui_atlas", "buff_rope_" .. arg_23_1))
+		setImageSprite(arg_23_0.buffImg, LoadSprite("ui/newyearshrineui_atlas", "buff_type_" .. arg_23_1))
+		setImageSprite(arg_23_0.buffRope, LoadSprite("ui/newyearshrineui_atlas", "buff_rope_" .. arg_23_1))
 		setActive(arg_23_0.buffImg, true)
 	else
 		local var_23_0 = getProxy(PlayerProxy):getData()
@@ -259,8 +259,8 @@ function var_0_0.updateBuff(arg_23_0, arg_23_1)
 
 			if var_23_2 then
 				if pg.TimeMgr.GetInstance():GetServerTime() < iter_23_1.timestamp then
-					setImageSprite(arg_23_0.buffImg, GetSpriteFromAtlas("ui/newyearshrineui_atlas", "buff_type_" .. var_23_2))
-					setImageSprite(arg_23_0.buffRope, GetSpriteFromAtlas("ui/newyearshrineui_atlas", "buff_rope_" .. var_23_2))
+					setImageSprite(arg_23_0.buffImg, LoadSprite("ui/newyearshrineui_atlas", "buff_type_" .. var_23_2))
+					setImageSprite(arg_23_0.buffRope, LoadSprite("ui/newyearshrineui_atlas", "buff_rope_" .. var_23_2))
 					setActive(arg_23_0.buffImg, true)
 
 					break

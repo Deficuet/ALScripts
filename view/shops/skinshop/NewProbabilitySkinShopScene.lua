@@ -68,7 +68,7 @@ function var_0_0.UpdateVoucherBtn(arg_7_0)
 end
 
 function var_0_0.UpdateTitle(arg_8_0, arg_8_1)
-	arg_8_0.title.sprite = GetSpriteFromAtlas("ui/SkinShopUI_atlas", "probabilityshop")
+	arg_8_0.title.sprite = LoadSprite("ui/SkinShopUI_atlas", "probabilityshop")
 
 	arg_8_0.title:SetNativeSize()
 	setAnchoredPosition(arg_8_0.title.gameObject, {
@@ -129,7 +129,7 @@ function var_0_0.OnUpdateItem(arg_17_0, arg_17_1, arg_17_2)
 	setActive(var_17_0.timelimitTag, false)
 
 	if not var_17_1 then
-		var_17_0.tagImg.sprite = GetSpriteFromAtlas("ui/SkinShopUI_atlas", "tag_yigoumai")
+		var_17_0.tagImg.sprite = LoadSprite("ui/SkinShopUI_atlas", "tag_yigoumai")
 	end
 
 	local var_17_2 = arg_17_0.skinProbabilityList[var_17_0.commodity:getSkinId()] or 0

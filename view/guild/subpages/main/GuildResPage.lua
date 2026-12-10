@@ -11,9 +11,10 @@ function var_0_0.Load(arg_2_0)
 
 	arg_2_0._state = var_0_0.STATES.LOADING
 
+	arg_2_0:setAutoLoaderRegister(true)
 	pg.UIMgr.GetInstance():LoadingOn()
 
-	local var_2_0 = LoadAndInstantiateSync("UI", arg_2_0:getUIName(), true, false)
+	local var_2_0 = LoadAny("UI/" .. arg_2_0:getUIName(), "", typeof(GameObject))
 
 	arg_2_0:Loaded(var_2_0)
 	arg_2_0:Init()
@@ -44,8 +45,8 @@ function var_0_0.Update(arg_6_0, arg_6_1, arg_6_2)
 	if arg_6_0.faction ~= var_6_0 then
 		local var_6_1 = var_6_0 == GuildConst.FACTION_TYPE_BLHX and "blue" or "red"
 
-		arg_6_0.contributionBg.sprite = GetSpriteFromAtlas("ui/GuildMainUI_atlas", "res_" .. var_6_1)
-		arg_6_0.captailBg.sprite = GetSpriteFromAtlas("ui/GuildMainUI_atlas", "res_" .. var_6_1)
+		arg_6_0.contributionBg.sprite = LoadSprite("ui/GuildMainUI_atlas", "res_" .. var_6_1)
+		arg_6_0.captailBg.sprite = LoadSprite("ui/GuildMainUI_atlas", "res_" .. var_6_1)
 		arg_6_0.faction = var_6_0
 	end
 end

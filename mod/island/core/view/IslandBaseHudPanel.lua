@@ -14,7 +14,7 @@ function var_0_0.Ctor(arg_1_0, arg_1_1, arg_1_2, arg_1_3)
 end
 
 function var_0_0.Init(arg_2_0, ...)
-	PoolMgr.GetInstance():GetUI(arg_2_0:GetUIName(), true, function(arg_3_0)
+	arg_2_0.requestUI = arg_2_0:GetLoader():GetPrefab("ui/" .. arg_2_0:GetUIName(), "", true, function(arg_3_0)
 		arg_2_0._go = arg_3_0
 		arg_2_0._tf = arg_3_0.transform
 
@@ -67,7 +67,11 @@ function var_0_0.Hide(arg_10_0)
 end
 
 function var_0_0.OnDispose(arg_11_0)
-	PoolMgr.GetInstance():ReturnUI(arg_11_0:GetUIName(), arg_11_0._go)
+	if arg_11_0.requestUI then
+		arg_11_0:GetLoader():CancelRequest(arg_11_0.requestUI)
+
+		arg_11_0.requestUI = nil
+	end
 end
 
 return var_0_0

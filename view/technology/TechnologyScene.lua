@@ -805,7 +805,7 @@ function var_0_0.updateTechnologyTF(arg_44_0, arg_44_1, arg_44_2, arg_44_3)
 		end,
 		desc = function()
 			arg_44_0.descTxt.text = var_44_0:getConfig("desc")
-			arg_44_0.descBG.sprite = GetSpriteFromAtlas("ui/TechnologyUI_atlas", var_44_0:getConfig("rarity"))
+			arg_44_0.descBG.sprite = LoadSprite("ui/TechnologyUI_atlas", var_44_0:getConfig("rarity"))
 
 			local var_52_0 = var_44_0:getConfig("consume")
 			local var_52_1 = UIItemList.New(arg_44_0.itemContainer, arg_44_0.itemTpl)
@@ -985,11 +985,11 @@ local var_0_1 = {
 }
 
 function var_0_0.updateInfo(arg_65_0, arg_65_1, arg_65_2, arg_65_3)
-	setImageSprite(arg_65_1:Find("frame"), GetSpriteFromAtlas("technologycard", arg_65_2:getConfig("bg") .. (arg_65_3 == "desc" and "_l" or "")))
-	setImageSprite(arg_65_1:Find("frame/icon_mask/icon"), GetSpriteFromAtlas("technologyshipicon/" .. arg_65_2:getConfig("bg_icon"), arg_65_2:getConfig("bg_icon")), true)
-	setImageSprite(arg_65_1:Find("frame/top/label"), GetSpriteFromAtlas("technologycard", arg_65_2:getConfig("label")))
-	setImageSprite(arg_65_1:Find("frame/top/label/text"), GetSpriteFromAtlas("technologycard", arg_65_2:getConfig("label_color")), true)
-	setImageSprite(arg_65_1:Find("frame/top/label/version"), GetSpriteFromAtlas("technologycard", "version_" .. arg_65_2:getConfig("blueprint_version")), true)
+	setImageSprite(arg_65_1:Find("frame"), LoadSprite("technologycard", arg_65_2:getConfig("bg") .. (arg_65_3 == "desc" and "_l" or "")))
+	setImageSprite(arg_65_1:Find("frame/icon_mask/icon"), LoadSprite("technologyshipicon/" .. arg_65_2:getConfig("bg_icon"), arg_65_2:getConfig("bg_icon")), true)
+	setImageSprite(arg_65_1:Find("frame/top/label"), LoadSprite("technologycard", arg_65_2:getConfig("label")))
+	setImageSprite(arg_65_1:Find("frame/top/label/text"), LoadSprite("technologycard", arg_65_2:getConfig("label_color")), true)
+	setImageSprite(arg_65_1:Find("frame/top/label/version"), LoadSprite("technologycard", "version_" .. arg_65_2:getConfig("blueprint_version")), true)
 	setImageColor(arg_65_1:Find("frame/top/pick_up"), Color.NewHex(var_0_1[arg_65_2:getConfig("label")]))
 	setText(arg_65_1:Find("frame/name_bg/Text"), arg_65_2:getConfig("name"))
 	setText(arg_65_1:Find("frame/sub_name"), arg_65_2:getConfig("sub_name") or "")

@@ -67,7 +67,7 @@ function var_0_0.Init(arg_4_0)
 
 	local var_4_3 = var_4_0.rarity or ItemRarity.Gray
 
-	setImageSprite(arg_4_0.itemIconBgTF, GetSpriteFromAtlas("weaponframes", "bg" .. ItemRarity.Rarity2Print(var_4_3)))
+	setImageSprite(arg_4_0.itemIconBgTF, LoadSprite("weaponframes", "bg" .. ItemRarity.Rarity2Print(var_4_3)))
 	setImageColor(arg_4_0.itemIconFrameTF, Color.NewHex(ItemRarity.Rarity2FrameHexColor(var_4_3)))
 end
 

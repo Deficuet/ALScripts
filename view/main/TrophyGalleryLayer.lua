@@ -136,8 +136,6 @@ function var_0_0.init(arg_7_0)
 	function arg_7_0.cardList.onReturnItem(arg_10_0, arg_10_1)
 		arg_7_0:onReturnCard(arg_10_0, arg_10_1)
 	end
-
-	arg_7_0._loader = AutoLoader.New()
 end
 
 function var_0_0.checkTrophyVisible(arg_11_0, arg_11_1, arg_11_2, arg_11_3)
@@ -230,12 +228,10 @@ function var_0_0.updateTrophyReminderMaterial(arg_15_0, arg_15_1)
 	local var_15_2 = "artresource/effect/xunzhang/materials/" .. var_15_0
 
 	if checkABExist(var_15_2) then
-		arg_15_0._loader:LoadBundle(var_15_2, function(arg_16_0)
-			local var_16_0 = arg_16_0:LoadAssetSync(var_15_0, typeof(Material), false, false)
+		arg_15_0._loader:GetAsset(var_15_2, tostring(var_15_0), typeof(Material), true, function(arg_16_0)
+			arg_15_0._trophyMatCache[var_15_0] = arg_16_0
 
-			arg_15_0._trophyMatCache[var_15_0] = var_16_0
-
-			arg_15_1:SetTrophyReminderMaterial(var_16_0)
+			arg_15_1:SetTrophyReminderMaterial(arg_16_0)
 		end)
 	end
 end
@@ -537,7 +533,6 @@ function var_0_0.onBackPressed(arg_43_0)
 end
 
 function var_0_0.willExit(arg_44_0)
-	arg_44_0._loader:Clear()
 	pg.EasyRedDotMgr.GetInstance():UnRegisterRedDot(arg_44_0.toggleLoveLetter:Find("tip"))
 	pg.EasyRedDotMgr.GetInstance():UnRegisterRedDot(arg_44_0.rtCountLevelPanel:Find("info/icon/tip"))
 

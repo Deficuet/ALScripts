@@ -112,7 +112,7 @@ function var_0_0.UpdataBuffTpl(arg_13_0, arg_13_1, arg_13_2)
 	local var_13_0 = pg.activity_chasing_skill[arg_13_1]
 
 	setText(arg_13_2:Find("name"), var_13_0.name)
-	LoadImageSpriteAsync(var_13_0.icon, arg_13_2:Find("icon"))
+	LoadImageSpriteAsync(var_13_0.icon, "", arg_13_2:Find("icon"))
 
 	local var_13_1 = arg_13_0.buffCntDic[arg_13_1]
 

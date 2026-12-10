@@ -16,7 +16,7 @@ end
 function var_0_0.InitUI(arg_3_0, arg_3_1, arg_3_2)
 	arg_3_1 = arg_3_1 or "l2dboundsui"
 
-	PoolMgr.GetInstance():GetUI(arg_3_1, true, function(arg_4_0)
+	LoadAnyAsync("ui/" .. arg_3_1, "", typeof(GameObject), function(arg_4_0)
 		if arg_3_0._isDispose then
 			Destroy(arg_4_0)
 
@@ -253,62 +253,58 @@ function var_0_0.getDragBoundUI(arg_16_0, arg_16_1, arg_16_2)
 		end
 	end
 
-	PoolMgr.GetInstance():GetPrefab("ui/" .. var_16_1, nil, true, function(arg_17_0)
-		if arg_16_2 then
-			arg_16_2(arg_17_0)
-		end
-	end)
+	LoadAnyAsync("ui/" .. var_16_1, "", typeof(GameObject), arg_16_2)
 end
 
-function var_0_0.GetDragsCount(arg_18_0)
-	if arg_18_0._dragsUI then
-		return #arg_18_0._dragsUI
+function var_0_0.GetDragsCount(arg_17_0)
+	if arg_17_0._dragsUI then
+		return #arg_17_0._dragsUI
 	end
 
 	return 0
 end
 
-function var_0_0.ActionChange(arg_19_0, arg_19_1)
-	arg_19_0._state = arg_19_1
+function var_0_0.ActionChange(arg_18_0, arg_18_1)
+	arg_18_0._state = arg_18_1
 end
 
-function var_0_0.SetVisible(arg_20_0, arg_20_1)
-	arg_20_0.visible = arg_20_1
+function var_0_0.SetVisible(arg_19_0, arg_19_1)
+	arg_19_0.visible = arg_19_1
 end
 
-function var_0_0.clearDrags(arg_21_0)
-	if arg_21_0._dragsUI and #arg_21_0._dragsUI > 0 then
-		for iter_21_0 = 1, #arg_21_0._dragsUI do
-			ClearEventTrigger(GetComponent(arg_21_0._dragsUI[iter_21_0], typeof(EventTriggerListener)))
-			Destroy(arg_21_0._dragsUI[iter_21_0])
+function var_0_0.clearDrags(arg_20_0)
+	if arg_20_0._dragsUI and #arg_20_0._dragsUI > 0 then
+		for iter_20_0 = 1, #arg_20_0._dragsUI do
+			ClearEventTrigger(GetComponent(arg_20_0._dragsUI[iter_20_0], typeof(EventTriggerListener)))
+			Destroy(arg_20_0._dragsUI[iter_20_0])
 		end
 
-		arg_21_0._dragsUI = {}
+		arg_20_0._dragsUI = {}
 	end
 end
 
-function var_0_0.Dispose(arg_22_0)
-	arg_22_0._isDispose = true
+function var_0_0.Dispose(arg_21_0)
+	arg_21_0._isDispose = true
 
-	if arg_22_0._timer then
-		arg_22_0._timer:Stop()
+	if arg_21_0._timer then
+		arg_21_0._timer:Stop()
 
-		arg_22_0._timer = nil
+		arg_21_0._timer = nil
 	end
 
-	if arg_22_0._bounds then
-		arg_22_0._bounds = nil
+	if arg_21_0._bounds then
+		arg_21_0._bounds = nil
 	end
 
-	if arg_22_0._tf then
-		Destroy(arg_22_0._tf)
+	if arg_21_0._tf then
+		Destroy(arg_21_0._tf)
 
-		arg_22_0._tf = nil
+		arg_21_0._tf = nil
 	end
 
-	arg_22_0._boundsTpl = nil
+	arg_21_0._boundsTpl = nil
 
-	arg_22_0:clearDrags()
+	arg_21_0:clearDrags()
 end
 
 return var_0_0

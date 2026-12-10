@@ -50,7 +50,7 @@ function var_0_0.OnFirstFlush(arg_3_0)
 
 	local var_3_0 = arg_3_0.ptData.dropList[1][2]
 	local var_3_1 = tostring(var_3_0)
-	local var_3_2 = LoadAndInstantiateSync("IconFrame", var_3_1)
+	local var_3_2 = LoadAny("IconFrame/" .. var_3_1, "", typeof(GameObject))
 
 	setParent(var_3_2, arg_3_0.frameTF, false)
 end

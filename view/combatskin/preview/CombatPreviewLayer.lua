@@ -56,23 +56,23 @@ function var_0_0.Show(arg_6_0, arg_6_1, arg_6_2)
 	local var_6_4
 	local var_6_5
 
-	seriesAsync({
+	parallelAsync({
 		function(arg_7_0)
-			PoolMgr.GetInstance():GetUI(var_6_2, true, function(arg_8_0)
+			arg_6_0._loader:GetPrefab("ui/" .. var_6_2, "", true, function(arg_8_0)
 				var_6_4 = arg_8_0
 
 				arg_7_0()
 			end)
 		end,
 		function(arg_9_0)
-			PoolMgr.GetInstance():GetUI(var_6_2, true, function(arg_10_0)
+			arg_6_0._loader:GetPrefab("ui/" .. var_6_2, "", true, function(arg_10_0)
 				var_6_5 = arg_10_0
 
 				arg_9_0()
 			end)
 		end,
 		function(arg_11_0)
-			PoolMgr.GetInstance():GetUI(var_6_1, true, function(arg_12_0)
+			arg_6_0._loader:GetPrefab("ui/" .. var_6_1, "", true, function(arg_12_0)
 				var_6_3 = arg_12_0
 
 				arg_11_0()

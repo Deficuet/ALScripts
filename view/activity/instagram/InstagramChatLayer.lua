@@ -329,13 +329,12 @@ function var_0_0.UpdateChatContent(arg_15_0, arg_15_1, arg_15_2, arg_15_3)
 			SetActive(var_15_2, false)
 			SetActive(var_15_3, true)
 		else
-			if not arg_15_0.paintingName then
-				setPaintingPrefabAsync(var_15_2, var_15_5, "pifu")
-
-				arg_15_0.paintingName = var_15_5
-			elseif arg_15_0.paintingName and arg_15_0.paintingName ~= var_15_5 then
-				retPaintingPrefab(var_15_2, arg_15_0.paintingName)
-				setPaintingPrefabAsync(var_15_2, var_15_5, "pifu")
+			if arg_15_0.paintingName ~= var_15_5 then
+				arg_15_0._loader:GetPaintingPrefab({
+					var_15_2,
+					var_15_5,
+					"pifu"
+				}, true, nil)
 
 				arg_15_0.paintingName = var_15_5
 			end
@@ -347,7 +346,7 @@ function var_0_0.UpdateChatContent(arg_15_0, arg_15_1, arg_15_2, arg_15_3)
 		SetActive(var_15_4, true)
 
 		if arg_15_0.paintingName then
-			retPaintingPrefab(var_15_2, arg_15_0.paintingName)
+			arg_15_0._loader:RemoveInst(var_15_2)
 
 			arg_15_0.paintingName = nil
 		end
@@ -839,1149 +838,1141 @@ function var_0_0.SetPlayerMessageCardActive(arg_41_0, arg_41_1, arg_41_2)
 end
 
 function var_0_0.SetEmoji(arg_42_0, arg_42_1, arg_42_2)
-	PoolMgr.GetInstance():GetPrefab("emoji/" .. arg_42_2, arg_42_2, true, function(arg_43_0)
-		if not IsNil(arg_42_1) then
-			arg_43_0.name = arg_42_2
-			tf(arg_43_0).sizeDelta = arg_42_1.sizeDelta
-			tf(arg_43_0).anchoredPosition = Vector2.zero
+	arg_42_0._loader:RegisterInst(arg_42_1, arg_42_0._loader:GetPrefab("emoji/" .. arg_42_2, arg_42_2, true, function(arg_43_0)
+		arg_43_0.name = arg_42_2
+		tf(arg_43_0).sizeDelta = arg_42_1.sizeDelta
+		tf(arg_43_0).anchoredPosition = Vector2.zero
 
-			local var_43_0 = arg_43_0:GetComponent("Animator")
+		local var_43_0 = arg_43_0:GetComponent("Animator")
 
-			if var_43_0 then
-				var_43_0.enabled = true
-			end
-
-			setParent(arg_43_0, arg_42_1, false)
-		else
-			PoolMgr.GetInstance():ReturnPrefab("emoji/" .. arg_42_2, arg_42_2, arg_43_0)
+		if var_43_0 then
+			var_43_0.enabled = true
 		end
-	end)
+
+		setParent(arg_43_0, arg_42_1, false)
+	end))
 end
 
 function var_0_0.ClearEmoji(arg_44_0, arg_44_1)
-	eachChild(arg_44_1, function(arg_45_0)
-		local var_45_0 = go(arg_45_0)
-
-		PoolMgr.GetInstance():ReturnPrefab("emoji/" .. var_45_0.name, var_45_0.name, var_45_0)
-	end)
+	arg_44_0._loader:RemoveInst(arg_44_1)
 end
 
-function var_0_0.UpdateOptionPanel(arg_46_0, arg_46_1, arg_46_2)
-	local var_46_0 = arg_46_2[#arg_46_2].option
+function var_0_0.UpdateOptionPanel(arg_45_0, arg_45_1, arg_45_2)
+	local var_45_0 = arg_45_2[#arg_45_2].option
 
-	if var_46_0 and type(var_46_0) == "table" then
-		arg_46_0.shouldShowOption = true
-		arg_46_0.optionCount = #var_46_0
+	if var_45_0 and type(var_45_0) == "table" then
+		arg_45_0.shouldShowOption = true
+		arg_45_0.optionCount = #var_45_0
 
-		arg_46_0:SetOptionPanelActive(true)
-		arg_46_0.optionList:make(function(arg_47_0, arg_47_1, arg_47_2)
-			if arg_47_0 == UIItemList.EventUpdate then
-				local var_47_0 = var_46_0[arg_47_1 + 1]
+		arg_45_0:SetOptionPanelActive(true)
+		arg_45_0.optionList:make(function(arg_46_0, arg_46_1, arg_46_2)
+			if arg_46_0 == UIItemList.EventUpdate then
+				local var_46_0 = var_45_0[arg_46_1 + 1]
 
-				setText(arg_47_2:Find("Text"), HXSet.hxLan(var_47_0[2]))
-				onButton(arg_46_0, arg_47_2, function()
-					arg_46_0:emit(InstagramChatMediator.REPLY, arg_46_1.topicId, arg_46_2[#arg_46_2].id, var_47_0[1])
-					pg.GameTrackerMgr.GetInstance():Record(GameTrackerBuilder.BuildJuusOfficialAccountsClick(1, arg_46_1.topicId, 1))
+				setText(arg_46_2:Find("Text"), HXSet.hxLan(var_46_0[2]))
+				onButton(arg_45_0, arg_46_2, function()
+					arg_45_0:emit(InstagramChatMediator.REPLY, arg_45_1.topicId, arg_45_2[#arg_45_2].id, var_46_0[1])
+					pg.GameTrackerMgr.GetInstance():Record(GameTrackerBuilder.BuildJuusOfficialAccountsClick(1, arg_45_1.topicId, 1))
 				end, SFX_PANEL)
 			end
 		end)
-		arg_46_0.optionList:align(#var_46_0)
+		arg_45_0.optionList:align(#var_45_0)
 	else
-		arg_46_0:SetOptionPanelActive(false)
+		arg_45_0:SetOptionPanelActive(false)
 
-		arg_46_0.shouldShowOption = false
+		arg_45_0.shouldShowOption = false
 	end
 end
 
-function var_0_0.SetOptionPanelActive(arg_49_0, arg_49_1)
-	SetActive(arg_49_0.optionPanel, arg_49_1)
+function var_0_0.SetOptionPanelActive(arg_48_0, arg_48_1)
+	SetActive(arg_48_0.optionPanel, arg_48_1)
 
-	local var_49_0 = arg_49_0.rightPanel:Find("chat/messageScroll/Viewport/Content"):GetComponent(typeof(VerticalLayoutGroup))
-	local var_49_1 = UnityEngine.RectOffset.New()
+	local var_48_0 = arg_48_0.rightPanel:Find("chat/messageScroll/Viewport/Content"):GetComponent(typeof(VerticalLayoutGroup))
+	local var_48_1 = UnityEngine.RectOffset.New()
 
-	var_49_1.left = 0
-	var_49_1.right = 0
-	var_49_1.top = 0
+	var_48_1.left = 0
+	var_48_1.right = 0
+	var_48_1.top = 0
 
-	local var_49_2 = arg_49_0.rightPanel:Find("chat/messageScroll/Scrollbar Vertical"):GetComponent(typeof(RectTransform))
+	local var_48_2 = arg_48_0.rightPanel:Find("chat/messageScroll/Scrollbar Vertical"):GetComponent(typeof(RectTransform))
 
-	if arg_49_1 then
-		var_49_1.bottom = 42 + 88 * arg_49_0.optionCount
-		var_49_2.sizeDelta = Vector2(arg_49_0.messageScrollWidth, -var_49_1.bottom)
+	if arg_48_1 then
+		var_48_1.bottom = 42 + 88 * arg_48_0.optionCount
+		var_48_2.sizeDelta = Vector2(arg_48_0.messageScrollWidth, -var_48_1.bottom)
 	else
-		var_49_1.bottom = 50
-		var_49_2.sizeDelta = Vector2(arg_49_0.messageScrollWidth, 0)
+		var_48_1.bottom = 50
+		var_48_2.sizeDelta = Vector2(arg_48_0.messageScrollWidth, 0)
 	end
 
-	var_49_0.padding = var_49_1
+	var_48_0.padding = var_48_1
 
-	scrollToBottom(arg_49_0.rightPanel:Find("chat/messageScroll"))
+	scrollToBottom(arg_48_0.rightPanel:Find("chat/messageScroll"))
 end
 
-function var_0_0.SetFilterPanel(arg_50_0)
-	arg_50_0.readFilter = arg_50_0.readFilter or var_0_0.ReadType[1]
-	arg_50_0.typeFilter = arg_50_0.typeFilter or var_0_0.TypeType[1]
-	arg_50_0.campFilter = arg_50_0.campFilter or {
+function var_0_0.SetFilterPanel(arg_49_0)
+	arg_49_0.readFilter = arg_49_0.readFilter or var_0_0.ReadType[1]
+	arg_49_0.typeFilter = arg_49_0.typeFilter or var_0_0.TypeType[1]
+	arg_49_0.campFilter = arg_49_0.campFilter or {
 		var_0_0.CampIds[1]
 	}
 
-	local var_50_0 = arg_50_0.filterUI:Find("panel/filterScroll/Viewport/Content/read")
-	local var_50_1 = arg_50_0.filterUI:Find("panel/filterScroll/Viewport/Content/type")
-	local var_50_2 = arg_50_0.filterUI:Find("panel/filterScroll/Viewport/Content/camp")
-	local var_50_3 = UIItemList.New(var_50_2, var_50_2:Find("option"))
+	local var_49_0 = arg_49_0.filterUI:Find("panel/filterScroll/Viewport/Content/read")
+	local var_49_1 = arg_49_0.filterUI:Find("panel/filterScroll/Viewport/Content/type")
+	local var_49_2 = arg_49_0.filterUI:Find("panel/filterScroll/Viewport/Content/camp")
+	local var_49_3 = UIItemList.New(var_49_2, var_49_2:Find("option"))
 
-	onButton(arg_50_0, arg_50_0.filterBtn, function()
-		SetActive(arg_50_0.filterUI, true)
-		pg.UIMgr.GetInstance():BlurPanel(arg_50_0.filterUI)
+	onButton(arg_49_0, arg_49_0.filterBtn, function()
+		SetActive(arg_49_0.filterUI, true)
+		pg.UIMgr.GetInstance():BlurPanel(arg_49_0.filterUI)
 
-		for iter_51_0, iter_51_1 in ipairs(var_0_0.ReadType) do
-			local var_51_0 = var_50_0:GetChild(iter_51_0)
-			local var_51_1 = var_51_0:Find("selectedFrame")
+		for iter_50_0, iter_50_1 in ipairs(var_0_0.ReadType) do
+			local var_50_0 = var_49_0:GetChild(iter_50_0)
+			local var_50_1 = var_50_0:Find("selectedFrame")
 
-			SetActive(var_51_1, arg_50_0.readFilter == iter_51_1)
-			onButton(arg_50_0, var_51_0, function()
-				for iter_52_0, iter_52_1 in ipairs(var_0_0.ReadType) do
-					SetActive(var_50_0:GetChild(iter_52_0):Find("selectedFrame"), false)
+			SetActive(var_50_1, arg_49_0.readFilter == iter_50_1)
+			onButton(arg_49_0, var_50_0, function()
+				for iter_51_0, iter_51_1 in ipairs(var_0_0.ReadType) do
+					SetActive(var_49_0:GetChild(iter_51_0):Find("selectedFrame"), false)
 				end
 
-				SetActive(var_51_1, true)
+				SetActive(var_50_1, true)
 			end, SFX_PANEL)
 		end
 
-		for iter_51_2, iter_51_3 in ipairs(var_0_0.TypeType) do
-			local var_51_2 = var_50_1:GetChild(iter_51_2)
-			local var_51_3 = var_51_2:Find("selectedFrame")
+		for iter_50_2, iter_50_3 in ipairs(var_0_0.TypeType) do
+			local var_50_2 = var_49_1:GetChild(iter_50_2)
+			local var_50_3 = var_50_2:Find("selectedFrame")
 
-			SetActive(var_51_3, arg_50_0.typeFilter == iter_51_3)
-			onButton(arg_50_0, var_51_2, function()
-				for iter_53_0, iter_53_1 in ipairs(var_0_0.TypeType) do
-					SetActive(var_50_1:GetChild(iter_53_0):Find("selectedFrame"), false)
+			SetActive(var_50_3, arg_49_0.typeFilter == iter_50_3)
+			onButton(arg_49_0, var_50_2, function()
+				for iter_52_0, iter_52_1 in ipairs(var_0_0.TypeType) do
+					SetActive(var_49_1:GetChild(iter_52_0):Find("selectedFrame"), false)
 				end
 
-				SetActive(var_51_3, true)
+				SetActive(var_50_3, true)
 			end, SFX_PANEL)
 		end
 
-		var_50_3:make(function(arg_54_0, arg_54_1, arg_54_2)
-			if arg_54_0 == UIItemList.EventUpdate then
-				setText(arg_54_2:Find("Text"), i18n(var_0_0.CampNames[arg_54_1 + 1]))
+		var_49_3:make(function(arg_53_0, arg_53_1, arg_53_2)
+			if arg_53_0 == UIItemList.EventUpdate then
+				setText(arg_53_2:Find("Text"), i18n(var_0_0.CampNames[arg_53_1 + 1]))
 
-				local var_54_0 = arg_54_2:Find("selectedFrame")
+				local var_53_0 = arg_53_2:Find("selectedFrame")
 
-				SetActive(var_54_0, _.contains(arg_50_0.campFilter, var_0_0.CampIds[arg_54_1 + 1]))
-				onButton(arg_50_0, arg_54_2, function()
-					if arg_54_1 == 0 then
-						SetActive(var_54_0, true)
+				SetActive(var_53_0, _.contains(arg_49_0.campFilter, var_0_0.CampIds[arg_53_1 + 1]))
+				onButton(arg_49_0, arg_53_2, function()
+					if arg_53_1 == 0 then
+						SetActive(var_53_0, true)
 
-						for iter_55_0 = 2, #var_0_0.CampIds do
-							SetActive(var_50_2:GetChild(iter_55_0 - 1):Find("selectedFrame"), false)
+						for iter_54_0 = 2, #var_0_0.CampIds do
+							SetActive(var_49_2:GetChild(iter_54_0 - 1):Find("selectedFrame"), false)
 						end
 					else
-						SetActive(var_54_0, not isActive(var_54_0))
+						SetActive(var_53_0, not isActive(var_53_0))
 
-						local var_55_0 = true
-						local var_55_1 = true
+						local var_54_0 = true
+						local var_54_1 = true
 
-						for iter_55_1 = 2, #var_0_0.CampIds do
-							if not isActive(var_50_2:GetChild(iter_55_1 - 1):Find("selectedFrame")) then
-								var_55_0 = false
+						for iter_54_1 = 2, #var_0_0.CampIds do
+							if not isActive(var_49_2:GetChild(iter_54_1 - 1):Find("selectedFrame")) then
+								var_54_0 = false
 							end
 
-							if isActive(var_50_2:GetChild(iter_55_1 - 1):Find("selectedFrame")) then
-								var_55_1 = false
+							if isActive(var_49_2:GetChild(iter_54_1 - 1):Find("selectedFrame")) then
+								var_54_1 = false
 							end
 						end
 
-						if var_55_0 then
-							SetActive(var_50_2:GetChild(0):Find("selectedFrame"), true)
+						if var_54_0 then
+							SetActive(var_49_2:GetChild(0):Find("selectedFrame"), true)
 
-							for iter_55_2 = 2, #var_0_0.CampIds do
-								SetActive(var_50_2:GetChild(iter_55_2 - 1):Find("selectedFrame"), false)
+							for iter_54_2 = 2, #var_0_0.CampIds do
+								SetActive(var_49_2:GetChild(iter_54_2 - 1):Find("selectedFrame"), false)
 							end
-						elseif var_55_1 then
-							SetActive(var_50_2:GetChild(0):Find("selectedFrame"), true)
+						elseif var_54_1 then
+							SetActive(var_49_2:GetChild(0):Find("selectedFrame"), true)
 						else
-							SetActive(var_50_2:GetChild(0):Find("selectedFrame"), false)
+							SetActive(var_49_2:GetChild(0):Find("selectedFrame"), false)
 						end
 					end
 				end, SFX_PANEL)
 			end
 		end)
-		var_50_3:align(#var_0_0.CampIds)
+		var_49_3:align(#var_0_0.CampIds)
 	end, SFX_PANEL)
-	onButton(arg_50_0, arg_50_0.filterUI:Find("bg"), function()
-		arg_50_0:CloseFilterPanel()
+	onButton(arg_49_0, arg_49_0.filterUI:Find("bg"), function()
+		arg_49_0:CloseFilterPanel()
 	end, SFX_PANEL)
-	onButton(arg_50_0, arg_50_0.filterUI:Find("panel/bottom/close"), function()
-		arg_50_0:CloseFilterPanel()
+	onButton(arg_49_0, arg_49_0.filterUI:Find("panel/bottom/close"), function()
+		arg_49_0:CloseFilterPanel()
 	end, SFX_PANEL)
-	onButton(arg_50_0, arg_50_0.filterUI:Find("panel/bottom/ok"), function()
-		for iter_58_0, iter_58_1 in ipairs(var_0_0.ReadType) do
-			local var_58_0 = var_50_0:GetChild(iter_58_0):Find("selectedFrame")
+	onButton(arg_49_0, arg_49_0.filterUI:Find("panel/bottom/ok"), function()
+		for iter_57_0, iter_57_1 in ipairs(var_0_0.ReadType) do
+			local var_57_0 = var_49_0:GetChild(iter_57_0):Find("selectedFrame")
 
-			if isActive(var_58_0) then
-				arg_50_0.readFilter = iter_58_1
+			if isActive(var_57_0) then
+				arg_49_0.readFilter = iter_57_1
 			end
 		end
 
-		for iter_58_2, iter_58_3 in ipairs(var_0_0.TypeType) do
-			local var_58_1 = var_50_1:GetChild(iter_58_2):Find("selectedFrame")
+		for iter_57_2, iter_57_3 in ipairs(var_0_0.TypeType) do
+			local var_57_1 = var_49_1:GetChild(iter_57_2):Find("selectedFrame")
 
-			if isActive(var_58_1) then
-				arg_50_0.typeFilter = iter_58_3
+			if isActive(var_57_1) then
+				arg_49_0.typeFilter = iter_57_3
 			end
 		end
 
-		arg_50_0.campFilter = {}
+		arg_49_0.campFilter = {}
 
-		for iter_58_4, iter_58_5 in ipairs(var_0_0.CampIds) do
-			local var_58_2 = var_50_2:GetChild(iter_58_4 - 1):Find("selectedFrame")
+		for iter_57_4, iter_57_5 in ipairs(var_0_0.CampIds) do
+			local var_57_2 = var_49_2:GetChild(iter_57_4 - 1):Find("selectedFrame")
 
-			if isActive(var_58_2) then
-				table.insert(arg_50_0.campFilter, iter_58_5)
+			if isActive(var_57_2) then
+				table.insert(arg_49_0.campFilter, iter_57_5)
 			end
 		end
 
-		arg_50_0:CloseFilterPanel()
-		arg_50_0:SetFilterResult()
+		arg_49_0:CloseFilterPanel()
+		arg_49_0:SetFilterResult()
 	end, SFX_PANEL)
 end
 
-function var_0_0.SetFilterResult(arg_59_0)
-	local var_59_0 = true
-	local var_59_1 = false
+function var_0_0.SetFilterResult(arg_58_0)
+	local var_58_0 = true
+	local var_58_1 = false
 
-	if not arg_59_0.readFilter then
-		arg_59_0.readFilter = var_0_0.ReadType[1]
-		arg_59_0.typeFilter = var_0_0.TypeType[1]
-		arg_59_0.campFilter = {
+	if not arg_58_0.readFilter then
+		arg_58_0.readFilter = var_0_0.ReadType[1]
+		arg_58_0.typeFilter = var_0_0.TypeType[1]
+		arg_58_0.campFilter = {
 			var_0_0.CampIds[1]
 		}
 	end
 
-	arg_59_0.chatList = table.insertto({}, arg_59_0.allChatList)
+	arg_58_0.chatList = table.insertto({}, arg_58_0.allChatList)
 
-	for iter_59_0 = #arg_59_0.chatList, 1, -1 do
-		local var_59_2 = arg_59_0.chatList[iter_59_0]
-		local var_59_3 = true
+	for iter_58_0 = #arg_58_0.chatList, 1, -1 do
+		local var_58_2 = arg_58_0.chatList[iter_58_0]
+		local var_58_3 = true
 
-		if arg_59_0.readFilter ~= "all" then
-			local var_59_4 = arg_59_0.readFilter == "hasReaded" and 1 or 0
+		if arg_58_0.readFilter ~= "all" then
+			local var_58_4 = arg_58_0.readFilter == "hasReaded" and 1 or 0
 
-			if var_59_2:GetCharacterEndFlag() ~= var_59_4 then
-				var_59_3 = false
+			if var_58_2:GetCharacterEndFlag() ~= var_58_4 then
+				var_58_3 = false
 			end
 		end
 
-		if arg_59_0.typeFilter ~= "all" then
-			local var_59_5 = arg_59_0.typeFilter == "single" and 1 or 2
+		if arg_58_0.typeFilter ~= "all" then
+			local var_58_5 = arg_58_0.typeFilter == "single" and 1 or 2
 
-			if var_59_2.type ~= var_59_5 then
-				var_59_3 = false
+			if var_58_2.type ~= var_58_5 then
+				var_58_3 = false
 			end
 		end
 
-		if not _.contains(arg_59_0.campFilter, 0) and not _.contains(arg_59_0.campFilter, var_59_2.nationality) then
-			var_59_3 = false
+		if not _.contains(arg_58_0.campFilter, 0) and not _.contains(arg_58_0.campFilter, var_58_2.nationality) then
+			var_58_3 = false
 		end
 
-		if not var_59_3 then
-			table.remove(arg_59_0.chatList, iter_59_0)
+		if not var_58_3 then
+			table.remove(arg_58_0.chatList, iter_58_0)
 		end
 
-		if var_59_3 then
-			var_59_0 = false
+		if var_58_3 then
+			var_58_0 = false
 		end
 
-		if arg_59_0.currentChat and arg_59_0.currentChat.characterId == var_59_2.characterId and var_59_3 then
-			var_59_1 = true
+		if arg_58_0.currentChat and arg_58_0.currentChat.characterId == var_58_2.characterId and var_58_3 then
+			var_58_1 = true
 		end
 	end
 
-	local var_59_6 = arg_59_0.readFilter == "all" and arg_59_0.typeFilter == "all" and _.contains(arg_59_0.campFilter, 0)
+	local var_58_6 = arg_58_0.readFilter == "all" and arg_58_0.typeFilter == "all" and _.contains(arg_58_0.campFilter, 0)
 
-	SetActive(arg_59_0.isFiltered, not var_59_6)
+	SetActive(arg_58_0.isFiltered, not var_58_6)
 
-	if var_59_6 then
-		arg_59_0:InsertOfficialAccounts()
+	if var_58_6 then
+		arg_58_0:InsertOfficialAccounts()
 	end
 
-	if var_59_0 then
-		SetActive(arg_59_0.leftPanel:Find("charaScroll"), false)
-		SetActive(arg_59_0._tf:Find("main/noFilteredMessageBg"), true)
-		SetActive(arg_59_0.rightPanel, false)
-		SetActive(arg_59_0._tf:Find("main/rightNoMessageBg"), false)
+	if var_58_0 then
+		SetActive(arg_58_0.leftPanel:Find("charaScroll"), false)
+		SetActive(arg_58_0._tf:Find("main/noFilteredMessageBg"), true)
+		SetActive(arg_58_0.rightPanel, false)
+		SetActive(arg_58_0._tf:Find("main/rightNoMessageBg"), false)
 	else
-		SetActive(arg_59_0.leftPanel:Find("charaScroll"), true)
-		arg_59_0.charaScrollrect:SetTotalCount(#arg_59_0.chatList)
-		SetActive(arg_59_0._tf:Find("main/noFilteredMessageBg"), false)
+		SetActive(arg_58_0.leftPanel:Find("charaScroll"), true)
+		arg_58_0.charaScrollrect:SetTotalCount(#arg_58_0.chatList)
+		SetActive(arg_58_0._tf:Find("main/noFilteredMessageBg"), false)
 
-		if var_59_1 then
-			SetActive(arg_59_0.rightPanel, true)
-			SetActive(arg_59_0._tf:Find("main/rightNoMessageBg"), false)
+		if var_58_1 then
+			SetActive(arg_58_0.rightPanel, true)
+			SetActive(arg_58_0._tf:Find("main/rightNoMessageBg"), false)
 		else
-			SetActive(arg_59_0.rightPanel, false)
-			SetActive(arg_59_0._tf:Find("main/rightNoMessageBg"), true)
+			SetActive(arg_58_0.rightPanel, false)
+			SetActive(arg_58_0._tf:Find("main/rightNoMessageBg"), true)
 
-			arg_59_0.currentChat = nil
+			arg_58_0.currentChat = nil
 
-			if arg_59_0.cancelFrame then
-				arg_59_0.cancelFrame()
+			if arg_58_0.cancelFrame then
+				arg_58_0.cancelFrame()
 
-				arg_59_0.cancelFrame = nil
+				arg_58_0.cancelFrame = nil
 			end
 		end
 	end
 end
 
-function var_0_0.CloseFilterPanel(arg_60_0)
-	pg.UIMgr.GetInstance():UnOverlayPanel(arg_60_0.filterUI, arg_60_0._tf:Find("subPages"))
-	SetActive(arg_60_0.filterUI, false)
+function var_0_0.CloseFilterPanel(arg_59_0)
+	pg.UIMgr.GetInstance():UnOverlayPanel(arg_59_0.filterUI, arg_59_0._tf:Find("subPages"))
+	SetActive(arg_59_0.filterUI, false)
 end
 
-function var_0_0.SetTopicPanel(arg_61_0, arg_61_1)
-	SetActive(arg_61_0.topicBtn:Find("tip"), arg_61_1:GetCharacterEndFlagExceptCurrent() == 0)
-	onButton(arg_61_0, arg_61_0.topicBtn, function()
-		SetActive(arg_61_0.topicUI, true)
-		pg.UIMgr.GetInstance():BlurPanel(arg_61_0.topicUI)
+function var_0_0.SetTopicPanel(arg_60_0, arg_60_1)
+	SetActive(arg_60_0.topicBtn:Find("tip"), arg_60_1:GetCharacterEndFlagExceptCurrent() == 0)
+	onButton(arg_60_0, arg_60_0.topicBtn, function()
+		SetActive(arg_60_0.topicUI, true)
+		pg.UIMgr.GetInstance():BlurPanel(arg_60_0.topicUI)
 
-		arg_61_0.currentTopic = nil
+		arg_60_0.currentTopic = nil
 
-		arg_61_1:SortTopicList()
+		arg_60_1:SortTopicList()
 
-		local var_62_0 = {}
-		local var_62_1 = {}
+		local var_61_0 = {}
+		local var_61_1 = {}
 
-		for iter_62_0, iter_62_1 in ipairs(arg_61_1.topics) do
-			if iter_62_1.active then
-				if iter_62_1.isII then
-					table.insert(var_62_1, iter_62_1)
+		for iter_61_0, iter_61_1 in ipairs(arg_60_1.topics) do
+			if iter_61_1.active then
+				if iter_61_1.isII then
+					table.insert(var_61_1, iter_61_1)
 				else
-					table.insert(var_62_0, iter_62_1)
+					table.insert(var_61_0, iter_61_1)
 				end
 			end
 		end
 
-		setActive(arg_61_0.topicUI:Find("panel/topicScroll/Viewport/Content/self"), #var_62_0 > 0)
-		setActive(arg_61_0.topicUI:Find("panel/topicScroll/Viewport/Content/other"), #var_62_1 > 0)
-		setActive(arg_61_0.topicUI:Find("panel/topicScroll/Viewport/Content/line"), #var_62_0 > 0 and #var_62_1 > 0)
+		setActive(arg_60_0.topicUI:Find("panel/topicScroll/Viewport/Content/self"), #var_61_0 > 0)
+		setActive(arg_60_0.topicUI:Find("panel/topicScroll/Viewport/Content/other"), #var_61_1 > 0)
+		setActive(arg_60_0.topicUI:Find("panel/topicScroll/Viewport/Content/line"), #var_61_0 > 0 and #var_61_1 > 0)
 
-		if #var_62_0 > 0 then
-			local var_62_2 = UIItemList.New(arg_61_0.topicUI:Find("panel/topicScroll/Viewport/Content/self"), arg_61_0.topicUI:Find("panel/topicScroll/Viewport/Content/self/topic"))
+		if #var_61_0 > 0 then
+			local var_61_2 = UIItemList.New(arg_60_0.topicUI:Find("panel/topicScroll/Viewport/Content/self"), arg_60_0.topicUI:Find("panel/topicScroll/Viewport/Content/self/topic"))
 
-			var_62_2:make(function(arg_63_0, arg_63_1, arg_63_2)
+			var_61_2:make(function(arg_62_0, arg_62_1, arg_62_2)
+				if arg_62_0 == UIItemList.EventUpdate then
+					local var_62_0 = var_61_0[arg_62_1 + 1]
+
+					arg_60_0:SetTopic(arg_62_2, arg_60_1, var_62_0, var_61_0, var_61_1)
+				end
+			end)
+			var_61_2:align(#var_61_0)
+		end
+
+		if #var_61_1 > 0 then
+			local var_61_3 = UIItemList.New(arg_60_0.topicUI:Find("panel/topicScroll/Viewport/Content/other"), arg_60_0.topicUI:Find("panel/topicScroll/Viewport/Content/other/topic"))
+
+			var_61_3:make(function(arg_63_0, arg_63_1, arg_63_2)
 				if arg_63_0 == UIItemList.EventUpdate then
-					local var_63_0 = var_62_0[arg_63_1 + 1]
+					local var_63_0 = var_61_1[arg_63_1 + 1]
 
-					arg_61_0:SetTopic(arg_63_2, arg_61_1, var_63_0, var_62_0, var_62_1)
+					arg_60_0:SetTopic(arg_63_2, arg_60_1, var_63_0, var_61_0, var_61_1)
 				end
 			end)
-			var_62_2:align(#var_62_0)
-		end
-
-		if #var_62_1 > 0 then
-			local var_62_3 = UIItemList.New(arg_61_0.topicUI:Find("panel/topicScroll/Viewport/Content/other"), arg_61_0.topicUI:Find("panel/topicScroll/Viewport/Content/other/topic"))
-
-			var_62_3:make(function(arg_64_0, arg_64_1, arg_64_2)
-				if arg_64_0 == UIItemList.EventUpdate then
-					local var_64_0 = var_62_1[arg_64_1 + 1]
-
-					arg_61_0:SetTopic(arg_64_2, arg_61_1, var_64_0, var_62_0, var_62_1)
-				end
-			end)
-			var_62_3:align(#var_62_1)
+			var_61_3:align(#var_61_1)
 		end
 	end, SFX_PANEL)
-	onButton(arg_61_0, arg_61_0.topicUI:Find("bg"), function()
-		arg_61_0:CloseTopicPanel()
+	onButton(arg_60_0, arg_60_0.topicUI:Find("bg"), function()
+		arg_60_0:CloseTopicPanel()
 	end, SFX_PANEL)
-	onButton(arg_61_0, arg_61_0.topicUI:Find("panel/bottom/close"), function()
-		arg_61_0:CloseTopicPanel()
+	onButton(arg_60_0, arg_60_0.topicUI:Find("panel/bottom/close"), function()
+		arg_60_0:CloseTopicPanel()
 	end, SFX_PANEL)
-	onButton(arg_61_0, arg_61_0.topicUI:Find("panel/bottom/ok"), function()
-		arg_61_0:emit(InstagramChatMediator.SET_CURRENT_TOPIC, arg_61_0.currentTopic.topicId)
-		arg_61_0:CloseTopicPanel()
+	onButton(arg_60_0, arg_60_0.topicUI:Find("panel/bottom/ok"), function()
+		arg_60_0:emit(InstagramChatMediator.SET_CURRENT_TOPIC, arg_60_0.currentTopic.topicId)
+		arg_60_0:CloseTopicPanel()
 
-		local var_67_0 = arg_61_0.rightPanel:GetComponent(typeof(Animation))
+		local var_66_0 = arg_60_0.rightPanel:GetComponent(typeof(Animation))
 
-		var_67_0:Stop()
-		var_67_0:Play("anim_newinstagram_chat_right_in")
-		pg.GameTrackerMgr.GetInstance():Record(GameTrackerBuilder.BuildJuusOfficialAccountsClick(0, arg_61_0.currentTopic.topicId, 1))
+		var_66_0:Stop()
+		var_66_0:Play("anim_newinstagram_chat_right_in")
+		pg.GameTrackerMgr.GetInstance():Record(GameTrackerBuilder.BuildJuusOfficialAccountsClick(0, arg_60_0.currentTopic.topicId, 1))
 	end, SFX_PANEL)
 end
 
-function var_0_0.SetTopic(arg_68_0, arg_68_1, arg_68_2, arg_68_3, arg_68_4, arg_68_5)
-	setScrollText(arg_68_1:Find("mask/name"), HXSet.hxLan(arg_68_3.name))
-	SetActive(arg_68_1:Find("lock"), not arg_68_3.active)
-	SetActive(arg_68_1:Find("waiting"), arg_68_3.active and arg_68_3:isWaiting())
-	SetActive(arg_68_1:Find("complete"), arg_68_3.active and arg_68_3:IsCompleted())
-	SetActive(arg_68_1:Find("selectedFrame"), arg_68_2.currentTopicId == arg_68_3.topicId)
-	SetActive(arg_68_1:Find("selected"), arg_68_2.currentTopicId == arg_68_3.topicId)
-	SetActive(arg_68_1:Find("tip"), arg_68_3.active and not arg_68_3:IsCompleted())
+function var_0_0.SetTopic(arg_67_0, arg_67_1, arg_67_2, arg_67_3, arg_67_4, arg_67_5)
+	setScrollText(arg_67_1:Find("mask/name"), HXSet.hxLan(arg_67_3.name))
+	SetActive(arg_67_1:Find("lock"), not arg_67_3.active)
+	SetActive(arg_67_1:Find("waiting"), arg_67_3.active and arg_67_3:isWaiting())
+	SetActive(arg_67_1:Find("complete"), arg_67_3.active and arg_67_3:IsCompleted())
+	SetActive(arg_67_1:Find("selectedFrame"), arg_67_2.currentTopicId == arg_67_3.topicId)
+	SetActive(arg_67_1:Find("selected"), arg_67_2.currentTopicId == arg_67_3.topicId)
+	SetActive(arg_67_1:Find("tip"), arg_67_3.active and not arg_67_3:IsCompleted())
 
-	if arg_68_2.currentTopicId == arg_68_3.topicId then
-		arg_68_0.currentTopic = arg_68_3
+	if arg_67_2.currentTopicId == arg_67_3.topicId then
+		arg_67_0.currentTopic = arg_67_3
 	end
 
-	SetActive(arg_68_1, arg_68_3.active)
+	SetActive(arg_67_1, arg_67_3.active)
 
-	if arg_68_3.active then
-		onButton(arg_68_0, arg_68_1, function()
-			for iter_69_0 = 1, #arg_68_4 do
-				SetActive(arg_68_0.topicUI:Find("panel/topicScroll/Viewport/Content/self"):GetChild(iter_69_0 - 1):Find("selectedFrame"), false)
+	if arg_67_3.active then
+		onButton(arg_67_0, arg_67_1, function()
+			for iter_68_0 = 1, #arg_67_4 do
+				SetActive(arg_67_0.topicUI:Find("panel/topicScroll/Viewport/Content/self"):GetChild(iter_68_0 - 1):Find("selectedFrame"), false)
 			end
 
-			for iter_69_1 = 1, #arg_68_5 do
-				SetActive(arg_68_0.topicUI:Find("panel/topicScroll/Viewport/Content/other"):GetChild(iter_69_1 - 1):Find("selectedFrame"), false)
+			for iter_68_1 = 1, #arg_67_5 do
+				SetActive(arg_67_0.topicUI:Find("panel/topicScroll/Viewport/Content/other"):GetChild(iter_68_1 - 1):Find("selectedFrame"), false)
 			end
 
-			SetActive(arg_68_1:Find("selectedFrame"), true)
+			SetActive(arg_67_1:Find("selectedFrame"), true)
 
-			arg_68_0.currentTopic = arg_68_3
+			arg_67_0.currentTopic = arg_67_3
 		end, SFX_PANEL)
 	else
-		onButton(arg_68_0, arg_68_1, function()
-			pg.TipsMgr.GetInstance():ShowTips(arg_68_3.unlockDesc)
+		onButton(arg_67_0, arg_67_1, function()
+			pg.TipsMgr.GetInstance():ShowTips(arg_67_3.unlockDesc)
 		end, SFX_PANEL)
 	end
 end
 
-function var_0_0.CloseTopicPanel(arg_71_0)
-	pg.UIMgr.GetInstance():UnOverlayPanel(arg_71_0.topicUI, arg_71_0._tf:Find("subPages"))
-	SetActive(arg_71_0.topicUI, false)
+function var_0_0.CloseTopicPanel(arg_70_0)
+	pg.UIMgr.GetInstance():UnOverlayPanel(arg_70_0.topicUI, arg_70_0._tf:Find("subPages"))
+	SetActive(arg_70_0.topicUI, false)
 end
 
-function var_0_0.SetBackgroundPanel(arg_72_0, arg_72_1)
-	if arg_72_1.type == 2 then
-		SetActive(arg_72_0.backgroundBtn, false)
+function var_0_0.SetBackgroundPanel(arg_71_0, arg_71_1)
+	if arg_71_1.type == 2 then
+		SetActive(arg_71_0.backgroundBtn, false)
 
 		return
 	end
 
-	SetActive(arg_72_0.backgroundBtn, true)
-	onButton(arg_72_0, arg_72_0.backgroundBtn, function()
-		SetActive(arg_72_0.backgroundUI, true)
-		pg.UIMgr.GetInstance():BlurPanel(arg_72_0.backgroundUI)
+	SetActive(arg_71_0.backgroundBtn, true)
+	onButton(arg_71_0, arg_71_0.backgroundBtn, function()
+		SetActive(arg_71_0.backgroundUI, true)
+		pg.UIMgr.GetInstance():BlurPanel(arg_71_0.backgroundUI)
 
-		arg_72_0.currentBgId = nil
+		arg_71_0.currentBgId = nil
 
-		local var_73_0 = arg_72_1:GetSkins()
-		local var_73_1 = UIItemList.New(arg_72_0.backgroundUI:Find("panel/backgroundScroll/Viewport/Content"), arg_72_0.backgroundUI:Find("panel/backgroundScroll/Viewport/Content/background"))
+		local var_72_0 = arg_71_1:GetSkins()
+		local var_72_1 = UIItemList.New(arg_71_0.backgroundUI:Find("panel/backgroundScroll/Viewport/Content"), arg_71_0.backgroundUI:Find("panel/backgroundScroll/Viewport/Content/background"))
 
-		var_73_1:make(function(arg_74_0, arg_74_1, arg_74_2)
-			if arg_74_0 == UIItemList.EventUpdate then
-				local var_74_0 = var_73_0[arg_74_1 + 1]
-				local var_74_1 = var_74_0.id
-				local var_74_2 = var_74_0.painting
+		var_72_1:make(function(arg_73_0, arg_73_1, arg_73_2)
+			if arg_73_0 == UIItemList.EventUpdate then
+				local var_73_0 = var_72_0[arg_73_1 + 1]
+				local var_73_1 = var_73_0.id
+				local var_73_2 = var_73_0.painting
 
-				LoadImageSpriteAsync("herohrzicon/" .. var_74_2, arg_74_2:Find("skinMask/skin"), false)
-				setScrollText(arg_74_2:Find("skinMask/Panel/mask/Text"), var_74_0.name)
+				LoadImageSpriteAsync("herohrzicon/" .. var_73_2, "", arg_73_2:Find("skinMask/skin"), false)
+				setScrollText(arg_73_2:Find("skinMask/Panel/mask/Text"), var_73_0.name)
 
-				local var_74_3 = getProxy(ShipSkinProxy):hasSkin(var_74_0.id) or var_74_0.skin_type == ShipSkin.SKIN_TYPE_DEFAULT or var_74_0.skin_type == ShipSkin.SKIN_TYPE_PROPOSE or var_74_0.skin_type == ShipSkin.SKIN_TYPE_REMAKE
+				local var_73_3 = getProxy(ShipSkinProxy):hasSkin(var_73_0.id) or var_73_0.skin_type == ShipSkin.SKIN_TYPE_DEFAULT or var_73_0.skin_type == ShipSkin.SKIN_TYPE_PROPOSE or var_73_0.skin_type == ShipSkin.SKIN_TYPE_REMAKE
 
-				SetActive(arg_74_2:Find("lockFrame"), not var_74_3)
+				SetActive(arg_73_2:Find("lockFrame"), not var_73_3)
 
-				if arg_72_1.skinId ~= 0 then
-					SetActive(arg_74_2:Find("selectedFrame"), arg_72_1.skinId == var_74_1)
-					SetActive(arg_74_2:Find("selected"), arg_72_1.skinId == var_74_1)
+				if arg_71_1.skinId ~= 0 then
+					SetActive(arg_73_2:Find("selectedFrame"), arg_71_1.skinId == var_73_1)
+					SetActive(arg_73_2:Find("selected"), arg_71_1.skinId == var_73_1)
 
-					if arg_72_1.skinId == var_74_1 then
-						arg_72_0.currentBgId = var_74_1
+					if arg_71_1.skinId == var_73_1 then
+						arg_71_0.currentBgId = var_73_1
 					end
 				else
-					local var_74_4 = arg_72_1:GetPaintingId()
+					local var_73_4 = arg_71_1:GetPaintingId()
 
-					SetActive(arg_74_2:Find("selectedFrame"), var_74_4 == var_74_1)
-					SetActive(arg_74_2:Find("selected"), var_74_4 == var_74_1)
+					SetActive(arg_73_2:Find("selectedFrame"), var_73_4 == var_73_1)
+					SetActive(arg_73_2:Find("selected"), var_73_4 == var_73_1)
 
-					if var_74_4 == var_74_1 then
-						arg_72_0.currentBgId = var_74_1
+					if var_73_4 == var_73_1 then
+						arg_71_0.currentBgId = var_73_1
 					end
 				end
 
-				onButton(arg_72_0, arg_74_2, function()
-					if var_74_3 then
-						SetActive(arg_74_2:Find("selectedFrame"), true)
+				onButton(arg_71_0, arg_73_2, function()
+					if var_73_3 then
+						SetActive(arg_73_2:Find("selectedFrame"), true)
 
-						for iter_75_0 = 1, #var_73_0 do
-							if iter_75_0 ~= arg_74_1 + 1 then
-								local var_75_0 = arg_72_0.backgroundUI:Find("panel/backgroundScroll/Viewport/Content"):GetChild(iter_75_0 - 1)
+						for iter_74_0 = 1, #var_72_0 do
+							if iter_74_0 ~= arg_73_1 + 1 then
+								local var_74_0 = arg_71_0.backgroundUI:Find("panel/backgroundScroll/Viewport/Content"):GetChild(iter_74_0 - 1)
 
-								SetActive(var_75_0:Find("selectedFrame"), false)
+								SetActive(var_74_0:Find("selectedFrame"), false)
 							end
 						end
 
-						arg_72_0.currentBgId = var_74_1
+						arg_71_0.currentBgId = var_73_1
 					else
 						pg.TipsMgr.GetInstance():ShowTips(i18n("juuschat_background_tip2"))
 					end
 				end, SFX_PANEL)
 			end
 		end)
-		var_73_1:align(#var_73_0)
+		var_72_1:align(#var_72_0)
 	end, SFX_PANEL)
-	onButton(arg_72_0, arg_72_0.backgroundUI:Find("bg"), function()
-		arg_72_0:CloseBackgroundPanel()
+	onButton(arg_71_0, arg_71_0.backgroundUI:Find("bg"), function()
+		arg_71_0:CloseBackgroundPanel()
 	end, SFX_PANEL)
-	onButton(arg_72_0, arg_72_0.backgroundUI:Find("panel/bottom/close"), function()
-		arg_72_0:CloseBackgroundPanel()
+	onButton(arg_71_0, arg_71_0.backgroundUI:Find("panel/bottom/close"), function()
+		arg_71_0:CloseBackgroundPanel()
 	end, SFX_PANEL)
-	onButton(arg_72_0, arg_72_0.backgroundUI:Find("panel/bottom/ok"), function()
-		arg_72_0:emit(InstagramChatMediator.SET_CURRENT_BACKGROUND, arg_72_1.characterId, arg_72_0.currentBgId)
-		arg_72_0:CloseBackgroundPanel()
+	onButton(arg_71_0, arg_71_0.backgroundUI:Find("panel/bottom/ok"), function()
+		arg_71_0:emit(InstagramChatMediator.SET_CURRENT_BACKGROUND, arg_71_1.characterId, arg_71_0.currentBgId)
+		arg_71_0:CloseBackgroundPanel()
 	end, SFX_PANEL)
 end
 
-function var_0_0.CloseBackgroundPanel(arg_79_0)
-	pg.UIMgr.GetInstance():UnOverlayPanel(arg_79_0.backgroundUI, arg_79_0._tf:Find("subPages"))
-	SetActive(arg_79_0.backgroundUI, false)
+function var_0_0.CloseBackgroundPanel(arg_78_0)
+	pg.UIMgr.GetInstance():UnOverlayPanel(arg_78_0.backgroundUI, arg_78_0._tf:Find("subPages"))
+	SetActive(arg_78_0.backgroundUI, false)
 end
 
-function var_0_0.SetRedPacketPanel(arg_80_0, arg_80_1, arg_80_2, arg_80_3, arg_80_4, arg_80_5, arg_80_6)
-	onButton(arg_80_0, arg_80_1, function()
-		SetActive(arg_80_0.redPacketUI, true)
-		pg.UIMgr.GetInstance():BlurPanel(arg_80_0.redPacketUI)
-		setImageSprite(arg_80_0.redPacketUI:Find("panel/charaBg/chara"), LoadSprite("qicon/" .. arg_80_4), false)
+function var_0_0.SetRedPacketPanel(arg_79_0, arg_79_1, arg_79_2, arg_79_3, arg_79_4, arg_79_5, arg_79_6)
+	onButton(arg_79_0, arg_79_1, function()
+		SetActive(arg_79_0.redPacketUI, true)
+		pg.UIMgr.GetInstance():BlurPanel(arg_79_0.redPacketUI)
+		setImageSprite(arg_79_0.redPacketUI:Find("panel/charaBg/chara"), LoadSprite("qicon/" .. arg_79_4), false)
 
-		if not arg_80_3 then
-			SetActive(arg_80_0.redPacketUI:Find("panel/panelBg"), true)
-			SetActive(arg_80_0.redPacketUI:Find("panel/openImg"), false)
-			SetActive(arg_80_0.redPacketUI:Find("panel/get"), true)
-			SetActive(arg_80_0.redPacketUI:Find("panel/got"), false)
-			SetActive(arg_80_0.redPacketUI:Find("panel/detail"), false)
-			setText(arg_80_0.redPacketUI:Find("panel/get/titleBg/title"), arg_80_2.desc)
-			onButton(arg_80_0, arg_80_0.redPacketUI:Find("panel/get/getBtn"), function()
-				arg_80_0:emit(InstagramChatMediator.GET_REDPACKET, arg_80_5, arg_80_6, arg_80_2.id)
+		if not arg_79_3 then
+			SetActive(arg_79_0.redPacketUI:Find("panel/panelBg"), true)
+			SetActive(arg_79_0.redPacketUI:Find("panel/openImg"), false)
+			SetActive(arg_79_0.redPacketUI:Find("panel/get"), true)
+			SetActive(arg_79_0.redPacketUI:Find("panel/got"), false)
+			SetActive(arg_79_0.redPacketUI:Find("panel/detail"), false)
+			setText(arg_79_0.redPacketUI:Find("panel/get/titleBg/title"), arg_79_2.desc)
+			onButton(arg_79_0, arg_79_0.redPacketUI:Find("panel/get/getBtn"), function()
+				arg_79_0:emit(InstagramChatMediator.GET_REDPACKET, arg_79_5, arg_79_6, arg_79_2.id)
 			end, SFX_PANEL)
 		else
-			arg_80_0:UpdateRedPacketUI(arg_80_2.id)
+			arg_79_0:UpdateRedPacketUI(arg_79_2.id)
 		end
 	end, SFX_PANEL)
-	onButton(arg_80_0, arg_80_0.redPacketUI:Find("bg"), function()
-		arg_80_0:CloseRedPacketPanel()
+	onButton(arg_79_0, arg_79_0.redPacketUI:Find("bg"), function()
+		arg_79_0:CloseRedPacketPanel()
 
-		if arg_80_0.canFresh then
-			arg_80_0.canFresh = false
+		if arg_79_0.canFresh then
+			arg_79_0.canFresh = false
 
-			local var_83_0 = arg_80_0.currentChat.currentTopic:GetDisplayWordList()
+			local var_82_0 = arg_79_0.currentChat.currentTopic:GetDisplayWordList()
 
-			if var_83_0[#var_83_0].type == 0 then
-				arg_80_0:UpdateCharaList(false, false)
+			if var_82_0[#var_82_0].type == 0 then
+				arg_79_0:UpdateCharaList(false, false)
 			else
-				arg_80_0:UpdateCharaList(true, false)
+				arg_79_0:UpdateCharaList(true, false)
 			end
 		end
 	end, SFX_PANEL)
 end
 
-function var_0_0.UpdateRedPacketUI(arg_84_0, arg_84_1)
-	local var_84_0 = var_0_2[arg_84_1]
+function var_0_0.UpdateRedPacketUI(arg_83_0, arg_83_1)
+	local var_83_0 = var_0_2[arg_83_1]
 
-	SetActive(arg_84_0.redPacketUI:Find("panel/panelBg"), true)
-	SetActive(arg_84_0.redPacketUI:Find("panel/openImg"), false)
-	SetActive(arg_84_0.redPacketUI:Find("panel/get"), false)
-	SetActive(arg_84_0.redPacketUI:Find("panel/got"), true)
-	SetActive(arg_84_0.redPacketUI:Find("panel/detail"), false)
+	SetActive(arg_83_0.redPacketUI:Find("panel/panelBg"), true)
+	SetActive(arg_83_0.redPacketUI:Find("panel/openImg"), false)
+	SetActive(arg_83_0.redPacketUI:Find("panel/get"), false)
+	SetActive(arg_83_0.redPacketUI:Find("panel/got"), true)
+	SetActive(arg_83_0.redPacketUI:Find("panel/detail"), false)
 
-	local var_84_1 = Drop.Create(var_84_0.content)
+	local var_83_1 = Drop.Create(var_83_0.content)
 
-	var_84_1.count = 0
+	var_83_1.count = 0
 
-	updateDrop(arg_84_0.redPacketUI:Find("panel/got/item"), var_84_1)
-	onButton(arg_84_0, arg_84_0.redPacketUI:Find("panel/got/item"), function()
-		arg_84_0:emit(BaseUI.ON_DROP, var_84_1)
+	updateDrop(arg_83_0.redPacketUI:Find("panel/got/item"), var_83_1)
+	onButton(arg_83_0, arg_83_0.redPacketUI:Find("panel/got/item"), function()
+		arg_83_0:emit(BaseUI.ON_DROP, var_83_1)
 	end, SFX_PANEL)
 
-	arg_84_0.redPacketUI:Find("panel/got/item/icon_bg"):GetComponent(typeof(Image)).enabled = false
-	arg_84_0.redPacketUI:Find("panel/got/item/icon_bg/frame"):GetComponent(typeof(Image)).enabled = false
+	arg_83_0.redPacketUI:Find("panel/got/item/icon_bg"):GetComponent(typeof(Image)).enabled = false
+	arg_83_0.redPacketUI:Find("panel/got/item/icon_bg/frame"):GetComponent(typeof(Image)).enabled = false
 
-	setText(arg_84_0.redPacketUI:Find("panel/got/awardCount"), var_84_0.content[3])
+	setText(arg_83_0.redPacketUI:Find("panel/got/awardCount"), var_83_0.content[3])
 
-	if var_84_0.type == 1 then
-		SetActive(arg_84_0.redPacketUI:Find("panel/got/detailBtn"), false)
+	if var_83_0.type == 1 then
+		SetActive(arg_83_0.redPacketUI:Find("panel/got/detailBtn"), false)
 	else
-		SetActive(arg_84_0.redPacketUI:Find("panel/got/detailBtn"), true)
-		onButton(arg_84_0, arg_84_0.redPacketUI:Find("panel/got/detailBtn"), function()
-			SetActive(arg_84_0.redPacketUI:Find("panel/panelBg"), false)
-			SetActive(arg_84_0.redPacketUI:Find("panel/openImg"), true)
-			SetActive(arg_84_0.redPacketUI:Find("panel/got"), false)
-			SetActive(arg_84_0.redPacketUI:Find("panel/detail"), true)
+		SetActive(arg_83_0.redPacketUI:Find("panel/got/detailBtn"), true)
+		onButton(arg_83_0, arg_83_0.redPacketUI:Find("panel/got/detailBtn"), function()
+			SetActive(arg_83_0.redPacketUI:Find("panel/panelBg"), false)
+			SetActive(arg_83_0.redPacketUI:Find("panel/openImg"), true)
+			SetActive(arg_83_0.redPacketUI:Find("panel/got"), false)
+			SetActive(arg_83_0.redPacketUI:Find("panel/detail"), true)
 
-			local var_86_0 = 0
-			local var_86_1 = 0
-			local var_86_2 = UIItemList.New(arg_84_0.redPacketUI:Find("panel/detail/detailScroll/Viewport/Content"), arg_84_0.redPacketUI:Find("panel/detail/detailScroll/Viewport/Content/charaGetCard"))
+			local var_85_0 = 0
+			local var_85_1 = 0
+			local var_85_2 = UIItemList.New(arg_83_0.redPacketUI:Find("panel/detail/detailScroll/Viewport/Content"), arg_83_0.redPacketUI:Find("panel/detail/detailScroll/Viewport/Content/charaGetCard"))
 
-			var_86_2:make(function(arg_87_0, arg_87_1, arg_87_2)
-				if arg_87_0 == UIItemList.EventUpdate then
-					local var_87_0 = var_84_0.group_receive[arg_87_1 + 1]
-					local var_87_1 = var_87_0[1]
-					local var_87_2 = {
-						var_87_0[2],
-						var_87_0[3],
-						var_87_0[4]
+			var_85_2:make(function(arg_86_0, arg_86_1, arg_86_2)
+				if arg_86_0 == UIItemList.EventUpdate then
+					local var_86_0 = var_83_0.group_receive[arg_86_1 + 1]
+					local var_86_1 = var_86_0[1]
+					local var_86_2 = {
+						var_86_0[2],
+						var_86_0[3],
+						var_86_0[4]
 					}
 
-					if var_87_0[1] ~= 0 then
-						local var_87_3 = "unknown"
+					if var_86_0[1] ~= 0 then
+						local var_86_3 = "unknown"
 
-						if var_0_1[var_87_1] then
-							var_87_3 = var_0_1[var_87_1].sculpture
+						if var_0_1[var_86_1] then
+							var_86_3 = var_0_1[var_86_1].sculpture
 						end
 
-						setImageSprite(arg_87_2:Find("charaBg/chara"), LoadSprite("qicon/" .. var_87_3), false)
+						setImageSprite(arg_86_2:Find("charaBg/chara"), LoadSprite("qicon/" .. var_86_3), false)
 					else
-						setImageSprite(arg_87_2:Find("charaBg/chara"), GetSpriteFromAtlas("ui/InstagramUI_atlas", "txdi_3"), false)
+						setImageSprite(arg_86_2:Find("charaBg/chara"), LoadSprite("ui/InstagramUI_atlas", "txdi_3"), false)
 					end
 
-					local var_87_4 = Drop.Create(var_87_2)
+					local var_86_4 = Drop.Create(var_86_2)
 
-					var_87_4.count = 0
+					var_86_4.count = 0
 
-					updateDrop(arg_87_2:Find("item"), var_87_4)
-					onButton(arg_84_0, arg_87_2:Find("item"), function()
-						arg_84_0:emit(BaseUI.ON_DROP, var_87_4)
+					updateDrop(arg_86_2:Find("item"), var_86_4)
+					onButton(arg_83_0, arg_86_2:Find("item"), function()
+						arg_83_0:emit(BaseUI.ON_DROP, var_86_4)
 					end, SFX_PANEL)
 
-					arg_87_2:Find("item/icon_bg"):GetComponent(typeof(Image)).enabled = false
-					arg_87_2:Find("item/icon_bg/frame"):GetComponent(typeof(Image)).enabled = false
+					arg_86_2:Find("item/icon_bg"):GetComponent(typeof(Image)).enabled = false
+					arg_86_2:Find("item/icon_bg/frame"):GetComponent(typeof(Image)).enabled = false
 
-					setText(arg_87_2:Find("awardCount"), var_87_0[4])
+					setText(arg_86_2:Find("awardCount"), var_86_0[4])
 
-					if var_87_0[4] > var_86_1 then
-						var_86_0 = arg_87_1
-						var_86_1 = var_87_0[4]
+					if var_86_0[4] > var_85_1 then
+						var_85_0 = arg_86_1
+						var_85_1 = var_86_0[4]
 					end
 				end
 			end)
-			var_86_2:align(#var_84_0.group_receive)
+			var_85_2:align(#var_83_0.group_receive)
 
-			for iter_86_0 = 1, #var_84_0.group_receive do
-				SetActive(arg_84_0.redPacketUI:Find("panel/detail/detailScroll/Viewport/Content"):GetChild(iter_86_0 - 1):Find("charaBg/king"), var_86_0 == iter_86_0 - 1)
+			for iter_85_0 = 1, #var_83_0.group_receive do
+				SetActive(arg_83_0.redPacketUI:Find("panel/detail/detailScroll/Viewport/Content"):GetChild(iter_85_0 - 1):Find("charaBg/king"), var_85_0 == iter_85_0 - 1)
 			end
 		end, SFX_PANEL)
 	end
 end
 
-function var_0_0.CloseRedPacketPanel(arg_89_0)
-	pg.UIMgr.GetInstance():UnOverlayPanel(arg_89_0.redPacketUI, arg_89_0._tf:Find("subPages"))
-	SetActive(arg_89_0.redPacketUI, false)
+function var_0_0.CloseRedPacketPanel(arg_88_0)
+	pg.UIMgr.GetInstance():UnOverlayPanel(arg_88_0.redPacketUI, arg_88_0._tf:Find("subPages"))
+	SetActive(arg_88_0.redPacketUI, false)
 end
 
-function var_0_0.SetData(arg_90_0)
-	local var_90_0 = getProxy(InstagramChatProxy)
+function var_0_0.SetData(arg_89_0)
+	local var_89_0 = getProxy(InstagramChatProxy)
 
-	arg_90_0.allChatList = var_90_0:GetChatList()
-	arg_90_0.chatList = table.insertto({}, arg_90_0.allChatList)
+	arg_89_0.allChatList = var_89_0:GetChatList()
+	arg_89_0.chatList = table.insertto({}, arg_89_0.allChatList)
 
-	var_90_0:SortChatList()
+	var_89_0:SortChatList()
 end
 
-function var_0_0.willExit(arg_91_0)
-	local var_91_0 = arg_91_0.rightPanel:Find("chat/paintingMask/painting")
+function var_0_0.willExit(arg_90_0)
+	local var_90_0 = arg_90_0.rightPanel:Find("chat/paintingMask/painting")
 
-	if arg_91_0.paintingName then
-		retPaintingPrefab(var_91_0, arg_91_0.paintingName)
+	if arg_90_0.paintingName then
+		arg_90_0._loader:RemoveInst(var_90_0)
 
-		arg_91_0.paintingName = nil
+		arg_90_0.paintingName = nil
 	end
 
-	arg_91_0:RemoveAllTimer()
-	arg_91_0:EixtOfficialAccounts()
+	arg_90_0:RemoveAllTimer()
+	arg_90_0:EixtOfficialAccounts()
 end
 
-function var_0_0.StartTimer(arg_92_0, arg_92_1, arg_92_2)
-	local var_92_0 = Timer.New(arg_92_1, arg_92_2, 1)
+function var_0_0.StartTimer(arg_91_0, arg_91_1, arg_91_2)
+	local var_91_0 = Timer.New(arg_91_1, arg_91_2, 1)
 
-	var_92_0:Start()
-	table.insert(arg_92_0.timerList, var_92_0)
+	var_91_0:Start()
+	table.insert(arg_91_0.timerList, var_91_0)
 end
 
-function var_0_0.RemoveAllTimer(arg_93_0)
-	for iter_93_0, iter_93_1 in ipairs(arg_93_0.timerList) do
-		iter_93_1:Stop()
+function var_0_0.RemoveAllTimer(arg_92_0)
+	for iter_92_0, iter_92_1 in ipairs(arg_92_0.timerList) do
+		iter_92_1:Stop()
 	end
 
-	arg_93_0.timerList = {}
+	arg_92_0.timerList = {}
 end
 
-function var_0_0.StartTimer2(arg_94_0, arg_94_1, arg_94_2)
-	arg_94_0.timer = Timer.New(arg_94_1, arg_94_2, 1)
+function var_0_0.StartTimer2(arg_93_0, arg_93_1, arg_93_2)
+	arg_93_0.timer = Timer.New(arg_93_1, arg_93_2, 1)
 
-	arg_94_0.timer:Start()
+	arg_93_0.timer:Start()
 end
 
-function var_0_0.SpeedUpMessage(arg_95_0)
-	local var_95_0 = pg.gameset.juuschat_dialogue_trigger_time.key_value / 1000
-	local var_95_1 = pg.gameset.juuschat_entering_time.key_value / 1000
+function var_0_0.SpeedUpMessage(arg_94_0)
+	local var_94_0 = pg.gameset.juuschat_dialogue_trigger_time.key_value / 1000
+	local var_94_1 = pg.gameset.juuschat_entering_time.key_value / 1000
 
-	for iter_95_0, iter_95_1 in ipairs(arg_95_0.timerList) do
-		if iter_95_1.running then
-			if iter_95_1.duration == var_95_1 then
-				iter_95_1.time = 0.05
-			elseif iter_95_1.time - var_95_0 < 0.05 then
-				iter_95_1.time = 0.05
+	for iter_94_0, iter_94_1 in ipairs(arg_94_0.timerList) do
+		if iter_94_1.running then
+			if iter_94_1.duration == var_94_1 then
+				iter_94_1.time = 0.05
+			elseif iter_94_1.time - var_94_0 < 0.05 then
+				iter_94_1.time = 0.05
 
-				arg_95_0:StartTimer2(function()
-					arg_95_0:SpeedUpWaiting()
+				arg_94_0:StartTimer2(function()
+					arg_94_0:SpeedUpWaiting()
 				end, 0.05)
 			else
-				iter_95_1.time = iter_95_1.time - var_95_0
+				iter_94_1.time = iter_94_1.time - var_94_0
 			end
 		end
 	end
 end
 
-function var_0_0.SpeedUpWaiting(arg_97_0)
-	local var_97_0 = pg.gameset.juuschat_entering_time.key_value / 1000
+function var_0_0.SpeedUpWaiting(arg_96_0)
+	local var_96_0 = pg.gameset.juuschat_entering_time.key_value / 1000
 
-	for iter_97_0, iter_97_1 in ipairs(arg_97_0.timerList) do
-		if iter_97_1.running and iter_97_1.duration == var_97_0 then
-			iter_97_1.time = 0.05
+	for iter_96_0, iter_96_1 in ipairs(arg_96_0.timerList) do
+		if iter_96_1.running and iter_96_1.duration == var_96_0 then
+			iter_96_1.time = 0.05
 
 			break
 		end
 	end
 end
 
-function var_0_0.ChangeFresh(arg_98_0)
-	arg_98_0.canFresh = true
+function var_0_0.ChangeFresh(arg_97_0)
+	arg_97_0.canFresh = true
 end
 
-function var_0_0.ChangeCharaTextFunc(arg_99_0, arg_99_1, arg_99_2)
-	local function var_99_0(arg_100_0)
-		if arg_100_0:Find("chat/id"):GetComponent(typeof(Text)).text == tostring(arg_99_1) then
-			setText(arg_100_0:Find("chat/msg"), arg_99_2)
+function var_0_0.ChangeCharaTextFunc(arg_98_0, arg_98_1, arg_98_2)
+	local function var_98_0(arg_99_0)
+		if arg_99_0:Find("chat/id"):GetComponent(typeof(Text)).text == tostring(arg_98_1) then
+			setText(arg_99_0:Find("chat/msg"), arg_98_2)
 		end
 	end
 
-	for iter_99_0 = 0, arg_99_0.charaScrollContent.childCount - 1 do
-		local var_99_1 = arg_99_0.charaScrollContent:GetChild(iter_99_0)
+	for iter_98_0 = 0, arg_98_0.charaScrollContent.childCount - 1 do
+		local var_98_1 = arg_98_0.charaScrollContent:GetChild(iter_98_0)
 
-		var_99_0(var_99_1)
+		var_98_0(var_98_1)
 	end
 end
 
-function var_0_0.ResetCharaTextFunc(arg_101_0, arg_101_1)
-	local function var_101_0(arg_102_0)
-		if arg_102_0:Find("chat/id"):GetComponent(typeof(Text)).text == tostring(arg_101_1) then
-			setText(arg_102_0:Find("chat/msg"), arg_102_0:Find("chat/displayWord"):GetComponent(typeof(Text)).text)
+function var_0_0.ResetCharaTextFunc(arg_100_0, arg_100_1)
+	local function var_100_0(arg_101_0)
+		if arg_101_0:Find("chat/id"):GetComponent(typeof(Text)).text == tostring(arg_100_1) then
+			setText(arg_101_0:Find("chat/msg"), arg_101_0:Find("chat/displayWord"):GetComponent(typeof(Text)).text)
 		end
 	end
 
-	for iter_101_0 = 0, arg_101_0.charaScrollContent.childCount - 1 do
-		local var_101_1 = arg_101_0.charaScrollContent:GetChild(iter_101_0)
+	for iter_100_0 = 0, arg_100_0.charaScrollContent.childCount - 1 do
+		local var_100_1 = arg_100_0.charaScrollContent:GetChild(iter_100_0)
 
-		var_101_0(var_101_1)
+		var_100_0(var_100_1)
 	end
 end
 
-function var_0_0.SetEndAniEvent(arg_103_0, arg_103_1, arg_103_2)
-	local var_103_0 = arg_103_1:GetComponent(typeof(DftAniEvent))
+function var_0_0.SetEndAniEvent(arg_102_0, arg_102_1, arg_102_2)
+	local var_102_0 = arg_102_1:GetComponent(typeof(DftAniEvent))
 
-	if var_103_0 then
-		var_103_0:SetEndEvent(function()
-			arg_103_2()
-			var_103_0:SetEndEvent(nil)
+	if var_102_0 then
+		var_102_0:SetEndEvent(function()
+			arg_102_2()
+			var_102_0:SetEndEvent(nil)
 		end)
 	end
 end
 
-function var_0_0.onBackPressed(arg_105_0)
-	if isActive(arg_105_0.filterUI) then
-		arg_105_0:CloseFilterPanel()
+function var_0_0.onBackPressed(arg_104_0)
+	if isActive(arg_104_0.filterUI) then
+		arg_104_0:CloseFilterPanel()
 
 		return
 	end
 
-	if isActive(arg_105_0.topicUI) then
-		arg_105_0:CloseTopicPanel()
+	if isActive(arg_104_0.topicUI) then
+		arg_104_0:CloseTopicPanel()
 
 		return
 	end
 
-	if isActive(arg_105_0.backgroundUI) then
-		arg_105_0:CloseBackgroundPanel()
+	if isActive(arg_104_0.backgroundUI) then
+		arg_104_0:CloseBackgroundPanel()
 
 		return
 	end
 
-	if isActive(arg_105_0.redPacketUI) then
-		arg_105_0:CloseRedPacketPanel()
+	if isActive(arg_104_0.redPacketUI) then
+		arg_104_0:CloseRedPacketPanel()
 
 		return
 	end
 
-	if isActive(arg_105_0.rightOfficialAccountsPanel) and isActive(arg_105_0.rightOfficialAccountsInfoPanel) then
-		arg_105_0:ExitOfficialAccountsInfo()
+	if isActive(arg_104_0.rightOfficialAccountsPanel) and isActive(arg_104_0.rightOfficialAccountsInfoPanel) then
+		arg_104_0:ExitOfficialAccountsInfo()
 
 		return
 	end
 
-	arg_105_0:emit(InstagramChatMediator.CLOSE_ALL)
+	arg_104_0:emit(InstagramChatMediator.CLOSE_ALL)
 end
 
-function var_0_0.InitOfficialAccounts(arg_106_0)
-	arg_106_0.rightOfficialAccountsListPanel = arg_106_0.rightOfficialAccountsPanel:Find("officialAccountsPanel")
-	arg_106_0.rightOfficialAccountsInfoPanel = arg_106_0.rightOfficialAccountsPanel:Find("officialAccountsInfoPanel")
+function var_0_0.InitOfficialAccounts(arg_105_0)
+	arg_105_0.rightOfficialAccountsListPanel = arg_105_0.rightOfficialAccountsPanel:Find("officialAccountsPanel")
+	arg_105_0.rightOfficialAccountsInfoPanel = arg_105_0.rightOfficialAccountsPanel:Find("officialAccountsInfoPanel")
 
-	setText(arg_106_0.rightOfficialAccountsListPanel:Find("topBg/Text"), i18n("juusoa_title"))
-	setText(arg_106_0.rightOfficialAccountsInfoPanel:Find("topBg/Text"), i18n("juusoa_title"))
+	setText(arg_105_0.rightOfficialAccountsListPanel:Find("topBg/Text"), i18n("juusoa_title"))
+	setText(arg_105_0.rightOfficialAccountsInfoPanel:Find("topBg/Text"), i18n("juusoa_title"))
 
-	arg_106_0.officialAccountsScroll = arg_106_0.rightOfficialAccountsListPanel:Find("charaScroll"):GetComponent("LScrollRect")
-	arg_106_0.officialAccountsScroll.onInitItem = handler(arg_106_0, arg_106_0.OfficialAccountsInitItem)
-	arg_106_0.officialAccountsScroll.onUpdateItem = handler(arg_106_0, arg_106_0.OfficialAccountsUpdateItem)
-	arg_106_0.downloadmgr = BulletinBoardMgr.Inst
-	arg_106_0.sprites = {}
-	arg_106_0.toDownloadList = {}
-	arg_106_0.officialAccountsInfoScroll = arg_106_0.rightOfficialAccountsInfoPanel:Find("scroll"):GetComponent(typeof(ScrollRect))
-	arg_106_0.officialAccountsInfoItem = arg_106_0.rightOfficialAccountsInfoPanel:Find("scroll/content/infoItem")
-	arg_106_0.commentList = UIItemList.New(arg_106_0.rightOfficialAccountsInfoPanel:Find("scroll/content/commentPanel"), arg_106_0.rightOfficialAccountsInfoPanel:Find("scroll/content/commentPanel/tpl"))
-	arg_106_0.commentPanel = arg_106_0.rightOfficialAccountsInfoPanel:Find("last/bg2")
-	arg_106_0.optionalPanel = arg_106_0.rightOfficialAccountsInfoPanel:Find("last/bg2/option")
+	arg_105_0.officialAccountsScroll = arg_105_0.rightOfficialAccountsListPanel:Find("charaScroll"):GetComponent("LScrollRect")
+	arg_105_0.officialAccountsScroll.onInitItem = handler(arg_105_0, arg_105_0.OfficialAccountsInitItem)
+	arg_105_0.officialAccountsScroll.onUpdateItem = handler(arg_105_0, arg_105_0.OfficialAccountsUpdateItem)
+	arg_105_0.downloadmgr = BulletinBoardMgr.Inst
+	arg_105_0.sprites = {}
+	arg_105_0.toDownloadList = {}
+	arg_105_0.officialAccountsInfoScroll = arg_105_0.rightOfficialAccountsInfoPanel:Find("scroll"):GetComponent(typeof(ScrollRect))
+	arg_105_0.officialAccountsInfoItem = arg_105_0.rightOfficialAccountsInfoPanel:Find("scroll/content/infoItem")
+	arg_105_0.commentList = UIItemList.New(arg_105_0.rightOfficialAccountsInfoPanel:Find("scroll/content/commentPanel"), arg_105_0.rightOfficialAccountsInfoPanel:Find("scroll/content/commentPanel/tpl"))
+	arg_105_0.commentPanel = arg_105_0.rightOfficialAccountsInfoPanel:Find("last/bg2")
+	arg_105_0.optionalPanel = arg_105_0.rightOfficialAccountsInfoPanel:Find("last/bg2/option")
 
-	setActive(arg_106_0.rightOfficialAccountsPanel, false)
+	setActive(arg_105_0.rightOfficialAccountsPanel, false)
+	setActive(arg_105_0.rightOfficialAccountsInfoPanel, false)
+end
+
+function var_0_0.UpdateOfficialAccounts(arg_106_0, arg_106_1)
+	setActive(arg_106_0.rightChatPanel, false)
+	setActive(arg_106_0.rightOfficialAccountsPanel, true)
+	setActive(arg_106_0.rightOfficialAccountsListPanel, true)
 	setActive(arg_106_0.rightOfficialAccountsInfoPanel, false)
-end
 
-function var_0_0.UpdateOfficialAccounts(arg_107_0, arg_107_1)
-	setActive(arg_107_0.rightChatPanel, false)
-	setActive(arg_107_0.rightOfficialAccountsPanel, true)
-	setActive(arg_107_0.rightOfficialAccountsListPanel, true)
-	setActive(arg_107_0.rightOfficialAccountsInfoPanel, false)
+	arg_106_0.currentChat = arg_106_1
+	arg_106_0.instagramOfficialAccounts = {}
 
-	arg_107_0.currentChat = arg_107_1
-	arg_107_0.instagramOfficialAccounts = {}
-
-	for iter_107_0, iter_107_1 in pairs(getProxy(InstagramProxy):GetOfficialAccounts()) do
-		table.insert(arg_107_0.instagramOfficialAccounts, iter_107_1)
+	for iter_106_0, iter_106_1 in pairs(getProxy(InstagramProxy):GetOfficialAccounts()) do
+		table.insert(arg_106_0.instagramOfficialAccounts, iter_106_1)
 	end
 
-	table.sort(arg_107_0.instagramOfficialAccounts, function(arg_108_0, arg_108_1)
-		return arg_108_0.id > arg_108_1.id
+	table.sort(arg_106_0.instagramOfficialAccounts, function(arg_107_0, arg_107_1)
+		return arg_107_0.id > arg_107_1.id
 	end)
-	arg_107_0.officialAccountsScroll:SetTotalCount(#arg_107_0.instagramOfficialAccounts)
+	arg_106_0.officialAccountsScroll:SetTotalCount(#arg_106_0.instagramOfficialAccounts)
 end
 
-function var_0_0.OfficialAccountsInitItem(arg_109_0, arg_109_1)
-	arg_109_0.officialAccountsItemList[arg_109_1] = InstagramOfficialAccountsItem.New(tf(arg_109_1), arg_109_0)
+function var_0_0.OfficialAccountsInitItem(arg_108_0, arg_108_1)
+	arg_108_0.officialAccountsItemList[arg_108_1] = InstagramOfficialAccountsItem.New(tf(arg_108_1), arg_108_0)
 end
 
-function var_0_0.OfficialAccountsUpdateItem(arg_110_0, arg_110_1, arg_110_2)
-	local var_110_0 = arg_110_0.officialAccountsItemList[arg_110_2]
+function var_0_0.OfficialAccountsUpdateItem(arg_109_0, arg_109_1, arg_109_2)
+	local var_109_0 = arg_109_0.officialAccountsItemList[arg_109_2]
 
-	if var_110_0 == nil then
-		arg_110_0:OfficialAccountsInitItem(arg_110_2)
+	if var_109_0 == nil then
+		arg_109_0:OfficialAccountsInitItem(arg_109_2)
 
-		var_110_0 = arg_110_0.officialAccountsItemList[arg_110_2]
+		var_109_0 = arg_109_0.officialAccountsItemList[arg_109_2]
 	end
 
-	local var_110_1 = arg_110_0.instagramOfficialAccounts[arg_110_1 + 1]
-	local var_110_2 = tf(arg_110_2)
+	local var_109_1 = arg_109_0.instagramOfficialAccounts[arg_109_1 + 1]
+	local var_109_2 = tf(arg_109_2)
 
-	var_110_0:SetData(var_110_1.id)
-	arg_110_0:SetImageByUrl(var_110_1.oaListPic, var_110_2:Find("Image"):GetComponent(typeof(RawImage)))
-	onButton(arg_110_0, var_110_2, function()
-		arg_110_0.currentOfficalID = var_110_1.id
+	var_109_0:SetData(var_109_1.id)
+	arg_109_0:SetImageByUrl(var_109_1.oaListPic, var_109_2:Find("Image"):GetComponent(typeof(RawImage)))
+	onButton(arg_109_0, var_109_2, function()
+		arg_109_0.currentOfficalID = var_109_1.id
 
-		pg.GameTrackerMgr.GetInstance():Record(GameTrackerBuilder.BuildJuusOfficialAccountsClick(0, var_110_1.id, 2))
-		arg_110_0:ShowOfficialAccountsInfo(var_110_1)
-		arg_110_0:ReadOfficialAccountComment()
+		pg.GameTrackerMgr.GetInstance():Record(GameTrackerBuilder.BuildJuusOfficialAccountsClick(0, var_109_1.id, 2))
+		arg_109_0:ShowOfficialAccountsInfo(var_109_1)
+		arg_109_0:ReadOfficialAccountComment()
 
-		arg_110_0.officialAccountsInfoScroll.verticalNormalizedPosition = 1
+		arg_109_0.officialAccountsInfoScroll.verticalNormalizedPosition = 1
 	end, SFX_PANEL)
 end
 
-function var_0_0.ShowOfficialAccountsInfo(arg_112_0, arg_112_1)
-	setActive(arg_112_0.rightOfficialAccountsListPanel, false)
-	setActive(arg_112_0.rightOfficialAccountsInfoPanel, true)
-	arg_112_0:CloseCommentPanel()
-	onButton(arg_112_0, arg_112_0.rightOfficialAccountsInfoPanel:Find("topBg"), function()
-		arg_112_0:ExitOfficialAccountsInfo()
+function var_0_0.ShowOfficialAccountsInfo(arg_111_0, arg_111_1)
+	setActive(arg_111_0.rightOfficialAccountsListPanel, false)
+	setActive(arg_111_0.rightOfficialAccountsInfoPanel, true)
+	arg_111_0:CloseCommentPanel()
+	onButton(arg_111_0, arg_111_0.rightOfficialAccountsInfoPanel:Find("topBg"), function()
+		arg_111_0:ExitOfficialAccountsInfo()
 	end, SFX_PANEL)
-	setScrollText(arg_112_0.officialAccountsInfoItem:Find("title/Text"), HXSet.hxLan(arg_112_1:getConfig("title")))
-	setText(arg_112_0.officialAccountsInfoItem:Find("content"), arg_112_1:GetContent())
-	arg_112_0:SetImageByUrl(arg_112_1:GetImage(), arg_112_0.officialAccountsInfoItem:Find("Image/Image"):GetComponent(typeof(RawImage)))
-	setText(arg_112_0.officialAccountsInfoItem:Find("bottom/time"), arg_112_1:GetPushTime())
-	arg_112_0:UpdateLinkBtn(arg_112_1.id)
-	onButton(arg_112_0, arg_112_0.officialAccountsInfoItem:Find("bottom/time/share"), function()
-		arg_112_0:emit(InstagramChatMediator.ON_OFFICIAL_ACCOUNTS_OPERATE, ActivityConst.INSTAGRAM_OP_SHARE, arg_112_1.id)
+	setScrollText(arg_111_0.officialAccountsInfoItem:Find("title/Text"), HXSet.hxLan(arg_111_1:getConfig("title")))
+	setText(arg_111_0.officialAccountsInfoItem:Find("content"), arg_111_1:GetContent())
+	arg_111_0:SetImageByUrl(arg_111_1:GetImage(), arg_111_0.officialAccountsInfoItem:Find("Image/Image"):GetComponent(typeof(RawImage)))
+	setText(arg_111_0.officialAccountsInfoItem:Find("bottom/time"), arg_111_1:GetPushTime())
+	arg_111_0:UpdateLinkBtn(arg_111_1.id)
+	onButton(arg_111_0, arg_111_0.officialAccountsInfoItem:Find("bottom/time/share"), function()
+		arg_111_0:emit(InstagramChatMediator.ON_OFFICIAL_ACCOUNTS_OPERATE, ActivityConst.INSTAGRAM_OP_SHARE, arg_111_1.id)
 	end, SFX_PANEL)
-	arg_112_0:UpdateCommentList(arg_112_1.id)
+	arg_111_0:UpdateCommentList(arg_111_1.id)
 	Canvas.ForceUpdateCanvases()
-	onToggle(arg_112_0, arg_112_0.commentPanel, function(arg_115_0)
-		if arg_115_0 then
-			arg_112_0:OpenCommentPanel(arg_112_1.id)
+	onToggle(arg_111_0, arg_111_0.commentPanel, function(arg_114_0)
+		if arg_114_0 then
+			arg_111_0:OpenCommentPanel(arg_111_1.id)
 		else
-			arg_112_0:CloseCommentPanel()
+			arg_111_0:CloseCommentPanel()
 		end
 	end, SFX_PANEL)
 
-	local var_112_0 = arg_112_1:getConfig("official_type") == InstagramConst.OFFICIAL_TYPE.STORY
-	local var_112_1 = EasterEggTools.GetActivity()
+	local var_111_0 = arg_111_1:getConfig("official_type") == InstagramConst.OFFICIAL_TYPE.STORY
+	local var_111_1 = EasterEggTools.GetActivity()
 
-	if var_112_1 then
-		var_112_0 = var_112_0 and not EasterEggTools.IsEnabled(var_112_1, EasterEggConst.SCENE.InstagramMainUI)
+	if var_111_1 then
+		var_111_0 = var_111_0 and not EasterEggTools.IsEnabled(var_111_1, EasterEggConst.SCENE.InstagramMainUI)
 	end
 
-	setActive(arg_112_0.officialAccountsInfoItem:Find("easterEgg"), var_112_0)
+	setActive(arg_111_0.officialAccountsInfoItem:Find("easterEgg"), var_111_0)
 end
 
-function var_0_0.ExitOfficialAccountsInfo(arg_116_0)
-	setActive(arg_116_0.rightOfficialAccountsListPanel, true)
-	setActive(arg_116_0.rightOfficialAccountsInfoPanel, false)
+function var_0_0.ExitOfficialAccountsInfo(arg_115_0)
+	setActive(arg_115_0.rightOfficialAccountsListPanel, true)
+	setActive(arg_115_0.rightOfficialAccountsInfoPanel, false)
 
-	arg_116_0.currentOfficalID = nil
+	arg_115_0.currentOfficalID = nil
 end
 
-function var_0_0.UpdateLinkBtn(arg_117_0, arg_117_1)
-	local var_117_0 = getProxy(InstagramProxy):GetOfficialAccounts()[arg_117_1]
-	local var_117_1 = var_117_0:IsLiking()
-	local var_117_2 = arg_117_0.officialAccountsInfoItem:Find("bottom/notCare")
+function var_0_0.UpdateLinkBtn(arg_116_0, arg_116_1)
+	local var_116_0 = getProxy(InstagramProxy):GetOfficialAccounts()[arg_116_1]
+	local var_116_1 = var_116_0:IsLiking()
+	local var_116_2 = arg_116_0.officialAccountsInfoItem:Find("bottom/notCare")
 
-	if not var_117_1 then
-		onButton(arg_117_0, var_117_2, function()
-			arg_117_0:emit(InstagramChatMediator.ON_OFFICIAL_ACCOUNTS_OPERATE, ActivityConst.INSTAGRAM_OP_LIKE, var_117_0.id)
+	if not var_116_1 then
+		onButton(arg_116_0, var_116_2, function()
+			arg_116_0:emit(InstagramChatMediator.ON_OFFICIAL_ACCOUNTS_OPERATE, ActivityConst.INSTAGRAM_OP_LIKE, var_116_0.id)
 		end, SFX_PANEL)
 	else
-		removeOnButton(var_117_2)
+		removeOnButton(var_116_2)
 	end
 
-	setActive(var_117_2, not var_117_1)
-	setActive(arg_117_0.officialAccountsInfoItem:Find("bottom/care"), var_117_1)
-	setText(arg_117_0.officialAccountsInfoItem:Find("bottom/careText"), i18n("ins_word_like", var_117_0:GetLikeCnt()))
+	setActive(var_116_2, not var_116_1)
+	setActive(arg_116_0.officialAccountsInfoItem:Find("bottom/care"), var_116_1)
+	setText(arg_116_0.officialAccountsInfoItem:Find("bottom/careText"), i18n("ins_word_like", var_116_0:GetLikeCnt()))
 end
 
-function var_0_0.UpdateCommentList(arg_119_0, arg_119_1)
-	if arg_119_0.currentOfficalID ~= arg_119_1 then
+function var_0_0.UpdateCommentList(arg_118_0, arg_118_1)
+	if arg_118_0.currentOfficalID ~= arg_118_1 then
 		return
 	end
 
-	local var_119_0 = getProxy(InstagramProxy):GetOfficialAccounts()[arg_119_1]
+	local var_118_0 = getProxy(InstagramProxy):GetOfficialAccounts()[arg_118_1]
 
-	if not var_119_0 then
+	if not var_118_0 then
 		return
 	end
 
-	local var_119_1, var_119_2 = var_119_0:GetCanDisplayComments()
+	local var_118_1, var_118_2 = var_118_0:GetCanDisplayComments()
 
-	table.sort(var_119_1, function(arg_120_0, arg_120_1)
-		return arg_120_0.time < arg_120_1.time
+	table.sort(var_118_1, function(arg_119_0, arg_119_1)
+		return arg_119_0.time < arg_119_1.time
 	end)
-	arg_119_0.commentList:make(function(arg_121_0, arg_121_1, arg_121_2)
-		if arg_121_0 == UIItemList.EventUpdate then
-			local var_121_0 = var_119_1[arg_121_1 + 1]
-			local var_121_1 = var_121_0:HasReply()
+	arg_118_0.commentList:make(function(arg_120_0, arg_120_1, arg_120_2)
+		if arg_120_0 == UIItemList.EventUpdate then
+			local var_120_0 = var_118_1[arg_120_1 + 1]
+			local var_120_1 = var_120_0:HasReply()
 
-			setText(arg_121_2:Find("main/reply"), var_121_0:GetReplyBtnTxt())
+			setText(arg_120_2:Find("main/reply"), var_120_0:GetReplyBtnTxt())
 
-			local var_121_2 = var_121_0:GetContent()
-			local var_121_3 = SwitchSpecialChar(var_121_2)
+			local var_120_2 = var_120_0:GetContent()
+			local var_120_3 = SwitchSpecialChar(var_120_2)
 
-			setText(arg_121_2:Find("main/content"), HXSet.hxLan(var_121_3))
-			setText(arg_121_2:Find("main/bubble/Text"), var_121_0:GetReplyCnt())
-			setText(arg_121_2:Find("main/time"), var_121_0:GetTime())
+			setText(arg_120_2:Find("main/content"), HXSet.hxLan(var_120_3))
+			setText(arg_120_2:Find("main/bubble/Text"), var_120_0:GetReplyCnt())
+			setText(arg_120_2:Find("main/time"), var_120_0:GetTime())
 
-			if var_121_0:GetType() == Instagram.TYPE_PLAYER_COMMENT then
-				local var_121_4, var_121_5 = var_121_0:GetIcon()
+			if var_120_0:GetType() == Instagram.TYPE_PLAYER_COMMENT then
+				local var_120_4, var_120_5 = var_120_0:GetIcon()
 
-				setImageSprite(arg_121_2:Find("main/head/icon"), GetSpriteFromAtlas(var_121_4, var_121_5))
+				setImageSprite(arg_120_2:Find("main/head/icon"), LoadSprite(var_120_4, var_120_5))
 			else
-				setImageSprite(arg_121_2:Find("main/head/icon"), LoadSprite("qicon/" .. var_121_0:GetIcon()), false)
+				setImageSprite(arg_120_2:Find("main/head/icon"), LoadSprite("qicon/" .. var_120_0:GetIcon()), false)
 			end
 
-			if var_121_1 then
-				onToggle(arg_119_0, arg_121_2:Find("main/bubble"), function(arg_122_0)
-					setActive(arg_121_2:Find("replys"), arg_122_0)
+			if var_120_1 then
+				onToggle(arg_118_0, arg_120_2:Find("main/bubble"), function(arg_121_0)
+					setActive(arg_120_2:Find("replys"), arg_121_0)
 				end, SFX_PANEL)
-				arg_119_0:UpdateReplys(arg_121_2, var_121_0)
-				triggerToggle(arg_121_2:Find("main/bubble"), true)
+				arg_118_0:UpdateReplys(arg_120_2, var_120_0)
+				triggerToggle(arg_120_2:Find("main/bubble"), true)
 			else
-				setActive(arg_121_2:Find("replys"), false)
-				triggerToggle(arg_121_2:Find("main/bubble"), false)
+				setActive(arg_120_2:Find("replys"), false)
+				triggerToggle(arg_120_2:Find("main/bubble"), false)
 			end
 
-			arg_121_2:Find("main/bubble"):GetComponent(typeof(Toggle)).enabled = var_121_1
+			arg_120_2:Find("main/bubble"):GetComponent(typeof(Toggle)).enabled = var_120_1
 		end
 	end)
 	Canvas.ForceUpdateCanvases()
-	arg_119_0.commentList:align(#var_119_1)
+	arg_118_0.commentList:align(#var_118_1)
 end
 
-function var_0_0.UpdateReplys(arg_123_0, arg_123_1, arg_123_2)
-	local var_123_0, var_123_1 = arg_123_2:GetCanDisplayReply()
-	local var_123_2 = UIItemList.New(arg_123_1:Find("replys"), arg_123_1:Find("replys/sub"))
+function var_0_0.UpdateReplys(arg_122_0, arg_122_1, arg_122_2)
+	local var_122_0, var_122_1 = arg_122_2:GetCanDisplayReply()
+	local var_122_2 = UIItemList.New(arg_122_1:Find("replys"), arg_122_1:Find("replys/sub"))
 
-	table.sort(var_123_0, function(arg_124_0, arg_124_1)
-		if arg_124_0.level == arg_124_1.level then
-			if arg_124_0.time == arg_124_1.time then
-				return arg_124_0.id < arg_124_1.id
+	table.sort(var_122_0, function(arg_123_0, arg_123_1)
+		if arg_123_0.level == arg_123_1.level then
+			if arg_123_0.time == arg_123_1.time then
+				return arg_123_0.id < arg_123_1.id
 			else
-				return arg_124_0.time < arg_124_1.time
+				return arg_123_0.time < arg_123_1.time
 			end
 		else
-			return arg_124_0.level < arg_124_1.level
+			return arg_123_0.level < arg_123_1.level
 		end
 	end)
-	var_123_2:make(function(arg_125_0, arg_125_1, arg_125_2)
-		if arg_125_0 == UIItemList.EventUpdate then
-			local var_125_0 = var_123_0[arg_125_1 + 1]
+	var_122_2:make(function(arg_124_0, arg_124_1, arg_124_2)
+		if arg_124_0 == UIItemList.EventUpdate then
+			local var_124_0 = var_122_0[arg_124_1 + 1]
 
-			setImageSprite(arg_125_2:Find("head/icon"), LoadSprite("qicon/" .. var_125_0:GetIcon()), false)
+			setImageSprite(arg_124_2:Find("head/icon"), LoadSprite("qicon/" .. var_124_0:GetIcon()), false)
 
-			local var_125_1 = var_125_0:GetContent()
-			local var_125_2 = SwitchSpecialChar(var_125_1)
+			local var_124_1 = var_124_0:GetContent()
+			local var_124_2 = SwitchSpecialChar(var_124_1)
 
-			setText(arg_125_2:Find("content"), HXSet.hxLan(var_125_2))
+			setText(arg_124_2:Find("content"), HXSet.hxLan(var_124_2))
 		end
 	end)
-	var_123_2:align(#var_123_0)
+	var_122_2:align(#var_122_0)
 end
 
-function var_0_0.OpenCommentPanel(arg_126_0, arg_126_1)
-	local var_126_0 = getProxy(InstagramProxy):GetOfficialAccounts()[arg_126_1]
+function var_0_0.OpenCommentPanel(arg_125_0, arg_125_1)
+	local var_125_0 = getProxy(InstagramProxy):GetOfficialAccounts()[arg_125_1]
 
-	if not var_126_0:CanOpenComment() then
+	if not var_125_0:CanOpenComment() then
 		return
 	end
 
-	setActive(arg_126_0.optionalPanel, true)
+	setActive(arg_125_0.optionalPanel, true)
 
-	local var_126_1 = var_126_0:GetOptionComment()
+	local var_125_1 = var_125_0:GetOptionComment()
 
-	arg_126_0.commentPanel.sizeDelta = Vector2(0, #var_126_1 * 120 + 40)
+	arg_125_0.commentPanel.sizeDelta = Vector2(0, #var_125_1 * 120 + 40)
 
-	local var_126_2 = UIItemList.New(arg_126_0.optionalPanel, arg_126_0.optionalPanel:Find("option1"))
+	local var_125_2 = UIItemList.New(arg_125_0.optionalPanel, arg_125_0.optionalPanel:Find("option1"))
 
-	var_126_2:make(function(arg_127_0, arg_127_1, arg_127_2)
-		if arg_127_0 == UIItemList.EventUpdate then
-			local var_127_0 = arg_127_1 + 1
-			local var_127_1 = var_126_1[var_127_0].text
-			local var_127_2 = var_126_1[var_127_0].id
-			local var_127_3 = var_126_1[var_127_0].index
+	var_125_2:make(function(arg_126_0, arg_126_1, arg_126_2)
+		if arg_126_0 == UIItemList.EventUpdate then
+			local var_126_0 = arg_126_1 + 1
+			local var_126_1 = var_125_1[var_126_0].text
+			local var_126_2 = var_125_1[var_126_0].id
+			local var_126_3 = var_125_1[var_126_0].index
 
-			setText(arg_127_2:Find("Text"), HXSet.hxLan(var_127_1))
-			onButton(arg_126_0, arg_127_2, function()
-				pg.GameTrackerMgr.GetInstance():Record(GameTrackerBuilder.BuildJuusOfficialAccountsClick(1, arg_126_1, 2))
-				arg_126_0:emit(InstagramChatMediator.ON_OFFICIAL_ACCOUNTS_OPERATE, ActivityConst.INSTAGRAM_OP_COMMENT, arg_126_1, var_127_2, var_127_3)
-				arg_126_0:CloseCommentPanel()
+			setText(arg_126_2:Find("Text"), HXSet.hxLan(var_126_1))
+			onButton(arg_125_0, arg_126_2, function()
+				pg.GameTrackerMgr.GetInstance():Record(GameTrackerBuilder.BuildJuusOfficialAccountsClick(1, arg_125_1, 2))
+				arg_125_0:emit(InstagramChatMediator.ON_OFFICIAL_ACCOUNTS_OPERATE, ActivityConst.INSTAGRAM_OP_COMMENT, arg_125_1, var_126_2, var_126_3)
+				arg_125_0:CloseCommentPanel()
 			end, SFX_PANEL)
 		end
 	end)
-	var_126_2:align(#var_126_1)
+	var_125_2:align(#var_125_1)
 end
 
-function var_0_0.CloseCommentPanel(arg_129_0)
-	arg_129_0.commentPanel.sizeDelta = Vector2(0, 0)
+function var_0_0.CloseCommentPanel(arg_128_0)
+	arg_128_0.commentPanel.sizeDelta = Vector2(0, 0)
 
-	setActive(arg_129_0.optionalPanel, false)
+	setActive(arg_128_0.optionalPanel, false)
 end
 
-function var_0_0.ReadOfficialAccountComment(arg_130_0)
-	if arg_130_0.currentChat and arg_130_0.currentChat.chatType == InstagramConst.INSTAGRAM_CHAT_TYPE.OFFICIAL_ACCOUNT and arg_130_0.currentOfficalID then
-		local var_130_0 = getProxy(InstagramProxy):GetOfficialAccounts()[arg_130_0.currentOfficalID]
+function var_0_0.ReadOfficialAccountComment(arg_129_0)
+	if arg_129_0.currentChat and arg_129_0.currentChat.chatType == InstagramConst.INSTAGRAM_CHAT_TYPE.OFFICIAL_ACCOUNT and arg_129_0.currentOfficalID then
+		local var_129_0 = getProxy(InstagramProxy):GetOfficialAccounts()[arg_129_0.currentOfficalID]
 
-		if var_130_0 and not var_130_0:IsReaded() then
-			arg_130_0:emit(InstagramChatMediator.ON_OFFICIAL_ACCOUNTS_OPERATE, ActivityConst.INSTAGRAM_OP_MARK_READ, arg_130_0.currentOfficalID)
+		if var_129_0 and not var_129_0:IsReaded() then
+			arg_129_0:emit(InstagramChatMediator.ON_OFFICIAL_ACCOUNTS_OPERATE, ActivityConst.INSTAGRAM_OP_MARK_READ, arg_129_0.currentOfficalID)
 		end
 	end
 end
 
-function var_0_0.RefreshOfficialAccountTips(arg_131_0)
-	for iter_131_0, iter_131_1 in pairs(arg_131_0.officialAccountsItemList) do
-		iter_131_1:RefreshTip()
+function var_0_0.RefreshOfficialAccountTips(arg_130_0)
+	for iter_130_0, iter_130_1 in pairs(arg_130_0.officialAccountsItemList) do
+		iter_130_1:RefreshTip()
 	end
 
-	arg_131_0.charaScrollrect:SetTotalCount(#arg_131_0.chatList)
+	arg_130_0.charaScrollrect:SetTotalCount(#arg_130_0.chatList)
 end
 
-function var_0_0.SetImageByUrl(arg_132_0, arg_132_1, arg_132_2, arg_132_3)
-	if not arg_132_1 or arg_132_1 == "" then
-		setActive(arg_132_2.gameObject, false)
+function var_0_0.SetImageByUrl(arg_131_0, arg_131_1, arg_131_2, arg_131_3)
+	if not arg_131_1 or arg_131_1 == "" then
+		setActive(arg_131_2.gameObject, false)
 
-		if arg_132_3 then
-			arg_132_3()
+		if arg_131_3 then
+			arg_131_3()
 		end
 	else
-		setActive(arg_132_2.gameObject, true)
+		setActive(arg_131_2.gameObject, true)
 
-		local var_132_0 = arg_132_0.sprites[arg_132_1]
+		local var_131_0 = arg_131_0.sprites[arg_131_1]
 
-		if var_132_0 then
-			arg_132_2.texture = var_132_0
+		if var_131_0 then
+			arg_131_2.texture = var_131_0
 
-			if arg_132_3 then
-				arg_132_3()
+			if arg_131_3 then
+				arg_131_3()
 			end
 		else
-			arg_132_2.enabled = false
+			arg_131_2.enabled = false
 
-			arg_132_0.downloadmgr:GetTexture("ins", "1", arg_132_1, UnityEngine.Events.UnityAction_UnityEngine_Texture(function(arg_133_0)
-				if arg_132_0.exited then
+			arg_131_0.downloadmgr:GetTexture("ins", "1", arg_131_1, UnityEngine.Events.UnityAction_UnityEngine_Texture(function(arg_132_0)
+				if arg_131_0.exited then
 					return
 				end
 
-				if not arg_132_0.sprites then
+				if not arg_131_0.sprites then
 					return
 				end
 
-				arg_132_0.sprites[arg_132_1] = arg_133_0
-				arg_132_2.texture = arg_133_0
-				arg_132_2.enabled = true
+				arg_131_0.sprites[arg_131_1] = arg_132_0
+				arg_131_2.texture = arg_132_0
+				arg_131_2.enabled = true
 
-				if arg_132_3 then
-					arg_132_3()
+				if arg_131_3 then
+					arg_131_3()
 				end
 			end))
-			table.insert(arg_132_0.toDownloadList, arg_132_1)
+			table.insert(arg_131_0.toDownloadList, arg_131_1)
 		end
 	end
 end
 
-function var_0_0.AddOfficialAccountsTimer(arg_134_0)
-	arg_134_0:StopOfficialAccountsTimer()
+function var_0_0.AddOfficialAccountsTimer(arg_133_0)
+	arg_133_0:StopOfficialAccountsTimer()
 
-	local var_134_0 = getProxy(InstagramProxy):GetOfficialAccounts()
-	local var_134_1 = pg.TimeMgr.GetInstance():GetServerTime()
+	local var_133_0 = getProxy(InstagramProxy):GetOfficialAccounts()
+	local var_133_1 = pg.TimeMgr.GetInstance():GetServerTime()
 
-	for iter_134_0, iter_134_1 in pairs(var_134_0) do
-		local var_134_2 = iter_134_1:GetFastestRefreshTime()
+	for iter_133_0, iter_133_1 in pairs(var_133_0) do
+		local var_133_2 = iter_133_1:GetFastestRefreshTime()
 
-		if var_134_2 then
-			local var_134_3 = var_134_2 - var_134_1
+		if var_133_2 then
+			local var_133_3 = var_133_2 - var_133_1
 
-			if var_134_3 <= 0 then
-				arg_134_0:emit(InstagramChatMediator.ON_OFFICIAL_ACCOUNTS_OPERATE, ActivityConst.INSTAGRAM_OP_UPDATE, iter_134_1.id)
+			if var_133_3 <= 0 then
+				arg_133_0:emit(InstagramChatMediator.ON_OFFICIAL_ACCOUNTS_OPERATE, ActivityConst.INSTAGRAM_OP_UPDATE, iter_133_1.id)
 			else
-				arg_134_0.officialAccountsTimerList[iter_134_1.id] = Timer.New(function()
-					arg_134_0:emit(InstagramChatMediator.ON_OFFICIAL_ACCOUNTS_OPERATE, ActivityConst.INSTAGRAM_OP_UPDATE, iter_134_1.id)
-				end, var_134_3, 1)
+				arg_133_0.officialAccountsTimerList[iter_133_1.id] = Timer.New(function()
+					arg_133_0:emit(InstagramChatMediator.ON_OFFICIAL_ACCOUNTS_OPERATE, ActivityConst.INSTAGRAM_OP_UPDATE, iter_133_1.id)
+				end, var_133_3, 1)
 
-				arg_134_0.officialAccountsTimerList[iter_134_1.id]:Start()
+				arg_133_0.officialAccountsTimerList[iter_133_1.id]:Start()
 			end
 		end
 	end
 end
 
-function var_0_0.StopOfficialAccountsTimer(arg_136_0)
-	for iter_136_0, iter_136_1 in pairs(arg_136_0.officialAccountsTimerList) do
-		arg_136_0.officialAccountsTimerList[iter_136_0]:Stop()
+function var_0_0.StopOfficialAccountsTimer(arg_135_0)
+	for iter_135_0, iter_135_1 in pairs(arg_135_0.officialAccountsTimerList) do
+		arg_135_0.officialAccountsTimerList[iter_135_0]:Stop()
 	end
 
-	arg_136_0.officialAccountsTimerList = {}
+	arg_135_0.officialAccountsTimerList = {}
 end
 
-function var_0_0.EixtOfficialAccounts(arg_137_0)
-	arg_137_0:StopOfficialAccountsTimer()
+function var_0_0.EixtOfficialAccounts(arg_136_0)
+	arg_136_0:StopOfficialAccountsTimer()
 
-	arg_137_0.officialAccountsItemList = nil
-	arg_137_0.exited = true
-	arg_137_0.sprites = nil
+	arg_136_0.officialAccountsItemList = nil
+	arg_136_0.exited = true
+	arg_136_0.sprites = nil
 
-	for iter_137_0, iter_137_1 in ipairs(arg_137_0.toDownloadList or {}) do
-		arg_137_0.downloadmgr:StopLoader(iter_137_1)
+	for iter_136_0, iter_136_1 in ipairs(arg_136_0.toDownloadList or {}) do
+		arg_136_0.downloadmgr:StopLoader(iter_136_1)
 	end
 
-	arg_137_0.toDownloadList = {}
+	arg_136_0.toDownloadList = {}
 end
 
 return var_0_0

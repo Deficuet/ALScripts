@@ -37,7 +37,7 @@ function var_0_0.ClearBindEvents(arg_8_0)
 end
 
 function var_0_0.LoadItem(arg_9_0, arg_9_1, arg_9_2)
-	GetSpriteFromAtlasAsync("ui/FeastInvitation_atlas", "res_icon", function(arg_10_0)
+	LoadSpriteAsync("ui/FeastInvitation_atlas", "res_icon", function(arg_10_0)
 		local var_10_0 = arg_9_0.giftTr:GetComponent(typeof(Image))
 
 		var_10_0.sprite = arg_10_0

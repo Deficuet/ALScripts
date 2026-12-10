@@ -156,7 +156,7 @@ function var_0_0.InitDevingItem(arg_20_0)
 	local var_20_0 = arg_20_0.activityGroup
 	local var_20_1 = var_20_0.id
 
-	arg_20_0.inDevelopmentIcon.sprite = GetSpriteFromAtlas("GuildTechnology", var_20_1)
+	arg_20_0.inDevelopmentIcon.sprite = LoadSprite("GuildTechnology", var_20_1)
 	arg_20_0.inDevelopmentName.text = var_20_0:getConfig("name")
 
 	local var_20_2 = var_20_0:bindConfigTable()

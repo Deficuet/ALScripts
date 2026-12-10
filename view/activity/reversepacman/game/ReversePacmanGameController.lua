@@ -87,7 +87,7 @@ function var_0_0.AddDialogue(arg_14_0, arg_14_1)
 	local var_14_2 = arg_14_1.shipId and pg.activity_chasing_character[arg_14_1.shipId]
 
 	if var_14_2 then
-		LoadImageSpriteAsync(var_14_2.sd_avatar, var_14_0:Find("icon"))
+		LoadImageSpriteAsync(var_14_2.sd_avatar, "", var_14_0:Find("icon"))
 	end
 
 	setText(var_14_0:Find("dialogue/Text"), var_14_1)

@@ -3892,11 +3892,11 @@ function var_0_0.LoadSkeletonData(arg_8_0, arg_8_1)
 end
 
 function var_0_0.getBeachMap(arg_10_0)
-	return GetSpriteFromAtlas(BeachGuardAsset.map_asset_path, arg_10_0)
+	return LoadSprite(BeachGuardAsset.map_asset_path, arg_10_0)
 end
 
 function var_0_0.getFloorImage(arg_11_0)
-	return GetSpriteFromAtlas(CastleGameVo.ui_atlas, arg_11_0)
+	return LoadSprite(CastleGameVo.ui_atlas, arg_11_0)
 end
 
 function var_0_0.Sign(arg_12_0, arg_12_1, arg_12_2)

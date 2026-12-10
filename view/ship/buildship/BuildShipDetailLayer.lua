@@ -139,17 +139,10 @@ function var_0_0.didEnter(arg_9_0)
 		}, 9, "build_ship_quickly_buy_tool")
 	end)
 
-	local var_9_1 = pg.settings_other_template[22]
-	local var_9_2 = getProxy(PlayerProxy):getRawData():GetCommonFlag(_G[var_9_1.name])
-
-	if var_9_1.default == 1 then
-		var_9_2 = not var_9_2
-	end
-
-	arg_9_0.autoLockShipToggle.isOn = var_9_2 or false
+	arg_9_0.autoLockShipToggle.isOn = SettingsConst.GetConfigSettingsActivate(SettingsConst.AutoLockNewShip)
 
 	onToggle(arg_9_0, go(arg_9_0.autoLockShipToggle), function(arg_15_0)
-		arg_9_0:ChangeAutoLockShip(var_9_1, arg_15_0)
+		SettingsConst.SetConfigSettingsActivate(SettingsConst.AutoLockNewShip, arg_15_0)
 	end, SFX_PANEL)
 end
 
@@ -245,7 +238,8 @@ function var_0_0.updateProject(arg_23_0, arg_23_1, arg_23_2)
 		local var_23_9 = var_23_6:Find("shipModelBuliding" .. var_23_5)
 
 		if not var_23_9 then
-			PoolMgr.GetInstance():GetUI("shipModelBuliding" .. var_23_5, true, function(arg_24_0)
+			arg_23_0._loader:RemoveInst(var_23_6)
+			arg_23_0._loader:RegisterInst(var_23_6, arg_23_0._loader:GetPrefab("ui/shipModelBuliding" .. var_23_5, "", true, function(arg_24_0)
 				arg_24_0.transform:SetParent(var_23_6, false)
 
 				arg_24_0.transform.localPosition = Vector3(1, 1, 1)
@@ -253,7 +247,7 @@ function var_0_0.updateProject(arg_23_0, arg_23_1, arg_23_2)
 
 				arg_24_0.transform:SetAsFirstSibling()
 				setActive(arg_24_0, true)
-			end)
+			end))
 		else
 			setActive(var_23_9, true)
 		end
@@ -391,55 +385,31 @@ function var_0_0.willExit(arg_35_0)
 	arg_35_0.multList:each(function(arg_36_0, arg_36_1)
 		local var_36_0 = arg_36_1:Find("frame/buiding/ship_modal")
 
-		eachChild(var_36_0, function(arg_37_0)
-			PoolMgr.GetInstance():ReturnUI(arg_37_0.name, arg_37_0)
-		end)
+		arg_35_0._loader:RemoveInst(var_36_0)
 	end)
-	arg_35_0.singleList:each(function(arg_38_0, arg_38_1)
-		local var_38_0 = arg_38_1:Find("frame/buiding/ship_modal")
+	arg_35_0.singleList:each(function(arg_37_0, arg_37_1)
+		local var_37_0 = arg_37_1:Find("frame/buiding/ship_modal")
 
-		eachChild(var_38_0, function(arg_39_0)
-			PoolMgr.GetInstance():ReturnUI(arg_39_0.name, arg_39_0)
-		end)
+		arg_35_0._loader:RemoveInst(var_37_0)
 	end)
 end
 
-function var_0_0.playCV(arg_40_0, arg_40_1)
-	arg_40_0:stopCV()
+function var_0_0.playCV(arg_38_0, arg_38_1)
+	arg_38_0:stopCV()
 
-	local var_40_0 = "event:/cv/build/" .. arg_40_1
+	local var_38_0 = "event:/cv/build/" .. arg_38_1
 
-	pg.CriMgr.GetInstance():PlaySoundEffect_V3(var_40_0)
+	pg.CriMgr.GetInstance():PlaySoundEffect_V3(var_38_0)
 
-	arg_40_0.voiceContent = var_40_0
+	arg_38_0.voiceContent = var_38_0
 end
 
-function var_0_0.stopCV(arg_41_0)
-	if arg_41_0.voiceContent then
-		pg.CriMgr.GetInstance():UnloadSoundEffect_V3(arg_41_0.voiceContent)
+function var_0_0.stopCV(arg_39_0)
+	if arg_39_0.voiceContent then
+		pg.CriMgr.GetInstance():UnloadSoundEffect_V3(arg_39_0.voiceContent)
 	end
 
-	arg_41_0.voiceContent = nil
-end
-
-function var_0_0.ChangeAutoLockShip(arg_42_0, arg_42_1, arg_42_2)
-	local var_42_0 = _G[arg_42_1.name]
-	local var_42_1 = getProxy(PlayerProxy):getRawData():GetCommonFlag(var_42_0)
-	local var_42_2 = not arg_42_2
-
-	if arg_42_1.default == 1 then
-		var_42_2 = arg_42_2
-	end
-
-	if var_42_2 then
-		pg.m02:sendNotification(GAME.CANCEL_COMMON_FLAG, {
-			flagID = var_42_0
-		})
-	else
-		pg.m02:sendNotification(GAME.COMMON_FLAG, {
-			flagID = var_42_0
-		})
-	end
+	arg_39_0.voiceContent = nil
 end
 
 return var_0_0

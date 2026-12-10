@@ -178,10 +178,12 @@ function var_0_0.LoadFrame(arg_13_0, arg_13_1, arg_13_2, arg_13_3)
 
 	local var_13_5 = arg_13_0.selectFrameId
 
-	ResourceMgr.Inst:getAssetAsync("ui/" .. var_13_0.frameTfName, "", UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_15_0)
+	LoadAnyAsync("ui/" .. var_13_0.frameTfName, "", nil, function(arg_15_0)
 		arg_13_0.loadingDic[var_13_5] = false
 
-		local var_15_0 = Object.Instantiate(arg_15_0, arg_13_0.photoAdapter).transform
+		setParent(arg_15_0, arg_13_0.photoAdapter)
+
+		local var_15_0 = arg_15_0.transform
 
 		arg_13_0.frameDic[var_13_5] = var_15_0
 
@@ -206,7 +208,7 @@ function var_0_0.LoadFrame(arg_13_0, arg_13_1, arg_13_2, arg_13_3)
 		end
 
 		var_13_3(var_15_0)
-	end), true, true)
+	end)
 end
 
 function var_0_0.TakePhoto(arg_16_0, arg_16_1, arg_16_2, arg_16_3, arg_16_4)

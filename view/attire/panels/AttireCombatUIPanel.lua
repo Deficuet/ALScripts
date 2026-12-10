@@ -33,8 +33,8 @@ local function var_0_2(arg_1_0, arg_1_1)
 				local var_3_0 = arg_2_0.uiStyle:getConfig("rare_display")
 				local var_3_1 = var_3_0[arg_3_1 + 1]
 
-				arg_1_1:GetSpriteQuiet("ui/combatskinrare", CombatSkinConst.TYPE_ICON_NAME[var_3_1], findTF(arg_3_2, "on"))
-				arg_1_1:GetSpriteQuiet("ui/combatskinrare", string.format("%s_unselected", CombatSkinConst.TYPE_ICON_NAME[var_3_1]), findTF(arg_3_2, "off"))
+				arg_1_1:GetImageSprite("ui/combatskinrare", CombatSkinConst.TYPE_ICON_NAME[var_3_1], findTF(arg_3_2, "on"))
+				arg_1_1:GetImageSprite("ui/combatskinrare", string.format("%s_unselected", CombatSkinConst.TYPE_ICON_NAME[var_3_1]), findTF(arg_3_2, "off"))
 				onToggle(arg_2_0, arg_3_2, function(arg_4_0)
 					setText(arg_2_0.tipsText, i18n("battleui_display" .. var_3_0[arg_3_1 + 1]))
 
@@ -72,7 +72,7 @@ local function var_0_2(arg_1_0, arg_1_1)
 			setActive(arg_7_0.empty, false)
 		end
 
-		LoadImageSpriteAsync("combatuistyle/" .. arg_7_1:getConfig("icon"), arg_7_0.icon, true)
+		LoadImageSpriteAsync("combatuistyle/" .. arg_7_1:getConfig("icon"), "", arg_7_0.icon, true)
 		setScrollText(arg_7_0.nameTxt, arg_7_1:getConfig("name"))
 		setText(arg_7_0.descTxt, arg_7_1:getConfig("desc"))
 		setText(arg_7_0.conditionTxt, arg_7_1:getConfig("unlock"))
@@ -86,7 +86,7 @@ local function var_0_2(arg_1_0, arg_1_1)
 
 		local var_7_1 = arg_7_1:getConfig("rare")
 
-		arg_1_1:GetSpriteQuiet("ui/combatskinrare", string.format("rare_%s", var_7_1), findTF(arg_7_0._go, "info/rareImage"))
+		arg_1_1:GetImageSprite("ui/combatskinrare", string.format("rare_%s", var_7_1), findTF(arg_7_0._go, "info/rareImage"))
 
 		local var_7_2 = arg_7_1:getConfig("rare_display")
 
@@ -168,8 +168,6 @@ function var_0_0.OnInit(arg_13_0)
 	onButton(arg_13_0, arg_13_0.preview, function()
 		arg_13_0:onBackPressed()
 	end)
-
-	arg_13_0.loader = AutoLoader.New()
 end
 
 function var_0_0.getUIName(arg_19_0)
@@ -181,7 +179,7 @@ function var_0_0.GetData(arg_20_0)
 end
 
 function var_0_0.OnInitItem(arg_21_0, arg_21_1)
-	local var_21_0 = var_0_2(arg_21_1, arg_21_0.loader)
+	local var_21_0 = var_0_2(arg_21_1, arg_21_0._loader)
 
 	arg_21_0.cards[arg_21_1] = var_21_0
 
@@ -294,7 +292,7 @@ function var_0_0.onBackPressed(arg_31_0)
 end
 
 function var_0_0.OnDestroy(arg_32_0)
-	arg_32_0.loader:Clear()
+	return
 end
 
 return var_0_0

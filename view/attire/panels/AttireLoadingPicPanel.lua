@@ -26,11 +26,10 @@ function var_0_0.Update(arg_3_0)
 end
 
 function var_0_0.OnDestroy(arg_4_0)
-	arg_4_0.resLoader:Clear()
+	return
 end
 
 function var_0_0.initData(arg_5_0)
-	arg_5_0.resLoader = AutoLoader.New()
 	arg_5_0.loadingPicProxy = getProxy(LoadingPicProxy)
 	arg_5_0.picInfoList = arg_5_0:initPicInfoList()
 	arg_5_0.curFilterMode = var_0_0.FilterMode.All
@@ -299,7 +298,6 @@ function var_0_0.updateCountText(arg_35_0)
 end
 
 function var_0_0.updateAllPicTplList(arg_36_0)
-	arg_36_0.resLoader:Clear()
 	setActive(arg_36_0.emptyViewTF, #arg_36_0.curPicInfoListForShow == 0)
 	setActive(arg_36_0.scrollViewTF, #arg_36_0.curPicInfoListForShow > 0)
 
@@ -387,10 +385,10 @@ function var_0_0.setImage(arg_42_0, arg_42_1, arg_42_2)
 		local var_42_3 = var_42_2.name
 
 		if string.lower(var_42_3) ~= string.lower(var_42_1) then
-			arg_42_0.resLoader:LoadSprite(var_42_0, var_42_1, arg_42_1, false)
+			arg_42_0._loader:GetImageSprite(var_42_0, var_42_1, arg_42_1, false)
 		end
 	else
-		arg_42_0.resLoader:LoadSprite(var_42_0, var_42_1, arg_42_1, false)
+		arg_42_0._loader:GetImageSprite(var_42_0, var_42_1, arg_42_1, false)
 	end
 end
 

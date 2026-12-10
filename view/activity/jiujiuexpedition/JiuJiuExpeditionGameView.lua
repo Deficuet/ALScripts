@@ -73,7 +73,7 @@ function var_0_0.didEnter(arg_4_0)
 	for iter_4_0 = 1, arg_4_0.stgAmount do
 		local var_4_2 = tf(instantiate(arg_4_0.tplStgTag))
 
-		setImageSprite(findTF(var_4_2, "open/desc"), GetSpriteFromAtlas("ui/" .. arg_4_0.uiAtlasName .. "_atlas", "stg" .. iter_4_0), true)
+		setImageSprite(findTF(var_4_2, "open/desc"), LoadSprite("ui/" .. arg_4_0.uiAtlasName .. "_atlas", "stg" .. iter_4_0), true)
 		setParent(var_4_2, arg_4_0.posStgTag)
 		setActive(var_4_2, true)
 		table.insert(arg_4_0.stgTags, var_4_2)
@@ -465,9 +465,9 @@ end
 function var_0_0.updateMap(arg_31_0)
 	local var_31_0 = arg_31_0.chequerConfig.difficult
 
-	setImageSprite(arg_31_0.mapCloseBg, GetSpriteFromAtlas("ui/" .. arg_31_0.uiAtlasName .. "_atlas", "map_close_" .. var_31_0), true)
-	setImageSprite(arg_31_0.mapOpenBg, GetSpriteFromAtlas("ui/" .. arg_31_0.uiAtlasName .. "_atlas", "map_open_" .. var_31_0), true)
-	setImageSprite(arg_31_0.mapClearBg, GetSpriteFromAtlas("ui/" .. arg_31_0.uiAtlasName .. "_atlas", "map_open_" .. var_31_0), true)
+	setImageSprite(arg_31_0.mapCloseBg, LoadSprite("ui/" .. arg_31_0.uiAtlasName .. "_atlas", "map_close_" .. var_31_0), true)
+	setImageSprite(arg_31_0.mapOpenBg, LoadSprite("ui/" .. arg_31_0.uiAtlasName .. "_atlas", "map_open_" .. var_31_0), true)
+	setImageSprite(arg_31_0.mapClearBg, LoadSprite("ui/" .. arg_31_0.uiAtlasName .. "_atlas", "map_open_" .. var_31_0), true)
 
 	local var_31_1 = arg_31_0.chequerMap[1]
 	local var_31_2 = arg_31_0.chequerMap[2]

@@ -80,7 +80,7 @@ function var_0_0.Ctor(arg_1_0, arg_1_1, arg_1_2, arg_1_3)
 
 		local var_1_4 = iter_1_0
 
-		GetSpriteFromAtlasAsync(WatermelonGameConst.ui_atlas, "DAY" .. var_1_4, function(arg_10_0)
+		LoadSpriteAsync(WatermelonGameConst.ui_atlas, "DAY" .. var_1_4, function(arg_10_0)
 			if arg_10_0 then
 				setImageSprite(findTF(var_1_3, "state_open/desc"), arg_10_0, true)
 				setImageSprite(findTF(var_1_3, "state_clear/desc"), arg_10_0, true)

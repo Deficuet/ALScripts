@@ -15,8 +15,6 @@ function var_0_0.init(arg_3_0)
 
 	setText(arg_3_0.window:Find("Upgrade/MaterialsTitle"), i18n("workbench_need_materials"))
 	setText(arg_3_0.window:Find("Display/MaxTip"), i18n("workbench_tips6"))
-
-	arg_3_0.loader = AutoLoader.New()
 end
 
 function var_0_0.didEnter(arg_4_0)
@@ -68,12 +66,12 @@ function var_0_0.UpdateView(arg_9_0)
 	local var_9_5 = arg_9_0.isMaxLevel and arg_9_0.displayWindow or arg_9_0.upgradeWindow
 	local var_9_6 = AnniversaryIsland2023Scene.Buildings[var_9_0]
 
-	arg_9_0.loader:GetSpriteQuiet(arg_9_0:GetAtlasPath(), var_9_6, var_9_5:Find("Title/BuildingName"), true)
+	arg_9_0._loader:GetImageSprite(arg_9_0:GetAtlasPath(), var_9_6, var_9_5:Find("Title/BuildingName"), true)
 
 	local var_9_7 = 0
 
 	;(function()
-		arg_9_0.loader:GetSpriteQuiet(arg_9_0:GetAtlasPath(), var_9_2, var_9_5:Find("Title/LevelBefore"), true)
+		arg_9_0._loader:GetImageSprite(arg_9_0:GetAtlasPath(), var_9_2, var_9_5:Find("Title/LevelBefore"), true)
 
 		local var_10_0 = var_9_3.buff[var_9_2]
 		local var_10_1 = CommonBuff.New({
@@ -102,7 +100,7 @@ function var_0_0.UpdateView(arg_9_0)
 
 		local var_11_0 = var_9_2 + 1
 
-		arg_9_0.loader:GetSpriteQuiet(arg_9_0:GetAtlasPath(), var_11_0, var_9_5:Find("Title/LevelAfter"), true)
+		arg_9_0._loader:GetImageSprite(arg_9_0:GetAtlasPath(), var_11_0, var_9_5:Find("Title/LevelAfter"), true)
 
 		local var_11_1 = var_9_3.buff[var_11_0]
 		local var_11_2 = CommonBuff.New({
@@ -193,11 +191,11 @@ function var_0_0.UpdateActivityDrop(arg_15_0, arg_15_1, arg_15_2, arg_15_3)
 		var_15_1 = var_15_1 .. "_small"
 	end
 
-	arg_15_0.loader:GetSpriteQuiet(var_0_1, var_15_1, arg_15_1)
+	arg_15_0._loader:GetImageSprite(var_0_1, var_15_1, arg_15_1)
 end
 
 function var_0_0.willExit(arg_16_0)
-	arg_16_0.loader:Clear()
+	return
 end
 
 return var_0_0

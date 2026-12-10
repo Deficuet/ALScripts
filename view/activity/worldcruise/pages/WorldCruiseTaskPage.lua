@@ -163,7 +163,7 @@ end
 function var_0_0.UpdateTaskGroup(arg_16_0, arg_16_1, arg_16_2)
 	local var_16_0 = arg_16_1:Find("info")
 
-	LoadImageSpriteAtlasAsync("ui/worldcruiseui_atlas", tostring(arg_16_0.weekToggle), var_16_0:Find("week"), true)
+	LoadImageSpriteAsync("ui/worldcruiseui_atlas", tostring(arg_16_0.weekToggle), var_16_0:Find("week"), true)
 
 	local var_16_1 = {}
 

@@ -44,7 +44,6 @@ function var_0_0.init(arg_2_0)
 	local var_2_5 = var_2_4 and var_2_4.sortingOrder
 
 	arg_2_0._map:GetComponent(typeof(UnityEngine.Canvas)).sortingOrder = var_2_5 - 2
-	arg_2_0.loader = AutoLoader.New()
 end
 
 function var_0_0.didEnter(arg_3_0)
@@ -164,14 +163,15 @@ function var_0_0.updateStageShip(arg_16_0)
 		return
 	end
 
-	arg_16_0.loader:GetSpine(var_16_0, function(arg_17_0)
+	arg_16_0._loader:RemoveInst(arg_16_0._stageShip)
+	arg_16_0._loader:RegisterInst(arg_16_0._stageShip, arg_16_0._loader:GetSpine(var_16_0, function(arg_17_0)
 		arg_17_0:SetLocalScale(Vector3(0.63, 0.63, 1))
 		arg_17_0:SetLocalPosition(Vector3.zero)
 		arg_17_0:SetParent(arg_16_0._stageShip)
 		arg_17_0:SetSiblingIndex(1)
 		setActive(arg_16_0._stageShip, true)
 		arg_17_0:SetAction(var_16_1, 0)
-	end, arg_16_0._stageShip)
+	end))
 end
 
 function var_0_0.getStudents(arg_18_0, arg_18_1, arg_18_2)

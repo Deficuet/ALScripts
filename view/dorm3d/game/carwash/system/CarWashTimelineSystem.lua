@@ -138,7 +138,7 @@ function var_0_0.LoadTransitionAsset(arg_12_0, arg_12_1, arg_12_2)
 	local var_12_1 = var_0_0.DEFAULT_TRANSITION_ASSETS[arg_12_1.type]
 
 	assert(var_12_1, "CarWash transition asset path is nil: " .. tostring(arg_12_1.type))
-	arg_12_0:GetLoader():LoadReference(var_12_1, "", typeof(UnityEngine.Playables.PlayableAsset), function(arg_13_0)
+	arg_12_0:GetLoader():GetAsset(var_12_1, "", typeof(UnityEngine.Playables.PlayableAsset), true, function(arg_13_0)
 		assert(arg_13_0, "CarWash transition asset load failed: " .. tostring(var_12_1))
 
 		arg_12_0.transitionAssets[var_12_0] = arg_13_0

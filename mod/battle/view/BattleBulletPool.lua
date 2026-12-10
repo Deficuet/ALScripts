@@ -18,12 +18,12 @@ function var_0_1.InstantiateBullet(arg_3_0, arg_3_1, arg_3_2)
 	if arg_3_0._bulletResCache[arg_3_1] ~= nil then
 		arg_3_2(arg_3_0._bulletResCache[arg_3_1])
 	else
-		ResourceMgr.Inst:getAssetAsync("Item/" .. arg_3_1, "", UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_4_0)
+		LoadAnyAsync("Item/" .. arg_3_1, "", nil, function(arg_4_0)
 			assert(arg_4_0, "子弹资源加载失败：" .. arg_3_1)
 			arg_3_2(arg_4_0)
 
 			arg_3_0._bulletResCache[arg_3_1] = arg_4_0
-		end), true, true)
+		end)
 	end
 end
 

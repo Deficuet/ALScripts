@@ -17,7 +17,7 @@ function var_0_0.didEnter(arg_3_0)
 	arg_3_0:UpdateView()
 
 	local var_3_0 = arg_3_0.contextData.isAutoFight
-	local var_3_1 = PlayerPrefs.GetInt(AUTO_BATTLE_LABEL, 0) > 0
+	local var_3_1 = SettingsConst.GetConfigSettingsActivate(SettingsConst.VibrateOnAutoBattle)
 
 	if var_3_0 and var_3_1 then
 		pg.CriMgr.GetInstance():PlaySoundEffect_V3(SFX_AUTO_BATTLE)

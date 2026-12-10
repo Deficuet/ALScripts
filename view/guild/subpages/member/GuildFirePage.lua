@@ -36,20 +36,12 @@ function var_0_0.OnShow(arg_6_0)
 
 	local var_6_3 = AttireFrame.attireFrameRes(var_6_2, var_6_2.id == getProxy(PlayerProxy):getRawData().id, AttireConst.TYPE_ICON_FRAME, var_6_2.propose)
 
-	PoolMgr.GetInstance():GetPrefab("IconFrame/" .. var_6_3, var_6_3, true, function(arg_7_0)
-		if IsNil(arg_6_0._tf) then
-			return
-		end
+	arg_6_0._loader:RegisterInst(arg_6_0.circle, arg_6_0._loader:GetPrefab("IconFrame/" .. var_6_3, "", true, function(arg_7_0)
+		arg_7_0.name = var_6_3
+		findTF(arg_7_0.transform, "icon"):GetComponent(typeof(Image)).raycastTarget = false
 
-		if arg_6_0.circle then
-			arg_7_0.name = var_6_3
-			findTF(arg_7_0.transform, "icon"):GetComponent(typeof(Image)).raycastTarget = false
-
-			setParent(arg_7_0, arg_6_0.circle, false)
-		else
-			PoolMgr.GetInstance():ReturnPrefab("IconFrame/" .. var_6_3, var_6_3, arg_7_0)
-		end
-	end)
+		setParent(arg_7_0, arg_6_0.circle, false)
+	end))
 
 	local var_6_4 = pg.ship_data_statistics[var_6_2.icon]
 	local var_6_5 = Ship.New({
@@ -57,13 +49,13 @@ function var_0_0.OnShow(arg_6_0)
 		skin_id = var_6_2.skinId
 	})
 
-	LoadSpriteAsync("qicon/" .. var_6_5:getPainting(), function(arg_8_0)
+	LoadSpriteAsync("qicon/" .. var_6_5:getPainting(), "", function(arg_8_0)
 		if not IsNil(arg_6_0.fireiconTF) then
 			arg_6_0.fireiconTF.sprite = arg_8_0
 		end
 	end)
 
-	local var_6_6 = GetSpriteFromAtlas("dutyicon", "icon_" .. var_6_2.duty)
+	local var_6_6 = LoadSprite("dutyicon", "icon_" .. var_6_2.duty)
 
 	arg_6_0.fireduty.sprite = var_6_6
 

@@ -126,7 +126,7 @@ function var_0_0.UpdateSkill(arg_13_0, arg_13_1, arg_13_2)
 	local var_13_0 = findTF(arg_13_1, "icon")
 	local var_13_1 = getSkillConfig(arg_13_2)
 
-	LoadImageSpriteAsync("skillicon/" .. var_13_1.icon, var_13_0)
+	LoadImageSpriteAsync("skillicon/" .. var_13_1.icon, "", var_13_0)
 	setActive(arg_13_1:Find("icon"), true)
 	setActive(arg_13_1:Find("add"), false)
 	onButton(arg_13_0, arg_13_1, function()

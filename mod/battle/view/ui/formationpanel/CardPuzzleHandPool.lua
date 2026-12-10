@@ -77,7 +77,7 @@ end
 function var_0_3.test(arg_10_0, arg_10_1)
 	arg_10_0._testContainer = arg_10_1
 
-	LoadAndInstantiateAsync("UI", "CardTowerCardCombat", function(arg_11_0)
+	LoadAnyAsync("ui/CardTowerCardCombat", "", typeof(GameObject), function(arg_11_0)
 		arg_10_0._cardPool = pg.Pool.New(arg_10_0._testContainer, arg_11_0, 7, 20, false, false):InitSize()
 
 		local var_11_0 = arg_10_0._hand:GetCardList()

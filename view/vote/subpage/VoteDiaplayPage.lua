@@ -82,7 +82,7 @@ function var_0_0.Update(arg_6_0, arg_6_1)
 	if var_6_0 then
 		var_6_1 = LoadSprite("prints/" .. nation2print(var_6_0) .. "_0")
 	else
-		var_6_1 = GetSpriteFromAtlas("ui/VoteUI_atlas", "nation")
+		var_6_1 = LoadSprite("ui/VoteUI_atlas", "nation")
 	end
 
 	arg_6_0.nationImg.sprite = var_6_1
@@ -125,13 +125,17 @@ function var_0_0.Update(arg_6_0, arg_6_1)
 
 	arg_6_0.paintingName = arg_6_1:getPainting()
 
-	LoadPaintingPrefabAsync(arg_6_0.paitingTF, arg_6_0.paintingName, arg_6_0.paintingName, "jiesuan")
+	arg_6_0._loader:GetPaintingPrefab({
+		arg_6_0.paitingTF,
+		arg_6_0.paintingName,
+		"jiesuan"
+	}, true, nil)
 end
 
 function var_0_0.Close(arg_12_0)
 	pg.UIMgr.GetInstance():UnOverlayPanel(arg_12_0._tf, arg_12_0._parent)
 	setActive(arg_12_0._tf, false)
-	retPaintingPrefab(arg_12_0.paitingTF, arg_12_0.paintingName)
+	arg_12_0._loader:RemoveInst(arg_12_0.paitingTF)
 
 	arg_12_0.callback = nil
 	arg_12_0.maxValue = 0

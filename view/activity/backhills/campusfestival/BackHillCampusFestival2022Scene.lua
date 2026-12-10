@@ -135,7 +135,7 @@ function var_0_0.RegisterDataResponse(arg_12_0)
 				return
 			end
 
-			arg_13_0.loader:GetSpriteQuiet("ui/" .. arg_12_0:getUIName() .. "_atlas", "entrance_" .. iter_12_1 .. arg_13_1, arg_13_0["map_" .. iter_12_1], true)
+			arg_13_0._loader:GetImageSprite("ui/" .. arg_12_0:getUIName() .. "_atlas", "entrance_" .. iter_12_1 .. arg_13_1, arg_13_0["map_" .. iter_12_1], true)
 
 			local var_13_0 = arg_13_0["upper_" .. iter_12_1]
 

@@ -52,7 +52,7 @@ function var_0_0.Flush(arg_6_0)
 	local var_6_1 = pg.gametip.honor_medal_support_tips_display.tip
 
 	setText(arg_6_0._tf:Find("gallery/prints/intro/text"), var_6_1.support_tip_consume)
-	setImageSprite(arg_6_0.bg, GetSpriteFromAtlas(var_6_1.bg, ""))
+	setImageSprite(arg_6_0.bg, LoadSprite(var_6_1.bg, ""))
 
 	local var_6_2 = var_6_1.support_tip_ship
 
@@ -103,7 +103,11 @@ function var_0_0.UpdateBuildPoolPaiting(arg_11_0)
 
 	if arg_11_0.painting ~= var_11_0 then
 		pg.UIMgr.GetInstance():LoadingOn()
-		setPaintingPrefabAsync(arg_11_0.patingTF, var_11_0, "build", function()
+		arg_11_0._loader:GetPaintingPrefab({
+			arg_11_0.patingTF,
+			var_11_0,
+			"build"
+		}, true, function()
 			arg_11_0.painting = var_11_0
 
 			pg.UIMgr.GetInstance():LoadingOff()

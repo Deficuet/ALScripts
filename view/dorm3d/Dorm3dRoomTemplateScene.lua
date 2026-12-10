@@ -156,9 +156,9 @@ end
 function var_0_0.Ctor(arg_8_0, ...)
 	var_0_0.super.Ctor(arg_8_0, ...)
 
-	arg_8_0.loader = AutoLoader.New()
-	arg_8_0.hxHelper = Dorm3dHxHelper.New(arg_8_0.loader)
+	arg_8_0.hxHelper = Dorm3dHxHelper.New()
 	arg_8_0.scene = arg_8_0
+	arg_8_0.requestDic = {}
 end
 
 function var_0_0.SetRoom(arg_9_0, arg_9_1)
@@ -678,7 +678,7 @@ function var_0_0.LoadSingleCharacter(arg_67_0, arg_67_1, arg_67_2)
 
 	assert(var_67_5)
 	table.insert(var_67_0, function(arg_68_0)
-		arg_67_0.hxHelper:LoadMaterials(arg_67_1, arg_68_0)
+		arg_67_0.hxHelper:LoadMaterials(arg_67_0._loader, arg_67_1, arg_68_0)
 	end)
 
 	var_67_1.skinId = var_67_4
@@ -689,7 +689,7 @@ function var_0_0.LoadSingleCharacter(arg_67_0, arg_67_1, arg_67_2)
 	table.insert(var_67_0, function(arg_69_0)
 		local var_69_0 = string.format("dorm3d/character/%s/prefabs/%s", var_67_3, var_67_5)
 
-		arg_67_0.loader:GetPrefab(var_69_0, "", function(arg_70_0)
+		arg_67_0._loader:GetPrefab(var_69_0, "", true, function(arg_70_0)
 			arg_67_0:MoveObjectToBaseScene(arg_70_0)
 
 			var_67_1.ladyGameObject = arg_70_0
@@ -715,7 +715,7 @@ function var_0_0.LoadSingleCharacter(arg_67_0, arg_67_1, arg_67_2)
 					if checkABExist(var_67_8) then
 						table.insert(var_67_1.skinIdList, iter_67_1)
 						table.insert(var_67_0, function(arg_71_0)
-							arg_67_0.loader:GetPrefab(var_67_8, "", function(arg_72_0)
+							arg_67_0._loader:GetPrefab(var_67_8, "", true, function(arg_72_0)
 								arg_67_0:MoveObjectToBaseScene(arg_72_0)
 
 								arg_67_0.skinDict[iter_67_1] = {
@@ -740,7 +740,7 @@ function var_0_0.LoadSingleCharacter(arg_67_0, arg_67_1, arg_67_2)
 			table.insert(var_67_0, function(arg_73_0)
 				local var_73_0 = string.lower("dorm3d/furniture/item/" .. var_67_9.item_prefab)
 
-				arg_67_0.loader:GetPrefab(var_73_0, "", function(arg_74_0)
+				arg_67_0._loader:GetPrefab(var_73_0, "", true, function(arg_74_0)
 					arg_67_0:MoveObjectToBaseScene(arg_74_0)
 
 					var_67_1.tfPendintItem = arg_74_0.transform
@@ -2369,21 +2369,28 @@ function var_0_0.LoadCharacterExtraItem(arg_264_0, arg_264_1, arg_264_2, arg_264
 		return
 	end
 
-	local var_264_2 = arg_264_0.extraItems[arg_264_2]
+	if arg_264_0.extraItems[arg_264_2] then
+		local var_264_2 = arg_264_0.extraItems[arg_264_2]
 
-	if var_264_2 then
 		if var_264_2.handler == var_264_1 then
 			var_264_0(var_264_2.trans)
 
 			return
+		else
+			arg_264_0._loader:RemoveInst(var_264_2.trans.gameObject)
+
+			arg_264_0.extraItems[arg_264_2] = nil
+			arg_264_0.requestDic[arg_264_2] = nil
 		end
+	elseif not arg_264_0.requestDic[arg_264_2] or arg_264_0.requestDic[arg_264_2].handler == var_264_1 then
+		-- block empty
+	else
+		arg_264_0._loader:CancelRequest(arg_264_0.requestDic[arg_264_2].request)
 
-		arg_264_0.loader:ReturnPrefab(var_264_2.trans.gameObject)
-
-		arg_264_0.extraItems[arg_264_2] = nil
+		arg_264_0.requestDic[arg_264_2] = nil
 	end
 
-	arg_264_0.loader:GetPrefab(string.lower("dorm3d/" .. arg_264_2), "", function(arg_267_0)
+	local var_264_3 = arg_264_0._loader:GetPrefab(string.lower("dorm3d/" .. arg_264_2), "", true, function(arg_267_0, arg_267_1)
 		setParent(arg_267_0, var_264_1)
 
 		if arg_264_4 then
@@ -2400,7 +2407,14 @@ function var_0_0.LoadCharacterExtraItem(arg_264_0, arg_264_1, arg_264_2, arg_264
 			trans = arg_267_0.transform,
 			handler = var_264_1
 		}
+
+		arg_264_0._loader:RegisterInst(arg_267_0, arg_267_1)
 	end)
+
+	arg_264_0.requestDic[arg_264_2] = {
+		request = var_264_3,
+		handler = var_264_1
+	}
 end
 
 function var_0_0.ResetCharacterExtraItem(arg_268_0, arg_268_1)
@@ -2413,9 +2427,10 @@ function var_0_0.ResetCharacterExtraItem(arg_268_0, arg_268_1)
 			return
 		end
 
-		arg_268_0.loader:ReturnPrefab(arg_269_1.trans.gameObject)
+		arg_268_0._loader:RemoveInst(arg_269_1.trans.gameObject)
 
 		arg_268_0.extraItems[arg_269_0] = nil
+		arg_268_0.requestDic[arg_269_0] = nil
 	end)
 end
 
@@ -2472,8 +2487,15 @@ function var_0_0.PlayExpression(arg_274_0, arg_274_1)
 	}
 
 	arg_274_0.expressionDict[var_274_0] = var_274_4
+	arg_274_0.expressionRequestDict = arg_274_0.expressionRequestDict or {}
 
-	arg_274_0.loader:GetPrefab("dorm3D/effect/prefab/expression/" .. var_274_0, var_274_0, function(arg_276_0)
+	if arg_274_0.expressionRequestDict[var_274_0] then
+		arg_274_0._loader:CancelRequest(arg_274_0.expressionRequestDict[var_274_0])
+
+		arg_274_0.expressionRequestDict[var_274_0] = nil
+	end
+
+	arg_274_0.expressionRequestDict[var_274_0] = arg_274_0._loader:GetPrefab("dorm3D/effect/prefab/expression/" .. var_274_0, "", true, function(arg_276_0)
 		var_274_4.instance = arg_276_0
 
 		onNextTick(function()
@@ -2484,20 +2506,18 @@ function var_0_0.PlayExpression(arg_274_0, arg_274_1)
 		setLocalPosition(arg_276_0, Vector3(0, 0, -0.2))
 		setActive(arg_276_0, false)
 		setActive(arg_276_0, true)
-	end, var_274_4)
+	end)
 end
 
 function var_0_0.RemoveExpression(arg_278_0, arg_278_1)
-	local var_278_0 = arg_278_0.expressionDict[arg_278_1]
-
-	if not var_278_0 then
+	if not arg_278_0.expressionDict[arg_278_1] then
 		return
 	end
 
-	arg_278_0.loader:ClearRequest(var_278_0)
+	if arg_278_0.expressionRequestDict[arg_278_1] then
+		arg_278_0._loader:CancelRequest(arg_278_0.expressionRequestDict[arg_278_1])
 
-	if var_278_0.instance then
-		arg_278_0.loader:ReturnPrefab(var_278_0.instance)
+		arg_278_0.expressionRequestDict[arg_278_1] = nil
 	end
 
 	arg_278_0.expressionDict[arg_278_1] = nil
@@ -2568,7 +2588,6 @@ function var_0_0.ChangeArtScene(arg_285_0, arg_285_1, arg_285_2)
 		setActive(arg_285_0.slotRoot, false)
 		arg_289_0()
 	end)
-	warning(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>", arg_285_1, arg_285_0.dormSceneMgr.sceneInfo, Dorm3dSceneMgr.IsSameSceneInfo(arg_285_1, arg_285_0.dormSceneMgr.sceneInfo))
 
 	if Dorm3dSceneMgr.IsSameSceneInfo(arg_285_1, arg_285_0.dormSceneMgr.sceneInfo) then
 		table.insert(var_285_1, function(arg_290_0)
@@ -2746,7 +2765,6 @@ function var_0_0.willExit(arg_307_0)
 	table.Foreach(arg_307_0.expressionDict, function(arg_308_0)
 		arg_307_0:RemoveExpression(arg_308_0)
 	end)
-	arg_307_0.loader:Clear()
 
 	arg_307_0.hxHelper = nil
 

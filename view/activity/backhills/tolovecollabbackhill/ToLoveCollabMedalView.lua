@@ -6,8 +6,6 @@ end
 
 function var_0_0.init(arg_2_0)
 	arg_2_0:FindUI()
-
-	arg_2_0.loader = AutoLoader.New()
 end
 
 function var_0_0.FindUI(arg_3_0)
@@ -157,7 +155,7 @@ function var_0_0.UpdateInfo(arg_15_0)
 end
 
 function var_0_0.willExit(arg_16_0)
-	arg_16_0.loader:Clear()
+	return
 end
 
 return var_0_0

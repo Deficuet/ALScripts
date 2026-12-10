@@ -184,7 +184,7 @@ function var_0_0.updateRankFaceTf(arg_17_0, arg_17_1, arg_17_2, arg_17_3)
 		propose = arg_17_2.proposeTime
 	})
 
-	LoadSpriteAsync("qicon/" .. var_17_1:getPainting(), function(arg_18_0)
+	LoadSpriteAsync("qicon/" .. var_17_1:getPainting(), "", function(arg_18_0)
 		arg_17_1:Find("mask/icon"):GetComponent(typeof(Image)).sprite = arg_18_0
 	end)
 end

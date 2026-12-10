@@ -227,9 +227,7 @@ function var_0_0.setFleet(arg_22_0, arg_22_1)
 	for iter_22_0, iter_22_1 in pairs(arg_22_0._shipTFList) do
 		local var_22_1 = iter_22_1:Find("buff/bg/levelup(Clone)")
 
-		if not IsNil(var_22_1) then
-			PoolMgr.GetInstance():ReturnUI("levelup", var_22_1)
-		end
+		arg_22_0._loader:RemoveInst(iter_22_1)
 	end
 
 	removeAllChildren(arg_22_0.shipsContainer)
@@ -337,15 +335,15 @@ function var_0_0.OnUpdateShipBuff(arg_27_0)
 			local var_27_6 = iter_27_1:Find("buff/bg/levelup(Clone)")
 
 			if IsNil(var_27_6) then
-				PoolMgr.GetInstance():GetUI("levelup", true, function(arg_28_0)
-					if IsNil(arg_27_0._tf) then
-						PoolMgr.GetInstance():ReturnUI("levelup", arg_28_0)
-					else
+				if arg_27_0._loader:GetInstRequest(iter_27_1) then
+					-- block empty
+				else
+					arg_27_0._loader:RegisterInst(iter_27_1, arg_27_0._loader:GetPrefab("ui/levelup", "", true, function(arg_28_0)
 						setParent(arg_28_0, iter_27_1:Find("buff/bg"))
 						setActive(arg_28_0, false)
 						setActive(arg_28_0, true)
-					end
-				end)
+					end))
+				end
 			else
 				setActive(var_27_6, false)
 				setActive(var_27_6, true)

@@ -6,10 +6,11 @@ var_0_0.Fields = {
 	modelResPath = "string",
 	modelParent = "userdata",
 	modelAngles = "table",
+	modelComps = "table",
 	modelActionTimer = "table",
 	modelScale = "table",
 	model = "userdata",
-	modelComps = "table",
+	request = "table",
 	modelResAsync = "boolean",
 	modelResName = "string"
 }
@@ -276,13 +277,7 @@ function var_0_0.LoadPrefab(arg_26_0, arg_26_1)
 	local var_26_1 = arg_26_0.modelResName
 	local var_26_2 = arg_26_0.modelResAsync
 
-	PoolMgr.GetInstance():GetPrefab(var_26_0, var_26_1, var_26_2, function(arg_27_0)
-		if arg_26_0.modelType ~= WorldConst.ModelPrefab or arg_26_0.modelResPath ~= var_26_0 or arg_26_0.modelResName ~= var_26_1 then
-			PoolMgr.GetInstance():ReturnPrefab(var_26_0, var_26_1, arg_27_0, true)
-
-			return
-		end
-
+	arg_26_0.request = arg_26_0:GetLoader():GetPrefab(var_26_0, var_26_1, var_26_2, function(arg_27_0)
 		local var_27_0 = arg_27_0:GetComponentsInChildren(typeof(Image)):ToTable()
 
 		for iter_27_0, iter_27_1 in ipairs(var_27_0) do
@@ -324,7 +319,11 @@ function var_0_0.UnloadPrefab(arg_29_0)
 		var_29_0:SetEndEvent(nil)
 	end
 
-	PoolMgr.GetInstance():ReturnPrefab(arg_29_0.modelResPath, arg_29_0.modelResName, arg_29_0.model:GetChild(0).gameObject, true)
+	if arg_29_0.request then
+		arg_29_0:GetLoader():CancelRequest(arg_29_0.request)
+
+		arg_29_0.request = nil
+	end
 end
 
 function var_0_0.NewActionTimer(arg_30_0, arg_30_1, arg_30_2)

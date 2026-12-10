@@ -43,7 +43,7 @@ function var_0_0.OnInit(arg_3_0)
 
 			arg_5_2.name = var_5_0.id
 
-			LoadImageSpriteAsync("island/islandrestaurant/" .. var_5_0.icon, arg_5_2:Find("icon"))
+			LoadImageSpriteAsync("island/islandrestaurant/" .. var_5_0.icon, "", arg_5_2:Find("icon"))
 			setActive(arg_5_2:Find("dot/silder"), arg_5_1 + 1 ~= #arg_3_0.rankIds)
 		elseif arg_5_0 == UIItemList.EventUpdate then
 			arg_3_0:UpdataItem(arg_5_1, arg_5_2)

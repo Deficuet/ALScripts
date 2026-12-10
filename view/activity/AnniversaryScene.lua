@@ -130,8 +130,8 @@ end
 
 function var_0_0.updateBottomTaskGroup(arg_13_0, arg_13_1)
 	local var_13_0 = arg_13_0.bottomTaskGroupTFs[arg_13_1]
-	local var_13_1 = GetSpriteFromAtlas("ui/anniversaryui_atlas", "h_part" .. arg_13_1)
-	local var_13_2 = GetSpriteFromAtlas("ui/anniversaryui_atlas", "part" .. arg_13_1)
+	local var_13_1 = LoadSprite("ui/anniversaryui_atlas", "h_part" .. arg_13_1)
+	local var_13_2 = LoadSprite("ui/anniversaryui_atlas", "part" .. arg_13_1)
 
 	var_13_0:GetComponent(typeof(Image)).sprite = var_13_2
 	var_13_0:Find("Image"):GetComponent(typeof(Image)).sprite = var_13_1
@@ -159,7 +159,7 @@ end
 function var_0_0.updateTaskGroup(arg_16_0, arg_16_1, arg_16_2, arg_16_3)
 	local var_16_0 = arg_16_1:Find("mask_lock")
 	local var_16_1 = arg_16_1:Find("mask_prev_unfinish")
-	local var_16_2 = GetSpriteFromAtlas("ui/anniversaryui_atlas", "lihui" .. arg_16_2)
+	local var_16_2 = LoadSprite("ui/anniversaryui_atlas", "lihui" .. arg_16_2)
 
 	arg_16_1:Find("icon"):GetComponent(typeof(Image)).sprite = var_16_2
 
@@ -197,7 +197,7 @@ function var_0_0.updateTaskGroupDesc(arg_18_0, arg_18_1)
 	if arg_18_0.titles[arg_18_1] then
 		var_18_3 = arg_18_0.titles[arg_18_1]
 	else
-		var_18_3 = GetSpriteFromAtlas("ui/anniversaryui_atlas", "title" .. arg_18_1)
+		var_18_3 = LoadSprite("ui/anniversaryui_atlas", "title" .. arg_18_1)
 	end
 
 	var_18_2.sprite = var_18_3

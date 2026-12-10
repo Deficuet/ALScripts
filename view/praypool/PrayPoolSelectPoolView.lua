@@ -45,7 +45,7 @@ function var_0_0.initUI(arg_7_0)
 			local var_8_0 = arg_8_1 + 1
 			local var_8_1 = arg_8_2:Find("PoolImg")
 
-			setImageSprite(var_8_1, GetSpriteFromAtlas("ui/prayselectpoolpage_atlas", "pool" .. var_8_0))
+			setImageSprite(var_8_1, LoadSprite("ui/prayselectpoolpage_atlas", "pool" .. var_8_0))
 			onToggle(arg_7_0, arg_8_2, function(arg_9_0)
 				if arg_9_0 then
 					arg_7_0.nextBtnCom.interactable = true

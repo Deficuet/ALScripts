@@ -16,7 +16,7 @@ function var_0_0.Ctor(arg_1_0, arg_1_1, arg_1_2)
 	end)
 	arg_1_0.comDirector:Stop()
 
-	arg_1_0.comDirector.extrapolationMode = arg_1_2 or ReflectionHelp.RefGetField(typeof("UnityEngine.Playables.DirectorWrapMode"), "Hold", nil)
+	arg_1_0.comDirector.extrapolationMode = arg_1_2 or UnityEngine.Playables.DirectorWrapMode.Hold
 
 	TimelineSupport.InitTimeline(arg_1_0.comDirector)
 end

@@ -27,8 +27,8 @@ end
 function var_0_0.UpdateStyle(arg_3_0, arg_3_1)
 	local var_3_0 = arg_3_1:IsFinish()
 	local var_3_1 = arg_3_1:GetBanner()
-	local var_3_2 = GetSpriteFromAtlas("ActivityRemaster/" .. var_3_1, "banner")
-	local var_3_3 = GetSpriteFromAtlas("ActivityRemaster/" .. var_3_1, "title")
+	local var_3_2 = LoadSprite("ActivityRemaster/" .. var_3_1, "banner")
+	local var_3_3 = LoadSprite("ActivityRemaster/" .. var_3_1, "title")
 
 	arg_3_0.ico.sprite = var_3_2
 	arg_3_0.title.sprite = var_3_3

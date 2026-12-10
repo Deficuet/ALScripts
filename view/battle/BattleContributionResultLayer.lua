@@ -31,7 +31,7 @@ function var_0_0.setGradeLabel(arg_4_0)
 
 	local var_4_2 = "battlescore/grade_label_clear"
 
-	LoadImageSpriteAsync(var_4_2, var_4_1, false)
+	LoadImageSpriteAsync(var_4_2, "", var_4_1, false)
 end
 
 function var_0_0.rankAnimaFinish(arg_5_0)

@@ -374,7 +374,7 @@ function var_0_0.initDailyLevel(arg_26_0, arg_26_1)
 
 	local var_26_4 = findTF(var_26_1, "icon")
 
-	PoolMgr.GetInstance():GetPrefab("dailyui/" .. var_26_0.pic, "", true, function(arg_28_0)
+	arg_26_0._loader:GetPrefab("dailyui/" .. var_26_0.pic, "", true, function(arg_28_0)
 		arg_28_0 = tf(arg_28_0)
 
 		arg_28_0:SetParent(var_26_4, false)

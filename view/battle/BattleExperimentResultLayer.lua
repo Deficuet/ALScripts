@@ -143,7 +143,7 @@ function var_0_0.displayShips(arg_6_0)
 			var_6_19:GetComponent(typeof(Image)).sprite = LoadSprite("herohrzicon/" .. iter_6_7:getPainting())
 
 			local var_6_21 = var_6_2[iter_6_7.id].output / var_6_4
-			local var_6_22 = GetSpriteFromAtlas("shiptype", shipType2print(iter_6_7:getShipType()))
+			local var_6_22 = LoadSprite("shiptype", shipType2print(iter_6_7:getShipType()))
 
 			setImageSprite(var_6_20, var_6_22, true)
 			arg_6_0:setAtkAnima(var_6_17, var_6_14, var_6_21, var_6_4, arg_6_0.mvpShipVO == iter_6_7, var_6_2[iter_6_7.id].output, var_6_2[iter_6_7.id].kill_count)

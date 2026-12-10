@@ -144,11 +144,17 @@ function var_0_0.UpdatePainting(arg_13_0)
 	local var_13_2 = var_13_1 and var_13_1 ~= ""
 
 	if var_13_2 then
-		setGuildPaintingPrefab(arg_13_0.paintingTF, var_13_1, "chuanwu", nil)
+		arg_13_0._loader:GetPaintingPrefab({
+			arg_13_0.paintingTF,
+			var_13_1,
+			"chuanwu",
+			nil,
+			"guildpainting/"
+		}, true, nil)
 	else
 		local var_13_3 = var_13_0:GetEmenyId()
 
-		LoadSpriteAsync("guildboss/" .. var_13_3, function(arg_14_0)
+		LoadSpriteAsync("guildboss/" .. var_13_3, "", function(arg_14_0)
 			if arg_13_0:CheckState(BaseSubView.STATES.DESTROY) then
 				return
 			end
@@ -164,7 +170,7 @@ function var_0_0.UpdatePainting(arg_13_0)
 
 		local var_13_4 = arg_13_0.prefabTF:Find("name/Image"):GetComponent(typeof(Image))
 
-		var_13_4.sprite = GetSpriteFromAtlas("guildboss/name_" .. var_13_3, "")
+		var_13_4.sprite = LoadSprite("guildboss/name_" .. var_13_3, "")
 
 		var_13_4:SetNativeSize()
 	end

@@ -66,10 +66,10 @@ function var_0_0.update(arg_2_0, arg_2_1, arg_2_2)
 	setActive(arg_2_0.NumImgTF, var_2_1 < 4)
 
 	if var_2_1 < 4 then
-		setImageSprite(arg_2_0.NumImgTF, GetSpriteFromAtlas("billboardframe", "bgn" .. var_2_1), true)
+		setImageSprite(arg_2_0.NumImgTF, LoadSprite("billboardframe", "bgn" .. var_2_1), true)
 	end
 
-	setImageSprite(arg_2_0.frameTF, GetSpriteFromAtlas("billboardframe", "bg" .. var_2_1))
+	setImageSprite(arg_2_0.frameTF, LoadSprite("billboardframe", "bg" .. var_2_1))
 
 	local var_2_2 = var_0_1[var_2_1]
 
@@ -98,11 +98,11 @@ function var_0_0.update(arg_2_0, arg_2_1, arg_2_2)
 				setImageSprite(arg_2_0.scoreIconTF, LoadSprite(var_2_4:GetPTDrop():getIcon()))
 			end
 		else
-			setImageSprite(arg_2_0.scoreIconTF, GetSpriteFromAtlas(var_2_3[1], var_2_3[2]), true)
+			setImageSprite(arg_2_0.scoreIconTF, LoadSprite(var_2_3[1], var_2_3[2]), true)
 		end
 	end
 
-	LoadImageSpriteAsync("emblem/" .. arg_2_1.arenaRank, arg_2_0.emblemTF)
+	LoadImageSpriteAsync("emblem/" .. arg_2_1.arenaRank, "", arg_2_0.emblemTF)
 
 	if not go(arg_2_0.emblemTF).activeSelf then
 		setActive(arg_2_0.emblemTF, true)

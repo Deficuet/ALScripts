@@ -23,7 +23,7 @@ function var_0_0.didEnter(arg_3_0, arg_3_1)
 		configId = arg_3_1.icon
 	})
 
-	LoadSpriteAsync("qicon/" .. var_3_0:getPrefab(), function(arg_4_0)
+	LoadSpriteAsync("qicon/" .. var_3_0:getPrefab(), "", function(arg_4_0)
 		arg_3_0.uiIcon.sprite = arg_4_0
 	end)
 

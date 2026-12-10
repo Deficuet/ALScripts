@@ -38,8 +38,6 @@ function var_0_0.init(arg_2_0)
 
 	setParent(var_2_3, var_2_0:Find("part"))
 	var_2_3:SetAsFirstSibling()
-
-	arg_2_0.loader = AutoLoader.New()
 end
 
 function var_0_0.SetEnv(arg_3_0, arg_3_1)
@@ -298,7 +296,7 @@ function var_0_0.UpdateSourceInfo(arg_17_0)
 	if var_17_7 then
 		local var_17_8 = getProxy(BayProxy):getShipById(var_17_7)
 
-		arg_17_0.loader:GetSprite("qicon/" .. var_17_8:getPainting(), "", arg_17_0.sourceEquipItem:Find("EquipShip/Image"))
+		arg_17_0._loader:GetImageSprite("qicon/" .. var_17_8:getPainting(), "", arg_17_0.sourceEquipItem:Find("EquipShip/Image"))
 	end
 end
 
@@ -368,7 +366,6 @@ function var_0_0.didEnter(arg_20_0)
 end
 
 function var_0_0.willExit(arg_26_0)
-	arg_26_0.loader:Clear()
 	pg.UIMgr.GetInstance():UnOverlayPanel(arg_26_0._tf)
 end
 

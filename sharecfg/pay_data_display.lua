@@ -123,6 +123,12 @@ pg.pay_data_display.all = {
 	9022,
 	9023,
 	9024,
+	9025,
+	9026,
+	9027,
+	9028,
+	9029,
+	9030,
 	1000,
 	1001,
 	1002,
@@ -157,6 +163,7 @@ pg.pay_data_display.all = {
 	1031,
 	1302,
 	1306,
+	1307,
 	2001,
 	2002,
 	2003,
@@ -393,6 +400,12 @@ pg.pay_data_display.get_id_list_by_extra_service = {
 		9022,
 		9023,
 		9024,
+		9025,
+		9026,
+		9027,
+		9028,
+		9029,
+		9030,
 		2001,
 		2002,
 		2003,
@@ -536,7 +549,8 @@ pg.pay_data_display.get_id_list_by_extra_service = {
 		1030,
 		1031,
 		1302,
-		1306
+		1306,
+		1307
 	},
 	[6] = {
 		70001,
@@ -15186,6 +15200,743 @@ end)()
 			}
 		}
 	}
+	pg.base.pay_data_display[9025] = {
+		limit_group = 0,
+		name = "甄选换装礼盒(2026)",
+		descrip_extra = "*礼盒将发送到邮箱，请注意查收。\n*重复获得已拥有的换装时，则自动置换成等价的钻石。",
+		type = 1,
+		second_text = "大量奖励",
+		id = 9025,
+		subject = "甄选换装礼盒(2026)",
+		first_text = "随机换装和大量钻石",
+		package_sort_id = 0,
+		tip = "",
+		money = 208,
+		tip_open = 0,
+		tag = 2,
+		cash_show = 0,
+		gem = 0,
+		descrip = "可获得一件角色换装，2026钻，和大量其他奖励",
+		name_display = "甄选换装礼盒(2026)",
+		limit_type = 2,
+		type_order = 2,
+		akashi_pick = 1,
+		package_tag = "",
+		picture = "fudai40",
+		extra_service = 3,
+		skin_inquire_relation = 86232,
+		limit_arg = 1,
+		id_str = "com.bilibili.blhx.zuanshi224",
+		first_pay_double = 0,
+		extra_gem = 0,
+		show_group = "",
+		package_tag_open = 0,
+		airijp_id = "com.yostarjp.azurlane.diamond212",
+		extra_service_item = {
+			{
+				2,
+				86232,
+				1
+			},
+			{
+				1,
+				14,
+				2026
+			},
+			{
+				2,
+				42086,
+				2
+			},
+			{
+				2,
+				15008,
+				50
+			},
+			{
+				2,
+				20001,
+				35
+			},
+			{
+				2,
+				15003,
+				12
+			},
+			{
+				1,
+				6,
+				100
+			}
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					10
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2026,
+					12,
+					17
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		display = {
+			{
+				2,
+				42086,
+				2
+			},
+			{
+				2,
+				15008,
+				50
+			},
+			{
+				2,
+				20001,
+				35
+			}
+		},
+		sub_display = {},
+		ignorePlatform = {},
+		limit_args = {},
+		drop_item = {
+			{
+				2,
+				81240,
+				1
+			}
+		},
+		first_icon = {
+			{
+				2,
+				86232,
+				1
+			},
+			{
+				1,
+				14,
+				2026
+			}
+		}
+	}
+	pg.base.pay_data_display[9026] = {
+		limit_group = 0,
+		name = "奇遇换装礼盒(2026)",
+		descrip_extra = "*礼盒将发送到邮箱，请注意查收。\n*重复获得已拥有的换装时，则自动置换成等价的钻石。",
+		type = 1,
+		second_text = "大量奖励",
+		id = 9026,
+		subject = "奇遇换装礼盒(2026)",
+		first_text = "随机换装和大量钻石",
+		package_sort_id = 0,
+		tip = "",
+		money = 198,
+		tip_open = 0,
+		tag = 2,
+		cash_show = 0,
+		gem = 0,
+		descrip = "可获得一件角色换装，2026钻，和大量其他奖励",
+		name_display = "奇遇换装礼盒(2026)",
+		limit_type = 2,
+		type_order = 2,
+		akashi_pick = 1,
+		package_tag = "",
+		picture = "fudai41",
+		extra_service = 3,
+		skin_inquire_relation = 86233,
+		limit_arg = 1,
+		id_str = "com.bilibili.blhx.zuanshi225",
+		first_pay_double = 0,
+		extra_gem = 0,
+		show_group = "",
+		package_tag_open = 0,
+		airijp_id = "com.yostarjp.azurlane.diamond213",
+		extra_service_item = {
+			{
+				2,
+				86233,
+				1
+			},
+			{
+				1,
+				14,
+				2026
+			},
+			{
+				2,
+				42086,
+				2
+			},
+			{
+				2,
+				15008,
+				50
+			},
+			{
+				2,
+				20001,
+				35
+			},
+			{
+				2,
+				15003,
+				12
+			},
+			{
+				1,
+				6,
+				100
+			}
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					10
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2026,
+					12,
+					17
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		display = {
+			{
+				2,
+				42086,
+				2
+			},
+			{
+				2,
+				15008,
+				50
+			},
+			{
+				2,
+				20001,
+				35
+			}
+		},
+		sub_display = {},
+		ignorePlatform = {},
+		limit_args = {},
+		drop_item = {
+			{
+				2,
+				81241,
+				1
+			}
+		},
+		first_icon = {
+			{
+				2,
+				86233,
+				1
+			},
+			{
+				1,
+				14,
+				2026
+			}
+		}
+	}
+	pg.base.pay_data_display[9027] = {
+		limit_group = 0,
+		name = "惊喜换装礼盒(2026)",
+		descrip_extra = "*礼盒将发送到邮箱，请注意查收。\n*拥有列表中的所有换装则转换为获得1080钻石。",
+		type = 1,
+		second_text = "大量奖励",
+		id = 9027,
+		subject = "惊喜换装礼盒(2026)",
+		first_text = "随机换装",
+		package_sort_id = 0,
+		tip = "",
+		money = 68,
+		tip_open = 0,
+		tag = 2,
+		cash_show = 0,
+		gem = 0,
+		descrip = "可获得列表中未拥有的L2D换装*1（拥有列表中所有换装则转换为获得钻石）和其他奖励",
+		name_display = "惊喜换装礼盒(2026)",
+		limit_type = 2,
+		type_order = 2,
+		akashi_pick = 1,
+		package_tag = "",
+		picture = "fudai_L2d_new",
+		extra_service = 3,
+		skin_inquire_relation = 86234,
+		limit_arg = 2,
+		id_str = "com.bilibili.blhx.zuanshi226",
+		first_pay_double = 0,
+		extra_gem = 0,
+		show_group = "",
+		package_tag_open = 0,
+		airijp_id = "com.yostarjp.azurlane.diamond214",
+		extra_service_item = {
+			{
+				2,
+				86234,
+				1
+			},
+			{
+				1,
+				1,
+				2000
+			},
+			{
+				1,
+				2,
+				1000
+			},
+			{
+				2,
+				15008,
+				20
+			}
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					10
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2026,
+					12,
+					17
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		display = {
+			{
+				1,
+				1,
+				2000
+			},
+			{
+				1,
+				2,
+				1000
+			},
+			{
+				2,
+				15008,
+				20
+			}
+		},
+		sub_display = {},
+		ignorePlatform = {},
+		limit_args = {},
+		drop_item = {
+			{
+				2,
+				81242,
+				1
+			}
+		},
+		first_icon = {
+			{
+				2,
+				86234,
+				1
+			}
+		}
+	}
+	pg.base.pay_data_display[9028] = {
+		limit_group = 0,
+		name = "心愿自选礼盒·I(2026)",
+		descrip_extra = "*礼盒将发送到邮箱，请注意查收。",
+		type = 0,
+		second_text = "",
+		id = 9028,
+		subject = "心愿自选礼盒·I(2026)",
+		first_text = "",
+		package_sort_id = 0,
+		first_icon = "",
+		money = 98,
+		tip = "",
+		tag = 2,
+		tip_open = 0,
+		gem = 0,
+		cash_show = 0,
+		descrip = "可获得980钻，心愿自选礼物盒1(2026)*1，和大量其他奖励",
+		limit_type = 2,
+		name_display = "心愿自选礼盒·I(2026)",
+		type_order = 2,
+		package_tag = "",
+		picture = "pack_2024_98",
+		akashi_pick = 1,
+		skin_inquire_relation = 0,
+		extra_service = 3,
+		id_str = "com.bilibili.blhx.zuanshi227",
+		first_pay_double = 0,
+		extra_gem = 0,
+		show_group = "",
+		limit_arg = 1,
+		package_tag_open = 0,
+		airijp_id = "com.yostarjp.azurlane.diamond215",
+		extra_service_item = {
+			{
+				2,
+				81247,
+				1
+			},
+			{
+				1,
+				14,
+				980
+			},
+			{
+				2,
+				16501,
+				100
+			},
+			{
+				2,
+				59010,
+				1000
+			}
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					10
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2026,
+					12,
+					17
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		display = {
+			{
+				2,
+				81247,
+				1
+			},
+			{
+				1,
+				14,
+				980
+			},
+			{
+				2,
+				16501,
+				100
+			}
+		},
+		sub_display = {},
+		ignorePlatform = {},
+		limit_args = {},
+		drop_item = {
+			{
+				2,
+				81243,
+				1
+			}
+		}
+	}
+	pg.base.pay_data_display[9029] = {
+		limit_group = 0,
+		name = "心愿自选礼盒·II(2026)",
+		descrip_extra = "*礼盒将发送到邮箱，请注意查收。",
+		type = 0,
+		second_text = "",
+		id = 9029,
+		subject = "心愿自选礼盒·II(2026)",
+		first_text = "",
+		package_sort_id = 0,
+		first_icon = "",
+		money = 198,
+		tip = "",
+		tag = 2,
+		tip_open = 0,
+		gem = 0,
+		cash_show = 0,
+		descrip = "可获得1980钻，心愿自选礼物盒2(2026)*1，和大量其他奖励",
+		limit_type = 2,
+		name_display = "心愿自选礼盒·II(2026)",
+		type_order = 2,
+		package_tag = "",
+		picture = "pack_2024_198",
+		akashi_pick = 1,
+		skin_inquire_relation = 0,
+		extra_service = 3,
+		id_str = "com.bilibili.blhx.zuanshi228",
+		first_pay_double = 0,
+		extra_gem = 0,
+		show_group = "",
+		limit_arg = 1,
+		package_tag_open = 0,
+		airijp_id = "com.yostarjp.azurlane.diamond216",
+		extra_service_item = {
+			{
+				2,
+				81248,
+				1
+			},
+			{
+				1,
+				14,
+				1980
+			},
+			{
+				2,
+				15008,
+				1000
+			},
+			{
+				2,
+				30114,
+				30
+			},
+			{
+				2,
+				59010,
+				2000
+			}
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					10
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2026,
+					12,
+					17
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		display = {
+			{
+				2,
+				81248,
+				1
+			},
+			{
+				1,
+				14,
+				1980
+			},
+			{
+				2,
+				15008,
+				1000
+			}
+		},
+		sub_display = {},
+		ignorePlatform = {},
+		limit_args = {},
+		drop_item = {
+			{
+				2,
+				81244,
+				1
+			}
+		}
+	}
+	pg.base.pay_data_display[9030] = {
+		limit_group = 0,
+		name = "心愿自选礼盒·III(2026)",
+		descrip_extra = "*礼盒将发送到邮箱，请注意查收。",
+		type = 0,
+		second_text = "",
+		id = 9030,
+		subject = "心愿自选礼盒·III(2026)",
+		first_text = "",
+		package_sort_id = 0,
+		first_icon = "",
+		money = 328,
+		tip = "",
+		tag = 2,
+		tip_open = 0,
+		gem = 0,
+		cash_show = 0,
+		descrip = "可获得3280钻，心愿自选礼物盒3(2026)*1，和大量其他奖励",
+		limit_type = 2,
+		name_display = "心愿自选礼盒·III(2026)",
+		type_order = 2,
+		package_tag = "",
+		picture = "pack_2024_328",
+		akashi_pick = 1,
+		skin_inquire_relation = 0,
+		extra_service = 3,
+		id_str = "com.bilibili.blhx.zuanshi229",
+		first_pay_double = 0,
+		extra_gem = 0,
+		show_group = "",
+		limit_arg = 1,
+		package_tag_open = 0,
+		airijp_id = "com.yostarjp.azurlane.diamond217",
+		extra_service_item = {
+			{
+				2,
+				81249,
+				1
+			},
+			{
+				1,
+				14,
+				3280
+			},
+			{
+				2,
+				15012,
+				150
+			},
+			{
+				2,
+				15008,
+				2000
+			},
+			{
+				2,
+				16004,
+				2
+			},
+			{
+				2,
+				16014,
+				2
+			},
+			{
+				2,
+				16024,
+				2
+			},
+			{
+				2,
+				16032,
+				30
+			}
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					10
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2026,
+					12,
+					17
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		display = {
+			{
+				2,
+				81249,
+				1
+			},
+			{
+				1,
+				14,
+				3280
+			},
+			{
+				2,
+				15012,
+				150
+			}
+		},
+		sub_display = {},
+		ignorePlatform = {},
+		limit_args = {},
+		drop_item = {
+			{
+				2,
+				81245,
+				1
+			}
+		}
+	}
 	pg.base.pay_data_display[1000] = {
 		limit_group = 0,
 		name = "特许巡游凭证",
@@ -18092,6 +18843,87 @@ end)()
 		},
 		sub_display = {
 			7306,
+			200
+		},
+		ignorePlatform = {},
+		limit_args = {},
+		drop_item = {}
+	}
+	pg.base.pay_data_display[1307] = {
+		limit_group = 0,
+		name = "冬日特许巡游凭证(2026.12)",
+		descrip_extra = "*需要通过任务达成对应巡游进度后才可获取",
+		type = 0,
+		second_text = "",
+		id = 1307,
+		subject = "冬日特许巡游凭证(2026.12)",
+		first_text = "",
+		package_sort_id = 0,
+		first_icon = "",
+		money = 50,
+		tip = "",
+		tag = 2,
+		tip_open = 0,
+		gem = 0,
+		cash_show = 0,
+		descrip = "可获得200巡游点数，同时解锁特许巡游奖励",
+		limit_type = 2,
+		name_display = "冬日特许巡游凭证(2026.12)",
+		type_order = 6,
+		package_tag = "",
+		picture = "battlepass_winter_1",
+		akashi_pick = 1,
+		skin_inquire_relation = 0,
+		extra_service = 4,
+		id_str = "com.bilibili.blhx.battlepass305",
+		first_pay_double = 0,
+		extra_gem = 0,
+		show_group = "",
+		limit_arg = 1,
+		package_tag_open = 0,
+		airijp_id = "com.yostarjp.azurlane.seasonpass304",
+		extra_service_item = {
+			{
+				8,
+				65112,
+				200
+			}
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					10
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2026,
+					12,
+					30
+				},
+				{
+					22,
+					59,
+					59
+				}
+			}
+		},
+		display = {
+			{
+				8,
+				65112,
+				200
+			}
+		},
+		sub_display = {
+			7307,
 			200
 		},
 		ignorePlatform = {},
@@ -21627,6 +22459,8 @@ end)()
 			}
 		}
 	}
+end)()
+;(function()
 	pg.base.pay_data_display[2041] = {
 		limit_group = 0,
 		name = "海上传奇支援组合包(250109)",
@@ -22248,8 +23082,6 @@ end)()
 			}
 		}
 	}
-end)()
-;(function()
 	pg.base.pay_data_display[2048] = {
 		limit_group = 0,
 		name = "海上传奇支援组合包(250417)",

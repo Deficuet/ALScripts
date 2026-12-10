@@ -58,13 +58,17 @@ function var_0_0.GetFlagShip(arg_8_0)
 end
 
 function var_0_0.SetPainting(arg_9_0)
-	arg_9_0:ReturnPainting()
-
 	local var_9_0 = arg_9_0:GetFlagShip():getPainting()
 
 	arg_9_0.paintingName = var_9_0
 
-	setPaintingPrefabAsync(arg_9_0.painting, var_9_0, "jiesuan")
+	arg_9_0._loader:GetPaintingPrefab({
+		arg_9_0.painting,
+		var_9_0,
+		"jiesuan",
+		nil,
+		"commanderpainting/"
+	}, true, nil)
 end
 
 function var_0_0.UpdateCommanders(arg_10_0)
@@ -115,24 +119,14 @@ function var_0_0.UpdateDialogue(arg_14_0)
 	arg_14_0.expTxt.text = var_14_1
 end
 
-function var_0_0.ReturnPainting(arg_15_0)
-	if arg_15_0.paintingName then
-		retPaintingPrefab(arg_15_0.painting, arg_15_0.paintingName)
-
-		arg_15_0.paintingName = nil
-	end
-end
-
-function var_0_0.OnDestroy(arg_16_0)
-	arg_16_0:ReturnPainting()
-
-	for iter_16_0, iter_16_1 in pairs(arg_16_0.cards) do
-		iter_16_1:Dispose()
+function var_0_0.OnDestroy(arg_15_0)
+	for iter_15_0, iter_15_1 in pairs(arg_15_0.cards) do
+		iter_15_1:Dispose()
 	end
 
-	arg_16_0:Hide()
+	arg_15_0:Hide()
 
-	arg_16_0.cards = nil
+	arg_15_0.cards = nil
 end
 
 return var_0_0

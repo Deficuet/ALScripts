@@ -49,7 +49,7 @@ local function var_0_1(arg_1_0)
 				end
 
 				if arg_1_0.resIcon then
-					LoadImageSpriteAsync(arg_1_0.resIcon, arg_3_2:Find("target/icon"), false)
+					LoadImageSpriteAsync(arg_1_0.resIcon, "", arg_3_2:Find("target/icon"), false)
 				end
 
 				setActive(arg_3_2:Find("target/icon"), arg_1_0.resIcon)

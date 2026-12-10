@@ -1,8 +1,9 @@
 local var_0_0 = class("WSMapArtifact", import("...BaseEntity"))
 
 var_0_0.Fields = {
-	transform = "userdata",
+	request = "table",
 	prefab = "string",
+	transform = "userdata",
 	theme = "table",
 	attachment = "table",
 	moduleTF = "userdata",
@@ -34,28 +35,23 @@ function var_0_0.Load(arg_4_0)
 	local var_4_0 = arg_4_0.item_info[3]
 
 	arg_4_0.prefab = var_4_0
+	arg_4_0.request = arg_4_0:GetLoader():GetPrefab(WorldConst.ResChapterPrefab .. var_4_0, var_4_0, true, function(arg_5_0)
+		arg_4_0.moduleTF = tf(arg_5_0)
 
-	local var_4_1 = PoolMgr.GetInstance()
-
-	var_4_1:GetPrefab(WorldConst.ResChapterPrefab .. var_4_0, var_4_0, true, function(arg_5_0)
-		if arg_4_0.prefab then
-			arg_4_0.moduleTF = tf(arg_5_0)
-
-			arg_4_0.moduleTF:SetParent(arg_4_0.transform, false)
-			arg_4_0:Init()
-		else
-			var_4_1:ReturnPrefab(WorldConst.ResChapterPrefab .. var_4_0, var_4_0, arg_5_0)
-		end
+		arg_4_0.moduleTF:SetParent(arg_4_0.transform, false)
+		arg_4_0:Init()
 	end)
 end
 
 function var_0_0.Unload(arg_6_0)
-	if arg_6_0.prefab and arg_6_0.moduleTF then
-		PoolMgr.GetInstance():ReturnPrefab(WorldConst.ResChapterPrefab .. arg_6_0.prefab, arg_6_0.prefab, arg_6_0.moduleTF.gameObject, true)
-	end
-
 	arg_6_0.prefab = nil
 	arg_6_0.moduleTF = nil
+
+	if arg_6_0.request then
+		arg_6_0:GetLoader():CancelRequest(arg_6_0.request)
+
+		arg_6_0.request = nil
+	end
 end
 
 function var_0_0.Init(arg_7_0)

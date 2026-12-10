@@ -36,7 +36,7 @@ end
 function var_0_0.Update(arg_5_0)
 	local var_5_0 = arg_5_0.info
 
-	arg_5_0.loader:GetPrefabBYStopLoading("chapter/" .. var_5_0.item, var_5_0.item, function(arg_6_0)
+	arg_5_0.cellRequest = arg_5_0:GetLoader():GetPrefab("chapter/" .. var_5_0.item, var_5_0.item, true, function(arg_6_0)
 		local var_6_0 = arg_6_0.transform
 
 		var_6_0.name = var_5_0.item
@@ -47,7 +47,7 @@ function var_0_0.Update(arg_5_0)
 
 		arg_5_0:RecordCanvasOrder(var_6_0)
 		arg_5_0:AddCanvasOrder(var_6_0, arg_5_0:GetCurrentOrder())
-	end, "ChapterItem" .. arg_5_0.line.row .. "_" .. arg_5_0.line.column)
+	end)
 end
 
 function var_0_0.UpdateAsset(arg_7_0, arg_7_1)
@@ -60,41 +60,42 @@ function var_0_0.UpdateAsset(arg_7_0, arg_7_1)
 	arg_7_0:Update()
 end
 
-function var_0_0.ClearLoader(arg_8_0)
-	return
+function var_0_0.Clear(arg_8_0)
+	if arg_8_0.cellRequest then
+		arg_8_0:GetLoader():CancelRequest(arg_8_0.cellRequest)
+
+		arg_8_0.cellRequest = nil
+	end
+
+	var_0_0.super.Clear(arg_8_0)
 end
 
-function var_0_0.Clear(arg_9_0)
-	arg_9_0.loader:ClearRequest("ChapterItem" .. arg_9_0.line.row .. "_" .. arg_9_0.line.column)
-	var_0_0.super.Clear(arg_9_0)
-end
-
-function var_0_0.TransformItemAsset(arg_10_0, arg_10_1)
-	if type(arg_10_1) ~= "string" then
+function var_0_0.TransformItemAsset(arg_9_0, arg_9_1)
+	if type(arg_9_1) ~= "string" then
 		return
 	end
 
-	local var_10_0 = arg_10_0:getConfig("ItemTransformPattern")
+	local var_9_0 = arg_9_0:getConfig("ItemTransformPattern")
 
-	if type(var_10_0) ~= "table" then
-		return arg_10_1
+	if type(var_9_0) ~= "table" then
+		return arg_9_1
 	end
 
-	_.each(arg_10_0:getExtraFlags(), function(arg_11_0)
-		if var_10_0[arg_11_0] and (function()
-			local var_12_0 = var_10_0[arg_11_0][3]
+	_.each(arg_9_0:getExtraFlags(), function(arg_10_0)
+		if var_9_0[arg_10_0] and (function()
+			local var_11_0 = var_9_0[arg_10_0][3]
 
-			if not var_12_0 then
+			if not var_11_0 then
 				return true
 			end
 
-			return var_12_0 >= math.random()
+			return var_11_0 >= math.random()
 		end)() then
-			arg_10_1 = string.gsub(arg_10_1, var_10_0[arg_11_0][1], var_10_0[arg_11_0][2])
+			arg_9_1 = string.gsub(arg_9_1, var_9_0[arg_10_0][1], var_9_0[arg_10_0][2])
 		end
 	end)
 
-	return arg_10_1
+	return arg_9_1
 end
 
 return var_0_0

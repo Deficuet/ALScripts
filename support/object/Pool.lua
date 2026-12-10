@@ -1,12 +1,11 @@
 pg = pg or {}
 
 local var_0_0 = pg
-local var_0_1 = require("Mgr/Pool/PoolUtil")
-local var_0_2 = class("Pool")
+local var_0_1 = class("Pool")
 
-var_0_0.Pool = var_0_2
+var_0_0.Pool = var_0_1
 
-function var_0_2.Ctor(arg_1_0, arg_1_1, arg_1_2, arg_1_3, arg_1_4, arg_1_5, arg_1_6)
+function var_0_1.Ctor(arg_1_0, arg_1_1, arg_1_2, arg_1_3, arg_1_4, arg_1_5, arg_1_6)
 	assert(arg_1_2, "template or transform should exist")
 
 	arg_1_0.template = arg_1_2
@@ -22,7 +21,7 @@ function var_0_2.Ctor(arg_1_0, arg_1_1, arg_1_2, arg_1_3, arg_1_4, arg_1_5, arg_
 	arg_1_0.resizeTime = arg_1_4
 end
 
-function var_0_2.InitSize(arg_2_0, arg_2_1)
+function var_0_1.InitSize(arg_2_0, arg_2_1)
 	arg_2_1 = arg_2_1 or arg_2_0.min
 
 	local var_2_0 = {}
@@ -38,23 +37,23 @@ function var_0_2.InitSize(arg_2_0, arg_2_1)
 	return arg_2_0
 end
 
-function var_0_2.SetInitFuncs(arg_3_0, arg_3_1)
+function var_0_1.SetInitFuncs(arg_3_0, arg_3_1)
 	arg_3_0.initFunc = arg_3_1
 end
 
-function var_0_2.SetRecycleFuncs(arg_4_0, arg_4_1)
+function var_0_1.SetRecycleFuncs(arg_4_0, arg_4_1)
 	arg_4_0.recycleFunc = arg_4_1
 end
 
-function var_0_2.IsEmpty(arg_5_0)
+function var_0_1.IsEmpty(arg_5_0)
 	return arg_5_0.usedEnd == arg_5_0.list.Tail
 end
 
-function var_0_2.GetRootTF(arg_6_0)
+function var_0_1.GetRootTF(arg_6_0)
 	return arg_6_0.parentTF
 end
 
-function var_0_2.GetObject(arg_7_0)
+function var_0_1.GetObject(arg_7_0)
 	local var_7_0
 	local var_7_1 = arg_7_0.usedEnd
 
@@ -108,7 +107,7 @@ function var_0_2.GetObject(arg_7_0)
 	return var_7_0
 end
 
-function var_0_2.ResetParent(arg_8_0, arg_8_1)
+function var_0_1.ResetParent(arg_8_0, arg_8_1)
 	arg_8_0.parentTF = arg_8_1
 
 	for iter_8_0 in arg_8_0.list:Iterator() do
@@ -116,7 +115,7 @@ function var_0_2.ResetParent(arg_8_0, arg_8_1)
 	end
 end
 
-function var_0_2.Recycle(arg_9_0, arg_9_1)
+function var_0_1.Recycle(arg_9_0, arg_9_1)
 	local var_9_0 = arg_9_0.map[arg_9_1]
 
 	if var_9_0 == nil then
@@ -147,7 +146,7 @@ function var_0_2.Recycle(arg_9_0, arg_9_1)
 	var_9_0.liveTime = var_0_0.TimeMgr.GetInstance():GetCombatTime() + arg_9_0.resizeTime
 end
 
-function var_0_2.AllRecycle(arg_10_0)
+function var_0_1.AllRecycle(arg_10_0)
 	local var_10_0 = {}
 
 	for iter_10_0, iter_10_1 in pairs(arg_10_0.map) do
@@ -159,7 +158,7 @@ function var_0_2.AllRecycle(arg_10_0)
 	end
 end
 
-function var_0_2.Resize(arg_11_0)
+function var_0_1.Resize(arg_11_0)
 	if arg_11_0.list.Count <= arg_11_0.min then
 		return
 	end
@@ -180,7 +179,7 @@ function var_0_2.Resize(arg_11_0)
 			break
 		end
 
-		var_0_1.Destroy(var_11_0.Data)
+		PoolUtil.Destroy(var_11_0.Data)
 
 		var_11_0 = var_11_0.Next, arg_11_0.list:Remove(var_11_0)
 		var_11_2 = var_11_2 + 1
@@ -191,9 +190,9 @@ function var_0_2.Resize(arg_11_0)
 	end
 end
 
-function var_0_2.Dispose(arg_12_0)
+function var_0_1.Dispose(arg_12_0)
 	for iter_12_0 in arg_12_0.list:Iterator() do
-		var_0_1.Destroy(iter_12_0.Data)
+		PoolUtil.Destroy(iter_12_0.Data)
 	end
 
 	arg_12_0.list = nil

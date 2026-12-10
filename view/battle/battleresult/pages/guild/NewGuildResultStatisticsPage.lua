@@ -3,7 +3,7 @@ local var_0_0 = class("NewGuildResultStatisticsPage", import("..NewBattleResultS
 function var_0_0.UpdateGrade(arg_1_0)
 	local var_1_0 = "battlescore/grade_label_clear"
 
-	LoadImageSpriteAsync(var_1_0, arg_1_0.gradeTxt, false)
+	LoadImageSpriteAsync(var_1_0, "", arg_1_0.gradeTxt, false)
 	setActive(arg_1_0.gradeIcon, false)
 end
 

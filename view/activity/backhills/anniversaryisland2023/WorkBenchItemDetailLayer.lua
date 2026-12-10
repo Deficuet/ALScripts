@@ -5,7 +5,7 @@ function var_0_0.getUIName(arg_1_0)
 end
 
 function var_0_0.init(arg_2_0)
-	arg_2_0.loader = AutoLoader.New()
+	return
 end
 
 function var_0_0.didEnter(arg_3_0)
@@ -40,8 +40,8 @@ local var_0_1 = "ui/AtelierCommonUI_atlas"
 function var_0_0.UpdateItem(arg_8_0, arg_8_1, arg_8_2)
 	local var_8_0 = "icon_frame_" .. arg_8_2:GetRarity()
 
-	arg_8_0.loader:GetSpriteQuiet(var_0_1, var_8_0, arg_8_1)
-	arg_8_0.loader:GetSpriteQuiet(arg_8_2:GetIconPath(), "", arg_8_1:Find("Icon"))
+	arg_8_0._loader:GetImageSprite(var_0_1, var_8_0, arg_8_1)
+	arg_8_0._loader:GetImageSprite(arg_8_2:GetIconPath(), "", arg_8_1:Find("Icon"))
 
 	if not IsNil(arg_8_1:Find("Text")) then
 		setText(arg_8_1:Find("Text"), arg_8_2.count)
@@ -50,7 +50,6 @@ end
 
 function var_0_0.willExit(arg_9_0)
 	pg.UIMgr.GetInstance():UnOverlayPanel(arg_9_0._tf)
-	arg_9_0.loader:Clear()
 end
 
 return var_0_0

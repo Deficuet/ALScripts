@@ -84,7 +84,7 @@ function var_0_0.Flush(arg_4_0)
 		arg_4_0.iconTip:SetActive(false)
 	end
 
-	LoadImageSpriteAsync("eventtype/" .. arg_4_0.event.template.icon, arg_4_0.iconType, true)
+	LoadImageSpriteAsync("eventtype/" .. arg_4_0.event.template.icon, "", arg_4_0.iconType, true)
 
 	local var_4_0 = arg_4_0.event:IsActivityType()
 

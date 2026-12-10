@@ -40,13 +40,11 @@ function var_0_0.LoadTimeline(arg_8_0, arg_8_1, arg_8_2, arg_8_3, arg_8_4)
 
 	for iter_8_0, iter_8_1 in ipairs(var_8_0) do
 		table.insert(var_8_1, function(arg_9_0)
-			local var_9_0 = IslandAssetLoadDispatcher.Instance:Enqueue(iter_8_1.name, "", typeof(UnityEngine.Playables.PlayableAsset), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_10_0)
-				local var_10_0 = Object.Instantiate(arg_10_0)
-
-				var_8_2[iter_8_0] = var_10_0
+			local var_9_0 = IslandAssetLoadDispatcher.Instance:Enqueue(iter_8_1.name, "", typeof(UnityEngine.Playables.PlayableAsset), function(arg_10_0)
+				var_8_2[iter_8_0] = arg_10_0
 
 				arg_9_0()
-			end), true, true)
+			end)
 
 			arg_8_0:AddLoadingID(var_9_0)
 		end)

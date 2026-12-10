@@ -89,6 +89,7 @@ function var_0_0.InitUI(arg_2_0, arg_2_1)
 	arg_2_0.boundContainer = findTF(arg_2_0.content, "bound")
 	arg_2_0.charContentEvents = {}
 	arg_2_0.charContentCollider = {}
+	arg_2_0._loader = pg.AutoLoaderMgr.GetInstance():GetAutoLoader(nil, AutoLoader)
 	arg_2_0.items = {}
 
 	for iter_2_0 = 0, arg_2_0.pos.childCount - 1 do
@@ -154,7 +155,7 @@ function var_0_0.InitUI(arg_2_0, arg_2_1)
 	arg_2_0.bataiTf = findTF(arg_2_0.pos, "batai")
 	arg_2_0.coinChar = nil
 
-	PoolMgr.GetInstance():GetSpineChar(var_0_3, true, function(arg_4_0)
+	arg_2_0._loader:GetSpineChar(var_0_3, true, function(arg_4_0)
 		arg_2_0.coinChar = tf(arg_4_0)
 
 		tf(arg_4_0):GetComponent(typeof(SpineAnimUI)):SetAction("stand2", 0)
@@ -455,10 +456,10 @@ function var_0_0.isPointInMatrix(arg_21_0, arg_21_1, arg_21_2, arg_21_3, arg_21_
 end
 
 function var_0_0.Dispose(arg_22_0)
-	if arg_22_0.coinChar then
-		PoolMgr.GetInstance():ReturnSpineChar(var_0_3, go(arg_22_0.coinChar))
+	if arg_22_0._loader then
+		pg.AutoLoaderMgr.GetInstance():ReleaseAutoLoader(tostring(arg_22_0._loader))
 
-		arg_22_0.coinChar = nil
+		arg_22_0._loader = nil
 	end
 
 	if arg_22_0.chars and #arg_22_0.chars > 0 then

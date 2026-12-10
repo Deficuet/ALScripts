@@ -970,7 +970,7 @@ function var_0_0.initUI(arg_91_0)
 
 		local var_91_4 = iter_91_0
 
-		GetSpriteFromAtlasAsync("ui/minigameui/curlinggameui_atlas", "text_" .. var_91_4, function(arg_100_0)
+		LoadSpriteAsync("ui/minigameui/curlinggameui_atlas", "text_" .. var_91_4, function(arg_100_0)
 			setImageSprite(var_91_3:Find("bg/text"), arg_100_0, true)
 		end)
 		setActive(var_91_3, true)

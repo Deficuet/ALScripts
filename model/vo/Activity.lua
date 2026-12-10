@@ -1153,6 +1153,10 @@ function var_0_0.activityTasksSubTypeFunc(arg_104_0, arg_104_1)
 				return true
 			end
 		end
+
+		if arg_104_0:getConfig("config_client").storys then
+			return ActivitySpStoryNode.HasReadableStory(arg_104_0)
+		end
 	end
 
 	if arg_104_1 == TASK_SUB_TYPE_CLIENT_TRIGGER then

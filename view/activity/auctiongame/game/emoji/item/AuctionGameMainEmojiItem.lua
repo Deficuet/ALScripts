@@ -36,52 +36,41 @@ function var_0_0.didEnter(arg_4_0, arg_4_1)
 
 	local var_4_0 = pg.emoji_template[arg_4_1]
 
-	PoolMgr.GetInstance():GetPrefab("emoji/" .. var_4_0.pic, var_4_0.pic, true, function(arg_5_0)
-		if not IsNil(arg_4_0._tf) then
-			arg_5_0.name = var_4_0.pic
+	arg_4_0.requestEmoji = arg_4_0:GetLoader():GetPrefab("emoji/" .. var_4_0.pic, var_4_0.pic, true, function(arg_5_0)
+		arg_5_0.name = var_4_0.pic
 
-			local var_5_0 = arg_5_0:GetComponent(typeof(Image))
+		local var_5_0 = arg_5_0:GetComponent(typeof(Image))
 
-			if var_5_0 then
-				var_5_0.preserveAspect = true
-			end
-
-			tf(arg_5_0).anchoredPosition = Vector2.zero
-			rtf(arg_5_0).sizeDelta = Vector2.New(210, 210)
-
-			local var_5_1 = arg_5_0:GetComponent("Animator")
-
-			if var_5_1 then
-				var_5_1.enabled = false
-			end
-
-			local var_5_2 = arg_5_0:GetComponent("CriManaEffectUI")
-
-			if var_5_2 then
-				var_5_2:Pause(true)
-			end
-
-			setParent(arg_5_0, arg_4_0._tf)
-
-			arg_4_0.emojiTf = arg_5_0
-		else
-			PoolMgr.GetInstance():ReturnPrefab("emoji/" .. var_4_0.pic, var_4_0.pic, arg_5_0)
+		if var_5_0 then
+			var_5_0.preserveAspect = true
 		end
+
+		tf(arg_5_0).anchoredPosition = Vector2.zero
+		rtf(arg_5_0).sizeDelta = Vector2.New(210, 210)
+
+		local var_5_1 = arg_5_0:GetComponent("Animator")
+
+		if var_5_1 then
+			var_5_1.enabled = false
+		end
+
+		local var_5_2 = arg_5_0:GetComponent("CriManaEffectUI")
+
+		if var_5_2 then
+			var_5_2:Pause(true)
+		end
+
+		setParent(arg_5_0, arg_4_0._tf)
+
+		arg_4_0.emojiTf = arg_5_0
 	end)
+
 	arg_4_0:Show(true)
 end
 
 function var_0_0.ReturnEmoji(arg_6_0)
-	if not arg_6_0.id then
-		return
-	end
-
-	if not IsNil(arg_6_0.emojiTf) then
-		local var_6_0 = pg.emoji_template[arg_6_0.id]
-
-		PoolMgr.GetInstance():ReturnPrefab("emoji/" .. var_6_0.pic, var_6_0.pic, arg_6_0.emojiTf)
-
-		arg_6_0.emojiTf = nil
+	if arg_6_0.requestEmoji then
+		arg_6_0:GetLoader():CancelRequest(arg_6_0.requestEmoji)
 	end
 end
 

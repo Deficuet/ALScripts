@@ -390,7 +390,7 @@ local function var_0_14(arg_49_0, arg_49_1)
 		end,
 		UpdateStyle = function(arg_51_0)
 			local var_51_0 = arg_51_0.cell
-			local var_51_1 = GetSpriteFromAtlas("ui/activityuipage/monopolycar_atlas", var_51_0.config.icon)
+			local var_51_1 = LoadSprite("ui/activityuipage/monopolycar_atlas", var_51_0.config.icon)
 
 			arg_51_0._img.sprite = var_51_1
 
@@ -545,6 +545,12 @@ function var_0_0.SetUp(arg_68_0, arg_68_1, arg_68_2)
 	arg_68_0._go = go(var_68_0)
 	arg_68_0.models = {}
 
+	for iter_68_0, iter_68_1 in ipairs(arg_68_0.requestList or {}) do
+		arg_68_0._loader:CancelRequest(iter_68_1)
+	end
+
+	arg_68_0.requestList = {}
+
 	parallelAsync({
 		function(arg_69_0)
 			local var_69_0 = Ship.New({
@@ -553,11 +559,11 @@ function var_0_0.SetUp(arg_68_0, arg_68_1, arg_68_2)
 			})
 			local var_69_1 = var_69_0:getPrefab()
 
-			PoolMgr.GetInstance():GetSpineChar(var_69_1, true, function(arg_70_0)
+			table.insert(arg_68_0.requestList, arg_68_0._loader:GetSpineChar(var_69_1, true, function(arg_70_0)
 				arg_68_0.models[var_69_0.configId] = arg_70_0
 
 				arg_69_0()
-			end)
+			end))
 		end,
 		function(arg_71_0)
 			onNextTick(arg_71_0)
@@ -633,6 +639,7 @@ function var_0_0.init(arg_75_0)
 	arg_75_0.advancecLabel = arg_75_0._tf:Find("AD/rp_text/label")
 	arg_75_0.advanceImage = arg_75_0._tf:Find("AD/rp_text/sp_img")
 	arg_75_0.advanceTxt = arg_75_0._tf:Find("AD/rp_text/sp_img/Text"):GetComponent(typeof(Text))
+	arg_75_0._loader = pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
 end
 
 function var_0_0.updateNextRedPacketStep(arg_76_0)
@@ -649,7 +656,7 @@ end
 
 function var_0_0.updateValue(arg_78_0, arg_78_1)
 	if arg_78_1 ~= 0 then
-		arg_78_0.valueImg.sprite = GetSpriteFromAtlas("ui/activityuipage/monopoly_atlas", arg_78_1)
+		arg_78_0.valueImg.sprite = LoadSprite("ui/activityuipage/monopoly_atlas", arg_78_1)
 
 		arg_78_0.valueImg:SetNativeSize()
 	end
@@ -946,8 +953,16 @@ function var_0_0.getTpl(arg_121_0, arg_121_1, arg_121_2)
 end
 
 function var_0_0.Destroy(arg_122_0)
-	for iter_122_0, iter_122_1 in pairs(arg_122_0.cellTFs) do
-		iter_122_1:Dispose()
+	if arg_122_0.requestList then
+		for iter_122_0, iter_122_1 in ipairs(arg_122_0.requestList or {}) do
+			arg_122_0._loader:CancelRequest(iter_122_1)
+		end
+
+		arg_122_0.requestList = nil
+	end
+
+	for iter_122_2, iter_122_3 in pairs(arg_122_0.cellTFs) do
+		iter_122_3:Dispose()
 	end
 
 	arg_122_0.charCard:Dispose()

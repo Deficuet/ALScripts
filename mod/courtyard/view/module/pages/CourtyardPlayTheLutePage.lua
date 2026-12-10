@@ -148,7 +148,7 @@ end
 function var_0_0.InitKey(arg_12_0, arg_12_1, arg_12_2, arg_12_3)
 	local var_12_0 = arg_12_1:Find("Text"):GetComponent(typeof(Image))
 
-	var_12_0.sprite = GetSpriteFromAtlas("ui/CourtyardLute_atlas", arg_12_2)
+	var_12_0.sprite = LoadSprite("ui/CourtyardLute_atlas", arg_12_2)
 
 	var_12_0:SetNativeSize()
 

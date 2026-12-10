@@ -13,7 +13,7 @@ function var_0_0.Ctor(arg_1_0, arg_1_1)
 			local var_2_1 = NewEducateHelper.GetDropConfig(var_2_0)
 			local var_2_2 = var_2_1.icon or var_2_1.item_icon
 
-			LoadImageSpriteAsync("neweducateicon/" .. var_2_2, arg_2_2:Find("icon"))
+			LoadImageSpriteAsync("neweducateicon/" .. var_2_2, "", arg_2_2:Find("icon"))
 			setText(arg_2_2:Find("name"), var_2_1.name)
 
 			if var_2_0.number > 0 then
@@ -63,7 +63,7 @@ function var_0_0.PlayPolaroid(arg_7_0, arg_7_1, arg_7_2)
 		function(arg_8_0)
 			local var_8_0 = pg.child2_polaroid[arg_7_1.id]
 
-			LoadImageSpriteAsync("neweducateicon/" .. var_8_0.pic, arg_7_0.polaroidTF:Find("content/mask/icon"), true)
+			LoadImageSpriteAsync("neweducateicon/" .. var_8_0.pic, "", arg_7_0.polaroidTF:Find("content/mask/icon"), true)
 			setText(arg_7_0.polaroidTF:Find("content/desc"), var_8_0.title)
 			onDelayTick(function()
 				arg_8_0()

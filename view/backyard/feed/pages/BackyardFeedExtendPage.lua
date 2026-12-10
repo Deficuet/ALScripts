@@ -38,7 +38,7 @@ function var_0_0.Show(arg_7_0, arg_7_1, arg_7_2)
 	local var_7_1 = var_7_0.resource_type
 	local var_7_2 = var_7_0.resource_num
 
-	LoadSpriteAtlasAsync("props/" .. id2res(var_7_1), "", function(arg_8_0)
+	LoadSpriteAsync("props/" .. id2res(var_7_1), "", function(arg_8_0)
 		arg_7_0.icon.sprite = arg_8_0
 		tf(arg_7_0.icon.gameObject).sizeDelta = Vector2(50, 50)
 	end)

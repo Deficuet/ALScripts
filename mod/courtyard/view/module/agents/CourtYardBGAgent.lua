@@ -25,11 +25,9 @@ function var_0_0.Switch(arg_2_0, arg_2_1, arg_2_2)
 end
 
 function var_0_0.LoadBG(arg_3_0, arg_3_1)
-	PoolMgr.GetInstance():GetPrefab("BackyardBG/" .. arg_3_1, arg_3_1, true, function(arg_4_0)
-		if arg_3_0.exited then
-			PoolMgr.GetInstance():ReturnPrefab("BackyardBG/" .. arg_3_1, arg_3_1, arg_4_0)
-		end
+	assert(not arg_3_0.request)
 
+	arg_3_0.request = arg_3_0:GetLoader():GetPrefab("BackyardBG/" .. arg_3_1, arg_3_1, true, function(arg_4_0)
 		arg_4_0.name = arg_3_1
 
 		setParent(arg_4_0, arg_3_0._tf)
@@ -41,13 +39,13 @@ function var_0_0.LoadBG(arg_3_0, arg_3_1)
 end
 
 function var_0_0.Clear(arg_5_0)
-	if arg_5_0.prefab then
-		local var_5_0 = arg_5_0.prefab.name
+	if arg_5_0.request then
+		arg_5_0:GetLoader():CancelRequest(arg_5_0.request)
 
-		PoolMgr.GetInstance():ReturnPrefab("BackyardBG/" .. var_5_0, var_5_0, arg_5_0.prefab)
-
-		arg_5_0.prefab = nil
+		arg_5_0.request = nil
 	end
+
+	arg_5_0.prefab = nil
 end
 
 function var_0_0.ClearByName(arg_6_0, arg_6_1)

@@ -212,28 +212,28 @@ function var_0_0.GetTerrainEffectRes(arg_12_0, arg_12_1, arg_12_2)
 	if arg_12_0 == WorldMapCell.TerrainStream then
 		local var_12_0 = var_0_0.TerrainStreamRes[arg_12_1]
 
-		return "world/object/" .. var_12_0, var_12_0
+		return "world/object/" .. var_12_0, ""
 	elseif arg_12_0 == WorldMapCell.TerrainWind then
 		local var_12_1 = var_0_0.TerrainWindRes[arg_12_1]
 
-		return "world/object/" .. var_12_1, var_12_1
+		return "world/object/" .. var_12_1, ""
 	elseif arg_12_0 == WorldMapCell.TerrainIce then
-		return "world/object/ice", "ice"
+		return "world/object/ice", ""
 	elseif arg_12_0 == WorldMapCell.TerrainPoison then
 		local var_12_2 = var_0_0.TerrainPoisonRes[arg_12_2]
 
-		return "world/object/" .. var_12_2, var_12_2
+		return "world/object/" .. var_12_2, ""
 	end
 
 	assert(false)
 end
 
 function var_0_0.GetWindEffect()
-	return "world/object/longjuanfeng", "longjuanfeng"
+	return "world/object/longjuanfeng", ""
 end
 
 function var_0_0.GetBuffEffect(arg_14_0)
-	return "ui/" .. arg_14_0, arg_14_0
+	return "ui/" .. arg_14_0, ""
 end
 
 var_0_0.PoisonEffect = "san_low"

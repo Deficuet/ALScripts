@@ -579,7 +579,7 @@ function var_0_0.createShipItem(arg_52_0, arg_52_1)
 			if arg_54_0.shipBluePrintVO.id > 0 then
 				local var_54_0 = "shipdesignicon/" .. arg_54_0.shipBluePrintVO:getShipVO():getPainting()
 
-				LoadSpriteAsync(var_54_0, function(arg_55_0)
+				LoadSpriteAsync(var_54_0, "", function(arg_55_0)
 					if arg_54_0.shipBluePrintVO.id > 0 and string.find(arg_55_0.name, arg_54_0.shipBluePrintVO:getShipVO():getPainting()) then
 						setImageSprite(arg_54_0.icon, arg_55_0)
 					end
@@ -622,7 +622,7 @@ function var_0_0.createShipItem(arg_52_0, arg_52_1)
 			else
 				local var_54_2 = "shipdesignicon/empty"
 
-				LoadSpriteAsync(var_54_2, function(arg_61_0)
+				LoadSpriteAsync(var_54_2, "", function(arg_61_0)
 					if arg_54_0.shipBluePrintVO.id < 0 then
 						setImageSprite(arg_54_0.icon, arg_61_0)
 					end
@@ -1817,7 +1817,7 @@ function var_0_0.updateInfo(arg_138_0)
 		setActive(var_138_7:Find("empty_star_tpl"), true)
 	end
 
-	local var_138_8 = GetSpriteFromAtlas("shiptype", var_138_1:getShipType())
+	local var_138_8 = LoadSprite("shiptype", var_138_1:getShipType())
 
 	if not var_138_8 then
 		warning("找不到船形, shipConfigId: " .. var_138_1.configId)
@@ -1931,12 +1931,16 @@ function var_0_0.updatePainting(arg_140_0)
 	end
 
 	if arg_140_0.lastPaintingName and arg_140_0.lastPaintingName ~= var_140_0 then
-		retPaintingPrefab(arg_140_0.painting, arg_140_0.lastPaintingName)
+		arg_140_0._loader:RemoveInst(arg_140_0.painting)
 	end
 
 	arg_140_0.lastPaintingName = var_140_0
 
-	setPaintingPrefab(arg_140_0.painting, var_140_0, "tuzhi")
+	arg_140_0._loader:GetPaintingPrefab({
+		arg_140_0.painting,
+		var_140_0,
+		"tuzhi"
+	}, false, nil)
 	arg_140_0:paintBreath()
 end
 
@@ -1963,7 +1967,7 @@ function var_0_0.updateProperty(arg_141_0)
 			local var_141_7 = var_141_2[iter_141_1]
 			local var_141_8 = getSkillConfig(var_141_7)
 
-			LoadImageSpriteAsync("skillicon/" .. var_141_8.icon, var_141_6)
+			LoadImageSpriteAsync("skillicon/" .. var_141_8.icon, "", var_141_6)
 			onButton(arg_141_0, var_141_4, function()
 				arg_141_0:emit(ShipBluePrintMediator.SHOW_SKILL_INFO, var_141_8.id, {
 					id = var_141_8.id,
@@ -2643,7 +2647,7 @@ function var_0_0.willExit(arg_186_0)
 	LeanTween.cancel(go(arg_186_0.fittingAttrPanel))
 
 	if arg_186_0.lastPaintingName then
-		retPaintingPrefab(arg_186_0.painting, arg_186_0.lastPaintingName)
+		arg_186_0._loader:RemoveInst(arg_186_0.painting)
 	end
 
 	for iter_186_0, iter_186_1 in pairs(arg_186_0.taskTFs or {}) do
@@ -2684,18 +2688,43 @@ function var_0_0.buildStartAni(arg_188_0, arg_188_1, arg_188_2)
 		LeanTween.scale(arg_188_0.progressPanel, Vector3(1, 1, 1), 0.2):setDelay(2)
 	end
 
-	local function var_188_0()
+	local var_188_0 = {}
+	local var_188_1 = arg_188_0._tf:Find(arg_188_1 .. "(Clone)")
+
+	if var_188_1 then
+		arg_188_0.awakenAni = go(var_188_1)
+	end
+
+	if not arg_188_0.awakenAni then
+		table.insert(var_188_0, function(arg_189_0)
+			if arg_188_0.requestAwaken then
+				arg_188_0._loader:CancelRequest(arg_188_0.requestAwaken)
+
+				arg_188_0.requestAwaken = nil
+			end
+
+			arg_188_0.requestAwaken = arg_188_0._loader:GetPrefab("ui/" .. arg_188_1, "", true, function(arg_190_0)
+				arg_190_0:SetActive(true)
+
+				arg_188_0.awakenAni = arg_190_0
+
+				arg_189_0()
+			end)
+		end)
+	end
+
+	seriesAsync(var_188_0, function()
 		arg_188_0.awakenAni:SetActive(true)
 
 		arg_188_0.awakenPlay = true
 
-		local var_189_0 = tf(arg_188_0.awakenAni)
+		local var_191_0 = tf(arg_188_0.awakenAni)
 
-		pg.UIMgr.GetInstance():BlurPanel(var_189_0)
-		var_189_0:SetAsLastSibling()
-		var_189_0:GetComponent("DftAniEvent"):SetEndEvent(function(arg_190_0)
+		pg.UIMgr.GetInstance():BlurPanel(var_191_0)
+		var_191_0:SetAsLastSibling()
+		var_191_0:GetComponent("DftAniEvent"):SetEndEvent(function(arg_192_0)
 			if not IsNil(arg_188_0.awakenAni) then
-				pg.UIMgr.GetInstance():UnOverlayPanel(var_189_0, arg_188_0.blurPanel)
+				pg.UIMgr.GetInstance():UnOverlayPanel(var_191_0, arg_188_0.blurPanel)
 				arg_188_0.awakenAni:SetActive(false)
 
 				arg_188_0.awakenPlay = false
@@ -2705,38 +2734,22 @@ function var_0_0.buildStartAni(arg_188_0, arg_188_1, arg_188_2)
 				end
 			end
 		end)
-	end
-
-	local var_188_1 = arg_188_0._tf:Find(arg_188_1 .. "(Clone)")
-
-	arg_188_0.awakenAni = var_188_1 and go(var_188_1)
-
-	if not arg_188_0.awakenAni then
-		PoolMgr.GetInstance():GetUI(arg_188_1, true, function(arg_191_0)
-			arg_191_0:SetActive(true)
-
-			arg_188_0.awakenAni = arg_191_0
-
-			var_188_0()
-		end)
-	else
-		var_188_0()
-	end
+	end)
 end
 
-function var_0_0.showFittingMsgPanel(arg_192_0, arg_192_1)
-	pg.UIMgr.GetInstance():BlurPanel(arg_192_0.msgPanel)
-	setActive(arg_192_0.msgPanel, true)
+function var_0_0.showFittingMsgPanel(arg_193_0, arg_193_1)
+	pg.UIMgr.GetInstance():BlurPanel(arg_193_0.msgPanel)
+	setActive(arg_193_0.msgPanel, true)
 
-	local var_192_0 = arg_192_0.contextData.shipBluePrintVO
-	local var_192_1 = var_192_0:getMaxFateLevel()
-	local var_192_2 = arg_192_0.msgPanel:Find("window/content")
-	local var_192_3 = var_192_2:Find("pre_btn")
-	local var_192_4 = var_192_2:Find("next_btn")
-	local var_192_5 = var_192_2:Find("attrl_panel")
-	local var_192_6 = var_192_2:Find("skill_panel")
-	local var_192_7 = var_192_2:Find("phase")
-	local var_192_8 = {
+	local var_193_0 = arg_193_0.contextData.shipBluePrintVO
+	local var_193_1 = var_193_0:getMaxFateLevel()
+	local var_193_2 = arg_193_0.msgPanel:Find("window/content")
+	local var_193_3 = var_193_2:Find("pre_btn")
+	local var_193_4 = var_193_2:Find("next_btn")
+	local var_193_5 = var_193_2:Find("attrl_panel")
+	local var_193_6 = var_193_2:Find("skill_panel")
+	local var_193_7 = var_193_2:Find("phase")
+	local var_193_8 = {
 		"I",
 		"II",
 		"III",
@@ -2744,114 +2757,114 @@ function var_0_0.showFittingMsgPanel(arg_192_0, arg_192_1)
 		"V"
 	}
 
-	local function var_192_9()
-		setActive(var_192_3, arg_192_1 > 1)
-		setActive(var_192_4, arg_192_1 < var_192_1)
-		setText(var_192_7, "PHASE." .. var_192_8[arg_192_1])
+	local function var_193_9()
+		setActive(var_193_3, arg_193_1 > 1)
+		setActive(var_193_4, arg_193_1 < var_193_1)
+		setText(var_193_7, "PHASE." .. var_193_8[arg_193_1])
 
-		local var_193_0 = var_192_0:getFateStrengthenConfig(arg_192_1)
+		local var_194_0 = var_193_0:getFateStrengthenConfig(arg_193_1)
 
-		assert(var_193_0.special == 1 and type(var_193_0.special_effect) == "table", "without fate config")
+		assert(var_194_0.special == 1 and type(var_194_0.special_effect) == "table", "without fate config")
 
-		local var_193_1 = var_193_0.special_effect
-		local var_193_2
-		local var_193_3 = {}
+		local var_194_1 = var_194_0.special_effect
+		local var_194_2
+		local var_194_3 = {}
 
-		for iter_193_0, iter_193_1 in ipairs(var_193_1) do
-			local var_193_4 = iter_193_1[1]
+		for iter_194_0, iter_194_1 in ipairs(var_194_1) do
+			local var_194_4 = iter_194_1[1]
 
-			if var_193_4 == ShipBluePrint.STRENGTHEN_TYPE_CHANGE_SKILL then
-				var_193_2 = iter_193_1[2][2]
-			elseif var_193_4 == ShipBluePrint.STRENGTHEN_TYPE_ATTR then
-				table.insert(var_193_3, iter_193_1[2])
+			if var_194_4 == ShipBluePrint.STRENGTHEN_TYPE_CHANGE_SKILL then
+				var_194_2 = iter_194_1[2][2]
+			elseif var_194_4 == ShipBluePrint.STRENGTHEN_TYPE_ATTR then
+				table.insert(var_194_3, iter_194_1[2])
 			end
 		end
 
-		setActive(var_192_5, #var_193_3 > 0)
-		setActive(var_192_6, var_193_2)
+		setActive(var_193_5, #var_194_3 > 0)
+		setActive(var_193_6, var_194_2)
 
-		if var_193_2 then
-			local var_193_5 = getSkillConfig(var_193_2)
+		if var_194_2 then
+			local var_194_5 = getSkillConfig(var_194_2)
 
-			GetImageSpriteFromAtlasAsync("skillicon/" .. var_193_5.icon, "", var_192_6:Find("skill_icon"))
-			setText(var_192_6:Find("skill_name"), getSkillName(var_193_2))
+			GetImageSpriteFromAtlasAsync("skillicon/" .. var_194_5.icon, "", var_193_6:Find("skill_icon"))
+			setText(var_193_6:Find("skill_name"), getSkillName(var_194_2))
 
-			local var_193_6 = 1
+			local var_194_6 = 1
 
-			setText(var_192_6:Find("skill_lv"), "Lv." .. var_193_6)
-			setText(var_192_6:Find("help_panel/skill_intro"), getSkillDescGet(var_193_2))
+			setText(var_193_6:Find("skill_lv"), "Lv." .. var_194_6)
+			setText(var_193_6:Find("help_panel/skill_intro"), getSkillDescGet(var_194_2))
 		end
 
-		if #var_193_3 > 0 then
-			for iter_193_2, iter_193_3 in ipairs(var_193_3) do
-				local var_193_7 = iter_193_2 < var_192_5.childCount and var_192_5:GetChild(iter_193_2) or cloneTplTo(var_192_5:GetChild(iter_193_2 - 1), var_192_5)
+		if #var_194_3 > 0 then
+			for iter_194_2, iter_194_3 in ipairs(var_194_3) do
+				local var_194_7 = iter_194_2 < var_193_5.childCount and var_193_5:GetChild(iter_194_2) or cloneTplTo(var_193_5:GetChild(iter_194_2 - 1), var_193_5)
 
-				setText(var_193_7:Find("name"), AttributeType.Type2Name(iter_193_3[1]))
-				setText(var_193_7:Find("number"), " + " .. iter_193_3[2])
+				setText(var_194_7:Find("name"), AttributeType.Type2Name(iter_194_3[1]))
+				setText(var_194_7:Find("number"), " + " .. iter_194_3[2])
 			end
 
-			for iter_193_4 = #var_193_3 + 1, var_192_5.childCount - 1 do
-				setActive(var_192_5:GetChild(iter_193_4), false)
+			for iter_194_4 = #var_194_3 + 1, var_193_5.childCount - 1 do
+				setActive(var_193_5:GetChild(iter_194_4), false)
 			end
 		end
 	end
 
-	onButton(arg_192_0, var_192_3, function()
-		arg_192_1 = arg_192_1 - 1
+	onButton(arg_193_0, var_193_3, function()
+		arg_193_1 = arg_193_1 - 1
 
-		var_192_9()
+		var_193_9()
 	end)
-	onButton(arg_192_0, var_192_4, function()
-		arg_192_1 = arg_192_1 + 1
+	onButton(arg_193_0, var_193_4, function()
+		arg_193_1 = arg_193_1 + 1
 
-		var_192_9()
+		var_193_9()
 	end)
-	setText(var_192_5:Find("desc"), i18n("fate_attr_word"))
-	var_192_9()
+	setText(var_193_5:Find("desc"), i18n("fate_attr_word"))
+	var_193_9()
 end
 
-function var_0_0.showUnlockPanel(arg_196_0)
-	pg.UIMgr.GetInstance():BlurPanel(arg_196_0.unlockPanel)
-	setActive(arg_196_0.unlockPanel, true)
+function var_0_0.showUnlockPanel(arg_197_0)
+	pg.UIMgr.GetInstance():BlurPanel(arg_197_0.unlockPanel)
+	setActive(arg_197_0.unlockPanel, true)
 
-	local var_196_0 = arg_196_0.contextData.shipBluePrintVO.id
-	local var_196_1 = arg_196_0.contextData.shipBluePrintVO:getUnlockItem()
-	local var_196_2 = Drop.New({
+	local var_197_0 = arg_197_0.contextData.shipBluePrintVO.id
+	local var_197_1 = arg_197_0.contextData.shipBluePrintVO:getUnlockItem()
+	local var_197_2 = Drop.New({
 		type = DROP_TYPE_ITEM,
-		id = var_196_1
+		id = var_197_1
 	})
-	local var_196_3 = arg_196_0.contextData.shipBluePrintVO:getShipVO()
-	local var_196_4 = var_196_3:getPainting()
-	local var_196_5 = arg_196_0.unlockPanel:Find("window/content")
+	local var_197_3 = arg_197_0.contextData.shipBluePrintVO:getShipVO()
+	local var_197_4 = var_197_3:getPainting()
+	local var_197_5 = arg_197_0.unlockPanel:Find("window/content")
 
-	GetImageSpriteFromAtlasAsync("shipYardIcon/" .. var_196_4, var_196_4, var_196_5:Find("Image/mask/icon"), true)
-	setText(var_196_5:Find("words/Text"), i18n("techpackage_item_use_1", var_196_3:getName()))
-	setText(var_196_5:Find("words/Text_2"), i18n("techpackage_item_use_2", var_196_2:getName()))
-	GetImageSpriteFromAtlasAsync(var_196_2:getIcon(), "", arg_196_0.unlockPanel:Find("window/confirm_btn/Image/Image"))
-	setText(arg_196_0.unlockPanel:Find("window/confirm_btn/Image/Text"), i18n("event_ui_consume"))
-	onButton(arg_196_0, arg_196_0.unlockPanel:Find("window/confirm_btn"), function()
-		pg.UIMgr.GetInstance():UnOverlayPanel(arg_196_0.unlockPanel, arg_196_0.top)
-		setActive(arg_196_0.unlockPanel, false)
-		arg_196_0:emit(ShipBluePrintMediator.ON_ITEM_UNLOCK, var_196_0, var_196_1)
+	GetImageSpriteFromAtlasAsync("shipYardIcon/" .. var_197_4, var_197_4, var_197_5:Find("Image/mask/icon"), true)
+	setText(var_197_5:Find("words/Text"), i18n("techpackage_item_use_1", var_197_3:getName()))
+	setText(var_197_5:Find("words/Text_2"), i18n("techpackage_item_use_2", var_197_2:getName()))
+	GetImageSpriteFromAtlasAsync(var_197_2:getIcon(), "", arg_197_0.unlockPanel:Find("window/confirm_btn/Image/Image"))
+	setText(arg_197_0.unlockPanel:Find("window/confirm_btn/Image/Text"), i18n("event_ui_consume"))
+	onButton(arg_197_0, arg_197_0.unlockPanel:Find("window/confirm_btn"), function()
+		pg.UIMgr.GetInstance():UnOverlayPanel(arg_197_0.unlockPanel, arg_197_0.top)
+		setActive(arg_197_0.unlockPanel, false)
+		arg_197_0:emit(ShipBluePrintMediator.ON_ITEM_UNLOCK, var_197_0, var_197_1)
 	end, SFX_CANCEL)
 end
 
-function var_0_0.checkStory(arg_198_0)
-	local var_198_0 = {
+function var_0_0.checkStory(arg_199_0)
+	local var_199_0 = {
 		nil,
 		"FANGAN3"
 	}
 
-	arg_198_0.storyMgr = arg_198_0.storyMgr or pg.NewStoryMgr.GetInstance()
+	arg_199_0.storyMgr = arg_199_0.storyMgr or pg.NewStoryMgr.GetInstance()
 
-	if var_198_0[arg_198_0.version] and not arg_198_0.storyMgr:IsPlayed(var_198_0[arg_198_0.version]) then
-		arg_198_0.storyMgr:Play(var_198_0[arg_198_0.version])
+	if var_199_0[arg_199_0.version] and not arg_199_0.storyMgr:IsPlayed(var_199_0[arg_199_0.version]) then
+		arg_199_0.storyMgr:Play(var_199_0[arg_199_0.version])
 	end
 end
 
-function var_0_0.changeEffectVisible(arg_199_0, arg_199_1)
-	setActive(arg_199_0.fittingBtn, arg_199_1)
-	setActive(arg_199_0.initPanel, arg_199_1)
+function var_0_0.changeEffectVisible(arg_200_0, arg_200_1)
+	setActive(arg_200_0.fittingBtn, arg_200_1)
+	setActive(arg_200_0.initPanel, arg_200_1)
 end
 
 return var_0_0

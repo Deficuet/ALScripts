@@ -38,12 +38,7 @@ function var_0_0.Hide(arg_4_0)
 		pg.UIMgr.GetInstance():UnOverlayPanel(arg_4_0._tf, arg_4_0._parentTf)
 	end
 
-	if arg_4_0.circle.childCount > 0 then
-		local var_4_0 = arg_4_0.circle:GetChild(0).gameObject
-
-		PoolMgr.GetInstance():ReturnPrefab("IconFrame/" .. var_4_0.name, var_4_0.name, var_4_0)
-	end
-
+	arg_4_0._loader:RemoveInst(arg_4_0.circle)
 	var_0_0.super.Hide(arg_4_0)
 	arg_4_0.onHideCallBack()
 end

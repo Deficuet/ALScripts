@@ -19,7 +19,7 @@ end
 function var_0_0.OnShow(arg_5_0, arg_5_1)
 	local var_5_0 = pg.island_technology_template[arg_5_1]
 
-	LoadImageSpriteAsync("island/IslandTechnology/" .. var_5_0.tech_icon, arg_5_0.iconTF, true)
+	LoadImageSpriteAsync("island/IslandTechnology/" .. var_5_0.tech_icon, "", arg_5_0.iconTF, true)
 	setText(arg_5_0.nameTF, var_5_0.tech_name)
 	setText(arg_5_0.tipTF, var_5_0.complete_tips)
 	arg_5_0:BlurPanel()

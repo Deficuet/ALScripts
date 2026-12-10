@@ -493,7 +493,7 @@ function var_0_0.updateEquipmentPanel(arg_38_0, arg_38_1, arg_38_2, arg_38_3, ar
 
 		local var_38_3 = findTF(var_38_0, "equip")
 
-		setImageSprite(findTF(var_38_3, "bg"), GetSpriteFromAtlas("ui/equipmentinfoui_atlas", "equip_bg_" .. EquipmentRarity.Rarity2Print(arg_38_2:getConfig("rarity"))))
+		setImageSprite(findTF(var_38_3, "bg"), LoadSprite("ui/equipmentinfoui_atlas", "equip_bg_" .. EquipmentRarity.Rarity2Print(arg_38_2:getConfig("rarity"))))
 		updateEquipment(var_38_3, arg_38_2, {
 			noIconColorful = true
 		})
@@ -512,7 +512,7 @@ function var_0_0.updateEquipmentPanel(arg_38_0, arg_38_1, arg_38_2, arg_38_3, ar
 		eachChild(var_38_4, function(arg_39_0)
 			setActive(arg_39_0, tostring(var_38_5) == arg_39_0.gameObject.name)
 		end)
-		setImageSprite(findTF(var_38_3, "title"), GetSpriteFromAtlas("equiptype", EquipType.type2Tag(arg_38_2:getConfig("type"))))
+		setImageSprite(findTF(var_38_3, "title"), LoadSprite("equiptype", EquipType.type2Tag(arg_38_2:getConfig("type"))))
 		setText(var_38_3:Find("speciality/Text"), arg_38_2:getConfig("speciality") ~= "无" and arg_38_2:getConfig("speciality") or i18n1("—"))
 		updateEquipInfo(var_38_0:Find("attributes/view/content"), arg_38_3 or arg_38_2:GetPropertiesInfo(), arg_38_2:GetSkill(), arg_38_0.shipVO)
 	end

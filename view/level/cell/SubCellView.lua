@@ -10,7 +10,7 @@ function var_0_2.Ctor(arg_1_0, arg_1_1)
 	arg_1_0.tfAmmo = arg_1_0.tf:Find("ammo")
 	arg_1_0.tfAmmoText = arg_1_0.tfAmmo:Find("text")
 	arg_1_0.showFlag = true
-	arg_1_0.shuihuaLoader = AutoLoader.New()
+	arg_1_0.shuihuaLoader = pg.AutoLoaderMgr.GetInstance():GetAutoLoader(nil, AutoLoader)
 
 	arg_1_0:LoadEffectShuihua()
 end
@@ -41,7 +41,13 @@ end
 function var_0_2.LoadEffectShuihua(arg_5_0)
 	local var_5_0 = "qianting_01"
 
-	arg_5_0.shuihuaLoader:GetPrefab("Effect/" .. var_5_0, var_5_0, function(arg_6_0)
+	if arg_5_0.requestShuihua then
+		arg_5_0.shuihuaLoader:CancelRequest(arg_5_0.requestShuihua)
+
+		arg_5_0.requestShuihua = nil
+	end
+
+	arg_5_0.requestShuihua = arg_5_0.shuihuaLoader:GetPrefab("Effect/" .. var_5_0, var_5_0, true, function(arg_6_0)
 		arg_5_0.effect_shuihua = arg_6_0
 
 		tf(arg_6_0):SetParent(arg_5_0.tf)
@@ -49,7 +55,7 @@ function var_0_2.LoadEffectShuihua(arg_5_0)
 		tf(arg_6_0).localPosition = Vector3.zero
 
 		setActive(arg_6_0, false)
-	end, "Shuihua")
+	end)
 end
 
 function var_0_2.PlayShuiHua(arg_7_0)
@@ -73,7 +79,12 @@ end
 function var_0_2.Clear(arg_10_0)
 	arg_10_0.showFlag = nil
 
-	arg_10_0.shuihuaLoader:Clear()
+	if arg_10_0.shuihuaLoader then
+		pg.AutoLoaderMgr.GetInstance():ReleaseAutoLoader(arg_10_0.shuihuaLoader)
+
+		arg_10_0.shuihuaLoader = nil
+	end
+
 	var_0_1.ClearSpine(arg_10_0)
 	var_0_0.Clear(arg_10_0)
 end

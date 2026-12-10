@@ -87,7 +87,6 @@ function var_0_0.OnInit(arg_9_0)
 	arg_9_0:InitUI()
 	arg_9_0:AddListener()
 
-	arg_9_0.loader = AutoLoader.New()
 	arg_9_0.cgComp = GetOrAddComponent(arg_9_0._go, typeof(CanvasGroup))
 	arg_9_0.cgComp.blocksRaycasts = not arg_9_0.isFrozen
 
@@ -105,7 +104,6 @@ function var_0_0.OnDestroy(arg_10_0)
 	arg_10_0:DestroyAutoFightPanel()
 	arg_10_0:DestroyWinConditionPanel()
 	arg_10_0:DestroyToast()
-	arg_10_0.loader:Clear()
 	arg_10_0:Hide()
 end
 
@@ -528,8 +526,7 @@ end
 function var_0_0.UpdateSkipPreCombatMark(arg_37_0)
 	local var_37_0 = getProxy(ChapterProxy):GetSkipPrecombat() and "auto_battle_on" or "auto_battle_off"
 
-	arg_37_0.loader:GetOffSpriteRequest(arg_37_0.autoBattleBtn)
-	arg_37_0.loader:GetSprite("ui/levelstageview_atlas", var_37_0, arg_37_0.autoBattleBtn, true)
+	arg_37_0._loader:GetImageSprite("ui/levelstageview_atlas", var_37_0, arg_37_0.autoBattleBtn, true)
 end
 
 function var_0_0.updateStageInfo(arg_38_0)

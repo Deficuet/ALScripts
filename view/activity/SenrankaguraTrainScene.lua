@@ -193,7 +193,7 @@ function var_0_0.didEnter(arg_18_0)
 	shuffle(var_18_1)
 
 	for iter_18_1 = 1, arg_18_0.scroll.childCount do
-		PoolMgr.GetInstance():GetSpineChar(arg_18_0.standAnim[var_18_1[iter_18_1]], false, function(arg_20_0)
+		arg_18_0._loader:GetSpineChar(arg_18_0.standAnim[var_18_1[iter_18_1]], false, function(arg_20_0)
 			arg_20_0.transform.localScale = Vector3.one
 
 			arg_20_0.transform:SetParent(arg_18_0.scroll:GetChild(iter_18_1 - 1), false)

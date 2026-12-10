@@ -695,7 +695,7 @@ function var_0_0.initUI(arg_42_0)
 
 		local var_42_4 = iter_42_0
 
-		GetSpriteFromAtlasAsync("ui/minigameui/ropingcowgameui_atlas", "battleDesc" .. var_42_4, function(arg_55_0)
+		LoadSpriteAsync("ui/minigameui/ropingcowgameui_atlas", "battleDesc" .. var_42_4, function(arg_55_0)
 			setImageSprite(findTF(var_42_3, "state_open/buttomDesc"), arg_55_0, true)
 			setImageSprite(findTF(var_42_3, "state_clear/buttomDesc"), arg_55_0, true)
 			setImageSprite(findTF(var_42_3, "state_current/buttomDesc"), arg_55_0, true)

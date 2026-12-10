@@ -14,7 +14,7 @@ end
 
 function var_0_0.Update(arg_2_0, arg_2_1)
 	arg_2_0.task = arg_2_1
-	arg_2_0.icon.sprite = GetSpriteFromAtlas("ui/GuildMainUI_atlas", "frame_" .. arg_2_1:GetScale())
+	arg_2_0.icon.sprite = LoadSprite("ui/GuildMainUI_atlas", "frame_" .. arg_2_1:GetScale())
 	arg_2_0.descTxt.text = arg_2_1:GetDesc()
 	arg_2_0.publicResTxt.text = arg_2_1:GetCaptailAward()
 	arg_2_0.privateResTxt.text = arg_2_1:GetPrivateAward()

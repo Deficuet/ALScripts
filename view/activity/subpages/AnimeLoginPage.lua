@@ -73,8 +73,8 @@ function var_0_0.OnDestroy(arg_10_0)
 end
 
 function var_0_0.updateAwardInfo(arg_11_0, arg_11_1)
-	setImageSprite(arg_11_0.dayProgressImg, GetSpriteFromAtlas("ui/activityuipage/animelogin_atlas", "tianshu_" .. arg_11_1), true)
-	setImageSprite(arg_11_0.awardImg, GetSpriteFromAtlas("ui/activityuipage/animelogin_atlas", "icon_" .. arg_11_1), true)
+	setImageSprite(arg_11_0.dayProgressImg, LoadSprite("ui/activityuipage/animelogin_atlas", "tianshu_" .. arg_11_1), true)
+	setImageSprite(arg_11_0.awardImg, LoadSprite("ui/activityuipage/animelogin_atlas", "icon_" .. arg_11_1), true)
 	setActive(arg_11_0.maskImg, arg_11_1 <= arg_11_0.nday)
 	setActive(arg_11_0.arrowLeft, arg_11_1 ~= 1)
 	setActive(arg_11_0.arrowRight, arg_11_1 ~= arg_11_0.allDaycount)

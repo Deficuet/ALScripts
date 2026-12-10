@@ -3757,7 +3757,7 @@ function var_0_0.initUI(arg_91_0)
 
 		local var_91_8 = iter_91_2
 
-		GetSpriteFromAtlasAsync(var_0_6, "battleDesc" .. var_91_8, function(arg_109_0)
+		LoadSpriteAsync(var_0_6, "battleDesc" .. var_91_8, function(arg_109_0)
 			setImageSprite(findTF(var_91_7, "state_open/buttomDesc"), arg_109_0, true)
 			setImageSprite(findTF(var_91_7, "state_clear/buttomDesc"), arg_109_0, true)
 			setImageSprite(findTF(var_91_7, "state_current/buttomDesc"), arg_109_0, true)

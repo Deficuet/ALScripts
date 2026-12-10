@@ -82,7 +82,7 @@ function var_0_0.OnUpdateFlush(arg_7_0)
 	arg_7_0.remainCnt = arg_7_0.usedCnt >= arg_7_0.totalCnt and 0 or arg_7_0.unlockCnt - arg_7_0.usedCnt
 
 	setText(arg_7_0.countTF, string.format("%02d", arg_7_0.remainCnt))
-	setImageSprite(arg_7_0.countImg, GetSpriteFromAtlas(var_0_1, tostring(arg_7_0.remainCnt)), true)
+	setImageSprite(arg_7_0.countImg, LoadSprite(var_0_1, tostring(arg_7_0.remainCnt)), true)
 
 	local var_7_2 = arg_7_0.activity:getConfig("config_client").story
 

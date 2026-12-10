@@ -28,7 +28,7 @@ function var_0_0.didEnter(arg_3_0, arg_3_1)
 		skin_id = var_3_1.skinId
 	})
 
-	LoadSpriteAsync("qicon/" .. var_3_2:getPrefab(), function(arg_4_0)
+	LoadSpriteAsync("qicon/" .. var_3_2:getPrefab(), "", function(arg_4_0)
 		if not IsNil(arg_3_0.uiIconImage) then
 			arg_3_0.uiIconImage.sprite = arg_4_0
 		end
@@ -36,19 +36,11 @@ function var_0_0.didEnter(arg_3_0, arg_3_1)
 
 	local var_3_3 = AttireFrame.attireFrameRes(var_3_1, false, AttireConst.TYPE_ICON_FRAME, var_3_1.propose)
 
-	PoolMgr.GetInstance():GetPrefab("IconFrame/" .. var_3_3, var_3_3, true, function(arg_5_0)
-		if IsNil(arg_3_0.uiFrameGo) then
-			return
-		end
+	arg_3_0.requestFrame = arg_3_0:GetLoader():GetPrefab("IconFrame/" .. var_3_3, var_3_3, true, function(arg_5_0)
+		arg_5_0.name = var_3_3
+		findTF(arg_5_0.transform, "icon"):GetComponent(typeof(Image)).raycastTarget = false
 
-		if arg_3_0.uiFrameGo then
-			arg_5_0.name = var_3_3
-			findTF(arg_5_0.transform, "icon"):GetComponent(typeof(Image)).raycastTarget = false
-
-			setParent(arg_5_0, tf(arg_3_0.uiFrameGo), false)
-		else
-			PoolMgr.GetInstance():ReturnPrefab("IconFrame/" .. var_3_3, var_3_3, arg_5_0)
-		end
+		setParent(arg_5_0, tf(arg_3_0.uiFrameGo), false)
 	end)
 
 	local var_3_4 = var_3_0:GetRoundEventAndBidInfoList()
@@ -63,15 +55,8 @@ function var_0_0.didEnter(arg_3_0, arg_3_1)
 end
 
 function var_0_0.willExit(arg_6_0)
-	if not IsNil(arg_6_0.uiFrameGo) then
-		local var_6_0 = tf(arg_6_0.uiFrameGo)
-
-		if var_6_0.childCount > 0 then
-			local var_6_1 = var_6_0:GetChild(0)
-			local var_6_2 = var_6_1.gameObject.name
-
-			PoolMgr.GetInstance():ReturnPrefab("IconFrame/" .. var_6_2, var_6_2, var_6_1.gameObject)
-		end
+	if arg_6_0.requestFrame then
+		arg_6_0:GetLoader():CancelRequest(arg_6_0.requestFrame)
 	end
 
 	for iter_6_0, iter_6_1 in ipairs(arg_6_0.itemViewList) do

@@ -7,7 +7,7 @@ end
 
 function var_0_0.OnInit(arg_2_0)
 	var_0_0.super.OnInit(arg_2_0)
-	PoolMgr.GetInstance():GetUI(var_0_1, false, function(arg_3_0)
+	arg_2_0._loader():GetPrefab("ui/" .. var_0_1, "", false, function(arg_3_0)
 		arg_2_0.buttons = arg_3_0
 	end)
 
@@ -86,11 +86,6 @@ function var_0_0.UpdateButtons(arg_8_0)
 			end))
 		end
 	end
-end
-
-function var_0_0.OnDestroy(arg_11_0)
-	PoolMgr.GetInstance():ReturnUI(var_0_1, arg_11_0.buttons)
-	var_0_0.super.OnDestroy(arg_11_0)
 end
 
 return var_0_0

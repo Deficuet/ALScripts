@@ -711,7 +711,7 @@ function var_0_0.register(arg_1_0)
 		var_1_44 = nowWorld().isAutoFight
 	end
 
-	local var_1_46 = PlayerPrefs.GetInt(AUTO_BATTLE_LABEL, 0) > 0
+	local var_1_46 = SettingsConst.GetConfigSettingsActivate(SettingsConst.VibrateOnAutoBattle)
 
 	if ys.Battle.BattleState.IsAutoBotActive() and var_1_46 and not var_1_44 then
 		pg.CriMgr.GetInstance():PlaySoundEffect_V3(SFX_AUTO_BATTLE)

@@ -69,12 +69,14 @@ function var_0_0.Show(arg_7_0, arg_7_1)
 end
 
 function var_0_0.LoadPuzzleRes(arg_10_0, arg_10_1, arg_10_2)
-	ResourceMgr.Inst:getAssetAsync("FeastPuzzle/" .. arg_10_1, "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_11_0)
+	LoadAnyAsync("FeastPuzzle/" .. arg_10_1, "", typeof(GameObject), function(arg_11_0)
 		if arg_10_0.exited then
 			return
 		end
 
-		arg_10_0.puzzleGo = Object.Instantiate(arg_11_0, arg_10_0._tf:Find("container"))
+		setParent(arg_11_0, arg_10_0._tf:Find("container"))
+
+		arg_10_0.puzzleGo = arg_11_0
 		arg_10_0.rect = arg_10_0.puzzleGo.transform:Find("nodes")
 		arg_10_0.items = {}
 
@@ -89,7 +91,7 @@ function var_0_0.LoadPuzzleRes(arg_10_0, arg_10_1, arg_10_2)
 			})
 		end)
 		arg_10_2()
-	end), true, true)
+	end)
 end
 
 local function var_0_1(arg_13_0, arg_13_1)

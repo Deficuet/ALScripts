@@ -18,7 +18,7 @@ function var_0_3.Ctor(arg_1_0, arg_1_1)
 	arg_1_0._testAttrContainer = arg_1_0._tf:Find("test_attr_list")
 	arg_1_0._testAttrTpl = arg_1_0._tf:Find("test_attr_tpl")
 	arg_1_0._testAttrList = {}
-	arg_1_0._loader = AutoLoader.New()
+	arg_1_0._loader = pg.AutoLoaderMgr.GetInstance():GetAutoLoader("CardPuzzleFleetHead", AutoLoader)
 end
 
 function var_0_3.SetCardPuzzleComponent(arg_2_0, arg_2_1)
@@ -50,7 +50,7 @@ function var_0_3.UpdateShipIcon(arg_4_0, arg_4_1)
 
 	local var_4_2 = CardPuzzleShip.getPaintingName(var_4_0:GetTemplate().id)
 
-	arg_4_0._loader:GetSprite("cardtowerselectships/" .. var_4_2 .. "_select", "", var_4_1)
+	arg_4_0._loader:GetImageSprite("cardtowerselectships/" .. var_4_2 .. "_select", "", var_4_1)
 end
 
 function var_0_3.UpdateShipBuff(arg_5_0)
@@ -87,5 +87,9 @@ function var_0_3.Dispose(arg_8_0)
 	arg_8_0._testAttrTpl = nil
 	arg_8_0._testAttrList = nil
 
-	arg_8_0._loader:Clear()
+	if arg_8_0._loader then
+		pg.AutoLoaderMgr.GetInstance():ReleaseAutoLoader("CardPuzzleFleetHead")
+
+		arg_8_0._loader = nil
+	end
 end

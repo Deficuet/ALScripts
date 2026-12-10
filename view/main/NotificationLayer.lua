@@ -593,7 +593,7 @@ function var_0_0.appendTopPublic(arg_51_0, arg_51_1)
 	SetActive(arg_51_0.topMsg, true)
 	ChatProxy.InjectPublic(findTF(arg_51_0.topPublic, "text"):GetComponent("RichText"), arg_51_1)
 
-	findTF(arg_51_0.topPublic, "channel"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("channel", ChatConst.GetChannelSprite(arg_51_1.type) .. "_1920")
+	findTF(arg_51_0.topPublic, "channel"):GetComponent(typeof(Image)).sprite = LoadSprite("channel", ChatConst.GetChannelSprite(arg_51_1.type) .. "_1920")
 
 	if arg_51_0._topTimer then
 		arg_51_0._topTimer:Stop()

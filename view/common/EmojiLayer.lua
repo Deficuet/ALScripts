@@ -200,41 +200,37 @@ function var_0_0.filter(arg_9_0, arg_9_1)
 			local var_15_0 = var_9_10[arg_15_1 + 1]
 
 			if arg_15_0 == UIItemList.EventUpdate then
-				PoolMgr.GetInstance():GetPrefab("emoji/" .. var_15_0.pic, var_15_0.pic, true, function(arg_16_0)
-					if not IsNil(arg_15_2) then
-						arg_16_0.name = var_15_0.pic
+				arg_9_0._loader:RegisterInst(arg_15_2, arg_9_0._loader:GetPrefab("emoji/" .. var_15_0.pic, var_15_0.pic, true, function(arg_16_0)
+					arg_16_0.name = var_15_0.pic
 
-						local var_16_0 = arg_16_0:GetComponent(typeof(Image))
+					local var_16_0 = arg_16_0:GetComponent(typeof(Image))
 
-						if var_16_0 then
-							var_16_0.preserveAspect = true
-						end
-
-						tf(arg_16_0).sizeDelta = Vector2(var_9_11.cellSize.x, var_9_11.cellSize.y)
-						tf(arg_16_0).anchoredPosition = Vector2.zero
-
-						local var_16_1 = arg_16_0:GetComponent("Animator")
-
-						if var_16_1 then
-							var_16_1.enabled = false
-						end
-
-						local var_16_2 = arg_16_0:GetComponent("CriManaEffectUI")
-
-						if var_16_2 then
-							var_16_2:Pause(true)
-						end
-
-						setParent(arg_16_0, arg_15_2, false)
-
-						if table.contains(var_9_1, var_15_0.id) then
-							cloneTplTo(arg_9_0.newTag, arg_15_2, "newtag")
-							arg_9_0.emojiProxy:removeNewEmojiID(var_15_0.id)
-						end
-					else
-						PoolMgr.GetInstance():ReturnPrefab("emoji/" .. var_15_0.pic, var_15_0.pic, arg_16_0)
+					if var_16_0 then
+						var_16_0.preserveAspect = true
 					end
-				end)
+
+					tf(arg_16_0).sizeDelta = Vector2(var_9_11.cellSize.x, var_9_11.cellSize.y)
+					tf(arg_16_0).anchoredPosition = Vector2.zero
+
+					local var_16_1 = arg_16_0:GetComponent("Animator")
+
+					if var_16_1 then
+						var_16_1.enabled = false
+					end
+
+					local var_16_2 = arg_16_0:GetComponent("CriManaEffectUI")
+
+					if var_16_2 then
+						var_16_2:Pause(true)
+					end
+
+					setParent(arg_16_0, arg_15_2, false)
+
+					if table.contains(var_9_1, var_15_0.id) then
+						cloneTplTo(arg_9_0.newTag, arg_15_2, "newtag")
+						arg_9_0.emojiProxy:removeNewEmojiID(var_15_0.id)
+					end
+				end))
 				onButton(arg_9_0, arg_15_2, function()
 					getProxy(ChatProxy):addUsedEmoji(var_15_0.id)
 					arg_9_0.contextData.callback(var_15_0.id)
@@ -281,19 +277,17 @@ function var_0_0.emojiIconFliter(arg_18_0)
 				local var_20_0 = var_18_1[arg_20_1 + 1]
 
 				if arg_20_0 == UIItemList.EventUpdate then
-					PoolMgr.GetInstance():GetPrefab("emoji/" .. var_20_0.pic, var_20_0.pic, true, function(arg_21_0)
-						if not IsNil(arg_20_2) then
-							arg_21_0.name = var_20_0.pic
+					arg_18_0._loader:RegisterInst(arg_20_2, arg_18_0._loader:GetPrefab("emoji/" .. var_20_0.pic, var_20_0.pic, true, function(arg_21_0)
+						arg_21_0.name = var_20_0.pic
 
-							setParent(arg_21_0, arg_20_2, false)
-							onButton(arg_18_0, arg_21_0, function()
-								if arg_18_0.contextData.emojiIconCallback then
-									getProxy(ChatProxy):addUsedEmojiIcon(var_20_0.id)
-									arg_18_0.contextData.emojiIconCallback(var_20_0.id)
-								end
-							end, SFX_PANEL)
-						end
-					end)
+						setParent(arg_21_0, arg_20_2, false)
+						onButton(arg_18_0, arg_21_0, function()
+							if arg_18_0.contextData.emojiIconCallback then
+								getProxy(ChatProxy):addUsedEmojiIcon(var_20_0.id)
+								arg_18_0.contextData.emojiIconCallback(var_20_0.id)
+							end
+						end, SFX_PANEL)
+					end))
 				end
 			end)
 			var_18_13:align(#var_18_1)
@@ -307,19 +301,17 @@ function var_0_0.emojiIconFliter(arg_18_0)
 				local var_23_0 = var_18_0[arg_23_1 + 1]
 
 				if arg_23_0 == UIItemList.EventUpdate then
-					PoolMgr.GetInstance():GetPrefab("emoji/" .. var_23_0.pic, var_23_0.pic, true, function(arg_24_0)
-						if not IsNil(arg_23_2) then
-							arg_24_0.name = var_23_0.pic
+					arg_18_0._loader:RegisterInst(arg_23_2, arg_18_0._loader:GetPrefab("emoji/" .. var_23_0.pic, var_23_0.pic, true, function(arg_24_0)
+						arg_24_0.name = var_23_0.pic
 
-							setParent(arg_24_0, arg_23_2, false)
-							onButton(arg_18_0, arg_24_0, function()
-								if arg_18_0.contextData.emojiIconCallback then
-									getProxy(ChatProxy):addUsedEmojiIcon(var_23_0.id)
-									arg_18_0.contextData.emojiIconCallback(var_23_0.id)
-								end
-							end, SFX_PANEL)
-						end
-					end)
+						setParent(arg_24_0, arg_23_2, false)
+						onButton(arg_18_0, arg_24_0, function()
+							if arg_18_0.contextData.emojiIconCallback then
+								getProxy(ChatProxy):addUsedEmojiIcon(var_23_0.id)
+								arg_18_0.contextData.emojiIconCallback(var_23_0.id)
+							end
+						end, SFX_PANEL)
+					end))
 				end
 			end)
 			var_18_15:align(var_18_3)
@@ -336,19 +328,17 @@ function var_0_0.emojiIconFliter(arg_18_0)
 				local var_26_0 = var_18_17[arg_26_1 + 1]
 
 				if arg_26_0 == UIItemList.EventUpdate then
-					PoolMgr.GetInstance():GetPrefab("emoji/" .. var_26_0.pic, var_26_0.pic, true, function(arg_27_0)
-						if not IsNil(arg_26_2) then
-							arg_27_0.name = var_26_0.pic
+					arg_18_0._loader:RegisterInst(arg_26_2, arg_18_0._loader:GetPrefab("emoji/" .. var_26_0.pic, var_26_0.pic, true, function(arg_27_0)
+						arg_27_0.name = var_26_0.pic
 
-							setParent(arg_27_0, arg_26_2, false)
-							onButton(arg_18_0, arg_27_0, function()
-								if arg_18_0.contextData.emojiIconCallback then
-									getProxy(ChatProxy):addUsedEmojiIcon(var_26_0.id)
-									arg_18_0.contextData.emojiIconCallback(var_26_0.id)
-								end
-							end, SFX_PANEL)
-						end
-					end)
+						setParent(arg_27_0, arg_26_2, false)
+						onButton(arg_18_0, arg_27_0, function()
+							if arg_18_0.contextData.emojiIconCallback then
+								getProxy(ChatProxy):addUsedEmojiIcon(var_26_0.id)
+								arg_18_0.contextData.emojiIconCallback(var_26_0.id)
+							end
+						end, SFX_PANEL)
+					end))
 				end
 			end)
 			var_18_19:align(#var_18_17)
@@ -369,17 +359,7 @@ end
 
 function var_0_0.clearItem(arg_30_0, arg_30_1)
 	eachChild(arg_30_1, function(arg_31_0)
-		if arg_31_0.childCount > 0 then
-			local var_31_0 = arg_31_0:Find("newtag")
-
-			if var_31_0 then
-				Destroy(var_31_0)
-			end
-
-			local var_31_1 = arg_31_0:GetChild(0).gameObject
-
-			PoolMgr.GetInstance():ReturnPrefab("emoji/" .. var_31_1.name, var_31_1.name, var_31_1)
-		end
+		arg_30_0._loader:RemoveInst(arg_31_0)
 	end)
 end
 

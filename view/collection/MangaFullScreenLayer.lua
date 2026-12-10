@@ -20,7 +20,6 @@ end
 
 function var_0_0.willExit(arg_4_0)
 	pg.UIMgr.GetInstance():UnOverlayPanel(arg_4_0._tf)
-	arg_4_0.resLoader:Clear()
 
 	if arg_4_0.contextData.mangaContext then
 		local var_4_0 = arg_4_0.mangaIDLIst[arg_4_0.curMangaIndex]
@@ -51,7 +50,6 @@ function var_0_0.findUI(arg_6_0)
 end
 
 function var_0_0.initData(arg_7_0)
-	arg_7_0.resLoader = AutoLoader.New()
 	arg_7_0.curMangaIndex = arg_7_0.contextData.mangaIndex
 	arg_7_0.mangaIDLIst = arg_7_0.contextData.mangaIDLIst
 end
@@ -121,7 +119,7 @@ function var_0_0.updatePicImg(arg_20_0)
 	local var_20_1 = pg.cartoon[var_20_0].resource
 	local var_20_2 = MangaConst.MANGA_PATH_PREFIX .. var_20_1
 
-	arg_20_0.resLoader:LoadSprite(var_20_2, var_20_1, arg_20_0.picImg, false)
+	arg_20_0._loader:GetImageSprite(var_20_2, var_20_1, arg_20_0.picImg, false)
 
 	local var_20_3
 

@@ -16,7 +16,6 @@ end
 
 function var_0_0.OnDestroy(arg_3_0)
 	arg_3_0.bgmMgr:UnregisterMusicCallback(arg_3_0.__cname)
-	arg_3_0.resLoader:Clear()
 	arg_3_0:closeAlbumListPanel(true)
 end
 
@@ -50,7 +49,6 @@ function var_0_0.initData(arg_5_0)
 	arg_5_0.likeIds = {}
 	arg_5_0.curMidddleIndex = 1
 	arg_5_0.isPlayingAni = false
-	arg_5_0.resLoader = AutoLoader.New()
 end
 
 function var_0_0.saveRunData(arg_8_0)
@@ -430,7 +428,7 @@ function var_0_0.updatePlateTF(arg_44_0, arg_44_1, arg_44_2)
 	if var_44_3 then
 		local var_44_6 = MusicCollectionConst.MUSIC_COVER_PATH_PREFIX .. var_44_3
 
-		arg_44_0.resLoader:LoadSprite(var_44_6, var_44_3, arg_44_1:Find("PlateImg/face"), false)
+		arg_44_0._loader:GetImageSprite(var_44_6, var_44_3, arg_44_1:Find("PlateImg/face"), false)
 	end
 
 	if arg_44_2 == arg_44_0.curMidddleIndex then
@@ -610,7 +608,7 @@ function var_0_0.updateAlbumTF(arg_57_0, arg_57_1, arg_57_2)
 	local var_57_3 = pg.music_album[var_57_2].cover
 	local var_57_4 = MusicCollectionConst.MUSIC_COVER_PATH_PREFIX .. var_57_3
 
-	arg_57_0.resLoader:LoadSprite(var_57_4, var_57_3, arg_57_1:Find("icon/face"), false)
+	arg_57_0._loader:GetImageSprite(var_57_4, var_57_3, arg_57_1:Find("icon/face"), false)
 	changeToScrollText(arg_57_1:Find("name"), var_57_0)
 	setActive(arg_57_1:Find("icon/main"), var_57_0 == arg_57_0.appreciateProxy:getMainPlayerAlbumName())
 
@@ -652,7 +650,7 @@ function var_0_0.updatePlayPanel(arg_61_0, arg_61_1)
 	local var_61_3 = pg.music_album[var_61_2].cover
 	local var_61_4 = MusicCollectionConst.MUSIC_COVER_PATH_PREFIX .. var_61_3
 
-	arg_61_0.resLoader:LoadSprite(var_61_4, var_61_3, arg_61_0.songImg, false)
+	arg_61_0._loader:GetImageSprite(var_61_4, var_61_3, arg_61_0.songImg, false)
 
 	local var_61_5 = var_61_1.name
 

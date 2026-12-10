@@ -66,8 +66,8 @@ var_0_0.TECH_NATION_ATTRS = {
 }
 
 function var_0_0.GetNationSpriteByIndex(arg_1_0)
-	local var_1_0 = GetSpriteFromAtlas(var_0_0.AtlasName, var_0_0.NationResName[arg_1_0] .. "01")
-	local var_1_1 = GetSpriteFromAtlas(var_0_0.AtlasName, var_0_0.NationResName[arg_1_0] .. "02")
+	local var_1_0 = LoadSprite(var_0_0.AtlasName, var_0_0.NationResName[arg_1_0] .. "01")
+	local var_1_1 = LoadSprite(var_0_0.AtlasName, var_0_0.NationResName[arg_1_0] .. "02")
 
 	return var_1_0, var_1_1
 end
@@ -117,8 +117,8 @@ var_0_0.TypeResName = {
 }
 
 function var_0_0.GetTypeSpriteByIndex(arg_2_0)
-	local var_2_0 = GetSpriteFromAtlas(var_0_0.AtlasName, var_0_0.TypeResName[arg_2_0] .. "01")
-	local var_2_1 = GetSpriteFromAtlas(var_0_0.AtlasName, var_0_0.TypeResName[arg_2_0] .. "02")
+	local var_2_0 = LoadSprite(var_0_0.AtlasName, var_0_0.TypeResName[arg_2_0] .. "01")
+	local var_2_1 = LoadSprite(var_0_0.AtlasName, var_0_0.TypeResName[arg_2_0] .. "02")
 
 	return var_2_0, var_2_1
 end

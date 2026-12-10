@@ -80,7 +80,7 @@ function var_0_1.SwitchTarget(arg_5_0, arg_5_1, arg_5_2)
 	arg_5_0:SetIconType(arg_5_1:GetTemplate().icon_type ~= 0)
 
 	local var_5_1 = var_0_0.Battle.BattleDataFunction.GetEnemyTypeDataByType(arg_5_1:GetTemplate().type).type
-	local var_5_2 = GetSpriteFromAtlas("shiptype", shipType2Battleprint(var_5_1))
+	local var_5_2 = LoadSprite("shiptype", shipType2Battleprint(var_5_1))
 
 	arg_5_0._typeIcon.sprite = var_5_2
 

@@ -13,6 +13,7 @@ function var_0_2.Ctor(arg_1_0, arg_1_1)
 	arg_1_0.tfOp = arg_1_0.tf:Find("op")
 	arg_1_0.tfIconRecorded = nil
 	arg_1_0.RecordedFlag = nil
+	arg_1_0.requestDic = {}
 end
 
 function var_0_2.GetOrder(arg_2_0)
@@ -23,7 +24,13 @@ function var_0_2.showPoisonDamage(arg_3_0, arg_3_1)
 	local var_3_0 = "dexiv4_SLG_poison"
 	local var_3_1 = arg_3_0.tfShip.localPosition
 
-	arg_3_0:GetLoader():GetPrefab("ui/" .. var_3_0, var_3_0, function(arg_4_0)
+	if arg_3_0.requestDic.PoisonDamage then
+		arg_3_0:GetLoader():CancelRequest(arg_3_0.requestDic.PoisonDamage)
+
+		arg_3_0.requestDic.PoisonDamage = nil
+	end
+
+	arg_3_0.requestDic.PoisonDamage = arg_3_0:GetLoader():GetPrefab("ui/" .. var_3_0, var_3_0, true, function(arg_4_0)
 		setParent(arg_4_0.transform, arg_3_0.tf, false)
 		LeanTween.moveY(arg_3_0.tfShip, var_3_1.y - 10, 0.1):setEase(LeanTweenType.easeInOutSine):setLoopPingPong()
 
@@ -33,7 +40,12 @@ function var_0_2.showPoisonDamage(arg_3_0, arg_3_1)
 			var_4_0:AddEndEvent(function()
 				arg_3_0.tfShip.localPosition = var_3_1
 
-				arg_3_0.loader:ClearRequest("PoisonDamage")
+				if arg_3_0.requestDic.PoisonDamage then
+					arg_3_0:GetLoader():CancelRequest(arg_3_0.requestDic.PoisonDamage)
+
+					arg_3_0.requestDic.PoisonDamage = nil
+				end
+
 				LeanTween.cancel(arg_3_0.tfShip.gameObject)
 
 				if arg_3_1 then
@@ -41,31 +53,29 @@ function var_0_2.showPoisonDamage(arg_3_0, arg_3_1)
 				end
 			end)
 		end
-	end, "PoisonDamage")
+	end)
 end
 
 function var_0_2.SetActiveNoPassIcon(arg_6_0, arg_6_1)
 	local var_6_0 = "NoPassIcon"
 
-	if not arg_6_1 then
-		if arg_6_0.loader then
-			arg_6_0.loader:ClearRequest(var_6_0)
+	if tobool(arg_6_1) ~= tobool(arg_6_0.requestDic[var_6_0]) then
+		if arg_6_0.requestDic[var_6_0] then
+			arg_6_0:GetLoader():CancelRequest(arg_6_0.requestDic[var_6_0])
+
+			arg_6_0.requestDic[var_6_0] = nil
+		else
+			local var_6_1 = "event_task_small"
+
+			arg_6_0.requestDic[var_6_0] = arg_6_0:GetLoader():GetPrefab("boxprefab/" .. var_6_1, var_6_1, true, function(arg_7_0)
+				setParent(arg_7_0.transform, arg_6_0.tf, false)
+
+				local var_7_0 = 150
+
+				setLocalPosition(arg_7_0, Vector3(0, var_7_0, 0))
+				LeanTween.moveY(rtf(arg_7_0), var_7_0 - 10, 1):setEase(LeanTweenType.easeInOutSine):setLoopPingPong()
+			end)
 		end
-	else
-		if arg_6_0:GetLoader():GetRequestPackage(var_6_0) then
-			return
-		end
-
-		local var_6_1 = "event_task_small"
-
-		arg_6_0:GetLoader():GetPrefabBYStopLoading("boxprefab/" .. var_6_1, var_6_1, function(arg_7_0)
-			setParent(arg_7_0.transform, arg_6_0.tf, false)
-
-			local var_7_0 = 150
-
-			setLocalPosition(arg_7_0, Vector3(0, var_7_0, 0))
-			LeanTween.moveY(rtf(arg_7_0), var_7_0 - 10, 1):setEase(LeanTweenType.easeInOutSine):setLoopPingPong()
-		end, var_6_0)
 	end
 end
 
@@ -76,20 +86,17 @@ function var_0_2.UpdateIconRecordedFlag(arg_8_0, arg_8_1)
 end
 
 function var_0_2.UpdateIconRecorded(arg_9_0)
-	if not (arg_9_0.RecordedFlag and arg_9_0.visible) then
-		if not IsNil(arg_9_0.tfIconRecorded) then
-			setActive(arg_9_0.tfIconRecorded, false)
-		end
-	else
-		if IsNil(arg_9_0.tfIconRecorded) then
-			pg.PoolMgr.GetInstance():GetPrefab("effect/fleet_status_recorded", "", false, function(arg_10_0)
-				arg_9_0.tfIconRecorded = tf(arg_10_0)
+	local var_9_0 = arg_9_0.RecordedFlag and arg_9_0.visible
 
-				setParent(arg_10_0, arg_9_0.tf, false)
-			end)
-		end
+	if not IsNil(arg_9_0.tfIconRecorded) then
+		setActive(arg_9_0.tfIconRecorded, var_9_0)
+	elseif var_9_0 and not arg_9_0.requestDic.IconRecorded then
+		arg_9_0.requestDic.IconRecorded = arg_9_0:GetLoader():GetPrefab("effect/fleet_status_recorded", "", true, function(arg_10_0)
+			arg_9_0.tfIconRecorded = tf(arg_10_0)
 
-		setActive(arg_9_0.tfIconRecorded, true)
+			setParent(arg_10_0, arg_9_0.tf, false)
+			setActive(arg_10_0, arg_9_0.RecordedFlag and arg_9_0.visible)
+		end)
 	end
 end
 
@@ -136,6 +143,12 @@ function var_0_2.OnCanvasUpDate(arg_15_0)
 end
 
 function var_0_2.Clear(arg_16_0)
+	for iter_16_0, iter_16_1 in pairs(arg_16_0.requestDic) do
+		arg_16_0:GetLoader():CancelRequest(iter_16_1)
+	end
+
+	arg_16_0.requestDic = {}
+
 	var_0_1.ClearSpine(arg_16_0)
 	var_0_2.super.Clear(arg_16_0)
 end

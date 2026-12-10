@@ -2549,7 +2549,7 @@ function var_0_0.initUI(arg_83_0)
 
 		local var_83_7 = iter_83_2
 
-		GetSpriteFromAtlasAsync("ui/gridgameui_atlas", "battleDesc" .. var_83_7, function(arg_99_0)
+		LoadSpriteAsync("ui/gridgameui_atlas", "battleDesc" .. var_83_7, function(arg_99_0)
 			setImageSprite(findTF(var_83_6, "state_open/buttomDesc"), arg_99_0, true)
 			setImageSprite(findTF(var_83_6, "state_clear/buttomDesc"), arg_99_0, true)
 			setImageSprite(findTF(var_83_6, "state_current/buttomDesc"), arg_99_0, true)

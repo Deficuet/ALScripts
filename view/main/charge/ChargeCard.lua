@@ -171,9 +171,9 @@ function var_0_0.updateCharge(arg_4_0, arg_4_1, arg_4_2, arg_4_3)
 		setActive(arg_4_0.rmb, false)
 	end
 
-	arg_4_0.iconTF.sprite = GetSpriteFromAtlas("chargeicon/1", "")
+	arg_4_0.iconTF.sprite = LoadSprite("chargeicon/1", "")
 
-	LoadSpriteAsync("chargeicon/" .. arg_4_1:getConfig("picture"), function(arg_6_0)
+	LoadSpriteAsync("chargeicon/" .. arg_4_1:getConfig("picture"), "", function(arg_6_0)
 		if arg_6_0 and not IsNil(arg_4_0.iconTF) then
 			arg_4_0.iconTF.sprite = arg_6_0
 		end
@@ -198,7 +198,7 @@ function var_0_0.UpdateShipIcon(arg_7_0, arg_7_1)
 
 	local var_7_3 = pg.ship_skin_template[var_7_2]
 
-	LoadSpriteAsync("qicon/" .. var_7_3.prefab, function(arg_8_0)
+	LoadSpriteAsync("qicon/" .. var_7_3.prefab, "", function(arg_8_0)
 		if arg_8_0 and not IsNil(arg_7_0.shipIcon) then
 			var_7_0.sprite = arg_8_0
 		end
@@ -307,9 +307,9 @@ function var_0_0.updateGemItem(arg_9_0, arg_9_1, arg_9_2)
 			end
 		end
 
-		arg_9_0.iconTF.sprite = GetSpriteFromAtlas("chargeicon/1", "")
+		arg_9_0.iconTF.sprite = LoadSprite("chargeicon/1", "")
 
-		LoadSpriteAsync(var_9_16.icon, function(arg_11_0)
+		LoadSpriteAsync(var_9_16.icon, "", function(arg_11_0)
 			if arg_11_0 and not IsNil(arg_9_0.iconTF) then
 				arg_9_0.iconTF.sprite = arg_11_0
 			end

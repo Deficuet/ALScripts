@@ -3,92 +3,73 @@ pg.DynamicBgMgr = singletonClass("DynamicBgMgr")
 
 local var_0_0 = pg.DynamicBgMgr
 
-function var_0_0.Ctor(arg_1_0)
-	arg_1_0.cache = {}
+function var_0_0.GetLoader(arg_1_0)
+	return pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
 end
 
-function var_0_0.LoadBg(arg_2_0, arg_2_1, arg_2_2, arg_2_3, arg_2_4, arg_2_5, arg_2_6)
-	local var_2_0 = "bg/star_level_bg_" .. arg_2_2
-	local var_2_1 = "ui/star_level_bg_" .. arg_2_2
-	local var_2_2 = arg_2_1:getUIName()
+function var_0_0.Ctor(arg_2_0)
+	arg_2_0.cache = {}
+end
 
-	arg_2_0:ClearBg(var_2_2)
+function var_0_0.LoadBg(arg_3_0, arg_3_1, arg_3_2, arg_3_3, arg_3_4, arg_3_5, arg_3_6)
+	local var_3_0 = "bg/star_level_bg_" .. arg_3_2
+	local var_3_1 = "ui/star_level_bg_" .. arg_3_2
+	local var_3_2 = arg_3_1:getUIName()
 
-	if checkABExist(var_2_1) then
-		PoolMgr.GetInstance():GetPrefab(var_2_1, "", true, function(arg_3_0)
-			if arg_2_1.exited then
-				PoolMgr.GetInstance():ReturnPrefab(var_2_1, "", arg_3_0, true)
+	arg_3_0:ClearBg(var_3_2)
 
-				return
-			end
+	if checkABExist(var_3_1) then
+		arg_3_0.cache[var_3_2] = arg_3_0:GetLoader():GetPrefab(var_3_1, "", true, function(arg_4_0)
+			setActive(arg_3_4, false)
+			setParent(arg_4_0, arg_3_3, false)
+			setActive(arg_4_0, false)
+			setActive(arg_4_0, true)
 
-			setActive(arg_2_4, false)
-			setParent(arg_3_0, arg_2_3, false)
-			setActive(arg_3_0, false)
-			setActive(arg_3_0, true)
+			local var_4_0 = arg_4_0:GetComponent(typeof(CriManaEffectUI))
 
-			local var_3_0 = arg_3_0:GetComponent(typeof(CriManaEffectUI))
+			if var_4_0 then
+				var_4_0.renderMode = CriWare.CriManaMovieMaterialBase.RenderMode.Always
 
-			if var_3_0 then
-				var_3_0.renderMode = CriWare.CriManaMovieMaterialBase.RenderMode.Always
-
-				var_3_0:Pause(false)
+				var_4_0:Pause(false)
 			else
-				tf(arg_3_0).anchorMin = Vector2(0, 0)
-				tf(arg_3_0).anchorMax = Vector2(1, 1)
-				tf(arg_3_0).offsetMin = Vector2(0, 0)
-				tf(arg_3_0).offsetMax = Vector2(0, 0)
+				tf(arg_4_0).anchorMin = Vector2(0, 0)
+				tf(arg_4_0).anchorMax = Vector2(1, 1)
+				tf(arg_4_0).offsetMin = Vector2(0, 0)
+				tf(arg_4_0).offsetMax = Vector2(0, 0)
 			end
 
-			arg_2_0.cache[var_2_2] = {
-				path = var_2_1,
-				dyBg = arg_3_0
-			}
-
-			existCall(arg_2_5, arg_3_0)
-		end, 1)
+			existCall(arg_3_5, arg_4_0)
+		end)
 	else
-		PoolMgr.GetInstance():GetSprite(var_2_0, "", true, function(arg_4_0)
-			if arg_2_1.exited then
-				PoolMgr.GetInstance():DecreasSprite(var_2_0, "")
+		arg_3_0.cache[var_3_2] = arg_3_0:GetLoader():GetAsset(var_3_0, "", typeof(Sprite), true, function(arg_5_0)
+			setActive(arg_3_4, true)
+			setImageSprite(arg_3_4, arg_5_0)
 
-				return
-			end
-
-			setActive(arg_2_4, true)
-			setImageSprite(arg_2_4, arg_4_0)
-
-			arg_2_0.cache[var_2_2] = {
-				path = var_2_0,
-				staticBgTf = arg_2_4,
-				sp = arg_4_0
+			arg_3_0.cache[var_3_2] = {
+				path = var_3_0,
+				staticBgTf = arg_3_4,
+				sp = arg_5_0
 			}
 
-			existCall(arg_2_6, arg_4_0)
+			existCall(arg_3_6, arg_5_0)
 		end)
 	end
 end
 
-function var_0_0.ClearBg(arg_5_0, arg_5_1)
-	if not arg_5_0.cache[arg_5_1] then
+function var_0_0.ClearBg(arg_6_0, arg_6_1)
+	if not arg_6_0.cache[arg_6_1] then
 		return
 	end
 
-	local var_5_0 = arg_5_0.cache[arg_5_1]
+	if isa(arg_6_0.cache[arg_6_1], GetPrefabRequestPackage) and arg_6_0.cache[arg_6_1].target then
+		local var_6_0 = arg_6_0.cache[arg_6_1].target:GetComponent(typeof(CriManaEffectUI))
 
-	if var_5_0.dyBg then
-		local var_5_1 = var_5_0.dyBg:GetComponent(typeof(CriManaEffectUI))
-
-		if var_5_1 then
-			var_5_1:Pause(true)
+		if var_6_0 then
+			var_6_0:Pause(true)
 		end
-
-		PoolMgr.GetInstance():ReturnPrefab(var_5_0.path, "", var_5_0.dyBg, true)
-	elseif var_5_0.staticBgTf then
-		PoolMgr.GetInstance():DecreasSprite(var_5_0.path, "")
-	else
-		assert(false)
 	end
 
-	arg_5_0.cache[arg_5_1] = nil
+	arg_6_0:GetLoader():CancelRequest(arg_6_0.cache[arg_6_1])
+
+	arg_6_0.cache[arg_6_1] = nil
 end

@@ -58,7 +58,7 @@ function var_0_0.DidMediatorRegisterDone(arg_6_0)
 
 	arg_6_0.coloringUIGroupName = "ColoringUIGroupSize" .. var_6_1
 
-	PoolMgr.GetInstance():GetUI(arg_6_0.coloringUIGroupName, false, function(arg_7_0)
+	arg_6_0._loader:GetPrefab("ui/" .. arg_6_0.coloringUIGroupName, "", false, function(arg_7_0)
 		setParent(arg_7_0, arg_6_0.rtAdapt:Find("center"))
 		setAnchoredPosition(arg_7_0, var_0_5)
 		tf(arg_7_0):SetSiblingIndex(1)
@@ -599,7 +599,7 @@ function var_0_0.onBackPressed(arg_44_0)
 end
 
 function var_0_0.willExit(arg_45_0)
-	PoolMgr.GetInstance():ReturnUI(arg_45_0.coloringUIGroupName, arg_45_0.colorgroupbehind)
+	return
 end
 
 return var_0_0

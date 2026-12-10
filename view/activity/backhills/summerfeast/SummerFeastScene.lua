@@ -98,44 +98,43 @@ function var_0_0.GenerateRandomFanPosition(arg_5_0, arg_5_1, arg_5_2, arg_5_3, a
 	return var_5_5
 end
 
-function var_0_0.init(arg_6_0)
-	arg_6_0.top = arg_6_0._tf:Find("top")
-	arg_6_0._closeBtn = arg_6_0._tf:Find("top/back")
-	arg_6_0._homeBtn = arg_6_0._tf:Find("top/home")
-	arg_6_0._helpBtn = arg_6_0._tf:Find("top/help")
-	arg_6_0.ticketTimes = arg_6_0.top:Find("ticket/text")
-	arg_6_0.yinhuace = arg_6_0.top:Find("yinhuace")
-	arg_6_0.yinhuaceTimes = arg_6_0.yinhuace:Find("get")
-	arg_6_0.yinhuaceTips = arg_6_0.yinhuace:Find("tip")
-	arg_6_0.shouce = arg_6_0._tf:Find("yinhuashouceye")
-	arg_6_0.shouce_bg = arg_6_0.shouce:Find("bg")
-	arg_6_0.layout_shouce = arg_6_0.shouce:Find("yinhuace/go/layout")
-	arg_6_0.group_get = CustomIndexLayer.Clone2Full(arg_6_0.layout_shouce, 14)
-	arg_6_0.btn_receive = arg_6_0.shouce:Find("yinhuace/receive")
-	arg_6_0.btn_shouce_help = arg_6_0.shouce:Find("yinhuace/help")
-	arg_6_0.img_get = arg_6_0.shouce:Find("yinhuace/get")
+function var_0_0.preload(arg_6_0, arg_6_1)
+	pg.PoolMgr.GetInstance():PreloadAsset("ui/firework", "", nil, true, arg_6_1)
+end
 
-	setActive(arg_6_0.shouce, false)
+function var_0_0.init(arg_7_0)
+	arg_7_0.top = arg_7_0._tf:Find("top")
+	arg_7_0._closeBtn = arg_7_0._tf:Find("top/back")
+	arg_7_0._homeBtn = arg_7_0._tf:Find("top/home")
+	arg_7_0._helpBtn = arg_7_0._tf:Find("top/help")
+	arg_7_0.ticketTimes = arg_7_0.top:Find("ticket/text")
+	arg_7_0.yinhuace = arg_7_0.top:Find("yinhuace")
+	arg_7_0.yinhuaceTimes = arg_7_0.yinhuace:Find("get")
+	arg_7_0.yinhuaceTips = arg_7_0.yinhuace:Find("tip")
+	arg_7_0.shouce = arg_7_0._tf:Find("yinhuashouceye")
+	arg_7_0.shouce_bg = arg_7_0.shouce:Find("bg")
+	arg_7_0.layout_shouce = arg_7_0.shouce:Find("yinhuace/go/layout")
+	arg_7_0.group_get = CustomIndexLayer.Clone2Full(arg_7_0.layout_shouce, 14)
+	arg_7_0.btn_receive = arg_7_0.shouce:Find("yinhuace/receive")
+	arg_7_0.btn_shouce_help = arg_7_0.shouce:Find("yinhuace/help")
+	arg_7_0.img_get = arg_7_0.shouce:Find("yinhuace/get")
 
-	arg_6_0.sakura = arg_6_0._tf:Find("effect")
-	arg_6_0._map = arg_6_0._tf:Find("scrollRect/map")
-	arg_6_0.wave = arg_6_0._map:Find("effect_wave")
-	arg_6_0.shrine = arg_6_0._map:Find("shrine")
-	arg_6_0.snack_street = arg_6_0._map:Find("snack_street")
-	arg_6_0.entertainment_street = arg_6_0._map:Find("entertainment_street")
-	arg_6_0.firework_factory = arg_6_0._map:Find("firework_factory")
-	arg_6_0.btn_fire = arg_6_0.firework_factory:Find("fire")
-	arg_6_0.bottom = arg_6_0._map:Find("bottom")
-	arg_6_0.middle = arg_6_0._map:Find("middle")
-	arg_6_0.front = arg_6_0._map:Find("front")
-	arg_6_0._shipTpl = arg_6_0._map:Find("ship")
-	arg_6_0.graphPath = GraphPath.New(import("GameCfg.BackHillGraphs.SummerFeastGraph"))
+	setActive(arg_7_0.shouce, false)
 
-	pg.PoolMgr.GetInstance():GetPrefab("ui/firework", "", true, function(arg_7_0)
-		pg.PoolMgr.GetInstance():ReturnPrefab("ui/firework", "", arg_7_0)
-	end)
-
-	arg_6_0.workingEffect = {}
+	arg_7_0.sakura = arg_7_0._tf:Find("effect")
+	arg_7_0._map = arg_7_0._tf:Find("scrollRect/map")
+	arg_7_0.wave = arg_7_0._map:Find("effect_wave")
+	arg_7_0.shrine = arg_7_0._map:Find("shrine")
+	arg_7_0.snack_street = arg_7_0._map:Find("snack_street")
+	arg_7_0.entertainment_street = arg_7_0._map:Find("entertainment_street")
+	arg_7_0.firework_factory = arg_7_0._map:Find("firework_factory")
+	arg_7_0.btn_fire = arg_7_0.firework_factory:Find("fire")
+	arg_7_0.bottom = arg_7_0._map:Find("bottom")
+	arg_7_0.middle = arg_7_0._map:Find("middle")
+	arg_7_0.front = arg_7_0._map:Find("front")
+	arg_7_0._shipTpl = arg_7_0._map:Find("ship")
+	arg_7_0.graphPath = GraphPath.New(import("GameCfg.BackHillGraphs.SummerFeastGraph"))
+	arg_7_0.workingEffect = {}
 end
 
 function var_0_0.didEnter(arg_8_0)
@@ -261,7 +260,7 @@ function var_0_0.PlayFirework(arg_23_0, arg_23_1)
 	local var_23_1 = UnityEngine.ParticleSystem.MinMaxGradient.New
 
 	for iter_23_0, iter_23_1 in pairs(var_23_0) do
-		pg.PoolMgr.GetInstance():GetPrefab("ui/firework", "", false, function(arg_24_0)
+		table.insert(arg_23_0.workingEffect, arg_23_0._loader:GetPrefab("ui/firework", "", false, function(arg_24_0)
 			local var_24_0 = var_0_0.Elements
 
 			tf(arg_24_0):Find("Fire"):GetComponent("ParticleSystem").main.startColor = var_23_1(arg_23_0.TransformColor(var_24_0[arg_23_1[1]].color))
@@ -272,7 +271,7 @@ function var_0_0.PlayFirework(arg_23_0, arg_23_1)
 			setParent(arg_24_0, arg_23_0._map)
 
 			arg_24_0.transform.localPosition = iter_23_1
-		end)
+		end))
 	end
 
 	arg_23_0:PlaySE()
@@ -281,13 +280,9 @@ end
 function var_0_0.ClearEffectFirework(arg_25_0)
 	arg_25_0:StopSE()
 
-	local var_25_0 = pg.PoolMgr.GetInstance()
-
 	for iter_25_0, iter_25_1 in pairs(arg_25_0.workingEffect) do
-		var_25_0:ReturnPrefab("ui/firework", "", iter_25_1)
+		arg_25_0._loader:CancelRequest(iter_25_1)
 	end
-
-	var_25_0:DestroyPrefab("ui/firework", "")
 
 	arg_25_0.workingEffect = {}
 end

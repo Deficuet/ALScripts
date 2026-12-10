@@ -20,7 +20,7 @@ function var_0_0.InjectPublic(arg_1_0, arg_1_1, arg_1_2)
 		elseif var_1_1.type == PublicArg.TypeShipId then
 			local var_1_3 = pg.ship_data_statistics[var_1_1.int]
 			local var_1_4 = "shiptype" .. iter_1_0
-			local var_1_5 = GetSpriteFromAtlas("shiptype", shipType2print(var_1_3.type))
+			local var_1_5 = LoadSprite("shiptype", shipType2print(var_1_3.type))
 
 			arg_1_0:AddSprite(var_1_4, var_1_5)
 

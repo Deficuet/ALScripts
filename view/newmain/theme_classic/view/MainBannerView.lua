@@ -6,7 +6,6 @@ function var_0_0.Ctor(arg_1_0, arg_1_1, arg_1_2)
 	arg_1_0.scrollSnap = BannerScrollRect.New(findTF(arg_1_1, "mask/content"), findTF(arg_1_1, "dots"))
 	arg_1_0.downloadmgr = BulletinBoardMgr.Inst
 	arg_1_0.rawImages = {}
-	arg_1_0.prefabCaches = {}
 	arg_1_0.imageTrs = {}
 end
 
@@ -100,7 +99,7 @@ function var_0_0.UpdateItemImage(arg_8_0, arg_8_1, arg_8_2)
 			var_8_2 = var_8_2 .. "_hx"
 		end
 
-		pg.PoolMgr.GetInstance():GetPrefab("MainUIBanner/" .. var_8_2, "", true, function(arg_10_0)
+		arg_8_0:GetLoader():RegisterInst(var_8_1, arg_8_0:GetLoader():GetPrefab("MainUIBanner/" .. var_8_2, "", true, function(arg_10_0)
 			setParent(arg_10_0.transform, var_8_1)
 			onNextTick(function()
 				arg_8_0:LayoutBannerItem(arg_10_0)
@@ -110,9 +109,7 @@ function var_0_0.UpdateItemImage(arg_8_0, arg_8_1, arg_8_2)
 			local var_10_1 = arg_8_0:IsImpactFont(var_10_0)
 
 			setText(var_10_0, arg_8_0:GetBannerShowTimeStr(arg_8_1, var_10_1))
-
-			arg_8_0.prefabCaches[arg_10_0] = var_8_2
-		end)
+		end))
 	end
 
 	arg_8_0.imageTrs[var_8_1] = true
@@ -135,22 +132,10 @@ function var_0_0.WhenRecycleBanner(arg_14_0, arg_14_1)
 end
 
 function var_0_0.ReturnItemPrefabCache(arg_15_0, arg_15_1)
-	if IsNil(arg_15_1) then
-		return
-	end
-
 	eachChild(arg_15_1, function(arg_16_0)
-		local var_16_0 = arg_15_0.prefabCaches[arg_16_0.gameObject]
-
-		if var_16_0 then
-			arg_15_0:WhenRecycleBanner(arg_16_0.gameObject)
-			pg.PoolMgr.GetInstance():ReturnPrefab("MainUIBanner/" .. var_16_0, "", arg_16_0.gameObject)
-
-			arg_15_0.prefabCaches[arg_16_0.gameObject] = nil
-		else
-			Destroy(arg_16_0.gameObject)
-		end
+		arg_15_0:WhenRecycleBanner(arg_16_0.gameObject)
 	end)
+	arg_15_0:GetLoader():RemoveInst(arg_15_1)
 end
 
 local function var_0_1(arg_17_0)

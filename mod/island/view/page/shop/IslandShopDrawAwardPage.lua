@@ -92,7 +92,7 @@ function var_0_0.TryDraw(arg_16_0, arg_16_1)
 		}, Goods.TYPE_SHOPSTREET)
 		local var_16_2 = var_16_1:GetConsume()
 
-		arg_16_0.rawIconDic.diamond = arg_16_0.rawIconDic.diamond or GetSpriteFromAtlas(var_16_2:getIcon(), "")
+		arg_16_0.rawIconDic.diamond = arg_16_0.rawIconDic.diamond or LoadSprite(var_16_2:getIcon(), "")
 
 		arg_16_0.viewComponent:ShowMsgBox({
 			type = IslandMsgBox.TYPE_COMMON,
@@ -270,7 +270,7 @@ function var_0_0.UpdateActivity(arg_21_0, arg_21_1)
 	})
 
 	arg_21_0.rawIconDic = {
-		ticket = GetSpriteFromAtlas(var_21_4:getIcon(), "")
+		ticket = LoadSprite(var_21_4:getIcon(), "")
 	}
 
 	GetImageSpriteFromAtlasAsync(var_21_4:getIcon(), "", arg_21_0.btnDraw:Find("cost/icon"))

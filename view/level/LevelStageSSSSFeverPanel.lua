@@ -75,7 +75,6 @@ function var_0_0.OnInit(arg_2_0)
 		end
 	end
 
-	arg_2_0.loader = AutoLoader.New()
 	arg_2_0.animations = AsyncExcutionRequestPackage.New({})
 	arg_2_0.PanelAnimations = AsyncExcutionRequestPackage.New({})
 	arg_2_0.cleanActions = {}
@@ -159,7 +158,7 @@ function var_0_0.UpdateKaijuBar(arg_7_0, arg_7_1)
 		setText(var_7_6, string.format("%02d%%", math.floor(var_7_3 * 100)))
 
 		if var_7_3 >= 1 then
-			arg_7_0.loader:GetSpriteQuiet("ui/LevelStageSSSSFeverPanel_atlas", "icon_" .. var_7_7, arg_7_0.barGroup1.iconImg, true)
+			arg_7_0._loader:GetImageSprite("ui/LevelStageSSSSFeverPanel_atlas", "icon_" .. var_7_7, arg_7_0.barGroup1.iconImg, true)
 		end
 
 		arg_10_0()
@@ -203,7 +202,7 @@ function var_0_0.UpdateSyberSquadBar(arg_12_0, arg_12_1)
 		setText(var_12_6, string.format("%02d%%", math.floor(var_12_3 * 100)))
 
 		if var_12_3 >= 1 then
-			arg_12_0.loader:GetSpriteQuiet("ui/LevelStageSSSSFeverPanel_atlas", "icon_" .. var_12_7, arg_12_0.barGroup2.iconImg, true)
+			arg_12_0._loader:GetImageSprite("ui/LevelStageSSSSFeverPanel_atlas", "icon_" .. var_12_7, arg_12_0.barGroup2.iconImg, true)
 		end
 
 		arg_15_0()
@@ -224,7 +223,7 @@ function var_0_0.ShowPanel(arg_17_0, arg_17_1, arg_17_2, arg_17_3, arg_17_4)
 	local var_17_1 = var_17_0:Find("Character")
 	local var_17_2 = var_17_1:GetComponent(typeof(Image))
 
-	arg_17_0.loader:GetSpriteQuiet("ui/LevelStageSSSSFeverPanel_atlas", arg_17_1, var_17_1, true)
+	arg_17_0._loader:GetImageSprite("ui/LevelStageSSSSFeverPanel_atlas", arg_17_1, var_17_1, true)
 	setActive(arg_17_0.banner, true)
 	setAnchoredPosition(var_17_0, {
 		x = 2436
@@ -286,7 +285,7 @@ function var_0_0.CloseActions(arg_20_0)
 
 	arg_20_0.cleanActions = nil
 
-	arg_20_0.loader:ClearRequests()
+	arg_20_0._loader:ClearRequests()
 end
 
 function var_0_0.OnHide(arg_22_0)

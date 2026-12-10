@@ -21,22 +21,18 @@ function var_0_0.Init(arg_2_0)
 	local var_2_1 = EasterEggTools.GetTemplateCfgID(var_2_0, arg_2_0.scene)
 	local var_2_2 = pg.activity_secret_template[var_2_1]
 
-	LoadAndInstantiateAsync("ui", var_2_2.resource, function(arg_3_0)
-		if not IsNil(arg_2_0._go) then
-			local var_3_0 = arg_3_0.transform
+	arg_2_0:GetLoader():RegisterInst(arg_2_0._tf, arg_2_0:GetLoader():GetPrefab("ui/" .. var_2_2.resource, "", true, function(arg_3_0)
+		local var_3_0 = arg_3_0.transform
 
-			var_3_0:SetParent(arg_2_0._tf, false)
+		var_3_0:SetParent(arg_2_0._tf, false)
 
-			local var_3_1 = var_2_2.resource_transform
+		local var_3_1 = var_2_2.resource_transform
 
-			var_3_0.localPosition = Vector3(var_3_1[1][1], var_3_1[1][2], var_3_1[1][3])
-			var_3_0.localEulerAngles = Vector3(var_3_1[2][1], var_3_1[2][2], var_3_1[2][3])
-			var_3_0.localScale = Vector3(var_3_1[3][1], var_3_1[3][2], var_3_1[3][3])
-			arg_2_0.btnEffectGo = arg_3_0
-		else
-			Object.Destroy(arg_3_0)
-		end
-	end)
+		var_3_0.localPosition = Vector3(var_3_1[1][1], var_3_1[1][2], var_3_1[1][3])
+		var_3_0.localEulerAngles = Vector3(var_3_1[2][1], var_3_1[2][2], var_3_1[2][3])
+		var_3_0.localScale = Vector3(var_3_1[3][1], var_3_1[3][2], var_3_1[3][3])
+		arg_2_0.btnEffectGo = arg_3_0
+	end))
 
 	local var_2_3 = tf(arg_2_0.uiBtn)
 	local var_2_4 = var_2_2.resource_transform
@@ -68,29 +64,25 @@ function var_0_0.Init(arg_2_0)
 		if var_2_2.effect ~= "" then
 			table.insert(var_4_0, function(arg_7_0)
 				pg.UIMgr.GetInstance():LoadingOn(false)
-				LoadAndInstantiateAsync("ui", var_2_2.effect, function(arg_8_0)
-					if not IsNil(arg_2_0._go) then
-						local var_8_0 = arg_8_0.transform
+				arg_2_0:GetLoader():RegisterInst(arg_2_0._tf, arg_2_0:GetLoader():GetPrefab("ui/" .. var_2_2.effect, "", true, function(arg_8_0)
+					local var_8_0 = arg_8_0.transform
 
-						var_8_0:SetParent(arg_2_0._tf, false)
+					var_8_0:SetParent(arg_2_0._tf, false)
 
-						local var_8_1 = var_2_2.effect_transform
+					local var_8_1 = var_2_2.effect_transform
 
-						var_8_0.localPosition = Vector3(var_8_1[1][1], var_8_1[1][2], var_8_1[1][3])
-						var_8_0.localEulerAngles = Vector3(var_8_1[2][1], var_8_1[2][2], var_8_1[2][3])
-						var_8_0.localScale = Vector3(var_8_1[3][1], var_8_1[3][2], var_8_1[3][3])
-						arg_2_0.btnEffectGo2 = arg_8_0
+					var_8_0.localPosition = Vector3(var_8_1[1][1], var_8_1[1][2], var_8_1[1][3])
+					var_8_0.localEulerAngles = Vector3(var_8_1[2][1], var_8_1[2][2], var_8_1[2][3])
+					var_8_0.localScale = Vector3(var_8_1[3][1], var_8_1[3][2], var_8_1[3][3])
+					arg_2_0.btnEffectGo2 = arg_8_0
 
-						arg_2_0:AddHideEasterEggTimer(EasterEggTools.GetHideBtnTime(), function()
-							setActive(arg_2_0.btnEffectGo2, false)
-							arg_2_0:StopEasterEggTimer()
-							pg.UIMgr.GetInstance():LoadingOff()
-							arg_7_0()
-						end)
-					else
-						Object.Destroy(arg_8_0)
-					end
-				end)
+					arg_2_0:AddHideEasterEggTimer(EasterEggTools.GetHideBtnTime(), function()
+						setActive(arg_2_0.btnEffectGo2, false)
+						arg_2_0:StopEasterEggTimer()
+						pg.UIMgr.GetInstance():LoadingOff()
+						arg_7_0()
+					end)
+				end))
 			end)
 		end
 
@@ -171,16 +163,14 @@ function var_0_0.willExit(arg_22_0)
 	arg_22_0:StopEasterEggTimer()
 
 	if arg_22_0.btnEffectGo then
-		Object.Destroy(arg_22_0.btnEffectGo)
-
 		arg_22_0.btnEffectGo = nil
 	end
 
 	if arg_22_0.btnEffectGo2 then
-		Object.Destroy(arg_22_0.btnEffectGo2)
-
 		arg_22_0.btnEffectGo2 = nil
 	end
+
+	arg_22_0:GetLoader():RemoveInst(arg_22_0._tf)
 end
 
 return var_0_0

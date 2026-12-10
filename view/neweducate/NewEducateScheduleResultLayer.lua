@@ -133,7 +133,7 @@ function var_0_0.UpdateAttr(arg_13_0, arg_13_1, arg_13_2)
 	local var_13_0 = arg_13_0.attrIds[arg_13_1 + 1]
 	local var_13_1 = pg.child2_attr[var_13_0]
 
-	LoadImageSpriteAsync("neweducateicon/" .. var_13_1.icon, arg_13_2:Find("icon_bg/icon"))
+	LoadImageSpriteAsync("neweducateicon/" .. var_13_1.icon, "", arg_13_2:Find("icon_bg/icon"))
 	setScrollText(arg_13_2:Find("name_mask/name"), var_13_1.name)
 
 	local var_13_2 = arg_13_0.attrIds[arg_13_1 + 1]
@@ -171,7 +171,7 @@ end
 function var_0_0.UpdateRes(arg_14_0, arg_14_1, arg_14_2)
 	local var_14_0 = arg_14_0.resIds[arg_14_1 + 1]
 
-	LoadImageSpriteAsync("neweducateicon/" .. pg.child2_resource[var_14_0].icon, arg_14_2:Find("icon"))
+	LoadImageSpriteAsync("neweducateicon/" .. pg.child2_resource[var_14_0].icon, "", arg_14_2:Find("icon"))
 	setText(arg_14_2:Find("name"), pg.child2_resource[var_14_0].name)
 
 	local var_14_1 = arg_14_0.contextData.char:GetRes(var_14_0)
@@ -203,7 +203,7 @@ function var_0_0.UpdatePlan(arg_15_0, arg_15_1, arg_15_2)
 	if var_15_0 then
 		local var_15_1 = "plan_type" .. pg.child2_plan[var_15_0].replace_type_show
 
-		LoadImageSpriteAtlasAsync("ui/neweducatecommonui_atlas", var_15_1, arg_15_2:Find("bg/icon"))
+		LoadImageSpriteAsync("ui/neweducatecommonui_atlas", var_15_1, arg_15_2:Find("bg/icon"))
 	end
 
 	setActive(arg_15_2:Find("dot"), arg_15_1 + 1 ~= arg_15_0.unlockPlanNum)

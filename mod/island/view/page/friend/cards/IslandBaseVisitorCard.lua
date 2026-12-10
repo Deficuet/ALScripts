@@ -19,7 +19,7 @@ function var_0_0.Update(arg_2_0, arg_2_1)
 		configId = arg_2_1.icon
 	})
 
-	LoadSpriteAsync("qicon/" .. var_2_2:getPrefab(), function(arg_3_0)
+	LoadSpriteAsync("qicon/" .. var_2_2:getPrefab(), "", function(arg_3_0)
 		var_2_0.sprite = arg_3_0
 	end)
 

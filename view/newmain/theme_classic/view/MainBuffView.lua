@@ -79,7 +79,7 @@ function var_0_0.UpdateFreeUsageSkinTag(arg_8_0)
 
 	local var_8_1
 
-	var_8_1.sprite, var_8_1 = GetSpriteFromAtlas("ui/mainui_atlas", "huanzhuangtiyan"), var_8_0:GetComponent(typeof(Image))
+	var_8_1.sprite, var_8_1 = LoadSprite("ui/mainui_atlas", "huanzhuangtiyan"), var_8_0:GetComponent(typeof(Image))
 
 	var_8_1:SetNativeSize()
 	onButton(arg_8_0, var_8_0, function()
@@ -139,7 +139,7 @@ function var_0_0.UpdateBuffs(arg_12_0, arg_12_1)
 end
 
 function var_0_0.UpdateVirtualBuff(arg_13_0, arg_13_1, arg_13_2)
-	LoadImageSpriteAtlasAsync("ui/mainui_atlas", arg_13_2.Image, arg_13_1)
+	LoadImageSpriteAsync("ui/mainui_atlas", arg_13_2.Image, arg_13_1)
 	onButton(arg_13_0, arg_13_1, function()
 		arg_13_0.buffDesMsgbox = arg_13_0.buffDesMsgbox or MainBuffDesMsgbox.New(pg.UIMgr.GetInstance().UIMain)
 
@@ -149,7 +149,7 @@ function var_0_0.UpdateVirtualBuff(arg_13_0, arg_13_1, arg_13_2)
 end
 
 function var_0_0.UpdateBuff(arg_15_0, arg_15_1, arg_15_2)
-	LoadImageSpriteAsync(arg_15_2:getConfig("icon"), arg_15_1)
+	LoadImageSpriteAsync(arg_15_2:getConfig("icon"), "", arg_15_1)
 	onButton(arg_15_0, arg_15_1, function()
 		local var_16_0 = pg.UIMgr.GetInstance().UIMain:InverseTransformPoint(arg_15_1.transform.position)
 

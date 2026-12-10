@@ -72,17 +72,17 @@ function var_0_0.findUI(arg_7_0)
 	for iter_7_0 = 1, var_0_0.PAGE_NUM do
 		local var_7_2 = tf(instantiate(go(arg_7_0.tplButtom)))
 
-		LoadSpriteAtlasAsync("ui/doamedalcollectionui_atlas", "ship" .. iter_7_0 .. "Icon", function(arg_8_0)
+		LoadSpriteAsync("ui/doamedalcollectionui_atlas", "ship" .. iter_7_0 .. "Icon", function(arg_8_0)
 			if var_7_2 then
 				setImageSprite(findTF(var_7_2, "icon"), arg_8_0, true)
 			end
 		end)
-		LoadSpriteAtlasAsync("ui/doamedalcollectionui_atlas", "ship" .. iter_7_0 .. "Name", function(arg_9_0)
+		LoadSpriteAsync("ui/doamedalcollectionui_atlas", "ship" .. iter_7_0 .. "Name", function(arg_9_0)
 			if var_7_2 then
 				setImageSprite(findTF(var_7_2, "name"), arg_9_0, true)
 			end
 		end)
-		LoadSpriteAtlasAsync("ui/doamedalcollectionui_atlas", "ship" .. iter_7_0 .. "NameSelect", function(arg_10_0)
+		LoadSpriteAsync("ui/doamedalcollectionui_atlas", "ship" .. iter_7_0 .. "NameSelect", function(arg_10_0)
 			if var_7_2 then
 				setImageSprite(findTF(var_7_2, "nameSelect"), arg_10_0, true)
 			end
@@ -142,7 +142,7 @@ function var_0_0.updateMedalContainerView(arg_16_0, arg_16_1, arg_16_2)
 
 	if arg_16_2 then
 		setActive(arg_16_0.picture, false)
-		LoadSpriteAtlasAsync("ui/doamedalcollectionui_atlas", "pictureImage" .. arg_16_1, function(arg_17_0)
+		LoadSpriteAsync("ui/doamedalcollectionui_atlas", "pictureImage" .. arg_16_1, function(arg_17_0)
 			setImageSprite(arg_16_0.picture, arg_17_0, true)
 
 			if LeanTween.isTweening(go(arg_16_0.picture)) then
@@ -156,12 +156,12 @@ function var_0_0.updateMedalContainerView(arg_16_0, arg_16_1, arg_16_2)
 		end)
 	else
 		setActive(arg_16_0.picture, true)
-		LoadSpriteAtlasAsync("ui/doamedalcollectionui_atlas", "pictureImage" .. arg_16_1, function(arg_19_0)
+		LoadSpriteAsync("ui/doamedalcollectionui_atlas", "pictureImage" .. arg_16_1, function(arg_19_0)
 			setImageSprite(arg_16_0.picture, arg_19_0, true)
 		end)
 	end
 
-	LoadSpriteAtlasAsync("ui/doamedalcollectionui_atlas", "pictureName" .. arg_16_1, function(arg_20_0)
+	LoadSpriteAsync("ui/doamedalcollectionui_atlas", "pictureName" .. arg_16_1, function(arg_20_0)
 		setImageSprite(arg_16_0.pictureName, arg_20_0, true)
 	end)
 

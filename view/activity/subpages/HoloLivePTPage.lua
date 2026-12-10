@@ -33,20 +33,20 @@ function var_0_0.OnFirstFlush(arg_3_0)
 
 	local var_3_2 = arg_3_0.picNameList[var_3_1]
 
-	LoadSpriteAtlasAsync("ui/activityuipage/hololiveptpage", var_3_2, function(arg_4_0)
+	LoadSpriteAsync("ui/activityuipage/hololiveptpage", var_3_2, function(arg_4_0)
 		setImageSprite(arg_3_0.charImg, arg_4_0)
 	end)
-	LoadSpriteAtlasAsync("ui/activityuipage/hololiveptpage", "#" .. var_3_1, function(arg_5_0)
+	LoadSpriteAsync("ui/activityuipage/hololiveptpage", "#" .. var_3_1, function(arg_5_0)
 		setImageSprite(arg_3_0.numImg, arg_5_0)
 	end)
-	LoadSpriteAtlasAsync("ui/activityuipage/hololiveptpage", "jiaobiao_" .. var_3_1, function(arg_6_0)
+	LoadSpriteAsync("ui/activityuipage/hololiveptpage", "jiaobiao_" .. var_3_1, function(arg_6_0)
 		setImageSprite(arg_3_0.chapterImg, arg_6_0)
 	end)
 
 	local var_3_3 = "vtuber_shion"
 
 	pg.UIMgr.GetInstance():LoadingOn()
-	PoolMgr.GetInstance():GetSpineChar(var_3_3, true, function(arg_7_0)
+	arg_3_0._loader:GetSpineChar(var_3_3, true, function(arg_7_0)
 		pg.UIMgr.GetInstance():LoadingOff()
 
 		arg_3_0.prefab = var_3_3
@@ -66,8 +66,6 @@ function var_0_0.OnDestroy(arg_8_0)
 	end
 
 	if arg_8_0.prefab and arg_8_0.model then
-		PoolMgr.GetInstance():ReturnSpineChar(arg_8_0.prefab, arg_8_0.model)
-
 		arg_8_0.prefab = nil
 		arg_8_0.model = nil
 	end

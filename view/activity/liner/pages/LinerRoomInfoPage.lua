@@ -134,7 +134,7 @@ function var_0_0.ShowInfo(arg_13_0, arg_13_1, arg_13_2, arg_13_3)
 		})
 	end
 
-	setImageSprite(arg_13_0.iconTF, GetSpriteFromAtlas("ui/linermainui_atlas", var_13_0), true)
+	setImageSprite(arg_13_0.iconTF, LoadSprite("ui/linermainui_atlas", var_13_0), true)
 	switch(arg_13_0.curTime:GetType(), {
 		[LinerTime.TYPE.EXPLORE] = function()
 			arg_13_0:ShowRoomInfos()

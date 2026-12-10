@@ -184,7 +184,7 @@ function var_0_0.UpdateView(arg_18_0)
 
 	local var_18_1 = arg_18_0.contextData.map:getMapTitleNumber()
 
-	arg_18_0.sceneParent.loader:GetSpriteQuiet("chapterno", "chapter" .. var_18_1, arg_18_0.sceneParent.chapterNoTitle, true)
+	arg_18_0._loader:GetImageSprite("chapterno", "chapter" .. var_18_1, arg_18_0.sceneParent.chapterNoTitle, true)
 
 	arg_18_0.contextData.displayMode = arg_18_0.contextData.displayMode or var_0_0.DISPLAY.BATTLE
 
@@ -430,7 +430,7 @@ function var_0_0.UpdateMapItem(arg_23_0, arg_23_1, arg_23_2)
 		local var_23_40 = var_23_36:GetComponent(typeof(CanvasGroup))
 		local var_23_41 = arg_23_2:GetDailyBonusIconName()
 
-		arg_23_0.sceneParent.loader:GetSprite("ui/levelmainscene_atlas", var_23_41, var_23_37)
+		arg_23_0._loader:GetImageSprite("ui/levelmainscene_atlas", var_23_41, var_23_37)
 
 		if var_23_38 and arg_23_0.bonusPtIconPath then
 			if var_23_39 then

@@ -68,11 +68,13 @@ function var_0_0.LoadWindow(arg_9_0, arg_9_1, arg_9_2)
 		return
 	end
 
-	ResourceMgr.Inst:getAssetAsync("ui/" .. arg_9_1 .. "TipWindow", "", UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_10_0)
-		arg_9_0.window[arg_9_1] = Object.Instantiate(arg_10_0, arg_9_0.container).transform
+	LoadAnyAsync("ui/" .. arg_9_1 .. "TipWindow", "", nil, function(arg_10_0)
+		setParent(arg_10_0, arg_9_0.container)
+
+		arg_9_0.window[arg_9_1] = arg_10_0.transform
 
 		arg_9_2()
-	end), true, true)
+	end)
 end
 
 function var_0_0.UpdateWindow(arg_11_0, arg_11_1, arg_11_2)

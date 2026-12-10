@@ -120,7 +120,7 @@ function var_0_0.InitPrefsBar(arg_8_0)
 	arg_8_0.prefsBar = findTF(arg_8_0._tf, "PrefsBar")
 
 	setText(findTF(arg_8_0.prefsBar, "Text"), i18n("setting_group_prefs_tip"))
-	setActive(arg_8_0.prefsBar, true)
+	setActive(arg_8_0.prefsBar, not SplitPackHelper.Inst:IsSplitPackMode())
 
 	local var_8_0 = arg_8_0:GetDownloadGroup()
 

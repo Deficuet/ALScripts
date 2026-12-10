@@ -27,6 +27,7 @@ function var_0_0.Ctor(arg_1_0, arg_1_1, arg_1_2, arg_1_3)
 	arg_1_0._binder = arg_1_1
 	arg_1_0._tf = arg_1_2
 	arg_1_0._event = arg_1_3
+	arg_1_0._loader = pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
 
 	arg_1_0:initData()
 	arg_1_0:initUI()
@@ -181,7 +182,7 @@ function var_0_0.showRollAnimated(arg_10_0, arg_10_1)
 		arg_10_0.step = arg_10_1
 
 		if arg_10_0.step > 0 then
-			local var_25_0 = GetSpriteFromAtlas("ui/activityuipage/monopolycar_atlas", arg_10_0.step)
+			local var_25_0 = LoadSprite("ui/activityuipage/monopolycar_atlas", arg_10_0.step)
 
 			setActive(arg_10_0.imgTouzi, true)
 
@@ -248,7 +249,7 @@ function var_0_0.initMap(arg_29_0)
 				var_29_6.localPosition = var_29_7
 
 				local var_29_8 = pg.activity_event_monopoly_map[var_29_5].icon
-				local var_29_9 = GetSpriteFromAtlas("ui/activityuipage/monopolycar_atlas", var_29_8)
+				local var_29_9 = LoadSprite("ui/activityuipage/monopolycar_atlas", var_29_8)
 
 				findTF(var_29_6, "image"):GetComponent(typeof(Image)).sprite = var_29_9
 
@@ -274,7 +275,7 @@ function var_0_0.initMap(arg_29_0)
 end
 
 function var_0_0.initChar(arg_31_0)
-	PoolMgr.GetInstance():GetSpineChar(var_0_3, true, function(arg_32_0)
+	arg_31_0.reqeustCar = arg_31_0._loader:GetSpineChar(var_0_3, true, function(arg_32_0)
 		arg_31_0.model = arg_32_0
 		arg_31_0.model.transform.localScale = Vector3.one
 		arg_31_0.model.transform.localPosition = Vector3.zero
@@ -289,7 +290,7 @@ function var_0_0.initChar(arg_31_0)
 			arg_31_0:updataCharDirect(arg_31_0.pos, false)
 		end
 	end)
-	PoolMgr.GetInstance():GetSpineChar(arg_31_0.showSkinId, true, function(arg_33_0)
+	arg_31_0.reqeustGril = arg_31_0._loader:GetSpineChar(arg_31_0.showSkinId, true, function(arg_33_0)
 		arg_31_0.showModel = arg_33_0
 		arg_31_0.showModel.transform.localScale = Vector3.one
 		arg_31_0.showModel.transform.localPosition = Vector3.zero
@@ -669,8 +670,17 @@ function var_0_0.moveCharWithPaths(arg_65_0, arg_65_1, arg_65_2, arg_65_3)
 end
 
 function var_0_0.dispose(arg_69_0)
-	PoolMgr.GetInstance():ReturnSpineChar(var_0_3, arg_69_0.model)
-	PoolMgr.GetInstance():ReturnSpineChar(arg_69_0.showSkinId, arg_69_0.showModel)
+	if arg_69_0.reqeustCar then
+		arg_69_0._loader:CancelRequest(arg_69_0.reqeustCar)
+
+		arg_69_0.reqeustCar = nil
+	end
+
+	if arg_69_0.reqeustGril then
+		arg_69_0._loader:CancelRequest(arg_69_0.reqeustGril)
+
+		arg_69_0.reqeustGril = nil
+	end
 end
 
 return var_0_0

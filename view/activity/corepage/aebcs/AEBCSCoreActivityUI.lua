@@ -134,12 +134,6 @@ function var_0_0.willExit(arg_13_0)
 
 		arg_13_0.camEventId = nil
 	end
-
-	for iter_13_0, iter_13_1 in pairs(arg_13_0.pageDic) do
-		if iter_13_1.loader then
-			iter_13_1.loader:Clear()
-		end
-	end
 end
 
 return var_0_0

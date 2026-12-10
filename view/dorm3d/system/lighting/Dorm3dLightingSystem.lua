@@ -164,33 +164,21 @@ function var_0_0.RevertCameraSettings(arg_21_0)
 end
 
 function var_0_0.SetVolumeProfile(arg_22_0, arg_22_1, arg_22_2)
-	if arg_22_0.cameraVolume then
-		arg_22_0:RevertVolumeProfile()
-	end
+	arg_22_0:RevertVolumeProfile()
 
-	local var_22_0 = {}
-
-	arg_22_0.volumeRequest = var_22_0
-
-	arg_22_0:GetLoader():GetPrefab("dorm3d/effect/volume/" .. arg_22_1, "", function(arg_23_0)
-		if arg_22_0.volumeRequest ~= var_22_0 then
-			arg_22_0:GetLoader():ReturnPrefab(arg_23_0)
-
-			return
-		end
-
+	arg_22_0.volumeRequest = arg_22_0:GetLoader():GetPrefab("dorm3d/effect/volume/" .. arg_22_1, "", true, function(arg_23_0)
 		arg_22_0.cameraVolume = arg_23_0
 	end)
 end
 
 function var_0_0.RevertVolumeProfile(arg_24_0)
-	arg_24_0.volumeRequest = nil
+	if arg_24_0.volumeRequest then
+		arg_24_0:GetLoader():CancelRequest(arg_24_0.volumeRequest)
 
-	if arg_24_0.cameraVolume then
-		arg_24_0:GetLoader():ReturnPrefab(arg_24_0.cameraVolume)
-
-		arg_24_0.cameraVolume = nil
+		arg_24_0.volumeRequest = nil
 	end
+
+	arg_24_0.cameraVolume = nil
 end
 
 function var_0_0.OnDispose(arg_25_0)

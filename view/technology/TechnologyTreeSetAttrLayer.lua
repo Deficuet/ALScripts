@@ -19,7 +19,6 @@ end
 
 function var_0_0.willExit(arg_4_0)
 	pg.UIMgr.GetInstance():UnOverlayPanel(arg_4_0._tf)
-	arg_4_0.resLoader:Clear()
 end
 
 function var_0_0.onBackPressed(arg_5_0)
@@ -35,7 +34,6 @@ function var_0_0.initData(arg_6_0)
 	arg_6_0.typeAttrOrderListTable = nil
 	arg_6_0.maxAdditionMap, arg_6_0.typeOrderList, arg_6_0.typeAttrOrderListTable = arg_6_0.tecNationProxy:getTecBuff()
 	arg_6_0.typeOrderList = ShipType.FilterOverQuZhuType(arg_6_0.typeOrderList)
-	arg_6_0.resLoader = AutoLoader.New()
 	arg_6_0.curType = 0
 	arg_6_0.typeToggleTable = {}
 	arg_6_0.typeAttrTFTable = {}
@@ -153,7 +151,7 @@ function var_0_0.updateTypeTF(arg_25_0, arg_25_1, arg_25_2)
 
 	setText(var_25_0, var_25_4)
 	setText(var_25_1, var_25_4)
-	arg_25_0.resLoader:GetSprite("ShipType", "buffitem_tec_" .. var_25_3, var_25_2, false)
+	arg_25_0._loader:GetImageSprite("ShipType", "buffitem_tec_" .. var_25_3, var_25_2, false)
 	onToggle(arg_25_0, arg_25_2, function(arg_26_0)
 		if arg_26_0 and arg_25_0.curType ~= var_25_3 then
 			if arg_25_0:isChanged() then

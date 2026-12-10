@@ -63,7 +63,7 @@ function var_0_0.OnUpdate(arg_7_0)
 	if var_7_1 then
 		local var_7_2 = arg_7_0.noItem:GetComponent(typeof(Image))
 
-		GetSpriteFromAtlasAsync("ui/WorldBossUI_atlas", var_7_1, function(arg_8_0)
+		LoadSpriteAsync("ui/WorldBossUI_atlas", var_7_1, function(arg_8_0)
 			var_7_2.sprite = arg_8_0
 		end)
 		var_7_2:SetNativeSize()

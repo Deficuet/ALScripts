@@ -81,6 +81,9 @@ function var_0_0.init(arg_11_0)
 
 	arg_11_0._playerResOb = arg_11_0._tf:Find("blur_panel/adapt/top/res")
 	arg_11_0.guildRes = GuildResPage.New(arg_11_0._playerResOb, arg_11_0.event)
+
+	arg_11_0.guildRes:RegisterView(arg_11_0)
+
 	arg_11_0.toggleRoot = arg_11_0._tf:Find("blur_panel/adapt/left_length/frame/scroll_rect/tagRoot")
 	arg_11_0.mainTip = arg_11_0.toggleRoot:Find("main/tip")
 	arg_11_0.applyTip = arg_11_0.toggleRoot:Find("apply/tip")
@@ -313,7 +316,7 @@ function var_0_0.UpdateBg(arg_27_0)
 	local var_27_0 = arg_27_0.guildVO:getBgName()
 
 	if arg_27_0.bgName ~= var_27_0 then
-		GetSpriteFromAtlasAsync(var_27_0, "", function(arg_28_0)
+		LoadSpriteAsync(var_27_0, "", function(arg_28_0)
 			if not IsNil(arg_27_0._tf) then
 				setImageSprite(arg_27_0._bg, arg_28_0, false)
 			end
@@ -358,6 +361,7 @@ function var_0_0.initTheme(arg_30_0)
 
 		arg_30_0.themePage = GuildThemePage.New(arg_30_0.mainTF, arg_30_0.event, arg_30_0.contextData)
 
+		arg_30_0.themePage:RegisterView(arg_30_0)
 		arg_30_0.themePage:ExecuteAction("Update", arg_30_0.guildVO, arg_30_0.playerVO, arg_30_0.chatMsgs)
 
 		arg_30_0.faction = var_30_0

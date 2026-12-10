@@ -36,7 +36,7 @@ function var_0_0.Register(arg_4_0)
 
 		if var_6_2 then
 			local var_6_4, var_6_5 = arg_6_1:getEnergyPrint()
-			local var_6_6 = GetSpriteFromAtlas("energy", var_6_4)
+			local var_6_6 = LoadSprite("energy", var_6_4)
 
 			if not var_6_6 then
 				warning("找不到疲劳")
@@ -53,7 +53,7 @@ function var_0_0.Register(arg_4_0)
 			cloneTplTo(arg_4_0._starTpl, var_6_1)
 		end
 
-		local var_6_8 = GetSpriteFromAtlas("shiptype", shipType2print(arg_6_1:getShipType()))
+		local var_6_8 = LoadSprite("shiptype", shipType2print(arg_6_1:getShipType()))
 
 		if not var_6_8 then
 			warning("找不到船形, shipConfigId: " .. arg_6_1.configId)

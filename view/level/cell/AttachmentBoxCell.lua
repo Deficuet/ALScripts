@@ -21,14 +21,14 @@ function var_0_0.Update(arg_2_0)
 
 		parallelAsync({
 			function(arg_3_0)
-				arg_2_0:GetLoader():GetPrefab("boxprefab/" .. var_2_1.icon, var_2_1.icon, function(arg_4_0)
+				arg_2_0:GetLoader():RegisterInst(arg_2_0.tf, arg_2_0:GetLoader():GetPrefab("boxprefab/" .. var_2_1.icon, var_2_1.icon, true, function(arg_4_0)
 					var_2_4 = arg_4_0
 
 					arg_3_0()
-				end)
+				end))
 			end,
 			function(arg_5_0)
-				arg_2_0:GetLoader():GetPrefab("leveluiview/tpl_box", "tpl_box", function(arg_6_0)
+				arg_2_0:GetLoader():RegisterInst(arg_2_0.tf, arg_2_0:GetLoader():GetPrefab("leveluiview/tpl_box", "", true, function(arg_6_0)
 					var_2_3 = arg_6_0
 
 					setParent(tf(var_2_3), arg_2_0.tf)
@@ -44,9 +44,13 @@ function var_0_0.Update(arg_2_0)
 					arg_2_0.box = var_2_3
 
 					arg_5_0()
-				end)
+				end))
 			end
 		}, function()
+			if IsNil(arg_2_0.tf) then
+				return
+			end
+
 			setParent(var_2_4, tf(var_2_3):Find("icon"))
 			arg_2_0:ResetCanvasOrder()
 			arg_2_0:Update()

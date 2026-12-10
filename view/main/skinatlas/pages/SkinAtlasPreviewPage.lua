@@ -210,7 +210,11 @@ function var_0_0.InitPainting(arg_24_0, arg_24_1, arg_24_2)
 
 	arg_24_0.painting = arg_24_1:getPainting()
 
-	setPaintingPrefabAsync(arg_24_0.paintingTr, arg_24_0.painting, "chuanwu", arg_24_2)
+	arg_24_0._loader:GetPaintingPrefab({
+		arg_24_0.paintingTr,
+		arg_24_0.painting,
+		"chuanwu"
+	}, true, arg_24_2)
 end
 
 function var_0_0.InitL2D(arg_25_0, arg_25_1, arg_25_2)
@@ -224,7 +228,7 @@ end
 function var_0_0.UpdateChar(arg_26_0, arg_26_1, arg_26_2)
 	local var_26_0 = arg_26_1:getPrefab()
 
-	PoolMgr.GetInstance():GetSpineChar(var_26_0, true, function(arg_27_0)
+	arg_26_0.requestChar = arg_26_0._loader:GetSpineChar(var_26_0, true, function(arg_27_0)
 		arg_26_0.modelTf = tf(arg_27_0)
 		arg_26_0.modelTf.localScale = Vector3(0.9, 0.9, 1)
 		arg_26_0.modelTf.localPosition = Vector3(0, -135, 0)
@@ -242,7 +246,7 @@ function var_0_0.ClearPainting(arg_28_0, arg_28_1)
 
 		arg_28_0.live2d = nil
 	elseif arg_28_0.painting then
-		retPaintingPrefab(arg_28_0.paintingTr, arg_28_0.painting)
+		arg_28_0._loader:RemoveInst(arg_28_0.paintingTr)
 
 		arg_28_0.painting = nil
 	end
@@ -250,9 +254,13 @@ end
 
 function var_0_0.ClearChar(arg_29_0, arg_29_1)
 	if arg_29_0.modelTf then
-		PoolMgr.GetInstance():ReturnSpineChar(arg_29_1:getPrefab(), arg_29_0.modelTf.gameObject)
-
 		arg_29_0.modelTf = nil
+	end
+
+	if arg_29_0.requestChar then
+		arg_29_0._loader:CancelRequest(arg_29_0.requestChar)
+
+		arg_29_0.requestChar = nil
 	end
 end
 

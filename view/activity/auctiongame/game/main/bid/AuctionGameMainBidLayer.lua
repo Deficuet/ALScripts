@@ -96,7 +96,7 @@ function var_0_0.init(arg_2_0)
 	LoadSpriteAsync(Drop.New({
 		type = DROP_TYPE_VITEM,
 		id = var_2_0
-	}):getIcon(), function(arg_13_0)
+	}):getIcon(), "", function(arg_13_0)
 		if not IsNil(arg_2_0.uiCurrencyIcon) then
 			arg_2_0.uiCurrencyIcon.sprite = arg_13_0
 		end

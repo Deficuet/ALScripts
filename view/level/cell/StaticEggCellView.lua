@@ -34,7 +34,13 @@ function var_0_2.Update(arg_3_0)
 	end
 
 	if IsNil(arg_3_0.go) then
-		arg_3_0:GetLoader():GetPrefab("leveluiview/Tpl_Enemy", "Tpl_Enemy", function(arg_4_0)
+		if arg_3_0.requestMain then
+			arg_3_0:GetLoader():CancelRequest(arg_3_0.requestMain)
+
+			arg_3_0.requestMain = nil
+		end
+
+		arg_3_0.requestMain = arg_3_0:GetLoader():GetPrefab("leveluiview/Tpl_Enemy", "Tpl_Enemy", true, function(arg_4_0)
 			arg_4_0.name = "enemy_" .. var_3_0.attachmentId
 			arg_3_0.go = arg_4_0
 			arg_3_0.tf = tf(arg_4_0)
@@ -48,7 +54,7 @@ function var_0_2.Update(arg_3_0)
 			arg_3_0.buffer:SetNotifier(arg_3_0)
 			arg_3_0.buffer:ExcuteAll()
 			arg_3_0:Update()
-		end, "Main")
+		end)
 
 		return
 	end
@@ -126,6 +132,12 @@ function var_0_2.StopTween(arg_12_0)
 end
 
 function var_0_2.Clear(arg_13_0)
+	if arg_13_0.requestMain then
+		arg_13_0:GetLoader():CancelRequest(arg_13_0.requestMain)
+
+		arg_13_0.requestMain = nil
+	end
+
 	arg_13_0:StopTween()
 	arg_13_0.buffer:Clear()
 

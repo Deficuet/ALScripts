@@ -55,25 +55,17 @@ function var_0_0.UpdatePainting(arg_9_0)
 		return
 	end
 
-	if arg_9_0.paint then
-		retPaintingPrefab(arg_9_0.rtPainting, arg_9_0.paint)
-
-		arg_9_0.paint = nil
-	end
-
 	arg_9_0.paint = var_9_0
 
-	setPaintingPrefabAsync(arg_9_0.rtPainting, arg_9_0.paint, "biandui")
+	arg_9_0._loader:GetPaintingPrefab({
+		arg_9_0.rtPainting,
+		arg_9_0.paint,
+		"biandui"
+	}, true, nil)
 end
 
 function var_0_0.willExit(arg_10_0)
 	arg_10_0:UnOverlayPanel(arg_10_0._tf)
-
-	if arg_10_0.paint then
-		retPaintingPrefab(arg_10_0.rtPainting, arg_10_0.paint)
-
-		arg_10_0.paint = nil
-	end
 end
 
 return var_0_0

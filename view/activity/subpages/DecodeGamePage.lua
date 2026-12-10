@@ -109,8 +109,8 @@ function var_0_0.UpdateCanUseCnt(arg_11_0, arg_11_1)
 	local var_11_0 = math.floor(arg_11_1 / 10)
 	local var_11_1 = arg_11_1 % 10
 
-	arg_11_0.number1.sprite = GetSpriteFromAtlas("ui/DecodeGameNumber_atlas", var_11_0)
-	arg_11_0.number2.sprite = GetSpriteFromAtlas("ui/DecodeGameNumber_atlas", var_11_1)
+	arg_11_0.number1.sprite = LoadSprite("ui/DecodeGameNumber_atlas", var_11_0)
+	arg_11_0.number2.sprite = LoadSprite("ui/DecodeGameNumber_atlas", var_11_1)
 	tf(arg_11_0.number1).localPosition = var_11_0 == 1 and Vector3(571, 221.6) or Vector3(551.7, 221.6)
 	tf(arg_11_0.number2).localPosition = var_11_1 == 1 and Vector3(644, 221.6) or Vector3(625.5, 221.6)
 end

@@ -56,7 +56,7 @@ function var_0_0.UpdateDropShow(arg_10_0, arg_10_1)
 
 	local var_10_0 = var_0_0.GetDropConfig(arg_10_1)
 
-	LoadImageSpriteAsync("educateprops/" .. var_10_0.icon, findTF(arg_10_0, "frame/icon"))
+	LoadImageSpriteAsync("educateprops/" .. var_10_0.icon, "", findTF(arg_10_0, "frame/icon"))
 	setText(findTF(arg_10_0, "frame/count_bg/count"), "x" .. arg_10_1.number)
 	setText(findTF(arg_10_0, "name_bg/name"), shortenString(var_10_0.name, 5))
 

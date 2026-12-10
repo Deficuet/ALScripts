@@ -1222,10 +1222,10 @@ function var_0_0.TriggerAutoFight(arg_141_0, arg_141_1)
 		pg.BrightnessMgr.GetInstance():SetScreenNeverSleep(arg_141_1)
 
 		if arg_141_1 then
-			if not LOCK_BATTERY_SAVEMODE and PlayerPrefs.GetInt(AUTOFIGHT_BATTERY_SAVEMODE, 0) == 1 and pg.BrightnessMgr.GetInstance():IsPermissionGranted() then
+			if not LOCK_BATTERY_SAVEMODE and SettingsConst.GetConfigSettingsActivate(SettingsConst.AutoFightBatterySaveMode) then
 				pg.BrightnessMgr.GetInstance():EnterManualMode()
 
-				if PlayerPrefs.GetInt(AUTOFIGHT_DOWN_FRAME, 0) == 1 then
+				if SettingsConst.GetConfigSettingsActivate(SettingsConst.AutoFightDownFrame) then
 					getProxy(SettingsProxy):RecordFrameRate()
 
 					Application.targetFrameRate = 30

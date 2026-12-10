@@ -105,7 +105,7 @@ function var_0_0.OnShow(arg_13_0)
 
 	local var_13_0 = arg_13_0.gevent
 
-	arg_13_0.icon.sprite = GetSpriteFromAtlas("guildevent/i_" .. var_13_0.id, "")
+	arg_13_0.icon.sprite = LoadSprite("guildevent/i_" .. var_13_0.id, "")
 
 	setActive(arg_13_0.icon.gameObject, true)
 
@@ -177,7 +177,7 @@ function var_0_0.UpdateMissions(arg_18_0, arg_18_1)
 		if arg_19_0 == UIItemList.EventUpdate then
 			local var_19_0 = var_18_0[arg_19_1 + 1]
 
-			arg_19_2:GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("GuildEventIcon", var_19_0)
+			arg_19_2:GetComponent(typeof(Image)).sprite = LoadSprite("GuildEventIcon", var_19_0)
 		end
 	end)
 	arg_18_0.missionList:align(#var_18_0)

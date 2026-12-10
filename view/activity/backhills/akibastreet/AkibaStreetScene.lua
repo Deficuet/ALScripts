@@ -18,7 +18,6 @@ var_0_0.Buildings = {
 }
 
 function var_0_0.init(arg_1_0)
-	arg_1_0.loader = AutoLoader.New()
 	arg_1_0.top = arg_1_0._tf:Find("top")
 	arg_1_0._map = arg_1_0._tf:Find("map")
 
@@ -81,7 +80,7 @@ function var_0_0.RegisterDataResponse(arg_2_0)
 				return
 			end
 
-			arg_3_0.loader:GetSpriteQuiet("ui/AkibaStreetUI_atlas", iter_2_1 .. arg_3_1, arg_3_0["map_" .. iter_2_1])
+			arg_3_0._loader:GetImageSprite("ui/AkibaStreetUI_atlas", iter_2_1 .. arg_3_1, arg_3_0["map_" .. iter_2_1])
 
 			local var_3_0 = arg_3_0["upper_" .. iter_2_1]
 
@@ -187,7 +186,7 @@ function var_0_0.didEnter(arg_7_0)
 	arg_7_0:InitFacilityCross(arg_7_0._map, arg_7_0._upper, "huanzhuangshandian", function()
 		arg_7_0:emit(ThirdAnniversarySquareMediator.GO_SCENE, SCENE.SKINSHOP)
 	end)
-	arg_7_0.loader:GetPrefab("ui/zhuanzhu_caidai", "zhuanzhu_caidai", function(arg_17_0)
+	arg_7_0._loader:GetPrefab("ui/zhuanzhu_caidai", "zhuanzhu_caidai", true, function(arg_17_0)
 		setParent(arg_17_0, arg_7_0._map)
 
 		local var_17_0 = GameObject.Find("UICamera/Canvas"):GetComponent(typeof(Canvas)).sortingOrder

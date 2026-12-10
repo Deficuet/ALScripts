@@ -9,8 +9,6 @@ function var_0_0.init(arg_2_0)
 
 	setText(arg_2_0._tf:Find("window/frame/costback/label"), i18n("word_consume"))
 	setText(arg_2_0._tf:Find("window/frame/upgrade_btn/Image"), i18n("msgbox_text_upgrade"))
-
-	arg_2_0.loader = AutoLoader.New()
 end
 
 function var_0_0.UpdateActivity(arg_3_0, arg_3_1)
@@ -76,7 +74,7 @@ function var_0_0.Set(arg_7_0, arg_7_1, arg_7_2)
 
 		assert(var_7_11, "Can't Find benefit_buff_template Config ID: " .. var_7_10)
 		setText(arg_7_0._tf:Find("window/frame/content/preview/next"), var_7_11.desc)
-		arg_7_0.loader:GetSprite(Item.getConfigData(var_7_5).icon, "", arg_7_0._tf:Find("window/frame/costback/icon"))
+		arg_7_0._loader:GetImageSprite(Item.getConfigData(var_7_5).icon, "", arg_7_0._tf:Find("window/frame/costback/icon"))
 	end
 
 	setText(arg_7_0._tf:Find("window/frame/costback/cost"), not var_7_4 and var_7_0.material[var_7_2][1][3] or 0)

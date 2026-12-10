@@ -33,7 +33,7 @@ function var_0_0.didEnter(arg_3_0, arg_3_1)
 		}):getPrefab()
 	end
 
-	LoadSpriteAsync("qicon/" .. var_3_2, function(arg_4_0)
+	LoadSpriteAsync("qicon/" .. var_3_2, "", function(arg_4_0)
 		if not IsNil(arg_3_0.uiIconImage) then
 			arg_3_0.uiIconImage.sprite = arg_4_0
 		end
@@ -41,19 +41,11 @@ function var_0_0.didEnter(arg_3_0, arg_3_1)
 
 	local var_3_3 = AttireFrame.attireFrameRes(var_3_1, false, AttireConst.TYPE_ICON_FRAME, var_3_1.propose)
 
-	PoolMgr.GetInstance():GetPrefab("IconFrame/" .. var_3_3, var_3_3, true, function(arg_5_0)
-		if IsNil(arg_3_0.uiFrameGo) then
-			return
-		end
+	arg_3_0.requestFrame = arg_3_0:GetLoader():GetPrefab("IconFrame/" .. var_3_3, var_3_3, true, function(arg_5_0)
+		arg_5_0.name = var_3_3
+		findTF(arg_5_0.transform, "icon"):GetComponent(typeof(Image)).raycastTarget = false
 
-		if arg_3_0.uiFrameGo then
-			arg_5_0.name = var_3_3
-			findTF(arg_5_0.transform, "icon"):GetComponent(typeof(Image)).raycastTarget = false
-
-			setParent(arg_5_0, tf(arg_3_0.uiFrameGo), false)
-		else
-			PoolMgr.GetInstance():ReturnPrefab("IconFrame/" .. var_3_3, var_3_3, arg_5_0)
-		end
+		setParent(arg_5_0, tf(arg_3_0.uiFrameGo), false)
 	end)
 
 	local var_3_4 = var_3_0:GetRound()
@@ -73,7 +65,7 @@ function var_0_0.didEnter(arg_3_0, arg_3_1)
 		setActive(arg_3_0.uiSuccessStateGo, false)
 	end
 
-	LoadSpriteAtlasAsync("ui/auctiongameui_atlas", arg_3_1.num, function(arg_6_0)
+	LoadSpriteAsync("ui/auctiongameui_atlas", arg_3_1.num, function(arg_6_0)
 		if not IsNil(arg_3_0.uiNumImage) then
 			arg_3_0.uiNumImage.sprite = arg_6_0
 		end
@@ -83,7 +75,7 @@ function var_0_0.didEnter(arg_3_0, arg_3_1)
 	local var_3_8 = var_3_6.eventID or 501
 	local var_3_9 = pg.auction_event[var_3_8]
 
-	LoadSpriteAsync(var_3_9.icon, function(arg_7_0)
+	LoadSpriteAsync(var_3_9.icon, "", function(arg_7_0)
 		if not IsNil(arg_3_0.uiEventImage) then
 			arg_3_0.uiEventImage.sprite = arg_7_0
 		end
@@ -91,15 +83,8 @@ function var_0_0.didEnter(arg_3_0, arg_3_1)
 end
 
 function var_0_0.willExit(arg_8_0)
-	if not IsNil(arg_8_0.uiFrameGo) then
-		local var_8_0 = tf(arg_8_0.uiFrameGo)
-
-		if var_8_0.childCount > 0 then
-			local var_8_1 = var_8_0:GetChild(0)
-			local var_8_2 = var_8_1.gameObject.name
-
-			PoolMgr.GetInstance():ReturnPrefab("IconFrame/" .. var_8_2, var_8_2, var_8_1.gameObject)
-		end
+	if arg_8_0.requestFrame then
+		arg_8_0:GetLoader():CancelRequest(arg_8_0.requestFrame)
 	end
 
 	arg_8_0:detach()

@@ -13,12 +13,12 @@ function var_0_0.Ctor(arg_1_0, arg_1_1, arg_1_2)
 	arg_1_0.gotBtn = arg_1_0._tf:Find("btns/got")
 	arg_1_0.goBtn = arg_1_0._tf:Find("btns/go")
 	arg_1_0.sprites = {
-		GetSpriteFromAtlas("ui/feasttask_atlas", "t_frame_1"),
-		GetSpriteFromAtlas("ui/feasttask_atlas", "t_frame_2")
+		LoadSprite("ui/feasttask_atlas", "t_frame_1"),
+		LoadSprite("ui/feasttask_atlas", "t_frame_2")
 	}
 	arg_1_0.barSprites = {
-		GetSpriteFromAtlas("ui/feasttask_atlas", "t_progress_1"),
-		GetSpriteFromAtlas("ui/feasttask_atlas", "t_progress_2")
+		LoadSprite("ui/feasttask_atlas", "t_progress_1"),
+		LoadSprite("ui/feasttask_atlas", "t_progress_2")
 	}
 	arg_1_0.tags = {
 		i18n("feast_task_tag_daily"),

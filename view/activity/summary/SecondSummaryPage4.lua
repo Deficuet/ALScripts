@@ -54,9 +54,9 @@ function var_0_0.OnInit(arg_1_0)
 				local var_2_6 = var_1_4:getAttireFrame(AttireConst.TYPE_ICON_FRAME, var_2_4)
 
 				setLocalScale(arg_2_2:Find("icon/frame"), Vector3(var_2_5, var_2_5, var_2_5))
-				PoolMgr.GetInstance():GetPrefab(var_2_6:getIcon(), var_2_6:getConfig("id"), true, function(arg_3_0)
+				arg_1_0:GetLoader():RegisterInst(arg_2_2:Find("icon/frame"), arg_1_0:GetLoader():GetPrefab(var_2_6:getIcon(), var_2_6:getConfig("id"), true, function(arg_3_0)
 					setParent(arg_3_0, arg_2_2:Find("icon/frame"), false)
-				end)
+				end))
 				setText(arg_2_2:Find("controll/name/Text"), var_2_6:getConfig("name"))
 				setText(arg_2_2:Find("from/Text"), var_2_6:getConfig("gain_by"))
 			else
@@ -65,6 +65,13 @@ function var_0_0.OnInit(arg_1_0)
 		end
 	end)
 	var_1_5:align(#var_1_2)
+end
+
+function var_0_0.Dispose(arg_4_0)
+	eachChild(arg_4_0._tf:Find("scroll_rect/content"), function(arg_5_0, arg_5_1)
+		arg_4_0:GetLoader():RemoveInst(arg_5_0:Find("icon/frame"))
+	end)
+	var_0_0.super.Dispose(arg_4_0)
 end
 
 return var_0_0

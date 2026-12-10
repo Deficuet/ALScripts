@@ -28,7 +28,7 @@ function var_0_0.didEnter(arg_5_0)
 	local var_5_0 = arg_5_0.contextData.id
 	local var_5_1 = pg.activity_secret_template[var_5_0]
 
-	setImageSprite(arg_5_0.uiContentImage, GetSpriteFromAtlas(var_5_1.desc[1], var_5_1.desc[2]), true)
+	setImageSprite(arg_5_0.uiContentImage, LoadSprite(var_5_1.desc[1], var_5_1.desc[2]), true)
 	arg_5_0:PlayVoice(var_5_1.voice)
 end
 

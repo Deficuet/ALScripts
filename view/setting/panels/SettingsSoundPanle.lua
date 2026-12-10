@@ -132,7 +132,7 @@ end
 
 function var_0_0.SetSliderEnable(arg_17_0, arg_17_1, arg_17_2)
 	arg_17_2 = tobool(arg_17_2)
-	arg_17_1:GetComponent("Slider").interactable = arg_17_2
+	arg_17_1:GetComponent(typeof(Slider)).interactable = arg_17_2
 
 	setButtonEnabled(arg_17_1:Find("up"), arg_17_2)
 	setButtonEnabled(arg_17_1:Find("down"), arg_17_2)

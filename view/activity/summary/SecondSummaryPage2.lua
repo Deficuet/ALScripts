@@ -5,7 +5,11 @@ function var_0_0.OnInit(arg_1_0)
 		configId = arg_1_0.summaryInfoVO.flagShipId
 	}):getPainting()
 
-	setPaintingPrefabAsync(arg_1_0._tf:Find("paint_panel/painting"), var_1_0, "chuanwu")
+	arg_1_0:GetLoader():GetPaintingPrefab({
+		arg_1_0._tf:Find("paint_panel/painting"),
+		var_1_0,
+		"chuanwu"
+	}, true, nil)
 	setText(arg_1_0._tf:Find("window_1/name"), arg_1_0.summaryInfoVO.name)
 	setText(arg_1_0._tf:Find("window_1/time/Text"), "「" .. arg_1_0.summaryInfoVO.registerTime .. "」")
 	setText(arg_1_0._tf:Find("window_1/server/Text"), "「" .. arg_1_0.summaryInfoVO.serverName .. "」")

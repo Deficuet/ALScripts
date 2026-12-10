@@ -6,7 +6,8 @@ var_0_0.Fields = {
 	emotion = "string",
 	gid = "number",
 	emotionTFs = "table",
-	fleet = "table"
+	fleet = "table",
+	requestDic = "table"
 }
 var_0_0.Listeners = {
 	onUpdateSelectedFleet = "OnUpdateSelectedFleet",
@@ -21,17 +22,18 @@ function var_0_0.Setup(arg_2_0)
 	pg.DelegateInfo.New(arg_2_0)
 
 	arg_2_0.emotionTFs = {}
+	arg_2_0.requestDic = {}
 end
 
 function var_0_0.Dispose(arg_3_0)
 	arg_3_0:RemoveFleetListener(arg_3_0.fleet)
 	arg_3_0:RemoveMapListener()
 
-	local var_3_0 = PoolMgr.GetInstance()
-
-	for iter_3_0, iter_3_1 in pairs(arg_3_0.emotionTFs) do
-		var_3_0:ReturnUI(iter_3_0, go(iter_3_1))
+	for iter_3_0, iter_3_1 in pairs(arg_3_0.requestDic) do
+		arg_3_0:GetLoader():CancelRequest(iter_3_1)
 	end
+
+	arg_3_0.requestDic = nil
 
 	pg.DelegateInfo.Dispose(arg_3_0)
 	arg_3_0:Clear()
@@ -96,8 +98,7 @@ function var_0_0.OnUpdateFleetEmotion(arg_10_0)
 	local var_10_1
 
 	if arg_10_0.emotion ~= var_10_0 then
-		local var_10_2 = PoolMgr.GetInstance()
-		local var_10_3 = {}
+		local var_10_2 = {}
 
 		if arg_10_0.emotion and arg_10_0.emotionTFs[arg_10_0.emotion] then
 			setActive(arg_10_0.emotionTFs[arg_10_0.emotion], false)
@@ -109,15 +110,17 @@ function var_0_0.OnUpdateFleetEmotion(arg_10_0)
 			if arg_10_0.emotionTFs[var_10_0] then
 				setActive(arg_10_0.emotionTFs[arg_10_0.emotion], true)
 			else
-				var_10_2:GetUI(var_10_0, true, function(arg_11_0)
-					if arg_10_0.emotion == var_10_0 then
-						setParent(arg_11_0, arg_10_0.transform)
-						setActive(arg_11_0, true)
+				if arg_10_0.requestDic[var_10_0] then
+					arg_10_0:GetLoader():CancelRequest(arg_10_0.requestDic[var_10_0])
 
-						arg_10_0.emotionTFs[var_10_0] = tf(arg_11_0)
-					else
-						var_10_2:ReturnUI(var_10_0, arg_11_0)
-					end
+					arg_10_0.requestDic[var_10_0] = nil
+				end
+
+				arg_10_0.requestDic[var_10_0] = arg_10_0:GetLoader():GetPrefab("ui/" .. var_10_0, "", true, function(arg_11_0)
+					setParent(arg_11_0, arg_10_0.transform)
+					setActive(arg_11_0, true)
+
+					arg_10_0.emotionTFs[var_10_0] = tf(arg_11_0)
 				end)
 			end
 		end

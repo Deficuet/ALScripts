@@ -72,7 +72,7 @@ local function var_0_1(arg_12_0, arg_12_1)
 	setActive(var_12_3.gameObject, var_12_1)
 
 	if var_12_1 then
-		var_12_3.sprite = GetSpriteFromAtlas("ui/battleresult_atlas", var_12_1)
+		var_12_3.sprite = LoadSprite("ui/battleresult_atlas", var_12_1)
 
 		var_12_3:SetNativeSize()
 	end
@@ -141,13 +141,12 @@ function var_0_0.LoadEffects(arg_18_0, arg_18_1)
 			return
 		end
 
-		local var_19_0 = Object.Instantiate(arg_19_0, arg_18_0.bgTr)
+		setParent(arg_19_0, arg_18_0.bgTr)
+		setText(arg_19_0.transform:Find("Tips/dianjijixu/bg20"), i18n("battle_result_continue"))
 
-		setText(var_19_0.transform:Find("Tips/dianjijixu/bg20"), i18n("battle_result_continue"))
+		arg_19_0.name = "ResultEffect"
 
-		var_19_0.name = "ResultEffect"
-
-		var_19_0.transform:SetSiblingIndex(1)
+		arg_19_0.transform:SetSiblingIndex(1)
 
 		if arg_18_1 then
 			arg_18_1()
@@ -206,11 +205,10 @@ function var_0_0.LoadBG(arg_29_0, arg_29_1)
 			return
 		end
 
-		local var_30_0 = Object.Instantiate(arg_30_0, arg_29_0._parentTf)
+		setParent(arg_30_0, arg_29_0._parentTf)
+		arg_30_0.transform:SetAsFirstSibling()
 
-		var_30_0.transform:SetAsFirstSibling()
-
-		var_30_0.name = "Effect"
+		arg_30_0.name = "Effect"
 
 		if arg_29_1 then
 			arg_29_1()
@@ -221,8 +219,8 @@ end
 function var_0_0.LoadGrade(arg_31_0, arg_31_1)
 	local var_31_0, var_31_1 = NewBattleResultUtil.Score2Grade(arg_31_0.contextData.score, arg_31_0.contextData._scoreMark)
 
-	LoadImageSpriteAsync(var_31_0, arg_31_0.gradeIcon, true)
-	LoadImageSpriteAsync(var_31_1, arg_31_0.gradeTxt, true)
+	LoadImageSpriteAsync(var_31_0, "", arg_31_0.gradeIcon, true)
+	LoadImageSpriteAsync(var_31_1, "", arg_31_0.gradeTxt, true)
 
 	if arg_31_1 then
 		arg_31_1()

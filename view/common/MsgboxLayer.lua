@@ -101,7 +101,6 @@ function var_0_0.init(arg_2_0)
 	arg_2_0._defaultSize = Vector2(930, 620)
 	arg_2_0._defaultHelpSize = Vector2(870, 480)
 	arg_2_0._defaultHelpPos = Vector2(0, -40)
-	arg_2_0.pools = {}
 	arg_2_0.panelDict = {}
 	arg_2_0.timers = {}
 end
@@ -247,7 +246,7 @@ function var_0_0.showHelpWindow(arg_8_0, arg_8_1)
 		if iter_8_3.rawIcon then
 			local var_8_10 = iter_8_3.rawIcon.name
 
-			var_8_9:AddSprite(var_8_10, GetSpriteFromAtlas(iter_8_3.rawIcon.atlas, var_8_10))
+			var_8_9:AddSprite(var_8_10, LoadSprite(iter_8_3.rawIcon.atlas, var_8_10))
 
 			local var_8_11 = HXSet.hxLan(iter_8_3.info or "")
 
@@ -589,16 +588,8 @@ function var_0_0.Clear(arg_24_0)
 		arg_24_0._helpList:GetChild(iter_24_2):Find("icon"):GetComponent(typeof(Image)).sprite = nil
 	end
 
-	for iter_24_3, iter_24_4 in pairs(arg_24_0.pools) do
-		if iter_24_4 then
-			PoolMgr.GetInstance():ReturnUI(iter_24_4.name, iter_24_4)
-		end
-	end
-
-	arg_24_0.pools = {}
-
-	for iter_24_5, iter_24_6 in pairs(arg_24_0.timers) do
-		iter_24_6:Stop()
+	for iter_24_3, iter_24_4 in pairs(arg_24_0.timers) do
+		iter_24_4:Stop()
 	end
 
 	arg_24_0.timers = {}

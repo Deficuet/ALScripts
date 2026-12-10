@@ -27,20 +27,18 @@ function var_0_0.OnLaterAttach(arg_1_0, arg_1_1)
 
 		local var_1_1 = GetOrAddComponent(arg_1_0._go, typeof("UnityEngine.CapsuleCollider"))
 
-		ReflectionHelp.RefSetProperty(typeof("UnityEngine.CapsuleCollider"), "center", var_1_1, Vector3(0, var_1_0.CollisionParam[1], 0))
-		ReflectionHelp.RefSetProperty(typeof("UnityEngine.CapsuleCollider"), "radius", var_1_1, var_1_0.CollisionParam[2])
-		ReflectionHelp.RefSetProperty(typeof("UnityEngine.CapsuleCollider"), "height", var_1_1, var_1_0.CollisionParam[3])
-
+		var_1_1.center = Vector3(0, var_1_0.CollisionParam[1], 0)
+		var_1_1.radius = var_1_0.CollisionParam[2]
+		var_1_1.height = var_1_0.CollisionParam[3]
 		arg_1_0.agent.radius = var_1_0.CollisionParam[2]
 	else
 		arg_1_0._characterController.enabled = false
 
 		local var_1_2 = GetOrAddComponent(arg_1_0._go, typeof("UnityEngine.CapsuleCollider"))
 
-		ReflectionHelp.RefSetProperty(typeof("UnityEngine.CapsuleCollider"), "center", var_1_2, Vector3(0, 0.96, 0))
-		ReflectionHelp.RefSetProperty(typeof("UnityEngine.CapsuleCollider"), "radius", var_1_2, 0.5)
-		ReflectionHelp.RefSetProperty(typeof("UnityEngine.CapsuleCollider"), "height", var_1_2, 1.76)
-
+		var_1_2.center = Vector3(0, 0.96, 0)
+		var_1_2.radius = 0.5
+		var_1_2.height = 1.76
 		arg_1_0.agent.radius = 0.5
 	end
 

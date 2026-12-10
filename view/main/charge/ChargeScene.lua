@@ -136,7 +136,11 @@ function var_0_0.init(arg_11_0)
 			configId = 312011
 		}):getPainting()
 
-		LoadPaintingPrefabAsync(arg_11_0.painting, var_11_9, var_11_9, "mainNormal", function()
+		arg_11_0._loader:GetPaintingPrefab({
+			arg_11_0.painting,
+			var_11_9,
+			"mainNormal"
+		}, true, function()
 			arg_11_0.loading = false
 		end)
 	else

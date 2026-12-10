@@ -45,15 +45,13 @@ function var_0_0.UpdatePainting(arg_7_0)
 		return
 	end
 
-	if arg_7_0.paint then
-		retPaintingPrefab(arg_7_0.rtPainting, arg_7_0.paint)
-
-		arg_7_0.paint = nil
-	end
-
 	arg_7_0.paint = var_7_0
 
-	setPaintingPrefabAsync(arg_7_0.rtPainting, arg_7_0.paint, "biandui")
+	arg_7_0._loader:GetPaintingPrefab({
+		arg_7_0.rtPainting,
+		arg_7_0.paint,
+		"biandui"
+	}, true, nil)
 end
 
 function var_0_0.UpdateLoveLetterMedal(arg_8_0)
@@ -67,7 +65,7 @@ function var_0_0.UpdateLoveLetterMedal(arg_8_0)
 
 	arg_8_0.medalPath = var_8_0
 
-	setLoveLetterMedal(var_8_1, arg_8_0.ll)
+	arg_8_0._loader:GetLoveLetterMedal(var_8_1, arg_8_0.ll)
 end
 
 function var_0_0.UpdateMedalSlider(arg_9_0)
@@ -93,18 +91,6 @@ end
 
 function var_0_0.willExit(arg_12_0)
 	arg_12_0:UnOverlayPanel(arg_12_0._tf)
-
-	if arg_12_0.paint then
-		retPaintingPrefab(arg_12_0.rtPainting, arg_12_0.paint)
-
-		arg_12_0.paint = nil
-	end
-
-	if arg_12_0.medalPath then
-		returnLoveLetterMedal(arg_12_0.rtNow:Find("medal"):GetChild(0))
-
-		arg_12_0.medalPath = nil
-	end
 end
 
 return var_0_0

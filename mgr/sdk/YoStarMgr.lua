@@ -281,7 +281,7 @@ end
 
 	function var_0_0.ShowWebView(arg_39_0, arg_39_1)
 		if var_0_0.GetIsPlatform() then
-			var_0_1:ShowWebView(arg_39_0, arg_39_1)
+			var_0_1:ShowWebView(0, arg_39_0, arg_39_1)
 		end
 	end
 
@@ -338,12 +338,24 @@ end
 			var_0_1:DeleteLocalNotification(arg_48_0)
 		end
 	end
+
+	function var_0_0.QueryEmailBindState()
+		if var_0_0.GetIsPlatform() then
+			var_0_1:QueryEmailBindState()
+		end
+	end
+
+	function var_0_0.ShowBindEmail()
+		if var_0_0.GetIsPlatform() then
+			var_0_1:ShowBindEmail()
+		end
+	end
 end)()
 ;(function()
-	function onInit_YoStar(arg_50_0)
+	function onInit_YoStar(arg_52_0)
 		pg.UIMgr.GetInstance():LoadingOff()
 
-		if var_0_0.YoStarRetCodeHandler(arg_50_0) then
+		if var_0_0.YoStarRetCodeHandler(arg_52_0) then
 			var_0_0.YOSTAR_SDK_INITED = true
 
 			var_0_0.FetchDeviceTrackingID()
@@ -351,42 +363,42 @@ end)()
 		end
 	end
 
-	function onLogin_YoStar(arg_51_0)
+	function onLogin_YoStar(arg_53_0)
 		pg.UIMgr.GetInstance():LoadingOff()
 
 		if var_0_0.LoginPlatform == PLATFORM_YOSTARJP then
-			if var_0_0.YoStarRetCodeHandler(arg_51_0) then
-				local var_51_0 = User.New({
+			if var_0_0.YoStarRetCodeHandler(arg_53_0) then
+				local var_53_0 = User.New({
 					type = 1,
 					arg1 = var_0_0.LoginPlatform,
-					arg2 = arg_51_0.LOGIN_UID,
-					arg3 = arg_51_0.LOGIN_TOKEN
+					arg2 = arg_53_0.LOGIN_UID,
+					arg3 = arg_53_0.LOGIN_TOKEN
 				})
 
 				pg.m02:sendNotification(GAME.PLATFORM_LOGIN_DONE, {
-					user = var_51_0
+					user = var_53_0
 				})
 			end
 		elseif var_0_0.LoginPlatform == PLATFORM_YOSTARUS then
 			if var_0_0.LOGIN_RET == nil then
-				var_0_0.LOGIN_RET = arg_51_0
+				var_0_0.LOGIN_RET = arg_53_0
 
 				pg.m02:sendNotification(GAME.PLATFORM_LOGIN_WAIT_DONE, {
-					isLoginSuccess = var_0_0.YoStarRetCodeHandler(arg_51_0)
+					isLoginSuccess = var_0_0.YoStarRetCodeHandler(arg_53_0)
 				})
 			else
-				var_0_0.LOGIN_RET = arg_51_0
+				var_0_0.LOGIN_RET = arg_53_0
 
-				if var_0_0.YoStarRetCodeHandler(arg_51_0) then
-					local var_51_1 = User.New({
+				if var_0_0.YoStarRetCodeHandler(arg_53_0) then
+					local var_53_1 = User.New({
 						type = 1,
 						arg1 = var_0_0.LoginPlatform,
-						arg2 = arg_51_0.LOGIN_UID,
-						arg3 = arg_51_0.LOGIN_TOKEN
+						arg2 = arg_53_0.LOGIN_UID,
+						arg3 = arg_53_0.LOGIN_TOKEN
 					})
 
 					pg.m02:sendNotification(GAME.PLATFORM_LOGIN_DONE, {
-						user = var_51_1
+						user = var_53_1
 					})
 
 					var_0_0.LOGIN_RET = nil
@@ -395,8 +407,8 @@ end)()
 		end
 	end
 
-	function onLogout_YoStar(arg_52_0)
-		if var_0_0.YoStarRetCodeHandler(arg_52_0) then
+	function onLogout_YoStar(arg_54_0)
+		if var_0_0.YoStarRetCodeHandler(arg_54_0) then
 			var_0_0.LOGIN_RET = nil
 
 			if not pg.proxyRegister then
@@ -413,116 +425,134 @@ end)()
 		end
 	end
 
-	function onPay_YoStar(arg_53_0)
+	function onPay_YoStar(arg_55_0)
 		var_0_0.OnYoStarPaying = -1
 
 		pg.UIMgr.GetInstance():LoadingOff()
 
-		if var_0_0.YoStarRetCodeHandler(arg_53_0) then
+		if var_0_0.YoStarRetCodeHandler(arg_55_0) then
 			getProxy(ShopsProxy):removeWaitTimer()
 			pg.m02:sendNotification(GAME.CHARGE_CONFIRM, {
-				payId = arg_53_0.EXTRA_DATA,
-				bsId = arg_53_0.ORDER_ID
+				payId = arg_55_0.EXTRA_DATA,
+				bsId = arg_55_0.ORDER_ID
 			})
 		else
 			getProxy(ShopsProxy):removeWaitTimer()
 			pg.m02:sendNotification(GAME.CHARGE_FAILED, {
-				payId = arg_53_0.EXTRA_DATA
+				payId = arg_55_0.EXTRA_DATA
 			})
 		end
 	end
 
-	function onSystemShare_YoStar(arg_54_0)
-		if var_0_0.YoStarRetCodeHandler(arg_54_0) then
-			-- block empty
-		end
-	end
-
-	function onDeleteAccount_YoStar(arg_55_0)
-		if var_0_0.YoStarRetCodeHandler(arg_55_0) then
-			pg.m02:sendNotification(GAME.LOGOUT, {
-				code = 0
-			})
-		end
-	end
-
-	function onClearSDKCache_YoStar(arg_56_0)
+	function onSystemShare_YoStar(arg_56_0)
 		if var_0_0.YoStarRetCodeHandler(arg_56_0) then
+			-- block empty
+		end
+	end
+
+	function onDeleteAccount_YoStar(arg_57_0)
+		if var_0_0.YoStarRetCodeHandler(arg_57_0) then
 			pg.m02:sendNotification(GAME.LOGOUT, {
 				code = 0
 			})
 		end
 	end
 
-	function onQuerySkuDetails_YoStar(arg_57_0)
-		if var_0_0.YoStarRetCodeHandler(arg_57_0) then
-			-- block empty
-		end
-	end
-
-	function onUserSurvey_YoStar(arg_58_0)
+	function onClearSDKCache_YoStar(arg_58_0)
 		if var_0_0.YoStarRetCodeHandler(arg_58_0) then
+			pg.m02:sendNotification(GAME.LOGOUT, {
+				code = 0
+			})
+		end
+	end
+
+	function onQuerySkuDetails_YoStar(arg_59_0)
+		if var_0_0.YoStarRetCodeHandler(arg_59_0) then
 			-- block empty
 		end
 	end
 
-	function onSwitchServer_YoStar(arg_59_0)
-		return
-	end
-
-	function onQueryTextLegality_YoStar(arg_60_0)
+	function onQuerySkuDetailsWithDiscount_YoStar(arg_60_0)
 		if var_0_0.YoStarRetCodeHandler(arg_60_0) then
 			-- block empty
 		end
 	end
 
-	function onPushMsgReceive_YoStar(arg_61_0)
+	function onUserSurvey_YoStar(arg_61_0)
 		if var_0_0.YoStarRetCodeHandler(arg_61_0) then
 			-- block empty
 		end
 	end
 
-	function onUniversalLink_YoStar(arg_62_0)
-		if var_0_0.YoStarRetCodeHandler(arg_62_0) then
+	function onSwitchServer_YoStar(arg_62_0)
+		return
+	end
+
+	function onQueryTextLegality_YoStar(arg_63_0)
+		if var_0_0.YoStarRetCodeHandler(arg_63_0) then
 			-- block empty
 		end
 	end
 
-	function onDeviceTrackingID_YoStar(arg_63_0)
-		if var_0_0.YoStarRetCodeHandler(arg_63_0) then
-			var_0_0.DeviceID = arg_63_0.DATA
-		end
-	end
-
-	function onLocalNotification_YoStar(arg_64_0)
+	function onPushMsgReceive_YoStar(arg_64_0)
 		if var_0_0.YoStarRetCodeHandler(arg_64_0) then
 			-- block empty
 		end
 	end
 
-	function onSetBirthday_YoStar(arg_65_0)
+	function onUniversalLink_YoStar(arg_65_0)
 		if var_0_0.YoStarRetCodeHandler(arg_65_0) then
+			-- block empty
+		end
+	end
+
+	function onDeviceTrackingID_YoStar(arg_66_0)
+		if var_0_0.YoStarRetCodeHandler(arg_66_0) then
+			var_0_0.DeviceID = arg_66_0.DATA
+		end
+	end
+
+	function onLocalNotification_YoStar(arg_67_0)
+		if var_0_0.YoStarRetCodeHandler(arg_67_0) then
+			-- block empty
+		end
+	end
+
+	function onSetBirthday_YoStar(arg_68_0)
+		if var_0_0.YoStarRetCodeHandler(arg_68_0) then
+			-- block empty
+		end
+	end
+
+	function onQueryEmailBindState_YoStar(arg_69_0)
+		if var_0_0.YoStarRetCodeHandler(arg_69_0) then
+			-- block empty
+		end
+	end
+
+	function onBindEmail_YoStar(arg_70_0)
+		if var_0_0.YoStarRetCodeHandler(arg_70_0) then
 			-- block empty
 		end
 	end
 end)()
 
-function var_0_0.YoStarRetCodeHandler(arg_66_0)
-	local var_66_0 = arg_66_0.R_CODE
+function var_0_0.YoStarRetCodeHandler(arg_71_0)
+	local var_71_0 = arg_71_0.R_CODE
 
-	if var_66_0 == 0 then
+	if var_71_0 == 0 then
 		return true
 	else
-		local var_66_1 = "SDK Error Code:" .. var_66_0
+		local var_71_1 = "SDK Error Code:" .. var_71_0
 
-		originalPrint(var_66_1)
+		originalPrint(var_71_1)
 
-		local var_66_2 = var_0_0.QueryErrorMsg(var_66_0)
+		local var_71_2 = var_0_0.QueryErrorMsg(var_71_0)
 
-		if var_66_2 and string.len(var_66_2) > 0 then
-			pg.TipsMgr.GetInstance():ShowTips(var_66_2)
+		if var_71_2 and string.len(var_71_2) > 0 then
+			pg.TipsMgr.GetInstance():ShowTips(var_71_2)
 		else
-			pg.TipsMgr.GetInstance():ShowTips(var_66_1)
+			pg.TipsMgr.GetInstance():ShowTips(var_71_1)
 		end
 	end
 

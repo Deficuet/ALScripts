@@ -93,7 +93,7 @@ function var_0_0.Flush(arg_11_0)
 	for iter_11_0 = 1, #arg_11_0.contextData.cucoloris do
 		local var_11_3 = arg_11_0.gameCucoloris:GetChild(iter_11_0 - 1)
 
-		LoadImageSpriteAtlasAsync(arg_11_0.contextData.cucoloris[iter_11_0]:GetIcon(), "", var_11_3:Find("Image"), true)
+		LoadImageSpriteAsync(arg_11_0.contextData.cucoloris[iter_11_0]:GetIcon(), "", var_11_3:Find("Image"), true)
 	end
 
 	if var_11_1 > arg_11_0.gamePhotos.childCount then

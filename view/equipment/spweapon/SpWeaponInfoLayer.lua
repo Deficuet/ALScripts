@@ -332,7 +332,7 @@ function var_0_0.updateEquipmentPanel(arg_26_0, arg_26_1, arg_26_2, arg_26_3)
 
 	local var_26_3 = findTF(var_26_0, "equip")
 
-	setImageSprite(findTF(var_26_3, "bg"), GetSpriteFromAtlas("ui/equipmentinfoui_atlas", "equip_bg_" .. ItemRarity.Rarity2Print(arg_26_2:GetRarity())))
+	setImageSprite(findTF(var_26_3, "bg"), LoadSprite("ui/equipmentinfoui_atlas", "equip_bg_" .. ItemRarity.Rarity2Print(arg_26_2:GetRarity())))
 	updateSpWeapon(var_26_3, arg_26_2, {
 		noIconColorful = true
 	})

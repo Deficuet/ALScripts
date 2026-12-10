@@ -26,7 +26,6 @@ function var_0_0.OnInit(arg_2_0)
 
 	setActive(var_2_0, false)
 
-	arg_2_0.loader = AutoLoader.New()
 	arg_2_0.memoryItemViewport = tf(arg_2_0.memoryItemList):Find("Viewport")
 	arg_2_0.memoryItemsGrid = tf(arg_2_0.memoryItemList):Find("Viewport/Content"):GetComponent(typeof(GridLayoutGroup))
 
@@ -68,7 +67,7 @@ function var_0_0.onUpdateMemoryItem(arg_7_0, arg_7_1, arg_7_2)
 
 		var_7_1:Find("normal/title"):GetComponent(typeof(Text)).text = var_7_0.title
 
-		arg_7_0.loader:GetSpriteQuiet("memoryicon/" .. var_7_0.icon, "", var_7_1:Find("normal"))
+		arg_7_0._loader:GetImageSprite("memoryicon/" .. var_7_0.icon, "", var_7_1:Find("normal"))
 		setText(var_7_1:Find("normal/id"), "#" .. arg_7_0.memoryIds[arg_7_1 + 1])
 	else
 		setActive(var_7_1:Find("normal"), false)

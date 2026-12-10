@@ -38,7 +38,7 @@ function var_0_0.didEnter(arg_6_0)
 	arg_6_0.itemList:make(function(arg_8_0, arg_8_1, arg_8_2)
 		if arg_8_0 == UIItemList.EventUpdate then
 			table.insert(arg_6_0.funcs, function(arg_9_0)
-				LoadSpriteAsync("shipYardIcon/" .. arg_6_0.shipPaintList[arg_8_1 + 1], function(arg_10_0)
+				LoadSpriteAsync("shipYardIcon/" .. arg_6_0.shipPaintList[arg_8_1 + 1], "", function(arg_10_0)
 					if not IsNil(arg_8_2) then
 						setImageSprite(arg_8_2:Find("back/Image"), arg_10_0)
 					end
@@ -56,7 +56,11 @@ function var_0_0.flush(arg_11_0)
 
 	arg_11_0.itemList:align(#arg_11_0.shipPaintList)
 	table.insert(arg_11_0.funcs, function(arg_12_0)
-		setPaintingPrefabAsync(arg_11_0.painting, arg_11_0.flagShipPaint, "chuanwu", arg_12_0)
+		arg_11_0._loader:GetPaintingPrefab({
+			arg_11_0.painting,
+			arg_11_0.flagShipPaint,
+			"chuanwu"
+		}, true, arg_12_0)
 	end)
 
 	arg_11_0.isLoading = true

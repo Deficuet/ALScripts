@@ -19,10 +19,10 @@ end
 function var_0_0.StartEggCellView(arg_2_0, arg_2_1, arg_2_2)
 	if ChapterConst.EnemySize[arg_2_1.type] == 99 then
 		setActive(arg_2_0.tfBossIcon, true)
-		arg_2_0:GetLoader():GetSpriteQuiet("ui/share/ship_gizmos_atlas", "enemy_boss", arg_2_0.tfBossIcon)
+		arg_2_0:GetLoader():GetImageSprite("ui/share/ship_gizmos_atlas", "enemy_boss", arg_2_0.tfBossIcon)
 	elseif ChapterConst.EnemySize[arg_2_1.type] == 98 then
 		setActive(arg_2_0.tfBossIcon, true)
-		arg_2_0:GetLoader():GetSpriteQuiet("ui/share/ship_gizmos_atlas", "enemy_elite", arg_2_0.tfBossIcon)
+		arg_2_0:GetLoader():GetImageSprite("ui/share/ship_gizmos_atlas", "enemy_elite", arg_2_0.tfBossIcon)
 	else
 		setActive(arg_2_0.tfBossIcon, false)
 	end
@@ -39,9 +39,9 @@ function var_0_0.StartEggCellView(arg_2_0, arg_2_1, arg_2_2)
 	var_0_0.LoadExtraEffects(arg_2_0, arg_2_1.effect_prefab)
 
 	if defaultValue(arg_2_0.visible, true) then
-		arg_2_0:GetLoader():GetSprite("enemies/" .. arg_2_1.icon, "", arg_2_0.tfIcon)
+		arg_2_0:GetLoader():GetImageSprite("enemies/" .. arg_2_1.icon, "", arg_2_0.tfIcon)
 	else
-		arg_2_0:GetLoader():GetSprite("enemies/fogsrqz", "", arg_2_0.tfIcon)
+		arg_2_0:GetLoader():GetImageSprite("enemies/fogsrqz", "", arg_2_0.tfIcon)
 	end
 
 	setText(arg_2_0.textLV, arg_2_1.level)

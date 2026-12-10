@@ -125,7 +125,6 @@ function var_0_0.InitSubFleetShips(arg_16_0, arg_16_1)
 	for iter_16_0 = 1, var_16_1 do
 		if arg_16_0.slots[iter_16_0] then
 			arg_16_0:RevertPainting(arg_16_0.slots[iter_16_0])
-			retPaintingPrefab(arg_16_0.slots[iter_16_0]:Find("mask/painting"), var_16_0[iter_16_0]:getPainting())
 		end
 	end
 
@@ -141,7 +140,11 @@ function var_0_0.InitSubFleetShips(arg_16_0, arg_16_1)
 		var_16_3.localPosition = arg_16_0:GetExpandPosition(#var_16_0, iter_16_1)
 
 		table.insert(var_16_2, function(arg_17_0)
-			setPaintingPrefabAsync(var_16_3:Find("mask/painting"), var_16_4:getPainting(), "biandui", arg_17_0)
+			arg_16_0._loader:GetPaintingPrefab({
+				var_16_3:Find("mask/painting"),
+				var_16_4:getPainting(),
+				"biandui"
+			}, true, arg_17_0)
 			arg_16_0:AdjustPainting(var_16_3, var_16_4)
 		end)
 	end
@@ -337,7 +340,11 @@ function var_0_0.InitMainFleetShips(arg_37_0, arg_37_1)
 				return
 			end
 
-			setPaintingPrefabAsync(var_37_6:Find("mask/painting"), var_37_5:getPainting(), "biandui", arg_38_0)
+			arg_37_0._loader:GetPaintingPrefab({
+				var_37_6:Find("mask/painting"),
+				var_37_5:getPainting(),
+				"biandui"
+			}, true, arg_38_0)
 			arg_37_0:AdjustPainting(var_37_6, var_37_5)
 		end)
 	end
@@ -388,7 +395,6 @@ function var_0_0.OnDestroy(arg_41_0)
 
 			if var_41_1 and var_41_0[iter_41_0] and var_41_1:Find("fitter").childCount > 0 then
 				arg_41_0:RevertPainting(iter_41_1)
-				retPaintingPrefab(var_41_1, var_41_0[iter_41_0]:getPainting())
 			end
 		end
 

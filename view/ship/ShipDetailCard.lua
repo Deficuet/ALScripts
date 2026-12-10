@@ -76,7 +76,7 @@ function var_0_0.flush(arg_4_0)
 		local var_4_3 = var_4_0.energy <= Ship.ENERGY_MID
 
 		if var_4_3 then
-			local var_4_4 = GetSpriteFromAtlas("energy", var_4_0:getEnergyPrint())
+			local var_4_4 = LoadSprite("energy", var_4_0:getEnergyPrint())
 
 			if not var_4_4 then
 				warning("找不到疲劳")
@@ -93,7 +93,7 @@ function var_0_0.flush(arg_4_0)
 		if var_4_5 then
 			arg_4_0.iconStatusTxt.text = var_4_5[3]
 
-			GetSpriteFromAtlasAsync(var_4_5[1], var_4_5[2], function(arg_5_0)
+			LoadSpriteAsync(var_4_5[1], var_4_5[2], function(arg_5_0)
 				setImageSprite(arg_4_0.iconStatus, arg_5_0, true)
 				setActive(arg_4_0.iconStatus, true)
 

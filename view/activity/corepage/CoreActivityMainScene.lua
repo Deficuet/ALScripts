@@ -194,11 +194,11 @@ function var_0_0.OnToggleName(arg_25_0, arg_25_1, arg_25_2)
 		local var_25_6 = string.lower(var_25_0)
 
 		if var_25_4 then
-			setImageSprite(arg_25_1:Find("off/imgName"), GetSpriteFromAtlas(var_25_1, ""), true)
+			setImageSprite(arg_25_1:Find("off/imgName"), LoadSprite(var_25_1, ""), true)
 		end
 
 		if var_25_5 then
-			setImageSprite(arg_25_1:Find("on/imgName"), GetSpriteFromAtlas(var_25_2, ""), true)
+			setImageSprite(arg_25_1:Find("on/imgName"), LoadSprite(var_25_2, ""), true)
 		end
 	end
 end

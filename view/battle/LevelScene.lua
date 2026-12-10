@@ -4,12 +4,12 @@ local var_0_2 = 1
 local var_0_3 = 2
 local var_0_4 = 3
 
-function var_0_0.forceGC(arg_1_0)
-	return true
+function var_0_0.getUIName(arg_1_0)
+	return "LevelMainScene"
 end
 
-function var_0_0.getUIName(arg_2_0)
-	return "LevelMainScene"
+function var_0_0.loaderInfo(arg_2_0)
+	return "level", AutoLoader
 end
 
 function var_0_0.getResource(arg_3_0)
@@ -212,6 +212,7 @@ function var_0_0.initData(arg_14_0)
 	arg_14_0.currentBG = nil
 	arg_14_0.mbDict = {}
 	arg_14_0.mapGroup = {}
+	arg_14_0.requestDic = {}
 
 	if not arg_14_0.contextData.huntingRangeVisibility then
 		arg_14_0.contextData.huntingRangeVisibility = 2
@@ -382,7 +383,6 @@ function var_0_0.initUI(arg_15_0)
 	})
 
 	arg_15_0.bubbleMsgBoxes = {}
-	arg_15_0.loader = AutoLoader.New()
 	arg_15_0.levelFleetView = LevelFleetView.New(arg_15_0.topPanel, arg_15_0.event, arg_15_0.contextData)
 	arg_15_0.levelInfoView = LevelInfoView.New(arg_15_0.topPanel, arg_15_0.event, arg_15_0.contextData)
 
@@ -416,23 +416,20 @@ function var_0_0.LoadEntranceActivityBg(arg_16_0)
 
 	arg_16_0.entranceActivityBgPath = var_16_0
 
-	pg.PoolMgr.GetInstance():GetPrefab(var_16_0, "", true, function(arg_17_0)
-		if arg_16_0.exited then
-			pg.PoolMgr.GetInstance():ReturnPrefab(var_16_0, "", arg_17_0)
+	local var_16_2 = arg_16_0.entranceLayer:Find("enters/enter_ready/activity")
 
-			return
-		end
-
+	arg_16_0._loader:RemoveInst(var_16_2)
+	arg_16_0._loader:RegisterInst(var_16_2, arg_16_0._loader:GetPrefab(var_16_0, "", true, function(arg_17_0)
 		arg_16_0.entranceActivityBg = arg_17_0
 
-		setParent(arg_17_0.transform, arg_16_0.entranceLayer:Find("enters/enter_ready/activity"))
+		setParent(arg_17_0.transform, var_16_2)
 		setText(arg_17_0.transform:Find("Text"), arg_16_0.entranceActivity:GetActivityTimeStr(true))
 
 		arg_17_0.transform.anchorMin = Vector2.zero
 		arg_17_0.transform.anchorMax = Vector2.one
 		arg_17_0.transform.offsetMin = Vector2.zero
 		arg_17_0.transform.offsetMax = Vector2.zero
-	end)
+	end))
 end
 
 function var_0_0.initEvents(arg_18_0)
@@ -1017,7 +1014,7 @@ function var_0_0.PreloadLevelMainUI(arg_72_0, arg_72_1, arg_72_2)
 	local var_72_3 = arg_72_0:GetMapBG(var_72_2)
 
 	table.ParallelIpairsAsync(var_72_3, function(arg_74_0, arg_74_1, arg_74_2)
-		GetSpriteFromAtlasAsync("levelmap/" .. arg_74_1.BG, "", arg_74_2)
+		LoadSpriteAsync("levelmap/" .. arg_74_1.BG, "", arg_74_2)
 	end, var_72_1)
 end
 
@@ -1277,7 +1274,7 @@ function var_0_0.updateCouldAnimator(arg_84_0, arg_84_1, arg_84_2)
 		end
 	end
 
-	local var_84_2 = arg_84_0.loader:GetPrefab("ui/" .. arg_84_1, arg_84_1, function(arg_87_0)
+	local var_84_2 = arg_84_0._loader:GetPrefab("ui/" .. arg_84_1, arg_84_1, true, function(arg_87_0)
 		arg_87_0:SetActive(true)
 
 		local var_87_0 = arg_84_0.mapTFs[arg_84_2]
@@ -1990,22 +1987,42 @@ function var_0_0.DisplaySPAnim(arg_141_0, arg_141_1, arg_141_2, arg_141_3)
 	arg_141_0.uiAnims = arg_141_0.uiAnims or {}
 
 	local var_141_0 = arg_141_0.uiAnims[arg_141_1]
+	local var_141_1 = {}
 
-	local function var_141_1()
+	if not var_141_0 then
+		table.insert(var_141_1, function(arg_142_0)
+			if arg_141_0.requestDic["anims_" .. arg_141_1] then
+				arg_141_0._loader:CancelRequest(arg_141_0.requestDic["anims_" .. arg_141_1])
+
+				arg_141_0.requestDic["anims_" .. arg_141_1] = nil
+			end
+
+			arg_141_0.requestDic["anims_" .. arg_141_1] = arg_141_0._loader:GetPrefab("ui/" .. arg_141_1, "", true, function(arg_143_0)
+				arg_143_0:SetActive(true)
+
+				arg_141_0.uiAnims[arg_141_1] = arg_143_0
+				var_141_0 = arg_141_0.uiAnims[arg_141_1]
+
+				arg_142_0()
+			end)
+		end)
+	end
+
+	seriesAsync(var_141_1, function()
 		arg_141_0.playing = true
 
 		arg_141_0:frozen()
 		var_141_0:SetActive(true)
 
-		local var_142_0 = tf(var_141_0)
+		local var_144_0 = tf(var_141_0)
 
-		pg.UIMgr.GetInstance():OverlayPanel(var_142_0)
+		pg.UIMgr.GetInstance():OverlayPanel(var_144_0)
 
 		if arg_141_3 then
 			arg_141_3(var_141_0)
 		end
 
-		var_142_0:GetComponent("DftAniEvent"):SetEndEvent(function(arg_143_0)
+		var_144_0:GetComponent("DftAniEvent"):SetEndEvent(function(arg_145_0)
 			arg_141_0.playing = false
 
 			if arg_141_2 then
@@ -2015,590 +2032,581 @@ function var_0_0.DisplaySPAnim(arg_141_0, arg_141_1, arg_141_2, arg_141_3)
 			arg_141_0:unfrozen()
 		end)
 		pg.CriMgr.GetInstance():PlaySoundEffect_V3(SFX_UI_WARNING)
-	end
-
-	if not var_141_0 then
-		PoolMgr.GetInstance():GetUI(arg_141_1, true, function(arg_144_0)
-			arg_144_0:SetActive(true)
-
-			arg_141_0.uiAnims[arg_141_1] = arg_144_0
-			var_141_0 = arg_141_0.uiAnims[arg_141_1]
-
-			var_141_1()
-		end)
-	else
-		var_141_1()
-	end
+	end)
 end
 
-function var_0_0.displaySpResult(arg_145_0, arg_145_1, arg_145_2)
-	setActive(arg_145_0.spResult, true)
-	arg_145_0:DisplaySPAnim(arg_145_1 == 1 and "SpUnitWin" or "SpUnitLose", function(arg_146_0)
-		onButton(arg_145_0, arg_146_0, function()
-			removeOnButton(arg_146_0)
-			setActive(arg_146_0, false)
-			pg.UIMgr.GetInstance():UnOverlayPanel(arg_146_0, arg_145_0._tf)
-			arg_145_0:hideSpResult()
-			arg_145_2()
+function var_0_0.displaySpResult(arg_146_0, arg_146_1, arg_146_2)
+	setActive(arg_146_0.spResult, true)
+	arg_146_0:DisplaySPAnim(arg_146_1 == 1 and "SpUnitWin" or "SpUnitLose", function(arg_147_0)
+		onButton(arg_146_0, arg_147_0, function()
+			removeOnButton(arg_147_0)
+			setActive(arg_147_0, false)
+			pg.UIMgr.GetInstance():UnOverlayPanel(arg_147_0, arg_146_0._tf)
+			arg_146_0:hideSpResult()
+			arg_146_2()
 		end, SFX_PANEL)
 	end)
 end
 
-function var_0_0.hideSpResult(arg_148_0)
-	setActive(arg_148_0.spResult, false)
+function var_0_0.hideSpResult(arg_149_0)
+	setActive(arg_149_0.spResult, false)
 end
 
-function var_0_0.displayBombResult(arg_149_0, arg_149_1)
-	setActive(arg_149_0.spResult, true)
-	arg_149_0:DisplaySPAnim("SpBombRet", function(arg_150_0)
-		onButton(arg_149_0, arg_150_0, function()
-			removeOnButton(arg_150_0)
-			setActive(arg_150_0, false)
-			pg.UIMgr.GetInstance():UnOverlayPanel(arg_150_0, arg_149_0._tf)
-			arg_149_0:hideSpResult()
-			arg_149_1()
+function var_0_0.displayBombResult(arg_150_0, arg_150_1)
+	setActive(arg_150_0.spResult, true)
+	arg_150_0:DisplaySPAnim("SpBombRet", function(arg_151_0)
+		onButton(arg_150_0, arg_151_0, function()
+			removeOnButton(arg_151_0)
+			setActive(arg_151_0, false)
+			pg.UIMgr.GetInstance():UnOverlayPanel(arg_151_0, arg_150_0._tf)
+			arg_150_0:hideSpResult()
+			arg_150_1()
 		end, SFX_PANEL)
-	end, function(arg_152_0)
-		setText(arg_152_0.transform:Find("right/name_bg/en"), arg_149_0.contextData.chapterVO.modelCount)
+	end, function(arg_153_0)
+		setText(arg_153_0.transform:Find("right/name_bg/en"), arg_150_0.contextData.chapterVO.modelCount)
 	end)
 end
 
-function var_0_0.OnLevelInfoPanelConfirm(arg_153_0, arg_153_1, arg_153_2)
-	arg_153_0.contextData.chapterLoopFlag = arg_153_2
+function var_0_0.OnLevelInfoPanelConfirm(arg_154_0, arg_154_1, arg_154_2)
+	arg_154_0.contextData.chapterLoopFlag = arg_154_2
 
-	local var_153_0 = getProxy(ChapterProxy):getChapterById(arg_153_1, true)
+	local var_154_0 = getProxy(ChapterProxy):getChapterById(arg_154_1, true)
 
-	if var_153_0:getConfig("type") == Chapter.CustomFleet then
-		arg_153_0:displayFleetEdit(var_153_0)
-
-		return
-	end
-
-	if #var_153_0:getNpcShipByType(1) > 0 then
-		arg_153_0:emit(LevelMediator2.ON_TRACKING, arg_153_1)
+	if var_154_0:getConfig("type") == Chapter.CustomFleet then
+		arg_154_0:displayFleetEdit(var_154_0)
 
 		return
 	end
 
-	arg_153_0:displayFleetSelect(var_153_0)
+	if #var_154_0:getNpcShipByType(1) > 0 then
+		arg_154_0:emit(LevelMediator2.ON_TRACKING, arg_154_1)
+
+		return
+	end
+
+	arg_154_0:displayFleetSelect(var_154_0)
 end
 
-function var_0_0.DisplayLevelInfoPanel(arg_154_0, arg_154_1, arg_154_2)
+function var_0_0.DisplayLevelInfoPanel(arg_155_0, arg_155_1, arg_155_2)
 	seriesAsync({
-		function(arg_155_0)
-			if not arg_154_0.levelInfoView:GetLoaded() then
-				arg_154_0:frozen()
-				arg_154_0.levelInfoView:Load()
-				arg_154_0.levelInfoView:CallbackInvoke(function()
-					arg_154_0:unfrozen()
-					arg_155_0()
+		function(arg_156_0)
+			if not arg_155_0.levelInfoView:GetLoaded() then
+				arg_155_0:frozen()
+				arg_155_0.levelInfoView:Load()
+				arg_155_0.levelInfoView:CallbackInvoke(function()
+					arg_155_0:unfrozen()
+					arg_156_0()
 				end)
 
 				return
 			end
 
-			arg_155_0()
+			arg_156_0()
 		end,
-		function(arg_157_0)
-			local function var_157_0(arg_158_0, arg_158_1)
-				arg_154_0:hideChapterPanel()
-				arg_154_0:OnLevelInfoPanelConfirm(arg_158_0, arg_158_1)
+		function(arg_158_0)
+			local function var_158_0(arg_159_0, arg_159_1)
+				arg_155_0:hideChapterPanel()
+				arg_155_0:OnLevelInfoPanelConfirm(arg_159_0, arg_159_1)
 			end
 
-			local function var_157_1()
-				arg_154_0:hideChapterPanel()
+			local function var_158_1()
+				arg_155_0:hideChapterPanel()
 			end
 
-			local var_157_2 = getProxy(ChapterProxy):getChapterById(arg_154_1, true)
+			local var_158_2 = getProxy(ChapterProxy):getChapterById(arg_155_1, true)
 
-			if getProxy(ChapterProxy):getMapById(var_157_2:getConfig("map")):isSkirmish() and #var_157_2:getNpcShipByType(1) > 0 then
-				var_157_0(false)
+			if getProxy(ChapterProxy):getMapById(var_158_2:getConfig("map")):isSkirmish() and #var_158_2:getNpcShipByType(1) > 0 then
+				var_158_0(false)
 
 				return
 			end
 
-			arg_154_0.levelInfoView:set(arg_154_1, arg_154_2)
-			arg_154_0.levelInfoView:setCBFunc(var_157_0, var_157_1)
-			arg_154_0.levelInfoView:Show()
+			arg_155_0.levelInfoView:set(arg_155_1, arg_155_2)
+			arg_155_0.levelInfoView:setCBFunc(var_158_0, var_158_1)
+			arg_155_0.levelInfoView:Show()
 		end
 	})
 end
 
-function var_0_0.hideChapterPanel(arg_160_0)
-	if arg_160_0.levelInfoView:isShowing() then
-		arg_160_0.levelInfoView:Hide()
+function var_0_0.hideChapterPanel(arg_161_0)
+	if arg_161_0.levelInfoView:isShowing() then
+		arg_161_0.levelInfoView:Hide()
 	end
 end
 
-function var_0_0.destroyChapterPanel(arg_161_0)
-	arg_161_0.levelInfoView:Destroy()
+function var_0_0.destroyChapterPanel(arg_162_0)
+	arg_162_0.levelInfoView:Destroy()
 
-	arg_161_0.levelInfoView = nil
+	arg_162_0.levelInfoView = nil
 end
 
-function var_0_0.DisplayLevelInfoSPPanel(arg_162_0, arg_162_1, arg_162_2, arg_162_3)
+function var_0_0.DisplayLevelInfoSPPanel(arg_163_0, arg_163_1, arg_163_2, arg_163_3)
 	seriesAsync({
-		function(arg_163_0)
-			if not arg_162_0.levelInfoSPView then
-				arg_162_0.levelInfoSPView = LevelInfoSPView.New(arg_162_0.topPanel, arg_162_0.event, arg_162_0.contextData)
+		function(arg_164_0)
+			if not arg_163_0.levelInfoSPView then
+				arg_163_0.levelInfoSPView = LevelInfoSPView.New(arg_163_0.topPanel, arg_163_0.event, arg_163_0.contextData)
 
-				arg_162_0.levelInfoSPView:RegisterView(arg_162_0)
-				arg_162_0:frozen()
-				arg_162_0.levelInfoSPView:Load()
-				arg_162_0.levelInfoSPView:CallbackInvoke(function()
-					arg_162_0:unfrozen()
-					arg_163_0()
+				arg_163_0.levelInfoSPView:RegisterView(arg_163_0)
+				arg_163_0:frozen()
+				arg_163_0.levelInfoSPView:Load()
+				arg_163_0.levelInfoSPView:CallbackInvoke(function()
+					arg_163_0:unfrozen()
+					arg_164_0()
 				end)
 
 				return
 			end
 
-			arg_163_0()
+			arg_164_0()
 		end,
-		function(arg_165_0)
-			local function var_165_0(arg_166_0, arg_166_1)
-				arg_162_0:HideLevelInfoSPPanel()
-				arg_162_0:OnLevelInfoPanelConfirm(arg_166_0, arg_166_1)
+		function(arg_166_0)
+			local function var_166_0(arg_167_0, arg_167_1)
+				arg_163_0:HideLevelInfoSPPanel()
+				arg_163_0:OnLevelInfoPanelConfirm(arg_167_0, arg_167_1)
 			end
 
-			local function var_165_1()
-				arg_162_0:HideLevelInfoSPPanel()
+			local function var_166_1()
+				arg_163_0:HideLevelInfoSPPanel()
 			end
 
-			arg_162_0.levelInfoSPView:SetChapterGroupInfo(arg_162_2)
-			arg_162_0.levelInfoSPView:set(arg_162_1, arg_162_3)
-			arg_162_0.levelInfoSPView:setCBFunc(var_165_0, var_165_1)
-			arg_162_0.levelInfoSPView:Show()
+			arg_163_0.levelInfoSPView:SetChapterGroupInfo(arg_163_2)
+			arg_163_0.levelInfoSPView:set(arg_163_1, arg_163_3)
+			arg_163_0.levelInfoSPView:setCBFunc(var_166_0, var_166_1)
+			arg_163_0.levelInfoSPView:Show()
 		end
 	})
 end
 
-function var_0_0.HideLevelInfoSPPanel(arg_168_0)
-	if arg_168_0.levelInfoSPView and arg_168_0.levelInfoSPView:isShowing() then
-		arg_168_0.levelInfoSPView:Hide()
+function var_0_0.HideLevelInfoSPPanel(arg_169_0)
+	if arg_169_0.levelInfoSPView and arg_169_0.levelInfoSPView:isShowing() then
+		arg_169_0.levelInfoSPView:Hide()
 	end
 end
 
-function var_0_0.DestroyLevelInfoSPPanel(arg_169_0)
-	if not arg_169_0.levelInfoSPView then
+function var_0_0.DestroyLevelInfoSPPanel(arg_170_0)
+	if not arg_170_0.levelInfoSPView then
 		return
 	end
 
-	arg_169_0.levelInfoSPView:Destroy()
+	arg_170_0.levelInfoSPView:Destroy()
 
-	arg_169_0.levelInfoSPView = nil
+	arg_170_0.levelInfoSPView = nil
 end
 
-function var_0_0.displayFleetSelect(arg_170_0, arg_170_1)
-	local var_170_0 = arg_170_0.contextData.selectedFleetIDs or arg_170_1:GetDefaultFleetIndex()
+function var_0_0.displayFleetSelect(arg_171_0, arg_171_1)
+	local var_171_0 = arg_171_0.contextData.selectedFleetIDs or arg_171_1:GetDefaultFleetIndex()
 
-	arg_170_1 = Clone(arg_170_1)
-	arg_170_1.loopFlag = arg_170_0.contextData.chapterLoopFlag
+	arg_171_1 = Clone(arg_171_1)
+	arg_171_1.loopFlag = arg_171_0.contextData.chapterLoopFlag
 
-	arg_170_0.levelFleetView:updateSpecialOperationTickets(arg_170_0.spTickets)
-	arg_170_0.levelFleetView:Load()
-	arg_170_0.levelFleetView:ActionInvoke("setHardShipVOs", arg_170_0.shipVOs)
-	arg_170_0.levelFleetView:ActionInvoke("setOpenCommanderTag", arg_170_0.openedCommanerSystem)
-	arg_170_0.levelFleetView:ActionInvoke("set", arg_170_1, arg_170_0.fleets, var_170_0)
-	arg_170_0.levelFleetView:ActionInvoke("Show")
+	arg_171_0.levelFleetView:updateSpecialOperationTickets(arg_171_0.spTickets)
+	arg_171_0.levelFleetView:Load()
+	arg_171_0.levelFleetView:ActionInvoke("setHardShipVOs", arg_171_0.shipVOs)
+	arg_171_0.levelFleetView:ActionInvoke("setOpenCommanderTag", arg_171_0.openedCommanerSystem)
+	arg_171_0.levelFleetView:ActionInvoke("set", arg_171_1, arg_171_0.fleets, var_171_0)
+	arg_171_0.levelFleetView:ActionInvoke("Show")
 end
 
-function var_0_0.hideFleetSelect(arg_171_0)
-	if arg_171_0.levelCMDFormationView:isShowing() then
-		arg_171_0.levelCMDFormationView:Hide()
+function var_0_0.hideFleetSelect(arg_172_0)
+	if arg_172_0.levelCMDFormationView:isShowing() then
+		arg_172_0.levelCMDFormationView:Hide()
 	end
 
-	if arg_171_0.levelFleetView then
-		arg_171_0.levelFleetView:Hide()
+	if arg_172_0.levelFleetView then
+		arg_172_0.levelFleetView:Hide()
 	end
 end
 
-function var_0_0.buildCommanderPanel(arg_172_0)
-	arg_172_0.levelCMDFormationView = LevelCMDFormationView.New(arg_172_0.topPanel, arg_172_0.event, arg_172_0.contextData)
+function var_0_0.buildCommanderPanel(arg_173_0)
+	arg_173_0.levelCMDFormationView = LevelCMDFormationView.New(arg_173_0.topPanel, arg_173_0.event, arg_173_0.contextData)
 end
 
-function var_0_0.destroyFleetSelect(arg_173_0)
-	if not arg_173_0.levelFleetView then
+function var_0_0.destroyFleetSelect(arg_174_0)
+	if not arg_174_0.levelFleetView then
 		return
 	end
 
-	arg_173_0.levelFleetView:Destroy()
+	arg_174_0.levelFleetView:Destroy()
 
-	arg_173_0.levelFleetView = nil
+	arg_174_0.levelFleetView = nil
 end
 
-function var_0_0.displayFleetEdit(arg_174_0, arg_174_1)
-	arg_174_1 = Clone(arg_174_1)
-	arg_174_1.loopFlag = arg_174_0.contextData.chapterLoopFlag
+function var_0_0.displayFleetEdit(arg_175_0, arg_175_1)
+	arg_175_1 = Clone(arg_175_1)
+	arg_175_1.loopFlag = arg_175_0.contextData.chapterLoopFlag
 
-	arg_174_0.levelFleetView:updateSpecialOperationTickets(arg_174_0.spTickets)
-	arg_174_0.levelFleetView:Load()
-	arg_174_0.levelFleetView:ActionInvoke("setOpenCommanderTag", arg_174_0.openedCommanerSystem)
-	arg_174_0.levelFleetView:ActionInvoke("setHardShipVOs", arg_174_0.shipVOs)
-	arg_174_0.levelFleetView:ActionInvoke("setOnHard", arg_174_1)
-	arg_174_0.levelFleetView:ActionInvoke("Show")
+	arg_175_0.levelFleetView:updateSpecialOperationTickets(arg_175_0.spTickets)
+	arg_175_0.levelFleetView:Load()
+	arg_175_0.levelFleetView:ActionInvoke("setOpenCommanderTag", arg_175_0.openedCommanerSystem)
+	arg_175_0.levelFleetView:ActionInvoke("setHardShipVOs", arg_175_0.shipVOs)
+	arg_175_0.levelFleetView:ActionInvoke("setOnHard", arg_175_1)
+	arg_175_0.levelFleetView:ActionInvoke("Show")
 end
 
-function var_0_0.hideFleetEdit(arg_175_0)
-	arg_175_0:hideFleetSelect()
+function var_0_0.hideFleetEdit(arg_176_0)
+	arg_176_0:hideFleetSelect()
 end
 
-function var_0_0.destroyFleetEdit(arg_176_0)
-	arg_176_0:destroyFleetSelect()
+function var_0_0.destroyFleetEdit(arg_177_0)
+	arg_177_0:destroyFleetSelect()
 end
 
-function var_0_0.RefreshFleetSelectView(arg_177_0, arg_177_1)
-	if not arg_177_0.levelFleetView then
+function var_0_0.RefreshFleetSelectView(arg_178_0, arg_178_1)
+	if not arg_178_0.levelFleetView then
 		return
 	end
 
-	assert(arg_177_0.levelFleetView:GetLoaded())
+	assert(arg_178_0.levelFleetView:GetLoaded())
 
-	local var_177_0 = arg_177_0.levelFleetView:IsSelectMode()
-	local var_177_1
+	local var_178_0 = arg_178_0.levelFleetView:IsSelectMode()
+	local var_178_1
 
-	if var_177_0 then
-		arg_177_0.levelFleetView:ActionInvoke("set", arg_177_1 or arg_177_0.levelFleetView.chapter, arg_177_0.fleets, arg_177_0.levelFleetView:getSelectIds())
+	if var_178_0 then
+		arg_178_0.levelFleetView:ActionInvoke("set", arg_178_1 or arg_178_0.levelFleetView.chapter, arg_178_0.fleets, arg_178_0.levelFleetView:getSelectIds())
 
-		if arg_177_0.levelCMDFormationView:isShowing() then
-			local var_177_2 = arg_177_0.levelCMDFormationView.fleet.id
+		if arg_178_0.levelCMDFormationView:isShowing() then
+			local var_178_2 = arg_178_0.levelCMDFormationView.fleet.id
 
-			var_177_1 = arg_177_0.fleets[var_177_2]
+			var_178_1 = arg_178_0.fleets[var_178_2]
 		end
 	else
-		arg_177_0.levelFleetView:ActionInvoke("setOnHard", arg_177_1 or arg_177_0.levelFleetView.chapter)
+		arg_178_0.levelFleetView:ActionInvoke("setOnHard", arg_178_1 or arg_178_0.levelFleetView.chapter)
 
-		if arg_177_0.levelCMDFormationView:isShowing() then
-			local var_177_3 = arg_177_0.levelCMDFormationView.fleet.id
+		if arg_178_0.levelCMDFormationView:isShowing() then
+			local var_178_3 = arg_178_0.levelCMDFormationView.fleet.id
 
-			var_177_1 = arg_177_1:wrapEliteFleet(var_177_3)
+			var_178_1 = arg_178_1:wrapEliteFleet(var_178_3)
 		end
 	end
 
-	if var_177_1 then
-		arg_177_0.levelCMDFormationView:ActionInvoke("updateFleet", var_177_1)
+	if var_178_1 then
+		arg_178_0.levelCMDFormationView:ActionInvoke("updateFleet", var_178_1)
 	end
 end
 
-function var_0_0.setChapter(arg_178_0, arg_178_1)
-	local var_178_0
+function var_0_0.setChapter(arg_179_0, arg_179_1)
+	local var_179_0
 
-	if arg_178_1 then
-		var_178_0 = arg_178_1.id
+	if arg_179_1 then
+		var_179_0 = arg_179_1.id
 	end
 
-	arg_178_0.contextData.chapterId = var_178_0
-	arg_178_0.contextData.chapterVO = arg_178_1
+	arg_179_0.contextData.chapterId = var_179_0
+	arg_179_0.contextData.chapterVO = arg_179_1
 end
 
-function var_0_0.switchToChapter(arg_179_0, arg_179_1)
-	if not ResList.ChapterResConst.IsActive(arg_179_1) then
+function var_0_0.switchToChapter(arg_180_0, arg_180_1)
+	if not ResList.ChapterResConst.IsActive(arg_180_1) then
 		return
 	end
 
-	if arg_179_0.contextData.mapIdx ~= arg_179_1:getConfig("map") then
-		arg_179_0:setMap(arg_179_1:getConfig("map"))
+	if arg_180_0.contextData.mapIdx ~= arg_180_1:getConfig("map") then
+		arg_180_0:setMap(arg_180_1:getConfig("map"))
 	end
 
-	arg_179_0:setChapter(arg_179_1)
+	arg_180_0:setChapter(arg_180_1)
 
-	arg_179_0.leftCanvasGroup.blocksRaycasts = false
-	arg_179_0.rightCanvasGroup.blocksRaycasts = false
+	arg_180_0.leftCanvasGroup.blocksRaycasts = false
+	arg_180_0.rightCanvasGroup.blocksRaycasts = false
 
-	assert(not arg_179_0.levelStageView, "LevelStageView Exists On SwitchToChapter")
-	arg_179_0:DestroyLevelStageView()
+	assert(not arg_180_0.levelStageView, "LevelStageView Exists On SwitchToChapter")
+	arg_180_0:DestroyLevelStageView()
 
-	if not arg_179_0.levelStageView then
-		arg_179_0.levelStageView = LevelStageView.New(arg_179_0.topPanel, arg_179_0.event, arg_179_0.contextData)
+	if not arg_180_0.levelStageView then
+		arg_180_0.levelStageView = LevelStageView.New(arg_180_0.topPanel, arg_180_0.event, arg_180_0.contextData)
 
-		arg_179_0.levelStageView:Load()
+		arg_180_0.levelStageView:Load()
 
-		arg_179_0.levelStageView.isFrozen = arg_179_0:isfrozen()
+		arg_180_0.levelStageView.isFrozen = arg_180_0:isfrozen()
 	end
 
-	arg_179_0:frozen()
+	arg_180_0:frozen()
 
-	local function var_179_0()
+	local function var_180_0()
 		seriesAsync({
-			function(arg_181_0)
-				arg_179_0:downloadChapterRes(arg_179_1, arg_181_0)
-			end,
 			function(arg_182_0)
-				arg_179_0.mapBuilder:CallbackInvoke(arg_182_0)
+				arg_180_0:downloadChapterRes(arg_180_1, arg_182_0)
 			end,
 			function(arg_183_0)
-				setActive(arg_179_0.clouds, false)
-				arg_179_0.mapBuilder:HideFloat()
-				arg_179_0:BlurPanel(arg_179_0.topPanel, {
+				arg_180_0.mapBuilder:CallbackInvoke(arg_183_0)
+			end,
+			function(arg_184_0)
+				setActive(arg_180_0.clouds, false)
+				arg_180_0.mapBuilder:HideFloat()
+				arg_180_0:BlurPanel(arg_180_0.topPanel, {
 					blurCamList = {
 						pg.UIMgr.CameraUI
 					}
 				})
-				arg_179_0.levelStageView:updateStageInfo()
-				arg_179_0.levelStageView:updateAmbushRate(arg_179_1.fleet.line, true)
-				arg_179_0.levelStageView:updateStageAchieve()
-				arg_179_0.levelStageView:updateStageBarrier()
-				arg_179_0.levelStageView:updateBombPanel()
-				arg_179_0.levelStageView:UpdateDefenseStatus()
-				onNextTick(arg_183_0)
-			end,
-			function(arg_184_0)
-				if arg_179_0.exited then
-					return
-				end
-
-				arg_179_0.levelStageView:updateStageStrategy()
-
-				arg_179_0.canvasGroup.blocksRaycasts = arg_179_0.frozenCount == 0
-
+				arg_180_0.levelStageView:updateStageInfo()
+				arg_180_0.levelStageView:updateAmbushRate(arg_180_1.fleet.line, true)
+				arg_180_0.levelStageView:updateStageAchieve()
+				arg_180_0.levelStageView:updateStageBarrier()
+				arg_180_0.levelStageView:updateBombPanel()
+				arg_180_0.levelStageView:UpdateDefenseStatus()
 				onNextTick(arg_184_0)
 			end,
 			function(arg_185_0)
-				if arg_179_0.exited then
+				if arg_180_0.exited then
 					return
 				end
 
-				arg_179_0.levelStageView:updateStageFleet()
-				arg_179_0.levelStageView:updateSupportFleet()
-				arg_179_0.levelStageView:updateFleetBuff()
+				arg_180_0.levelStageView:updateStageStrategy()
+
+				arg_180_0.canvasGroup.blocksRaycasts = arg_180_0.frozenCount == 0
+
 				onNextTick(arg_185_0)
 			end,
 			function(arg_186_0)
-				if arg_179_0.exited then
+				if arg_180_0.exited then
+					return
+				end
+
+				arg_180_0.levelStageView:updateStageFleet()
+				arg_180_0.levelStageView:updateSupportFleet()
+				arg_180_0.levelStageView:updateFleetBuff()
+				onNextTick(arg_186_0)
+			end,
+			function(arg_187_0)
+				if arg_180_0.exited then
 					return
 				end
 
 				parallelAsync({
-					function(arg_187_0)
-						local var_187_0 = arg_179_1:getConfig("scale")
-						local var_187_1 = LeanTween.value(go(arg_179_0.map), arg_179_0.map.localScale, Vector3.New(var_187_0[3], var_187_0[3], 1), var_0_1):setOnUpdateVector3(function(arg_188_0)
-							arg_179_0.map.localScale = arg_188_0
-							arg_179_0.float.localScale = arg_188_0
+					function(arg_188_0)
+						local var_188_0 = arg_180_1:getConfig("scale")
+						local var_188_1 = LeanTween.value(go(arg_180_0.map), arg_180_0.map.localScale, Vector3.New(var_188_0[3], var_188_0[3], 1), var_0_1):setOnUpdateVector3(function(arg_189_0)
+							arg_180_0.map.localScale = arg_189_0
+							arg_180_0.float.localScale = arg_189_0
 						end):setOnComplete(System.Action(function()
-							arg_179_0.mapBuilder:ShowFloat()
-							arg_179_0.mapBuilder:Hide()
-							arg_187_0()
+							arg_180_0.mapBuilder:ShowFloat()
+							arg_180_0.mapBuilder:Hide()
+							arg_188_0()
 						end)):setEase(LeanTweenType.easeOutSine)
 
-						arg_179_0:RecordTween("mapScale", var_187_1.uniqueId)
+						arg_180_0:RecordTween("mapScale", var_188_1.uniqueId)
 
-						local var_187_2 = LeanTween.value(go(arg_179_0.map), arg_179_0.map.pivot, Vector2.New(math.clamp(var_187_0[1] - 0.5, 0, 1), math.clamp(var_187_0[2] - 0.5, 0, 1)), var_0_1)
+						local var_188_2 = LeanTween.value(go(arg_180_0.map), arg_180_0.map.pivot, Vector2.New(math.clamp(var_188_0[1] - 0.5, 0, 1), math.clamp(var_188_0[2] - 0.5, 0, 1)), var_0_1)
 
-						var_187_2:setOnUpdateVector2(function(arg_190_0)
-							arg_179_0.map.pivot = arg_190_0
-							arg_179_0.float.pivot = arg_190_0
+						var_188_2:setOnUpdateVector2(function(arg_191_0)
+							arg_180_0.map.pivot = arg_191_0
+							arg_180_0.float.pivot = arg_191_0
 						end):setEase(LeanTweenType.easeOutSine)
-						arg_179_0:RecordTween("mapPivot", var_187_2.uniqueId)
-						shiftPanel(arg_179_0.leftChapter, -arg_179_0.leftChapter.rect.width - 200, 0, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
-						shiftPanel(arg_179_0.rightChapter, arg_179_0.rightChapter.rect.width + 200, 0, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
-						shiftPanel(arg_179_0.topChapter, 0, arg_179_0.topChapter.rect.height, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
-						arg_179_0.levelStageView:ShiftStagePanelIn()
+						arg_180_0:RecordTween("mapPivot", var_188_2.uniqueId)
+						shiftPanel(arg_180_0.leftChapter, -arg_180_0.leftChapter.rect.width - 200, 0, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
+						shiftPanel(arg_180_0.rightChapter, arg_180_0.rightChapter.rect.width + 200, 0, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
+						shiftPanel(arg_180_0.topChapter, 0, arg_180_0.topChapter.rect.height, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
+						arg_180_0.levelStageView:ShiftStagePanelIn()
 					end,
-					function(arg_191_0)
-						arg_179_0:PlayBGM()
+					function(arg_192_0)
+						arg_180_0:PlayBGM()
 
-						local var_191_0 = {}
-						local var_191_1 = arg_179_1:getConfig("bg")
+						local var_192_0 = {}
+						local var_192_1 = arg_180_1:getConfig("bg")
 
-						if var_191_1 and #var_191_1 > 0 then
-							var_191_0[1] = {
-								BG = var_191_1
+						if var_192_1 and #var_192_1 > 0 then
+							var_192_0[1] = {
+								BG = var_192_1
 							}
 						end
 
-						arg_179_0:SwitchBG(var_191_0, arg_191_0)
+						arg_180_0:SwitchBG(var_192_0, arg_192_0)
 					end
 				}, function()
-					onNextTick(arg_186_0)
+					onNextTick(arg_187_0)
 				end)
 			end,
-			function(arg_193_0)
-				if arg_179_0.exited then
-					return
-				end
-
-				setActive(arg_179_0.topChapter, false)
-				setActive(arg_179_0.leftChapter, false)
-				setActive(arg_179_0.rightChapter, false)
-
-				arg_179_0.leftCanvasGroup.blocksRaycasts = true
-				arg_179_0.rightCanvasGroup.blocksRaycasts = true
-
-				arg_179_0:initGrid(arg_193_0)
-			end,
 			function(arg_194_0)
-				if arg_179_0.exited then
+				if arg_180_0.exited then
 					return
 				end
 
-				arg_179_0.levelStageView:SetGrid(arg_179_0.grid)
+				setActive(arg_180_0.topChapter, false)
+				setActive(arg_180_0.leftChapter, false)
+				setActive(arg_180_0.rightChapter, false)
 
-				arg_179_0.contextData.huntingRangeVisibility = arg_179_0.contextData.huntingRangeVisibility - 1
+				arg_180_0.leftCanvasGroup.blocksRaycasts = true
+				arg_180_0.rightCanvasGroup.blocksRaycasts = true
 
-				arg_179_0.grid:toggleHuntingRange()
+				arg_180_0:initGrid(arg_194_0)
+			end,
+			function(arg_195_0)
+				if arg_180_0.exited then
+					return
+				end
 
-				local var_194_0 = arg_179_1:getConfig("pop_pic")
+				arg_180_0.levelStageView:SetGrid(arg_180_0.grid)
 
-				if var_194_0 and #var_194_0 > 0 and arg_179_0.FirstEnterChapter == arg_179_1.id then
-					arg_179_0:doPlayAnim(var_194_0, function(arg_195_0)
-						setActive(arg_195_0, false)
+				arg_180_0.contextData.huntingRangeVisibility = arg_180_0.contextData.huntingRangeVisibility - 1
 
-						if arg_179_0.exited then
+				arg_180_0.grid:toggleHuntingRange()
+
+				local var_195_0 = arg_180_1:getConfig("pop_pic")
+
+				if var_195_0 and #var_195_0 > 0 and arg_180_0.FirstEnterChapter == arg_180_1.id then
+					arg_180_0:doPlayAnim(var_195_0, function(arg_196_0)
+						setActive(arg_196_0, false)
+
+						if arg_180_0.exited then
 							return
 						end
 
-						arg_194_0()
+						arg_195_0()
 					end)
 				else
-					arg_194_0()
+					arg_195_0()
 				end
 			end,
-			function(arg_196_0)
-				arg_179_0.levelStageView:tryAutoAction(arg_196_0)
-			end,
 			function(arg_197_0)
-				if arg_179_0.exited then
+				arg_180_0.levelStageView:tryAutoAction(arg_197_0)
+			end,
+			function(arg_198_0)
+				if arg_180_0.exited then
 					return
 				end
 
-				arg_179_0:unfrozen()
+				arg_180_0:unfrozen()
 
-				if arg_179_0.FirstEnterChapter then
-					arg_179_0:emit(LevelMediator2.ON_RESUME_SUBSTATE, arg_179_1.subAutoAttack)
+				if arg_180_0.FirstEnterChapter then
+					arg_180_0:emit(LevelMediator2.ON_RESUME_SUBSTATE, arg_180_1.subAutoAttack)
 				end
 
-				arg_179_0.FirstEnterChapter = nil
+				arg_180_0.FirstEnterChapter = nil
 
-				arg_197_0()
+				arg_198_0()
 			end,
-			function(arg_198_0)
-				if arg_179_1:NeedSupportSubmarineStage() then
-					arg_179_0.levelStageView:TryEnterChapterSupportSubmarineStage(arg_198_0)
+			function(arg_199_0)
+				if arg_180_1:NeedSupportSubmarineStage() then
+					arg_180_0.levelStageView:TryEnterChapterSupportSubmarineStage(arg_199_0)
 				else
-					arg_198_0()
+					arg_199_0()
 				end
 			end
 		}, function()
-			arg_179_0.levelStageView:tryAutoTrigger(true)
+			arg_180_0.levelStageView:tryAutoTrigger(true)
 		end)
 	end
 
-	arg_179_0.levelStageView:ActionInvoke("SetSeriesOperation", var_179_0)
-	arg_179_0.levelStageView:ActionInvoke("SetPlayer", arg_179_0.player)
-	arg_179_0.levelStageView:ActionInvoke("SwitchToChapter", arg_179_1)
+	arg_180_0.levelStageView:ActionInvoke("SetSeriesOperation", var_180_0)
+	arg_180_0.levelStageView:ActionInvoke("SetPlayer", arg_180_0.player)
+	arg_180_0.levelStageView:ActionInvoke("SwitchToChapter", arg_180_1)
 end
 
-function var_0_0.switchToMap(arg_200_0, arg_200_1)
-	arg_200_0:frozen()
-	arg_200_0:destroyGrid()
-	arg_200_0:setChapter(nil)
-	LeanTween.cancel(go(arg_200_0.map))
+function var_0_0.switchToMap(arg_201_0, arg_201_1)
+	arg_201_0:frozen()
+	arg_201_0:destroyGrid()
+	arg_201_0:setChapter(nil)
+	LeanTween.cancel(go(arg_201_0.map))
 
-	local var_200_0 = LeanTween.value(go(arg_200_0.map), arg_200_0.map.localScale, Vector3.one, var_0_1):setOnUpdateVector3(function(arg_201_0)
-		arg_200_0.map.localScale = arg_201_0
-		arg_200_0.float.localScale = arg_201_0
+	local var_201_0 = LeanTween.value(go(arg_201_0.map), arg_201_0.map.localScale, Vector3.one, var_0_1):setOnUpdateVector3(function(arg_202_0)
+		arg_201_0.map.localScale = arg_202_0
+		arg_201_0.float.localScale = arg_202_0
 	end):setOnComplete(System.Action(function()
-		arg_200_0:unfrozen()
-		arg_200_0.mapBuilder:PlayEnterAnim()
-		existCall(arg_200_1)
+		arg_201_0:unfrozen()
+		arg_201_0.mapBuilder:PlayEnterAnim()
+		existCall(arg_201_1)
 	end)):setEase(LeanTweenType.easeOutSine)
 
-	arg_200_0:RecordTween("mapScale", var_200_0.uniqueId)
+	arg_201_0:RecordTween("mapScale", var_201_0.uniqueId)
 
-	local var_200_1 = arg_200_0.contextData.map:getConfig("anchor")
-	local var_200_2
+	local var_201_1 = arg_201_0.contextData.map:getConfig("anchor")
+	local var_201_2
 
-	if var_200_1 == "" then
-		var_200_2 = Vector2(0.5, 0.5)
+	if var_201_1 == "" then
+		var_201_2 = Vector2(0.5, 0.5)
 	else
-		var_200_2 = Vector2(unpack(var_200_1))
+		var_201_2 = Vector2(unpack(var_201_1))
 	end
 
-	local var_200_3 = LeanTween.value(go(arg_200_0.map), arg_200_0.map.pivot, var_200_2, var_0_1)
+	local var_201_3 = LeanTween.value(go(arg_201_0.map), arg_201_0.map.pivot, var_201_2, var_0_1)
 
-	var_200_3:setOnUpdateVector2(function(arg_203_0)
-		arg_200_0.map.pivot = arg_203_0
-		arg_200_0.float.pivot = arg_203_0
+	var_201_3:setOnUpdateVector2(function(arg_204_0)
+		arg_201_0.map.pivot = arg_204_0
+		arg_201_0.float.pivot = arg_204_0
 	end):setEase(LeanTweenType.easeOutSine)
-	arg_200_0:RecordTween("mapPivot", var_200_3.uniqueId)
-	setActive(arg_200_0.topChapter, true)
-	setActive(arg_200_0.leftChapter, true)
-	setActive(arg_200_0.rightChapter, true)
-	shiftPanel(arg_200_0.leftChapter, 0, 0, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
-	shiftPanel(arg_200_0.rightChapter, 0, 0, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
-	shiftPanel(arg_200_0.topChapter, 0, 0, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
-	assert(arg_200_0.levelStageView, "LevelStageView Doesnt Exist On SwitchToMap")
+	arg_201_0:RecordTween("mapPivot", var_201_3.uniqueId)
+	setActive(arg_201_0.topChapter, true)
+	setActive(arg_201_0.leftChapter, true)
+	setActive(arg_201_0.rightChapter, true)
+	shiftPanel(arg_201_0.leftChapter, 0, 0, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
+	shiftPanel(arg_201_0.rightChapter, 0, 0, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
+	shiftPanel(arg_201_0.topChapter, 0, 0, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
+	assert(arg_201_0.levelStageView, "LevelStageView Doesnt Exist On SwitchToMap")
 
-	if arg_200_0.levelStageView then
-		arg_200_0.levelStageView:ActionInvoke("ShiftStagePanelOut", function()
-			arg_200_0:DestroyLevelStageView()
+	if arg_201_0.levelStageView then
+		arg_201_0.levelStageView:ActionInvoke("ShiftStagePanelOut", function()
+			arg_201_0:DestroyLevelStageView()
 		end)
-		arg_200_0.levelStageView:ActionInvoke("SwitchToMap")
+		arg_201_0.levelStageView:ActionInvoke("SwitchToMap")
 	end
 
-	arg_200_0:SwitchMapBG(arg_200_0.contextData.map)
-	arg_200_0:PlayBGM()
+	arg_201_0:SwitchMapBG(arg_201_0.contextData.map)
+	arg_201_0:PlayBGM()
 	seriesAsync({
-		function(arg_205_0)
-			arg_200_0.mapBuilder:CallbackInvoke(arg_205_0)
-		end,
 		function(arg_206_0)
-			arg_200_0.mapBuilder:Show()
-			arg_200_0.mapBuilder:UpdateView()
-			arg_200_0.mapBuilder:UpdateMapItems()
+			arg_201_0.mapBuilder:CallbackInvoke(arg_206_0)
+		end,
+		function(arg_207_0)
+			arg_201_0.mapBuilder:Show()
+			arg_201_0.mapBuilder:UpdateView()
+			arg_201_0.mapBuilder:UpdateMapItems()
 		end
 	})
-	arg_200_0:UnOverlayPanel(arg_200_0.topPanel, arg_200_0._tf)
+	arg_201_0:UnOverlayPanel(arg_201_0.topPanel, arg_201_0._tf)
 
-	arg_200_0.canvasGroup.blocksRaycasts = arg_200_0.frozenCount == 0
-	arg_200_0.canvasGroup.interactable = true
+	arg_201_0.canvasGroup.blocksRaycasts = arg_201_0.frozenCount == 0
+	arg_201_0.canvasGroup.interactable = true
 
-	if arg_200_0.ambushWarning and arg_200_0.ambushWarning.activeSelf then
-		arg_200_0.ambushWarning:SetActive(false)
-		arg_200_0:unfrozen()
+	if arg_201_0.ambushWarning and arg_201_0.ambushWarning.activeSelf then
+		arg_201_0.ambushWarning:SetActive(false)
+		arg_201_0:unfrozen()
 	end
 end
 
-function var_0_0.SwitchBG(arg_207_0, arg_207_1, arg_207_2, arg_207_3)
-	if not arg_207_1 or #arg_207_1 <= 0 then
-		existCall(arg_207_2)
+function var_0_0.SwitchBG(arg_208_0, arg_208_1, arg_208_2, arg_208_3)
+	if not arg_208_1 or #arg_208_1 <= 0 then
+		existCall(arg_208_2)
 
 		return
-	elseif arg_207_3 then
+	elseif arg_208_3 then
 		-- block empty
-	elseif table.equal(arg_207_0.currentBG, arg_207_1) then
+	elseif table.equal(arg_208_0.currentBG, arg_208_1) then
 		return
 	end
 
-	arg_207_0.currentBG = arg_207_1
+	arg_208_0.currentBG = arg_208_1
 
-	for iter_207_0, iter_207_1 in ipairs(arg_207_0.mapGroup) do
-		arg_207_0.loader:ClearRequest(iter_207_1)
+	for iter_208_0, iter_208_1 in ipairs(arg_208_0.mapGroup) do
+		arg_208_0._loader:CancelRequest(iter_208_1)
 	end
 
-	table.clear(arg_207_0.mapGroup)
+	table.clear(arg_208_0.mapGroup)
 
-	local var_207_0 = {}
+	local var_208_0 = {}
 
-	table.ParallelIpairsAsync(arg_207_1, function(arg_208_0, arg_208_1, arg_208_2)
-		local var_208_0 = arg_207_0.mapTFs[arg_208_0]
-		local var_208_1 = arg_208_1.bgPrefix and arg_208_1.bgPrefix .. "/" or "levelmap/"
-		local var_208_2 = arg_207_0.loader:GetSpriteDirect(var_208_1 .. arg_208_1.BG, "", function(arg_209_0)
-			var_207_0[arg_208_0] = arg_209_0
+	table.ParallelIpairsAsync(arg_208_1, function(arg_209_0, arg_209_1, arg_209_2)
+		local var_209_0 = arg_208_0.mapTFs[arg_209_0]
+		local var_209_1 = arg_209_1.bgPrefix and arg_209_1.bgPrefix .. "/" or "levelmap/"
 
-			arg_208_2()
-		end, var_208_0)
+		arg_208_0._loader:RemoveInst(var_209_0)
 
-		table.insert(arg_207_0.mapGroup, var_208_2)
-		arg_207_0:updateCouldAnimator(arg_208_1.Animator, arg_208_0)
+		local var_209_2 = arg_208_0._loader:GetAsset(var_209_1 .. arg_209_1.BG, "", typeof(Sprite), true, function(arg_210_0)
+			var_208_0[arg_209_0] = arg_210_0
+
+			arg_209_2()
+		end)
+
+		arg_208_0._loader:RegisterInst(var_209_0, var_209_2)
+		table.insert(arg_208_0.mapGroup, var_209_2)
+		arg_208_0:updateCouldAnimator(arg_209_1.Animator, arg_209_0)
 	end, function()
-		for iter_210_0, iter_210_1 in ipairs(arg_207_0.mapTFs) do
-			setImageSprite(iter_210_1, var_207_0[iter_210_0])
-			setActive(iter_210_1, arg_207_1[iter_210_0])
-			SetCompomentEnabled(iter_210_1, typeof(Image), true)
+		for iter_211_0, iter_211_1 in ipairs(arg_208_0.mapTFs) do
+			setImageSprite(iter_211_1, var_208_0[iter_211_0])
+			setActive(iter_211_1, arg_208_1[iter_211_0])
+			SetCompomentEnabled(iter_211_1, typeof(Image), true)
 		end
 
-		existCall(arg_207_2)
+		existCall(arg_208_2)
 	end)
 end
 
@@ -2627,57 +2635,53 @@ local var_0_9 = {
 	1420011
 }
 
-function var_0_0.ClearMapTransitions(arg_211_0)
-	if not arg_211_0.mapTransitions then
+function var_0_0.ClearMapTransitions(arg_212_0)
+	if not arg_212_0.mapTransitions then
 		return
 	end
 
-	for iter_211_0, iter_211_1 in pairs(arg_211_0.mapTransitions) do
-		if iter_211_1 then
-			PoolMgr.GetInstance():ReturnPrefab("ui/" .. iter_211_0, iter_211_0, iter_211_1, true)
-		else
-			PoolMgr.GetInstance():DestroyPrefab("ui/" .. iter_211_0, iter_211_0)
-		end
+	for iter_212_0, iter_212_1 in pairs(arg_212_0.mapTransitions) do
+		arg_212_0._loader:CancelRequest(iter_212_1)
 	end
 
-	arg_211_0.mapTransitions = nil
+	arg_212_0.mapTransitions = nil
 end
 
-function var_0_0.SwitchMapBG(arg_212_0, arg_212_1, arg_212_2, arg_212_3)
-	local var_212_0, var_212_1, var_212_2 = arg_212_0:GetMapBG(arg_212_1, arg_212_2)
-	local var_212_3 = {}
+function var_0_0.SwitchMapBG(arg_213_0, arg_213_1, arg_213_2, arg_213_3)
+	local var_213_0, var_213_1, var_213_2 = arg_213_0:GetMapBG(arg_213_1, arg_213_2)
+	local var_213_3 = {}
 
-	if var_212_1 then
-		table.insert(var_212_3, function(arg_213_0)
-			arg_212_0:PlayMapTransition("LevelMapTransition_" .. var_212_1, var_212_2, arg_213_0)
+	if var_213_1 then
+		table.insert(var_213_3, function(arg_214_0)
+			arg_213_0:PlayMapTransition("LevelMapTransition_" .. var_213_1, var_213_2, arg_214_0)
 		end)
 	end
 
-	seriesAsync(var_212_3, function()
-		arg_212_0:SwitchBGMapType(arg_212_1:getConfig("pos_type"))
-		arg_212_0:SwitchBG(var_212_0, nil, arg_212_3)
+	seriesAsync(var_213_3, function()
+		arg_213_0:SwitchBGMapType(arg_213_1:getConfig("pos_type"))
+		arg_213_0:SwitchBG(var_213_0, nil, arg_213_3)
 	end)
 end
 
-function var_0_0.SwitchBGMapType(arg_215_0, arg_215_1)
-	if arg_215_0.posType == arg_215_1 then
+function var_0_0.SwitchBGMapType(arg_216_0, arg_216_1)
+	if arg_216_0.posType == arg_216_1 then
 		return
 	end
 
-	for iter_215_0, iter_215_1 in ipairs({
-		arg_215_0.map,
-		arg_215_0.float
+	for iter_216_0, iter_216_1 in ipairs({
+		arg_216_0.map,
+		arg_216_0.float
 	}) do
-		local var_215_0 = GetOrAddComponent(iter_215_1, typeof(AspectRatioFitter))
+		local var_216_0 = GetOrAddComponent(iter_216_1, typeof(AspectRatioFitter))
 
-		var_215_0.aspectRatio = 1.7777777777777777
-		var_215_0.enabled = arg_215_1 == 0
+		var_216_0.aspectRatio = 1.7777777777777777
+		var_216_0.enabled = arg_216_1 == 0
 
-		if arg_215_1 == 1 then
-			iter_215_1.anchorMin = Vector2(0.5, 0.5)
-			iter_215_1.anchorMax = Vector2(0.5, 0.5)
+		if arg_216_1 == 1 then
+			iter_216_1.anchorMin = Vector2(0.5, 0.5)
+			iter_216_1.anchorMax = Vector2(0.5, 0.5)
 
-			setSizeDelta(var_215_0, {
+			setSizeDelta(var_216_0, {
 				x = 2520,
 				y = 1440
 			})
@@ -2685,123 +2689,123 @@ function var_0_0.SwitchBGMapType(arg_215_0, arg_215_1)
 	end
 end
 
-function var_0_0.GetMapBG(arg_216_0, arg_216_1, arg_216_2)
-	if not table.contains(var_0_7, arg_216_1.id) then
+function var_0_0.GetMapBG(arg_217_0, arg_217_1, arg_217_2)
+	if not table.contains(var_0_7, arg_217_1.id) then
 		return {
-			arg_216_0:GetMapElement(arg_216_1)
+			arg_217_0:GetMapElement(arg_217_1)
 		}
 	end
 
-	local var_216_0 = arg_216_1.id
-	local var_216_1 = table.indexof(var_0_7, var_216_0) - 1
-	local var_216_2 = bit.lshift(bit.rshift(var_216_1, 1), 1) + 1
-	local var_216_3 = {
-		var_0_7[var_216_2],
-		var_0_7[var_216_2 + 1]
+	local var_217_0 = arg_217_1.id
+	local var_217_1 = table.indexof(var_0_7, var_217_0) - 1
+	local var_217_2 = bit.lshift(bit.rshift(var_217_1, 1), 1) + 1
+	local var_217_3 = {
+		var_0_7[var_217_2],
+		var_0_7[var_217_2 + 1]
 	}
-	local var_216_4 = _.map(var_216_3, function(arg_217_0)
-		return getProxy(ChapterProxy):getMapById(arg_217_0)
+	local var_217_4 = _.map(var_217_3, function(arg_218_0)
+		return getProxy(ChapterProxy):getMapById(arg_218_0)
 	end)
 
-	if _.all(var_216_4, function(arg_218_0)
-		return arg_218_0:isAllChaptersClear()
+	if _.all(var_217_4, function(arg_219_0)
+		return arg_219_0:isAllChaptersClear()
 	end) then
-		local var_216_5 = {
-			arg_216_0:GetMapElement(arg_216_1)
+		local var_217_5 = {
+			arg_217_0:GetMapElement(arg_217_1)
 		}
 
-		if not arg_216_2 or math.abs(var_216_0 - arg_216_2) ~= 1 then
-			return var_216_5
+		if not arg_217_2 or math.abs(var_217_0 - arg_217_2) ~= 1 then
+			return var_217_5
 		end
 
-		local var_216_6 = var_0_9[bit.rshift(var_216_2 - 1, 1) + 1]
-		local var_216_7 = bit.band(var_216_1, 1) == 1
+		local var_217_6 = var_0_9[bit.rshift(var_217_2 - 1, 1) + 1]
+		local var_217_7 = bit.band(var_217_1, 1) == 1
 
-		return var_216_5, var_216_6, var_216_7
+		return var_217_5, var_217_6, var_217_7
 	else
-		local var_216_8 = 0
+		local var_217_8 = 0
 
 		;(function()
-			local var_219_0 = var_216_4[1]:getChapters()
+			local var_220_0 = var_217_4[1]:getChapters()
 
-			for iter_219_0, iter_219_1 in ipairs(var_219_0) do
-				if not iter_219_1:isClear() then
+			for iter_220_0, iter_220_1 in ipairs(var_220_0) do
+				if not iter_220_1:isClear() then
 					return
 				end
 
-				var_216_8 = var_216_8 + 1
+				var_217_8 = var_217_8 + 1
 			end
 
-			if not var_216_4[2]:isAnyChapterUnlocked(true) then
+			if not var_217_4[2]:isAnyChapterUnlocked(true) then
 				return
 			end
 
-			var_216_8 = var_216_8 + 1
+			var_217_8 = var_217_8 + 1
 
-			local var_219_1 = var_216_4[2]:getChapters()
+			local var_220_1 = var_217_4[2]:getChapters()
 
-			for iter_219_2, iter_219_3 in ipairs(var_219_1) do
-				if not iter_219_3:isClear() then
+			for iter_220_2, iter_220_3 in ipairs(var_220_1) do
+				if not iter_220_3:isClear() then
 					return
 				end
 
-				var_216_8 = var_216_8 + 1
+				var_217_8 = var_217_8 + 1
 			end
 		end)()
 
-		local var_216_9
+		local var_217_9
 
-		if var_216_8 > 0 then
-			local var_216_10 = var_0_8[bit.rshift(var_216_2 - 1, 1) + 1]
+		if var_217_8 > 0 then
+			local var_217_10 = var_0_8[bit.rshift(var_217_2 - 1, 1) + 1]
 
-			var_216_9 = {
+			var_217_9 = {
 				{
-					BG = "map_" .. var_216_10[1],
-					Animator = var_216_10[2]
+					BG = "map_" .. var_217_10[1],
+					Animator = var_217_10[2]
 				},
 				{
-					BG = "map_" .. var_216_10[3] + var_216_8,
-					Animator = var_216_10[4]
+					BG = "map_" .. var_217_10[3] + var_217_8,
+					Animator = var_217_10[4]
 				}
 			}
 		else
-			var_216_9 = {
-				arg_216_0:GetMapElement(arg_216_1)
+			var_217_9 = {
+				arg_217_0:GetMapElement(arg_217_1)
 			}
 		end
 
-		return var_216_9
+		return var_217_9
 	end
 end
 
-function var_0_0.GetMapElement(arg_220_0, arg_220_1)
-	local var_220_0 = arg_220_1:getConfig("bg")
-	local var_220_1 = arg_220_1:getConfig("ani_controller")
+function var_0_0.GetMapElement(arg_221_0, arg_221_1)
+	local var_221_0 = arg_221_1:getConfig("bg")
+	local var_221_1 = arg_221_1:getConfig("ani_controller")
 
-	if var_220_1 and #var_220_1 > 0 then
+	if var_221_1 and #var_221_1 > 0 then
 		(function()
-			local var_221_0 = getProxy(ChapterProxy)
+			local var_222_0 = getProxy(ChapterProxy)
 
-			for iter_221_0, iter_221_1 in ipairs(var_220_1) do
-				local var_221_1 = _.rest(iter_221_1[2], 2)
+			for iter_222_0, iter_222_1 in ipairs(var_221_1) do
+				local var_222_1 = _.rest(iter_222_1[2], 2)
 
-				for iter_221_2, iter_221_3 in ipairs(var_221_1) do
-					if string.find(iter_221_3, "^map_") and iter_221_1[1] == var_0_3 then
-						local var_221_2 = iter_221_1[2][1]
-						local var_221_3 = false
+				for iter_222_2, iter_222_3 in ipairs(var_222_1) do
+					if string.find(iter_222_3, "^map_") and iter_222_1[1] == var_0_3 then
+						local var_222_2 = iter_222_1[2][1]
+						local var_222_3 = false
 
-						for iter_221_4, iter_221_5 in ipairs(var_221_2) do
-							local var_221_4 = var_221_0:GetChapterItemById(iter_221_5)
+						for iter_222_4, iter_222_5 in ipairs(var_222_2) do
+							local var_222_4 = var_222_0:GetChapterItemById(iter_222_5)
 
-							if var_221_4 and var_221_4:isClear() then
-								var_221_3 = true
+							if var_222_4 and var_222_4:isClear() then
+								var_222_3 = true
 
 								break
 							end
 						end
 
-						if not var_221_3 then
-							var_220_0 = iter_221_3
+						if not var_222_3 then
+							var_221_0 = iter_222_3
 
 							return
 						end
@@ -2811,45 +2815,45 @@ function var_0_0.GetMapElement(arg_220_0, arg_220_1)
 		end)()
 	end
 
-	local var_220_2 = {
-		BG = var_220_0
+	local var_221_2 = {
+		BG = var_221_0
 	}
 
-	var_220_2.Animator, var_220_2.AnimatorController = arg_220_0:GetMapAnimator(arg_220_1)
+	var_221_2.Animator, var_221_2.AnimatorController = arg_221_0:GetMapAnimator(arg_221_1)
 
-	return var_220_2
+	return var_221_2
 end
 
-function var_0_0.GetMapAnimator(arg_222_0, arg_222_1)
-	local var_222_0 = arg_222_1:getConfig("ani_name")
+function var_0_0.GetMapAnimator(arg_223_0, arg_223_1)
+	local var_223_0 = arg_223_1:getConfig("ani_name")
 
-	if arg_222_1:getConfig("animtor") == 1 and var_222_0 and #var_222_0 > 0 then
-		local var_222_1 = arg_222_1:getConfig("ani_controller")
+	if arg_223_1:getConfig("animtor") == 1 and var_223_0 and #var_223_0 > 0 then
+		local var_223_1 = arg_223_1:getConfig("ani_controller")
 
-		if var_222_1 and #var_222_1 > 0 then
+		if var_223_1 and #var_223_1 > 0 then
 			(function()
-				local var_223_0 = getProxy(ChapterProxy)
+				local var_224_0 = getProxy(ChapterProxy)
 
-				for iter_223_0, iter_223_1 in ipairs(var_222_1) do
-					local var_223_1 = _.rest(iter_223_1[2], 2)
+				for iter_224_0, iter_224_1 in ipairs(var_223_1) do
+					local var_224_1 = _.rest(iter_224_1[2], 2)
 
-					for iter_223_2, iter_223_3 in ipairs(var_223_1) do
-						if string.find(iter_223_3, "^effect_") and iter_223_1[1] == var_0_3 then
-							local var_223_2 = iter_223_1[2][1]
-							local var_223_3 = false
+					for iter_224_2, iter_224_3 in ipairs(var_224_1) do
+						if string.find(iter_224_3, "^effect_") and iter_224_1[1] == var_0_3 then
+							local var_224_2 = iter_224_1[2][1]
+							local var_224_3 = false
 
-							for iter_223_4, iter_223_5 in ipairs(var_223_2) do
-								local var_223_4 = var_223_0:GetChapterItemById(iter_223_5)
+							for iter_224_4, iter_224_5 in ipairs(var_224_2) do
+								local var_224_4 = var_224_0:GetChapterItemById(iter_224_5)
 
-								if var_223_4 and var_223_4:isClear() then
-									var_223_3 = true
+								if var_224_4 and var_224_4:isClear() then
+									var_224_3 = true
 
 									break
 								end
 							end
 
-							if not var_223_3 then
-								var_222_0 = "map_" .. string.sub(iter_223_3, 8)
+							if not var_224_3 then
+								var_223_0 = "map_" .. string.sub(iter_224_3, 8)
 
 								return
 							end
@@ -2859,1230 +2863,1291 @@ function var_0_0.GetMapAnimator(arg_222_0, arg_222_1)
 			end)()
 		end
 
-		return var_222_0, var_222_1
+		return var_223_0, var_223_1
 	end
 end
 
-function var_0_0.PlayMapTransition(arg_224_0, arg_224_1, arg_224_2, arg_224_3, arg_224_4)
-	arg_224_0.mapTransitions = arg_224_0.mapTransitions or {}
+function var_0_0.PlayMapTransition(arg_225_0, arg_225_1, arg_225_2, arg_225_3, arg_225_4)
+	arg_225_0.mapTransitions = arg_225_0.mapTransitions or {}
 
-	local var_224_0
+	if arg_225_0.mapTransitions[arg_225_1] then
+		arg_225_0._loader:CancelRequest(arg_225_0.mapTransitions[arg_225_1])
 
-	local function var_224_1()
-		arg_224_0:frozen()
-		existCall(arg_224_3, var_224_0)
-		var_224_0:SetActive(true)
-
-		local var_225_0 = tf(var_224_0)
-
-		pg.UIMgr.GetInstance():OverlayPanel(var_225_0)
-		var_224_0:GetComponent(typeof(Animator)):Play(arg_224_2 and "Sequence" or "Inverted", -1, 0)
-		var_225_0:GetComponent("DftAniEvent"):SetEndEvent(function(arg_226_0)
-			pg.UIMgr.GetInstance():UnOverlayPanel(var_225_0, arg_224_0._tf)
-			existCall(arg_224_4, var_224_0)
-			PoolMgr.GetInstance():ReturnPrefab("ui/" .. arg_224_1, arg_224_1, var_224_0)
-
-			arg_224_0.mapTransitions[arg_224_1] = false
-
-			arg_224_0:unfrozen()
-		end)
+		arg_225_0.mapTransitions[arg_225_1] = nil
 	end
 
-	PoolMgr.GetInstance():GetPrefab("ui/" .. arg_224_1, arg_224_1, true, function(arg_227_0)
-		var_224_0 = arg_227_0
-		arg_224_0.mapTransitions[arg_224_1] = arg_227_0
+	local var_225_0
 
-		var_224_1()
+	seriesAsync({
+		function(arg_226_0)
+			arg_225_0.mapTransitions[arg_225_1] = arg_225_0._loader:GetPrefab("ui/" .. arg_225_1, "", true, function(arg_227_0)
+				var_225_0 = arg_227_0
+
+				arg_226_0()
+			end)
+		end
+	}, function()
+		arg_225_0:frozen()
+		existCall(arg_225_3, var_225_0)
+		var_225_0:SetActive(true)
+
+		local var_228_0 = tf(var_225_0)
+
+		pg.UIMgr.GetInstance():OverlayPanel(var_228_0)
+		var_225_0:GetComponent(typeof(Animator)):Play(arg_225_2 and "Sequence" or "Inverted", -1, 0)
+		var_228_0:GetComponent("DftAniEvent"):SetEndEvent(function(arg_229_0)
+			pg.UIMgr.GetInstance():UnOverlayPanel(var_228_0, arg_225_0._tf)
+			existCall(arg_225_4, var_225_0)
+
+			if arg_225_0.mapTransitions[arg_225_1] then
+				arg_225_0._loader:CancelRequest(arg_225_0.mapTransitions[arg_225_1])
+
+				arg_225_0.mapTransitions[arg_225_1] = nil
+			end
+
+			arg_225_0:unfrozen()
+		end)
 	end)
 end
 
-function var_0_0.DestroyLevelStageView(arg_228_0)
-	if arg_228_0.levelStageView then
-		arg_228_0.levelStageView:Destroy()
+function var_0_0.DestroyLevelStageView(arg_230_0)
+	if arg_230_0.levelStageView then
+		arg_230_0.levelStageView:Destroy()
 
-		arg_228_0.levelStageView = nil
+		arg_230_0.levelStageView = nil
 	end
 end
 
-function var_0_0.displayAmbushInfo(arg_229_0, arg_229_1)
-	arg_229_0.levelAmbushView = LevelAmbushView.New(arg_229_0.topPanel, arg_229_0.event, arg_229_0.contextData)
+function var_0_0.displayAmbushInfo(arg_231_0, arg_231_1)
+	arg_231_0.levelAmbushView = LevelAmbushView.New(arg_231_0.topPanel, arg_231_0.event, arg_231_0.contextData)
 
-	arg_229_0.levelAmbushView:Load()
-	arg_229_0.levelAmbushView:ActionInvoke("SetFuncOnComplete", arg_229_1)
+	arg_231_0.levelAmbushView:Load()
+	arg_231_0.levelAmbushView:ActionInvoke("SetFuncOnComplete", arg_231_1)
 end
 
-function var_0_0.hideAmbushInfo(arg_230_0)
-	if arg_230_0.levelAmbushView then
-		arg_230_0.levelAmbushView:Destroy()
+function var_0_0.hideAmbushInfo(arg_232_0)
+	if arg_232_0.levelAmbushView then
+		arg_232_0.levelAmbushView:Destroy()
 
-		arg_230_0.levelAmbushView = nil
+		arg_232_0.levelAmbushView = nil
 	end
 end
 
-function var_0_0.doAmbushWarning(arg_231_0, arg_231_1)
-	arg_231_0:frozen()
+function var_0_0.doAmbushWarning(arg_233_0, arg_233_1)
+	arg_233_0:frozen()
 
-	local function var_231_0()
-		arg_231_0.ambushWarning:SetActive(true)
+	local var_233_0 = {}
 
-		local var_232_0 = tf(arg_231_0.ambushWarning)
+	if not arg_233_0.ambushWarning then
+		table.insert(var_233_0, function(arg_234_0)
+			if arg_233_0.requestDic.ambushWarning then
+				arg_233_0._loader:CancelRequest(arg_233_0.requestDic.ambushWarning)
 
-		var_232_0:SetParent(pg.UIMgr.GetInstance().OverlayMain.transform, false)
-		var_232_0:SetSiblingIndex(1)
+				arg_233_0.requestDic.ambushWarning = nil
+			end
 
-		local var_232_1 = var_232_0:GetComponent("DftAniEvent")
+			arg_233_0.requestDic.ambushWarning = arg_233_0._loader:GetPrefab("ui/ambushwarnui", "", true, function(arg_235_0)
+				arg_235_0:SetActive(true)
 
-		var_232_1:SetTriggerEvent(function(arg_233_0)
-			arg_231_1()
+				arg_233_0.ambushWarning = arg_235_0
+
+				arg_234_0()
+			end)
 		end)
-		var_232_1:SetEndEvent(function(arg_234_0)
-			arg_231_0.ambushWarning:SetActive(false)
-			arg_231_0:unfrozen()
+	end
+
+	seriesAsync(var_233_0, function()
+		arg_233_0.ambushWarning:SetActive(true)
+
+		local var_236_0 = tf(arg_233_0.ambushWarning)
+
+		var_236_0:SetParent(pg.UIMgr.GetInstance().OverlayMain.transform, false)
+		var_236_0:SetSiblingIndex(1)
+
+		local var_236_1 = var_236_0:GetComponent("DftAniEvent")
+
+		var_236_1:SetTriggerEvent(function(arg_237_0)
+			arg_233_1()
+		end)
+		var_236_1:SetEndEvent(function(arg_238_0)
+			arg_233_0.ambushWarning:SetActive(false)
+			arg_233_0:unfrozen()
 		end)
 		pg.CriMgr.GetInstance():PlaySoundEffect_V3(SFX_UI_WARNING)
 		Timer.New(function()
 			pg.CriMgr.GetInstance():PlaySoundEffect_V3(SFX_UI_WARNING)
 		end, 1, 1):Start()
-	end
+	end)
+end
 
-	if not arg_231_0.ambushWarning then
-		PoolMgr.GetInstance():GetUI("ambushwarnui", true, function(arg_236_0)
-			arg_236_0:SetActive(true)
+function var_0_0.destroyAmbushWarn(arg_240_0)
+	if arg_240_0.requestDic.ambushWarning then
+		arg_240_0._loader:CancelRequest(arg_240_0.requestDic.ambushWarning)
 
-			arg_231_0.ambushWarning = arg_236_0
-
-			var_231_0()
-		end)
-	else
-		var_231_0()
+		arg_240_0.requestDic.ambushWarning = nil
 	end
 end
 
-function var_0_0.destroyAmbushWarn(arg_237_0)
-	if arg_237_0.ambushWarning then
-		PoolMgr.GetInstance():ReturnUI("ambushwarnui", arg_237_0.ambushWarning)
+function var_0_0.displayStrategyInfo(arg_241_0, arg_241_1)
+	arg_241_0.levelStrategyView = LevelStrategyView.New(arg_241_0.topPanel, arg_241_0.event, arg_241_0.contextData)
 
-		arg_237_0.ambushWarning = nil
-	end
-end
+	arg_241_0.levelStrategyView:Load()
+	arg_241_0.levelStrategyView:ActionInvoke("set", arg_241_1)
 
-function var_0_0.displayStrategyInfo(arg_238_0, arg_238_1)
-	arg_238_0.levelStrategyView = LevelStrategyView.New(arg_238_0.topPanel, arg_238_0.event, arg_238_0.contextData)
+	local function var_241_0()
+		local var_242_0 = arg_241_0.contextData.chapterVO.fleet
+		local var_242_1 = pg.strategy_data_template[arg_241_1.id]
 
-	arg_238_0.levelStrategyView:Load()
-	arg_238_0.levelStrategyView:ActionInvoke("set", arg_238_1)
-
-	local function var_238_0()
-		local var_239_0 = arg_238_0.contextData.chapterVO.fleet
-		local var_239_1 = pg.strategy_data_template[arg_238_1.id]
-
-		if not var_239_0:canUseStrategy(arg_238_1) then
+		if not var_242_0:canUseStrategy(arg_241_1) then
 			return
 		end
 
-		local var_239_2 = var_239_0:getNextStgUser(arg_238_1.id)
+		local var_242_2 = var_242_0:getNextStgUser(arg_241_1.id)
 
-		if var_239_1.type == ChapterConst.StgTypeForm then
-			arg_238_0:emit(LevelMediator2.ON_OP, {
+		if var_242_1.type == ChapterConst.StgTypeForm then
+			arg_241_0:emit(LevelMediator2.ON_OP, {
 				type = ChapterConst.OpStrategy,
-				id = var_239_2,
-				arg1 = arg_238_1.id
+				id = var_242_2,
+				arg1 = arg_241_1.id
 			})
-		elseif var_239_1.type == ChapterConst.StgTypeConsume then
-			arg_238_0:emit(LevelMediator2.ON_OP, {
+		elseif var_242_1.type == ChapterConst.StgTypeConsume then
+			arg_241_0:emit(LevelMediator2.ON_OP, {
 				type = ChapterConst.OpStrategy,
-				id = var_239_2,
-				arg1 = arg_238_1.id
+				id = var_242_2,
+				arg1 = arg_241_1.id
 			})
 		end
 
-		arg_238_0:hideStrategyInfo()
+		arg_241_0:hideStrategyInfo()
 	end
 
-	local function var_238_1()
-		arg_238_0:hideStrategyInfo()
+	local function var_241_1()
+		arg_241_0:hideStrategyInfo()
 	end
 
-	arg_238_0.levelStrategyView:ActionInvoke("setCBFunc", var_238_0, var_238_1)
+	arg_241_0.levelStrategyView:ActionInvoke("setCBFunc", var_241_0, var_241_1)
 end
 
-function var_0_0.hideStrategyInfo(arg_241_0)
-	if arg_241_0.levelStrategyView then
-		arg_241_0.levelStrategyView:Destroy()
+function var_0_0.hideStrategyInfo(arg_244_0)
+	if arg_244_0.levelStrategyView then
+		arg_244_0.levelStrategyView:Destroy()
 
-		arg_241_0.levelStrategyView = nil
+		arg_244_0.levelStrategyView = nil
 	end
 end
 
-function var_0_0.displayRepairWindow(arg_242_0, arg_242_1)
-	local var_242_0 = arg_242_0.contextData.chapterVO
-	local var_242_1 = getProxy(ChapterProxy)
-	local var_242_2
-	local var_242_3
-	local var_242_4
-	local var_242_5
-	local var_242_6 = var_242_1.repairTimes
-	local var_242_7, var_242_8, var_242_9 = ChapterConst.GetRepairParams()
+function var_0_0.displayRepairWindow(arg_245_0, arg_245_1)
+	local var_245_0 = arg_245_0.contextData.chapterVO
+	local var_245_1 = getProxy(ChapterProxy)
+	local var_245_2
+	local var_245_3
+	local var_245_4
+	local var_245_5
+	local var_245_6 = var_245_1.repairTimes
+	local var_245_7, var_245_8, var_245_9 = ChapterConst.GetRepairParams()
 
-	arg_242_0.levelRepairView = LevelRepairView.New(arg_242_0.topPanel, arg_242_0.event, arg_242_0.contextData)
+	arg_245_0.levelRepairView = LevelRepairView.New(arg_245_0.topPanel, arg_245_0.event, arg_245_0.contextData)
 
-	arg_242_0.levelRepairView:Load()
-	arg_242_0.levelRepairView:ActionInvoke("set", var_242_6, var_242_7, var_242_8, var_242_9)
+	arg_245_0.levelRepairView:Load()
+	arg_245_0.levelRepairView:ActionInvoke("set", var_245_6, var_245_7, var_245_8, var_245_9)
 
-	local function var_242_10()
-		if var_242_7 - math.min(var_242_6, var_242_7) == 0 and arg_242_0.player:getTotalGem() < var_242_9 then
+	local function var_245_10()
+		if var_245_7 - math.min(var_245_6, var_245_7) == 0 and arg_245_0.player:getTotalGem() < var_245_9 then
 			pg.TipsMgr.GetInstance():ShowTips(i18n("common_no_rmb"))
 
 			return
 		end
 
-		arg_242_0:emit(LevelMediator2.ON_OP, {
+		arg_245_0:emit(LevelMediator2.ON_OP, {
 			type = ChapterConst.OpRepair,
-			id = var_242_0.fleet.id,
-			arg1 = arg_242_1.id
+			id = var_245_0.fleet.id,
+			arg1 = arg_245_1.id
 		})
-		arg_242_0:hideRepairWindow()
+		arg_245_0:hideRepairWindow()
 	end
 
-	local function var_242_11()
-		arg_242_0:hideRepairWindow()
+	local function var_245_11()
+		arg_245_0:hideRepairWindow()
 	end
 
-	arg_242_0.levelRepairView:ActionInvoke("setCBFunc", var_242_10, var_242_11)
+	arg_245_0.levelRepairView:ActionInvoke("setCBFunc", var_245_10, var_245_11)
 end
 
-function var_0_0.hideRepairWindow(arg_245_0)
-	if arg_245_0.levelRepairView then
-		arg_245_0.levelRepairView:Destroy()
+function var_0_0.hideRepairWindow(arg_248_0)
+	if arg_248_0.levelRepairView then
+		arg_248_0.levelRepairView:Destroy()
 
-		arg_245_0.levelRepairView = nil
-	end
-end
-
-function var_0_0.displayRemasterPanel(arg_246_0, arg_246_1)
-	arg_246_0.levelRemasterView:Load()
-
-	local function var_246_0(arg_247_0)
-		arg_246_0:ShowSelectedMap(arg_247_0)
-	end
-
-	arg_246_0.levelRemasterView:ActionInvoke("Show")
-	arg_246_0.levelRemasterView:ActionInvoke("set", var_246_0, arg_246_1)
-end
-
-function var_0_0.hideRemasterPanel(arg_248_0)
-	if arg_248_0.levelRemasterView:isShowing() then
-		arg_248_0.levelRemasterView:ActionInvoke("Hide")
+		arg_248_0.levelRepairView = nil
 	end
 end
 
-function var_0_0.initGrid(arg_249_0, arg_249_1)
-	local var_249_0 = arg_249_0.contextData.chapterVO
+function var_0_0.displayRemasterPanel(arg_249_0, arg_249_1)
+	arg_249_0.levelRemasterView:Load()
 
-	if not var_249_0 then
+	local function var_249_0(arg_250_0)
+		arg_249_0:ShowSelectedMap(arg_250_0)
+	end
+
+	arg_249_0.levelRemasterView:ActionInvoke("Show")
+	arg_249_0.levelRemasterView:ActionInvoke("set", var_249_0, arg_249_1)
+end
+
+function var_0_0.hideRemasterPanel(arg_251_0)
+	if arg_251_0.levelRemasterView:isShowing() then
+		arg_251_0.levelRemasterView:ActionInvoke("Hide")
+	end
+end
+
+function var_0_0.initGrid(arg_252_0, arg_252_1)
+	local var_252_0 = arg_252_0.contextData.chapterVO
+
+	if not var_252_0 then
 		return
 	end
 
-	arg_249_0:enableLevelCamera()
-	setActive(arg_249_0.uiMain, true)
+	arg_252_0:enableLevelCamera()
+	setActive(arg_252_0.uiMain, true)
 
-	arg_249_0.levelGrid.localEulerAngles = Vector3(var_249_0.theme.angle, 0, 0)
-	arg_249_0.grid = LevelGrid.New(arg_249_0.dragLayer)
+	arg_252_0.levelGrid.localEulerAngles = Vector3(var_252_0.theme.angle, 0, 0)
+	arg_252_0.grid = LevelGrid.New(arg_252_0.dragLayer)
 
-	arg_249_0.grid:attach(arg_249_0)
-	arg_249_0.grid:ExtendItem("shipTpl", arg_249_0.shipTpl)
-	arg_249_0.grid:ExtendItem("subTpl", arg_249_0.subTpl)
-	arg_249_0.grid:ExtendItem("transportTpl", arg_249_0.transportTpl)
-	arg_249_0.grid:ExtendItem("enemyTpl", arg_249_0.enemyTpl)
-	arg_249_0.grid:ExtendItem("championTpl", arg_249_0.championTpl)
-	arg_249_0.grid:ExtendItem("oniTpl", arg_249_0.oniTpl)
-	arg_249_0.grid:ExtendItem("arrowTpl", arg_249_0.arrowTarget)
-	arg_249_0.grid:ExtendItem("destinationMarkTpl", arg_249_0.destinationMarkTpl)
+	arg_252_0.grid:attach(arg_252_0)
+	arg_252_0.grid:ExtendItem("shipTpl", arg_252_0.shipTpl)
+	arg_252_0.grid:ExtendItem("subTpl", arg_252_0.subTpl)
+	arg_252_0.grid:ExtendItem("transportTpl", arg_252_0.transportTpl)
+	arg_252_0.grid:ExtendItem("enemyTpl", arg_252_0.enemyTpl)
+	arg_252_0.grid:ExtendItem("championTpl", arg_252_0.championTpl)
+	arg_252_0.grid:ExtendItem("oniTpl", arg_252_0.oniTpl)
+	arg_252_0.grid:ExtendItem("arrowTpl", arg_252_0.arrowTarget)
+	arg_252_0.grid:ExtendItem("destinationMarkTpl", arg_252_0.destinationMarkTpl)
 
-	function arg_249_0.grid.onShipStepChange(arg_250_0)
-		arg_249_0.levelStageView:updateAmbushRate(arg_250_0)
+	function arg_252_0.grid.onShipStepChange(arg_253_0)
+		arg_252_0.levelStageView:updateAmbushRate(arg_253_0)
 	end
 
-	arg_249_0.grid:initAll(arg_249_1)
+	arg_252_0.grid:initAll(arg_252_1)
 end
 
-function var_0_0.destroyGrid(arg_251_0)
-	if arg_251_0.grid then
-		arg_251_0.grid:detach()
+function var_0_0.destroyGrid(arg_254_0)
+	if arg_254_0.grid then
+		arg_254_0.grid:detach()
 
-		arg_251_0.grid = nil
+		arg_254_0.grid = nil
 
-		arg_251_0:disableLevelCamera()
-		setActive(arg_251_0.dragLayer, true)
-		setActive(arg_251_0.uiMain, false)
+		arg_254_0:disableLevelCamera()
+		setActive(arg_254_0.dragLayer, true)
+		setActive(arg_254_0.uiMain, false)
 	end
 end
 
-function var_0_0.doTracking(arg_252_0, arg_252_1)
-	arg_252_0:frozen()
+function var_0_0.doTracking(arg_255_0, arg_255_1)
+	arg_255_0:frozen()
 
-	local function var_252_0()
-		arg_252_0.radar:SetActive(true)
+	local var_255_0 = {}
 
-		local var_253_0 = tf(arg_252_0.radar)
+	if not arg_255_0.radar then
+		table.insert(var_255_0, function(arg_256_0)
+			if arg_255_0.requestDic.RadarEffectUI then
+				arg_255_0._loader:CancelRequest(arg_255_0.requestDic.RadarEffectUI)
 
-		var_253_0:SetParent(arg_252_0.topPanel, false)
-		var_253_0:SetSiblingIndex(1)
-		var_253_0:GetComponent("DftAniEvent"):SetEndEvent(function(arg_254_0)
-			arg_252_0.radar:SetActive(false)
-			arg_252_0:unfrozen()
-			arg_252_1()
+				arg_255_0.requestDic.RadarEffectUI = nil
+			end
+
+			arg_255_0.requestDic.RadarEffectUI = arg_255_0._loader:GetPrefab("ui/RadarEffectUI", "", true, function(arg_257_0)
+				arg_257_0:SetActive(true)
+
+				arg_255_0.radar = arg_257_0
+
+				arg_256_0()
+			end)
+		end)
+	end
+
+	seriesAsync(var_255_0, function()
+		arg_255_0.radar:SetActive(true)
+
+		local var_258_0 = tf(arg_255_0.radar)
+
+		var_258_0:SetParent(arg_255_0.topPanel, false)
+		var_258_0:SetSiblingIndex(1)
+		var_258_0:GetComponent("DftAniEvent"):SetEndEvent(function(arg_259_0)
+			arg_255_0.radar:SetActive(false)
+			arg_255_0:unfrozen()
+			arg_255_1()
 		end)
 		pg.CriMgr.GetInstance():PlaySoundEffect_V3(SFX_UI_WEIGHANCHOR_SEARCH)
-	end
+	end)
+end
 
-	if not arg_252_0.radar then
-		PoolMgr.GetInstance():GetUI("RadarEffectUI", true, function(arg_255_0)
-			arg_255_0:SetActive(true)
+function var_0_0.destroyTracking(arg_260_0)
+	if arg_260_0.requestDic.RadarEffectUI then
+		arg_260_0._loader:CancelRequest(arg_260_0.requestDic.RadarEffectUI)
 
-			arg_252_0.radar = arg_255_0
-
-			var_252_0()
-		end)
-	else
-		var_252_0()
+		arg_260_0.requestDic.RadarEffectUI = nil
 	end
 end
 
-function var_0_0.destroyTracking(arg_256_0)
-	if arg_256_0.radar then
-		PoolMgr.GetInstance():ReturnUI("RadarEffectUI", arg_256_0.radar)
+function var_0_0.doPlayAirStrike(arg_261_0, arg_261_1, arg_261_2, arg_261_3)
+	local var_261_0 = {}
 
-		arg_256_0.radar = nil
-	end
-end
+	if not arg_261_0.airStrike then
+		table.insert(var_261_0, function(arg_262_0)
+			if arg_261_0.requestDic.AirStrike then
+				arg_261_0._loader:CancelRequest(arg_261_0.requestDic.AirStrike)
 
-function var_0_0.doPlayAirStrike(arg_257_0, arg_257_1, arg_257_2, arg_257_3)
-	local function var_257_0()
-		arg_257_0.playing = true
-
-		arg_257_0:frozen()
-		arg_257_0.airStrike:SetActive(true)
-
-		local var_258_0 = tf(arg_257_0.airStrike)
-
-		var_258_0:SetParent(pg.UIMgr.GetInstance().OverlayMain.transform, false)
-		var_258_0:SetAsLastSibling()
-		setActive(var_258_0:Find("words/be_striked"), arg_257_1 == ChapterConst.SubjectChampion)
-		setActive(var_258_0:Find("words/strike_enemy"), arg_257_1 == ChapterConst.SubjectPlayer)
-
-		local function var_258_1()
-			arg_257_0.playing = false
-
-			SetActive(arg_257_0.airStrike, false)
-
-			if arg_257_3 then
-				arg_257_3()
+				arg_261_0.requestDic.AirStrike = nil
 			end
 
-			arg_257_0:unfrozen()
+			arg_261_0.requestDic.AirStrike = arg_261_0._loader:GetPrefab("ui/AirStrike", "", true, function(arg_263_0)
+				arg_263_0:SetActive(true)
+
+				arg_261_0.airStrike = arg_263_0
+
+				arg_262_0()
+			end)
+		end)
+	end
+
+	seriesAsync(var_261_0, function()
+		arg_261_0.playing = true
+
+		arg_261_0:frozen()
+		arg_261_0.airStrike:SetActive(true)
+
+		local var_264_0 = tf(arg_261_0.airStrike)
+
+		var_264_0:SetParent(pg.UIMgr.GetInstance().OverlayMain.transform, false)
+		var_264_0:SetAsLastSibling()
+		setActive(var_264_0:Find("words/be_striked"), arg_261_1 == ChapterConst.SubjectChampion)
+		setActive(var_264_0:Find("words/strike_enemy"), arg_261_1 == ChapterConst.SubjectPlayer)
+
+		local function var_264_1()
+			arg_261_0.playing = false
+
+			SetActive(arg_261_0.airStrike, false)
+
+			if arg_261_3 then
+				arg_261_3()
+			end
+
+			arg_261_0:unfrozen()
 		end
 
-		var_258_0:GetComponent("DftAniEvent"):SetEndEvent(var_258_1)
+		var_264_0:GetComponent("DftAniEvent"):SetEndEvent(var_264_1)
 
-		if arg_257_2 then
-			onButton(arg_257_0, var_258_0, var_258_1, SFX_PANEL)
+		if arg_261_2 then
+			onButton(arg_261_0, var_264_0, var_264_1, SFX_PANEL)
 		else
-			removeOnButton(var_258_0)
+			removeOnButton(var_264_0)
 		end
 
 		pg.CriMgr.GetInstance():PlaySoundEffect_V3(SFX_UI_WARNING)
+	end)
+end
+
+function var_0_0.destroyAirStrike(arg_266_0)
+	if arg_266_0.airStrike then
+		arg_266_0.airStrike:GetComponent("DftAniEvent"):SetEndEvent(nil)
+
+		arg_266_0.airStrike = nil
 	end
 
-	if not arg_257_0.airStrike then
-		PoolMgr.GetInstance():GetUI("AirStrike", true, function(arg_260_0)
-			arg_260_0:SetActive(true)
+	if arg_266_0.requestDic.AirStrike then
+		arg_266_0._loader:CancelRequest(arg_266_0.requestDic.AirStrike)
 
-			arg_257_0.airStrike = arg_260_0
-
-			var_257_0()
-		end)
-	else
-		var_257_0()
+		arg_266_0.requestDic.AirStrike = nil
 	end
 end
 
-function var_0_0.destroyAirStrike(arg_261_0)
-	if arg_261_0.airStrike then
-		arg_261_0.airStrike:GetComponent("DftAniEvent"):SetEndEvent(nil)
-		PoolMgr.GetInstance():ReturnUI("AirStrike", arg_261_0.airStrike)
+function var_0_0.doPlayAnim(arg_267_0, arg_267_1, arg_267_2, arg_267_3)
+	arg_267_0.uiAnims = arg_267_0.uiAnims or {}
 
-		arg_261_0.airStrike = nil
-	end
-end
+	local var_267_0 = arg_267_0.uiAnims[arg_267_1]
+	local var_267_1 = {}
 
-function var_0_0.doPlayAnim(arg_262_0, arg_262_1, arg_262_2, arg_262_3)
-	arg_262_0.uiAnims = arg_262_0.uiAnims or {}
+	if not var_267_0 then
+		table.insert(var_267_1, function(arg_268_0)
+			if arg_267_0.requestDic["anims_" .. arg_267_1] then
+				arg_267_0._loader:CancelRequest(arg_267_0.requestDic["anims_" .. arg_267_1])
 
-	local var_262_0 = arg_262_0.uiAnims[arg_262_1]
-
-	local function var_262_1()
-		arg_262_0.playing = true
-
-		arg_262_0:frozen()
-		var_262_0:SetActive(true)
-
-		local var_263_0 = tf(var_262_0)
-
-		pg.UIMgr.GetInstance():OverlayPanel(var_263_0)
-
-		if arg_262_3 then
-			arg_262_3(var_262_0)
-		end
-
-		var_263_0:GetComponent("DftAniEvent"):SetEndEvent(function(arg_264_0)
-			arg_262_0.playing = false
-
-			pg.UIMgr.GetInstance():UnOverlayPanel(var_263_0, arg_262_0._tf)
-
-			if arg_262_2 then
-				arg_262_2(var_262_0)
+				arg_267_0.requestDic["anims_" .. arg_267_1] = nil
 			end
 
-			arg_262_0:unfrozen()
+			arg_267_0.requestDic["anims_" .. arg_267_1] = arg_267_0._loader:GetPrefab("ui/" .. arg_267_1, "", true, function(arg_269_0)
+				arg_269_0:SetActive(true)
+
+				arg_267_0.uiAnims[arg_267_1] = arg_269_0
+				var_267_0 = arg_267_0.uiAnims[arg_267_1]
+
+				arg_268_0()
+			end)
 		end)
-		pg.CriMgr.GetInstance():PlaySoundEffect_V3(SFX_UI_WARNING)
 	end
 
-	if not var_262_0 then
-		PoolMgr.GetInstance():GetUI(arg_262_1, true, function(arg_265_0)
-			arg_265_0:SetActive(true)
-
-			arg_262_0.uiAnims[arg_262_1] = arg_265_0
-			var_262_0 = arg_262_0.uiAnims[arg_262_1]
-
-			var_262_1()
-		end)
-	else
-		var_262_1()
-	end
-end
-
-function var_0_0.destroyUIAnims(arg_266_0)
-	if arg_266_0.uiAnims then
-		for iter_266_0, iter_266_1 in pairs(arg_266_0.uiAnims) do
-			pg.UIMgr.GetInstance():UnOverlayPanel(tf(iter_266_1), arg_266_0._tf)
-			iter_266_1:GetComponent("DftAniEvent"):SetEndEvent(nil)
-			PoolMgr.GetInstance():ReturnUI(iter_266_0, iter_266_1)
-		end
-
-		arg_266_0.uiAnims = nil
-	end
-end
-
-function var_0_0.doPlayTorpedo(arg_267_0, arg_267_1)
-	local function var_267_0()
+	seriesAsync(var_267_1, function()
 		arg_267_0.playing = true
 
 		arg_267_0:frozen()
-		arg_267_0.torpetoAni:SetActive(true)
+		var_267_0:SetActive(true)
 
-		local var_268_0 = tf(arg_267_0.torpetoAni)
+		local var_270_0 = tf(var_267_0)
 
-		var_268_0:SetParent(arg_267_0.topPanel, false)
-		var_268_0:SetAsLastSibling()
-		var_268_0:GetComponent("DftAniEvent"):SetEndEvent(function(arg_269_0)
+		pg.UIMgr.GetInstance():OverlayPanel(var_270_0)
+
+		if arg_267_3 then
+			arg_267_3(var_267_0)
+		end
+
+		var_270_0:GetComponent("DftAniEvent"):SetEndEvent(function(arg_271_0)
 			arg_267_0.playing = false
 
-			SetActive(arg_267_0.torpetoAni, false)
+			pg.UIMgr.GetInstance():UnOverlayPanel(var_270_0, arg_267_0._tf)
 
-			if arg_267_1 then
-				arg_267_1()
+			if arg_267_2 then
+				arg_267_2(var_267_0)
 			end
 
 			arg_267_0:unfrozen()
 		end)
 		pg.CriMgr.GetInstance():PlaySoundEffect_V3(SFX_UI_WARNING)
+	end)
+end
+
+function var_0_0.destroyUIAnims(arg_272_0)
+	if arg_272_0.uiAnims then
+		for iter_272_0, iter_272_1 in pairs(arg_272_0.uiAnims) do
+			pg.UIMgr.GetInstance():UnOverlayPanel(tf(iter_272_1), arg_272_0._tf)
+			iter_272_1:GetComponent("DftAniEvent"):SetEndEvent(nil)
+		end
+
+		arg_272_0.uiAnims = nil
 	end
+end
 
-	if not arg_267_0.torpetoAni then
-		PoolMgr.GetInstance():GetUI("Torpeto", true, function(arg_270_0)
-			arg_270_0:SetActive(true)
+function var_0_0.doPlayTorpedo(arg_273_0, arg_273_1)
+	local var_273_0 = {}
 
-			arg_267_0.torpetoAni = arg_270_0
+	if not arg_273_0.torpetoAni then
+		table.insert(var_273_0, function(arg_274_0)
+			if arg_273_0.requestDic.Torpeto then
+				arg_273_0._loader:CancelRequest(arg_273_0.requestDic.Torpeto)
 
-			var_267_0()
+				arg_273_0.requestDic.Torpeto = nil
+			end
+
+			arg_273_0.requestDic.Torpeto = arg_273_0._loader:GetPrefab("ui/" .. Torpeto, "", true, function(arg_275_0)
+				arg_275_0:SetActive(true)
+
+				arg_273_0.torpetoAni = arg_275_0
+
+				arg_274_0()
+			end)
 		end)
-	else
-		var_267_0()
+	end
+
+	seriesAsync(var_273_0, function()
+		arg_273_0.playing = true
+
+		arg_273_0:frozen()
+		arg_273_0.torpetoAni:SetActive(true)
+
+		local var_276_0 = tf(arg_273_0.torpetoAni)
+
+		var_276_0:SetParent(arg_273_0.topPanel, false)
+		var_276_0:SetAsLastSibling()
+		var_276_0:GetComponent("DftAniEvent"):SetEndEvent(function(arg_277_0)
+			arg_273_0.playing = false
+
+			SetActive(arg_273_0.torpetoAni, false)
+
+			if arg_273_1 then
+				arg_273_1()
+			end
+
+			arg_273_0:unfrozen()
+		end)
+		pg.CriMgr.GetInstance():PlaySoundEffect_V3(SFX_UI_WARNING)
+	end)
+end
+
+function var_0_0.destroyTorpedo(arg_278_0)
+	if arg_278_0.torpetoAni then
+		arg_278_0.torpetoAni:GetComponent("DftAniEvent"):SetEndEvent(nil)
+
+		arg_278_0.torpetoAni = nil
+	end
+
+	if arg_278_0.requestDic.Torpeto then
+		arg_278_0._loader:CancelRequest(arg_278_0.requestDic.Torpeto)
+
+		arg_278_0.requestDic.Torpeto = nil
 	end
 end
 
-function var_0_0.destroyTorpedo(arg_271_0)
-	if arg_271_0.torpetoAni then
-		arg_271_0.torpetoAni:GetComponent("DftAniEvent"):SetEndEvent(nil)
-		PoolMgr.GetInstance():ReturnUI("Torpeto", arg_271_0.torpetoAni)
+function var_0_0.doPlayStrikeAnim(arg_279_0, arg_279_1, arg_279_2, arg_279_3)
+	arg_279_0.strikeAnims = arg_279_0.strikeAnims or {}
 
-		arg_271_0.torpetoAni = nil
-	end
-end
+	local var_279_0
+	local var_279_1
+	local var_279_2
 
-function var_0_0.doPlayStrikeAnim(arg_272_0, arg_272_1, arg_272_2, arg_272_3)
-	arg_272_0.strikeAnims = arg_272_0.strikeAnims or {}
+	local function var_279_3()
+		if coroutine.status(var_279_2) == "suspended" then
+			local var_280_0, var_280_1 = coroutine.resume(var_279_2)
 
-	local var_272_0
-	local var_272_1
-	local var_272_2
-
-	local function var_272_3()
-		if coroutine.status(var_272_2) == "suspended" then
-			local var_273_0, var_273_1 = coroutine.resume(var_272_2)
-
-			assert(var_273_0, debug.traceback(var_272_2, var_273_1))
+			assert(var_280_0, debug.traceback(var_279_2, var_280_1))
 		end
 	end
 
-	var_272_2 = coroutine.create(function()
-		arg_272_0.playing = true
+	var_279_2 = coroutine.create(function()
+		arg_279_0.playing = true
 
-		arg_272_0:frozen()
+		arg_279_0:frozen()
 
-		local var_274_0 = arg_272_0.strikeAnims[arg_272_2]
+		local var_281_0 = arg_279_0.strikeAnims[arg_279_2]
 
-		setActive(var_274_0, true)
+		setActive(var_281_0, true)
 
-		local var_274_1 = tf(var_274_0)
-		local var_274_2 = findTF(var_274_1, "torpedo")
-		local var_274_3 = findTF(var_274_1, "mask/painting")
-		local var_274_4 = findTF(var_274_1, "ship")
+		local var_281_1 = tf(var_281_0)
+		local var_281_2 = findTF(var_281_1, "torpedo")
+		local var_281_3 = findTF(var_281_1, "mask/painting")
+		local var_281_4 = findTF(var_281_1, "ship")
 
-		setParent(var_272_0, var_274_3:Find("fitter"), false)
-		var_272_1:SetParent(var_274_4)
-		setActive(var_274_4, false)
-		setActive(var_274_2, false)
-		var_274_1:SetParent(pg.UIMgr.GetInstance().OverlayMain.transform, false)
-		var_274_1:SetAsLastSibling()
+		setParent(var_279_0, var_281_3:Find("fitter"), false)
+		var_279_1:SetParent(var_281_4)
+		setActive(var_281_4, false)
+		setActive(var_281_2, false)
+		var_281_1:SetParent(pg.UIMgr.GetInstance().OverlayMain.transform, false)
+		var_281_1:SetAsLastSibling()
 
-		local var_274_5 = var_274_1:GetComponent("DftAniEvent")
-		local var_274_6 = var_272_1:GetSkeletonGraphic()
+		local var_281_5 = var_281_1:GetComponent("DftAniEvent")
+		local var_281_6 = var_279_1:GetSkeletonGraphic()
 
-		var_274_5:SetStartEvent(function(arg_275_0)
-			var_272_1:SetAction("attack", 0)
+		var_281_5:SetStartEvent(function(arg_282_0)
+			var_279_1:SetAction("attack", 0)
 
-			var_274_6.freeze = true
+			var_281_6.freeze = true
 		end)
-		var_274_5:SetTriggerEvent(function(arg_276_0)
-			var_274_6.freeze = false
+		var_281_5:SetTriggerEvent(function(arg_283_0)
+			var_281_6.freeze = false
 
-			var_272_1:SetActionCallBack(function(arg_277_0)
-				if arg_277_0 == "action" then
+			var_279_1:SetActionCallBack(function(arg_284_0)
+				if arg_284_0 == "action" then
 					-- block empty
-				elseif arg_277_0 == "finish" then
-					var_274_6.freeze = true
+				elseif arg_284_0 == "finish" then
+					var_281_6.freeze = true
 				end
 			end)
 		end)
-		var_274_5:SetEndEvent(function(arg_278_0)
-			var_274_6.freeze = false
+		var_281_5:SetEndEvent(function(arg_285_0)
+			var_281_6.freeze = false
 
-			var_272_3()
+			var_279_3()
 		end)
-		onButton(arg_272_0, var_274_1, var_272_3, SFX_CANCEL)
+		onButton(arg_279_0, var_281_1, var_279_3, SFX_CANCEL)
 		coroutine.yield()
-		retPaintingPrefab(var_274_3, arg_272_1:getPainting())
-		var_272_1:SetActionCallBack(nil)
+		arg_279_0._loader:RemoveInst(var_281_3)
+		var_279_1:SetActionCallBack(nil)
 
-		var_274_6.freeze = false
+		var_281_6.freeze = false
 
-		var_272_1:Dispose()
-		setActive(var_274_0, false)
+		var_279_1:Dispose()
+		setActive(var_281_0, false)
 
-		arg_272_0.playing = false
+		arg_279_0.playing = false
 
-		arg_272_0:unfrozen()
+		arg_279_0:unfrozen()
 
-		if arg_272_3 then
-			arg_272_3()
+		if arg_279_3 then
+			arg_279_3()
 		end
 	end)
 
-	local function var_272_4()
-		if arg_272_0.strikeAnims[arg_272_2] and var_272_0 and var_272_1 then
-			var_272_3()
+	local function var_279_4()
+		if arg_279_0.strikeAnims[arg_279_2] and var_279_0 and var_279_1 then
+			var_279_3()
 		end
 	end
 
-	PoolMgr.GetInstance():GetPainting(arg_272_1:getPainting(), true, function(arg_280_0)
-		var_272_0 = arg_280_0
+	arg_279_0._loader:GetPainting(arg_279_1:getPainting(), true, function(arg_287_0)
+		var_279_0 = arg_287_0
 
-		ShipExpressionHelper.SetExpression(var_272_0, arg_272_1:getPainting())
-		var_272_4()
+		ShipExpressionHelper.SetExpression(var_279_0, arg_279_1:getPainting())
+		var_279_4()
 	end)
 
-	var_272_1 = SpineAnimChar.New()
+	var_279_1 = SpineAnimChar.New()
 
-	var_272_1:SetPaint(arg_272_1:getPrefab())
-	var_272_1:Load(true, function(arg_281_0)
-		var_272_1:SetLocalScale(Vector3.one)
-		var_272_4()
+	var_279_1:SetPaint(arg_279_1:getPrefab())
+	var_279_1:Load(true, function(arg_288_0)
+		var_279_1:SetLocalScale(Vector3.one)
+		var_279_4()
 	end)
 
-	if not arg_272_0.strikeAnims[arg_272_2] then
-		PoolMgr.GetInstance():GetUI(arg_272_2, true, function(arg_282_0)
-			arg_272_0.strikeAnims[arg_272_2] = arg_282_0
+	if not arg_279_0.strikeAnims[arg_279_2] then
+		if arg_279_0.requestDic["strike_" .. arg_279_2] then
+			arg_279_0._loader:CancelRequest(arg_279_0.requestDic["strike_" .. arg_279_2])
 
-			var_272_4()
+			arg_279_0.requestDic["strike_" .. arg_279_2] = nil
+		end
+
+		arg_279_0.requestDic["strike_" .. arg_279_2] = arg_279_0._loader:GetPrefab("ui/" .. arg_279_2, "", true, function(arg_289_0)
+			arg_279_0.strikeAnims[arg_279_2] = arg_289_0
+
+			var_279_4()
 		end)
 	end
 end
 
-function var_0_0.destroyStrikeAnim(arg_283_0)
-	if arg_283_0.strikeAnims then
-		for iter_283_0, iter_283_1 in pairs(arg_283_0.strikeAnims) do
-			iter_283_1:GetComponent("DftAniEvent"):SetEndEvent(nil)
-			PoolMgr.GetInstance():ReturnUI(iter_283_0, iter_283_1)
+function var_0_0.destroyStrikeAnim(arg_290_0)
+	if arg_290_0.strikeAnims then
+		for iter_290_0, iter_290_1 in pairs(arg_290_0.strikeAnims) do
+			iter_290_1:GetComponent("DftAniEvent"):SetEndEvent(nil)
 		end
 
-		arg_283_0.strikeAnims = nil
+		arg_290_0.strikeAnims = nil
 	end
 end
 
-function var_0_0.doPlayEnemyAnim(arg_284_0, arg_284_1, arg_284_2, arg_284_3)
-	arg_284_0.strikeAnims = arg_284_0.strikeAnims or {}
+function var_0_0.doPlayEnemyAnim(arg_291_0, arg_291_1, arg_291_2, arg_291_3)
+	arg_291_0.strikeAnims = arg_291_0.strikeAnims or {}
 
-	local var_284_0
-	local var_284_1
+	local var_291_0
+	local var_291_1
 
-	local function var_284_2()
-		if coroutine.status(var_284_1) == "suspended" then
-			local var_285_0, var_285_1 = coroutine.resume(var_284_1)
+	local function var_291_2()
+		if coroutine.status(var_291_1) == "suspended" then
+			local var_292_0, var_292_1 = coroutine.resume(var_291_1)
 
-			assert(var_285_0, debug.traceback(var_284_1, var_285_1))
+			assert(var_292_0, debug.traceback(var_291_1, var_292_1))
 		end
 	end
 
-	var_284_1 = coroutine.create(function()
-		arg_284_0.playing = true
+	var_291_1 = coroutine.create(function()
+		arg_291_0.playing = true
 
-		arg_284_0:frozen()
+		arg_291_0:frozen()
 
-		local var_286_0 = arg_284_0.strikeAnims[arg_284_2]
+		local var_293_0 = arg_291_0.strikeAnims[arg_291_2]
 
-		setActive(var_286_0, true)
+		setActive(var_293_0, true)
 
-		local var_286_1 = tf(var_286_0)
-		local var_286_2 = findTF(var_286_1, "torpedo")
-		local var_286_3 = findTF(var_286_1, "ship")
+		local var_293_1 = tf(var_293_0)
+		local var_293_2 = findTF(var_293_1, "torpedo")
+		local var_293_3 = findTF(var_293_1, "ship")
 
-		var_284_0:SetParent(var_286_3)
-		setActive(var_286_3, false)
-		setActive(var_286_2, false)
-		var_286_1:SetParent(pg.UIMgr.GetInstance().OverlayMain.transform, false)
-		var_286_1:SetAsLastSibling()
+		var_291_0:SetParent(var_293_3)
+		setActive(var_293_3, false)
+		setActive(var_293_2, false)
+		var_293_1:SetParent(pg.UIMgr.GetInstance().OverlayMain.transform, false)
+		var_293_1:SetAsLastSibling()
 
-		local var_286_4 = var_286_1:GetComponent("DftAniEvent")
-		local var_286_5 = var_284_0:GetSkeletonGraphic()
+		local var_293_4 = var_293_1:GetComponent("DftAniEvent")
+		local var_293_5 = var_291_0:GetSkeletonGraphic()
 
-		var_286_4:SetStartEvent(function(arg_287_0)
-			var_284_0:SetAction("attack", 0)
+		var_293_4:SetStartEvent(function(arg_294_0)
+			var_291_0:SetAction("attack", 0)
 
-			var_286_5.freeze = true
+			var_293_5.freeze = true
 		end)
-		var_286_4:SetTriggerEvent(function(arg_288_0)
-			var_286_5.freeze = false
+		var_293_4:SetTriggerEvent(function(arg_295_0)
+			var_293_5.freeze = false
 
-			var_284_0:SetActionCallBack(function(arg_289_0)
-				if arg_289_0 == "action" then
+			var_291_0:SetActionCallBack(function(arg_296_0)
+				if arg_296_0 == "action" then
 					-- block empty
-				elseif arg_289_0 == "finish" then
-					var_286_5.freeze = true
+				elseif arg_296_0 == "finish" then
+					var_293_5.freeze = true
 				end
 			end)
 		end)
-		var_286_4:SetEndEvent(function(arg_290_0)
-			var_286_5.freeze = false
+		var_293_4:SetEndEvent(function(arg_297_0)
+			var_293_5.freeze = false
 
-			var_284_2()
+			var_291_2()
 		end)
-		onButton(arg_284_0, var_286_1, var_284_2, SFX_CANCEL)
+		onButton(arg_291_0, var_293_1, var_291_2, SFX_CANCEL)
 		coroutine.yield()
-		var_284_0:SetActionCallBack(nil)
+		var_291_0:SetActionCallBack(nil)
 
-		var_286_5.freeze = false
+		var_293_5.freeze = false
 
-		var_284_0:Dispose()
-		setActive(var_286_0, false)
+		var_291_0:Dispose()
+		setActive(var_293_0, false)
 
-		arg_284_0.playing = false
+		arg_291_0.playing = false
 
-		arg_284_0:unfrozen()
+		arg_291_0:unfrozen()
 
-		if arg_284_3 then
-			arg_284_3()
+		if arg_291_3 then
+			arg_291_3()
 		end
 	end)
 
-	local function var_284_3()
-		if arg_284_0.strikeAnims[arg_284_2] and var_284_0 then
-			var_284_2()
+	local function var_291_3()
+		if arg_291_0.strikeAnims[arg_291_2] and var_291_0 then
+			var_291_2()
 		end
 	end
 
-	var_284_0 = SpineAnimChar.New()
+	var_291_0 = SpineAnimChar.New()
 
-	var_284_0:SetPaint(arg_284_1:getPrefab())
-	var_284_0:Load(true, function(arg_292_0)
-		arg_292_0:SetLocalScale(Vector3.one)
-		var_284_3()
+	var_291_0:SetPaint(arg_291_1:getPrefab())
+	var_291_0:Load(true, function(arg_299_0)
+		arg_299_0:SetLocalScale(Vector3.one)
+		var_291_3()
 	end)
 
-	if not arg_284_0.strikeAnims[arg_284_2] then
-		PoolMgr.GetInstance():GetUI(arg_284_2, true, function(arg_293_0)
-			arg_284_0.strikeAnims[arg_284_2] = arg_293_0
+	if not arg_291_0.strikeAnims[arg_291_2] then
+		if arg_291_0.requestDic["strike_" .. arg_291_2] then
+			arg_291_0._loader:CancelRequest(arg_291_0.requestDic["strike_" .. arg_291_2])
 
-			var_284_3()
+			arg_291_0.requestDic["strike_" .. arg_291_2] = nil
+		end
+
+		arg_291_0.requestDic["strike_" .. arg_291_2] = arg_291_0._loader:GetPrefab("ui/" .. arg_291_2, "", true, function(arg_300_0)
+			arg_291_0.strikeAnims[arg_291_2] = arg_300_0
+
+			var_291_3()
 		end)
 	end
 end
 
-function var_0_0.doPlayCommander(arg_294_0, arg_294_1, arg_294_2)
-	arg_294_0:frozen()
-	setActive(arg_294_0.commanderTinkle, true)
+function var_0_0.doPlayCommander(arg_301_0, arg_301_1, arg_301_2)
+	arg_301_0:frozen()
+	setActive(arg_301_0.commanderTinkle, true)
 
-	local var_294_0 = arg_294_1:getSkills()
+	local var_301_0 = arg_301_1:getSkills()
 
-	setText(arg_294_0.commanderTinkle:Find("name"), #var_294_0 > 0 and var_294_0[1]:getConfig("name") or "")
-	setImageSprite(arg_294_0.commanderTinkle:Find("icon"), GetSpriteFromAtlas("commanderhrz/" .. arg_294_1:getConfig("painting"), ""))
+	setText(arg_301_0.commanderTinkle:Find("name"), #var_301_0 > 0 and var_301_0[1]:getConfig("name") or "")
+	setImageSprite(arg_301_0.commanderTinkle:Find("icon"), LoadSprite("commanderhrz/" .. arg_301_1:getConfig("painting"), ""))
 
-	local var_294_1 = arg_294_0.commanderTinkle:GetComponent(typeof(CanvasGroup))
+	local var_301_1 = arg_301_0.commanderTinkle:GetComponent(typeof(CanvasGroup))
 
-	var_294_1.alpha = 0
+	var_301_1.alpha = 0
 
-	local var_294_2 = Vector2(248, 237)
+	local var_301_2 = Vector2(248, 237)
 
-	LeanTween.value(go(arg_294_0.commanderTinkle), 0, 1, 0.5):setOnUpdate(System.Action_float(function(arg_295_0)
-		local var_295_0 = arg_294_0.commanderTinkle.localPosition
+	LeanTween.value(go(arg_301_0.commanderTinkle), 0, 1, 0.5):setOnUpdate(System.Action_float(function(arg_302_0)
+		local var_302_0 = arg_301_0.commanderTinkle.localPosition
 
-		var_295_0.x = var_294_2.x + -100 * (1 - arg_295_0)
-		arg_294_0.commanderTinkle.localPosition = var_295_0
-		var_294_1.alpha = arg_295_0
+		var_302_0.x = var_301_2.x + -100 * (1 - arg_302_0)
+		arg_301_0.commanderTinkle.localPosition = var_302_0
+		var_301_1.alpha = arg_302_0
 	end)):setEase(LeanTweenType.easeOutSine)
-	LeanTween.value(go(arg_294_0.commanderTinkle), 0, 1, 0.3):setDelay(0.7):setOnUpdate(System.Action_float(function(arg_296_0)
-		local var_296_0 = arg_294_0.commanderTinkle.localPosition
+	LeanTween.value(go(arg_301_0.commanderTinkle), 0, 1, 0.3):setDelay(0.7):setOnUpdate(System.Action_float(function(arg_303_0)
+		local var_303_0 = arg_301_0.commanderTinkle.localPosition
 
-		var_296_0.x = var_294_2.x + 100 * arg_296_0
-		arg_294_0.commanderTinkle.localPosition = var_296_0
-		var_294_1.alpha = 1 - arg_296_0
+		var_303_0.x = var_301_2.x + 100 * arg_303_0
+		arg_301_0.commanderTinkle.localPosition = var_303_0
+		var_301_1.alpha = 1 - arg_303_0
 	end)):setOnComplete(System.Action(function()
-		if arg_294_2 then
-			arg_294_2()
+		if arg_301_2 then
+			arg_301_2()
 		end
 
-		arg_294_0:unfrozen()
+		arg_301_0:unfrozen()
 	end))
 end
 
-function var_0_0.strikeEnemy(arg_298_0, arg_298_1, arg_298_2, arg_298_3)
-	local var_298_0 = arg_298_0.grid:shakeCell(arg_298_1)
+function var_0_0.strikeEnemy(arg_305_0, arg_305_1, arg_305_2, arg_305_3)
+	local var_305_0 = arg_305_0.grid:shakeCell(arg_305_1)
 
-	if not var_298_0 then
-		arg_298_3()
+	if not var_305_0 then
+		arg_305_3()
 
 		return
 	end
 
-	arg_298_0:easeDamage(var_298_0, arg_298_2, function()
-		arg_298_3()
+	arg_305_0:easeDamage(var_305_0, arg_305_2, function()
+		arg_305_3()
 	end)
 end
 
-function var_0_0.easeDamage(arg_300_0, arg_300_1, arg_300_2, arg_300_3)
-	arg_300_0:frozen()
+function var_0_0.easeDamage(arg_307_0, arg_307_1, arg_307_2, arg_307_3)
+	arg_307_0:frozen()
 
-	local var_300_0 = arg_300_0.levelCam:WorldToScreenPoint(arg_300_1.position)
-	local var_300_1 = tf(arg_300_0:GetDamageText())
+	local var_307_0 = arg_307_0.levelCam:WorldToScreenPoint(arg_307_1.position)
+	local var_307_1 = tf(arg_307_0:GetDamageText())
 
-	var_300_1.position = arg_300_0.uiCam:ScreenToWorldPoint(var_300_0)
+	var_307_1.position = arg_307_0.uiCam:ScreenToWorldPoint(var_307_0)
 
-	local var_300_2 = var_300_1.localPosition
+	local var_307_2 = var_307_1.localPosition
 
-	var_300_2.y = var_300_2.y + 40
-	var_300_2.z = 0
+	var_307_2.y = var_307_2.y + 40
+	var_307_2.z = 0
 
-	setText(var_300_1, arg_300_2)
+	setText(var_307_1, arg_307_2)
 
-	var_300_1.localPosition = var_300_2
+	var_307_1.localPosition = var_307_2
 
-	LeanTween.value(go(var_300_1), 0, 1, 1):setOnUpdate(System.Action_float(function(arg_301_0)
-		local var_301_0 = var_300_1.localPosition
+	LeanTween.value(go(var_307_1), 0, 1, 1):setOnUpdate(System.Action_float(function(arg_308_0)
+		local var_308_0 = var_307_1.localPosition
 
-		var_301_0.y = var_300_2.y + 60 * arg_301_0
-		var_300_1.localPosition = var_301_0
+		var_308_0.y = var_307_2.y + 60 * arg_308_0
+		var_307_1.localPosition = var_308_0
 
-		setTextAlpha(var_300_1, 1 - arg_301_0)
+		setTextAlpha(var_307_1, 1 - arg_308_0)
 	end)):setOnComplete(System.Action(function()
-		arg_300_0:ReturnDamageText(var_300_1)
-		arg_300_0:unfrozen()
+		arg_307_0:ReturnDamageText(var_307_1)
+		arg_307_0:unfrozen()
 
-		if arg_300_3 then
-			arg_300_3()
+		if arg_307_3 then
+			arg_307_3()
 		end
 	end))
 end
 
-function var_0_0.easeAvoid(arg_303_0, arg_303_1, arg_303_2)
-	arg_303_0:frozen()
+function var_0_0.easeAvoid(arg_310_0, arg_310_1, arg_310_2)
+	arg_310_0:frozen()
 
-	local var_303_0 = arg_303_0.levelCam:WorldToScreenPoint(arg_303_1)
+	local var_310_0 = arg_310_0.levelCam:WorldToScreenPoint(arg_310_1)
 
-	arg_303_0.avoidText.position = arg_303_0.uiCam:ScreenToWorldPoint(var_303_0)
+	arg_310_0.avoidText.position = arg_310_0.uiCam:ScreenToWorldPoint(var_310_0)
 
-	local var_303_1 = arg_303_0.avoidText.localPosition
+	local var_310_1 = arg_310_0.avoidText.localPosition
 
-	var_303_1.z = 0
-	arg_303_0.avoidText.localPosition = var_303_1
+	var_310_1.z = 0
+	arg_310_0.avoidText.localPosition = var_310_1
 
-	setActive(arg_303_0.avoidText, true)
+	setActive(arg_310_0.avoidText, true)
 
-	local var_303_2 = arg_303_0.avoidText:Find("avoid")
+	local var_310_2 = arg_310_0.avoidText:Find("avoid")
 
-	LeanTween.value(go(arg_303_0.avoidText), 0, 1, 1):setOnUpdate(System.Action_float(function(arg_304_0)
-		local var_304_0 = arg_303_0.avoidText.localPosition
+	LeanTween.value(go(arg_310_0.avoidText), 0, 1, 1):setOnUpdate(System.Action_float(function(arg_311_0)
+		local var_311_0 = arg_310_0.avoidText.localPosition
 
-		var_304_0.y = var_303_1.y + 100 * arg_304_0
-		arg_303_0.avoidText.localPosition = var_304_0
+		var_311_0.y = var_310_1.y + 100 * arg_311_0
+		arg_310_0.avoidText.localPosition = var_311_0
 
-		setImageAlpha(arg_303_0.avoidText, 1 - arg_304_0)
-		setImageAlpha(var_303_2, 1 - arg_304_0)
+		setImageAlpha(arg_310_0.avoidText, 1 - arg_311_0)
+		setImageAlpha(var_310_2, 1 - arg_311_0)
 	end)):setOnComplete(System.Action(function()
-		setActive(arg_303_0.avoidText, false)
-		arg_303_0:unfrozen()
+		setActive(arg_310_0.avoidText, false)
+		arg_310_0:unfrozen()
 
-		if arg_303_2 then
-			arg_303_2()
+		if arg_310_2 then
+			arg_310_2()
 		end
 	end))
 end
 
-function var_0_0.GetDamageText(arg_306_0)
-	local var_306_0 = table.remove(arg_306_0.damageTextPool)
+function var_0_0.GetDamageText(arg_313_0)
+	local var_313_0 = table.remove(arg_313_0.damageTextPool)
 
-	if not var_306_0 then
-		var_306_0 = Instantiate(arg_306_0.damageTextTemplate)
+	if not var_313_0 then
+		var_313_0 = Instantiate(arg_313_0.damageTextTemplate)
 
-		local var_306_1 = tf(arg_306_0.damageTextTemplate):GetSiblingIndex()
+		local var_313_1 = tf(arg_313_0.damageTextTemplate):GetSiblingIndex()
 
-		setParent(var_306_0, tf(arg_306_0.damageTextTemplate).parent)
-		tf(var_306_0):SetSiblingIndex(var_306_1 + 1)
+		setParent(var_313_0, tf(arg_313_0.damageTextTemplate).parent)
+		tf(var_313_0):SetSiblingIndex(var_313_1 + 1)
 	end
 
-	table.insert(arg_306_0.damageTextActive, var_306_0)
-	setActive(var_306_0, true)
+	table.insert(arg_313_0.damageTextActive, var_313_0)
+	setActive(var_313_0, true)
 
-	return var_306_0
+	return var_313_0
 end
 
-function var_0_0.ReturnDamageText(arg_307_0, arg_307_1)
-	assert(arg_307_1)
+function var_0_0.ReturnDamageText(arg_314_0, arg_314_1)
+	assert(arg_314_1)
 
-	if not arg_307_1 then
+	if not arg_314_1 then
 		return
 	end
 
-	arg_307_1 = go(arg_307_1)
+	arg_314_1 = go(arg_314_1)
 
-	table.removebyvalue(arg_307_0.damageTextActive, arg_307_1)
-	table.insert(arg_307_0.damageTextPool, arg_307_1)
-	setActive(arg_307_1, false)
+	table.removebyvalue(arg_314_0.damageTextActive, arg_314_1)
+	table.insert(arg_314_0.damageTextPool, arg_314_1)
+	setActive(arg_314_1, false)
 end
 
-function var_0_0.resetLevelGrid(arg_308_0)
-	arg_308_0.dragLayer.localPosition = Vector3.zero
+function var_0_0.resetLevelGrid(arg_315_0)
+	arg_315_0.dragLayer.localPosition = Vector3.zero
 end
 
-function var_0_0.ShowCurtains(arg_309_0, arg_309_1)
-	setActive(arg_309_0.curtain, arg_309_1)
+function var_0_0.ShowCurtains(arg_316_0, arg_316_1)
+	setActive(arg_316_0.curtain, arg_316_1)
 end
 
-function var_0_0.frozen(arg_310_0)
-	local var_310_0 = arg_310_0.frozenCount
+function var_0_0.frozen(arg_317_0)
+	local var_317_0 = arg_317_0.frozenCount
 
-	arg_310_0.frozenCount = arg_310_0.frozenCount + 1
-	arg_310_0.canvasGroup.blocksRaycasts = arg_310_0.frozenCount == 0
+	arg_317_0.frozenCount = arg_317_0.frozenCount + 1
+	arg_317_0.canvasGroup.blocksRaycasts = arg_317_0.frozenCount == 0
 
-	if var_310_0 == 0 and arg_310_0.frozenCount ~= 0 then
-		arg_310_0:emit(LevelUIConst.ON_FROZEN)
+	if var_317_0 == 0 and arg_317_0.frozenCount ~= 0 then
+		arg_317_0:emit(LevelUIConst.ON_FROZEN)
 	end
 end
 
-function var_0_0.unfrozen(arg_311_0, arg_311_1)
-	if arg_311_0.exited then
+function var_0_0.unfrozen(arg_318_0, arg_318_1)
+	if arg_318_0.exited then
 		return
 	end
 
-	local var_311_0 = arg_311_0.frozenCount
-	local var_311_1 = arg_311_1 == -1 and arg_311_0.frozenCount or arg_311_1 or 1
+	local var_318_0 = arg_318_0.frozenCount
+	local var_318_1 = arg_318_1 == -1 and arg_318_0.frozenCount or arg_318_1 or 1
 
-	arg_311_0.frozenCount = arg_311_0.frozenCount - var_311_1
-	arg_311_0.canvasGroup.blocksRaycasts = arg_311_0.frozenCount == 0
+	arg_318_0.frozenCount = arg_318_0.frozenCount - var_318_1
+	arg_318_0.canvasGroup.blocksRaycasts = arg_318_0.frozenCount == 0
 
-	if var_311_0 ~= 0 and arg_311_0.frozenCount == 0 then
-		arg_311_0:emit(LevelUIConst.ON_UNFROZEN)
+	if var_318_0 ~= 0 and arg_318_0.frozenCount == 0 then
+		arg_318_0:emit(LevelUIConst.ON_UNFROZEN)
 	end
 end
 
-function var_0_0.isfrozen(arg_312_0)
-	return arg_312_0.frozenCount > 0
+function var_0_0.isfrozen(arg_319_0)
+	return arg_319_0.frozenCount > 0
 end
 
-function var_0_0.enableLevelCamera(arg_313_0)
-	arg_313_0.levelCamIndices = math.max(arg_313_0.levelCamIndices - 1, 0)
+function var_0_0.enableLevelCamera(arg_320_0)
+	arg_320_0.levelCamIndices = math.max(arg_320_0.levelCamIndices - 1, 0)
 
-	if arg_313_0.levelCamIndices == 0 then
-		arg_313_0.levelCam.enabled = true
+	if arg_320_0.levelCamIndices == 0 then
+		arg_320_0.levelCam.enabled = true
 
 		pg.LayerWeightMgr.GetInstance():CreateRefreshHandler()
 	end
 end
 
-function var_0_0.disableLevelCamera(arg_314_0)
-	arg_314_0.levelCamIndices = arg_314_0.levelCamIndices + 1
+function var_0_0.disableLevelCamera(arg_321_0)
+	arg_321_0.levelCamIndices = arg_321_0.levelCamIndices + 1
 
-	if arg_314_0.levelCamIndices > 0 then
-		arg_314_0.levelCam.enabled = false
+	if arg_321_0.levelCamIndices > 0 then
+		arg_321_0.levelCam.enabled = false
 
 		pg.LayerWeightMgr.GetInstance():CreateRefreshHandler()
 	end
 end
 
-function var_0_0.RecordTween(arg_315_0, arg_315_1, arg_315_2)
-	arg_315_0.tweens[arg_315_1] = arg_315_2
+function var_0_0.RecordTween(arg_322_0, arg_322_1, arg_322_2)
+	arg_322_0.tweens[arg_322_1] = arg_322_2
 end
 
-function var_0_0.DeleteTween(arg_316_0, arg_316_1)
-	local var_316_0 = arg_316_0.tweens[arg_316_1]
+function var_0_0.DeleteTween(arg_323_0, arg_323_1)
+	local var_323_0 = arg_323_0.tweens[arg_323_1]
 
-	if var_316_0 then
-		LeanTween.cancel(var_316_0)
+	if var_323_0 then
+		LeanTween.cancel(var_323_0)
 
-		arg_316_0.tweens[arg_316_1] = nil
+		arg_323_0.tweens[arg_323_1] = nil
 	end
 end
 
-function var_0_0.openCommanderPanel(arg_317_0, arg_317_1, arg_317_2, arg_317_3)
-	local var_317_0 = arg_317_2.id
+function var_0_0.openCommanderPanel(arg_324_0, arg_324_1, arg_324_2, arg_324_3)
+	local var_324_0 = arg_324_2.id
 
-	arg_317_0.levelCMDFormationView:setCallback(function(arg_318_0)
-		if not arg_317_3 then
-			if arg_318_0.type == LevelUIConst.COMMANDER_OP_SHOW_SKILL then
-				arg_317_0:emit(LevelMediator2.ON_COMMANDER_SKILL, arg_318_0.skill)
-			elseif arg_318_0.type == LevelUIConst.COMMANDER_OP_ADD then
-				arg_317_0.contextData.commanderSelected = {
-					chapterId = var_317_0,
-					fleetId = arg_317_1.id
+	arg_324_0.levelCMDFormationView:setCallback(function(arg_325_0)
+		if not arg_324_3 then
+			if arg_325_0.type == LevelUIConst.COMMANDER_OP_SHOW_SKILL then
+				arg_324_0:emit(LevelMediator2.ON_COMMANDER_SKILL, arg_325_0.skill)
+			elseif arg_325_0.type == LevelUIConst.COMMANDER_OP_ADD then
+				arg_324_0.contextData.commanderSelected = {
+					chapterId = var_324_0,
+					fleetId = arg_324_1.id
 				}
 
-				arg_317_0:emit(LevelMediator2.ON_SELECT_COMMANDER, arg_318_0.pos, arg_317_1.id, arg_317_2)
-				arg_317_0:closeCommanderPanel()
+				arg_324_0:emit(LevelMediator2.ON_SELECT_COMMANDER, arg_325_0.pos, arg_324_1.id, arg_324_2)
+				arg_324_0:closeCommanderPanel()
 			else
-				arg_317_0:emit(LevelMediator2.ON_COMMANDER_OP, {
+				arg_324_0:emit(LevelMediator2.ON_COMMANDER_OP, {
 					FleetType = LevelUIConst.FLEET_TYPE_SELECT,
-					data = arg_318_0,
-					fleetId = arg_317_1.id,
-					chapterId = var_317_0
-				}, arg_317_2)
+					data = arg_325_0,
+					fleetId = arg_324_1.id,
+					chapterId = var_324_0
+				}, arg_324_2)
 			end
-		elseif arg_318_0.type == LevelUIConst.COMMANDER_OP_SHOW_SKILL then
-			arg_317_0:emit(LevelMediator2.ON_COMMANDER_SKILL, arg_318_0.skill)
-		elseif arg_318_0.type == LevelUIConst.COMMANDER_OP_ADD then
-			arg_317_0.contextData.eliteCommanderSelected = {
-				index = arg_317_3,
-				pos = arg_318_0.pos,
-				chapterId = var_317_0
+		elseif arg_325_0.type == LevelUIConst.COMMANDER_OP_SHOW_SKILL then
+			arg_324_0:emit(LevelMediator2.ON_COMMANDER_SKILL, arg_325_0.skill)
+		elseif arg_325_0.type == LevelUIConst.COMMANDER_OP_ADD then
+			arg_324_0.contextData.eliteCommanderSelected = {
+				index = arg_324_3,
+				pos = arg_325_0.pos,
+				chapterId = var_324_0
 			}
 
-			arg_317_0:emit(LevelMediator2.ON_SELECT_ELITE_COMMANDER, arg_317_3, arg_318_0.pos, arg_317_2)
-			arg_317_0:closeCommanderPanel()
+			arg_324_0:emit(LevelMediator2.ON_SELECT_ELITE_COMMANDER, arg_324_3, arg_325_0.pos, arg_324_2)
+			arg_324_0:closeCommanderPanel()
 		else
-			arg_317_0:emit(LevelMediator2.ON_COMMANDER_OP, {
+			arg_324_0:emit(LevelMediator2.ON_COMMANDER_OP, {
 				FleetType = LevelUIConst.FLEET_TYPE_EDIT,
-				data = arg_318_0,
-				index = arg_317_3,
-				chapterId = var_317_0
-			}, arg_317_2)
+				data = arg_325_0,
+				index = arg_324_3,
+				chapterId = var_324_0
+			}, arg_324_2)
 		end
 	end)
-	arg_317_0.levelCMDFormationView:Load()
-	arg_317_0.levelCMDFormationView:ActionInvoke("update", arg_317_1, arg_317_0.commanderPrefabs)
-	arg_317_0.levelCMDFormationView:ActionInvoke("Show")
+	arg_324_0.levelCMDFormationView:Load()
+	arg_324_0.levelCMDFormationView:ActionInvoke("update", arg_324_1, arg_324_0.commanderPrefabs)
+	arg_324_0.levelCMDFormationView:ActionInvoke("Show")
 end
 
-function var_0_0.updateCommanderPrefab(arg_319_0)
-	if arg_319_0.levelCMDFormationView:isShowing() then
-		arg_319_0.levelCMDFormationView:ActionInvoke("updatePrefabs", arg_319_0.commanderPrefabs)
+function var_0_0.updateCommanderPrefab(arg_326_0)
+	if arg_326_0.levelCMDFormationView:isShowing() then
+		arg_326_0.levelCMDFormationView:ActionInvoke("updatePrefabs", arg_326_0.commanderPrefabs)
 	end
 end
 
-function var_0_0.closeCommanderPanel(arg_320_0)
-	arg_320_0.levelCMDFormationView:ActionInvoke("Hide")
+function var_0_0.closeCommanderPanel(arg_327_0)
+	arg_327_0.levelCMDFormationView:ActionInvoke("Hide")
 end
 
-function var_0_0.destroyCommanderPanel(arg_321_0)
-	arg_321_0.levelCMDFormationView:Destroy()
+function var_0_0.destroyCommanderPanel(arg_328_0)
+	arg_328_0.levelCMDFormationView:Destroy()
 
-	arg_321_0.levelCMDFormationView = nil
+	arg_328_0.levelCMDFormationView = nil
 end
 
-function var_0_0.setSpecialOperationTickets(arg_322_0, arg_322_1)
-	arg_322_0.spTickets = arg_322_1
+function var_0_0.setSpecialOperationTickets(arg_329_0, arg_329_1)
+	arg_329_0.spTickets = arg_329_1
 end
 
-function var_0_0.HandleShowMsgBox(arg_323_0, arg_323_1)
-	pg.MsgboxMgr.GetInstance():ShowMsgBox(arg_323_1)
+function var_0_0.HandleShowMsgBox(arg_330_0, arg_330_1)
+	pg.MsgboxMgr.GetInstance():ShowMsgBox(arg_330_1)
 end
 
-function var_0_0.updatePoisonAreaTip(arg_324_0)
-	local var_324_0 = arg_324_0.contextData.chapterVO
-	local var_324_1 = (function(arg_325_0)
-		local var_325_0 = {}
-		local var_325_1 = pg.map_event_list[var_324_0.id] or {}
-		local var_325_2
+function var_0_0.updatePoisonAreaTip(arg_331_0)
+	local var_331_0 = arg_331_0.contextData.chapterVO
+	local var_331_1 = (function(arg_332_0)
+		local var_332_0 = {}
+		local var_332_1 = pg.map_event_list[var_331_0.id] or {}
+		local var_332_2
 
-		if var_324_0:isLoop() then
-			var_325_2 = var_325_1.event_list_loop or {}
+		if var_331_0:isLoop() then
+			var_332_2 = var_332_1.event_list_loop or {}
 		else
-			var_325_2 = var_325_1.event_list or {}
+			var_332_2 = var_332_1.event_list or {}
 		end
 
-		for iter_325_0, iter_325_1 in ipairs(var_325_2) do
-			local var_325_3 = pg.map_event_template[iter_325_1]
+		for iter_332_0, iter_332_1 in ipairs(var_332_2) do
+			local var_332_3 = pg.map_event_template[iter_332_1]
 
-			if var_325_3.c_type == arg_325_0 then
-				table.insert(var_325_0, var_325_3)
+			if var_332_3.c_type == arg_332_0 then
+				table.insert(var_332_0, var_332_3)
 			end
 		end
 
-		return var_325_0
+		return var_332_0
 	end)(ChapterConst.EvtType_Poison)
 
-	if var_324_1 then
-		for iter_324_0, iter_324_1 in ipairs(var_324_1) do
-			local var_324_2 = iter_324_1.round_gametip
+	if var_331_1 then
+		for iter_331_0, iter_331_1 in ipairs(var_331_1) do
+			local var_331_2 = iter_331_1.round_gametip
 
-			if var_324_2 ~= nil and var_324_2 ~= "" and var_324_0:getRoundNum() == var_324_2[1] then
-				pg.TipsMgr.GetInstance():ShowTips(i18n(var_324_2[2]))
+			if var_331_2 ~= nil and var_331_2 ~= "" and var_331_0:getRoundNum() == var_331_2[1] then
+				pg.TipsMgr.GetInstance():ShowTips(i18n(var_331_2[2]))
 			end
 		end
 	end
 end
 
-function var_0_0.updateVoteBookBtn(arg_326_0)
-	setActive(arg_326_0._voteBookBtn, false)
+function var_0_0.updateVoteBookBtn(arg_333_0)
+	setActive(arg_333_0._voteBookBtn, false)
 end
 
-function var_0_0.RecordLastMapOnExit(arg_327_0)
-	local var_327_0 = getProxy(ChapterProxy)
+function var_0_0.RecordLastMapOnExit(arg_334_0)
+	local var_334_0 = getProxy(ChapterProxy)
 
-	if var_327_0 and not arg_327_0.contextData.noRecord then
-		local var_327_1 = arg_327_0.contextData.map
+	if var_334_0 and not arg_334_0.contextData.noRecord then
+		local var_334_1 = arg_334_0.contextData.map
 
-		if not var_327_1 then
+		if not var_334_1 then
 			return
 		end
 
-		if var_327_1:NeedRecordMap() then
-			var_327_0:recordLastMap(ChapterProxy.LAST_MAP, var_327_1.id)
+		if var_334_1:NeedRecordMap() then
+			var_334_0:recordLastMap(ChapterProxy.LAST_MAP, var_334_1.id)
 		end
 
-		if var_327_1:isActivity() and not var_327_1:isActExtra() then
-			var_327_0:recordLastMap(ChapterProxy.LAST_MAP_FOR_ACTIVITY, var_327_1.id)
+		if var_334_1:isActivity() and not var_334_1:isActExtra() then
+			var_334_0:recordLastMap(ChapterProxy.LAST_MAP_FOR_ACTIVITY, var_334_1.id)
 		end
 	end
 end
 
-function var_0_0.IsActShopActive(arg_328_0)
-	local var_328_0 = arg_328_0.contextData.map and getProxy(ActivityProxy):getActivityById(arg_328_0.contextData.map:getConfig("on_activity")) or nil
-	local var_328_1 = var_328_0 and not var_328_0:isEnd() and var_328_0:GetConfigClientSetting("PTID")
-	local var_328_2 = getProxy(ActivityProxy):getActivityByType(ActivityConst.ACTIVITY_TYPE_LOTTERY)
+function var_0_0.IsActShopActive(arg_335_0)
+	local var_335_0 = arg_335_0.contextData.map and getProxy(ActivityProxy):getActivityById(arg_335_0.contextData.map:getConfig("on_activity")) or nil
+	local var_335_1 = var_335_0 and not var_335_0:isEnd() and var_335_0:GetConfigClientSetting("PTID")
+	local var_335_2 = getProxy(ActivityProxy):getActivityByType(ActivityConst.ACTIVITY_TYPE_LOTTERY)
 
-	if var_328_2 and not var_328_2:isEnd() and var_328_2:getConfig("config_client").resId == var_328_1 then
+	if var_335_2 and not var_335_2:isEnd() and var_335_2:getConfig("config_client").resId == var_335_1 then
 		return true
 	end
 
-	local var_328_3 = var_328_0 and var_328_0:GetConfigClientPTActivity() or nil
+	local var_335_3 = var_335_0 and var_335_0:GetConfigClientPTActivity() or nil
 
-	if var_328_3 and getProxy(ActivityProxy):GetShopActivityByRes(var_328_3:GetPTDrop()) or nil then
+	if var_335_3 and getProxy(ActivityProxy):GetShopActivityByRes(var_335_3:GetPTDrop()) or nil then
 		return true
 	end
 end
 
-function var_0_0.OnStartChapterAuto(arg_329_0, arg_329_1)
-	if arg_329_0.levelInfoView:isShowing() then
-		arg_329_0:hideChapterPanel()
+function var_0_0.OnStartChapterAuto(arg_336_0, arg_336_1)
+	if arg_336_0.levelInfoView:isShowing() then
+		arg_336_0:hideChapterPanel()
 	end
 
-	if arg_329_0.levelInfoSPView and arg_329_0.levelInfoSPView:isShowing() then
-		arg_329_0:HideLevelInfoSPPanel()
+	if arg_336_0.levelInfoSPView and arg_336_0.levelInfoSPView:isShowing() then
+		arg_336_0:HideLevelInfoSPPanel()
 	end
 end
 
-function var_0_0.OnEndChapterAuto(arg_330_0, arg_330_1)
+function var_0_0.OnEndChapterAuto(arg_337_0, arg_337_1)
 	return
 end
 
-function var_0_0.OnAddChapterAutoTimeDone(arg_331_0)
-	if arg_331_0.levelInfoView:isShowing() then
-		arg_331_0.levelInfoView:RefreshChapterAutoPanel()
+function var_0_0.OnAddChapterAutoTimeDone(arg_338_0)
+	if arg_338_0.levelInfoView:isShowing() then
+		arg_338_0.levelInfoView:RefreshChapterAutoPanel()
 	end
 
-	if arg_331_0.levelInfoSPView and arg_331_0.levelInfoSPView:isShowing() then
-		arg_331_0.levelInfoView:RefreshChapterAutoPanel()
-	end
-end
-
-function var_0_0.ShowChapterAutoDetailPanel(arg_332_0, arg_332_1)
-	arg_332_0.chapterAutoDetailPanel:Load()
-	arg_332_0.chapterAutoDetailPanel:ActionInvoke("Enter", arg_332_1)
-end
-
-function var_0_0.HideChapterAutoDetailPanel(arg_333_0)
-	if arg_333_0.chapterAutoDetailPanel:isShowing() then
-		arg_333_0.chapterAutoDetailPanel:Hide()
+	if arg_338_0.levelInfoSPView and arg_338_0.levelInfoSPView:isShowing() then
+		arg_338_0.levelInfoView:RefreshChapterAutoPanel()
 	end
 end
 
-function var_0_0.DestroyChapterAutoDetailPanel(arg_334_0)
-	if arg_334_0.chapterAutoDetailPanel then
-		arg_334_0.chapterAutoDetailPanel:Destroy()
+function var_0_0.ShowChapterAutoDetailPanel(arg_339_0, arg_339_1)
+	arg_339_0.chapterAutoDetailPanel:Load()
+	arg_339_0.chapterAutoDetailPanel:ActionInvoke("Enter", arg_339_1)
+end
 
-		arg_334_0.chapterAutoDetailPanel = nil
+function var_0_0.HideChapterAutoDetailPanel(arg_340_0)
+	if arg_340_0.chapterAutoDetailPanel:isShowing() then
+		arg_340_0.chapterAutoDetailPanel:Hide()
 	end
 end
 
-function var_0_0.InitEasterEgg(arg_335_0)
-	local var_335_0 = EasterEggTools.GetActivity()
+function var_0_0.DestroyChapterAutoDetailPanel(arg_341_0)
+	if arg_341_0.chapterAutoDetailPanel then
+		arg_341_0.chapterAutoDetailPanel:Destroy()
 
-	if EasterEggTools.IsEnabled(var_335_0, EasterEggConst.SCENE.LevelScene) then
-		arg_335_0.easterEggView = EasterEggView.New(findTF(arg_335_0.entranceLayer, "easterEggBtn"), arg_335_0, EasterEggConst.SCENE.LevelScene)
+		arg_341_0.chapterAutoDetailPanel = nil
+	end
+end
 
-		local var_335_1
+function var_0_0.InitEasterEgg(arg_342_0)
+	local var_342_0 = EasterEggTools.GetActivity()
 
-		arg_335_0.easterEggView:SetEasterEggCallBack(function(arg_336_0, arg_336_1)
-			arg_336_1()
-		end, function(arg_337_0)
-			arg_337_0()
+	if EasterEggTools.IsEnabled(var_342_0, EasterEggConst.SCENE.LevelScene) then
+		arg_342_0.easterEggView = EasterEggView.New(findTF(arg_342_0.entranceLayer, "easterEggBtn"), arg_342_0, EasterEggConst.SCENE.LevelScene)
+
+		local var_342_1
+
+		arg_342_0.easterEggView:SetEasterEggCallBack(function(arg_343_0, arg_343_1)
+			arg_343_1()
+		end, function(arg_344_0)
+			arg_344_0()
 		end)
 	end
 end
 
-function var_0_0.ShowEasterEgg(arg_338_0)
-	if arg_338_0.easterEggView then
-		arg_338_0.easterEggView:ShowEasterEgg()
+function var_0_0.ShowEasterEgg(arg_345_0)
+	if arg_345_0.easterEggView then
+		arg_345_0.easterEggView:ShowEasterEgg()
 	end
 end
 
-function var_0_0.HideEasterEgg(arg_339_0)
-	if arg_339_0.easterEggView then
-		arg_339_0.easterEggView:HideEasterEgg()
+function var_0_0.HideEasterEgg(arg_346_0)
+	if arg_346_0.easterEggView then
+		arg_346_0.easterEggView:HideEasterEgg()
 	end
 end
 
-function var_0_0.ExitEasterEgg(arg_340_0)
-	if arg_340_0.easterEggView then
-		arg_340_0.easterEggView:willExit()
+function var_0_0.ExitEasterEgg(arg_347_0)
+	if arg_347_0.easterEggView then
+		arg_347_0.easterEggView:willExit()
 	end
 end
 
-function var_0_0.willExit(arg_341_0)
-	arg_341_0:ExitEasterEgg()
-	arg_341_0:ClearMapTransitions()
-	arg_341_0.loader:Clear()
+function var_0_0.willExit(arg_348_0)
+	arg_348_0:ExitEasterEgg()
+	arg_348_0:ClearMapTransitions()
+	arg_348_0._loader:RemoveInst(arg_348_0.entranceLayer:Find("enters/enter_ready/activity"))
 
-	if arg_341_0.entranceActivityBg then
-		pg.PoolMgr.GetInstance():ReturnPrefab(arg_341_0.entranceActivityBgPath, "", arg_341_0.entranceActivityBg)
+	arg_348_0.entranceActivityBg = nil
+	arg_348_0.entranceActivityBgPath = nil
 
-		arg_341_0.entranceActivityBg = nil
-		arg_341_0.entranceActivityBgPath = nil
+	if arg_348_0.contextData.chapterVO then
+		arg_348_0:UnOverlayPanel(arg_348_0.topPanel, arg_348_0._tf)
 	end
 
-	if arg_341_0.contextData.chapterVO then
-		arg_341_0:UnOverlayPanel(arg_341_0.topPanel, arg_341_0._tf)
-	end
+	if arg_348_0.levelFleetView and arg_348_0.levelFleetView.selectIds then
+		arg_348_0.contextData.selectedFleetIDs = {}
 
-	if arg_341_0.levelFleetView and arg_341_0.levelFleetView.selectIds then
-		arg_341_0.contextData.selectedFleetIDs = {}
-
-		for iter_341_0, iter_341_1 in pairs(arg_341_0.levelFleetView.selectIds) do
-			for iter_341_2, iter_341_3 in pairs(iter_341_1) do
-				arg_341_0.contextData.selectedFleetIDs[#arg_341_0.contextData.selectedFleetIDs + 1] = iter_341_3
+		for iter_348_0, iter_348_1 in pairs(arg_348_0.levelFleetView.selectIds) do
+			for iter_348_2, iter_348_3 in pairs(iter_348_1) do
+				arg_348_0.contextData.selectedFleetIDs[#arg_348_0.contextData.selectedFleetIDs + 1] = iter_348_3
 			end
 		end
 	end
 
-	arg_341_0:destroyChapterPanel()
-	arg_341_0:DestroyLevelInfoSPPanel()
-	arg_341_0:destroyFleetEdit()
-	arg_341_0:destroyCommanderPanel()
-	arg_341_0:DestroyLevelStageView()
-	arg_341_0:hideRepairWindow()
-	arg_341_0:hideStrategyInfo()
-	arg_341_0:hideRemasterPanel()
-	arg_341_0:hideSpResult()
-	arg_341_0:destroyGrid()
-	arg_341_0:destroyAmbushWarn()
-	arg_341_0:destroyAirStrike()
-	arg_341_0:destroyTorpedo()
-	arg_341_0:destroyStrikeAnim()
-	arg_341_0:destroyTracking()
-	arg_341_0:destroyUIAnims()
-	arg_341_0:DestroyChapterAutoDetailPanel()
-	PoolMgr.GetInstance():DestroyPrefab("chapter/cell_quad_mark", "")
-	PoolMgr.GetInstance():DestroyPrefab("chapter/cell_quad", "")
-	PoolMgr.GetInstance():DestroyPrefab("chapter/cell", "")
-	PoolMgr.GetInstance():DestroyPrefab("chapter/plane", "")
+	arg_348_0:destroyChapterPanel()
+	arg_348_0:DestroyLevelInfoSPPanel()
+	arg_348_0:destroyFleetEdit()
+	arg_348_0:destroyCommanderPanel()
+	arg_348_0:DestroyLevelStageView()
+	arg_348_0:hideRepairWindow()
+	arg_348_0:hideStrategyInfo()
+	arg_348_0:hideRemasterPanel()
+	arg_348_0:hideSpResult()
+	arg_348_0:destroyGrid()
+	arg_348_0:destroyAmbushWarn()
+	arg_348_0:destroyAirStrike()
+	arg_348_0:destroyTorpedo()
+	arg_348_0:destroyStrikeAnim()
+	arg_348_0:destroyTracking()
+	arg_348_0:destroyUIAnims()
+	arg_348_0:DestroyChapterAutoDetailPanel()
 
-	for iter_341_4, iter_341_5 in pairs(arg_341_0.mbDict) do
-		iter_341_5:Destroy()
+	for iter_348_4, iter_348_5 in pairs(arg_348_0.mbDict) do
+		iter_348_5:Destroy()
 	end
 
-	arg_341_0.mbDict = nil
+	arg_348_0.mbDict = nil
 
-	for iter_341_6, iter_341_7 in pairs(arg_341_0.tweens) do
-		LeanTween.cancel(iter_341_7)
+	for iter_348_6, iter_348_7 in pairs(arg_348_0.tweens) do
+		LeanTween.cancel(iter_348_7)
 	end
 
-	arg_341_0.tweens = nil
+	arg_348_0.tweens = nil
 
-	if arg_341_0.cloudTimer then
-		_.each(arg_341_0.cloudTimer, function(arg_342_0)
-			LeanTween.cancel(arg_342_0)
+	if arg_348_0.cloudTimer then
+		_.each(arg_348_0.cloudTimer, function(arg_349_0)
+			LeanTween.cancel(arg_349_0)
 		end)
 
-		arg_341_0.cloudTimer = nil
+		arg_348_0.cloudTimer = nil
 	end
 
-	if arg_341_0.newChapterCDTimer then
-		arg_341_0.newChapterCDTimer:Stop()
+	if arg_348_0.newChapterCDTimer then
+		arg_348_0.newChapterCDTimer:Stop()
 
-		arg_341_0.newChapterCDTimer = nil
+		arg_348_0.newChapterCDTimer = nil
 	end
 
-	for iter_341_8, iter_341_9 in ipairs(arg_341_0.damageTextActive) do
-		LeanTween.cancel(iter_341_9)
+	for iter_348_8, iter_348_9 in ipairs(arg_348_0.damageTextActive) do
+		LeanTween.cancel(iter_348_9)
 	end
 
-	LeanTween.cancel(go(arg_341_0.avoidText))
+	LeanTween.cancel(go(arg_348_0.avoidText))
 
-	arg_341_0.map.localScale = Vector3.one
-	arg_341_0.map.pivot = Vector2(0.5, 0.5)
-	arg_341_0.float.localScale = Vector3.one
-	arg_341_0.float.pivot = Vector2(0.5, 0.5)
+	arg_348_0.map.localScale = Vector3.one
+	arg_348_0.map.pivot = Vector2(0.5, 0.5)
+	arg_348_0.float.localScale = Vector3.one
+	arg_348_0.float.pivot = Vector2(0.5, 0.5)
 
-	for iter_341_10, iter_341_11 in ipairs(arg_341_0.mapTFs) do
-		clearImageSprite(iter_341_11)
+	for iter_348_10, iter_348_11 in ipairs(arg_348_0.mapTFs) do
+		clearImageSprite(iter_348_11)
 	end
 
-	_.each(arg_341_0.cloudRTFs, function(arg_343_0)
-		clearImageSprite(arg_343_0)
+	_.each(arg_348_0.cloudRTFs, function(arg_350_0)
+		clearImageSprite(arg_350_0)
 	end)
-	Destroy(arg_341_0.enemyTpl)
-	arg_341_0:RecordLastMapOnExit()
-	arg_341_0.levelRemasterView:Destroy()
+	Destroy(arg_348_0.enemyTpl)
+	arg_348_0:RecordLastMapOnExit()
+	arg_348_0.levelRemasterView:Destroy()
 end
 
 return var_0_0

@@ -18,7 +18,8 @@ function var_0_0.OnFirstFlush(arg_1_0)
 	arg_1_0.shopAnim = GetComponent(arg_1_0.shop, "SpineAnimUI")
 	arg_1_0.sdContainer = arg_1_0.bg:Find("sdcontainer")
 	arg_1_0.spine = nil
-	arg_1_0.spineLRQ = GetSpineRequestPackage.New("mingshi_5", function(arg_2_0)
+
+	arg_1_0._loader:GetSpine("mingshi_5", function(arg_2_0)
 		SetParent(arg_2_0, arg_1_0.sdContainer)
 
 		arg_1_0.spine = arg_2_0
@@ -29,10 +30,7 @@ function var_0_0.OnFirstFlush(arg_1_0)
 		if var_2_0 then
 			var_2_0:SetAction("stand", 0)
 		end
-
-		arg_1_0.spineLRQ = nil
-	end):Start()
-
+	end)
 	onButton(arg_1_0, arg_1_0.bg:Find("sdBtn"), function()
 		arg_1_0:showBubble()
 	end, SFX_PANEL)
@@ -102,17 +100,8 @@ function var_0_0.OnUpdateFlush(arg_8_0)
 end
 
 function var_0_0.OnDestroy(arg_9_0)
-	if arg_9_0.spineLRQ then
-		arg_9_0.spineLRQ:Stop()
-
-		arg_9_0.spineLRQ = nil
-	end
-
 	if arg_9_0.spine then
 		arg_9_0.spine.transform.localScale = Vector3.one
-
-		pg.PoolMgr.GetInstance():ReturnSpineChar("mingshi_5", arg_9_0.spine)
-
 		arg_9_0.spine = nil
 	end
 end

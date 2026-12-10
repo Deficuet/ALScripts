@@ -175,7 +175,7 @@ function var_0_0.UpdatePlayer(arg_21_0)
 		arg_21_0.idTxt.text = arg_21_0.template.id
 		arg_21_0.timeTxt.text = i18n("backyard_theme_upload_time") .. arg_21_0.template:GetUploadTime()
 
-		LoadSpriteAsync("qicon/" .. var_21_0:getPainting(), function(arg_22_0)
+		LoadSpriteAsync("qicon/" .. var_21_0:getPainting(), "", function(arg_22_0)
 			if IsNil(arg_21_0.icon) then
 				return
 			end
@@ -183,17 +183,17 @@ function var_0_0.UpdatePlayer(arg_21_0)
 			arg_21_0.icon.sprite = arg_22_0
 		end)
 
-		if arg_21_0.preLoadIcon then
-			local var_21_1 = arg_21_0.preLoadIcon.name
+		if arg_21_0.request then
+			arg_21_0._loader:CancelRequest(arg_21_0.request)
 
-			PoolMgr.GetInstance():ReturnPrefab("IconFrame/" .. var_21_1, var_21_1, arg_21_0.preLoadIcon)
+			arg_21_0.request = nil
 		end
 
-		local var_21_2 = AttireFrame.attireFrameRes(var_21_0, var_21_0.id == getProxy(PlayerProxy):getRawData().id, AttireConst.TYPE_ICON_FRAME, var_21_0.propose)
+		local var_21_1 = AttireFrame.attireFrameRes(var_21_0, var_21_0.id == getProxy(PlayerProxy):getRawData().id, AttireConst.TYPE_ICON_FRAME, var_21_0.propose)
 
-		PoolMgr.GetInstance():GetPrefab("IconFrame/" .. var_21_2, var_21_2, true, function(arg_23_0)
+		arg_21_0.request = arg_21_0._loader:GetPrefab("IconFrame/" .. var_21_1, "", true, function(arg_23_0)
 			if arg_21_0.icon then
-				arg_23_0.name = var_21_2
+				arg_23_0.name = var_21_1
 				findTF(arg_23_0.transform, "icon"):GetComponent(typeof(Image)).raycastTarget = false
 
 				setParent(arg_23_0, arg_21_0.icon.gameObject, false)
@@ -201,6 +201,7 @@ function var_0_0.UpdatePlayer(arg_21_0)
 				arg_21_0.preLoadIcon = arg_23_0
 			end
 		end)
+
 		onButton(arg_21_0, arg_21_0.icon, function()
 			if var_21_0.id == getProxy(PlayerProxy):getRawData().id then
 				return
@@ -299,10 +300,10 @@ function var_0_0.OnDestroy(arg_32_0)
 		arg_32_0:Hide()
 	end
 
-	if arg_32_0.preLoadIcon then
-		local var_32_0 = arg_32_0.preLoadIcon.name
+	if arg_32_0.request then
+		arg_32_0._loader:CancelRequest(arg_32_0.request)
 
-		PoolMgr.GetInstance():ReturnPrefab("IconFrame/" .. var_32_0, var_32_0, arg_32_0.preLoadIcon)
+		arg_32_0.request = nil
 	end
 end
 

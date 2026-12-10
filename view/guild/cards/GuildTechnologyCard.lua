@@ -34,7 +34,7 @@ function var_0_0.Update(arg_2_0, arg_2_1, arg_2_2)
 	local var_2_1 = arg_2_1:getConfig("name")
 
 	arg_2_0.titleImg.text = var_2_1
-	arg_2_0.iconImag.sprite = GetSpriteFromAtlas("GuildTechnology", var_2_0)
+	arg_2_0.iconImag.sprite = LoadSprite("GuildTechnology", var_2_0)
 
 	local var_2_2 = arg_2_1:GetMaxLevel()
 	local var_2_3 = arg_2_1:GetLevel()

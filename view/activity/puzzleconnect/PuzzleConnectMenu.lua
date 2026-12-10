@@ -46,7 +46,7 @@ local function var_0_3(arg_1_0, arg_1_1, arg_1_2)
 		end,
 		updateUI = function(arg_7_0)
 			setActive(arg_7_0._iconTf, false)
-			GetSpriteFromAtlasAsync("ui/puzzleconnecticon_atlas", arg_7_0._data.item_icon, function(arg_8_0)
+			LoadSpriteAsync("ui/puzzleconnecticon_atlas", arg_7_0._data.item_icon, function(arg_8_0)
 				setImageSprite(arg_7_0._iconTf, arg_8_0, true)
 				setActive(arg_7_0._iconTf, true)
 			end)

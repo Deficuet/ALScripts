@@ -6,6 +6,7 @@ var_0_0.Fields = {
 	onEnd = "function",
 	playing = "boolean",
 	prefab = "string",
+	requestLoad = "table",
 	onTrigger = "function",
 	onStart = "function"
 }
@@ -21,24 +22,25 @@ function var_0_0.Dispose(arg_2_0)
 end
 
 function var_0_0.Load(arg_3_0)
-	local var_3_0 = arg_3_0.prefab
-	local var_3_1 = PoolMgr.GetInstance()
+	if arg_3_0.requestLoad then
+		arg_3_0:GetLoader():CancelRequest(arg_3_0.requestLoad)
 
-	var_3_1:GetUI(var_3_0, true, function(arg_4_0)
-		if var_3_0 == arg_3_0.prefab then
-			arg_3_0.transform = arg_4_0.transform
+		arg_3_0.requestLoad = nil
+	end
 
-			arg_3_0:Init()
-			arg_3_0:DispatchEvent(var_0_0.EventLoaded)
-		else
-			var_3_1:ReturnUI(var_3_0, arg_4_0)
-		end
+	arg_3_0.requestLoad = arg_3_0:GetLoader():GetPrefab("ui/" .. arg_3_0.prefab, "", true, function(arg_4_0)
+		arg_3_0.transform = arg_4_0.transform
+
+		arg_3_0:Init()
+		arg_3_0:DispatchEvent(var_0_0.EventLoaded)
 	end)
 end
 
 function var_0_0.Unload(arg_5_0)
-	if arg_5_0.prefab and arg_5_0.transform then
-		PoolMgr.GetInstance():ReturnUI(arg_5_0.prefab, arg_5_0.transform.gameObject)
+	if arg_5_0.requestLoad then
+		arg_5_0:GetLoader():CancelRequest(arg_5_0.requestLoad)
+
+		arg_5_0.requestLoad = nil
 	end
 
 	arg_5_0.prefab = nil

@@ -14,7 +14,7 @@ end
 function var_0_0.Init(arg_2_0)
 	setText(arg_2_0.uiCompleteText, i18n("auction_main_done"))
 	setText(arg_2_0.uiOperateText, i18n("auction_main_doing"))
-	LoadSpriteAtlasAsync("ui/auctiongameui_atlas", string.format("main_emoji_open"), function(arg_3_0)
+	LoadSpriteAsync("ui/auctiongameui_atlas", string.format("main_emoji_open"), function(arg_3_0)
 		if not IsNil(arg_2_0.uiEmojiImage) then
 			arg_2_0.uiEmojiImage.sprite = arg_3_0
 		end
@@ -43,7 +43,7 @@ function var_0_0.didEnter(arg_5_0, arg_5_1)
 		}):getPrefab()
 	end
 
-	LoadSpriteAsync("qicon/" .. var_5_0, function(arg_6_0)
+	LoadSpriteAsync("qicon/" .. var_5_0, "", function(arg_6_0)
 		if not IsNil(arg_5_0.uiIconImage) then
 			arg_5_0.uiIconImage.sprite = arg_6_0
 		end
@@ -51,20 +51,13 @@ function var_0_0.didEnter(arg_5_0, arg_5_1)
 
 	local var_5_1 = AttireFrame.attireFrameRes(arg_5_1, false, AttireConst.TYPE_ICON_FRAME, arg_5_1.propose)
 
-	PoolMgr.GetInstance():GetPrefab("IconFrame/" .. var_5_1, var_5_1, true, function(arg_7_0)
-		if IsNil(arg_5_0.uiFrameGo) then
-			return
-		end
+	arg_5_0.requestFrame = arg_5_0:GetLoader():GetPrefab("IconFrame/" .. var_5_1, var_5_1, true, function(arg_7_0)
+		arg_7_0.name = var_5_1
+		findTF(arg_7_0.transform, "icon"):GetComponent(typeof(Image)).raycastTarget = false
 
-		if arg_5_0.uiFrameGo then
-			arg_7_0.name = var_5_1
-			findTF(arg_7_0.transform, "icon"):GetComponent(typeof(Image)).raycastTarget = false
-
-			setParent(arg_7_0, tf(arg_5_0.uiFrameGo), false)
-		else
-			PoolMgr.GetInstance():ReturnPrefab("IconFrame/" .. var_5_1, var_5_1, arg_7_0)
-		end
+		setParent(arg_7_0, tf(arg_5_0.uiFrameGo), false)
 	end)
+
 	setActive(arg_5_0.uiEmojiBtn, arg_5_1.id == getProxy(PlayerProxy):getPlayerId())
 	arg_5_0:RefreshUI()
 	arg_5_0:RefreshEmojiBtn()
@@ -84,7 +77,7 @@ function var_0_0.RefreshEmojiBtn(arg_9_0)
 	local var_9_0 = getProxy(AuctionGameProxy):GetSwitchEmojiFlag()
 
 	if arg_9_0.playerVO.id == getProxy(PlayerProxy):getPlayerId() then
-		LoadSpriteAtlasAsync("ui/auctiongameui_atlas", var_9_0 == 1 and "main_emoji_close" or "main_emoji_open", function(arg_10_0)
+		LoadSpriteAsync("ui/auctiongameui_atlas", var_9_0 == 1 and "main_emoji_close" or "main_emoji_open", function(arg_10_0)
 			if not IsNil(arg_9_0.uiEmojiImage) then
 				arg_9_0.uiEmojiImage.sprite = arg_10_0
 			end
@@ -103,38 +96,35 @@ function var_0_0.ShowEmoji(arg_11_0, arg_11_1, arg_11_2)
 
 	local var_11_0 = pg.emoji_template[arg_11_2]
 
-	PoolMgr.GetInstance():GetPrefab("emoji/" .. var_11_0.pic, var_11_0.pic, true, function(arg_12_0)
-		if not IsNil(arg_11_0.uiEmojiTf) then
-			arg_12_0.name = var_11_0.pic
+	arg_11_0.requestEmoji = arg_11_0:GetLoader():GetPrefab("emoji/" .. var_11_0.pic, var_11_0.pic, true, function(arg_12_0)
+		arg_12_0.name = var_11_0.pic
 
-			local var_12_0 = arg_12_0:GetComponent(typeof(Image))
+		local var_12_0 = arg_12_0:GetComponent(typeof(Image))
 
-			if var_12_0 then
-				var_12_0.preserveAspect = true
-			end
-
-			tf(arg_12_0).anchoredPosition = Vector2.zero
-			rtf(arg_12_0).sizeDelta = Vector2.New(210, 210)
-
-			local var_12_1 = arg_12_0:GetComponent("Animator")
-
-			if var_12_1 then
-				var_12_1.enabled = false
-			end
-
-			local var_12_2 = arg_12_0:GetComponent("CriManaEffectUI")
-
-			if var_12_2 then
-				var_12_2:Pause(true)
-			end
-
-			setParent(arg_12_0, arg_11_0.uiEmojiTf)
-
-			arg_11_0.emojiTf = arg_12_0
-		else
-			PoolMgr.GetInstance():ReturnPrefab("emoji/" .. var_11_0.pic, var_11_0.pic, arg_12_0)
+		if var_12_0 then
+			var_12_0.preserveAspect = true
 		end
+
+		tf(arg_12_0).anchoredPosition = Vector2.zero
+		rtf(arg_12_0).sizeDelta = Vector2.New(210, 210)
+
+		local var_12_1 = arg_12_0:GetComponent("Animator")
+
+		if var_12_1 then
+			var_12_1.enabled = false
+		end
+
+		local var_12_2 = arg_12_0:GetComponent("CriManaEffectUI")
+
+		if var_12_2 then
+			var_12_2:Pause(true)
+		end
+
+		setParent(arg_12_0, arg_11_0.uiEmojiTf)
+
+		arg_11_0.emojiTf = arg_12_0
 	end)
+
 	arg_11_0:AddEmojiTimer()
 end
 
@@ -143,12 +133,8 @@ function var_0_0.ReturnEmoji(arg_13_0)
 		return
 	end
 
-	if not IsNil(arg_13_0.emojiTf) then
-		local var_13_0 = pg.emoji_template[arg_13_0.emojiID]
-
-		PoolMgr.GetInstance():ReturnPrefab("emoji/" .. var_13_0.pic, var_13_0.pic, arg_13_0.emojiTf)
-
-		arg_13_0.emojiTf = nil
+	if arg_13_0.requestEmoji then
+		arg_13_0:GetLoader():CancelRequest(arg_13_0.requestEmoji)
 	end
 end
 
@@ -181,15 +167,8 @@ function var_0_0.willExit(arg_17_0)
 	arg_17_0:StopEmojiTimer()
 	arg_17_0:ReturnEmoji()
 
-	if not IsNil(arg_17_0.uiFrameGo) then
-		local var_17_0 = tf(arg_17_0.uiFrameGo)
-
-		if var_17_0.childCount > 0 then
-			local var_17_1 = var_17_0:GetChild(0)
-			local var_17_2 = var_17_1.gameObject.name
-
-			PoolMgr.GetInstance():ReturnPrefab("IconFrame/" .. var_17_2, var_17_2, var_17_1.gameObject)
-		end
+	if arg_17_0.requestFrame then
+		arg_17_0:GetLoader():CancelRequest(arg_17_0.requestFrame)
 	end
 
 	arg_17_0:detach()

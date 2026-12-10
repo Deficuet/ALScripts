@@ -35,7 +35,7 @@ function var_0_0.UpdateDrop(arg_8_0, arg_8_1, arg_8_2)
 
 	local var_8_0 = ItemRarity.Rarity2Print(arg_8_1:GetRarity())
 
-	setImageSprite(findTF(arg_8_0, "icon_bg"), GetSpriteFromAtlas("weaponframes", "bg" .. var_8_0))
+	setImageSprite(findTF(arg_8_0, "icon_bg"), LoadSprite("weaponframes", "bg" .. var_8_0))
 	setFrame(findTF(arg_8_0, "icon_bg/frame"), var_8_0)
 
 	local var_8_1 = findTF(arg_8_0, "icon_bg/icon")

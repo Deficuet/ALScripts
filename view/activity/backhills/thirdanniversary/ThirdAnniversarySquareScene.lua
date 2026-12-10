@@ -16,7 +16,6 @@ var_0_0.Buildings = {
 }
 
 function var_0_0.init(arg_1_0)
-	arg_1_0.loader = AutoLoader.New()
 	arg_1_0.top = arg_1_0._tf:Find("top")
 	arg_1_0._map = arg_1_0._tf:Find("map")
 
@@ -73,7 +72,7 @@ function var_0_0.RegisterDataResponse(arg_2_0)
 				return
 			end
 
-			arg_3_0.loader:GetSpriteQuiet("ui/thirdanniversarysquareui_atlas", iter_2_1 .. arg_3_1, arg_3_0["map_" .. iter_2_1])
+			arg_3_0._loader:GetImageSprite("ui/thirdanniversarysquareui_atlas", iter_2_1 .. arg_3_1, arg_3_0["map_" .. iter_2_1])
 
 			local var_3_0 = arg_3_0["upper_" .. iter_2_1]
 

@@ -75,7 +75,7 @@ function var_0_0.SetInteractionText(arg_10_0, arg_10_1, arg_10_2)
 
 	setText(arg_10_1:Find("bg/Text"), HXSet.hxLan(arg_10_2.text))
 
-	local var_10_0 = GetSpriteFromAtlas("island/IslandInteractionBtns", tostring(arg_10_2.icon))
+	local var_10_0 = LoadSprite("island/IslandInteractionBtns", tostring(arg_10_2.icon))
 
 	setImageSprite(arg_10_1:Find("icon_type"), var_10_0, true)
 end

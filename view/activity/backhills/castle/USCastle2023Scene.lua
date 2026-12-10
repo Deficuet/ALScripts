@@ -176,7 +176,7 @@ function var_0_0.PlayerOneFirework(arg_17_0)
 			end
 		end, var_0_0.EffectRecycleTime, 1):Start()
 	else
-		arg_17_0.loader:GetPrefab("ui/" .. var_17_1, "", function(arg_19_0)
+		arg_17_0._loader:GetPrefab("ui/" .. var_17_1, "", true, function(arg_19_0)
 			pg.ViewUtils.SetSortingOrder(arg_19_0, 1)
 
 			arg_19_0.name = var_17_1

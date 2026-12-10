@@ -110,7 +110,7 @@ function var_0_0.changeShowCharacter(arg_12_0, arg_12_1, arg_12_2, arg_12_3)
 		arg_12_0.afterAnima[arg_12_1] = true
 	end
 
-	GetSpriteFromAtlasAsync("extra_page/" .. arg_12_0.style .. "/" .. arg_12_1, "", function(arg_14_0)
+	LoadSpriteAsync("extra_page/" .. arg_12_0.style .. "/" .. arg_12_1, "", function(arg_14_0)
 		arg_12_0.spList[arg_12_1] = arg_14_0
 
 		arg_12_0:checkAndSetSprite(arg_12_1, arg_12_2)

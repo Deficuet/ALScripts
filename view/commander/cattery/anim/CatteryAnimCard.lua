@@ -52,7 +52,13 @@ function var_0_0.LoadCommander(arg_6_0, arg_6_1)
 
 	arg_6_0.painting = arg_6_1:getPainting()
 
-	setCommanderPaintingPrefab(arg_6_0.char, arg_6_0.painting, "result1")
+	arg_6_0:GetLoader():GetPaintingPrefab({
+		arg_6_0.char,
+		arg_6_0.painting,
+		"result1",
+		nil,
+		"commanderpainting/"
+	}, false, nil)
 end
 
 function var_0_0.AdditionAnim(arg_7_0, arg_7_1, arg_7_2)

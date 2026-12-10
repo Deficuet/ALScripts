@@ -44,7 +44,7 @@ function var_0_0.Show(arg_7_0, arg_7_1)
 	SetParent(arg_7_0._tf, pg.UIMgr.GetInstance().OverlayMain)
 
 	local var_7_0 = arg_7_1.yes_text or "btn_confrim"
-	local var_7_1 = GetSpriteFromAtlas("ui/SculptureUI_atlas", var_7_0)
+	local var_7_1 = LoadSprite("ui/SculptureUI_atlas", var_7_0)
 
 	arg_7_0.btnImg.sprite = var_7_1
 
@@ -69,14 +69,16 @@ function var_0_0.LoadEffect(arg_9_0)
 	local var_9_0 = "liwucaijian_caidai"
 
 	if not arg_9_0.effectGo then
-		ResourceMgr.Inst:getAssetAsync("ui/" .. var_9_0, "", UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_10_0)
+		LoadAnyAsync("ui/" .. var_9_0, "", nil, function(arg_10_0)
 			if arg_9_0.exited then
 				return
 			end
 
-			arg_9_0.effectGo = Object.Instantiate(arg_10_0, arg_9_0._tf)
+			setParent(arg_10_0, arg_9_0.frame)
+
+			arg_9_0.effectGo = arg_10_0
 			arg_9_0.effectGo.name = var_9_0
-		end), true, true)
+		end)
 	else
 		setActive(arg_9_0.effectGo, false)
 		setActive(arg_9_0.effectGo, true)

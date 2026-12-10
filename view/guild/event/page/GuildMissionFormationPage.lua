@@ -269,7 +269,7 @@ function var_0_0.Flush(arg_26_0, arg_26_1)
 end
 
 function var_0_0.UpdateLayout(arg_27_0)
-	arg_27_0.bg.sprite = GetSpriteFromAtlas("ui/GuildFormationUI_atlas", "bg3")
+	arg_27_0.bg.sprite = LoadSprite("ui/GuildFormationUI_atlas", "bg3")
 
 	local var_27_0 = arg_27_0._tf:Find("frame/single")
 

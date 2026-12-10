@@ -58,7 +58,7 @@ function var_0_0.FlushInfo(arg_7_0)
 			local var_8_1 = var_8_0[1]
 			local var_8_2 = var_8_0[2]
 
-			GetSpriteFromAtlasAsync("ui/WorldBossUI_atlas", "color_" .. var_8_2, function(arg_9_0)
+			LoadSpriteAsync("ui/WorldBossUI_atlas", "color_" .. var_8_2, function(arg_9_0)
 				arg_8_2:Find("color"):GetComponent(typeof(Image)).sprite = arg_9_0
 			end)
 

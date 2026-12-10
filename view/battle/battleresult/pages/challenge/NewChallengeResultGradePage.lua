@@ -57,7 +57,7 @@ end
 function var_0_0.LoadChallengeRes(arg_6_0, arg_6_1)
 	setActive(arg_6_0.bgTr:Find("ResultEffect/Tips"), false)
 	LoadAnyAsync("BattleResultItems/Challenge", "", nil, function(arg_7_0)
-		if arg_6_0.exited or IsNil(arg_7_0) then
+		if arg_6_0.exited or IsNil(obj) then
 			if arg_6_1 then
 				arg_6_1()
 			end
@@ -65,7 +65,8 @@ function var_0_0.LoadChallengeRes(arg_6_0, arg_6_1)
 			return
 		end
 
-		arg_6_0:UpdateChallengeInfo(Object.Instantiate(arg_7_0, arg_6_0._tf).transform)
+		setParent(arg_7_0, arg_6_0._tf)
+		arg_6_0:UpdateChallengeInfo(arg_7_0.transform)
 
 		if arg_6_1 then
 			arg_6_1()

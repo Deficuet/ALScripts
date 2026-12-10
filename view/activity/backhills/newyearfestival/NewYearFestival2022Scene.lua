@@ -113,7 +113,7 @@ function var_0_0.RegisterDataResponse(arg_12_0)
 				return
 			end
 
-			arg_13_0.loader:GetSpriteQuiet("ui/NewyearFestival2022UI_atlas", iter_12_1 .. arg_13_1, arg_13_0["map_" .. iter_12_1], true)
+			arg_13_0._loader:GetImageSprite("ui/NewyearFestival2022UI_atlas", iter_12_1 .. arg_13_1, arg_13_0["map_" .. iter_12_1], true)
 
 			local var_13_0 = arg_13_0["upper_" .. iter_12_1]
 
@@ -197,7 +197,7 @@ function var_0_0.UpdateView(arg_17_0)
 	local var_17_4 = getProxy(MiniGameProxy):GetMiniGameData(36):GetRuntimeData("elements")
 	local var_17_5 = var_17_4 and #var_17_4 >= 4 and var_17_4[4] == SummerFeastScene.GetCurrentDay()
 
-	setActive(arg_17_0.btnPlayFirework, var_17_5 and not tobool(arg_17_0.loader:GetRequestPackage("Firework")))
+	setActive(arg_17_0.btnPlayFirework, var_17_5 and not tobool(arg_17_0.requestFirework))
 	arg_17_0:TryPlayStory()
 end
 
@@ -242,7 +242,13 @@ function var_0_0.PlayFirework(arg_22_0, arg_22_1)
 
 	local var_22_0 = UnityEngine.ParticleSystem.MinMaxGradient.New
 
-	arg_22_0.loader:GetPrefab("ui/firework", "", function(arg_23_0)
+	if arg_22_0.requestFirework then
+		arg_22_0._loader:CancelRequest(arg_22_0.requestFirework)
+
+		arg_22_0.requestFirework = nil
+	end
+
+	arg_22_0.requestFirework = arg_22_0._loader:GetPrefab("ui/firework", "", true, function(arg_23_0)
 		local var_23_0 = SummerFeastScene.Elements
 
 		tf(arg_23_0):Find("Fire"):GetComponent("ParticleSystem").main.startColor = var_22_0(SummerFeastScene.TransformColor(var_23_0[arg_22_1[1]].color))
@@ -256,10 +262,15 @@ function var_0_0.PlayFirework(arg_22_0, arg_22_1)
 
 		pg.ViewUtils.SetSortingOrder(arg_23_0, -1)
 		arg_22_0:PlaySE()
-	end, "Firework")
-
+	end)
 	arg_22_0.fireworkTimer = Timer.New(function()
-		arg_22_0.loader:GetPrefab("ui/firework", "", function(arg_25_0)
+		if arg_22_0.requestFirework2 then
+			arg_22_0._loader:CancelRequest(arg_22_0.requestFirework2)
+
+			arg_22_0.requestFirework2 = nil
+		end
+
+		arg_22_0.requestFirework2 = arg_22_0._loader:GetPrefab("ui/firework", "", true, function(arg_25_0)
 			local var_25_0 = SummerFeastScene.Elements
 
 			tf(arg_25_0):Find("Fire"):GetComponent("ParticleSystem").main.startColor = var_22_0(SummerFeastScene.TransformColor(var_25_0[arg_22_1[1]].color))
@@ -270,13 +281,19 @@ function var_0_0.PlayFirework(arg_22_0, arg_22_1)
 
 			arg_25_0.transform.localPosition = Vector2(123, 110)
 			arg_25_0.transform.localScale = Vector3(1.2, 1.2, 1.2)
-		end, "Firework2")
+		end)
 	end, 2)
 
 	arg_22_0.fireworkTimer:Start()
 
 	arg_22_0.fireworkTimer2 = Timer.New(function()
-		arg_22_0.loader:GetPrefab("ui/firework", "", function(arg_27_0)
+		if arg_22_0.requestFirework3 then
+			arg_22_0._loader:CancelRequest(arg_22_0.requestFirework3)
+
+			arg_22_0.requestFirework3 = nil
+		end
+
+		arg_22_0.requestFirework3 = arg_22_0._loader:GetPrefab("ui/firework", "", true, function(arg_27_0)
 			local var_27_0 = SummerFeastScene.Elements
 
 			tf(arg_27_0):Find("Fire"):GetComponent("ParticleSystem").main.startColor = var_22_0(SummerFeastScene.TransformColor(var_27_0[arg_22_1[1]].color))
@@ -286,7 +303,7 @@ function var_0_0.PlayFirework(arg_22_0, arg_22_1)
 			setParent(arg_27_0, arg_22_0._map)
 
 			arg_27_0.transform.localPosition = Vector2(-465, -90)
-		end, "Firework3")
+		end)
 	end, 3)
 
 	arg_22_0.fireworkTimer2:Start()
@@ -294,9 +311,24 @@ end
 
 function var_0_0.ClearEffectFirework(arg_28_0)
 	arg_28_0:StopSE()
-	arg_28_0.loader:ClearRequest("Firework")
-	arg_28_0.loader:ClearRequest("Firework2")
-	arg_28_0.loader:ClearRequest("Firework3")
+
+	if arg_28_0.requestFirework then
+		arg_28_0._loader:CancelRequest(arg_28_0.requestFirework)
+
+		arg_28_0.requestFirework = nil
+	end
+
+	if arg_28_0.requestFirework2 then
+		arg_28_0._loader:CancelRequest(arg_28_0.requestFirework2)
+
+		arg_28_0.requestFirework2 = nil
+	end
+
+	if arg_28_0.requestFirework3 then
+		arg_28_0._loader:CancelRequest(arg_28_0.requestFirework3)
+
+		arg_28_0.requestFirework3 = nil
+	end
 
 	if arg_28_0.fireworkTimer then
 		arg_28_0.fireworkTimer:Stop()

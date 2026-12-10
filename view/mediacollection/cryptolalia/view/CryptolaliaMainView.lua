@@ -94,7 +94,7 @@ function var_0_0.FlushState(arg_6_0, arg_6_1, arg_6_2, arg_6_3)
 end
 
 local function var_0_1(arg_7_0, arg_7_1, arg_7_2)
-	LoadSpriteAtlasAsync("CryptolaliaShip/" .. arg_7_1, "cd", function(arg_8_0)
+	LoadSpriteAsync("CryptolaliaShip/" .. arg_7_1, "cd", function(arg_8_0)
 		if arg_7_0.exited then
 			return
 		end
@@ -107,7 +107,7 @@ local function var_0_1(arg_7_0, arg_7_1, arg_7_2)
 end
 
 local function var_0_2(arg_9_0, arg_9_1, arg_9_2)
-	LoadSpriteAtlasAsync("CryptolaliaShip/" .. arg_9_1, "name", function(arg_10_0)
+	LoadSpriteAsync("CryptolaliaShip/" .. arg_9_1, "name", function(arg_10_0)
 		if arg_9_0.exited then
 			return
 		end
@@ -120,7 +120,7 @@ local function var_0_2(arg_9_0, arg_9_1, arg_9_2)
 end
 
 local function var_0_3(arg_11_0, arg_11_1, arg_11_2)
-	LoadSpriteAtlasAsync("CryptolaliaShip/" .. arg_11_1, "name", function(arg_12_0)
+	LoadSpriteAsync("CryptolaliaShip/" .. arg_11_1, "name", function(arg_12_0)
 		if arg_11_0.exited then
 			return
 		end

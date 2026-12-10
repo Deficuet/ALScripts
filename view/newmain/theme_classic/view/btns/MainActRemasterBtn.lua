@@ -78,7 +78,7 @@ function var_0_0.InitImage(arg_9_0, arg_9_1)
 
 	arg_9_0.imgName = var_9_0
 
-	LoadSpriteAtlasAsync(arg_9_0:ResPath() .. "/" .. var_9_0, "", function(arg_10_0)
+	LoadSpriteAsync(arg_9_0:ResPath() .. "/" .. var_9_0, "", function(arg_10_0)
 		if IsNil(arg_9_0.image) then
 			return
 		end

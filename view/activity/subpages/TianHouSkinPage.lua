@@ -120,7 +120,7 @@ function var_0_0.PlayFirework(arg_11_0, arg_11_1)
 
 	local var_11_0 = UnityEngine.ParticleSystem.MinMaxGradient.New
 
-	pg.PoolMgr.GetInstance():GetPrefab("ui/firework", "", false, function(arg_12_0)
+	arg_11_0.fireRequest = arg_11_0._loader:GetPrefab("ui/firework", "", false, function(arg_12_0)
 		local var_12_0 = tf(arg_12_0):Find("Fire"):GetComponent("ParticleSystem").main.startColor
 
 		tf(arg_12_0):Find("Fire"):GetComponent("ParticleSystem").main.startColor = var_11_0(arg_11_0.TransformColor(var_0_1[arg_11_1[1]].color))
@@ -132,14 +132,17 @@ function var_0_0.PlayFirework(arg_11_0, arg_11_1)
 		arg_12_0.transform.localPosition = Vector2(0, 0)
 		arg_11_0.fireEffect = arg_12_0
 	end)
+
 	arg_11_0:PlaySE()
 end
 
 function var_0_0.ClearEffectFirework(arg_13_0)
 	arg_13_0:StopSE()
 
-	if arg_13_0.fireEffect then
-		pg.PoolMgr.GetInstance():ReturnPrefab("ui/firework", "", arg_13_0.fireEffect)
+	if arg_13_0.fireRequest then
+		arg_13_0._loader:CancelRequest(arg_13_0.fireRequest)
+
+		arg_13_0.fireRequest = nil
 	end
 end
 

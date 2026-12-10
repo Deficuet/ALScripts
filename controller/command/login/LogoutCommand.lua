@@ -62,7 +62,7 @@ function var_0_0.execute(arg_1_0, arg_1_1)
 	pg.BrightnessMgr.GetInstance():ExitManualMode()
 	pg.SeriesGuideMgr.GetInstance():dispose()
 	pg.NewGuideMgr.GetInstance():Exit()
-	PoolMgr.GetInstance():DestroyAllPrefab()
+	pg.PoolMgr.GetInstance():ClearAllHeaps()
 	pg.GuildMsgBoxMgr.GetInstance():Hide()
 
 	local var_1_2 = getProxy(UserProxy)

@@ -4,7 +4,8 @@ var_0_0.SELECT_CHAR_LIGHT_FADE_TIME = 0.3
 
 function var_0_0.Ctor(arg_1_0, arg_1_1, arg_1_2)
 	var_0_0.super.Ctor(arg_1_0)
-	PoolMgr.GetInstance():GetUI(arg_1_0:getUIName(), true, function(arg_2_0)
+	arg_1_0:setAutoLoaderRegister(true)
+	arg_1_0._loader:GetPrefab("ui/" .. arg_1_0:getUIName(), "", true, function(arg_2_0)
 		arg_2_0.transform:SetParent(arg_1_1, false)
 		arg_1_0:onUILoaded(arg_2_0)
 
@@ -262,7 +263,7 @@ function var_0_0.getMaxNum(arg_20_0, arg_20_1)
 end
 
 function var_0_0.willExit(arg_21_0)
-	PoolMgr.GetInstance():ReturnUI(arg_21_0:getUIName(), arg_21_0._go)
+	arg_21_0:setAutoLoaderRegister(false)
 end
 
 function var_0_0.getShipBluePrintCurExp(arg_22_0, arg_22_1)

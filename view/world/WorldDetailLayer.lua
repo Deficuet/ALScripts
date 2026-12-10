@@ -47,9 +47,9 @@ function var_0_0.init(arg_2_0)
 	arg_2_0.top = arg_2_0.blurLayer:Find("top")
 	arg_2_0.backBtn = arg_2_0.top:Find("back_btn")
 	arg_2_0.playerResOb = arg_2_0.top:Find("res")
-	arg_2_0.resPanel = WorldResource.New()
+	arg_2_0.resPanel = WorldResource.New(tf(arg_2_0.playerResOb), arg_2_0.event)
 
-	tf(arg_2_0.resPanel._go):SetParent(tf(arg_2_0.playerResOb), false)
+	arg_2_0.resPanel:ExecuteAction("Show")
 
 	arg_2_0.fleetToggleList = arg_2_0.blurLayer:Find("bottom/fleet_select/panel")
 	arg_2_0.detailToggle = arg_2_0.blurLayer:Find("bottom/toggle_list/detail_toggle")
@@ -99,7 +99,7 @@ function var_0_0.Register(arg_3_0)
 
 		if var_5_7 then
 			local var_5_9, var_5_10 = arg_5_1:getEnergyPrint()
-			local var_5_11 = GetSpriteFromAtlas("energy", var_5_9)
+			local var_5_11 = LoadSprite("energy", var_5_9)
 
 			if not var_5_11 then
 				warning("找不到疲劳")
@@ -127,7 +127,7 @@ function var_0_0.Register(arg_3_0)
 			setText(var_5_13:Find("text"), string.format("EXP +%s%%", var_5_16))
 		end
 
-		local var_5_17 = GetSpriteFromAtlas("shiptype", shipType2print(arg_5_1:getShipType()))
+		local var_5_17 = LoadSprite("shiptype", shipType2print(arg_5_1:getShipType()))
 
 		if not var_5_17 then
 			warning("找不到船形, shipConfigId: " .. arg_5_1.configId)
@@ -284,7 +284,7 @@ function var_0_0.updateToggleList(arg_20_0)
 end
 
 function var_0_0.setPlayerInfo(arg_23_0, arg_23_1)
-	arg_23_0.resPanel:setPlayer(arg_23_1)
+	arg_23_0.resPanel:ActionInvoke("setPlayer", arg_23_1)
 	setActive(arg_23_0.resPanel._tf, nowWorld():IsSystemOpen(WorldConst.SystemResource))
 end
 
@@ -677,12 +677,9 @@ function var_0_0.willExit(arg_54_0)
 	end
 
 	arg_54_0:UnOverlayPanel(arg_54_0._tf)
+	arg_54_0.resPanel:Destroy()
 
-	if arg_54_0.resPanel then
-		arg_54_0.resPanel:exit()
-
-		arg_54_0.resPanel = nil
-	end
+	arg_54_0.resPanel = nil
 
 	if arg_54_0.eventTriggers then
 		for iter_54_0, iter_54_1 in pairs(arg_54_0.eventTriggers) do

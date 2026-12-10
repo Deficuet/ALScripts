@@ -777,7 +777,7 @@ local function var_0_47(arg_1_0, arg_1_1)
 			if arg_16_0._animTplDic[var_16_2] then
 				arg_16_3(tf(Instantiate(arg_16_0._animTplDic[var_16_2])), arg_16_2)
 			else
-				LoadAndInstantiateAsync(var_0_36, var_16_1, function(arg_17_0)
+				LoadAnyAsync(var_0_36 .. "/" .. var_16_1, "", typeof(GameObject), function(arg_17_0)
 					if not arg_17_0 then
 						print("找不到资源" .. var_16_2)
 
@@ -1221,7 +1221,7 @@ local function var_0_57(arg_33_0, arg_33_1)
 			arg_36_0:updateUI()
 
 			if not arg_36_0.loadedFlag then
-				LoadAndInstantiateAsync(var_0_36, var_0_45, function(arg_37_0)
+				LoadAnyAsync(var_0_36 .. "/" .. var_0_45, "", typeof(GameObject), function(arg_37_0)
 					if not arg_37_0 then
 						print("tv资源加载失败")
 
@@ -1494,7 +1494,7 @@ function var_0_0.initUI(arg_57_0)
 
 		local var_57_3 = iter_57_0
 
-		GetSpriteFromAtlasAsync("ui/minigameui/" .. var_0_4, "battleDesc" .. var_57_3, function(arg_69_0)
+		LoadSpriteAsync("ui/minigameui/" .. var_0_4, "battleDesc" .. var_57_3, function(arg_69_0)
 			setImageSprite(findTF(var_57_2, "state_open/buttomDesc"), arg_69_0, true)
 			setImageSprite(findTF(var_57_2, "state_clear/buttomDesc"), arg_69_0, true)
 			setImageSprite(findTF(var_57_2, "state_current/buttomDesc"), arg_69_0, true)

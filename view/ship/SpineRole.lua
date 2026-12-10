@@ -7,6 +7,7 @@ var_0_0.STATE_DISPOSE = 3
 
 function var_0_0.Ctor(arg_1_0, arg_1_1, arg_1_2)
 	arg_1_0.state = var_0_0.STATE_EMPTY
+	arg_1_0._loader = pg.AutoLoaderMgr.GetInstance():GetBaseLoader()
 
 	if arg_1_1 then
 		arg_1_0.ship = arg_1_1
@@ -27,34 +28,34 @@ function var_0_0.Load(arg_3_0, arg_3_1, arg_3_2, arg_3_3)
 		arg_3_2 = true
 	end
 
-	PoolMgr.GetInstance():GetSpineChar(arg_3_0.prefabName, arg_3_2, function(arg_4_0)
+	arg_3_0.requestModel = arg_3_0._loader:GetSpineChar(arg_3_0.prefabName, arg_3_2, function(arg_4_0)
 		assert(arg_4_0, "没有这个角色的模型  " .. arg_3_0.prefabName)
 
 		if arg_3_0.state == var_0_0.STATE_DISPOSE then
-			PoolMgr.GetInstance():ReturnSpineChar(arg_3_0.prefabName, arg_4_0)
-		else
-			arg_3_0._modelRoot = GameObject.New(arg_3_0.prefabName .. "_root")
-
-			arg_3_0._modelRoot:AddComponent(typeof(RectTransform))
-
-			arg_3_0._model = arg_4_0
-
-			arg_3_0:Init()
-			arg_3_0:SetLocalScale(Vector3.one)
-			arg_3_0:SetModelScale(Vector3.one)
-			arg_3_0._model.transform:SetParent(arg_3_0._modelRoot.transform, false)
-
-			arg_3_0._model.transform.localPosition = Vector3.zero
-
-			setActive(arg_3_0._model.transform, true)
-
-			if arg_3_1 then
-				arg_3_1()
-			end
-
-			arg_3_0:AttachOrbit(arg_3_3)
-			arg_3_0:sortAttachmentGO()
+			return
 		end
+
+		arg_3_0._modelRoot = GameObject.New(arg_3_0.prefabName .. "_root")
+
+		arg_3_0._modelRoot:AddComponent(typeof(RectTransform))
+
+		arg_3_0._model = arg_4_0
+
+		arg_3_0:Init()
+		arg_3_0:SetLocalScale(Vector3.one)
+		arg_3_0:SetModelScale(Vector3.one)
+		arg_3_0._model.transform:SetParent(arg_3_0._modelRoot.transform, false)
+
+		arg_3_0._model.transform.localPosition = Vector3.zero
+
+		setActive(arg_3_0._model.transform, true)
+
+		if arg_3_1 then
+			arg_3_1()
+		end
+
+		arg_3_0:AttachOrbit(arg_3_3)
+		arg_3_0:sortAttachmentGO()
 	end)
 end
 
@@ -63,24 +64,24 @@ function var_0_0.LoadLite(arg_5_0, arg_5_1, arg_5_2)
 		arg_5_2 = true
 	end
 
-	PoolMgr.GetInstance():GetSpineChar(arg_5_0.prefabName, arg_5_2, function(arg_6_0)
+	arg_5_0.requestLite = arg_5_0._loader:GetSpineChar(arg_5_0.prefabName, arg_5_2, function(arg_6_0)
 		assert(arg_6_0, "没有这个角色的模型  " .. arg_5_0.prefabName)
 
 		if arg_5_0.state == var_0_0.STATE_DISPOSE then
-			PoolMgr.GetInstance():ReturnSpineChar(arg_5_0.prefabName, arg_6_0)
-		else
-			arg_5_0._modelRoot = arg_6_0
-			arg_5_0._model = arg_6_0
+			return
+		end
 
-			arg_5_0:Init()
-			arg_5_0:SetLocalScale(Vector3.one)
-			arg_5_0:SetModelScale(Vector3.one)
+		arg_5_0._modelRoot = arg_6_0
+		arg_5_0._model = arg_6_0
 
-			arg_5_0._model.transform.localPosition = Vector3.zero
+		arg_5_0:Init()
+		arg_5_0:SetLocalScale(Vector3.one)
+		arg_5_0:SetModelScale(Vector3.one)
 
-			if arg_5_1 then
-				arg_5_1()
-			end
+		arg_5_0._model.transform.localPosition = Vector3.zero
+
+		if arg_5_1 then
+			arg_5_1()
 		end
 	end)
 end
@@ -112,13 +113,13 @@ function var_0_0.AttachOrbit(arg_8_0, arg_8_1)
 		if var_8_4 ~= "" then
 			local var_8_5 = var_8_2.orbit_ui_bound[1]
 			local var_8_6 = arg_8_0.ship and arg_8_0.ship:IsDoubleSkin() and true or false
-			local var_8_7 = arg_8_0._modleGraphic.Skeleton:FindBoneIndex("char1_" .. var_8_5)
-			local var_8_8 = arg_8_0._modleGraphic.Skeleton:FindBoneIndex("char2_" .. var_8_5)
+			local var_8_7 = arg_8_0._modleGraphic.Skeleton:FindBone("char1_" .. var_8_5)
+			local var_8_8 = arg_8_0._modleGraphic.Skeleton:FindBone("char2_" .. var_8_5)
 			local var_8_9 = var_8_2.double_char_bone
 			local var_8_10 = ys.Battle.BattleResourceManager.GetOrbitPath(var_8_4)
 
-			if var_8_6 and (var_8_7 >= 0 or var_8_8 > 0) or var_8_7 >= 0 and var_8_8 > 0 then
-				if var_8_8 >= 0 and var_8_9 and #var_8_9 > 0 and var_8_9[1] == 1 then
+			if var_8_6 and (var_8_7 or var_8_8) then
+				if var_8_8 and var_8_9 and #var_8_9 > 0 and var_8_9[1] == 1 then
 					arg_8_0:loadOrbitUI(var_8_10, var_8_0, var_8_4, "char2" .. "_" .. var_8_5, var_8_3, var_8_2)
 				end
 
@@ -126,7 +127,7 @@ function var_0_0.AttachOrbit(arg_8_0, arg_8_1)
 					arg_8_0:loadOrbitUI(var_8_10, var_8_0, var_8_4, var_8_5, var_8_3, var_8_2)
 				end
 
-				if var_8_7 >= 0 and var_8_9 and #var_8_9 > 0 and var_8_9[3] == 1 then
+				if var_8_7 and var_8_9 and #var_8_9 > 0 and var_8_9[3] == 1 then
 					arg_8_0:loadOrbitUI(var_8_10, var_8_0, var_8_4, "char1" .. "_" .. var_8_5, var_8_3, var_8_2)
 				end
 			else
@@ -137,7 +138,7 @@ function var_0_0.AttachOrbit(arg_8_0, arg_8_1)
 end
 
 function var_0_0.loadOrbitUI(arg_9_0, arg_9_1, arg_9_2, arg_9_3, arg_9_4, arg_9_5, arg_9_6)
-	ResourceMgr.Inst:getAssetAsync(arg_9_1, "", UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_10_0)
+	LoadAnyAsync(arg_9_1, "", nil, function(arg_10_0)
 		local var_10_0 = tf(arg_10_0).childCount
 
 		if var_10_0 > 1 then
@@ -147,7 +148,9 @@ function var_0_0.loadOrbitUI(arg_9_0, arg_9_1, arg_9_2, arg_9_3, arg_9_4, arg_9_
 		else
 			arg_9_0:CreateOrbitUI(0, arg_10_0, arg_9_2, arg_9_3, arg_9_4, arg_9_5, arg_9_6)
 		end
-	end), true, true)
+
+		GameObject.Destroy(arg_10_0)
+	end)
 end
 
 function var_0_0.CreateOrbitUI(arg_11_0, arg_11_1, arg_11_2, arg_11_3, arg_11_4, arg_11_5, arg_11_6, arg_11_7)
@@ -158,7 +161,7 @@ function var_0_0.CreateOrbitUI(arg_11_0, arg_11_1, arg_11_2, arg_11_3, arg_11_4,
 	local var_11_0 = arg_11_3 .. "_bound"
 	local var_11_1 = arg_11_7[var_11_0][1]
 	local var_11_2 = arg_11_7[var_11_0][2]
-	local var_11_3 = Object.Instantiate(arg_11_2)
+	local var_11_3 = instantiate(arg_11_2)
 	local var_11_4 = 0
 
 	if arg_11_1 ~= 0 then
@@ -600,7 +603,6 @@ function var_0_0.Dispose(arg_54_0)
 		arg_54_0._modleAnim:SetActionCallBack(nil)
 		arg_54_0:StopTweenShining()
 		arg_54_0:RevertMaterial()
-		PoolMgr.GetInstance():ReturnSpineChar(arg_54_0.prefabName, arg_54_0._model)
 		arg_54_0:SetVisible(true)
 		arg_54_0._modleGraphic.material:SetColor("_Color", Color.New(0, 0, 0, 0))
 
@@ -621,6 +623,18 @@ function var_0_0.Dispose(arg_54_0)
 	end
 
 	arg_54_0.state = var_0_0.STATE_DISPOSE
+
+	if arg_54_0.requestModel then
+		arg_54_0._loader:CancelRequest(arg_54_0.requestModel)
+
+		arg_54_0.requestModel = nil
+	end
+
+	if arg_54_0.requestLite then
+		arg_54_0._loader:CancelRequest(arg_54_0.requestLite)
+
+		arg_54_0.requestLite = nil
+	end
 end
 
 return var_0_0

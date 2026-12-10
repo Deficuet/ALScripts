@@ -1,5 +1,4 @@
 local var_0_0 = class("AtelierFormulaDetailYumiaView", import("view.activity.Atelier.base.AtelierFormulaDetailView"))
-local var_0_1 = import("Mgr.Pool.PoolPlural")
 
 function var_0_0.InitCustom(arg_1_0)
 	arg_1_0.atelierFormulaOverlayView = AtelierFormulaOverlayYumiaView.New(arg_1_0.layerFormulaDescriptionPanel, arg_1_0._parentClass)
@@ -39,8 +38,8 @@ function var_0_0.Show(arg_6_0, arg_6_1)
 
 	if not arg_6_0.nodePools then
 		arg_6_0.nodePools = {
-			core = var_0_1.New(arg_6_0._tf:Find("coreNode").gameObject, 100),
-			material = var_0_1.New(arg_6_0._tf:Find("materialNode").gameObject, 100)
+			core = PoolUtil.New(arg_6_0._tf:Find("coreNode").gameObject, 100),
+			material = PoolUtil.New(arg_6_0._tf:Find("materialNode").gameObject, 100)
 		}
 
 		table.Foreach(arg_6_0.nodePools, function(arg_7_0, arg_7_1)
@@ -55,7 +54,7 @@ function var_0_0.Show(arg_6_0, arg_6_1)
 		local var_8_0 = arg_6_0.nodePools[arg_8_0.GoType]
 		local var_8_1 = tf(arg_8_0.GO)
 
-		arg_6_0._parentClass.loader:ClearRequest(var_8_1)
+		arg_6_0._parentClass._loader:RemoveInst(var_8_1)
 
 		if not var_8_0:Enqueue(go(arg_8_0.GO)) then
 			setParent(go(arg_8_0.GO), arg_6_0.pluralRoot)
@@ -208,7 +207,7 @@ function var_0_0.FillNodeAndPlayAnim(arg_16_0, arg_16_1, arg_16_2, arg_16_3, arg
 				"ui/laisha_ui_wupinzhiru",
 				"ui/laisha_ui_baoshi"
 			}, function(arg_18_0, arg_18_1, arg_18_2)
-				var_16_0[arg_18_0] = arg_16_0._parentClass.loader:GetPrefab(arg_18_1, "", function(arg_19_0)
+				var_16_0[arg_18_0] = arg_16_0._parentClass._loader:GetPrefab(arg_18_1, "", true, function(arg_19_0)
 					setParent(arg_19_0, tf(arg_16_1.GO))
 					setAnchoredPosition(arg_19_0, Vector2.zero)
 
@@ -242,8 +241,8 @@ function var_0_0.FillNodeAndPlayAnim(arg_16_0, arg_16_1, arg_16_2, arg_16_3, arg
 			end, 0.5, nil)
 		end,
 		function(arg_24_0)
-			arg_16_0._parentClass.loader:ClearRequest(var_16_0[1])
-			arg_16_0._parentClass.loader:ClearRequest(var_16_0[2])
+			arg_16_0._parentClass._loader:CancelRequest(var_16_0[1])
+			arg_16_0._parentClass._loader:CancelRequest(var_16_0[2])
 			arg_16_0._parentClass:LoadingOff()
 			arg_16_0:RefreshBtn()
 			existCall(arg_16_3)

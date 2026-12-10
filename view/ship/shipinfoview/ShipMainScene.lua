@@ -37,14 +37,14 @@ function var_0_0.preload(arg_4_0, arg_4_1)
 
 	parallelAsync({
 		function(arg_5_0)
-			GetSpriteFromAtlasAsync("bg/star_level_bg_" .. var_4_0:rarity2bgPrintForGet(), "", arg_5_0)
+			LoadSpriteAsync("bg/star_level_bg_" .. var_4_0:rarity2bgPrintForGet(), "", arg_5_0)
 		end,
 		function(arg_6_0)
 			if arg_4_0.exited then
 				return
 			end
 
-			PoolMgr.GetInstance():PreloadUI("ShipDetailView", arg_6_0)
+			pg.PoolMgr.GetInstance():PreloadAsset("ui/ShipDetailView", "", nil, true, arg_6_0)
 		end
 	}, arg_4_1)
 end
@@ -336,7 +336,7 @@ function var_0_0.initPages(arg_28_0)
 
 	onButton(arg_28_0, arg_28_0.shipName, function()
 		if arg_28_0.shipVO.propose and not arg_28_0.shipVO:IsXIdol() then
-			if not pg.PushNotificationMgr.GetInstance():isEnableShipName() then
+			if not SettingsConst.GetConfigSettingsActivate(SettingsConst.DisplayCustomShipName) then
 				pg.TipsMgr.GetInstance():ShowTips(i18n("word_rename_switch_tip"))
 
 				return
@@ -520,7 +520,32 @@ function var_0_0.openHelpPage(arg_52_0, arg_52_1)
 end
 
 function var_0_0.showAwakenCompleteAni(arg_53_0, arg_53_1)
-	local function var_53_0()
+	local var_53_0 = {}
+	local var_53_1 = arg_53_0._tf:Find("AwakenCompleteWindows(Clone)")
+
+	if var_53_1 then
+		arg_53_0.awakenAni = go(var_53_1)
+	end
+
+	if not arg_53_0.awakenAni then
+		table.insert(var_53_0, function(arg_54_0)
+			if arg_53_0.requestAwaken then
+				arg_53_0._loader:CancelRequest(arg_53_0.requestAwaken)
+
+				arg_53_0.requestAwaken = nil
+			end
+
+			arg_53_0.requestAwaken = arg_53_0._loader:GetPrefab("ui/AwakenCompleteWindows", "", true, function(arg_55_0)
+				arg_55_0:SetActive(true)
+
+				arg_53_0.awakenAni = arg_55_0
+
+				arg_54_0()
+			end)
+		end)
+	end
+
+	seriesAsync(var_53_0, function()
 		arg_53_0.awakenAni:SetActive(true)
 
 		arg_53_0.awakenPlay = true
@@ -529,407 +554,389 @@ function var_0_0.showAwakenCompleteAni(arg_53_0, arg_53_1)
 			arg_53_0.awakenAni:GetComponent("Animator"):SetBool("endFlag", true)
 		end)
 
-		local var_54_0 = tf(arg_53_0.awakenAni)
+		local var_56_0 = tf(arg_53_0.awakenAni)
 
-		pg.UIMgr.GetInstance():BlurPanel(var_54_0)
-		setText(var_54_0:Find("window/desc"), arg_53_1)
-		var_54_0:GetComponent("DftAniEvent"):SetEndEvent(function(arg_56_0)
+		pg.UIMgr.GetInstance():BlurPanel(var_56_0)
+		setText(var_56_0:Find("window/desc"), arg_53_1)
+		var_56_0:GetComponent("DftAniEvent"):SetEndEvent(function(arg_58_0)
 			arg_53_0.awakenAni:GetComponent("Animator"):SetBool("endFlag", false)
-			pg.UIMgr.GetInstance():UnOverlayPanel(var_54_0, arg_53_0.common)
+			pg.UIMgr.GetInstance():UnOverlayPanel(var_56_0, arg_53_0.common)
 			arg_53_0.awakenAni:SetActive(false)
 
 			arg_53_0.awakenPlay = false
 		end)
-	end
-
-	local var_53_1 = arg_53_0._tf:Find("AwakenCompleteWindows(Clone)")
-
-	if var_53_1 then
-		arg_53_0.awakenAni = go(var_53_1)
-	end
-
-	if not arg_53_0.awakenAni then
-		PoolMgr.GetInstance():GetUI("AwakenCompleteWindows", true, function(arg_57_0)
-			arg_57_0:SetActive(true)
-
-			arg_53_0.awakenAni = arg_57_0
-
-			var_53_0()
-		end)
-	else
-		var_53_0()
-	end
+	end)
 end
 
-function var_0_0.updatePreference(arg_58_0, arg_58_1)
-	local var_58_0 = arg_58_1:getConfigTable()
-	local var_58_1 = arg_58_0.shipVO:getName()
+function var_0_0.updatePreference(arg_59_0, arg_59_1)
+	local var_59_0 = arg_59_1:getConfigTable()
+	local var_59_1 = arg_59_0.shipVO:getName()
 
-	setScrollText(arg_58_0.shipName:Find("nameRect/name_mask/Text"), var_58_1)
-	setText(arg_58_0.shipName:Find("english_name"), var_58_0.english_name)
-	setActive(arg_58_0.nameEditFlag, arg_58_1.propose and not arg_58_1:IsXIdol())
+	setScrollText(arg_59_0.shipName:Find("nameRect/name_mask/Text"), var_59_1)
+	setText(arg_59_0.shipName:Find("english_name"), var_59_0.english_name)
+	setActive(arg_59_0.nameEditFlag, arg_59_1.propose and not arg_59_1:IsXIdol())
 
-	local var_58_2 = GetSpriteFromAtlas("energy", arg_58_1:getEnergyPrint())
+	local var_59_2 = LoadSprite("energy", arg_59_1:getEnergyPrint())
 
-	if not var_58_2 then
+	if not var_59_2 then
 		warning("找不到疲劳")
 	end
 
-	setImageSprite(arg_58_0.energyTF, var_58_2, true)
-	setActive(arg_58_0.energyTF, true)
+	setImageSprite(arg_59_0.energyTF, var_59_2, true)
+	setActive(arg_59_0.energyTF, true)
 
-	local var_58_3 = arg_58_0.shipName:Find("stars")
+	local var_59_3 = arg_59_0.shipName:Find("stars")
 
-	removeAllChildren(var_58_3)
+	removeAllChildren(var_59_3)
 
-	local var_58_4 = arg_58_1:getStar()
-	local var_58_5 = arg_58_1:getMaxStar()
+	local var_59_4 = arg_59_1:getStar()
+	local var_59_5 = arg_59_1:getMaxStar()
 
-	for iter_58_0 = 1, var_58_5 do
-		local var_58_6 = cloneTplTo(arg_58_0.shipInfoStarTpl, var_58_3, "star_" .. iter_58_0)
+	for iter_59_0 = 1, var_59_5 do
+		local var_59_6 = cloneTplTo(arg_59_0.shipInfoStarTpl, var_59_3, "star_" .. iter_59_0)
 
-		setActive(var_58_6:Find("star_tpl"), iter_58_0 <= var_58_4)
-		setActive(var_58_6:Find("empty_star_tpl"), true)
+		setActive(var_59_6:Find("star_tpl"), iter_59_0 <= var_59_4)
+		setActive(var_59_6:Find("empty_star_tpl"), true)
 	end
 
 	if ShipViewConst.currentPage ~= ShipViewConst.PAGE.FASHION then
-		arg_58_0:loadPainting(arg_58_0.shipVO:getPainting())
-		arg_58_0:loadSkinBg(arg_58_0.shipVO:rarity2bgPrintForGet(), arg_58_0.shipVO:isBluePrintShip(), arg_58_0.shipVO:isMetaShip(), arg_58_0.isSpBg)
+		arg_59_0:loadPainting(arg_59_0.shipVO:getPainting())
+		arg_59_0:loadSkinBg(arg_59_0.shipVO:rarity2bgPrintForGet(), arg_59_0.shipVO:isBluePrintShip(), arg_59_0.shipVO:isMetaShip(), arg_59_0.isSpBg)
 	end
 
-	local var_58_7 = GetSpriteFromAtlas("shiptype", arg_58_1:getShipType())
+	local var_59_7 = LoadSprite("shiptype", arg_59_1:getShipType())
 
-	if not var_58_7 then
-		warning("找不到船形, shipConfigId: " .. arg_58_1.configId)
+	if not var_59_7 then
+		warning("找不到船形, shipConfigId: " .. arg_59_1.configId)
 	end
 
-	setImageSprite(arg_58_0.shipName:Find("type"), var_58_7, true)
+	setImageSprite(arg_59_0.shipName:Find("type"), var_59_7, true)
 end
 
-function var_0_0.doUpgradeMaxLeveAnim(arg_59_0, arg_59_1, arg_59_2, arg_59_3)
-	arg_59_0.inUpgradeAnim = true
+function var_0_0.doUpgradeMaxLeveAnim(arg_60_0, arg_60_1, arg_60_2, arg_60_3)
+	arg_60_0.inUpgradeAnim = true
 
-	arg_59_0.shipDetailView:DoLeveUpAnim(arg_59_1, arg_59_2, function()
-		if arg_59_3 then
-			arg_59_3()
+	arg_60_0.shipDetailView:DoLeveUpAnim(arg_60_1, arg_60_2, function()
+		if arg_60_3 then
+			arg_60_3()
 		end
 
-		arg_59_0.inUpgradeAnim = nil
+		arg_60_0.inUpgradeAnim = nil
 	end)
 end
 
-function var_0_0.addRingDragListenter(arg_61_0)
-	local var_61_0 = GetOrAddComponent(arg_61_0._tf, "EventTriggerListener")
-	local var_61_1
-	local var_61_2 = 0
-	local var_61_3
+function var_0_0.addRingDragListenter(arg_62_0)
+	local var_62_0 = GetOrAddComponent(arg_62_0._tf, "EventTriggerListener")
+	local var_62_1
+	local var_62_2 = 0
+	local var_62_3
 
-	var_61_0:AddBeginDragFunc(function()
-		var_61_2 = 0
-		var_61_1 = nil
+	var_62_0:AddBeginDragFunc(function()
+		var_62_2 = 0
+		var_62_1 = nil
 	end)
-	var_61_0:AddDragFunc(function(arg_63_0, arg_63_1)
-		if not arg_61_0.inPaintingView then
-			local var_63_0 = arg_63_1.position
+	var_62_0:AddDragFunc(function(arg_64_0, arg_64_1)
+		if not arg_62_0.inPaintingView then
+			local var_64_0 = arg_64_1.position
 
-			if not var_61_1 then
-				var_61_1 = var_63_0
+			if not var_62_1 then
+				var_62_1 = var_64_0
 			end
 
-			var_61_2 = var_63_0.x - var_61_1.x
+			var_62_2 = var_64_0.x - var_62_1.x
 		end
 	end)
-	var_61_0:AddDragEndFunc(function(arg_64_0, arg_64_1)
-		if not arg_61_0.inPaintingView then
-			if var_61_2 < -50 then
-				if not arg_61_0.isLoading then
-					arg_61_0:emit(ShipMainMediator.NEXTSHIP, -1)
+	var_62_0:AddDragEndFunc(function(arg_65_0, arg_65_1)
+		if not arg_62_0.inPaintingView then
+			if var_62_2 < -50 then
+				if not arg_62_0.isLoading then
+					arg_62_0:emit(ShipMainMediator.NEXTSHIP, -1)
 				end
-			elseif var_61_2 > 50 and not arg_61_0.isLoading then
-				arg_61_0:emit(ShipMainMediator.NEXTSHIP)
+			elseif var_62_2 > 50 and not arg_62_0.isLoading then
+				arg_62_0:emit(ShipMainMediator.NEXTSHIP)
 			end
 		end
 	end)
 end
 
-function var_0_0.showEnergyDesc(arg_65_0)
-	if arg_65_0.energyTimer then
+function var_0_0.showEnergyDesc(arg_66_0)
+	if arg_66_0.energyTimer then
 		return
 	end
 
-	setActive(arg_65_0.energyDescTF, true)
+	setActive(arg_66_0.energyDescTF, true)
 
-	local var_65_0, var_65_1 = arg_65_0.shipVO:getEnergyPrint()
+	local var_66_0, var_66_1 = arg_66_0.shipVO:getEnergyPrint()
 
-	setText(arg_65_0.energyText, i18n(var_65_1))
+	setText(arg_66_0.energyText, i18n(var_66_1))
 
-	arg_65_0.energyTimer = Timer.New(function()
-		setActive(arg_65_0.energyDescTF, false)
-		arg_65_0.energyTimer:Stop()
+	arg_66_0.energyTimer = Timer.New(function()
+		setActive(arg_66_0.energyDescTF, false)
+		arg_66_0.energyTimer:Stop()
 
-		arg_65_0.energyTimer = nil
+		arg_66_0.energyTimer = nil
 	end, 2, 1)
 
-	arg_65_0.energyTimer:Start()
+	arg_66_0.energyTimer:Start()
 end
 
-function var_0_0.displayShipWord(arg_67_0, arg_67_1, arg_67_2)
+function var_0_0.displayShipWord(arg_68_0, arg_68_1, arg_68_2)
 	if ShipViewConst.currentPage == ShipViewConst.PAGE.EQUIPMENT or ShipViewConst.currentPage == ShipViewConst.PAGE.UPGRADE then
-		rtf(arg_67_0.chat).localScale = Vector3.New(0, 0, 1)
+		rtf(arg_68_0.chat).localScale = Vector3.New(0, 0, 1)
 
 		return
 	end
 
-	if arg_67_2 or not arg_67_0.chatFlag then
-		arg_67_0.chatFlag = true
-		arg_67_0.chat.localScale = Vector3.zero
+	if arg_68_2 or not arg_68_0.chatFlag then
+		arg_68_0.chatFlag = true
+		arg_68_0.chat.localScale = Vector3.zero
 
-		setActive(arg_67_0.chat, true)
+		setActive(arg_68_0.chat, true)
 
-		arg_67_0.chat.localPosition = Vector3(arg_67_0.character.localPosition.x + 100, arg_67_0.chat.localPosition.y, 0)
+		arg_68_0.chat.localPosition = Vector3(arg_68_0.character.localPosition.x + 100, arg_68_0.chat.localPosition.y, 0)
 
-		local var_67_0 = arg_67_0.shipVO:getCVIntimacy()
+		local var_68_0 = arg_68_0.shipVO:getCVIntimacy()
 
-		if findTF(arg_67_0.nowPainting, "fitter").childCount > 0 then
-			ShipExpressionHelper.SetExpression(findTF(arg_67_0.nowPainting, "fitter"):GetChild(0), arg_67_0.paintingCode, arg_67_1, var_67_0)
+		if findTF(arg_68_0.nowPainting, "fitter").childCount > 0 then
+			ShipExpressionHelper.SetExpression(findTF(arg_68_0.nowPainting, "fitter"):GetChild(0), arg_68_0.paintingCode, arg_68_1, var_68_0)
 		end
 
-		local var_67_1, var_67_2, var_67_3 = ShipWordHelper.GetWordAndCV(arg_67_0.shipVO:getSkinId(), arg_67_1, nil, nil, var_67_0)
-		local var_67_4 = arg_67_0.chatText:GetComponent(typeof(Text))
+		local var_68_1, var_68_2, var_68_3 = ShipWordHelper.GetWordAndCV(arg_68_0.shipVO:getSkinId(), arg_68_1, nil, nil, var_68_0)
+		local var_68_4 = arg_68_0.chatText:GetComponent(typeof(Text))
 
 		if PLATFORM_CODE ~= PLATFORM_US then
-			setText(arg_67_0.chatText, SwitchSpecialChar(var_67_3))
+			setText(arg_68_0.chatText, SwitchSpecialChar(var_68_3))
 		else
-			var_67_4.fontSize = arg_67_0.initfontSize
+			var_68_4.fontSize = arg_68_0.initfontSize
 
-			setTextEN(arg_67_0.chatText, var_67_3)
+			setTextEN(arg_68_0.chatText, var_68_3)
 
-			while var_67_4.preferredHeight > arg_67_0.initChatTextH do
-				var_67_4.fontSize = var_67_4.fontSize - 2
+			while var_68_4.preferredHeight > arg_68_0.initChatTextH do
+				var_68_4.fontSize = var_68_4.fontSize - 2
 
-				setTextEN(arg_67_0.chatText, var_67_3)
+				setTextEN(arg_68_0.chatText, var_68_3)
 
-				if var_67_4.fontSize < 20 then
+				if var_68_4.fontSize < 20 then
 					break
 				end
 			end
 		end
 
-		if #var_67_4.text > CHAT_POP_STR_LEN then
-			var_67_4.alignment = TextAnchor.MiddleLeft
+		if #var_68_4.text > CHAT_POP_STR_LEN then
+			var_68_4.alignment = TextAnchor.MiddleLeft
 		else
-			var_67_4.alignment = TextAnchor.MiddleCenter
+			var_68_4.alignment = TextAnchor.MiddleCenter
 		end
 
-		local var_67_5 = var_67_4.preferredHeight + 120
+		local var_68_5 = var_68_4.preferredHeight + 120
 
-		if var_67_5 > arg_67_0.initChatBgH then
-			arg_67_0.chatBg.sizeDelta = Vector2.New(arg_67_0.chatBg.sizeDelta.x, var_67_5)
+		if var_68_5 > arg_68_0.initChatBgH then
+			arg_68_0.chatBg.sizeDelta = Vector2.New(arg_68_0.chatBg.sizeDelta.x, var_68_5)
 		else
-			arg_67_0.chatBg.sizeDelta = Vector2.New(arg_67_0.chatBg.sizeDelta.x, arg_67_0.initChatBgH)
+			arg_68_0.chatBg.sizeDelta = Vector2.New(arg_68_0.chatBg.sizeDelta.x, arg_68_0.initChatBgH)
 		end
 
-		local var_67_6 = var_0_4
+		local var_68_6 = var_0_4
 
-		local function var_67_7()
-			if arg_67_0.chatFlag then
-				if arg_67_0.chatani1Id then
-					LeanTween.cancel(arg_67_0.chatani1Id)
+		local function var_68_7()
+			if arg_68_0.chatFlag then
+				if arg_68_0.chatani1Id then
+					LeanTween.cancel(arg_68_0.chatani1Id)
 				end
 
-				if arg_67_0.chatani2Id then
-					LeanTween.cancel(arg_67_0.chatani2Id)
+				if arg_68_0.chatani2Id then
+					LeanTween.cancel(arg_68_0.chatani2Id)
 				end
 			end
 
-			arg_67_0.chatani1Id = LeanTween.scale(rtf(arg_67_0.chat.gameObject), Vector3.New(1, 1, 1), var_0_3):setEase(LeanTweenType.easeOutBack):setOnComplete(System.Action(function()
-				arg_67_0.chatani2Id = LeanTween.scale(rtf(arg_67_0.chat.gameObject), Vector3.New(0, 0, 1), var_0_3):setEase(LeanTweenType.easeInBack):setDelay(var_0_3 + var_67_6):setOnComplete(System.Action(function()
-					arg_67_0.chatFlag = nil
+			arg_68_0.chatani1Id = LeanTween.scale(rtf(arg_68_0.chat.gameObject), Vector3.New(1, 1, 1), var_0_3):setEase(LeanTweenType.easeOutBack):setOnComplete(System.Action(function()
+				arg_68_0.chatani2Id = LeanTween.scale(rtf(arg_68_0.chat.gameObject), Vector3.New(0, 0, 1), var_0_3):setEase(LeanTweenType.easeInBack):setDelay(var_0_3 + var_68_6):setOnComplete(System.Action(function()
+					arg_68_0.chatFlag = nil
 				end)).uniqueId
 			end)).uniqueId
 		end
 
-		if var_67_2 then
-			arg_67_0:StopPreVoice()
-			pg.CriMgr.GetInstance():PlaySoundEffect_V3(var_67_2, function(arg_71_0)
-				if arg_71_0 then
-					var_67_6 = arg_71_0:GetLength() * 0.001
+		if var_68_2 then
+			arg_68_0:StopPreVoice()
+			pg.CriMgr.GetInstance():PlaySoundEffect_V3(var_68_2, function(arg_72_0)
+				if arg_72_0 then
+					var_68_6 = arg_72_0:GetLength() * 0.001
 				end
 
-				var_67_7()
+				var_68_7()
 			end)
 
-			arg_67_0.preVoiceContent = var_67_2
+			arg_68_0.preVoiceContent = var_68_2
 		else
-			var_67_7()
+			var_68_7()
 		end
 	end
 end
 
-function var_0_0.StopPreVoice(arg_72_0)
-	if arg_72_0.preVoiceContent ~= nil then
-		pg.CriMgr.GetInstance():UnloadSoundEffect_V3(arg_72_0.preVoiceContent)
+function var_0_0.StopPreVoice(arg_73_0)
+	if arg_73_0.preVoiceContent ~= nil then
+		pg.CriMgr.GetInstance():UnloadSoundEffect_V3(arg_73_0.preVoiceContent)
 	end
 end
 
-function var_0_0.startChatTimer(arg_73_0)
-	if arg_73_0.chatFlag then
+function var_0_0.startChatTimer(arg_74_0)
+	if arg_74_0.chatFlag then
 		return
 	end
 
-	if arg_73_0.chatTimer then
-		arg_73_0.chatTimer:Stop()
+	if arg_74_0.chatTimer then
+		arg_74_0.chatTimer:Stop()
 
-		arg_73_0.chatTimer = nil
+		arg_74_0.chatTimer = nil
 	end
 
-	arg_73_0.chatTimer = Timer.New(function()
-		arg_73_0:displayShipWord(arg_73_0:getInitmacyWords())
+	arg_74_0.chatTimer = Timer.New(function()
+		arg_74_0:displayShipWord(arg_74_0:getInitmacyWords())
 	end, var_0_6, 1)
 
-	arg_73_0.chatTimer:Start()
+	arg_74_0.chatTimer:Start()
 end
 
-function var_0_0.hideShipWord(arg_75_0)
-	if arg_75_0.chatFlag then
-		if arg_75_0.chatani1Id then
-			LeanTween.cancel(arg_75_0.chatani1Id)
+function var_0_0.hideShipWord(arg_76_0)
+	if arg_76_0.chatFlag then
+		if arg_76_0.chatani1Id then
+			LeanTween.cancel(arg_76_0.chatani1Id)
 		end
 
-		if arg_75_0.chatani2Id then
-			LeanTween.cancel(arg_75_0.chatani2Id)
+		if arg_76_0.chatani2Id then
+			LeanTween.cancel(arg_76_0.chatani2Id)
 		end
 
-		LeanTween.scale(rtf(arg_75_0.chat.gameObject), Vector3.New(0, 0, 1), var_0_3):setEase(LeanTweenType.easeInBack):setOnComplete(System.Action(function()
-			arg_75_0.chatFlag = nil
+		LeanTween.scale(rtf(arg_76_0.chat.gameObject), Vector3.New(0, 0, 1), var_0_3):setEase(LeanTweenType.easeInBack):setOnComplete(System.Action(function()
+			arg_76_0.chatFlag = nil
 		end))
 	end
 
-	arg_75_0:StopPreVoice()
+	arg_76_0:StopPreVoice()
 end
 
-function var_0_0.gotoPage(arg_77_0, arg_77_1)
-	if arg_77_1 == ShipViewConst.PAGE.FASHION then
-		local function var_77_0()
-			arg_77_0:switchToPage(arg_77_1)
+function var_0_0.gotoPage(arg_78_0, arg_78_1)
+	if arg_78_1 == ShipViewConst.PAGE.FASHION then
+		local function var_78_0()
+			arg_78_0:switchToPage(arg_78_1)
 		end
 
-		arg_77_0:checkPaintingRes(var_77_0)
+		arg_78_0:checkPaintingRes(var_78_0)
 	else
-		triggerToggle(arg_77_0.togglesList[arg_77_1], true)
+		triggerToggle(arg_78_0.togglesList[arg_78_1], true)
 	end
 end
 
-function var_0_0.switchToPage(arg_79_0, arg_79_1, arg_79_2)
-	local function var_79_0(arg_80_0, arg_80_1)
-		setActive(arg_79_0.detailContainer, false)
+function var_0_0.switchToPage(arg_80_0, arg_80_1, arg_80_2)
+	local function var_80_0(arg_81_0, arg_81_1)
+		setActive(arg_80_0.detailContainer, false)
 
-		if arg_80_0 == ShipViewConst.PAGE.DETAIL then
-			setActive(arg_79_0.detailContainer, arg_80_1)
+		if arg_81_0 == ShipViewConst.PAGE.DETAIL then
+			setActive(arg_80_0.detailContainer, arg_81_1)
 
-			local var_80_0 = arg_80_1 and {
-				arg_79_0.detailContainer.rect.width + 200,
+			local var_81_0 = arg_81_1 and {
+				arg_80_0.detailContainer.rect.width + 200,
 				0
 			} or {
 				0,
-				arg_79_0.detailContainer.rect.width + 200
+				arg_80_0.detailContainer.rect.width + 200
 			}
 
-			shiftPanel(arg_79_0.detailContainer, var_80_0[2], 0, var_0_2, 0):setFrom(var_80_0[1])
-		elseif arg_80_0 == ShipViewConst.PAGE.EQUIPMENT then
-			local var_80_1 = {
-				-(arg_79_0.equipLCon.rect.width + 190),
+			shiftPanel(arg_80_0.detailContainer, var_81_0[2], 0, var_0_2, 0):setFrom(var_81_0[1])
+		elseif arg_81_0 == ShipViewConst.PAGE.EQUIPMENT then
+			local var_81_1 = {
+				-(arg_80_0.equipLCon.rect.width + 190),
 				190
 			}
-			local var_80_2 = {
-				arg_79_0.equipRCon.rect.width,
+			local var_81_2 = {
+				arg_80_0.equipRCon.rect.width,
 				10
 			}
-			local var_80_3 = {
-				-arg_79_0.equipBCon.rect.height,
+			local var_81_3 = {
+				-arg_80_0.equipBCon.rect.height,
 				0
 			}
-			local var_80_4 = arg_80_1 and 1 or 2
-			local var_80_5 = arg_80_1 and 2 or 1
+			local var_81_4 = arg_81_1 and 1 or 2
+			local var_81_5 = arg_81_1 and 2 or 1
 
-			shiftPanel(arg_79_0.equipLCon, var_80_1[var_80_5], 0, var_0_2, 0):setFrom(var_80_1[var_80_4])
-			shiftPanel(arg_79_0.equipRCon, var_80_2[var_80_5], 0, var_0_2, 0):setFrom(var_80_2[var_80_4])
-			shiftPanel(arg_79_0.equipBCon, 0, var_80_3[var_80_5], var_0_2, 0):setFrom(var_80_3[var_80_4])
-		elseif arg_80_0 == ShipViewConst.PAGE.FASHION then
-			local var_80_6 = arg_80_1 and {
-				arg_79_0.fashionContainer.rect.width + 150,
+			shiftPanel(arg_80_0.equipLCon, var_81_1[var_81_5], 0, var_0_2, 0):setFrom(var_81_1[var_81_4])
+			shiftPanel(arg_80_0.equipRCon, var_81_2[var_81_5], 0, var_0_2, 0):setFrom(var_81_2[var_81_4])
+			shiftPanel(arg_80_0.equipBCon, 0, var_81_3[var_81_5], var_0_2, 0):setFrom(var_81_3[var_81_4])
+		elseif arg_81_0 == ShipViewConst.PAGE.FASHION then
+			local var_81_6 = arg_81_1 and {
+				arg_80_0.fashionContainer.rect.width + 150,
 				0
 			} or {
 				0,
-				arg_79_0.fashionContainer.rect.width + 150
+				arg_80_0.fashionContainer.rect.width + 150
 			}
 
-			shiftPanel(arg_79_0.fashionContainer, var_80_6[2], 0, var_0_2, 0):setFrom(var_80_6[1])
+			shiftPanel(arg_80_0.fashionContainer, var_81_6[2], 0, var_0_2, 0):setFrom(var_81_6[1])
 
-			if arg_80_1 then
-				arg_79_0.shipFashionView:ActionInvoke("UpdateFashion")
+			if arg_81_1 then
+				arg_80_0.shipFashionView:ActionInvoke("UpdateFashion")
 			end
-		elseif arg_80_0 == ShipViewConst.PAGE.INTENSIFY then
-			if arg_80_1 then
-				arg_79_0:emit(ShipMainMediator.OPEN_INTENSIFY)
+		elseif arg_81_0 == ShipViewConst.PAGE.INTENSIFY then
+			if arg_81_1 then
+				arg_80_0:emit(ShipMainMediator.OPEN_INTENSIFY)
 			else
-				arg_79_0:emit(ShipMainMediator.CLOSE_INTENSIFY)
+				arg_80_0:emit(ShipMainMediator.CLOSE_INTENSIFY)
 			end
-		elseif arg_80_0 == ShipViewConst.PAGE.UPGRADE then
-			if arg_80_1 then
-				arg_79_0:emit(ShipMainMediator.ON_UPGRADE)
+		elseif arg_81_0 == ShipViewConst.PAGE.UPGRADE then
+			if arg_81_1 then
+				arg_80_0:emit(ShipMainMediator.ON_UPGRADE)
 			else
-				arg_79_0:emit(ShipMainMediator.CLOSE_UPGRADE)
+				arg_80_0:emit(ShipMainMediator.CLOSE_UPGRADE)
 			end
-		elseif arg_80_0 == ShipViewConst.PAGE.REMOULD then
-			if arg_80_1 then
-				arg_79_0:emit(ShipMainMediator.OPEN_REMOULD)
+		elseif arg_81_0 == ShipViewConst.PAGE.REMOULD then
+			if arg_81_1 then
+				arg_80_0:emit(ShipMainMediator.OPEN_REMOULD)
 			else
-				arg_79_0:emit(ShipMainMediator.CLOSE_REMOULD)
+				arg_80_0:emit(ShipMainMediator.CLOSE_REMOULD)
 			end
 		end
 
-		arg_79_0:blurPage(arg_80_0, arg_80_1)
+		arg_80_0:blurPage(arg_81_0, arg_81_1)
 
-		if arg_80_0 ~= ShipViewConst.PAGE.FASHION then
-			arg_79_0.fashionSkinId = arg_79_0.shipVO:getSkinId()
+		if arg_81_0 ~= ShipViewConst.PAGE.FASHION then
+			arg_80_0.fashionSkinId = arg_80_0.shipVO:getSkinId()
 
-			arg_79_0:loadPainting(arg_79_0.shipVO:getPainting())
+			arg_80_0:loadPainting(arg_80_0.shipVO:getPainting())
 		end
 
-		local var_80_7 = not ShipViewConst.IsSubLayerPage(arg_80_0)
-		local var_80_8 = arg_79_0.bgEffect and arg_79_0.bgEffect[arg_79_0.shipVO:getRarity()]
+		local var_81_7 = not ShipViewConst.IsSubLayerPage(arg_81_0)
+		local var_81_8 = arg_80_0.bgEffect and arg_80_0.bgEffect[arg_80_0.shipVO:getRarity()]
 
-		if var_80_8 then
-			setActive(var_80_8, arg_80_0 ~= ShipViewConst.PAGE.REMOULD and arg_79_0.shipVO.bluePrintFlag and arg_79_0.shipVO.bluePrintFlag == 0)
-			arg_79_0:changePaintingSortLayer(true)
+		if var_81_8 then
+			setActive(var_81_8, arg_81_0 ~= ShipViewConst.PAGE.REMOULD and arg_80_0.shipVO.bluePrintFlag and arg_80_0.shipVO.bluePrintFlag == 0)
+			arg_80_0:changePaintingSortLayer(true)
 		end
 
-		setActive(arg_79_0.helpBtn, var_80_7)
+		setActive(arg_80_0.helpBtn, var_81_7)
 	end
 
 	function switchHandler()
-		if arg_79_1 == ShipViewConst.currentPage and arg_79_2 then
-			var_79_0(arg_79_1, true)
-		elseif arg_79_1 ~= ShipViewConst.currentPage then
+		if arg_80_1 == ShipViewConst.currentPage and arg_80_2 then
+			var_80_0(arg_80_1, true)
+		elseif arg_80_1 ~= ShipViewConst.currentPage then
 			if ShipViewConst.currentPage then
-				var_79_0(ShipViewConst.currentPage, false)
+				var_80_0(ShipViewConst.currentPage, false)
 			end
 
-			ShipViewConst.currentPage = arg_79_1
-			arg_79_0.contextData.page = arg_79_1
+			ShipViewConst.currentPage = arg_80_1
+			arg_80_0.contextData.page = arg_80_1
 
-			var_79_0(arg_79_1, true)
-			arg_79_0:switchPainting()
+			var_80_0(arg_80_1, true)
+			arg_80_0:switchPainting()
 		end
 	end
 
-	if arg_79_0.viewList[arg_79_1] ~= nil then
-		local var_79_1 = arg_79_0.viewList[arg_79_1]
+	if arg_80_0.viewList[arg_80_1] ~= nil then
+		local var_80_1 = arg_80_0.viewList[arg_80_1]
 
-		if not var_79_1:GetLoaded() then
-			var_79_1:Load()
-			var_79_1:CallbackInvoke(switchHandler)
+		if not var_80_1:GetLoaded() then
+			var_80_1:Load()
+			var_80_1:CallbackInvoke(switchHandler)
 		else
 			switchHandler()
 		end
@@ -938,219 +945,190 @@ function var_0_0.switchToPage(arg_79_0, arg_79_1, arg_79_2)
 	end
 end
 
-function var_0_0.blurPage(arg_82_0, arg_82_1, arg_82_2)
-	if arg_82_1 == ShipViewConst.PAGE.DETAIL then
-		arg_82_0.shipDetailView:ActionInvoke("OnSelected", arg_82_2)
-	elseif arg_82_1 == ShipViewConst.PAGE.EQUIPMENT then
-		arg_82_0.shipEquipView:ActionInvoke("OnSelected", arg_82_2)
-	elseif arg_82_1 == ShipViewConst.PAGE.FASHION then
-		arg_82_0.shipFashionView:ActionInvoke("OnSelected", arg_82_2)
-	elseif arg_82_1 == ShipViewConst.PAGE.INTENSIFY then
+function var_0_0.blurPage(arg_83_0, arg_83_1, arg_83_2)
+	if arg_83_1 == ShipViewConst.PAGE.DETAIL then
+		arg_83_0.shipDetailView:ActionInvoke("OnSelected", arg_83_2)
+	elseif arg_83_1 == ShipViewConst.PAGE.EQUIPMENT then
+		arg_83_0.shipEquipView:ActionInvoke("OnSelected", arg_83_2)
+	elseif arg_83_1 == ShipViewConst.PAGE.FASHION then
+		arg_83_0.shipFashionView:ActionInvoke("OnSelected", arg_83_2)
+	elseif arg_83_1 == ShipViewConst.PAGE.INTENSIFY then
 		-- block empty
-	elseif arg_82_1 == ShipViewConst.PAGE.UPGRADE then
+	elseif arg_83_1 == ShipViewConst.PAGE.UPGRADE then
 		-- block empty
-	elseif arg_82_1 == ShipViewConst.PAGE.REMOULD then
+	elseif arg_83_1 == ShipViewConst.PAGE.REMOULD then
 		-- block empty
 	end
 end
 
-function var_0_0.switchPainting(arg_83_0)
-	setActive(arg_83_0.shipInfo, not ShipViewConst.IsSubLayerPage(ShipViewConst.currentPage))
-	setActive(arg_83_0.shipName, not ShipViewConst.IsSubLayerPage(ShipViewConst.currentPage))
+function var_0_0.switchPainting(arg_84_0)
+	setActive(arg_84_0.shipInfo, not ShipViewConst.IsSubLayerPage(ShipViewConst.currentPage))
+	setActive(arg_84_0.shipName, not ShipViewConst.IsSubLayerPage(ShipViewConst.currentPage))
 
 	if ShipViewConst.currentPage == ShipViewConst.PAGE.EQUIPMENT then
-		shiftPanel(arg_83_0.shipInfo, -20, 0, var_0_2, 0)
+		shiftPanel(arg_84_0.shipInfo, -20, 0, var_0_2, 0)
 
-		arg_83_0.paintingFrameName = "zhuangbei"
+		arg_84_0.paintingFrameName = "zhuangbei"
 	else
-		shiftPanel(arg_83_0.shipInfo, -460, 0, var_0_2, 0)
+		shiftPanel(arg_84_0.shipInfo, -460, 0, var_0_2, 0)
 
-		arg_83_0.paintingFrameName = "chuanwu"
+		arg_84_0.paintingFrameName = "chuanwu"
 	end
 
-	local var_83_0 = GetOrAddComponent(findTF(arg_83_0.nowPainting, "fitter"), "PaintingScaler")
+	local var_84_0 = GetOrAddComponent(findTF(arg_84_0.nowPainting, "fitter"), "PaintingScaler")
 
-	var_83_0:Snapshoot()
+	var_84_0:Snapshoot()
 
-	var_83_0.FrameName = arg_83_0.paintingFrameName
+	var_84_0.FrameName = arg_84_0.paintingFrameName
 
-	local var_83_1 = LeanTween.value(go(arg_83_0.nowPainting), 0, 1, var_0_2):setOnUpdate(System.Action_float(function(arg_84_0)
-		var_83_0.Tween = arg_84_0
-		arg_83_0.chat.localPosition = Vector3(arg_83_0.character.localPosition.x + 100, arg_83_0.chat.localPosition.y, 0)
+	local var_84_1 = LeanTween.value(go(arg_84_0.nowPainting), 0, 1, var_0_2):setOnUpdate(System.Action_float(function(arg_85_0)
+		var_84_0.Tween = arg_85_0
+		arg_84_0.chat.localPosition = Vector3(arg_84_0.character.localPosition.x + 100, arg_84_0.chat.localPosition.y, 0)
 	end)):setEase(LeanTweenType.easeInOutSine)
 end
 
-function var_0_0.setPreOrNext(arg_85_0, arg_85_1, arg_85_2)
-	if arg_85_1 then
-		arg_85_0.isRight = true
+function var_0_0.setPreOrNext(arg_86_0, arg_86_1, arg_86_2)
+	if arg_86_1 then
+		arg_86_0.isRight = true
 	else
-		arg_85_0.isRight = false
+		arg_86_0.isRight = false
 	end
 
-	if arg_85_0.shipVO:getGroupId() ~= arg_85_2:getGroupId() then
-		arg_85_0.switchCnt = (arg_85_0.switchCnt or 0) + 1
-	end
-
-	if arg_85_0.switchCnt and arg_85_0.switchCnt >= 10 then
-		gcAll()
-
-		arg_85_0.switchCnt = 0
+	if arg_86_0.shipVO:getGroupId() ~= arg_86_2:getGroupId() then
+		arg_86_0.switchCnt = (arg_86_0.switchCnt or 0) + 1
 	end
 end
 
-function var_0_0.loadPainting(arg_86_0, arg_86_1, arg_86_2)
-	local var_86_0 = arg_86_1
+function var_0_0.loadPainting(arg_87_0, arg_87_1, arg_87_2)
+	local var_87_0 = arg_87_1
 
-	arg_86_1 = MainMeshImagePainting.StaticGetPaintingName(var_86_0)
+	arg_87_1 = MainMeshImagePainting.StaticGetPaintingName(var_87_0)
 
-	if arg_86_0.isLoading == true then
+	if arg_87_0.isLoading == true then
 		return
 	end
 
-	for iter_86_0, iter_86_1 in pairs(arg_86_0.tablePainting) do
-		iter_86_1.localScale = Vector3(1, 1, 1)
+	for iter_87_0, iter_87_1 in pairs(arg_87_0.tablePainting) do
+		iter_87_1.localScale = Vector3(1, 1, 1)
 	end
 
-	if arg_86_0.LoadShipVOId and not arg_86_2 and arg_86_0.LoadShipVOId == arg_86_0.shipVO.id and arg_86_0.LoadPaintingCode == arg_86_1 and not arg_86_2 then
+	if arg_87_0.LoadShipVOId and not arg_87_2 and arg_87_0.LoadShipVOId == arg_87_0.shipVO.id and arg_87_0.LoadPaintingCode == arg_87_1 and not arg_87_2 then
 		return
 	end
 
-	local var_86_1 = 0
-	local var_86_2 = arg_86_0.isRight and 1800 or -1800
-	local var_86_3 = arg_86_0:getPaintingFromTable(false)
+	local var_87_1 = 0
+	local var_87_2 = arg_87_0.isRight and 1800 or -1800
+	local var_87_3 = arg_87_0:getPaintingFromTable(false)
 
-	arg_86_0.isLoading = true
+	arg_87_0.isLoading = true
 
-	local var_86_4 = arg_86_0.paintingCode
-	local var_86_5 = {}
+	local var_87_4 = arg_87_0.paintingCode
+	local var_87_5 = {}
 
-	if var_86_3 then
-		table.insert(var_86_5, function(arg_87_0)
-			local var_87_0 = var_86_3:GetComponent(typeof(RectTransform))
-			local var_87_1 = var_86_3:GetComponent(typeof(CanvasGroup))
+	if var_87_3 then
+		table.insert(var_87_5, function(arg_88_0)
+			local var_88_0 = var_87_3:GetComponent(typeof(RectTransform))
+			local var_88_1 = var_87_3:GetComponent(typeof(CanvasGroup))
 
-			LeanTween.cancel(go(var_87_1))
-			LeanTween.alphaCanvas(var_87_1, 0, 0.3):setFrom(1):setUseEstimatedTime(true)
-			LeanTween.moveX(var_87_0, -var_86_2, 0.3):setFrom(0):setOnComplete(System.Action(function()
-				retPaintingPrefab(var_86_3, var_86_4)
-				arg_87_0()
+			LeanTween.cancel(go(var_88_1))
+			LeanTween.alphaCanvas(var_88_1, 0, 0.3):setFrom(1):setUseEstimatedTime(true)
+			LeanTween.moveX(var_88_0, -var_87_2, 0.3):setFrom(0):setOnComplete(System.Action(function()
+				arg_87_0._loader:RemoveInst(var_87_3)
+				arg_88_0()
 			end))
 		end)
 	end
 
-	local var_86_6 = arg_86_0:getPaintingFromTable(true)
+	local var_87_6 = arg_87_0:getPaintingFromTable(true)
 
-	arg_86_0.paintingCode = arg_86_1
+	arg_87_0.paintingCode = arg_87_1
 
-	if arg_86_0.paintingCode and var_86_6 then
-		local var_86_7 = var_86_6:GetComponent(typeof(RectTransform))
+	if arg_87_0.paintingCode and var_87_6 then
+		local var_87_7 = var_87_6:GetComponent(typeof(RectTransform))
 
-		table.insert(var_86_5, function(arg_89_0)
-			arg_86_0.nowPainting = var_86_6
+		table.insert(var_87_5, function(arg_90_0)
+			arg_87_0.nowPainting = var_87_6
 
-			LoadPaintingPrefabAsync(var_86_6, var_86_0, arg_86_0.paintingCode, arg_86_0.paintingFrameName or "chuanwu", function()
-				local var_90_0 = arg_86_0.shipVO:getCVIntimacy()
-				local var_90_1 = arg_86_0:getInitmacyWords()
+			arg_87_0._loader:GetPaintingPrefab({
+				var_87_6,
+				arg_87_0.paintingCode,
+				arg_87_0.paintingFrameName or "chuanwu"
+			}, true, function()
+				local var_91_0 = arg_87_0.shipVO:getCVIntimacy()
+				local var_91_1 = arg_87_0:getInitmacyWords()
 
-				ShipExpressionHelper.SetExpression(findTF(var_86_6, "fitter"):GetChild(0), arg_86_0.paintingCode, var_90_1, var_90_0)
-				arg_89_0()
+				ShipExpressionHelper.SetExpression(findTF(var_87_6, "fitter"):GetChild(0), arg_87_0.paintingCode, var_91_1, var_91_0)
+				arg_90_0()
 			end)
 		end)
-		table.insert(var_86_5, function(arg_91_0)
-			LeanTween.cancel(go(var_86_7))
-			LeanTween.moveX(var_86_7, 0, 0.3):setFrom(var_86_2):setOnComplete(System.Action(arg_91_0))
+		table.insert(var_87_5, function(arg_92_0)
+			LeanTween.cancel(go(var_87_7))
+			LeanTween.moveX(var_87_7, 0, 0.3):setFrom(var_87_2):setOnComplete(System.Action(arg_92_0))
 
-			local var_91_0 = var_86_6:GetComponent(typeof(CanvasGroup))
+			local var_92_0 = var_87_6:GetComponent(typeof(CanvasGroup))
 
-			LeanTween.alphaCanvas(var_91_0, 1, 0.3):setFrom(0):setUseEstimatedTime(true)
+			LeanTween.alphaCanvas(var_92_0, 1, 0.3):setFrom(0):setUseEstimatedTime(true)
 		end)
 	end
 
-	parallelAsync(var_86_5, function()
-		arg_86_0.LoadShipVOId = arg_86_0.shipVO.id
-		arg_86_0.LoadPaintingCode = arg_86_1
-		arg_86_0.isLoading = false
+	parallelAsync(var_87_5, function()
+		arg_87_0.LoadShipVOId = arg_87_0.shipVO.id
+		arg_87_0.LoadPaintingCode = arg_87_1
+		arg_87_0.isLoading = false
 	end)
 end
 
-function var_0_0.getPaintingFromTable(arg_93_0, arg_93_1)
-	if arg_93_0.tablePainting == nil then
+function var_0_0.getPaintingFromTable(arg_94_0, arg_94_1)
+	if arg_94_0.tablePainting == nil then
 		print("self.tablePainting为空")
 
 		return
 	end
 
-	for iter_93_0 = 1, #arg_93_0.tablePainting do
-		if findTF(arg_93_0.tablePainting[iter_93_0], "fitter").childCount == 0 then
-			if arg_93_1 == true and arg_93_0.tablePainting[iter_93_0] then
-				return arg_93_0.tablePainting[iter_93_0]
+	for iter_94_0 = 1, #arg_94_0.tablePainting do
+		if findTF(arg_94_0.tablePainting[iter_94_0], "fitter").childCount == 0 then
+			if arg_94_1 == true and arg_94_0.tablePainting[iter_94_0] then
+				return arg_94_0.tablePainting[iter_94_0]
 			end
-		elseif arg_93_1 == false and arg_93_0.tablePainting[iter_93_0] then
-			return arg_93_0.tablePainting[iter_93_0]
+		elseif arg_94_1 == false and arg_94_0.tablePainting[iter_94_0] then
+			return arg_94_0.tablePainting[iter_94_0]
 		end
 	end
 end
 
-function var_0_0.loadSkinBg(arg_94_0, arg_94_1, arg_94_2, arg_94_3, arg_94_4)
-	if not arg_94_0.bgEffect then
-		arg_94_0.bgEffect = {}
+function var_0_0.loadSkinBg(arg_95_0, arg_95_1, arg_95_2, arg_95_3, arg_95_4)
+	if not arg_95_0.bgEffect then
+		arg_95_0.bgEffect = {}
 	end
 
-	if arg_94_0.shipSkinBg ~= arg_94_1 or arg_94_0.isDesign ~= arg_94_2 or arg_94_0.isMeta ~= arg_94_3 then
-		arg_94_0.shipSkinBg = arg_94_1
-		arg_94_0.isDesign = arg_94_2
-		arg_94_0.isMeta = arg_94_3
+	if arg_95_0.shipSkinBg ~= arg_95_1 or arg_95_0.isDesign ~= arg_95_2 or arg_95_0.isMeta ~= arg_95_3 then
+		arg_95_0.shipSkinBg = arg_95_1
+		arg_95_0.isDesign = arg_95_2
+		arg_95_0.isMeta = arg_95_3
 
-		if arg_94_0.isDesign then
-			if arg_94_0.metaBg then
-				setActive(arg_94_0.metaBg, false)
+		if arg_95_0.isDesign then
+			if arg_95_0.metaBg then
+				setActive(arg_95_0.metaBg, false)
 			end
 
-			if arg_94_0.bgEffect then
-				for iter_94_0, iter_94_1 in pairs(arg_94_0.bgEffect) do
-					setActive(iter_94_1, false)
+			if arg_95_0.bgEffect then
+				for iter_95_0, iter_95_1 in pairs(arg_95_0.bgEffect) do
+					setActive(iter_95_1, false)
 				end
 			end
 
-			if arg_94_0.designBg and arg_94_0.designName ~= "raritydesign" .. arg_94_0.shipVO:getRarity() then
-				PoolMgr.GetInstance():ReturnUI(arg_94_0.designName, arg_94_0.designBg)
+			if not arg_95_0.requestDesign or arg_95_0.designName ~= "raritydesign" .. arg_95_0.shipVO:getRarity() then
+				if arg_95_0.requestDesign then
+					arg_95_0._loader:CancelRequest(arg_95_0.requestDesign)
 
-				arg_94_0.designBg = nil
-			end
+					arg_95_0.requestDesign = nil
+				end
 
-			if not arg_94_0.designBg then
-				PoolMgr.GetInstance():GetUI("raritydesign" .. arg_94_0.shipVO:getRarity(), true, function(arg_95_0)
-					arg_94_0.designBg = arg_95_0
-					arg_94_0.designName = "raritydesign" .. arg_94_0.shipVO:getRarity()
+				arg_95_0.designName = "raritydesign" .. arg_95_0.shipVO:getRarity()
+				arg_95_0.requestDesign = arg_95_0._loader:GetPrefab("ui/" .. arg_95_0.designName, "", true, function(arg_96_0)
+					arg_95_0.designBg = arg_96_0
 
-					arg_95_0.transform:SetParent(arg_94_0._tf, false)
-
-					arg_95_0.transform.localPosition = Vector3(1, 1, 1)
-					arg_95_0.transform.localScale = Vector3(1, 1, 1)
-
-					arg_95_0.transform:SetSiblingIndex(1)
-					setActive(arg_95_0, true)
-				end)
-			else
-				setActive(arg_94_0.designBg, true)
-			end
-		elseif arg_94_0.isMeta then
-			if arg_94_0.designBg then
-				setActive(arg_94_0.designBg, false)
-			end
-
-			if arg_94_0.metaBg and arg_94_0.metaName ~= "raritymeta" .. arg_94_0.shipVO:getRarity() then
-				PoolMgr.GetInstance():ReturnUI(arg_94_0.metaName, arg_94_0.metaBg)
-
-				arg_94_0.metaBg = nil
-			end
-
-			if not arg_94_0.metaBg then
-				PoolMgr.GetInstance():GetUI("raritymeta" .. arg_94_0.shipVO:getRarity(), true, function(arg_96_0)
-					arg_94_0.metaBg = arg_96_0
-					arg_94_0.metaName = "raritymeta" .. arg_94_0.shipVO:getRarity()
-
-					arg_96_0.transform:SetParent(arg_94_0._tf, false)
+					arg_96_0.transform:SetParent(arg_95_0._tf, false)
 
 					arg_96_0.transform.localPosition = Vector3(1, 1, 1)
 					arg_96_0.transform.localScale = Vector3(1, 1, 1)
@@ -1158,366 +1136,384 @@ function var_0_0.loadSkinBg(arg_94_0, arg_94_1, arg_94_2, arg_94_3, arg_94_4)
 					arg_96_0.transform:SetSiblingIndex(1)
 					setActive(arg_96_0, true)
 				end)
-			else
-				setActive(arg_94_0.metaBg, true)
+			elseif arg_95_0.designBg then
+				setActive(arg_95_0.designBg, true)
+			end
+		elseif arg_95_0.isMeta then
+			if arg_95_0.designBg then
+				setActive(arg_95_0.designBg, false)
+			end
+
+			if not arg_95_0.requestMeta or arg_95_0.metaName ~= "raritymeta" .. arg_95_0.shipVO:getRarity() then
+				if arg_95_0.requestMeta then
+					arg_95_0._loader:CancelRequest(arg_95_0.requestMeta)
+
+					arg_95_0.requestMeta = nil
+				end
+
+				arg_95_0.metaName = "raritymeta" .. arg_95_0.shipVO:getRarity()
+				arg_95_0.requestMeta = arg_95_0._loader:GetPrefab("ui/" .. arg_95_0.metaName, "", true, function(arg_97_0)
+					arg_95_0.metaBg = arg_97_0
+
+					arg_97_0.transform:SetParent(arg_95_0._tf, false)
+
+					arg_97_0.transform.localPosition = Vector3(1, 1, 1)
+					arg_97_0.transform.localScale = Vector3(1, 1, 1)
+
+					arg_97_0.transform:SetSiblingIndex(1)
+					setActive(arg_97_0, true)
+				end)
+			elseif arg_95_0.metaBg then
+				setActive(arg_95_0.metaBg, true)
 			end
 		else
-			if arg_94_0.designBg then
-				setActive(arg_94_0.designBg, false)
+			if arg_95_0.designBg then
+				setActive(arg_95_0.designBg, false)
 			end
 
-			if arg_94_0.metaBg then
-				setActive(arg_94_0.metaBg, false)
+			if arg_95_0.metaBg then
+				setActive(arg_95_0.metaBg, false)
 			end
 
-			for iter_94_2 = 1, 5 do
-				local var_94_0 = arg_94_0.shipVO:getRarity()
+			for iter_95_2 = 1, 5 do
+				local var_95_0 = arg_95_0.shipVO:getRarity()
 
-				if arg_94_0.bgEffect[iter_94_2] then
-					setActive(arg_94_0.bgEffect[iter_94_2], iter_94_2 == var_94_0 and ShipViewConst.currentPage ~= ShipViewConst.PAGE.REMOULD and not arg_94_4)
-				elseif var_94_0 > 2 and var_94_0 == iter_94_2 and not arg_94_4 then
-					PoolMgr.GetInstance():GetUI("al_bg02_" .. var_94_0 - 1, true, function(arg_97_0)
-						arg_94_0.bgEffect[iter_94_2] = arg_97_0
+				if arg_95_0.bgEffect[iter_95_2] then
+					setActive(arg_95_0.bgEffect[iter_95_2], iter_95_2 == var_95_0 and ShipViewConst.currentPage ~= ShipViewConst.PAGE.REMOULD and not arg_95_4)
+				elseif var_95_0 > 2 and var_95_0 == iter_95_2 and not arg_95_4 then
+					arg_95_0._loader:GetPrefab("ui/al_bg02_" .. var_95_0 - 1, "", true, function(arg_98_0)
+						arg_95_0.bgEffect[iter_95_2] = arg_98_0
 
-						arg_97_0.transform:SetParent(arg_94_0._tf, false)
+						arg_98_0.transform:SetParent(arg_95_0._tf, false)
 
-						arg_97_0.transform.localPosition = Vector3(0, 0, 0)
-						arg_97_0.transform.localScale = Vector3(1, 1, 1)
+						arg_98_0.transform.localPosition = Vector3(0, 0, 0)
+						arg_98_0.transform.localScale = Vector3(1, 1, 1)
 
-						arg_97_0.transform:SetSiblingIndex(1)
-						setActive(arg_97_0, not ShipViewConst.IsSubLayerPage(ShipViewConst.currentPage))
+						arg_98_0.transform:SetSiblingIndex(1)
+						setActive(arg_98_0, not ShipViewConst.IsSubLayerPage(ShipViewConst.currentPage))
 					end)
 				end
 
-				arg_94_0:changePaintingSortLayer(true)
+				arg_95_0:changePaintingSortLayer(true)
 			end
 		end
 
-		GetSpriteFromAtlasAsync("bg/star_level_bg_" .. arg_94_1, "", function(arg_98_0)
-			if not arg_94_0.exited and arg_94_0.shipSkinBg == arg_94_1 then
-				setImageSprite(arg_94_0.background, arg_98_0)
+		LoadSpriteAsync("bg/star_level_bg_" .. arg_95_1, "", function(arg_99_0)
+			if not arg_95_0.exited and arg_95_0.shipSkinBg == arg_95_1 then
+				setImageSprite(arg_95_0.background, arg_99_0)
 			end
 		end)
 	end
 end
 
-function var_0_0.changePaintingSortLayer(arg_99_0, arg_99_1)
-	local var_99_0
-	local var_99_1 = arg_99_1 and 12 or -1
+function var_0_0.changePaintingSortLayer(arg_100_0, arg_100_1)
+	local var_100_0
+	local var_100_1 = arg_100_1 and 12 or -1
 
-	for iter_99_0, iter_99_1 in ipairs(arg_99_0.tablePainting) do
-		GetComponent(iter_99_1, typeof(Canvas)).sortingOrder = var_99_1
+	for iter_100_0, iter_100_1 in ipairs(arg_100_0.tablePainting) do
+		GetComponent(iter_100_1, typeof(Canvas)).sortingOrder = var_100_1
 	end
 
-	if arg_99_1 then
-		local var_99_2 = arg_99_0.shipVO:getRarity()
+	if arg_100_1 then
+		local var_100_2 = arg_100_0.shipVO:getRarity()
 
-		if arg_99_0.isDesign and arg_99_0.designBg then
-			setActive(arg_99_0.designBg, true)
-		elseif arg_99_0.bgEffect and var_99_2 and arg_99_0.bgEffect[var_99_2] then
-			setActive(arg_99_0.bgEffect[var_99_2], true)
+		if arg_100_0.isDesign and arg_100_0.designBg then
+			setActive(arg_100_0.designBg, true)
+		elseif arg_100_0.bgEffect and var_100_2 and arg_100_0.bgEffect[var_100_2] then
+			setActive(arg_100_0.bgEffect[var_100_2], true)
 		end
 	else
-		if arg_99_0.designBg then
-			setActive(arg_99_0.designBg, false)
+		if arg_100_0.designBg then
+			setActive(arg_100_0.designBg, false)
 		end
 
-		if arg_99_0.bgEffect then
-			for iter_99_2, iter_99_3 in pairs(arg_99_0.bgEffect) do
-				setActive(iter_99_3, false)
+		if arg_100_0.bgEffect then
+			for iter_100_2, iter_100_3 in pairs(arg_100_0.bgEffect) do
+				setActive(iter_100_3, false)
 			end
 		end
 	end
 end
 
-function var_0_0.getInitmacyWords(arg_100_0)
-	local var_100_0 = arg_100_0.shipVO:getIntimacyLevel()
-	local var_100_1 = Mathf.Clamp(var_100_0, 1, 5)
+function var_0_0.getInitmacyWords(arg_101_0)
+	local var_101_0 = arg_101_0.shipVO:getIntimacyLevel()
+	local var_101_1 = Mathf.Clamp(var_101_0, 1, 5)
 
-	return "feeling" .. var_100_1
+	return "feeling" .. var_101_1
 end
 
-function var_0_0.paintView(arg_101_0)
-	if LeanTween.isTweening(arg_101_0.chat.gameObject) then
-		LeanTween.cancel(arg_101_0.chat.gameObject)
+function var_0_0.paintView(arg_102_0)
+	if LeanTween.isTweening(arg_102_0.chat.gameObject) then
+		LeanTween.cancel(arg_102_0.chat.gameObject)
 
-		arg_101_0.chat.localScale = Vector3(0, 0, 0)
-		arg_101_0.chatFlag = nil
+		arg_102_0.chat.localScale = Vector3(0, 0, 0)
+		arg_102_0.chatFlag = nil
 	end
 
-	arg_101_0.character:GetComponent("Image").enabled = false
-	arg_101_0.inPaintingView = true
+	arg_102_0.character:GetComponent("Image").enabled = false
+	arg_102_0.inPaintingView = true
 
-	local var_101_0 = {}
-	local var_101_1 = arg_101_0._tf.childCount
-	local var_101_2 = 0
+	local var_102_0 = {}
+	local var_102_1 = arg_102_0._tf.childCount
+	local var_102_2 = 0
 
-	while var_101_2 < var_101_1 do
-		local var_101_3 = arg_101_0._tf:GetChild(var_101_2)
+	while var_102_2 < var_102_1 do
+		local var_102_3 = arg_102_0._tf:GetChild(var_102_2)
 
-		if var_101_3.gameObject.activeSelf and var_101_3 ~= arg_101_0.main and var_101_3 ~= arg_101_0.background then
-			var_101_0[#var_101_0 + 1] = var_101_3
+		if var_102_3.gameObject.activeSelf and var_102_3 ~= arg_102_0.main and var_102_3 ~= arg_102_0.background then
+			var_102_0[#var_102_0 + 1] = var_102_3
 
-			setActive(var_101_3, false)
+			setActive(var_102_3, false)
 		end
 
-		var_101_2 = var_101_2 + 1
+		var_102_2 = var_102_2 + 1
 	end
 
-	local var_101_4 = arg_101_0.main.childCount
-	local var_101_5 = 0
+	local var_102_4 = arg_102_0.main.childCount
+	local var_102_5 = 0
 
-	while var_101_5 < var_101_4 do
-		local var_101_6 = arg_101_0.main:GetChild(var_101_5)
+	while var_102_5 < var_102_4 do
+		local var_102_6 = arg_102_0.main:GetChild(var_102_5)
 
-		if var_101_6.gameObject.activeSelf and var_101_6 ~= arg_101_0.shipInfo then
-			var_101_0[#var_101_0 + 1] = var_101_6
+		if var_102_6.gameObject.activeSelf and var_102_6 ~= arg_102_0.shipInfo then
+			var_102_0[#var_102_0 + 1] = var_102_6
 
-			setActive(var_101_6, false)
+			setActive(var_102_6, false)
 		end
 
-		var_101_5 = var_101_5 + 1
+		var_102_5 = var_102_5 + 1
 	end
 
-	arg_101_0.shipDetailView:Hide()
-	setActive(arg_101_0.blurPanel, false)
+	arg_102_0.shipDetailView:Hide()
+	setActive(arg_102_0.blurPanel, false)
 	setActive(pg.playerResUI._go, false)
 
-	var_101_0[#var_101_0 + 1] = arg_101_0.chat
+	var_102_0[#var_102_0 + 1] = arg_102_0.chat
 
 	openPortrait()
-	setActive(arg_101_0.common, false)
+	setActive(arg_102_0.common, false)
 
-	arg_101_0.mainMask.enabled = false
+	arg_102_0.mainMask.enabled = false
 
-	arg_101_0.mainMask:PerformClipping()
+	arg_102_0.mainMask:PerformClipping()
 
-	local var_101_7 = arg_101_0.nowPainting
-	local var_101_8 = var_101_7.anchoredPosition.x
-	local var_101_9 = var_101_7.anchoredPosition.y
-	local var_101_10 = var_101_7.rect.width
-	local var_101_11 = var_101_7.rect.height
-	local var_101_12 = arg_101_0._tf.rect.width / UnityEngine.Screen.width
-	local var_101_13 = arg_101_0._tf.rect.height / UnityEngine.Screen.height
-	local var_101_14 = var_101_10 / 2
-	local var_101_15 = var_101_11 / 2
-	local var_101_16
-	local var_101_17
-	local var_101_18 = GetOrAddComponent(arg_101_0.background, "PinchZoom")
-	local var_101_19 = GetOrAddComponent(arg_101_0.background, "EventTriggerListener")
-	local var_101_20 = true
-	local var_101_21 = false
+	local var_102_7 = arg_102_0.nowPainting
+	local var_102_8 = var_102_7.anchoredPosition.x
+	local var_102_9 = var_102_7.anchoredPosition.y
+	local var_102_10 = var_102_7.rect.width
+	local var_102_11 = var_102_7.rect.height
+	local var_102_12 = arg_102_0._tf.rect.width / UnityEngine.Screen.width
+	local var_102_13 = arg_102_0._tf.rect.height / UnityEngine.Screen.height
+	local var_102_14 = var_102_10 / 2
+	local var_102_15 = var_102_11 / 2
+	local var_102_16
+	local var_102_17
+	local var_102_18 = GetOrAddComponent(arg_102_0.background, "PinchZoom")
+	local var_102_19 = GetOrAddComponent(arg_102_0.background, "EventTriggerListener")
+	local var_102_20 = true
+	local var_102_21 = false
 
-	var_101_19:AddPointDownFunc(function(arg_102_0)
+	var_102_19:AddPointDownFunc(function(arg_103_0)
 		if Input.touchCount == 1 or IsUnityEditor then
-			var_101_21 = true
-			var_101_20 = true
+			var_102_21 = true
+			var_102_20 = true
 		elseif Input.touchCount >= 2 then
-			var_101_20 = false
-			var_101_21 = false
+			var_102_20 = false
+			var_102_21 = false
 		end
 	end)
-	var_101_19:AddPointUpFunc(function(arg_103_0)
+	var_102_19:AddPointUpFunc(function(arg_104_0)
 		if Input.touchCount <= 2 then
-			var_101_20 = true
+			var_102_20 = true
 		end
 	end)
-	var_101_19:AddBeginDragFunc(function(arg_104_0, arg_104_1)
-		var_101_21 = false
-		var_101_16 = arg_104_1.position.x * var_101_12 - var_101_14 - tf(arg_101_0.nowPainting).localPosition.x
-		var_101_17 = arg_104_1.position.y * var_101_13 - var_101_15 - tf(arg_101_0.nowPainting).localPosition.y
+	var_102_19:AddBeginDragFunc(function(arg_105_0, arg_105_1)
+		var_102_21 = false
+		var_102_16 = arg_105_1.position.x * var_102_12 - var_102_14 - tf(arg_102_0.nowPainting).localPosition.x
+		var_102_17 = arg_105_1.position.y * var_102_13 - var_102_15 - tf(arg_102_0.nowPainting).localPosition.y
 	end)
-	var_101_19:AddDragFunc(function(arg_105_0, arg_105_1)
-		if var_101_18.processing then
+	var_102_19:AddDragFunc(function(arg_106_0, arg_106_1)
+		if var_102_18.processing then
 			return
 		end
 
-		if var_101_20 then
-			local var_105_0 = tf(arg_101_0.nowPainting).localPosition
+		if var_102_20 then
+			local var_106_0 = tf(arg_102_0.nowPainting).localPosition
 
-			tf(arg_101_0.nowPainting).localPosition = Vector3(arg_105_1.position.x * var_101_12 - var_101_14 - var_101_16, arg_105_1.position.y * var_101_13 - var_101_15 - var_101_17, -22)
+			tf(arg_102_0.nowPainting).localPosition = Vector3(arg_106_1.position.x * var_102_12 - var_102_14 - var_102_16, arg_106_1.position.y * var_102_13 - var_102_15 - var_102_17, -22)
 		end
 	end)
-	onButton(arg_101_0, arg_101_0.background, function()
-		arg_101_0:hidePaintView()
+	onButton(arg_102_0, arg_102_0.background, function()
+		arg_102_0:hidePaintView()
 	end, SFX_CANCEL)
 
-	function var_0_0.hidePaintView(arg_107_0, arg_107_1)
-		if not arg_107_1 and not var_101_21 then
+	function var_0_0.hidePaintView(arg_108_0, arg_108_1)
+		if not arg_108_1 and not var_102_21 then
 			return
 		end
 
-		arg_107_0.character:GetComponent("Image").enabled = true
+		arg_108_0.character:GetComponent("Image").enabled = true
 		Input.multiTouchEnabled = false
 
-		setActive(arg_107_0.common, true)
-		SwitchPanel(arg_107_0.shipInfo, -460, nil, var_0_2 * 2)
+		setActive(arg_108_0.common, true)
+		SwitchPanel(arg_108_0.shipInfo, -460, nil, var_0_2 * 2)
 
-		var_101_19.enabled = false
-		var_101_18.enabled = false
-		arg_107_0.character.localScale = Vector3.one
+		var_102_19.enabled = false
+		var_102_18.enabled = false
+		arg_108_0.character.localScale = Vector3.one
 
-		arg_107_0.shipDetailView:Show()
-		setActive(arg_107_0.blurPanel, true)
+		arg_108_0.shipDetailView:Show()
+		setActive(arg_108_0.blurPanel, true)
 		setActive(pg.playerResUI._go, true)
 
-		for iter_107_0, iter_107_1 in ipairs(var_101_0) do
-			setActive(iter_107_1, true)
+		for iter_108_0, iter_108_1 in ipairs(var_102_0) do
+			setActive(iter_108_1, true)
 		end
 
 		closePortrait()
 
-		arg_107_0.nowPainting.localScale = Vector3(1, 1, 1)
+		arg_108_0.nowPainting.localScale = Vector3(1, 1, 1)
 
-		setAnchoredPosition(arg_107_0.nowPainting, {
-			x = var_101_8,
-			y = var_101_9
+		setAnchoredPosition(arg_108_0.nowPainting, {
+			x = var_102_8,
+			y = var_102_9
 		})
 
-		arg_107_0.background:GetComponent("Button").enabled = false
-		arg_107_0.nowPainting:GetComponent("CanvasGroup").blocksRaycasts = true
-		arg_107_0.mainMask.enabled = true
+		arg_108_0.background:GetComponent("Button").enabled = false
+		arg_108_0.nowPainting:GetComponent("CanvasGroup").blocksRaycasts = true
+		arg_108_0.mainMask.enabled = true
 
-		arg_107_0.mainMask:PerformClipping()
+		arg_108_0.mainMask:PerformClipping()
 
-		arg_107_0.inPaintingView = false
+		arg_108_0.inPaintingView = false
 	end
 
-	SwitchPanel(arg_101_0.shipInfo, var_0_1, nil, var_0_2 * 2):setOnComplete(System.Action(function()
-		var_101_18.enabled = true
-		var_101_19.enabled = true
-		arg_101_0.background:GetComponent("Button").enabled = true
-		arg_101_0.nowPainting:GetComponent("CanvasGroup").blocksRaycasts = false
+	SwitchPanel(arg_102_0.shipInfo, var_0_1, nil, var_0_2 * 2):setOnComplete(System.Action(function()
+		var_102_18.enabled = true
+		var_102_19.enabled = true
+		arg_102_0.background:GetComponent("Button").enabled = true
+		arg_102_0.nowPainting:GetComponent("CanvasGroup").blocksRaycasts = false
 	end))
 end
 
-function var_0_0.onBackPressed(arg_109_0)
-	if arg_109_0.inUpgradeAnim then
+function var_0_0.onBackPressed(arg_110_0)
+	if arg_110_0.inUpgradeAnim then
 		return
 	end
 
-	if arg_109_0.awakenPlay then
+	if arg_110_0.awakenPlay then
 		return
 	end
 
-	if arg_109_0.shipChangeNameView.isOpenRenamePanel then
-		arg_109_0.shipChangeNameView:ActionInvoke("DisplayRenamePanel", false)
-
-		return
-	end
-
-	if arg_109_0.shipCustomMsgBox.isShowCustomMsgBox then
-		arg_109_0.shipCustomMsgBox:ActionInvoke("hideCustomMsgBox")
+	if arg_110_0.shipChangeNameView.isOpenRenamePanel then
+		arg_110_0.shipChangeNameView:ActionInvoke("DisplayRenamePanel", false)
 
 		return
 	end
 
-	if arg_109_0.shipHuntingRangeView.onSelected then
-		arg_109_0.shipHuntingRangeView:ActionInvoke("HideHuntingRange")
+	if arg_110_0.shipCustomMsgBox.isShowCustomMsgBox then
+		arg_110_0.shipCustomMsgBox:ActionInvoke("hideCustomMsgBox")
 
 		return
 	end
 
-	if arg_109_0.inPaintingView then
-		arg_109_0:hidePaintView(true)
+	if arg_110_0.shipHuntingRangeView.onSelected then
+		arg_110_0.shipHuntingRangeView:ActionInvoke("HideHuntingRange")
 
 		return
 	end
 
-	if arg_109_0.expItemUsagePage and arg_109_0.expItemUsagePage:GetLoaded() and arg_109_0.expItemUsagePage:isShowing() then
-		arg_109_0.expItemUsagePage:Hide()
+	if arg_110_0.inPaintingView then
+		arg_110_0:hidePaintView(true)
+
+		return
+	end
+
+	if arg_110_0.expItemUsagePage and arg_110_0.expItemUsagePage:GetLoaded() and arg_110_0.expItemUsagePage:isShowing() then
+		arg_110_0.expItemUsagePage:Hide()
 
 		return
 	end
 
 	pg.CriMgr.GetInstance():PlaySoundEffect_V3(SFX_CANCEL)
-	triggerButton(arg_109_0.common:Find("top/back_btn"))
+	triggerButton(arg_110_0.common:Find("top/back_btn"))
 end
 
-function var_0_0.willExit(arg_110_0)
+function var_0_0.willExit(arg_111_0)
 	Input.multiTouchEnabled = true
 
-	arg_110_0:UnOverlayPanel(arg_110_0.chat, arg_110_0.character)
-	arg_110_0:blurPage(ShipViewConst.currentPage)
-	setActive(arg_110_0.background, false)
+	arg_111_0:UnOverlayPanel(arg_111_0.chat, arg_111_0.character)
+	arg_111_0:blurPage(ShipViewConst.currentPage)
+	setActive(arg_111_0.background, false)
+	arg_111_0.intensifyToggle:GetComponent("Toggle").onValueChanged:RemoveAllListeners()
+	arg_111_0.upgradeToggle:GetComponent("Toggle").onValueChanged:RemoveAllListeners()
+	LeanTween.cancel(arg_111_0.chat.gameObject)
 
-	if arg_110_0.designBg then
-		PoolMgr.GetInstance():ReturnUI(arg_110_0.designName, arg_110_0.designBg)
-	end
+	if arg_111_0.paintingCode then
+		for iter_111_0 = 1, #arg_111_0.tablePainting do
+			local var_111_0 = go(arg_111_0.tablePainting[iter_111_0])
 
-	if arg_110_0.metaBg then
-		PoolMgr.GetInstance():ReturnUI(arg_110_0.metaName, arg_110_0.metaBg)
-	end
-
-	arg_110_0.intensifyToggle:GetComponent("Toggle").onValueChanged:RemoveAllListeners()
-	arg_110_0.upgradeToggle:GetComponent("Toggle").onValueChanged:RemoveAllListeners()
-	LeanTween.cancel(arg_110_0.chat.gameObject)
-
-	if arg_110_0.paintingCode then
-		for iter_110_0 = 1, #arg_110_0.tablePainting do
-			local var_110_0 = go(arg_110_0.tablePainting[iter_110_0])
-
-			if LeanTween.isTweening(var_110_0) then
-				LeanTween.cancel(go(var_110_0))
+			if LeanTween.isTweening(var_111_0) then
+				LeanTween.cancel(go(var_111_0))
 			end
 		end
 
-		retPaintingPrefab(arg_110_0.nowPainting, arg_110_0.paintingCode)
+		arg_111_0._loader:RemoveInst(arg_111_0.nowPainting)
 	end
 
-	arg_110_0.shipDetailView:Destroy()
-	arg_110_0.shipFashionView:Destroy()
-	arg_110_0.shipEquipView:Destroy()
-	arg_110_0.shipHuntingRangeView:Destroy()
-	arg_110_0.shipCustomMsgBox:Destroy()
-	arg_110_0.shipChangeNameView:Destroy()
-	clearImageSprite(arg_110_0.background)
+	arg_111_0.shipDetailView:Destroy()
+	arg_111_0.shipFashionView:Destroy()
+	arg_111_0.shipEquipView:Destroy()
+	arg_111_0.shipHuntingRangeView:Destroy()
+	arg_111_0.shipCustomMsgBox:Destroy()
+	arg_111_0.shipChangeNameView:Destroy()
+	clearImageSprite(arg_111_0.background)
 
-	if arg_110_0.energyTimer then
-		arg_110_0.energyTimer:Stop()
+	if arg_111_0.energyTimer then
+		arg_111_0.energyTimer:Stop()
 
-		arg_110_0.energyTimer = nil
+		arg_111_0.energyTimer = nil
 	end
 
-	if arg_110_0.chatTimer then
-		arg_110_0.chatTimer:Stop()
+	if arg_111_0.chatTimer then
+		arg_111_0.chatTimer:Stop()
 
-		arg_110_0.chatTimer = nil
+		arg_111_0.chatTimer = nil
 	end
 
-	arg_110_0:StopPreVoice()
+	arg_111_0:StopPreVoice()
 	cameraPaintViewAdjust(false)
 
-	if arg_110_0.tweens then
-		cancelTweens(arg_110_0.tweens)
+	if arg_111_0.tweens then
+		cancelTweens(arg_111_0.tweens)
 	end
 
-	arg_110_0:UnOverlayPanel(arg_110_0.blurPanel, arg_110_0._tf)
+	arg_111_0:UnOverlayPanel(arg_111_0.blurPanel, arg_111_0._tf)
 
-	arg_110_0.shareData = nil
+	arg_111_0.shareData = nil
 end
 
-function var_0_0.RefreshShipExpItemUsagePage(arg_111_0)
-	if arg_111_0.expItemUsagePage and arg_111_0.expItemUsagePage:GetLoaded() and arg_111_0.expItemUsagePage:isShowing() then
-		arg_111_0.expItemUsagePage:Flush(arg_111_0.shipVO)
-	end
-end
-
-function var_0_0.OnWillLogout(arg_112_0)
-	if arg_112_0.inPaintingView then
-		arg_112_0:hidePaintView(true)
+function var_0_0.RefreshShipExpItemUsagePage(arg_112_0)
+	if arg_112_0.expItemUsagePage and arg_112_0.expItemUsagePage:GetLoaded() and arg_112_0.expItemUsagePage:isShowing() then
+		arg_112_0.expItemUsagePage:Flush(arg_112_0.shipVO)
 	end
 end
 
-function var_0_0.checkPaintingRes(arg_113_0, arg_113_1)
-	local var_113_0 = PaintingGroupConst.GetPaintingNameListByShipVO(arg_113_0.shipVO)
-	local var_113_1 = {
+function var_0_0.OnWillLogout(arg_113_0)
+	if arg_113_0.inPaintingView then
+		arg_113_0:hidePaintView(true)
+	end
+end
+
+function var_0_0.checkPaintingRes(arg_114_0, arg_114_1)
+	local var_114_0 = PaintingGroupConst.GetPaintingNameListByShipVO(arg_114_0.shipVO)
+	local var_114_1 = {
 		isShowBox = true,
-		paintingNameList = var_113_0,
-		finishFunc = arg_113_1
+		paintingNameList = var_114_0,
+		finishFunc = arg_114_1
 	}
 
-	PaintingGroupConst.PaintingDownload(var_113_1)
+	PaintingGroupConst.PaintingDownload(var_114_1)
 end
 
 return var_0_0

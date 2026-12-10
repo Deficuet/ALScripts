@@ -130,7 +130,7 @@ function var_0_0.FreeBuildTicketTip(arg_14_0, arg_14_1)
 
 	if var_14_0 then
 		setActive(arg_14_0, true)
-		LoadImageSpriteAtlasAsync(Drop.New({
+		LoadImageSpriteAsync(Drop.New({
 			type = DROP_TYPE_VITEM,
 			id = var_14_0:getConfig("config_client")[1]
 		}):getIcon(), "", arg_14_0:Find("Image"))

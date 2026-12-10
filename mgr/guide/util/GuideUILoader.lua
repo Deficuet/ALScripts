@@ -32,7 +32,9 @@ function var_0_0.LoadRes(arg_5_0, arg_5_1, arg_5_2)
 			return
 		end
 
-		local var_6_0 = Object.Instantiate(arg_6_0, arg_5_0.root).transform
+		setParent(arg_6_0, arg_5_0.root)
+
+		local var_6_0 = arg_6_0.transform
 
 		table.insert(arg_5_0.caches, var_6_0)
 

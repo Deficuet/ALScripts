@@ -45,15 +45,15 @@ function var_0_0.flush(arg_3_0)
 
 		GetImageSpriteFromAtlasAsync("bg/star_level_card_" .. var_3_1, "", arg_3_0.imageBg)
 
-		arg_3_0.iconShip.sprite = GetSpriteFromAtlas("shipYardIcon/unknown", "")
+		arg_3_0.iconShip.sprite = LoadSprite("shipYardIcon/unknown", "")
 
-		LoadSpriteAsync("shipYardIcon/" .. var_3_2, function(arg_4_0)
+		LoadSpriteAsync("shipYardIcon/" .. var_3_2, "", function(arg_4_0)
 			if arg_3_0.iconShip then
 				arg_3_0.iconShip.sprite = arg_4_0
 			end
 		end)
 
-		arg_3_0.iconType.sprite = GetSpriteFromAtlas("shiptype", shipType2print(var_3_0:getShipType(arg_3_0.showTrans)))
+		arg_3_0.iconType.sprite = LoadSprite("shiptype", shipType2print(var_3_0:getShipType(arg_3_0.showTrans)))
 
 		setScrollText(arg_3_0.labelName, var_3_0:getName(arg_3_0.showTrans))
 		setShipCardFrame(arg_3_0.shipFrameImg, var_3_1)

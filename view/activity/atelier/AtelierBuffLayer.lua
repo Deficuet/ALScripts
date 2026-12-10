@@ -35,8 +35,6 @@ function var_0_0.init(arg_5_0)
 	setText(arg_5_0._tf:Find("Items/List"):GetChild(0):Find("Min/Text"), i18n("ryza_tip_control_buff_not_obtain"))
 	setText(arg_5_0._tf:Find("Top/Tips"), i18n("ryza_tip_control"))
 	setText(arg_5_0._tf:Find("Effects/Total"), i18n("ryza_tip_control_buff"))
-
-	arg_5_0.loader = AutoLoader.New()
 end
 
 function var_0_0.didEnter(arg_7_0)
@@ -249,7 +247,7 @@ function var_0_0.UpdateSlot(arg_24_0, arg_24_1, arg_24_2)
 				id = var_24_7
 			})
 
-			arg_24_0.loader:GetSpriteQuiet(var_24_8:getConfig("icon"), "", arg_24_1:Find("Avaliable/Item/Image"))
+			arg_24_0._loader:GetImageSprite(var_24_8:getConfig("icon"), "", arg_24_1:Find("Avaliable/Item/Image"))
 			setText(arg_24_1:Find("Avaliable/Item/Name/Text"), var_24_8:getConfig("name"))
 		end
 	end
@@ -319,7 +317,6 @@ function var_0_0.LoadingOff(arg_31_0)
 end
 
 function var_0_0.willExit(arg_32_0)
-	arg_32_0.loader:Clear()
 	arg_32_0:CleanTween()
 	arg_32_0:LoadingOff()
 	pg.UIMgr.GetInstance():UnOverlayPanel(arg_32_0._tf)

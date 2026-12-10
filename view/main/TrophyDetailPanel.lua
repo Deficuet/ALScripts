@@ -64,9 +64,9 @@ function var_0_0.UpdateTrophy(arg_6_0, arg_6_1)
 	end
 
 	removeAllChildren(arg_6_0._conditionList)
-	LoadImageSpriteAsync("medal/" .. arg_6_1:getConfig("icon"), arg_6_0._medalIcon, true)
+	LoadImageSpriteAsync("medal/" .. arg_6_1:getConfig("icon"), "", arg_6_0._medalIcon, true)
 	SetActive(arg_6_0._lock, not arg_6_1:isClaimed())
-	LoadImageSpriteAsync("medal/" .. arg_6_1:getConfig("label"), arg_6_0._nameLabel, true)
+	LoadImageSpriteAsync("medal/" .. arg_6_1:getConfig("label"), "", arg_6_0._nameLabel, true)
 
 	local function var_6_1(arg_7_0, arg_7_1)
 		setText(findTF(arg_7_0, "desc"), arg_7_1:getConfig("condition"))

@@ -28,9 +28,6 @@ function var_0_0.OnInit(arg_2_0)
 	local var_2_0 = tf(arg_2_0.recordItemList):Find("Item")
 
 	setActive(var_2_0, false)
-
-	arg_2_0.loader = AutoLoader.New()
-
 	setText(arg_2_0._tf:Find("ItemRect/ProgressDesc"), i18n("world_collection_2"))
 end
 
@@ -68,7 +65,7 @@ function var_0_0.OnUpdateRecordItem(arg_7_0, arg_7_1, arg_7_2)
 
 		var_7_1:Find("normal/title"):GetComponent(typeof(Text)).text = var_7_0.name
 
-		arg_7_0.loader:GetSpriteQuiet("memoryicon/" .. var_7_0.icon, "", var_7_1:Find("normal"))
+		arg_7_0._loader:GetImageSprite("memoryicon/" .. var_7_0.icon, "", var_7_1:Find("normal"))
 		setText(var_7_1:Find("normal/id"), string.format("#%u", var_7_0.group_ID))
 	else
 		setActive(var_7_1:Find("normal"), false)

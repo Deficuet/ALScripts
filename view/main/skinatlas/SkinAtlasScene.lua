@@ -89,14 +89,14 @@ local function var_0_1(arg_14_0)
 	local var_14_1 = arg_14_0:GetID()
 	local var_14_2 = var_14_1 == var_0_0.PAGE_ALL and "text_all" or "text_" .. var_14_0[var_14_1].res
 
-	LoadSpriteAtlasAsync("SkinClassified", var_14_2 .. "01", function(arg_15_0)
+	LoadSpriteAsync("SkinClassified", var_14_2 .. "01", function(arg_15_0)
 		local var_15_0 = arg_14_0._tr:Find("name"):GetComponent(typeof(Image))
 
 		var_15_0.sprite = arg_15_0
 
 		var_15_0:SetNativeSize()
 	end)
-	LoadSpriteAtlasAsync("SkinClassified", var_14_2, function(arg_16_0)
+	LoadSpriteAsync("SkinClassified", var_14_2, function(arg_16_0)
 		local var_16_0 = arg_14_0._tr:Find("selected/Image"):GetComponent(typeof(Image))
 
 		var_16_0.sprite = arg_16_0

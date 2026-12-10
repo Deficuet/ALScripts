@@ -56,7 +56,7 @@ function var_0_0.UpdateMainInfo(arg_8_0)
 	arg_8_0.themeTxt.text = ""
 	arg_8_0.descTxt.text = arg_8_0.themeVO:getConfig("desc")
 	arg_8_0.maxCnt.text = ""
-	arg_8_0.icon.sprite = GetSpriteFromAtlas("BackYardTheme/" .. arg_8_0.themeVO.id, "")
+	arg_8_0.icon.sprite = LoadSprite("BackYardTheme/" .. arg_8_0.themeVO.id, "")
 	tf(arg_8_0.icon.gameObject).sizeDelta = Vector2(336, 336)
 	arg_8_0.maxBtnTxt.text = "+" .. arg_8_0.maxCount
 end

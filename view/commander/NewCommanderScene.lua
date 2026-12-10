@@ -83,7 +83,7 @@ function var_0_0.onUIAnimEnd(arg_6_0, arg_6_1)
 end
 
 function var_0_0.playerEffect(arg_9_0)
-	PoolMgr.GetInstance():GetUI("AL_zhihuimiao_zhipian", true, function(arg_10_0)
+	arg_9_0._loader:GetPrefab("ui/AL_zhihuimiao_zhipian", "", true, function(arg_10_0)
 		arg_9_0.effect = arg_10_0
 
 		SetParent(arg_10_0, arg_9_0._tf)
@@ -189,8 +189,14 @@ function var_0_0.updateInfo(arg_24_0, arg_24_1)
 
 	local var_24_2 = Commander.rarity2Print(var_24_0:getRarity())
 
-	LoadImageSpriteAsync("CommanderRarity/" .. var_24_2, arg_24_0.rarityTF, true)
-	setCommanderPaintingPrefab(arg_24_0.paintTF, var_24_0:getPainting(), "get")
+	LoadImageSpriteAsync("CommanderRarity/" .. var_24_2, "", arg_24_0.rarityTF, true)
+	arg_24_0._loader:GetPaintingPrefab({
+		arg_24_0.paintTF,
+		var_24_0:getPainting(),
+		"get",
+		nil,
+		"commanderpainting/"
+	}, false, nil)
 
 	arg_24_0.painting = var_24_0
 
@@ -250,11 +256,6 @@ function var_0_0.willExit(arg_31_0)
 	pg.UIMgr.GetInstance():UnOverlayPanel(arg_31_0._tf, pg.UIMgr.GetInstance().UIMain)
 	arg_31_0.treePanel:Destroy()
 	arg_31_0.msgbox:Destroy()
-	retCommanderPaintingPrefab(arg_31_0.paintTF, arg_31_0.painting:getPainting())
-
-	if arg_31_0.effect then
-		PoolMgr.GetInstance():ReturnUI("AL_zhihuimiao_zhipian", arg_31_0.effect)
-	end
 
 	if arg_31_0.contextData.onExit then
 		arg_31_0.contextData.onExit()

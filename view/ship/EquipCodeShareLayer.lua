@@ -302,9 +302,9 @@ function var_0_0.flushShip(arg_31_0)
 	setShipCardFrame(arg_31_0.imageFrame, var_31_2, nil)
 	GetImageSpriteFromAtlasAsync("bg/star_level_card_" .. var_31_2, "", arg_31_0.imageBg)
 
-	arg_31_0.iconShip.sprite = GetSpriteFromAtlas("shipYardIcon/unknown", "")
+	arg_31_0.iconShip.sprite = LoadSprite("shipYardIcon/unknown", "")
 
-	LoadImageSpriteAsync("shipYardIcon/" .. var_31_1, arg_31_0.iconShip)
+	LoadImageSpriteAsync("shipYardIcon/" .. var_31_1, "", arg_31_0.iconShip)
 
 	arg_31_0.labelName.text = arg_31_0.shipGroup:getName(arg_31_0.showTrans)
 
@@ -312,7 +312,7 @@ function var_0_0.flushShip(arg_31_0)
 		arg_31_0.scrollText:SetText(arg_31_0.shipGroup:getName(arg_31_0.showTrans))
 	end
 
-	local var_31_3 = GetSpriteFromAtlas("shiptype", shipType2print(arg_31_0.shipGroup:getShipType(arg_31_0.showTrans)))
+	local var_31_3 = LoadSprite("shiptype", shipType2print(arg_31_0.shipGroup:getShipType(arg_31_0.showTrans)))
 
 	if not var_31_3 then
 		warning("找不到船形, shipConfigId: " .. var_31_0.id)

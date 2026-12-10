@@ -59,7 +59,7 @@ function var_0_0.findUI(arg_8_0)
 	arg_8_0.squareContainer = arg_8_0.slider:Find("SquareList")
 	arg_8_0.squareTpl = arg_8_0.slider:Find("Squre")
 	arg_8_0.squareList = UIItemList.New(arg_8_0.squareContainer, arg_8_0.squareTpl)
-	arg_8_0.sliderSC = GetComponent(arg_8_0.slider, "Slider")
+	arg_8_0.sliderSC = GetComponent(arg_8_0.slider, typeof(Slider))
 end
 
 function var_0_0.initData(arg_9_0)
@@ -129,7 +129,11 @@ function var_0_0.updatePainting(arg_12_0, arg_12_1, arg_12_2, arg_12_3, arg_12_4
 		end))
 	end
 
-	setPaintingPrefab(arg_12_2, arg_12_1, "chuanwu")
+	arg_12_0._loader:GetPaintingPrefab({
+		arg_12_2,
+		arg_12_1,
+		"chuanwu"
+	}, false, nil)
 
 	local var_12_1 = arg_12_2:Find("fitter"):GetChild(0)
 
@@ -144,7 +148,11 @@ function var_0_0.updatePainting(arg_12_0, arg_12_1, arg_12_2, arg_12_3, arg_12_4
 		end
 	end
 
-	setPaintingPrefabAsync(arg_12_3, arg_12_1, "chuanwu")
+	arg_12_0._loader:GetPaintingPrefab({
+		arg_12_3,
+		arg_12_1,
+		"chuanwu"
+	}, true, nil)
 
 	local var_12_3 = arg_12_3:Find("fitter"):GetChild(0)
 

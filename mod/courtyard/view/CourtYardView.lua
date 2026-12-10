@@ -23,6 +23,9 @@ function var_0_0.Init(arg_2_0)
 		end,
 		function(arg_5_0)
 			arg_2_0:InitObjPool(arg_5_0)
+		end,
+		function(arg_6_0)
+			onNextTick(arg_6_0)
 		end
 	}, function()
 		arg_2_0.storeyModule = var_2_0.New(arg_2_0.storey, var_2_1)
@@ -30,43 +33,43 @@ function var_0_0.Init(arg_2_0)
 	end)
 end
 
-function var_0_0.IsInit(arg_7_0)
-	return arg_7_0.isInit == true
+function var_0_0.IsInit(arg_8_0)
+	return arg_8_0.isInit == true
 end
 
-function var_0_0.LoadUI(arg_8_0, arg_8_1, arg_8_2)
-	arg_8_0.resName = arg_8_1
+function var_0_0.LoadUI(arg_9_0, arg_9_1, arg_9_2)
+	arg_9_0.resName = arg_9_1
 
-	ResourceMgr.Inst:getAssetAsync("UI/" .. arg_8_0.resName, "", UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_9_0)
-		local var_9_0
+	LoadAnyAsync("UI/" .. arg_9_0.resName, "", nil, function(arg_10_0)
+		local var_10_0
 
-		if arg_8_0.storey:GetStyle() == CourtYardConst.STYLE_PREVIEW then
-			var_9_0 = pg.UIMgr.GetInstance().OverlayMain:Find("BackYardInterActionPreview(Clone)/frame/view")
+		if arg_9_0.storey:GetStyle() == CourtYardConst.STYLE_PREVIEW then
+			var_10_0 = pg.UIMgr.GetInstance().OverlayMain:Find("BackYardInterActionPreview(Clone)/frame/view")
 		else
-			var_9_0 = pg.UIMgr.GetInstance().UIMain:Find(arg_8_0.name .. "(Clone)")
+			var_10_0 = pg.UIMgr.GetInstance().UIMain:Find(arg_9_0.name .. "(Clone)")
 		end
 
-		local var_9_1 = Object.Instantiate(arg_9_0, var_9_0)
+		setParent(arg_10_0, var_10_0)
 
-		arg_8_0._go = var_9_1
+		arg_9_0._go = arg_10_0
 
-		var_9_1.transform:SetSiblingIndex(1)
-		setActive(var_9_1, true)
+		arg_10_0.transform:SetSiblingIndex(1)
+		setActive(arg_10_0, true)
 
-		arg_8_0.poolRoot = var_9_1.transform:Find("root")
+		arg_9_0.poolRoot = arg_10_0.transform:Find("root")
 
-		arg_8_2(var_9_1)
-	end), true, true)
+		arg_9_2(arg_10_0)
+	end)
 end
 
-function var_0_0.GetRect(arg_10_0)
-	assert(arg_10_0.storeyModule)
+function var_0_0.GetRect(arg_11_0)
+	assert(arg_11_0.storeyModule)
 
-	return arg_10_0.storeyModule.rectTF
+	return arg_11_0.storeyModule.rectTF
 end
 
-function var_0_0.GetStoreyModule(arg_11_0)
-	local var_11_0 = arg_11_0.storey
+function var_0_0.GetStoreyModule(arg_12_0)
+	local var_12_0 = arg_12_0.storey
 
 	return ({
 		[CourtYardConst.STYLE_INNER] = CourtYardStoreyModule,
@@ -74,40 +77,40 @@ function var_0_0.GetStoreyModule(arg_11_0)
 		[CourtYardConst.STYLE_FEAST] = CourtYardFeastStoreyModule,
 		[CourtYardConst.STYLE_PREVIEW] = CourtYardStoreyPreviewModule,
 		[CourtYardConst.STYLE_REVERSE_PACMAN] = CourtYardReversePacmanStoreyModule
-	})[var_11_0:GetStyle()]
+	})[var_12_0:GetStyle()]
 end
 
-function var_0_0.InitObjPool(arg_12_0, arg_12_1)
-	local var_12_0 = arg_12_0.storey
-	local var_12_1 = ({
+function var_0_0.InitObjPool(arg_13_0, arg_13_1)
+	local var_13_0 = arg_13_0.storey
+	local var_13_1 = ({
 		[CourtYardConst.STYLE_INNER] = CourtYardPoolMgr,
 		[CourtYardConst.STYLE_OUTSIDE] = CourtYardPoolMgr,
 		[CourtYardConst.STYLE_FEAST] = CourtYardFeastPoolMgr,
 		[CourtYardConst.STYLE_PREVIEW] = CourtYardPoolMgr,
 		[CourtYardConst.STYLE_REVERSE_PACMAN] = CourtYardReversePacmanPoolMgr
-	})[var_12_0:GetStyle()].New()
+	})[var_13_0:GetStyle()].New()
 
-	var_12_1:Init(arg_12_0.poolRoot, arg_12_1)
+	var_13_1:Init(arg_13_0.poolRoot, arg_13_1)
 
-	arg_12_0.poolMgr = var_12_1
+	arg_13_0.poolMgr = var_13_1
 end
 
-function var_0_0.GetCurrStorey(arg_13_0)
-	return arg_13_0.storeyModule
+function var_0_0.GetCurrStorey(arg_14_0)
+	return arg_14_0.storeyModule
 end
 
-function var_0_0.Dispose(arg_14_0)
-	if arg_14_0.storeyModule then
-		arg_14_0.storeyModule:Dispose()
+function var_0_0.Dispose(arg_15_0)
+	if arg_15_0.storeyModule then
+		arg_15_0.storeyModule:Dispose()
 
-		arg_14_0.storeyModule = nil
+		arg_15_0.storeyModule = nil
 	end
 
-	arg_14_0.storey = nil
+	arg_15_0.storey = nil
 
-	arg_14_0.poolMgr:Dispose()
+	arg_15_0.poolMgr:Dispose()
 
-	arg_14_0.poolMgr = nil
+	arg_15_0.poolMgr = nil
 end
 
 return var_0_0

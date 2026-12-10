@@ -1,7 +1,7 @@
 local var_0_0 = class("IslandHudPanel", import("Mod.Island.Core.View.IslandBaseUnit"))
 
 function var_0_0.Init(arg_1_0, ...)
-	PoolMgr.GetInstance():GetUI(arg_1_0:GetUIName(), true, function(arg_2_0)
+	arg_1_0.requestUI = arg_1_0:GetLoader():GetPrefab("ui/" .. arg_1_0:GetUIName(), "", true, function(arg_2_0)
 		arg_1_0._go = arg_2_0
 		arg_1_0._tf = arg_2_0.transform
 
@@ -156,10 +156,18 @@ function var_0_0.LateUpdate(arg_13_0)
 end
 
 function var_0_0.OnDispose(arg_14_0)
-	PoolMgr.GetInstance():ReturnUI(arg_14_0:GetUIName(), arg_14_0._go)
+	return
 end
 
-function var_0_0.Clear(arg_15_0)
+function var_0_0.OnDestroy(arg_15_0)
+	if arg_15_0.requestUI then
+		arg_15_0:GetLoader():CancelRequest(arg_15_0.requestUI)
+
+		arg_15_0.requestUI = nil
+	end
+end
+
+function var_0_0.Clear(arg_16_0)
 	return
 end
 

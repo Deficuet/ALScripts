@@ -20,8 +20,8 @@ function var_0_0.LoadGrade(arg_1_0, arg_1_1)
 	local var_1_7 = "battlescore/battle_score_" .. var_1_6 .. "/letter_" .. var_1_6
 	local var_1_8 = "battlescore/battle_score_" .. var_1_6 .. "/label_" .. var_1_6
 
-	LoadImageSpriteAsync(var_1_7, arg_1_0.gradeIcon, true)
-	LoadImageSpriteAsync(var_1_8, arg_1_0.gradeTxt, true)
+	LoadImageSpriteAsync(var_1_7, "", arg_1_0.gradeIcon, true)
+	LoadImageSpriteAsync(var_1_8, "", arg_1_0.gradeTxt, true)
 
 	if arg_1_1 then
 		arg_1_1()

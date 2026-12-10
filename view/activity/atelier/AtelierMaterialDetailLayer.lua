@@ -6,7 +6,6 @@ end
 
 function var_0_0.init(arg_2_0)
 	arg_2_0.layerItemDetail = arg_2_0._tf
-	arg_2_0.loader = AutoLoader.New()
 end
 
 function var_0_0.didEnter(arg_3_0)
@@ -111,8 +110,8 @@ function var_0_0.UpdateRyzaItem(arg_8_0, arg_8_1, arg_8_2, arg_8_3)
 		var_8_0 = var_8_0 .. "_small"
 	end
 
-	arg_8_0.loader:GetSpriteQuiet(var_0_1, var_8_0, arg_8_1)
-	arg_8_0.loader:GetSpriteQuiet(arg_8_2:GetIconPath(), "", arg_8_1:Find("Icon"))
+	arg_8_0._loader:GetImageSprite(var_0_1, var_8_0, arg_8_1)
+	arg_8_0._loader:GetImageSprite(arg_8_2:GetIconPath(), "", arg_8_1:Find("Icon"))
 
 	if not IsNil(arg_8_1:Find("Lv")) then
 		setText(arg_8_1:Find("Lv/Text"), arg_8_2:GetLevel())
@@ -122,7 +121,7 @@ function var_0_0.UpdateRyzaItem(arg_8_0, arg_8_1, arg_8_2, arg_8_3)
 	local var_8_2 = CustomIndexLayer.Clone2Full(arg_8_1:Find("List"), #var_8_1)
 
 	for iter_8_0, iter_8_1 in ipairs(var_8_2) do
-		arg_8_0.loader:GetSpriteQuiet(var_0_1, "element_" .. AtelierFormulaCircle.ELEMENT_NAME[var_8_1[iter_8_0]], iter_8_1)
+		arg_8_0._loader:GetImageSprite(var_0_1, "element_" .. AtelierFormulaCircle.ELEMENT_NAME[var_8_1[iter_8_0]], iter_8_1)
 	end
 
 	if not IsNil(arg_8_1:Find("Text")) then
@@ -132,7 +131,6 @@ end
 
 function var_0_0.willExit(arg_9_0)
 	pg.UIMgr.GetInstance():UnOverlayPanel(arg_9_0.layerItemDetail)
-	arg_9_0.loader:Clear()
 end
 
 return var_0_0

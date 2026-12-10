@@ -121,7 +121,7 @@ function var_0_0.UpdateGiftItem(arg_8_0, arg_8_1, arg_8_2)
 	end)
 	setText(var_8_4, var_8_1.count)
 	GetImageSpriteFromAtlasAsync("ui/hurricanetreasuregiftpage_atlas", string.format("tpl_title_%s_%d", var_8_3 and "free" or "day", var_8_2), arg_8_2:Find("title"))
-	LoadSpriteAsync(var_8_3 and "chargeicon/fengfanv4_free" or "chargeicon/" .. var_8_0:getConfig("picture"), function(arg_11_0)
+	LoadSpriteAsync(var_8_3 and "chargeicon/fengfanv4_free" or "chargeicon/" .. var_8_0:getConfig("picture"), "", function(arg_11_0)
 		local var_11_0 = arg_8_2:Find("icon")
 
 		if arg_11_0 and not IsNil(var_11_0) then

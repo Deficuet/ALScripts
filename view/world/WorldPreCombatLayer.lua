@@ -20,9 +20,9 @@ function var_0_0.init(arg_2_0)
 	arg_2_0.moveLayer = arg_2_0._tf:Find("adapt/moveLayer")
 	arg_2_0.backBtn = arg_2_0.top:Find("back_btn")
 	arg_2_0.playerResOb = arg_2_0.top:Find("playerRes")
-	arg_2_0.resPanel = WorldResource.New()
+	arg_2_0.resPanel = WorldResource.New(tf(arg_2_0.playerResOb), arg_2_0.event)
 
-	tf(arg_2_0.resPanel._go):SetParent(tf(arg_2_0.playerResOb), false)
+	arg_2_0.resPanel:ExecuteAction("Show")
 
 	arg_2_0.strategyInfo = arg_2_0.top:Find("strategy_info")
 
@@ -188,7 +188,7 @@ function var_0_0.onBackPressed(arg_14_0)
 end
 
 function var_0_0.setPlayerInfo(arg_15_0, arg_15_1)
-	arg_15_0.resPanel:setPlayer(arg_15_1)
+	arg_15_0.resPanel:ActionInvoke("setPlayer", arg_15_1)
 	setActive(arg_15_0.resPanel._tf, nowWorld():IsSystemOpen(WorldConst.SystemResource))
 end
 
@@ -445,7 +445,7 @@ function var_0_0.loadAllCharacter(arg_33_0, arg_33_1)
 
 		if var_34_5 then
 			local var_34_7, var_34_8 = arg_34_1:getEnergyPrint()
-			local var_34_9 = GetSpriteFromAtlas("energy", var_34_7)
+			local var_34_9 = LoadSprite("energy", var_34_7)
 
 			if not var_34_9 then
 				warning("找不到疲劳")
@@ -462,7 +462,7 @@ function var_0_0.loadAllCharacter(arg_33_0, arg_33_1)
 			cloneTplTo(arg_33_0.starTpl, var_34_4)
 		end
 
-		local var_34_11 = GetSpriteFromAtlas("shiptype", shipType2print(arg_34_1:getShipType()))
+		local var_34_11 = LoadSprite("shiptype", shipType2print(arg_34_1:getShipType()))
 
 		if not var_34_11 then
 			warning("找不到船形, shipConfigId: " .. arg_34_1.configId)
@@ -814,12 +814,9 @@ end
 
 function var_0_0.willExit(arg_60_0)
 	arg_60_0:UnOverlayPanel(arg_60_0._tf)
+	arg_60_0.resPanel:Destroy()
 
-	if arg_60_0.resPanel then
-		arg_60_0.resPanel:exit()
-
-		arg_60_0.resPanel = nil
-	end
+	arg_60_0.resPanel = nil
 
 	if arg_60_0.eventTriggers then
 		for iter_60_0, iter_60_1 in pairs(arg_60_0.eventTriggers) do

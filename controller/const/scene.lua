@@ -722,6 +722,7 @@ local var_0_0 = {
 	[SCENE.SPWEAPON_STOREHOUSE] = function(arg_108_0, arg_108_1)
 		arg_108_0.mediator = SpWeaponStoreHouseMediator
 		arg_108_0.viewComponent = SpWeaponStoreHouseScene
+		arg_108_0.cleanChild = true
 	end,
 	[SCENE.WORLD_COLLECTION] = function(arg_109_0, arg_109_1)
 		arg_109_0.mediator = WorldMediaCollectionMediator

@@ -111,7 +111,7 @@ function var_0_0.InitTransformMapBtn(arg_8_0, arg_8_1, arg_8_2, arg_8_3)
 				local var_10_1 = Map.bindConfigTable(Map)[var_10_0]
 
 				if var_10_1 and #var_10_1.bg > 0 then
-					GetSpriteFromAtlasAsync("levelmap/" .. var_10_1.bg, "", function(arg_11_0)
+					LoadSpriteAsync("levelmap/" .. var_10_1.bg, "", function(arg_11_0)
 						return
 					end)
 				end
@@ -141,7 +141,7 @@ function var_0_0.UpdateView(arg_14_0)
 
 	local var_14_1 = arg_14_0.contextData.map:getMapTitleNumber()
 
-	arg_14_0.sceneParent.loader:GetSpriteQuiet("chapterno", "chapter" .. var_14_1, arg_14_0.sceneParent.chapterNoTitle, true)
+	arg_14_0._loader:GetImageSprite("chapterno", "chapter" .. var_14_1, arg_14_0.sceneParent.chapterNoTitle, true)
 	var_0_0.super.UpdateView(arg_14_0)
 end
 
@@ -449,7 +449,7 @@ function var_0_0.UpdateMapItem(arg_28_0, arg_28_1, arg_28_2)
 		local var_28_28 = var_28_24:GetComponent(typeof(CanvasGroup))
 		local var_28_29 = arg_28_2:GetDailyBonusIconName()
 
-		arg_28_0.sceneParent.loader:GetSprite("ui/levelmainscene_atlas", var_28_29, var_28_25)
+		arg_28_0._loader:GetImageSprite("ui/levelmainscene_atlas", var_28_29, var_28_25)
 
 		if var_28_26 and arg_28_0.bonusPtIconPath then
 			if var_28_27 then

@@ -141,15 +141,13 @@ function var_0_0.UpdatePainting(arg_17_0)
 		return
 	end
 
-	if arg_17_0.paint then
-		retPaintingPrefab(arg_17_0.rtPainting, arg_17_0.paint)
-
-		arg_17_0.paint = nil
-	end
-
 	arg_17_0.paint = var_17_2
 
-	setPaintingPrefabAsync(arg_17_0.rtPainting, arg_17_0.paint, "mainNormal")
+	arg_17_0._loader:GetPaintingPrefab({
+		arg_17_0.rtPainting,
+		arg_17_0.paint,
+		"mainNormal"
+	}, true, nil)
 end
 
 function var_0_0.UpdateLoveLetterMedal(arg_18_0, arg_18_1)
@@ -157,7 +155,7 @@ function var_0_0.UpdateLoveLetterMedal(arg_18_0, arg_18_1)
 
 	arg_18_1 = arg_18_1 or arg_18_0.rtNow:Find("medal")
 
-	setLoveLetterMedal(arg_18_1, arg_18_0.ll, {
+	arg_18_0._loader:GetLoveLetterMedal(arg_18_1, arg_18_0.ll, {
 		showPickUp = arg_18_0.ll:CanLevelUp() and arg_18_0.ll.level < arg_18_0.ll:GetMaxLevel()
 	})
 	onButton(arg_18_0, arg_18_0.rtNow, function()
@@ -211,17 +209,7 @@ function var_0_0.onBackPressed(arg_22_0)
 end
 
 function var_0_0.willExit(arg_23_0)
-	if arg_23_0.paint then
-		retPaintingPrefab(arg_23_0.rtPainting, arg_23_0.paint)
-
-		arg_23_0.paint = nil
-	end
-
-	if arg_23_0.rtNow:Find("medal").childCount > 0 then
-		eachChild(arg_23_0.rtNow:Find("medal"), function(arg_24_0, arg_24_1)
-			returnLoveLetterMedal(arg_24_0)
-		end)
-	end
+	return
 end
 
 return var_0_0

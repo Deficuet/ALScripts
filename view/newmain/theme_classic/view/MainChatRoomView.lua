@@ -139,7 +139,7 @@ end
 function var_0_0.UpdateMessage(arg_19_0, arg_19_1, arg_19_2)
 	setActive(arg_19_1, true)
 
-	findTF(arg_19_1, "channel"):GetComponent("Image").sprite = GetSpriteFromAtlas("channel", ChatConst.GetChannelSprite(arg_19_2.type) .. "_1920")
+	findTF(arg_19_1, "channel"):GetComponent("Image").sprite = LoadSprite("channel", ChatConst.GetChannelSprite(arg_19_2.type) .. "_1920")
 
 	local var_19_0 = findTF(arg_19_1, "text"):GetComponent("RichText")
 

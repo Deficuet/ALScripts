@@ -295,8 +295,8 @@ function var_0_0.UpdateAttr(arg_28_0, arg_28_1, arg_28_2, arg_28_3, arg_28_4)
 	local var_28_8 = arg_28_4:GetAttrGradeByValue(var_28_5)
 	local var_28_9 = IslandShipAttr.Grade2Img(var_28_8)
 
-	arg_28_1:Find("grade"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/IslandShipUI_atlas", var_28_9[1])
-	arg_28_1:Find("grade_bg"):GetComponent(typeof(Image)).sprite = GetSpriteFromAtlas("ui/IslandShipUI_atlas", var_28_9[2])
+	arg_28_1:Find("grade"):GetComponent(typeof(Image)).sprite = LoadSprite("ui/IslandShipUI_atlas", var_28_9[1])
+	arg_28_1:Find("grade_bg"):GetComponent(typeof(Image)).sprite = LoadSprite("ui/IslandShipUI_atlas", var_28_9[2])
 
 	setActive(arg_28_1:Find("vx_tpl"), arg_28_0.attrType == arg_28_3)
 end

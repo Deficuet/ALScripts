@@ -75,7 +75,7 @@ function var_0_0.initSkills(arg_9_0)
 
 		var_9_2 = var_9_2 + 1
 
-		LoadImageSpriteAsync("skillicon/" .. var_9_3.icon, findTF(var_9_5, "icon"))
+		LoadImageSpriteAsync("skillicon/" .. var_9_3.icon, "", findTF(var_9_5, "icon"))
 	end
 
 	for iter_9_2 = var_9_2, 3 do

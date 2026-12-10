@@ -16,10 +16,9 @@ function var_0_0.OnInit(arg_1_0)
 	arg_1_0.tip = arg_1_0.bg:Find("tip")
 	arg_1_0.slider = arg_1_0.bg:Find("slider")
 	arg_1_0.leftTime = arg_1_0.slider:Find("time")
-	arg_1_0.loader = AutoLoader.New()
 
 	for iter_1_0 = 1, #var_0_1 do
-		arg_1_0.loader:GetSprite("ui/activityuipage/aprilfooldiscovery2023page_atlas", string.sub(var_0_1, iter_1_0, iter_1_0), arg_1_0.items[iter_1_0]:Find("character"))
+		arg_1_0._loader:GetImageSprite("ui/activityuipage/aprilfooldiscovery2023page_atlas", string.sub(var_0_1, iter_1_0, iter_1_0), arg_1_0.items[iter_1_0]:Find("character"))
 	end
 
 	arg_1_0._funcsLink = {}

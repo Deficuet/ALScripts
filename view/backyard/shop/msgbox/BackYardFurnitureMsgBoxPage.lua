@@ -193,7 +193,7 @@ function var_0_0.UpdateEnergy(arg_16_0, arg_16_1)
 	local var_16_2 = var_16_1 > 0
 	local var_16_3 = arg_16_0.dorm:_GetComfortableLevel()
 
-	LoadSpriteAtlasAsync("ui/CourtyardUI_atlas", "express_" .. var_16_3, function(arg_17_0)
+	LoadSpriteAsync("ui/CourtyardUI_atlas", "express_" .. var_16_3, function(arg_17_0)
 		if arg_16_0.exited then
 			return
 		end
@@ -232,7 +232,7 @@ function var_0_0.UpdatePrice(arg_18_0)
 end
 
 function var_0_0.UpdateIcon(arg_19_0)
-	arg_19_0.icon.sprite = GetSpriteFromAtlas("furnitureicon/" .. arg_19_0.furniture:getConfig("icon"), "")
+	arg_19_0.icon.sprite = LoadSprite("furnitureicon/" .. arg_19_0.furniture:getConfig("icon"), "")
 
 	arg_19_0.icon:SetNativeSize()
 	setActive(arg_19_0.icon.gameObject, true)

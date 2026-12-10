@@ -110,7 +110,7 @@ function var_0_0.refrshContent(arg_10_0, arg_10_1, arg_10_2)
 
 		if var_10_5 and not arg_10_0.imgCache[var_10_5] then
 			local var_10_6 = Item.getConfigData(var_10_5).icon
-			local var_10_7 = GetSpriteFromAtlas(var_10_6, "")
+			local var_10_7 = LoadSprite(var_10_6, "")
 
 			arg_10_0.imgCache[var_10_5] = var_10_6
 

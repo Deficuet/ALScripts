@@ -87,7 +87,7 @@ function var_0_0.UpdateSlotItem(arg_6_0, arg_6_1, arg_6_2)
 				id = var_6_2
 			}):getConfigTable().icon
 
-			LoadImageSpriteAsync("island/" .. var_6_3, arg_6_2:Find("unlock/formula/icon"))
+			LoadImageSpriteAsync("island/" .. var_6_3, "", arg_6_2:Find("unlock/formula/icon"))
 		end
 
 		local var_6_4 = var_6_0:GetSlotRoleData()
@@ -125,7 +125,7 @@ function var_0_0.UpdateSlotShip(arg_8_0, arg_8_1, arg_8_2)
 		if var_8_1 then
 			local var_8_2 = IslandShip.StaticGetPrefab(var_8_1.ship_id)
 
-			LoadImageSpriteAsync("squareicon/" .. var_8_2, arg_8_2:Find("unlock/ship/mask/icon"))
+			LoadImageSpriteAsync("squareicon/" .. var_8_2, "", arg_8_2:Find("unlock/ship/mask/icon"))
 		end
 
 		onButton(arg_8_0, arg_8_2, function()

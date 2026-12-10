@@ -7,7 +7,7 @@ end
 function var_0_0.preload(arg_2_0, arg_2_1)
 	local var_2_0 = getProxy(ActivityProxy):getAliveActivityByType(ActivityConst.ACTIVITY_TYPE_PT_CRUSING)
 
-	GetSpriteFromAtlasAsync("crusingwindow/map_20" .. pg.battlepass_event_pt[var_2_0.id].map_name, "", function(arg_3_0)
+	LoadSpriteAsync("crusingwindow/map_20" .. pg.battlepass_event_pt[var_2_0.id].map_name, "", function(arg_3_0)
 		arg_2_0.windowSprite = arg_3_0
 
 		arg_2_1()

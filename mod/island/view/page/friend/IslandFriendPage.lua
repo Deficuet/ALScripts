@@ -180,7 +180,7 @@ function var_0_0.OnInit(arg_15_0)
 			setText(arg_18_2:Find("unsel"), var_0_9(arg_18_1 + 1))
 			setText(arg_18_2:Find("sel/content/Text"), var_0_9(arg_18_1 + 1))
 
-			local var_18_0 = GetSpriteFromAtlas("ui/IslandFriendUI_atlas", var_0_10(arg_18_1 + 1))
+			local var_18_0 = LoadSprite("ui/IslandFriendUI_atlas", var_0_10(arg_18_1 + 1))
 
 			setImageSprite(arg_18_2:Find("sel/content/Image"), var_18_0, true)
 			table.insert(arg_15_0.toggles, arg_18_2)

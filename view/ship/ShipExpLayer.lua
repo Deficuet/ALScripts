@@ -44,7 +44,7 @@ function var_0_0.display(arg_5_0)
 
 		local var_5_0 = arg_5_0.contextData.isCri and "grade_label_task_perfect" or "grade_label_task_complete"
 
-		LoadImageSpriteAsync("battlescore/" .. var_5_0, arg_5_0._gradeLabel, true)
+		LoadImageSpriteAsync("battlescore/" .. var_5_0, "", arg_5_0._gradeLabel, true)
 	end
 
 	local var_5_1 = arg_5_0.contextData.top

@@ -83,7 +83,7 @@ function var_0_0.AdjustSpeed(arg_9_0, arg_9_1)
 end
 
 function var_0_0.GetAnimationState(arg_10_0)
-	return arg_10_0.spineChar:GetSkeletonGraphic().AnimationState
+	return arg_10_0.spineChar:GetAnimationState()
 end
 
 function var_0_0.ReturnSpine(arg_11_0)

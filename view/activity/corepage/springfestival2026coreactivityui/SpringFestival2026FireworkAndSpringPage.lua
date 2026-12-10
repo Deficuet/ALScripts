@@ -812,7 +812,7 @@ function var_0_0.PlayerOneFirework(arg_67_0)
 		table.removebyvalue(arg_67_0.firePools[var_67_0], var_67_2)
 		table.insert(arg_67_0.firePools[var_67_0], var_67_2)
 	else
-		arg_67_0.loader:GetPrefab("ui/" .. var_0_0.Id2EffectName[var_67_0], "", function(arg_69_0)
+		arg_67_0._loader:GetPrefab("ui/" .. var_0_0.Id2EffectName[var_67_0], "", true, function(arg_69_0)
 			pg.ViewUtils.SetSortingOrder(arg_69_0, 1)
 			setParent(arg_69_0, arg_67_0.fireworksTF)
 			setLocalPosition(arg_69_0, arg_67_0:GetFireworkPos())

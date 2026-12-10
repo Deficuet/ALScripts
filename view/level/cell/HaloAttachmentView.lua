@@ -31,7 +31,7 @@ function var_0_0.Update(arg_3_0)
 			local var_3_7 = "ui/" .. var_3_6
 			local var_3_8 = var_3_6
 
-			arg_3_0:GetLoader():GetPrefab(var_3_7, var_3_8, function(arg_4_0)
+			arg_3_0:GetLoader():GetPrefab(var_3_7, var_3_8, true, function(arg_4_0)
 				tf(arg_4_0):SetParent(arg_3_0.tf, false)
 				arg_3_0:ResetCanvasOrder()
 			end)

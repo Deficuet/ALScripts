@@ -268,7 +268,7 @@ function var_0_0.UpdateBg(arg_24_0, arg_24_1)
 		return
 	end
 
-	LoadSpriteAsync("clutter/" .. arg_24_1, function(arg_25_0)
+	LoadSpriteAsync("clutter/" .. arg_24_1, "", function(arg_25_0)
 		if arg_24_0.exited then
 			return
 		end

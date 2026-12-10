@@ -26,9 +26,6 @@ function var_0_0.OnInit(arg_2_0)
 	end
 
 	setActive(var_2_0:Find("Item"), false)
-
-	arg_2_0.loader = AutoLoader.New()
-
 	setText(arg_2_0._tf:Find("ArchiveList/ProgressDesc"), i18n("world_collection_1"))
 end
 
@@ -133,7 +130,7 @@ function var_0_0.OnUpdateFile(arg_13_0, arg_13_1, arg_13_2)
 	setActive(var_13_3:Find("Icon"), var_13_5)
 	setActive(var_13_3:Find("Cover"), var_13_5)
 	setActive(var_13_3:Find("Locked"), not var_13_5)
-	arg_13_0.loader:GetSprite("ui/WorldMediaCollectionFileDetailUI_atlas", "cover" .. var_13_4.type, var_13_3:Find("Cover"))
+	arg_13_0._loader:GetImageSprite("ui/WorldMediaCollectionFileDetailUI_atlas", "cover" .. var_13_4.type, var_13_3:Find("Cover"))
 	onButton(arg_13_0, var_13_3, function()
 		if not nowWorld():GetCollectionProxy():IsUnlock(var_13_0.id) then
 			return
@@ -190,7 +187,7 @@ function var_0_0.SetDocument(arg_16_0, arg_16_1, arg_16_2)
 				local var_16_2 = WorldCollectionProxy.GetCollectionGroup(arg_16_1.id)
 				local var_16_3 = WorldCollectionProxy.GetCollectionFileGroupTemplate(var_16_2).type
 
-				arg_16_0.loader:GetSprite("ui/WorldMediaCollectionFileDetailUI_atlas", "stamp" .. var_16_3, arg_16_0.documentStamp)
+				arg_16_0._loader:GetImageSprite("ui/WorldMediaCollectionFileDetailUI_atlas", "stamp" .. var_16_3, arg_16_0.documentStamp)
 			end
 		end
 	else

@@ -259,7 +259,7 @@ function var_0_0.updateGridTF(arg_18_0, arg_18_1)
 
 	local var_18_2 = var_18_0:Find("icon"):GetComponent(typeof(Image))
 
-	GetSpriteFromAtlasAsync("modicon", var_18_1.icon, function(arg_19_0)
+	LoadSpriteAsync("modicon", var_18_1.icon, function(arg_19_0)
 		if not IsNil(var_18_2) then
 			var_18_2.sprite = arg_19_0
 		end

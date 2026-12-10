@@ -5,7 +5,7 @@ local var_0_0 = pg.GuildMsgBoxMgr
 
 function var_0_0.Init(arg_1_0, arg_1_1)
 	pg.UIMgr.GetInstance():LoadingOn()
-	PoolMgr.GetInstance():GetUI("GuildMsgBoxUI", true, function(arg_2_0)
+	LoadAnyAsync("ui/GuildMsgBoxUI", "", typeof(GameObject), function(arg_2_0)
 		pg.DelegateInfo.New(arg_1_0)
 
 		arg_1_0._go = arg_2_0

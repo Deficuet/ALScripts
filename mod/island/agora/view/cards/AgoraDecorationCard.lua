@@ -35,14 +35,14 @@ function var_0_0.Update(arg_2_0, arg_2_1, arg_2_2)
 	arg_2_0.cntTxt.text = var_2_1 - arg_2_1:GetAvailableCnt() .. "/" .. var_2_1
 	arg_2_0.capcityTxt.text = var_2_0:GetCost()
 
-	local var_2_2 = GetSpriteFromAtlas("ui/IslandDecorationUI_atlas", "r" .. var_2_0:GetRarity())
+	local var_2_2 = LoadSprite("ui/IslandDecorationUI_atlas", "r" .. var_2_0:GetRarity())
 
 	arg_2_0.rarityTr.sprite = var_2_2
 
 	setActive(arg_2_0.newTr, arg_2_1:IsNew())
 	setActive(arg_2_0.cntTr, not var_2_0:IsOptionalShapeType())
 	setActive(arg_2_0.canInteractionTF, var_2_0:CanInteraction())
-	LoadSpriteAsync("island/IslandFurnitureIcon/" .. var_2_0:GetIcon(), function(arg_3_0)
+	LoadSpriteAsync("island/IslandFurnitureIcon/" .. var_2_0:GetIcon(), "", function(arg_3_0)
 		if not IsNil(arg_2_0.icon) then
 			arg_2_0.icon.sprite = arg_3_0
 

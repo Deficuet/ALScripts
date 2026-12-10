@@ -31,7 +31,7 @@ function var_0_0.UpdateView(arg_4_0)
 	local var_4_3 = string.split(arg_4_0.contextData.map:getConfig("name"), "||")
 
 	setText(arg_4_0.sceneParent.chapterName, var_4_3[1])
-	arg_4_0.sceneParent.loader:GetSprite("chapterno", "chapterex", arg_4_0.sceneParent.chapterNoTitle, true)
+	arg_4_0._loader:GetImageSprite("chapterno", "chapterex", arg_4_0.sceneParent.chapterNoTitle, true)
 	var_0_0.super.UpdateView(arg_4_0)
 end
 

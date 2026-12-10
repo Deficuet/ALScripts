@@ -48,7 +48,7 @@ function var_0_0.Flush(arg_8_0, arg_8_1, arg_8_2)
 	arg_8_0.maxShapeId = arg_8_0.shapeId + 3
 	arg_8_0.nameTxt.text = arg_8_1:GetName()
 
-	LoadSpriteAsync("island/IslandFurnitureIcon/" .. arg_8_1:GetIcon(), function(arg_9_0)
+	LoadSpriteAsync("island/IslandFurnitureIcon/" .. arg_8_1:GetIcon(), "", function(arg_9_0)
 		arg_8_0.icon.sprite = arg_9_0
 	end)
 	triggerToggle(arg_8_0.mode, false)

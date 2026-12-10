@@ -328,7 +328,7 @@ function var_0_0.FlushName(arg_30_0)
 end
 
 function var_0_0.FlushRank(arg_31_0)
-	LoadImageSpriteAsync("island/islandrestaurant/" .. arg_31_0.rest:GetRankIcon(), arg_31_0.rankIcon)
+	LoadImageSpriteAsync("island/islandrestaurant/" .. arg_31_0.rest:GetRankIcon(), "", arg_31_0.rankIcon)
 
 	local var_31_0 = arg_31_0.rest:GetSales()
 	local var_31_1 = arg_31_0.rest:GetCanUpgradeExp()
@@ -564,7 +564,7 @@ function var_0_0.UpdateShipItem(arg_43_0, arg_43_1, arg_43_2)
 			if var_43_4:IsUnlock() then
 				setActive(var_43_6:Find("effects"), true)
 				setActive(var_43_6:Find("invalid"), false)
-				LoadImageSpriteAsync("island/islandskillicon/" .. var_43_4:GetIcon(), var_43_6:Find("skill_icon"))
+				LoadImageSpriteAsync("island/islandskillicon/" .. var_43_4:GetIcon(), "", var_43_6:Find("skill_icon"))
 				setText(var_43_6:Find("skill_name"), var_43_4:GetName())
 
 				local var_43_7 = IslandBuffHelper.GetAllShipManageBuffs(var_43_2, arg_43_0.restId)
@@ -595,7 +595,7 @@ function var_0_0.UpdateShipItem(arg_43_0, arg_43_1, arg_43_2)
 			local var_43_8 = var_43_2:GetSkill()
 
 			setActive(var_43_3:Find("skill"), true)
-			LoadImageSpriteAsync("island/islandskillicon/" .. var_43_8:GetIcon(), var_43_6:Find("skill_icon"))
+			LoadImageSpriteAsync("island/islandskillicon/" .. var_43_8:GetIcon(), "", var_43_6:Find("skill_icon"))
 			setText(var_43_6:Find("skill_name"), var_43_8:GetName())
 			setActive(var_43_6:Find("effects"), false)
 			setActive(var_43_6:Find("invalid"), true)
@@ -728,7 +728,7 @@ function var_0_0.UpdateShelfItem(arg_57_0, arg_57_1, arg_57_2)
 	if var_57_2 then
 		local var_57_3 = arg_57_2:Find("commodity")
 
-		LoadImageSpriteAsync("island/" .. var_0_2[var_57_2.id].icon, var_57_3:Find("bg/icon"))
+		LoadImageSpriteAsync("island/" .. var_0_2[var_57_2.id].icon, "", var_57_3:Find("bg/icon"))
 
 		local var_57_4 = arg_57_0.baseCapacity + arg_57_0.extraCapacity
 

@@ -25,7 +25,7 @@ function var_0_0.OnLoaded(arg_3_0)
 	local var_3_0 = WorldBossConst.GetCurrBossGroup()
 	local var_3_1 = arg_3_0._tf:Find("current"):GetComponent(typeof(Image))
 
-	var_3_1.sprite = GetSpriteFromAtlas("MetaWorldboss/" .. var_3_0, "cur")
+	var_3_1.sprite = LoadSprite("MetaWorldboss/" .. var_3_0, "cur")
 
 	var_3_1:SetNativeSize()
 	setText(arg_3_0._tf:Find("tip/Text"), i18n("world_boss_item_usage_tip"))
@@ -135,7 +135,7 @@ function var_0_0.UpdatePast(arg_14_0)
 		local var_14_9 = "/" .. WorldBossConst.BossId2MetaId(WorldBossConst.GetArchivesId())
 
 		var_14_7 = "useitem_archives"
-		var_14_6.sprite = GetSpriteFromAtlas("MetaWorldboss" .. var_14_9, var_14_7)
+		var_14_6.sprite = LoadSprite("MetaWorldboss" .. var_14_9, var_14_7)
 
 		var_14_6:SetNativeSize()
 	else

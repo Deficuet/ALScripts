@@ -3,7 +3,7 @@ local var_0_0 = class("IslandSceneSwitcher", import(".IslandSceneLoader"))
 function var_0_0.LoadProgressUI(arg_1_0, arg_1_1, arg_1_2)
 	seriesAsync({
 		function(arg_2_0)
-			arg_1_0.progressLoadingId = IslandAssetLoadDispatcher.Instance:Enqueue("ui/IslandSceneLoader", "", typeof(GameObject), UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_3_0)
+			arg_1_0.progressLoadingId = IslandAssetLoadDispatcher.Instance:Enqueue("ui/IslandSceneLoader", "", typeof(GameObject), function(arg_3_0)
 				arg_1_0.loadingInstID = FrameAsyncInstantiateManager.Instance:EnqueueInstantiate(arg_3_0, function(arg_4_0)
 					setParent(arg_4_0, pg.UIMgr.GetInstance().UIMain)
 
@@ -13,7 +13,7 @@ function var_0_0.LoadProgressUI(arg_1_0, arg_1_1, arg_1_2)
 					setActive(arg_1_0.progressUI, true)
 					arg_2_0()
 				end)
-			end), true, true)
+			end)
 		end,
 		function(arg_5_0)
 			arg_1_0:PlayFadeIn(arg_5_0)

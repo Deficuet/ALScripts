@@ -40,165 +40,169 @@ function var_0_0.Ctor(arg_1_0, arg_1_1, arg_1_2, arg_1_3)
 	arg_1_0.enterTime = pg.TimeMgr.GetInstance():GetServerTime()
 end
 
-function var_0_0.GetSceneLoader(arg_6_0)
+function var_0_0.GetLoader(arg_6_0)
+	return pg.AutoLoaderMgr.GetInstance():GetAutoLoader("island", AutoLoader)
+end
+
+function var_0_0.GetSceneLoader(arg_7_0)
 	return IslandSceneLoader.New()
 end
 
-function var_0_0.GetPoolMgr(arg_7_0)
-	return arg_7_0.poolMgr
+function var_0_0.GetPoolMgr(arg_8_0)
+	return arg_8_0.poolMgr
 end
 
-function var_0_0.UpdateState(arg_8_0, arg_8_1)
-	arg_8_0.state = arg_8_1
+function var_0_0.UpdateState(arg_9_0, arg_9_1)
+	arg_9_0.state = arg_9_1
 
-	arg_8_0.view:OnCoreStateChanged(arg_8_1)
-	arg_8_0.controller:OnCoreStateChanged(arg_8_1)
-	pg.m02:sendNotification(GAME.ISLAND_CORE_STATE_CHANGED, arg_8_1)
+	arg_9_0.view:OnCoreStateChanged(arg_9_1)
+	arg_9_0.controller:OnCoreStateChanged(arg_9_1)
+	pg.m02:sendNotification(GAME.ISLAND_CORE_STATE_CHANGED, arg_9_1)
 end
 
-function var_0_0.SetUp(arg_9_0, arg_9_1)
-	arg_9_0:UpdateState(var_0_0.STATE_INIT)
-	arg_9_0.view:SetUp()
-	arg_9_0.controller:SetUp()
+function var_0_0.SetUp(arg_10_0, arg_10_1)
+	arg_10_0:UpdateState(var_0_0.STATE_INIT)
+	arg_10_0.view:SetUp()
+	arg_10_0.controller:SetUp()
 
-	if not arg_9_0.handle then
-		arg_9_0.handle = UpdateBeat:CreateListener(arg_9_0.Update, arg_9_0)
+	if not arg_10_0.handle then
+		arg_10_0.handle = UpdateBeat:CreateListener(arg_10_0.Update, arg_10_0)
 	end
 
-	UpdateBeat:AddListener(arg_9_0.handle)
+	UpdateBeat:AddListener(arg_10_0.handle)
 
-	if not arg_9_0.lateUpdateluHandle then
-		arg_9_0.lateUpdateluHandle = LateUpdateBeat:CreateListener(arg_9_0.LateUpdate, arg_9_0)
+	if not arg_10_0.lateUpdateluHandle then
+		arg_10_0.lateUpdateluHandle = LateUpdateBeat:CreateListener(arg_10_0.LateUpdate, arg_10_0)
 
-		LateUpdateBeat:AddListener(arg_9_0.lateUpdateluHandle)
+		LateUpdateBeat:AddListener(arg_10_0.lateUpdateluHandle)
 	end
 
-	arg_9_0.callback = arg_9_1
+	arg_10_0.callback = arg_10_1
 
-	arg_9_0:OnInit()
+	arg_10_0:OnInit()
 end
 
-function var_0_0.Init(arg_10_0, arg_10_1)
-	arg_10_0.view:Enter()
+function var_0_0.Init(arg_11_0, arg_11_1)
+	arg_11_0.view:Enter()
 
-	arg_10_0.initCallback = arg_10_1
+	arg_11_0.initCallback = arg_11_1
 end
 
-function var_0_0.GetMapId(arg_11_0)
-	return arg_11_0:GetController():GetMapID()
+function var_0_0.GetMapId(arg_12_0)
+	return arg_12_0:GetController():GetMapID()
 end
 
-function var_0_0.IsInit(arg_12_0)
-	return arg_12_0.state == var_0_0.STATE_INIT or arg_12_0.state == var_0_0.STATE_INIT_FINISH
+function var_0_0.IsInit(arg_13_0)
+	return arg_13_0.state == var_0_0.STATE_INIT or arg_13_0.state == var_0_0.STATE_INIT_FINISH
 end
 
-function var_0_0.Update(arg_13_0)
-	if not arg_13_0:IsInit() then
-		return
-	end
-
-	arg_13_0.controller:Update()
-	arg_13_0.view:Update()
-
-	if arg_13_0.callback and arg_13_0.view:IsLoaded() then
-		arg_13_0.callback()
-
-		arg_13_0.callback = nil
-	end
-
-	if arg_13_0.initCallback and arg_13_0.view:IsInit() then
-		arg_13_0.initCallback()
-
-		arg_13_0.initCallback = nil
-	end
-end
-
-function var_0_0.LateUpdate(arg_14_0)
+function var_0_0.Update(arg_14_0)
 	if not arg_14_0:IsInit() then
 		return
 	end
 
-	arg_14_0.controller:LateUpdate()
-	arg_14_0.view:LateUpdate()
-end
+	arg_14_0.controller:Update()
+	arg_14_0.view:Update()
 
-function var_0_0.GetView(arg_15_0)
-	return arg_15_0.view
-end
+	if arg_14_0.callback and arg_14_0.view:IsLoaded() then
+		arg_14_0.callback()
 
-function var_0_0.GetController(arg_16_0)
-	return arg_16_0.controller
-end
-
-function var_0_0.Link(arg_17_0, arg_17_1, ...)
-	arg_17_0:GetController():NotifiyCore(arg_17_1, ...)
-end
-
-function var_0_0.Dispose(arg_18_0, arg_18_1)
-	local var_18_0 = pg.TimeMgr.GetInstance():GetServerTime() - arg_18_0.enterTime
-
-	pg.GameTrackerMgr.GetInstance():Record(GameTrackerBuilder.BuildMapExit(arg_18_0.controller.mapId, var_18_0))
-	arg_18_0:UpdateState(var_0_0.STATE_DISPOSE)
-
-	if arg_18_0.handle then
-		UpdateBeat:RemoveListener(arg_18_0.handle)
+		arg_14_0.callback = nil
 	end
 
-	if arg_18_0.lateUpdateluHandle then
-		LateUpdateBeat:RemoveListener(arg_18_0.lateUpdateluHandle)
+	if arg_14_0.initCallback and arg_14_0.view:IsInit() then
+		arg_14_0.initCallback()
+
+		arg_14_0.initCallback = nil
+	end
+end
+
+function var_0_0.LateUpdate(arg_15_0)
+	if not arg_15_0:IsInit() then
+		return
+	end
+
+	arg_15_0.controller:LateUpdate()
+	arg_15_0.view:LateUpdate()
+end
+
+function var_0_0.GetView(arg_16_0)
+	return arg_16_0.view
+end
+
+function var_0_0.GetController(arg_17_0)
+	return arg_17_0.controller
+end
+
+function var_0_0.Link(arg_18_0, arg_18_1, ...)
+	arg_18_0:GetController():NotifiyCore(arg_18_1, ...)
+end
+
+function var_0_0.Dispose(arg_19_0, arg_19_1)
+	local var_19_0 = pg.TimeMgr.GetInstance():GetServerTime() - arg_19_0.enterTime
+
+	pg.GameTrackerMgr.GetInstance():Record(GameTrackerBuilder.BuildMapExit(arg_19_0.controller.mapId, var_19_0))
+	arg_19_0:UpdateState(var_0_0.STATE_DISPOSE)
+
+	if arg_19_0.handle then
+		UpdateBeat:RemoveListener(arg_19_0.handle)
+	end
+
+	if arg_19_0.lateUpdateluHandle then
+		LateUpdateBeat:RemoveListener(arg_19_0.lateUpdateluHandle)
 	end
 
 	if IslandCameraMgr.instance and IslandCameraMgr.instance.gameObject then
 		setActive(IslandCameraMgr.instance.gameObject, false)
 	end
 
-	if arg_18_0.view then
-		arg_18_0.view:Dispose()
+	if arg_19_0.view then
+		arg_19_0.view:Dispose()
 
-		arg_18_0.view = nil
+		arg_19_0.view = nil
 	end
 
-	if arg_18_0.controller then
-		arg_18_0.controller:Dispose()
+	if arg_19_0.controller then
+		arg_19_0.controller:Dispose()
 
-		arg_18_0.controller = nil
+		arg_19_0.controller = nil
 	end
 
-	if arg_18_0.sceneLoader then
-		arg_18_0.sceneLoader:Dispose(arg_18_1)
+	if arg_19_0.sceneLoader then
+		arg_19_0.sceneLoader:Dispose(arg_19_1)
 
-		arg_18_0.sceneLoader = nil
+		arg_19_0.sceneLoader = nil
 	end
 end
 
-function var_0_0.OnInit(arg_19_0)
+function var_0_0.OnInit(arg_20_0)
 	return
 end
 
-function var_0_0.GetViewAndController(arg_20_0, arg_20_1, arg_20_2)
-	local var_20_0
-	local var_20_1
-	local var_20_2 = arg_20_1:GetMapId()
-	local var_20_3 = pg.island_map[var_20_2]
+function var_0_0.GetViewAndController(arg_21_0, arg_21_1, arg_21_2)
+	local var_21_0
+	local var_21_1
+	local var_21_2 = arg_21_1:GetMapId()
+	local var_21_3 = pg.island_map[var_21_2]
 
-	if var_20_2 == IslandConst.AGORA_MAP_ID then
-		var_20_1 = AgoraController.New(arg_20_0, arg_20_1)
+	if var_21_2 == IslandConst.AGORA_MAP_ID then
+		var_21_1 = AgoraController.New(arg_21_0, arg_21_1)
 
-		local var_20_4 = var_20_1:GetAgora()
+		local var_21_4 = var_21_1:GetAgora()
 
-		var_20_0 = AgoraView.New(arg_20_0, var_20_4, arg_20_2)
-	elseif var_20_2 == IslandConst.CheaterTavernMapId then
-		var_20_1 = CheaterTavernController.New(arg_20_0, arg_20_1)
-		var_20_0 = IslandCheaterTavernGameView.New(arg_20_0, arg_20_2)
-	elseif var_20_3.minigame_id > 0 then
-		var_20_0 = IslandSeekGameView.New(arg_20_0, arg_20_2)
-		var_20_1 = IslandController.New(arg_20_0, arg_20_1)
+		var_21_0 = AgoraView.New(arg_21_0, var_21_4, arg_21_2)
+	elseif var_21_2 == IslandConst.CheaterTavernMapId then
+		var_21_1 = CheaterTavernController.New(arg_21_0, arg_21_1)
+		var_21_0 = IslandCheaterTavernGameView.New(arg_21_0, arg_21_2)
+	elseif var_21_3.minigame_id > 0 then
+		var_21_0 = IslandSeekGameView.New(arg_21_0, arg_21_2)
+		var_21_1 = IslandController.New(arg_21_0, arg_21_1)
 	else
-		var_20_1 = IslandController.New(arg_20_0, arg_20_1)
-		var_20_0 = IslandView.New(arg_20_0, arg_20_2)
+		var_21_1 = IslandController.New(arg_21_0, arg_21_1)
+		var_21_0 = IslandView.New(arg_21_0, arg_21_2)
 	end
 
-	return var_20_0, var_20_1
+	return var_21_0, var_21_1
 end
 
 return var_0_0

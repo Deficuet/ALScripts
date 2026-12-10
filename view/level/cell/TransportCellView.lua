@@ -31,7 +31,7 @@ function var_0_0.LoadIcon(arg_5_0, arg_5_1, arg_5_2)
 
 	arg_5_0.lastPrefab = arg_5_1
 
-	arg_5_0:GetLoader():GetSpriteQuiet("enemies/" .. arg_5_1, arg_5_1, arg_5_0.tfIcon)
+	arg_5_0:GetLoader():GetImageSprite("enemies/" .. arg_5_1, arg_5_1, arg_5_0.tfIcon)
 	existCall(arg_5_2)
 end
 

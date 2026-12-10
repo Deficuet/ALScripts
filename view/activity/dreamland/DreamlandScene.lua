@@ -505,7 +505,7 @@ function var_0_0.LoadThemeMask(arg_64_0, arg_64_1)
 		return
 	end
 
-	PoolMgr.GetInstance():GetUI("DreamlandMask", true, function(arg_65_0)
+	arg_64_0.requestMask = arg_64_0._loader:GetPrefab("ui/DreamlandMask", "", true, function(arg_65_0)
 		arg_64_0.themeMask = arg_65_0
 
 		setParent(arg_65_0, arg_64_0.themeContainer)
@@ -515,9 +515,13 @@ end
 
 function var_0_0.UnLoadThemeMask(arg_66_0)
 	if arg_66_0.themeMask then
-		PoolMgr.GetInstance():ReturnUI("DreamlandMask", arg_66_0.themeMask)
-
 		arg_66_0.themeMask = nil
+	end
+
+	if arg_66_0.requestMask then
+		arg_66_0._loader:CancelRequest(arg_66_0.requestMask)
+
+		arg_66_0.requestMask = nil
 	end
 end
 
@@ -543,7 +547,7 @@ function var_0_0.GetNodeInfoFromTheme(arg_67_0, arg_67_1)
 end
 
 function var_0_0.LoadTheme(arg_70_0, arg_70_1, arg_70_2)
-	PoolMgr.GetInstance():GetUI(arg_70_1, true, function(arg_71_0)
+	arg_70_0.requestTheme = arg_70_0._loader:GetPrefab("ui/" .. arg_70_1, "", true, function(arg_71_0)
 		arg_70_0.theme = arg_71_0
 		arg_70_0.theme.name = arg_70_1
 
@@ -575,9 +579,13 @@ function var_0_0.UnloadTheme(arg_72_0)
 			iter_72_3:SetActionCallBack(nil)
 		end
 
-		PoolMgr.GetInstance():ReturnUI(arg_72_0.theme.name, arg_72_0.theme)
-
 		arg_72_0.theme = nil
+	end
+
+	if arg_72_0.requestTheme then
+		arg_72_0._loader:CancelRequest(arg_72_0.requestTheme)
+
+		arg_72_0.requestTheme = nil
 	end
 
 	arg_72_0.spineAnimUIList = {}

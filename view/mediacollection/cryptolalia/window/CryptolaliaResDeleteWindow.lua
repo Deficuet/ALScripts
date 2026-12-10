@@ -41,7 +41,7 @@ function var_0_0.Show(arg_7_0, arg_7_1, arg_7_2)
 
 	local var_7_0 = arg_7_1:GetShipGroupId()
 
-	LoadSpriteAtlasAsync("CryptolaliaShip/" .. var_7_0, "cd", function(arg_8_0)
+	LoadSpriteAsync("CryptolaliaShip/" .. var_7_0, "cd", function(arg_8_0)
 		if arg_7_0.exited then
 			return
 		end

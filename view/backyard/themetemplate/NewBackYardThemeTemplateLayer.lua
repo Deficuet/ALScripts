@@ -277,13 +277,13 @@ function var_0_0.InitPages(arg_36_0)
 		local var_36_0 = cloneTplTo(arg_36_0.tpl, arg_36_0.container)
 		local var_36_1 = var_36_0:Find("unsel"):GetComponent(typeof(Image))
 
-		var_36_1.sprite = GetSpriteFromAtlas("ui/NewBackYardShopUI_atlas", "text_tp_" .. iter_36_0)
+		var_36_1.sprite = LoadSprite("ui/NewBackYardShopUI_atlas", "text_tp_" .. iter_36_0)
 
 		var_36_1:SetNativeSize()
 
 		local var_36_2 = var_36_0:Find("sel/Text"):GetComponent(typeof(Image))
 
-		var_36_2.sprite = GetSpriteFromAtlas("ui/NewBackYardShopUI_atlas", "text_tp_" .. iter_36_0)
+		var_36_2.sprite = LoadSprite("ui/NewBackYardShopUI_atlas", "text_tp_" .. iter_36_0)
 
 		var_36_2:SetNativeSize()
 		setActive(var_36_0:Find("line"), iter_36_0 ~= BackYardConst.THEME_TEMPLATE_TYPE_COLLECTION)

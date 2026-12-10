@@ -181,7 +181,7 @@ function var_0_0.OnItemUpdate(arg_14_0, arg_14_1)
 
 	local var_14_1 = var_14_0:GetShipGroupId()
 
-	LoadSpriteAtlasAsync("CryptolaliaShip/" .. var_14_1, "icon", function(arg_15_0)
+	LoadSpriteAsync("CryptolaliaShip/" .. var_14_1, "icon", function(arg_15_0)
 		arg_14_1:UpdateSprite(arg_15_0)
 	end)
 

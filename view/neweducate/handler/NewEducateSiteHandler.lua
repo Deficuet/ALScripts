@@ -183,7 +183,7 @@ function var_0_0.AddConditions(arg_10_0, arg_10_1, arg_10_2)
 				local var_14_2 = pg.child2_attr[var_14_1]
 				local var_14_3 = var_14_0[4]
 
-				LoadImageSpriteAsync("neweducateicon/" .. var_14_2.icon, arg_14_2:Find("icon_bg/icon"))
+				LoadImageSpriteAsync("neweducateicon/" .. var_14_2.icon, "", arg_14_2:Find("icon_bg/icon"))
 				setText(arg_14_2:Find("name"), var_14_2.name)
 
 				local var_14_4 = arg_10_1:GetAttr(var_14_1)
@@ -263,11 +263,11 @@ function var_0_0.UpdateOption(arg_23_0, arg_23_1, arg_23_2)
 
 	if var_23_3 ~= "" then
 		if var_23_3 == 3 then
-			LoadImageSpriteAtlasAsync("ui/neweducatenodeui_atlas", "option_bg" .. var_23_3, arg_23_2:Find("bg"))
+			LoadImageSpriteAsync("ui/neweducatenodeui_atlas", "option_bg" .. var_23_3, arg_23_2:Find("bg"))
 		else
 			local var_23_4 = var_23_2:GetPersonalityTagOptionBg(var_23_3)
 
-			LoadImageSpriteAsync("neweducateicon/" .. var_23_4, arg_23_2:Find("bg"))
+			LoadImageSpriteAsync("neweducateicon/" .. var_23_4, "", arg_23_2:Find("bg"))
 		end
 	end
 
@@ -289,7 +289,7 @@ function var_0_0.UpdateOption(arg_23_0, arg_23_1, arg_23_2)
 				local var_24_0 = var_23_6[arg_24_1 + 1]
 				local var_24_1 = NewEducateHelper.GetDropConfig(var_24_0).icon
 
-				LoadImageSpriteAsync("neweducateicon/" .. var_24_1, arg_24_2:Find("Image"))
+				LoadImageSpriteAsync("neweducateicon/" .. var_24_1, "", arg_24_2:Find("Image"))
 				setText(arg_24_2:Find("Text"), "-" .. var_24_0.number)
 			end
 		end)
@@ -646,7 +646,7 @@ function var_0_0.UpdateAgainBtn(arg_54_0)
 		local var_54_5 = NewEducateHelper.Config2Drop(pg.child2_site_normal[var_54_4].cost)
 		local var_54_6 = NewEducateHelper.GetDropConfig(var_54_5).icon
 
-		LoadImageSpriteAsync("neweducateicon/" .. var_54_6, arg_54_0.againBtn:Find("cost/Image"))
+		LoadImageSpriteAsync("neweducateicon/" .. var_54_6, "", arg_54_0.againBtn:Find("cost/Image"))
 		setText(arg_54_0.againBtn:Find("cost/Text"), "-" .. var_54_5.number)
 
 		var_54_5.operator = ">="

@@ -102,7 +102,7 @@ function var_0_0.FlushTags(arg_4_0, arg_4_1)
 		local var_4_3 = arg_4_0.tags:GetChild(iter_4_1 - 1)
 
 		setActive(var_4_3, true)
-		LoadSpriteAtlasAsync("SkinIcon", "type_" .. ShipSkin.Tag2Name(arg_4_1[iter_4_1]) .. "_own", function(arg_5_0)
+		LoadSpriteAsync("SkinIcon", "type_" .. ShipSkin.Tag2Name(arg_4_1[iter_4_1]) .. "_own", function(arg_5_0)
 			if arg_4_0.exited then
 				return
 			end

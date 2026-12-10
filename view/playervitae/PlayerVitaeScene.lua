@@ -115,15 +115,15 @@ end
 
 function var_0_0.ReloadPanting(arg_11_0, arg_11_1)
 	if arg_11_0.displaySkinID and arg_11_0.displaySkinID == arg_11_1 then
-		local var_11_0 = arg_11_0:GetFlagShip()
+		local var_11_0 = arg_11_0:GetFlagShip():getPainting()
 
-		arg_11_0:ReturnPainting()
+		arg_11_0._loader:GetPaintingPrefab({
+			arg_11_0.painting,
+			var_11_0,
+			"kanban"
+		}, true, nil)
 
-		local var_11_1 = var_11_0:getPainting()
-
-		setPaintingPrefabAsync(arg_11_0.painting, var_11_1, "kanban")
-
-		arg_11_0.paintingName = var_11_1
+		arg_11_0.paintingName = var_11_0
 	end
 end
 
@@ -194,7 +194,7 @@ function var_0_0.init(arg_15_0)
 
 	arg_15_0.detailPosx = arg_15_0._tf.rect.width * 0.5 - 937 * var_15_2
 
-	LoadSpriteAsync("CommonBG/bg_admiral", function(arg_16_0)
+	LoadSpriteAsync("CommonBG/bg_admiral", "", function(arg_16_0)
 		if IsNil(arg_15_0.bg) then
 			return
 		end
@@ -325,11 +325,13 @@ function var_0_0.UpdatePainting(arg_29_0, arg_29_1)
 	end
 
 	if not arg_29_0.displaySkinID or arg_29_0.displaySkinID ~= var_29_0:getSkinId() or arg_29_1 then
-		arg_29_0:ReturnPainting()
-
 		local var_29_4 = var_29_0:getPainting()
 
-		setPaintingPrefabAsync(arg_29_0.painting, var_29_4, "kanban")
+		arg_29_0._loader:GetPaintingPrefab({
+			arg_29_0.painting,
+			var_29_4,
+			"kanban"
+		}, true, nil)
 
 		arg_29_0.paintingName = var_29_4
 
@@ -347,94 +349,84 @@ function var_0_0.UpdatePainting(arg_29_0, arg_29_1)
 	arg_29_0:checkShowResetL2dBtn()
 end
 
-function var_0_0.ReturnPainting(arg_30_0)
-	if arg_30_0.paintingName then
-		retPaintingPrefab(arg_30_0.painting, arg_30_0.paintingName)
-	end
+function var_0_0.updateSwitchSkinBtnTag(arg_30_0)
+	local var_30_0 = arg_30_0:GetFlagShip()
 
-	arg_30_0.paintingName = nil
+	setActive(arg_30_0.switchSkinBtnTag, #PaintingGroupConst.GetPaintingNameListByShipVO(var_30_0) > 0)
 end
 
-function var_0_0.updateSwitchSkinBtnTag(arg_31_0)
-	local var_31_0 = arg_31_0:GetFlagShip()
+function var_0_0.onBackPressed(arg_31_0)
+	if arg_31_0.shipsPage and arg_31_0.shipsPage:GetLoaded() and arg_31_0.shipsPage:isShowing() then
+		triggerButton(arg_31_0.backBtn)
 
-	setActive(arg_31_0.switchSkinBtnTag, #PaintingGroupConst.GetPaintingNameListByShipVO(var_31_0) > 0)
+		return
+	end
+
+	if arg_31_0.contextData.renamePage and arg_31_0.contextData.renamePage:GetLoaded() and arg_31_0.contextData.renamePage:isShowing() then
+		arg_31_0.contextData.renamePage:Hide()
+
+		return
+	end
+
+	var_0_0.super.onBackPressed(arg_31_0)
 end
 
-function var_0_0.onBackPressed(arg_32_0)
-	if arg_32_0.shipsPage and arg_32_0.shipsPage:GetLoaded() and arg_32_0.shipsPage:isShowing() then
-		triggerButton(arg_32_0.backBtn)
+function var_0_0.checkShowResetL2dBtn(arg_32_0)
+	local var_32_0 = arg_32_0:GetFlagShip()
+
+	if var_32_0 and var_32_0:GetSkinConfig().spine_use_live2d == 1 then
+		setActive(arg_32_0.btnLive2dReset, false)
 
 		return
 	end
 
-	if arg_32_0.contextData.renamePage and arg_32_0.contextData.renamePage:GetLoaded() and arg_32_0.contextData.renamePage:isShowing() then
-		arg_32_0.contextData.renamePage:Hide()
+	local var_32_1 = "live2d/" .. string.lower(var_32_0:getPainting())
+	local var_32_2 = HXSet.autoHxShiftPath(var_32_1, nil, true)
+
+	if not checkABExist(var_32_2) then
+		setActive(arg_32_0.btnLive2dReset, false)
 
 		return
 	end
 
-	var_0_0.super.onBackPressed(arg_32_0)
-end
+	setActive(arg_32_0.btnLive2dReset, true)
+	onButton(arg_32_0, arg_32_0.btnLive2dReset, function()
+		if arg_32_0:GetFlagShip() then
+			local var_33_0 = arg_32_0:GetFlagShip()
 
-function var_0_0.checkShowResetL2dBtn(arg_33_0)
-	local var_33_0 = arg_33_0:GetFlagShip()
-
-	if var_33_0 and var_33_0:GetSkinConfig().spine_use_live2d == 1 then
-		setActive(arg_33_0.btnLive2dReset, false)
-
-		return
-	end
-
-	local var_33_1 = "live2d/" .. string.lower(var_33_0:getPainting())
-	local var_33_2 = HXSet.autoHxShiftPath(var_33_1, nil, true)
-
-	if not checkABExist(var_33_2) then
-		setActive(arg_33_0.btnLive2dReset, false)
-
-		return
-	end
-
-	setActive(arg_33_0.btnLive2dReset, true)
-	onButton(arg_33_0, arg_33_0.btnLive2dReset, function()
-		if arg_33_0:GetFlagShip() then
-			local var_34_0 = arg_33_0:GetFlagShip()
-
-			Live2dConst.ClearLive2dSave(var_34_0:getSkinId(), var_34_0.id)
-			Live2dConst.SetLive2dDirty(var_34_0:getSkinId(), var_34_0.id)
+			Live2dConst.ClearLive2dSave(var_33_0:getSkinId(), var_33_0.id)
+			Live2dConst.SetLive2dDirty(var_33_0:getSkinId(), var_33_0.id)
 		end
 	end, SFX_CONFIRM)
 end
 
-function var_0_0.willExit(arg_35_0)
-	arg_35_0:ReturnPainting()
-
-	if LeanTween.isTweening(arg_35_0.painting.gameObject) then
-		LeanTween.cancel(arg_35_0.painting.gameObject)
+function var_0_0.willExit(arg_34_0)
+	if LeanTween.isTweening(arg_34_0.painting.gameObject) then
+		LeanTween.cancel(arg_34_0.painting.gameObject)
 	end
 
-	for iter_35_0, iter_35_1 in ipairs(arg_35_0.btns) do
-		iter_35_1:Dispose()
+	for iter_34_0, iter_34_1 in ipairs(arg_34_0.btns) do
+		iter_34_1:Dispose()
 	end
 
-	arg_35_0.btns = nil
+	arg_34_0.btns = nil
 
-	if arg_35_0.shipsPage then
-		arg_35_0.shipsPage:Destroy()
+	if arg_34_0.shipsPage then
+		arg_34_0.shipsPage:Destroy()
 
-		arg_35_0.shipsPage = nil
+		arg_34_0.shipsPage = nil
 	end
 
-	if arg_35_0.detailPage then
-		arg_35_0.detailPage:Destroy()
+	if arg_34_0.detailPage then
+		arg_34_0.detailPage:Destroy()
 
-		arg_35_0.detailPage = nil
+		arg_34_0.detailPage = nil
 	end
 
-	if arg_35_0.contextData.renamePage then
-		arg_35_0.contextData.renamePage:Destroy()
+	if arg_34_0.contextData.renamePage then
+		arg_34_0.contextData.renamePage:Destroy()
 
-		arg_35_0.contextData.renamePage = nil
+		arg_34_0.contextData.renamePage = nil
 	end
 end
 

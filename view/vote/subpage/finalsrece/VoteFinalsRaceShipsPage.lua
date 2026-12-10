@@ -97,7 +97,7 @@ function var_0_0.UpdateVoteShip(arg_14_0, arg_14_1, arg_14_2)
 end
 
 function var_0_0.LoadPainting(arg_16_0, arg_16_1, arg_16_2)
-	LoadSpriteAsync("VoteShips/" .. arg_16_2, function(arg_17_0)
+	LoadSpriteAsync("VoteShips/" .. arg_16_2, "", function(arg_17_0)
 		setImageSprite(arg_16_1:Find("icon"), arg_17_0, false)
 	end)
 end

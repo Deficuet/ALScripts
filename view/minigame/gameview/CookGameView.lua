@@ -272,7 +272,7 @@ function var_0_0.initUI(arg_15_0)
 
 		local var_15_3 = iter_15_0
 
-		GetSpriteFromAtlasAsync("ui/minigameui/" .. var_0_5, "battleDesc" .. var_15_3, function(arg_27_0)
+		LoadSpriteAsync("ui/minigameui/" .. var_0_5, "battleDesc" .. var_15_3, function(arg_27_0)
 			if arg_27_0 then
 				setImageSprite(findTF(var_15_2, "state_open/desc"), arg_27_0, true)
 				setImageSprite(findTF(var_15_2, "state_clear/desc"), arg_27_0, true)
@@ -374,7 +374,7 @@ function var_0_0.initUI(arg_15_0)
 				end)
 			end
 
-			GetSpriteFromAtlasAsync("ui/minigameui/" .. var_0_5, var_15_11, function(arg_30_0)
+			LoadSpriteAsync("ui/minigameui/" .. var_0_5, var_15_11, function(arg_30_0)
 				local var_30_0 = findTF(var_15_10, "icon/img")
 
 				setActive(var_30_0, true)
@@ -611,7 +611,7 @@ function var_0_0.updateSelectUI(arg_49_0)
 		local var_49_2 = arg_49_0:getCharData(var_49_0, "icon")
 		local var_49_3 = arg_49_0:getCharData(var_49_0, "pos")
 
-		GetSpriteFromAtlasAsync("ui/minigameui/" .. var_0_5, var_49_2, function(arg_50_0)
+		LoadSpriteAsync("ui/minigameui/" .. var_0_5, var_49_2, function(arg_50_0)
 			var_49_1.anchoredPosition = var_49_3
 
 			setActive(var_49_1, true)
@@ -628,7 +628,7 @@ function var_0_0.updateSelectUI(arg_49_0)
 		local var_49_6 = arg_49_0:getCharData(var_49_4, "icon")
 		local var_49_7 = arg_49_0:getCharData(var_49_4, "pos")
 
-		GetSpriteFromAtlasAsync("ui/minigameui/" .. var_0_5, var_49_6, function(arg_51_0)
+		LoadSpriteAsync("ui/minigameui/" .. var_0_5, var_49_6, function(arg_51_0)
 			var_49_5.anchoredPosition = var_49_7
 
 			setActive(var_49_5, true)
@@ -827,7 +827,7 @@ function var_0_0.gameStart(arg_59_0)
 		local var_60_0 = arg_59_0:getCharData(arg_60_0, "icon")
 		local var_60_1 = arg_59_0:getCharData(arg_60_0, "pos")
 
-		GetSpriteFromAtlasAsync("ui/minigameui/" .. var_0_5, var_60_0, function(arg_61_0)
+		LoadSpriteAsync("ui/minigameui/" .. var_0_5, var_60_0, function(arg_61_0)
 			setActive(arg_60_1, true)
 			setImageSprite(arg_60_1, arg_61_0, true)
 		end)
@@ -1060,7 +1060,7 @@ function var_0_0.showSettlement(arg_78_0)
 		local var_78_10 = arg_78_0:getCharData(var_78_8, "icon")
 		local var_78_11 = arg_78_0:getCharData(var_78_8, "pos")
 
-		GetSpriteFromAtlasAsync("ui/minigameui/" .. var_0_5, var_78_10, function(arg_79_0)
+		LoadSpriteAsync("ui/minigameui/" .. var_0_5, var_78_10, function(arg_79_0)
 			local var_79_0 = findTF(var_78_9, "mask/img")
 
 			setActive(var_79_0, true)

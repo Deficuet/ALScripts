@@ -18,11 +18,11 @@ function var_0_0.Update(arg_2_0, arg_2_1)
 	arg_2_0.descText.text = arg_2_0.config.simple_desc
 	arg_2_0.countText.text = ""
 
-	LoadImageSpriteAsync("neweducateicon/" .. arg_2_0.config.item_icon, arg_2_0.iconTF, true)
+	LoadImageSpriteAsync("neweducateicon/" .. arg_2_0.config.item_icon, "", arg_2_0.iconTF, true)
 
 	local var_2_0 = arg_2_0.config.benefit_level > 1 and "bg_entry_2" or "bg_entry"
 
-	LoadImageSpriteAtlasAsync("ui/neweducateentrycard_atlas", var_2_0, arg_2_0._tf:Find("icon"))
+	LoadImageSpriteAsync("ui/neweducateentrycard_atlas", var_2_0, arg_2_0._tf:Find("icon"))
 end
 
 function var_0_0.UpdateDescMode(arg_3_0, arg_3_1)
@@ -57,11 +57,11 @@ function var_0_0.StaticShow(arg_8_0, arg_8_1)
 	setText(arg_8_0:Find("name"), var_8_0.name)
 	setText(arg_8_0:Find("desc/content/Text"), var_8_0.desc)
 	setText(arg_8_0:Find("desc/content/effect"), "")
-	LoadImageSpriteAsync("neweducateicon/" .. var_8_0.item_icon, arg_8_0:Find("icon/Image"), true)
+	LoadImageSpriteAsync("neweducateicon/" .. var_8_0.item_icon, "", arg_8_0:Find("icon/Image"), true)
 
 	local var_8_1 = var_8_0.benefit_level > 1 and "bg_entry_2" or "bg_entry"
 
-	LoadImageSpriteAtlasAsync("ui/neweducateentrycard_atlas", var_8_1, arg_8_0:Find("icon"))
+	LoadImageSpriteAsync("ui/neweducateentrycard_atlas", var_8_1, arg_8_0:Find("icon"))
 end
 
 return var_0_0

@@ -95,7 +95,11 @@ function var_0_0.showPainting(arg_10_0)
 
 	arg_10_0.paintingName = "yanzhan"
 
-	setPaintingPrefabAsync(arg_10_0._painting, arg_10_0.paintingName, "jiesuan", function()
+	arg_10_0._loader:GetPaintingPrefab({
+		arg_10_0._painting,
+		arg_10_0.paintingName,
+		"jiesuan"
+	}, true, function()
 		if findTF(arg_10_0._painting, "fitter").childCount > 0 then
 			ShipExpressionHelper.SetExpression(findTF(arg_10_0._painting, "fitter"):GetChild(0), arg_10_0.paintingName, "win_mvp")
 		end

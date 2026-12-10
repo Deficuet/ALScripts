@@ -32,7 +32,7 @@ function var_0_0.WrapContext(arg_2_0, arg_2_1)
 			return arg_2_1:GetIKPointByName(arg_9_0)
 		end,
 		GetLoader = function()
-			return arg_2_1.loader
+			return arg_2_1._loader
 		end,
 		GetRoom = function()
 			return arg_2_1.room

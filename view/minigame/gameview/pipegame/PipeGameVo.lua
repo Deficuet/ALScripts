@@ -127,7 +127,7 @@ function var_0_0.RetTplItem(arg_10_0, arg_10_1)
 end
 
 function var_0_0.GetSprite(arg_11_0)
-	return GetSpriteFromAtlas(var_0_0.ui_atlas, arg_11_0)
+	return LoadSprite(var_0_0.ui_atlas, arg_11_0)
 end
 
 function var_0_0.GetResultLevel()

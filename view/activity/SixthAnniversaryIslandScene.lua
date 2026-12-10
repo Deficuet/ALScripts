@@ -395,7 +395,7 @@ function var_0_0.refreshNode(arg_41_0, arg_41_1)
 			SetCompomentEnabled(var_41_0:Find("main"), typeof(Image), false)
 			SetCompomentEnabled(var_41_0:Find("selected_back/light"), typeof(Image), false)
 		else
-			GetSpriteFromAtlasAsync("ui/sixthanniversaryislandui_atlas", var_41_5, function(arg_42_0)
+			LoadSpriteAsync("ui/sixthanniversaryislandui_atlas", var_41_5, function(arg_42_0)
 				setImageSprite(var_41_0:Find("main"), arg_42_0)
 				setImageSprite(var_41_0:Find("main/mask"), arg_42_0)
 			end)
@@ -409,7 +409,7 @@ function var_0_0.refreshNode(arg_41_0, arg_41_1)
 		local var_41_6 = var_41_1:GetEffectName()
 
 		if var_41_6 ~= "" then
-			pg.PoolMgr.GetInstance():GetUI(var_41_6, true, function(arg_43_0)
+			arg_41_0._loader:GetPrefab("ui/" .. var_41_6, "", true, function(arg_43_0)
 				table.insert(arg_41_0.effectObjs, {
 					name = var_41_6,
 					go = arg_43_0
@@ -430,7 +430,8 @@ function var_0_0.refreshNode(arg_41_0, arg_41_1)
 
 	local var_41_8 = GetOrAddComponent(var_41_0:Find("main"), typeof("LOutLine"))
 
-	ReflectionHelp.RefSetField(typeof("LOutLine"), "OutlineWidth", var_41_8, var_41_7 and 0 or 3)
+	var_41_8.OutlineWidth = var_41_7 and 0 or 3
+
 	ReflectionHelp.RefCallMethod(typeof("LOutLine"), "_Refresh", var_41_8)
 	triggerToggle(var_41_0, arg_41_0.selectId == arg_41_1 and var_41_1:CanToggleOn())
 end
@@ -552,12 +553,6 @@ end
 function var_0_0.willExit(arg_59_0)
 	pg.UIMgr.GetInstance():UnOverlayPanel(arg_59_0.rtTop, arg_59_0._tf)
 	arg_59_0.rtMap:GetComponent(typeof(ScrollRect)).onValueChanged:RemoveAllListeners()
-
-	local var_59_0 = pg.PoolMgr.GetInstance()
-
-	for iter_59_0, iter_59_1 in ipairs(arg_59_0.effectObjs) do
-		var_59_0:ReturnUI(iter_59_1.name, iter_59_1.go)
-	end
 end
 
 return var_0_0

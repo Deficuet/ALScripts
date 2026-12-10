@@ -347,7 +347,7 @@ function var_0_0.RefreshMessage(arg_36_0)
 
 	local var_36_1 = var_36_0[#var_36_0]
 
-	arg_36_0.uiChannelImage.sprite = GetSpriteFromAtlas("channel", ChatConst.GetChannelSprite(var_36_1.type) .. "_mel")
+	arg_36_0.uiChannelImage.sprite = LoadSprite("channel", ChatConst.GetChannelSprite(var_36_1.type) .. "_mel")
 
 	local var_36_2 = arg_36_0.uiChatText:GetComponent("RichText")
 

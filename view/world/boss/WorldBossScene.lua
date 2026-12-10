@@ -230,7 +230,7 @@ function var_0_0.LoadEffect(arg_23_0, arg_23_1)
 
 	if var_23_0 and not arg_23_0.fireEffect then
 		pg.UIMgr.GetInstance():LoadingOn()
-		PoolMgr.GetInstance():GetUI("gondouBoss_huoxing", true, function(arg_24_0)
+		arg_23_0._loader:GetPrefab("ui/gondouBoss_huoxing", "", true, function(arg_24_0)
 			pg.UIMgr.GetInstance():LoadingOff()
 
 			arg_23_0.fireEffect = arg_24_0
@@ -244,10 +244,6 @@ function var_0_0.LoadEffect(arg_23_0, arg_23_1)
 end
 
 function var_0_0.willExit(arg_25_0)
-	if arg_25_0.fireEffect then
-		PoolMgr.GetInstance():ReturnUI("gondouBoss_huoxing", arg_25_0.fireEffect)
-	end
-
 	if arg_25_0.bossProxy then
 		arg_25_0:RemoveListeners()
 	end

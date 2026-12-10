@@ -169,7 +169,7 @@ function var_0_0.init(arg_5_0)
 		setActive(arg_5_0.leftPanel, false)
 		setAnchoredPosition(arg_5_0.mainPanel, Vector2(0, -35.5))
 
-		local var_5_4 = GetSpriteFromAtlas("commonbg/bg_fengshan", "")
+		local var_5_4 = LoadSprite("commonbg/bg_fengshan", "")
 
 		setImageSprite(arg_5_0.extraChapterBg, var_5_4)
 	end
@@ -397,10 +397,6 @@ function var_0_0.willExit(arg_24_0)
 	end
 
 	arg_24_0.playerCard:dispose()
-
-	if arg_24_0.name then
-		retPaintingPrefab(arg_24_0.paintingTF, arg_24_0.name)
-	end
 end
 
 return var_0_0

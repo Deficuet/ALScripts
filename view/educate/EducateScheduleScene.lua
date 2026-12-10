@@ -469,14 +469,14 @@ function var_0_0._updateGrid(arg_39_0, arg_39_1, arg_39_2)
 		setActive(arg_39_1:Find("plan"), not arg_39_2:IsEmpty())
 
 		if arg_39_2:IsPlan() or arg_39_2:IsPlanOccupy() then
-			LoadImageSpriteAsync("educateprops/" .. arg_39_2.data:getConfig("icon"), arg_39_1:Find("plan/icon"), true)
+			LoadImageSpriteAsync("educateprops/" .. arg_39_2.data:getConfig("icon"), "", arg_39_1:Find("plan/icon"), true)
 			setScrollText(arg_39_1:Find("plan/name_bg/Text"), arg_39_2.data:getConfig("name"))
 		end
 
 		if arg_39_2:IsEvent() or arg_39_2:IsEventOccupy() then
 			local var_39_0 = arg_39_2.data:getConfig("type_param")[1] or ""
 
-			LoadImageSpriteAsync("educateprops/" .. var_39_0, arg_39_1:Find("plan/icon"), true)
+			LoadImageSpriteAsync("educateprops/" .. var_39_0, "", arg_39_1:Find("plan/icon"), true)
 			setScrollText(arg_39_1:Find("plan/name_bg/Text"), i18n("child_plan_event"))
 		end
 	end
@@ -549,7 +549,7 @@ function var_0_0.initSelectPlans(arg_41_0)
 end
 
 function var_0_0.openSelectPanel(arg_46_0, arg_46_1, arg_46_2)
-	LoadImageSpriteAtlasAsync("ui/educatescheduleui_atlas", arg_46_1, arg_46_0.selectPanelTF:Find("day/title"), true)
+	LoadImageSpriteAsync("ui/educatescheduleui_atlas", arg_46_1, arg_46_0.selectPanelTF:Find("day/title"), true)
 	setActive(arg_46_0.selectPanelTF, true)
 	setActive(arg_46_0.scheduleTF, false)
 

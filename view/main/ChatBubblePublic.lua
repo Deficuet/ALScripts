@@ -25,7 +25,7 @@ function var_0_0.update(arg_2_0, arg_2_1)
 	end)
 
 	if arg_2_0.channel then
-		arg_2_0.channel.sprite = GetSpriteFromAtlas("channel", ChatConst.GetChannelSprite(arg_2_1.type) .. "_1920")
+		arg_2_0.channel.sprite = LoadSprite("channel", ChatConst.GetChannelSprite(arg_2_1.type) .. "_1920")
 
 		arg_2_0.channel:SetNativeSize()
 	end

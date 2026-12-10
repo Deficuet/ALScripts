@@ -9,19 +9,19 @@ function var_0_0.Update(arg_2_0)
 
 	if IsNil(arg_2_0.go) then
 		arg_2_0:PrepareBase("box_gangkou")
-		arg_2_0:GetLoader():GetPrefab("leveluiview/Tpl_Box", "Tpl_Box", function(arg_3_0)
+		arg_2_0:GetLoader():RegisterInst(arg_2_0.tf, arg_2_0:GetLoader():GetPrefab("leveluiview/Tpl_Box", "Tpl_Box", true, function(arg_3_0)
 			setParent(arg_3_0, arg_2_0.tf)
 
 			tf(arg_3_0).anchoredPosition3D = Vector3(0, 30, 0)
 
-			arg_2_0:GetLoader():GetPrefab("boxprefab/gangkou", "gangkou", function(arg_4_0)
+			arg_2_0:GetLoader():GetPrefab("boxprefab/gangkou", "gangkou", true, function(arg_4_0)
 				tf(arg_4_0):SetParent(tf(arg_3_0):Find("icon"), false)
 			end)
 
 			arg_2_0.box = arg_3_0
 
 			arg_2_0:Update()
-		end)
+		end))
 	end
 
 	if arg_2_0.box then

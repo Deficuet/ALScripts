@@ -47,24 +47,28 @@ end
 function var_0_0.InitLine(arg_8_0, arg_8_1)
 	local var_8_0 = arg_8_0.activity:GetResorceName(arg_8_0.id)
 
-	ResourceMgr.Inst:getAssetAsync("ui/" .. var_8_0 .. "_line", "", UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_9_0)
-		arg_8_0.tracker = Object.Instantiate(arg_9_0, arg_8_0.frame).transform
+	LoadAnyAsync("ui/" .. var_8_0 .. "_line", "", nil, function(arg_9_0)
+		setParent(arg_9_0, arg_8_0.frame)
+
+		arg_8_0.tracker = arg_9_0.transform
 		arg_8_0.trackerCollider = arg_8_0.tracker:GetComponent("EdgeCollider2D")
 
 		arg_8_1()
-	end), true, true)
+	end)
 end
 
 function var_0_0.InitOneKey(arg_10_0, arg_10_1)
 	local var_10_0 = arg_10_0.activity:GetResorceName(arg_10_0.id)
 
-	ResourceMgr.Inst:getAssetAsync("ui/" .. var_10_0 .. "_onekey", "", UnityEngine.Events.UnityAction_UnityEngine_Object(function(arg_11_0)
-		local var_11_0 = Object.Instantiate(arg_11_0, arg_10_0.frame).transform
+	LoadAnyAsync("ui/" .. var_10_0 .. "_onekey", "", nil, function(arg_11_0)
+		setParent(arg_11_0, arg_10_0.frame)
+
+		local var_11_0 = arg_11_0.transform
 
 		arg_10_0.onekeyTrack = var_11_0:GetComponent("EdgeCollider2D")
 
 		arg_10_1()
-	end), true, true)
+	end)
 end
 
 function var_0_0.InitLineRendering(arg_12_0)

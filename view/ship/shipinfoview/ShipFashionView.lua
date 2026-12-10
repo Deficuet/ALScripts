@@ -295,69 +295,57 @@ function var_0_0.UpdateFashionDetail(arg_23_0, arg_23_1)
 	end
 
 	if var_23_0.prefab ~= arg_23_1.prefab then
-		local var_23_2 = var_23_0.character:Find(var_23_0.prefab)
-
-		if not IsNil(var_23_2) then
-			PoolMgr.GetInstance():ReturnSpineChar(var_23_0.prefab, var_23_2.gameObject)
-		end
-
 		var_23_0.prefab = arg_23_1.prefab
 
-		local var_23_3 = var_23_0.prefab
+		local var_23_2 = var_23_0.prefab
 
-		arg_23_0.spineChar = SpineAnimChar.New()
-
-		arg_23_0.spineChar:SetPaint(var_23_3)
-		arg_23_0.spineChar:Load(true, function(arg_24_0)
-			if var_23_0.prefab ~= var_23_3 then
-				arg_24_0:Dispose()
-			else
-				arg_24_0:SetName(var_23_3)
-				arg_24_0:SetLocalPosition(Vector3.zero)
-				arg_24_0:SetLocalScale(Vector3(0.5, 0.5, 1))
-				arg_24_0:SetParent(var_23_0.character)
-				arg_24_0:SetAction(arg_23_1.show_skin or "stand", 0)
-			end
-		end)
+		arg_23_0._loader:RemoveInst(var_23_0.character)
+		arg_23_0._loader:RegisterInst(var_23_0.character, arg_23_0._loader:GetSpine(var_23_2, function(arg_24_0)
+			arg_24_0:SetName(var_23_2)
+			arg_24_0:SetLocalPosition(Vector3.zero)
+			arg_24_0:SetLocalScale(Vector3(0.5, 0.5, 1))
+			arg_24_0:SetParent(var_23_0.character)
+			arg_24_0:SetAction(arg_23_1.show_skin or "stand", 0)
+		end))
 	end
 
-	local var_23_4 = arg_23_0:GetShipVO():getRemouldSkinId() == arg_23_1.id and arg_23_0:GetShipVO():isRemoulded()
-	local var_23_5 = (arg_23_0:GetShipVO():proposeSkinOwned(arg_23_1) or table.contains(arg_23_0.skinList, arg_23_1.id) or var_23_4) and 1 or 0
-	local var_23_6 = arg_23_1.shop_id > 0 and ShopConst.GetShopConfig(arg_23_1.shop_id) or nil
-	local var_23_7 = var_23_6 and not pg.TimeMgr.GetInstance():inTime(var_23_6.time)
-	local var_23_8 = arg_23_1.id == arg_23_0:GetShipVO():getSkinId()
-	local var_23_9 = arg_23_1.id == arg_23_0:GetShipVO():getConfig("skin_id") or var_23_5 >= 1 or arg_23_1.skin_type == ShipSkin.SKIN_TYPE_OLD or getProxy(ShipSkinProxy):hasSkin(arg_23_1.id)
-	local var_23_10 = getProxy(ShipSkinProxy):getSkinById(arg_23_1.id)
-	local var_23_11 = getProxy(ShipSkinProxy):InForbiddenSkinListAndShow(arg_23_1.id)
-	local var_23_12 = var_23_8 and var_23_10 and var_23_10:isExpireType()
+	local var_23_3 = arg_23_0:GetShipVO():getRemouldSkinId() == arg_23_1.id and arg_23_0:GetShipVO():isRemoulded()
+	local var_23_4 = (arg_23_0:GetShipVO():proposeSkinOwned(arg_23_1) or table.contains(arg_23_0.skinList, arg_23_1.id) or var_23_3) and 1 or 0
+	local var_23_5 = arg_23_1.shop_id > 0 and ShopConst.GetShopConfig(arg_23_1.shop_id) or nil
+	local var_23_6 = var_23_5 and not pg.TimeMgr.GetInstance():inTime(var_23_5.time)
+	local var_23_7 = arg_23_1.id == arg_23_0:GetShipVO():getSkinId()
+	local var_23_8 = arg_23_1.id == arg_23_0:GetShipVO():getConfig("skin_id") or var_23_4 >= 1 or arg_23_1.skin_type == ShipSkin.SKIN_TYPE_OLD or getProxy(ShipSkinProxy):hasSkin(arg_23_1.id)
+	local var_23_9 = getProxy(ShipSkinProxy):getSkinById(arg_23_1.id)
+	local var_23_10 = getProxy(ShipSkinProxy):InForbiddenSkinListAndShow(arg_23_1.id)
+	local var_23_11 = var_23_7 and var_23_9 and var_23_9:isExpireType()
 
 	setActive(var_23_0.using, false)
 	setActive(var_23_0.change, false)
 	setActive(var_23_0.buy, false)
 	setActive(var_23_0.experience, false)
 
-	if var_23_12 then
+	if var_23_11 then
 		setGray(var_23_0.confirm, false)
 		setActive(var_23_0.experience, true)
-	elseif var_23_8 then
+	elseif var_23_7 then
 		setGray(var_23_0.confirm, false)
 		setActive(var_23_0.using, true)
-	elseif var_23_9 and ShipSkin.IsShareSkin(arg_23_0:GetShipVO(), arg_23_1.id) and not ShipSkin.CanUseShareSkinForShip(arg_23_0:GetShipVO(), arg_23_1.id) then
+	elseif var_23_8 and ShipSkin.IsShareSkin(arg_23_0:GetShipVO(), arg_23_1.id) and not ShipSkin.CanUseShareSkinForShip(arg_23_0:GetShipVO(), arg_23_1.id) then
 		setActive(var_23_0.change, true)
 		setGray(var_23_0.confirm, true)
-	elseif var_23_9 then
+	elseif var_23_8 then
 		setActive(var_23_0.change, true)
 		setGray(var_23_0.confirm, false)
-	elseif var_23_6 then
+	elseif var_23_5 then
 		setActive(var_23_0.buy, true)
-		setGray(var_23_0.confirm, var_23_7 or var_23_11)
+		setGray(var_23_0.confirm, var_23_6 or var_23_10)
 	else
 		setActive(var_23_0.change, true)
 		setGray(var_23_0.confirm, true)
 	end
 
 	onButton(arg_23_0, var_23_0.confirm, function()
-		if var_23_8 then
+		if var_23_7 then
 			if ShipSkin.IsChangeSkin(arg_23_1.id) then
 				if arg_23_0.clickCellTime and Time.realtimeSinceStartup - arg_23_0.clickCellTime <= 0.35 then
 					return
@@ -366,22 +354,22 @@ function var_0_0.UpdateFashionDetail(arg_23_0, arg_23_1)
 				arg_23_0:SilentTriggerToggleFalse()
 				arg_23_0:emit(ShipViewConst.SWITCH_TO_PAGE, ShipViewConst.PAGE.DETAIL)
 			end
-		elseif var_23_9 then
+		elseif var_23_8 then
 			if ShipSkin.IsShareSkin(arg_23_0:GetShipVO(), arg_23_1.id) and not ShipSkin.CanUseShareSkinForShip(arg_23_0:GetShipVO(), arg_23_1.id) then
 				-- block empty
 			else
 				arg_23_0:emit(ShipMainMediator.CHANGE_SKIN, arg_23_0:GetShipVO().id, arg_23_1.id == arg_23_0:GetShipVO():getConfig("skin_id") and 0 or arg_23_1.id)
 			end
-		elseif var_23_6 then
-			if var_23_7 or var_23_11 then
+		elseif var_23_5 then
+			if var_23_6 or var_23_10 then
 				pg.TipsMgr.GetInstance():ShowTips(i18n("common_skin_out_of_stock"))
 			else
 				local var_25_0 = Goods.Create({
-					shop_id = var_23_6.id
+					shop_id = var_23_5.id
 				}, Goods.TYPE_SKIN)
 
 				if var_25_0:isDisCount() and var_25_0:IsItemDiscountType() then
-					arg_23_0:emit(ShipMainMediator.BUY_ITEM_BY_ACT, var_23_6.id, 1)
+					arg_23_0:emit(ShipMainMediator.BUY_ITEM_BY_ACT, var_23_5.id, 1)
 				else
 					local var_25_1 = var_25_0:GetPrice()
 					local var_25_2 = i18n("text_buy_fashion_tip", var_25_1, arg_23_1.name)
@@ -389,7 +377,7 @@ function var_0_0.UpdateFashionDetail(arg_23_0, arg_23_1)
 					pg.MsgboxMgr.GetInstance():ShowMsgBox({
 						content = var_25_2,
 						onYes = function()
-							arg_23_0:emit(ShipMainMediator.BUY_ITEM, var_23_6.id, 1)
+							arg_23_0:emit(ShipMainMediator.BUY_ITEM, var_23_5.id, 1)
 						end
 					})
 				end
@@ -443,11 +431,7 @@ function var_0_0.OnDestroy(arg_32_0)
 	if arg_32_0.fashionDetailWrapper then
 		local var_32_0 = arg_32_0.fashionDetailWrapper
 
-		if var_32_0.character:Find(var_32_0.prefab) and arg_32_0.spineChar then
-			arg_32_0.spineChar:Dispose()
-
-			arg_32_0.spineChar = nil
-		end
+		arg_32_0._loader:RemoveInst(var_32_0.character)
 	end
 
 	arg_32_0.fashionDetailWrapper = nil

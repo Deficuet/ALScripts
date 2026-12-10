@@ -576,7 +576,7 @@ end
 function var_0_8.onAddFleet(arg_55_0, arg_55_1)
 	local var_55_0 = arg_55_1.Data.fleetVO
 
-	if PlayerPrefs.GetInt(BATTLE_EXPOSE_LINE, 1) == 1 then
+	if SettingsConst.GetConfigSettingsActivate(SettingsConst.ShowBattleExposeLine) then
 		arg_55_0:SetFleetCloakLine(var_55_0)
 	end
 end

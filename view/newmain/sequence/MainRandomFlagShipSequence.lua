@@ -61,10 +61,6 @@ function var_0_0.ShouldRandom(arg_4_0)
 end
 
 local function var_0_2(arg_5_0, arg_5_1)
-	if arg_5_1:isActivityNpc() then
-		return false
-	end
-
 	if arg_5_0 == SettingsRandomFlagShipAndSkinPanel.SHIP_FREQUENTLYUSED then
 		return arg_5_1.phantomId == 0 and arg_5_1:GetPreferenceTag() ~= 0
 	elseif arg_5_0 == SettingsRandomFlagShipAndSkinPanel.SHIP_LOCKED then

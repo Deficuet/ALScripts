@@ -1003,6 +1003,12 @@ function var_0_0.SetAction(arg_61_0, arg_61_1, arg_61_2, arg_61_3)
 
 	arg_61_0:updateEffectVisible(arg_61_1)
 
+	local var_61_5 = pg.ship_skin_template[var_61_0].double_skin_part_b
+
+	if var_61_5 and var_61_5 == 1 and arg_61_0:getAnimationExist(arg_61_1 .. "_B") then
+		arg_61_1 = arg_61_1 .. "_B"
+	end
+
 	if HXSet.isHx() and arg_61_0:getAnimationExist(arg_61_1 .. "_hx") then
 		arg_61_1 = arg_61_1 .. "_hx"
 	elseif HXSet.isHx() and arg_61_0:getAnimationExist("hx/" .. arg_61_1 .. "_hx") then
@@ -1010,15 +1016,15 @@ function var_0_0.SetAction(arg_61_0, arg_61_1, arg_61_2, arg_61_3)
 	end
 
 	for iter_61_0, iter_61_1 in ipairs(arg_61_0.spineAnimList) do
-		local var_61_5 = iter_61_1:GetComponent("SkeletonGraphic")
-		local var_61_6 = iter_61_1:GetComponent("SkeletonAnimation")
+		local var_61_6 = iter_61_1:GetComponent("SkeletonGraphic")
+		local var_61_7 = iter_61_1:GetComponent("SkeletonAnimation")
 
-		if arg_61_0:getAnimationExist(arg_61_1, var_61_5) then
+		if arg_61_0:getAnimationExist(arg_61_1, var_61_6) then
 			iter_61_1:SetAction(arg_61_1, arg_61_2)
 		end
 
 		if iter_61_1:GetAnimationState() then
-			var_61_6:Update(Time.deltaTime)
+			var_61_7:Update(Time.deltaTime)
 		end
 	end
 

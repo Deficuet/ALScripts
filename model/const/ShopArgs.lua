@@ -51,6 +51,9 @@ var_0_0.LIMIT_ARGS_META_SHIP_EXISTENCE = 1
 var_0_0.LIMIT_ARGS_SALE_START_TIME = 2
 var_0_0.LIMIT_ARGS_TRAN_ITEM_WHEN_FULL = 3
 var_0_0.LIMIT_ARGS_UNIQUE_SHIP = "uniqueship"
+var_0_0.LIMIT_ARGS_NPC = "npc"
+var_0_0.NPC_REQUIRED = 1
+var_0_0.NPC_ABSENT = 0
 
 function var_0_0.getOilByLevel(arg_1_0)
 	return 500 + arg_1_0 * 3

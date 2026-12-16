@@ -404,76 +404,84 @@ function var_0_3.GetResFromSkill(arg_15_0, arg_15_1, arg_15_2, arg_15_3)
 				table.insert(var_15_0, "UI/combatgridmanskillfloat")
 			end
 
-			if iter_16_1.type == var_0_0.Battle.BattleSkillFusion.__name then
-				local var_16_0 = iter_16_1.arg_list
-				local var_16_1 = var_0_0.Battle.BattleResourceManager.GetShipResource(var_16_0.fusion_id, var_16_0.ship_skin_id)
+			if iter_16_1.type == var_0_0.Battle.BattleSkillFloatSpecial.__name then
+				local var_16_0 = iter_16_1.arg_list.prefabName
 
-				for iter_16_2, iter_16_3 in ipairs(var_16_1) do
+				assert(type(var_16_0) == "string" and var_16_0 ~= "", "BattleSkillFloatSpecial requires arg_list.prefabName")
+				table.insert(var_15_0, var_0_0.Battle.BattleResourceManager.GetUIPath("CombatSkillFloatSpecial"))
+				table.insert(var_15_0, var_0_0.Battle.BattleResourceManager.GetUIPath(var_16_0))
+			end
+
+			if iter_16_1.type == var_0_0.Battle.BattleSkillFusion.__name then
+				local var_16_1 = iter_16_1.arg_list
+				local var_16_2 = var_0_0.Battle.BattleResourceManager.GetShipResource(var_16_1.fusion_id, var_16_1.ship_skin_id)
+
+				for iter_16_2, iter_16_3 in ipairs(var_16_2) do
 					table.insert(var_15_0, iter_16_3)
 				end
 
-				local var_16_2 = var_16_0.weapon_id_list
+				local var_16_3 = var_16_1.weapon_id_list
 
-				for iter_16_4, iter_16_5 in ipairs(var_16_2) do
+				for iter_16_4, iter_16_5 in ipairs(var_16_3) do
 					var_0_3.getWeaponResource(iter_16_5, var_15_0)
 				end
 
-				local var_16_3 = var_16_0.buff_list
+				local var_16_4 = var_16_1.buff_list
 
-				for iter_16_6, iter_16_7 in ipairs(var_16_3) do
-					local var_16_4 = var_0_3.GetResFromBuff(iter_16_7, arg_15_1, arg_15_2)
+				for iter_16_6, iter_16_7 in ipairs(var_16_4) do
+					local var_16_5 = var_0_3.GetResFromBuff(iter_16_7, arg_15_1, arg_15_2)
 
-					for iter_16_8, iter_16_9 in ipairs(var_16_4) do
+					for iter_16_8, iter_16_9 in ipairs(var_16_5) do
 						var_15_0[#var_15_0 + 1] = iter_16_9
 					end
 				end
 			end
 
-			local var_16_5 = iter_16_1.arg_list.weapon_id
+			local var_16_6 = iter_16_1.arg_list.weapon_id
 
-			if var_16_5 ~= nil then
-				var_0_3.getWeaponResource(var_16_5, var_15_0)
+			if var_16_6 ~= nil then
+				var_0_3.getWeaponResource(var_16_6, var_15_0)
 			end
 
-			local var_16_6 = iter_16_1.arg_list.buff_id
+			local var_16_7 = iter_16_1.arg_list.buff_id
 
-			if var_16_6 then
-				local var_16_7 = var_0_3.GetResFromBuff(var_16_6, arg_15_1, arg_15_2)
+			if var_16_7 then
+				local var_16_8 = var_0_3.GetResFromBuff(var_16_7, arg_15_1, arg_15_2)
 
-				for iter_16_10, iter_16_11 in ipairs(var_16_7) do
+				for iter_16_10, iter_16_11 in ipairs(var_16_8) do
 					var_15_0[#var_15_0 + 1] = iter_16_11
 				end
 			end
 
-			local var_16_8 = iter_16_1.arg_list.damage_buff_id
+			local var_16_9 = iter_16_1.arg_list.damage_buff_id
 
-			if var_16_8 then
-				local var_16_9 = iter_16_1.arg_list.damage_buff_lv or 1
-				local var_16_10 = var_0_3.GetResFromBuff(var_16_8, var_16_9, arg_15_2)
+			if var_16_9 then
+				local var_16_10 = iter_16_1.arg_list.damage_buff_lv or 1
+				local var_16_11 = var_0_3.GetResFromBuff(var_16_9, var_16_10, arg_15_2)
 
-				for iter_16_12, iter_16_13 in ipairs(var_16_10) do
+				for iter_16_12, iter_16_13 in ipairs(var_16_11) do
 					var_15_0[#var_15_0 + 1] = iter_16_13
 				end
 			end
 
-			local var_16_11 = iter_16_1.arg_list.effect
-
-			if var_16_11 then
-				var_15_0[#var_15_0 + 1] = var_0_0.Battle.BattleResourceManager.GetFXPath(var_16_11)
-			end
-
-			local var_16_12 = iter_16_1.arg_list.finale_effect
+			local var_16_12 = iter_16_1.arg_list.effect
 
 			if var_16_12 then
 				var_15_0[#var_15_0 + 1] = var_0_0.Battle.BattleResourceManager.GetFXPath(var_16_12)
 			end
 
-			local var_16_13 = iter_16_1.arg_list.spawnData
+			local var_16_13 = iter_16_1.arg_list.finale_effect
 
 			if var_16_13 then
-				local var_16_14 = var_0_0.Battle.BattleResourceManager.GetMonsterRes(var_16_13)
+				var_15_0[#var_15_0 + 1] = var_0_0.Battle.BattleResourceManager.GetFXPath(var_16_13)
+			end
 
-				for iter_16_14, iter_16_15 in ipairs(var_16_14) do
+			local var_16_14 = iter_16_1.arg_list.spawnData
+
+			if var_16_14 then
+				local var_16_15 = var_0_0.Battle.BattleResourceManager.GetMonsterRes(var_16_14)
+
+				for iter_16_14, iter_16_15 in ipairs(var_16_15) do
 					var_15_0[#var_15_0 + 1] = iter_16_15
 				end
 			end

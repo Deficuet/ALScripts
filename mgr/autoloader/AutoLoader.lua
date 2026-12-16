@@ -182,6 +182,12 @@ function var_0_0.GetLoveLetterMedal(arg_19_0, arg_19_1, arg_19_2, arg_19_3)
 		if arg_19_3 and arg_19_3.hideMark then
 			setActive(var_19_1:Find("front/mark"), false)
 		end
+
+		if arg_19_3 and arg_19_3.position then
+			local var_24_0 = arg_19_3.position
+
+			var_19_1.localPosition = Vector3(var_24_0.x or var_19_1.localPosition.x, var_24_0.y or var_19_1.localPosition.y, var_24_0.z or var_19_1.localPosition.z)
+		end
 	end)
 	arg_19_0:RegisterInst(arg_19_1, var_19_0.prefab, var_19_0.sprite)
 

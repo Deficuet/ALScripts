@@ -44,7 +44,9 @@ function var_0_0.getSortGoods(arg_5_0)
 	local var_5_0 = {}
 
 	for iter_5_0, iter_5_1 in pairs(arg_5_0.goods) do
-		table.insert(var_5_0, iter_5_1)
+		if iter_5_1:ShouldShow() then
+			table.insert(var_5_0, iter_5_1)
+		end
 	end
 
 	arg_5_0:SortGoods(var_5_0)
@@ -93,7 +95,11 @@ function var_0_0.GetSplitCommodities(arg_12_0)
 			local var_12_1 = {}
 
 			for iter_12_2, iter_12_3 in ipairs(iter_12_1[2]) do
-				table.insert(var_12_1, arg_12_0.goods[iter_12_3])
+				local var_12_2 = arg_12_0.goods[iter_12_3]
+
+				if var_12_2 and var_12_2:ShouldShow() then
+					table.insert(var_12_1, var_12_2)
+				end
 			end
 
 			arg_12_0:SortGoods(var_12_1)
@@ -108,134 +114,150 @@ function var_0_0.bindConfigTable(arg_13_0)
 	return pg.activity_shop_template
 end
 
-function var_0_0.getGoodsById(arg_14_0, arg_14_1)
-	return arg_14_0.goods[arg_14_1]
+function var_0_0.HasNpcLimit(arg_14_0, arg_14_1)
+	for iter_14_0, iter_14_1 in pairs(arg_14_0.goods) do
+		local var_14_0 = iter_14_1:getConfig("limit_args")
+
+		if type(var_14_0) == "table" then
+			for iter_14_2, iter_14_3 in ipairs(var_14_0) do
+				if iter_14_3[1] == ShopArgs.LIMIT_ARGS_NPC and (not arg_14_1 or iter_14_3[2] == arg_14_1) then
+					return true
+				end
+			end
+		end
+	end
+
+	return false
 end
 
-function var_0_0.isEnd(arg_15_0)
-	local var_15_0 = getProxy(ActivityProxy):getActivityById(arg_15_0.activityId)
-
-	return not var_15_0 or var_15_0:isEnd()
+function var_0_0.getGoodsById(arg_15_0, arg_15_1)
+	return arg_15_0.goods[arg_15_1]
 end
 
-function var_0_0.getOpenTime(arg_16_0)
-	local var_16_0 = pg.activity_template[arg_16_0.activityId].time
+function var_0_0.isEnd(arg_16_0)
+	local var_16_0 = getProxy(ActivityProxy):getActivityById(arg_16_0.activityId)
 
-	if var_16_0 == "stop" then
-		local var_16_1 = getProxy(ActivityRemasterProxy):GetActivaingReamsterData()
+	return not var_16_0 or var_16_0:isEnd()
+end
 
-		if not var_16_1 then
+function var_0_0.getOpenTime(arg_17_0)
+	local var_17_0 = pg.activity_template[arg_17_0.activityId].time
+
+	if var_17_0 == "stop" then
+		local var_17_1 = getProxy(ActivityRemasterProxy):GetActivaingReamsterData()
+
+		if not var_17_1 then
 			return ""
 		end
 
-		return var_16_1:GetActivityTimeDesc(arg_16_0.activityId, true)
+		return var_17_1:GetActivityTimeDesc(arg_17_0.activityId, true)
 	else
-		local var_16_2 = var_16_0[2][1]
-		local var_16_3 = var_16_0[3][1]
-		local var_16_4 = var_16_0[3][2]
+		local var_17_2 = var_17_0[2][1]
+		local var_17_3 = var_17_0[3][1]
+		local var_17_4 = var_17_0[3][2]
 
-		return string.format("%d.%d.%d~%d.%d.%d %d:%d:%d", var_16_2[1], var_16_2[2], var_16_2[3], var_16_3[1], var_16_3[2], var_16_3[3], var_16_4[1], var_16_4[2], var_16_4[3])
+		return string.format("%d.%d.%d~%d.%d.%d %d:%d:%d", var_17_2[1], var_17_2[2], var_17_2[3], var_17_3[1], var_17_3[2], var_17_3[3], var_17_4[1], var_17_4[2], var_17_4[3])
 	end
 end
 
-function var_0_0.getStartTime(arg_17_0)
-	if arg_17_0:isEnd() then
+function var_0_0.getStartTime(arg_18_0)
+	if arg_18_0:isEnd() then
 		return 0
 	end
 
-	return getProxy(ActivityProxy):getActivityById(arg_17_0.activityId):getStartTime()
+	return getProxy(ActivityProxy):getActivityById(arg_18_0.activityId):getStartTime()
 end
 
-function var_0_0.getBgPath(arg_18_0)
-	local var_18_0 = pg.activity_template[arg_18_0.activityId]
-	local var_18_1 = var_18_0.config_client[2] or {
+function var_0_0.getBgPath(arg_19_0)
+	local var_19_0 = pg.activity_template[arg_19_0.activityId]
+	local var_19_1 = var_19_0.config_client[2] or {
 		255,
 		255,
 		255,
 		255
 	}
-	local var_18_2 = var_18_0.config_client.outline or {
+	local var_19_2 = var_19_0.config_client.outline or {
 		0,
 		0,
 		0,
 		1
 	}
 
-	return var_18_0.config_client[1], Color.New(var_18_1[1], var_18_1[2], var_18_1[3], var_18_1[4]), Color.New(var_18_2[1], var_18_2[2], var_18_2[3], var_18_2[4])
+	return var_19_0.config_client[1], Color.New(var_19_1[1], var_19_1[2], var_19_1[3], var_19_1[4]), Color.New(var_19_2[1], var_19_2[2], var_19_2[3], var_19_2[4])
 end
 
-function var_0_0.getToggleImage(arg_19_0)
-	return pg.activity_template[arg_19_0.activityId].config_client.toggle or "huodongdduihuan_butten"
+function var_0_0.getToggleImage(arg_20_0)
+	return pg.activity_template[arg_20_0.activityId].config_client.toggle or "huodongdduihuan_butten"
 end
 
-function var_0_0.GetResList(arg_20_0)
-	local var_20_0 = {}
+function var_0_0.GetResList(arg_21_0)
+	local var_21_0 = {}
 
-	for iter_20_0, iter_20_1 in pairs(arg_20_0.goods) do
-		local var_20_1 = iter_20_1:GetConsume()
+	for iter_21_0, iter_21_1 in pairs(arg_21_0.goods) do
+		local var_21_1 = iter_21_1:GetConsume()
 
-		var_20_1.count = var_20_1:getOwnedCount()
+		var_21_1.count = var_21_1:getOwnedCount()
 
-		if not var_20_0[var_20_1.type .. "_" .. var_20_1.id] then
-			var_20_0[var_20_1.type .. "_" .. var_20_1.id] = var_20_1
+		if not var_21_0[var_21_1.type .. "_" .. var_21_1.id] then
+			var_21_0[var_21_1.type .. "_" .. var_21_1.id] = var_21_1
 		end
 	end
 
-	local var_20_2 = {}
+	local var_21_2 = {}
 
-	for iter_20_2, iter_20_3 in pairs(var_20_0) do
-		table.insert(var_20_2, iter_20_3)
+	for iter_21_2, iter_21_3 in pairs(var_21_0) do
+		table.insert(var_21_2, iter_21_3)
 	end
 
-	return var_20_2
+	return var_21_2
 end
 
-function var_0_0.GetEnterVoice(arg_21_0)
-	local var_21_0 = arg_21_0.config.config_client.enter
-
-	if var_21_0 then
-		return var_21_0[1], var_21_0[2], var_21_0[3]
-	end
-end
-
-function var_0_0.GetPurchaseVoice(arg_22_0)
-	local var_22_0 = arg_22_0.config.config_client.purchase
+function var_0_0.GetEnterVoice(arg_22_0)
+	local var_22_0 = arg_22_0.config.config_client.enter
 
 	if var_22_0 then
 		return var_22_0[1], var_22_0[2], var_22_0[3]
 	end
 end
 
-function var_0_0.GetPurchaseAllVoice(arg_23_0)
-	local var_23_0 = arg_23_0.config.config_client.purchase_all
+function var_0_0.GetPurchaseVoice(arg_23_0)
+	local var_23_0 = arg_23_0.config.config_client.purchase
 
 	if var_23_0 then
 		return var_23_0[1], var_23_0[2], var_23_0[3]
 	end
 end
 
-function var_0_0.GetTouchVoice(arg_24_0)
-	local var_24_0 = arg_24_0.config.config_client.touch
+function var_0_0.GetPurchaseAllVoice(arg_24_0)
+	local var_24_0 = arg_24_0.config.config_client.purchase_all
 
 	if var_24_0 then
 		return var_24_0[1], var_24_0[2], var_24_0[3]
 	end
 end
 
-function var_0_0.IsEventShop(arg_25_0)
-	return pg.activity_template[arg_25_0.activityId].config_client.event_shop
+function var_0_0.GetTouchVoice(arg_25_0)
+	local var_25_0 = arg_25_0.config.config_client.touch
+
+	if var_25_0 then
+		return var_25_0[1], var_25_0[2], var_25_0[3]
+	end
 end
 
-function var_0_0.GetBGM(arg_26_0)
-	return pg.activity_template[arg_26_0.activityId].config_client.bgm or ""
+function var_0_0.IsEventShop(arg_26_0)
+	return pg.activity_template[arg_26_0.activityId].config_client.event_shop
 end
 
-function var_0_0.IsHide(arg_27_0)
-	if arg_27_0.config.config_client == "" then
+function var_0_0.GetBGM(arg_27_0)
+	return pg.activity_template[arg_27_0.activityId].config_client.bgm or ""
+end
+
+function var_0_0.IsHide(arg_28_0)
+	if arg_28_0.config.config_client == "" then
 		return false
 	end
 
-	return arg_27_0.config.config_client.isHide
+	return arg_28_0.config.config_client.isHide
 end
 
 return var_0_0

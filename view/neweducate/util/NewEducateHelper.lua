@@ -401,28 +401,36 @@ function var_0_0.GetEducateCharSlotMaxCnt()
 	end
 end
 
+function var_0_0.GetCGCharSlotMaxCnt()
+	if getProxy(PlayerProxy):getRawData():ExistCgChar() then
+		return 1
+	else
+		return 0
+	end
+end
+
 function var_0_0.ReqDataForServer()
-	local var_59_0 = {}
+	local var_60_0 = {}
 
 	if not LOCK_EDUCATE_SYSTEM then
-		table.insert(var_59_0, function(arg_60_0)
+		table.insert(var_60_0, function(arg_61_0)
 			pg.ConnectionMgr.GetInstance():Send(27000, {
 				type = 1
-			}, 27001, arg_60_0)
+			}, 27001, arg_61_0)
 		end)
 	end
 
 	if not LOCK_NEW_EDUCATE_SYSTEM then
-		for iter_59_0, iter_59_1 in ipairs(pg.child2_data.all) do
-			table.insert(var_59_0, function(arg_61_0)
+		for iter_60_0, iter_60_1 in ipairs(pg.child2_data.all) do
+			table.insert(var_60_0, function(arg_62_0)
 				pg.ConnectionMgr.GetInstance():Send(29001, {
-					id = iter_59_1
-				}, 29002, arg_61_0)
+					id = iter_60_1
+				}, 29002, arg_62_0)
 			end)
 		end
 	end
 
-	seriesAsync(var_59_0, function()
+	seriesAsync(var_60_0, function()
 		return
 	end)
 end

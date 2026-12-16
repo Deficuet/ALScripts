@@ -129,6 +129,8 @@ pg.pay_data_display.all = {
 	9028,
 	9029,
 	9030,
+	9031,
+	9032,
 	1000,
 	1001,
 	1002,
@@ -251,6 +253,9 @@ pg.pay_data_display.all = {
 	2097,
 	2098,
 	2099,
+	2100,
+	2101,
+	2102,
 	5001,
 	5002,
 	5003,
@@ -273,7 +278,9 @@ pg.pay_data_display.all = {
 	5026,
 	5027,
 	70001,
-	70002
+	70002,
+	70003,
+	80001
 }
 pg.pay_data_display.get_id_list_by_extra_service = {
 	[0] = {
@@ -406,6 +413,8 @@ pg.pay_data_display.get_id_list_by_extra_service = {
 		9028,
 		9029,
 		9030,
+		9031,
+		9032,
 		2001,
 		2002,
 		2003,
@@ -493,6 +502,9 @@ pg.pay_data_display.get_id_list_by_extra_service = {
 		2097,
 		2098,
 		2099,
+		2100,
+		2101,
+		2102,
 		5001,
 		5002,
 		5003,
@@ -554,7 +566,9 @@ pg.pay_data_display.get_id_list_by_extra_service = {
 	},
 	[6] = {
 		70001,
-		70002
+		70002,
+		70003,
+		80001
 	}
 }
 pg.base = pg.base or {}
@@ -15937,6 +15951,276 @@ end)()
 			}
 		}
 	}
+	pg.base.pay_data_display[9031] = {
+		limit_group = 0,
+		name = "浪漫缤纷夜礼盒·I",
+		descrip_extra = "*礼盒将发送到邮箱，请注意查收。\n*重复获得已拥有的换装时，则自动置换成等价的钻石。",
+		type = 1,
+		second_text = "大量奖励",
+		id = 9031,
+		subject = "浪漫缤纷夜礼盒·I",
+		first_text = "随机换装和大量钻石",
+		package_sort_id = 0,
+		tip = "",
+		money = 198,
+		tip_open = 0,
+		tag = 2,
+		cash_show = 0,
+		gem = 0,
+		descrip = "可获得一件角色换装，2027钻，和大量其他奖励",
+		name_display = "浪漫缤纷夜礼盒·I",
+		limit_type = 2,
+		type_order = 2,
+		akashi_pick = 1,
+		package_tag = "",
+		picture = "fudai42",
+		extra_service = 3,
+		skin_inquire_relation = 86235,
+		limit_arg = 1,
+		id_str = "com.bilibili.blhx.zuanshi230",
+		first_pay_double = 0,
+		extra_gem = 0,
+		show_group = "",
+		package_tag_open = 0,
+		airijp_id = "com.yostarjp.azurlane.diamond218",
+		extra_service_item = {
+			{
+				2,
+				86235,
+				1
+			},
+			{
+				1,
+				14,
+				2027
+			},
+			{
+				2,
+				42086,
+				2
+			},
+			{
+				2,
+				15008,
+				50
+			},
+			{
+				2,
+				20001,
+				20
+			},
+			{
+				2,
+				15003,
+				10
+			},
+			{
+				1,
+				6,
+				100
+			}
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					16
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2027,
+					1,
+					6
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		display = {
+			{
+				2,
+				42086,
+				2
+			},
+			{
+				2,
+				15008,
+				50
+			},
+			{
+				2,
+				20001,
+				20
+			}
+		},
+		sub_display = {},
+		ignorePlatform = {},
+		limit_args = {},
+		drop_item = {
+			{
+				2,
+				81250,
+				1
+			}
+		},
+		first_icon = {
+			{
+				2,
+				86235,
+				1
+			},
+			{
+				1,
+				14,
+				2027
+			}
+		}
+	}
+	pg.base.pay_data_display[9032] = {
+		limit_group = 0,
+		name = "庆典狂欢夜礼盒·I复刻",
+		descrip_extra = "*礼盒将发送到邮箱，请注意查收。\n*重复获得已拥有的换装时，则自动置换成等价的钻石。",
+		type = 1,
+		second_text = "大量奖励",
+		id = 9032,
+		subject = "庆典狂欢夜礼盒·I复刻",
+		first_text = "随机换装和大量钻石",
+		package_sort_id = 0,
+		tip = "",
+		money = 198,
+		tip_open = 0,
+		tag = 2,
+		cash_show = 0,
+		gem = 0,
+		descrip = "可获得一件角色换装，2026钻，和大量其他奖励",
+		name_display = "庆典狂欢夜礼盒·I复刻",
+		limit_type = 2,
+		type_order = 2,
+		akashi_pick = 1,
+		package_tag = "",
+		picture = "fudai30",
+		extra_service = 3,
+		skin_inquire_relation = 86222,
+		limit_arg = 1,
+		id_str = "com.bilibili.blhx.zuanshi231",
+		first_pay_double = 0,
+		extra_gem = 0,
+		show_group = "",
+		package_tag_open = 0,
+		airijp_id = "com.yostarjp.azurlane.diamond219",
+		extra_service_item = {
+			{
+				2,
+				86222,
+				1
+			},
+			{
+				1,
+				14,
+				2026
+			},
+			{
+				2,
+				42076,
+				2
+			},
+			{
+				2,
+				15008,
+				50
+			},
+			{
+				2,
+				20001,
+				20
+			},
+			{
+				2,
+				15003,
+				10
+			},
+			{
+				1,
+				6,
+				100
+			}
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					16
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2027,
+					1,
+					6
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		display = {
+			{
+				2,
+				42076,
+				2
+			},
+			{
+				2,
+				15008,
+				50
+			},
+			{
+				2,
+				20001,
+				20
+			}
+		},
+		sub_display = {},
+		ignorePlatform = {},
+		limit_args = {},
+		drop_item = {
+			{
+				2,
+				81230,
+				1
+			}
+		},
+		first_icon = {
+			{
+				2,
+				86222,
+				1
+			},
+			{
+				1,
+				14,
+				2026
+			}
+		}
+	}
 	pg.base.pay_data_display[1000] = {
 		limit_group = 0,
 		name = "特许巡游凭证",
@@ -22246,6 +22530,8 @@ end)()
 			}
 		}
 	}
+end)()
+;(function()
 	pg.base.pay_data_display[2039] = {
 		limit_group = 102,
 		name = "圣诞雪境主题礼包（豪华版）",
@@ -22459,8 +22745,6 @@ end)()
 			}
 		}
 	}
-end)()
-;(function()
 	pg.base.pay_data_display[2041] = {
 		limit_group = 0,
 		name = "海上传奇支援组合包(250109)",
@@ -26705,6 +26989,272 @@ end)()
 			}
 		}
 	}
+	pg.base.pay_data_display[2100] = {
+		limit_group = 113,
+		name = "巧遇心意主题礼包",
+		descrip_extra = "此处不会被看到",
+		type = 0,
+		second_text = "",
+		id = 2100,
+		subject = "巧遇心意主题礼包",
+		first_text = "",
+		package_sort_id = 0,
+		first_icon = "",
+		money = 78,
+		tip = "",
+		tag = 2,
+		tip_open = 0,
+		gem = 0,
+		cash_show = 0,
+		descrip = "可获得战斗界面主题 巧遇心意*1",
+		limit_type = 5,
+		name_display = "巧遇心意主题礼包",
+		type_order = 4,
+		package_tag = "",
+		picture = "ui13",
+		akashi_pick = 1,
+		skin_inquire_relation = 0,
+		extra_service = 3,
+		id_str = "",
+		first_pay_double = 0,
+		extra_gem = 0,
+		show_group = "uigift",
+		limit_arg = 0,
+		package_tag_open = 0,
+		airijp_id = "",
+		extra_service_item = {
+			{
+				31,
+				212,
+				1
+			}
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					16
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2027,
+					1,
+					6
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		display = {
+			{
+				31,
+				212,
+				1
+			}
+		},
+		sub_display = {},
+		ignorePlatform = {},
+		limit_args = {},
+		drop_item = {}
+	}
+	pg.base.pay_data_display[2101] = {
+		limit_group = 113,
+		name = "巧遇心意主题礼包(基础版)",
+		descrip_extra = "*礼包将发送到邮箱，请注意查收。",
+		type = 0,
+		second_text = "",
+		id = 2101,
+		subject = "巧遇心意主题礼包(基础版)",
+		first_text = "",
+		package_sort_id = 0,
+		first_icon = "",
+		money = 78,
+		tip = "",
+		tag = 2,
+		tip_open = 0,
+		gem = 0,
+		cash_show = 0,
+		descrip = "可获得战斗界面主题 巧遇心意*1,1000物资",
+		limit_type = 5,
+		name_display = "巧遇心意主题礼包(基础版)",
+		type_order = 4,
+		package_tag = "",
+		picture = "ui13",
+		akashi_pick = 1,
+		skin_inquire_relation = 0,
+		extra_service = 3,
+		id_str = "com.bilibili.blhx.ui33",
+		first_pay_double = 0,
+		extra_gem = 0,
+		show_group = "uigift",
+		limit_arg = 1,
+		package_tag_open = 0,
+		airijp_id = "com.yostarjp.azurlane.ui33",
+		extra_service_item = {
+			{
+				31,
+				212,
+				1
+			},
+			{
+				1,
+				1,
+				1000
+			}
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					16
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2027,
+					1,
+					6
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		display = {
+			{
+				31,
+				212,
+				1
+			},
+			{
+				1,
+				1,
+				1000
+			}
+		},
+		sub_display = {},
+		ignorePlatform = {},
+		limit_args = {},
+		drop_item = {
+			{
+				2,
+				40093,
+				1
+			}
+		}
+	}
+	pg.base.pay_data_display[2102] = {
+		limit_group = 113,
+		name = "巧遇心意主题礼包(豪华版)",
+		descrip_extra = "*礼包将发送到邮箱，请注意查收。",
+		type = 0,
+		second_text = "",
+		id = 2102,
+		subject = "巧遇心意主题礼包(豪华版)",
+		first_text = "",
+		package_sort_id = 0,
+		first_icon = "",
+		money = 258,
+		tip = "",
+		tag = 2,
+		tip_open = 0,
+		gem = 0,
+		cash_show = 0,
+		descrip = "可获得战斗界面主题 巧遇心意*1,3060钻石",
+		limit_type = 5,
+		name_display = "巧遇心意主题礼包(豪华版)",
+		type_order = 4,
+		package_tag = "",
+		picture = "ui13",
+		akashi_pick = 1,
+		skin_inquire_relation = 0,
+		extra_service = 3,
+		id_str = "com.bilibili.blhx.ui34",
+		first_pay_double = 0,
+		extra_gem = 0,
+		show_group = "uigift",
+		limit_arg = 1,
+		package_tag_open = 0,
+		airijp_id = "com.yostarjp.azurlane.ui34",
+		extra_service_item = {
+			{
+				31,
+				212,
+				1
+			},
+			{
+				1,
+				14,
+				3060
+			}
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					16
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2027,
+					1,
+					6
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		display = {
+			{
+				31,
+				212,
+				1
+			},
+			{
+				1,
+				14,
+				3060
+			}
+		},
+		sub_display = {},
+		ignorePlatform = {},
+		limit_args = {},
+		drop_item = {
+			{
+				2,
+				40094,
+				1
+			}
+		}
+	}
 	pg.base.pay_data_display[5001] = {
 		limit_group = 0,
 		name = "促销礼包I",
@@ -28412,5 +28962,155 @@ end)()
 		},
 		limit_args = {},
 		drop_item = {}
+	}
+	pg.base.pay_data_display[70003] = {
+		descrip_extra = "",
+		name = "怦然心动！",
+		ignorePlatform = "",
+		type = 0,
+		second_text = "",
+		limit_group = 0,
+		subject = "怦然心动！",
+		type_order = 0,
+		package_sort_id = 0,
+		tip = "",
+		money = 138,
+		tip_open = 0,
+		cash_show = 168,
+		descrip = "怦然心动！",
+		gem = 0,
+		name_display = "怦然心动！",
+		limit_arg = 1,
+		limit_type = 2,
+		package_tag = "",
+		picture = "",
+		id_str = "com.bilibili.blhx.skin3",
+		extra_gem = 0,
+		id = 70003,
+		airijp_id = "com.yostarjp.azurlane.skin3",
+		display = "",
+		first_icon = "",
+		first_text = "",
+		tag = 0,
+		akashi_pick = 1,
+		sub_display = "",
+		skin_inquire_relation = 0,
+		first_pay_double = 0,
+		extra_service = 6,
+		show_group = "",
+		package_tag_open = 0,
+		extra_service_item = {
+			{
+				7,
+				801102,
+				1
+			}
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					16
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2026,
+					12,
+					23
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		limit_args = {},
+		drop_item = {}
+	}
+	pg.base.pay_data_display[80001] = {
+		descrip_extra = "",
+		name = "晨光之中的梦痕",
+		ignorePlatform = "",
+		type = 0,
+		second_text = "",
+		limit_group = 0,
+		subject = "晨光之中的梦痕",
+		type_order = 0,
+		package_sort_id = 0,
+		tip = "",
+		money = 30,
+		tip_open = 0,
+		cash_show = 0,
+		descrip = "晨光之中的梦痕",
+		gem = 0,
+		name_display = "晨光之中的梦痕",
+		limit_arg = 1,
+		limit_type = 2,
+		package_tag = "",
+		picture = "",
+		id_str = "com.bilibili.blhx.cgskin1",
+		extra_gem = 0,
+		id = 80001,
+		airijp_id = "com.yostarjp.azurlane.cgskin1",
+		display = "",
+		first_icon = "",
+		first_text = "",
+		tag = 0,
+		akashi_pick = 1,
+		sub_display = "",
+		skin_inquire_relation = 0,
+		first_pay_double = 0,
+		extra_service = 6,
+		show_group = "",
+		package_tag_open = 0,
+		extra_service_item = {
+			{
+				34,
+				1,
+				1
+			}
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					16
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2026,
+					12,
+					23
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		limit_args = {},
+		drop_item = {
+			{
+				34,
+				1,
+				1
+			}
+		}
 	}
 end)()

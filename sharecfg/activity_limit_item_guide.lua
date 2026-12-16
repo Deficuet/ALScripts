@@ -274,7 +274,39 @@ pg.activity_limit_item_guide.all = {
 	310,
 	311,
 	312,
-	313
+	313,
+	321,
+	322,
+	323,
+	324,
+	325,
+	326,
+	327,
+	331,
+	332,
+	333,
+	334,
+	335,
+	336,
+	337,
+	338,
+	339,
+	340,
+	341,
+	342,
+	343,
+	344,
+	345,
+	346,
+	347,
+	348,
+	349,
+	350,
+	351,
+	352,
+	353,
+	354,
+	355
 }
 pg.activity_limit_item_guide.get_id_list_by_activity = {
 	[4937] = {
@@ -511,6 +543,40 @@ pg.activity_limit_item_guide.get_id_list_by_activity = {
 		235,
 		236,
 		237
+	},
+	[51225] = {
+		321,
+		322,
+		323,
+		324,
+		325,
+		326,
+		327,
+		331,
+		332,
+		333,
+		334,
+		335,
+		336,
+		337,
+		338,
+		339,
+		340,
+		341,
+		342,
+		343,
+		344,
+		345,
+		346,
+		347,
+		348,
+		349,
+		350,
+		351,
+		352,
+		353,
+		354,
+		355
 	},
 	[51302] = {
 		281,
@@ -5806,6 +5872,715 @@ end)()
 				3,
 				51305,
 				"「开幕！天使们的碧蓝舞台」-「天使舞台M」活动奖励"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[321] = {
+		id = 321,
+		activity = 51225,
+		count = 1,
+		type = 4,
+		is_new = 1,
+		count_storage = 1,
+		drop_id = 805041,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene get boat",
+					{
+						projectName = "new",
+						page = 1
+					}
+				},
+				"限时建造获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[322] = {
+		id = 322,
+		activity = 51225,
+		count = 1,
+		type = 4,
+		is_new = 1,
+		count_storage = 1,
+		drop_id = 801101,
+		order = 0,
+		link_params = {
+			{
+				3,
+				51134,
+				"「致我的主角」- UR「空想」兑换活动奖励"
+			},
+			{
+				2,
+				{
+					"scene shop",
+					{
+						warp = "activity"
+					}
+				},
+				"商店兑换获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[323] = {
+		id = 323,
+		activity = 51225,
+		count = 1,
+		type = 4,
+		is_new = 1,
+		count_storage = 1,
+		drop_id = 802051,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene get boat",
+					{
+						projectName = "new",
+						page = 1
+					}
+				},
+				"限时建造获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[324] = {
+		id = 324,
+		activity = 51225,
+		count = 1,
+		type = 4,
+		is_new = 1,
+		count_storage = 1,
+		drop_id = 901151,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene get boat",
+					{
+						projectName = "new",
+						page = 1
+					}
+				},
+				"限时建造获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[325] = {
+		id = 325,
+		activity = 51225,
+		count = 1,
+		type = 4,
+		is_new = 1,
+		count_storage = 1,
+		drop_id = 901161,
+		order = 0,
+		link_params = {
+			{
+				3,
+				51217,
+				"「致我的主角」-  「征服者补给站」活动奖励"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[326] = {
+		id = 326,
+		activity = 51225,
+		count = 1,
+		type = 4,
+		is_new = 1,
+		count_storage = 1,
+		drop_id = 9705111,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene shop",
+					{
+						warp = "activity"
+					}
+				},
+				"商店兑换获得"
+			},
+			{
+				2,
+				{
+					"scene get boat",
+					{
+						projectName = "new",
+						page = 1
+					}
+				},
+				"限时建造获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[327] = {
+		id = 327,
+		activity = 51225,
+		count = 1,
+		type = 5,
+		is_new = 1,
+		count_storage = 0,
+		drop_id = 355,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene level"
+				},
+				"通关「致我的主角」D3获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[331] = {
+		id = 331,
+		activity = 51225,
+		count = 1,
+		type = 9,
+		is_new = 1,
+		count_storage = 0,
+		drop_id = 3111,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene shop",
+					{
+						warp = "activity"
+					}
+				},
+				"商店兑换获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[332] = {
+		id = 332,
+		activity = 51225,
+		count = 1,
+		type = 9,
+		is_new = 1,
+		count_storage = 0,
+		drop_id = 3112,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene shop",
+					{
+						warp = "activity"
+					}
+				},
+				"商店兑换获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[333] = {
+		id = 333,
+		activity = 51225,
+		count = 1,
+		type = 9,
+		is_new = 1,
+		count_storage = 0,
+		drop_id = 3113,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene shop",
+					{
+						warp = "activity"
+					}
+				},
+				"商店兑换获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[334] = {
+		id = 334,
+		activity = 51225,
+		count = 1,
+		type = 9,
+		is_new = 1,
+		count_storage = 0,
+		drop_id = 3114,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene shop",
+					{
+						warp = "activity"
+					}
+				},
+				"商店兑换获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[335] = {
+		id = 335,
+		activity = 51225,
+		count = 1,
+		type = 9,
+		is_new = 1,
+		count_storage = 0,
+		drop_id = 3115,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene shop",
+					{
+						warp = "activity"
+					}
+				},
+				"商店兑换获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[336] = {
+		id = 336,
+		activity = 51225,
+		count = 0,
+		type = 9,
+		is_new = 1,
+		count_storage = 0,
+		drop_id = 4493,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene shop",
+					{
+						warp = "shopstreet"
+					}
+				},
+				"商店兑换获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[337] = {
+		id = 337,
+		activity = 51225,
+		count = 0,
+		type = 9,
+		is_new = 1,
+		count_storage = 0,
+		drop_id = 4494,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene shop",
+					{
+						warp = "shopstreet"
+					}
+				},
+				"商店兑换获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[338] = {
+		id = 338,
+		activity = 51225,
+		count = 0,
+		type = 9,
+		is_new = 1,
+		count_storage = 0,
+		drop_id = 4495,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene shop",
+					{
+						warp = "shopstreet"
+					}
+				},
+				"商店兑换获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[339] = {
+		id = 339,
+		activity = 51225,
+		count = 0,
+		type = 9,
+		is_new = 1,
+		count_storage = 0,
+		drop_id = 4496,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene shop",
+					{
+						warp = "shopstreet"
+					}
+				},
+				"商店兑换获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[340] = {
+		id = 340,
+		activity = 51225,
+		count = 0,
+		type = 9,
+		is_new = 1,
+		count_storage = 0,
+		drop_id = 4497,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene shop",
+					{
+						warp = "shopstreet"
+					}
+				},
+				"商店兑换获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[341] = {
+		id = 341,
+		activity = 51225,
+		count = 0,
+		type = 9,
+		is_new = 1,
+		count_storage = 0,
+		drop_id = 4498,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene shop",
+					{
+						warp = "shopstreet"
+					}
+				},
+				"商店兑换获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[342] = {
+		id = 342,
+		activity = 51225,
+		count = 0,
+		type = 9,
+		is_new = 1,
+		count_storage = 0,
+		drop_id = 4499,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene shop",
+					{
+						warp = "shopstreet"
+					}
+				},
+				"商店兑换获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[343] = {
+		id = 343,
+		activity = 51225,
+		count = 0,
+		type = 9,
+		is_new = 1,
+		count_storage = 0,
+		drop_id = 4500,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene shop",
+					{
+						warp = "shopstreet"
+					}
+				},
+				"商店兑换获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[344] = {
+		id = 344,
+		activity = 51225,
+		count = 0,
+		type = 9,
+		is_new = 1,
+		count_storage = 0,
+		drop_id = 4501,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene shop",
+					{
+						warp = "shopstreet"
+					}
+				},
+				"商店兑换获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[345] = {
+		id = 345,
+		activity = 51225,
+		count = 0,
+		type = 9,
+		is_new = 1,
+		count_storage = 0,
+		drop_id = 4502,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene shop",
+					{
+						warp = "shopstreet"
+					}
+				},
+				"商店兑换获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[346] = {
+		id = 346,
+		activity = 51225,
+		count = 0,
+		type = 9,
+		is_new = 1,
+		count_storage = 0,
+		drop_id = 4503,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene shop",
+					{
+						warp = "shopstreet"
+					}
+				},
+				"商店兑换获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[347] = {
+		id = 347,
+		activity = 51225,
+		count = 0,
+		type = 9,
+		is_new = 1,
+		count_storage = 0,
+		drop_id = 4504,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene shop",
+					{
+						warp = "shopstreet"
+					}
+				},
+				"商店兑换获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[348] = {
+		id = 348,
+		activity = 51225,
+		count = 0,
+		type = 9,
+		is_new = 1,
+		count_storage = 0,
+		drop_id = 4505,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene shop",
+					{
+						warp = "shopstreet"
+					}
+				},
+				"商店兑换获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[349] = {
+		id = 349,
+		activity = 51225,
+		count = 0,
+		type = 9,
+		is_new = 1,
+		count_storage = 0,
+		drop_id = 4506,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene shop",
+					{
+						warp = "shopstreet"
+					}
+				},
+				"商店兑换获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[350] = {
+		id = 350,
+		activity = 51225,
+		count = 0,
+		type = 9,
+		is_new = 1,
+		count_storage = 0,
+		drop_id = 4507,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene shop",
+					{
+						warp = "shopstreet"
+					}
+				},
+				"商店兑换获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[351] = {
+		id = 351,
+		activity = 51225,
+		count = 0,
+		type = 9,
+		is_new = 1,
+		count_storage = 0,
+		drop_id = 4508,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene shop",
+					{
+						warp = "shopstreet"
+					}
+				},
+				"商店兑换获得"
+			}
+		}
+	}
+end)()
+;(function()
+	pg.base.activity_limit_item_guide[352] = {
+		id = 352,
+		activity = 51225,
+		count = 0,
+		type = 9,
+		is_new = 1,
+		count_storage = 0,
+		drop_id = 4509,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene shop",
+					{
+						warp = "shopstreet"
+					}
+				},
+				"商店兑换获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[353] = {
+		id = 353,
+		activity = 51225,
+		count = 0,
+		type = 9,
+		is_new = 1,
+		count_storage = 0,
+		drop_id = 4510,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene shop",
+					{
+						warp = "shopstreet"
+					}
+				},
+				"商店兑换获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[354] = {
+		id = 354,
+		activity = 51225,
+		count = 1,
+		type = 8,
+		is_new = 1,
+		count_storage = 0,
+		drop_id = 66144,
+		order = 0,
+		link_params = {
+			{
+				2,
+				{
+					"scene task"
+				},
+				"完成「致我的主角」纪念任务获得"
+			}
+		}
+	}
+	pg.base.activity_limit_item_guide[355] = {
+		id = 355,
+		activity = 51225,
+		count = 1,
+		type = 14,
+		is_new = 1,
+		count_storage = 0,
+		drop_id = 345,
+		order = 0,
+		link_params = {
+			{
+				3,
+				51698,
+				"「致我的主角」-  「作战准备：黑日」活动奖励"
 			}
 		}
 	}

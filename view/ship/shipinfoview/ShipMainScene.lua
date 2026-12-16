@@ -77,7 +77,7 @@ function var_0_0.setShip(arg_9_0, arg_9_1)
 			return
 		end
 
-		setActive(arg_9_0.npcFlagTF, arg_9_1:isActivityNpc())
+		UpdateNpcTag(arg_9_0.npcFlagTF, arg_9_1)
 		arg_9_0:setToggleEnable()
 
 		local var_10_0 = pg.ship_skin_template[arg_9_0.shipVO:getSkinId()]

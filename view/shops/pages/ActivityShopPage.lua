@@ -88,6 +88,12 @@ function var_0_0.OnUpdateAll(arg_14_0)
 end
 
 function var_0_0.OnUpdateCommodity(arg_15_0, arg_15_1)
+	if arg_15_0.shop:HasNpcLimit() then
+		arg_15_0:OnUpdateAll()
+
+		return
+	end
+
 	local var_15_0
 
 	for iter_15_0, iter_15_1 in pairs(arg_15_0.cards) do

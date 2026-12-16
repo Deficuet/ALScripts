@@ -139,6 +139,7 @@ var_0_0.StgTypeBindChapter = 5
 var_0_0.StgTypeBindFleetPassive = 6
 var_0_0.StgTypeBindSupportConsume = 7
 var_0_0.StgTypeStatus = 10
+var_0_0.StgTypeSpecialForm = 11
 var_0_0.StrategyAmmoRich = 10001
 var_0_0.StrategyAmmoPoor = 10002
 var_0_0.StrategyHuntingRange = -1
@@ -394,8 +395,16 @@ local function var_0_1(arg_11_0, arg_11_1)
 	var_0_0.Buff2Stg[arg_11_1.buff_id] = arg_11_0
 end
 
+var_0_0.SpecialFormations = {}
+
 for iter_0_0, iter_0_1 in ipairs(pg.strategy_data_template.all) do
-	var_0_1(iter_0_1, pg.strategy_data_template[iter_0_1])
+	local var_0_2 = pg.strategy_data_template[iter_0_1]
+
+	var_0_1(iter_0_1, var_0_2)
+
+	if var_0_2.type == var_0_0.StgTypeSpecialForm then
+		var_0_0.SpecialFormations[iter_0_1] = var_0_2.arg or {}
+	end
 end
 
 var_0_0.HpGreen = 3000

@@ -41,65 +41,57 @@ function var_0_0.OnInit(arg_4_0)
 				end
 
 				if not var_5_4 then
-					local var_5_5
+					assert(type(var_5_3.active_time[1][1]) == "table", "必须配置开始和结束时间")
 
-					if type(var_5_3.active_time) ~= "string" then
-						if type(var_5_3.active_time[1][1]) ~= "table" then
-							var_5_5 = pg.TimeMgr.GetInstance():passTime(var_5_3.active_time)
-						else
-							var_5_5 = pg.TimeMgr.GetInstance():passTime(var_5_3.active_time[2])
-						end
-					end
+					local var_5_5 = pg.TimeMgr.GetInstance()
+					local var_5_6 = var_5_5:STimeDescS(var_5_5:parseTimeFromConfig(var_5_3.active_time[1]))
+					local var_5_7 = var_5_5:STimeDescS(var_5_5:parseTimeFromConfig(var_5_3.active_time[2]))
 
-					if var_5_5 then
-						pg.TipsMgr.GetInstance():ShowTips(i18n("exchange_code_after_time"))
-					else
-						pg.TipsMgr.GetInstance():ShowTips(i18n("exchange_code_before_time"))
-					end
+					pg.TipsMgr.GetInstance():ShowTips(i18n("exchange_code_outside_valid_period", var_5_6, var_5_7))
 
 					return
 				end
 
-				local var_5_6 = i18n("exchange_code_tip")
-				local var_5_7 = ""
-				local var_5_8 = ""
-				local var_5_9 = var_5_3.drop_list
-				local var_5_10 = {}
+				local var_5_8 = i18n("exchange_code_tip")
+				local var_5_9 = ""
+				local var_5_10 = ""
+				local var_5_11 = var_5_3.drop_list
+				local var_5_12 = {}
 
-				for iter_5_0, iter_5_1 in ipairs(var_5_9) do
-					local var_5_11 = Drop.New({
+				for iter_5_0, iter_5_1 in ipairs(var_5_11) do
+					local var_5_13 = Drop.New({
 						type = iter_5_1[1],
 						id = iter_5_1[2],
 						count = iter_5_1[3]
 					})
 
 					if iter_5_1[1] == DROP_TYPE_SKIN then
-						table.insert(var_5_10, iter_5_1[2])
+						table.insert(var_5_12, iter_5_1[2])
 
-						var_5_7 = i18n("exchange_code_skin_tip") .. var_5_7 .. "[" .. var_5_11:getName() .. "]*" .. var_5_11:getCount()
+						var_5_9 = i18n("exchange_code_skin_tip") .. var_5_9 .. "[" .. var_5_13:getName() .. "]*" .. var_5_13:getCount()
 					else
-						var_5_7 = var_5_7 .. var_5_11:getName() .. "*" .. var_5_11:getCount()
+						var_5_9 = var_5_9 .. var_5_13:getName() .. "*" .. var_5_13:getCount()
 					end
 
-					if iter_5_0 ~= #var_5_9 then
-						var_5_7 = var_5_7 .. ","
+					if iter_5_0 ~= #var_5_11 then
+						var_5_9 = var_5_9 .. ","
 					end
 				end
 
-				local var_5_12 = var_5_7 .. "\n"
+				local var_5_14 = var_5_9 .. "\n"
 
-				if var_5_10 and #var_5_10 > 0 then
-					for iter_5_2, iter_5_3 in ipairs(var_5_10) do
-						local var_5_13 = getProxy(ShipSkinProxy):hasSkin(iter_5_3)
+				if var_5_12 and #var_5_12 > 0 then
+					for iter_5_2, iter_5_3 in ipairs(var_5_12) do
+						local var_5_15 = getProxy(ShipSkinProxy):hasSkin(iter_5_3)
 
-						if pg.ship_skin_template[iter_5_3] and var_5_13 and var_5_8 and var_5_8 == "" then
-							var_5_8 = i18n("exchange_code_skin")
+						if pg.ship_skin_template[iter_5_3] and var_5_15 and var_5_10 and var_5_10 == "" then
+							var_5_10 = i18n("exchange_code_skin")
 						end
 					end
 				end
 
 				pg.MsgboxMgr.GetInstance():ShowMsgBox({
-					content = var_5_6 .. var_5_12 .. var_5_8,
+					content = var_5_8 .. var_5_14 .. var_5_10,
 					onYes = function()
 						pg.m02:sendNotification(GAME.EXCHANGECODE_USE, {
 							key = var_5_0

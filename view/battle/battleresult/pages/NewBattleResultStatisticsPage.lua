@@ -791,42 +791,24 @@ end
 function var_0_0.LoadCommanderTpls(arg_80_0, arg_80_1, arg_80_2)
 	local var_80_0 = {}
 
-	if arg_80_1 > #arg_80_0.commaderTpls then
+	for iter_80_0 = 1, arg_80_1 do
 		table.insert(var_80_0, function(arg_81_0)
-			LoadAnyAsync("BattleResultItems/Commander", "", nil, function(arg_82_0)
-				if arg_80_0.exited then
-					arg_81_0()
-
-					return
-				end
-
-				arg_81_0(arg_82_0)
+			arg_80_0._loader:GetPrefab("BattleResultItems/Commander", "", true, function(arg_82_0)
+				setParent(arg_82_0, arg_80_0.commmanderContainer, false)
+				table.insert(arg_80_0.commaderTpls, arg_82_0.transform)
+				arg_81_0()
 			end)
-		end)
-		table.insert(var_80_0, function(arg_83_0, arg_83_1)
-			if not arg_83_1 then
-				arg_83_0()
-
-				return
-			end
-
-			for iter_83_0 = #arg_80_0.commaderTpls + 1, arg_80_1 do
-				setParent(arg_83_1, arg_80_0.commmanderContainer, true)
-				table.insert(arg_80_0.commaderTpls, arg_83_1.transform)
-			end
-
-			arg_83_0()
 		end)
 	end
 
 	seriesAsync(var_80_0, arg_80_2)
 end
 
-function var_0_0.onBackPressed(arg_84_0)
-	if arg_84_0.metaExpView then
-		arg_84_0.metaExpView:closePanel()
+function var_0_0.onBackPressed(arg_83_0)
+	if arg_83_0.metaExpView then
+		arg_83_0.metaExpView:closePanel()
 
-		arg_84_0.metaExpView = nil
+		arg_83_0.metaExpView = nil
 
 		return true
 	end
@@ -834,59 +816,59 @@ function var_0_0.onBackPressed(arg_84_0)
 	return false
 end
 
-function var_0_0.OnDestroy(arg_85_0)
-	arg_85_0.exited = true
+function var_0_0.OnDestroy(arg_84_0)
+	arg_84_0.exited = true
 
-	if arg_85_0.metaExpView then
-		arg_85_0.metaExpView:Destroy()
+	if arg_84_0.metaExpView then
+		arg_84_0.metaExpView:Destroy()
 
-		arg_85_0.metaExpView = nil
+		arg_84_0.metaExpView = nil
 	end
 
-	if arg_85_0:isShowing() then
-		arg_85_0:Hide()
+	if arg_84_0:isShowing() then
+		arg_84_0:Hide()
 	end
 
-	if arg_85_0.animation then
-		arg_85_0.animation:Dispose()
+	if arg_84_0.animation then
+		arg_84_0.animation:Dispose()
 	end
 
-	arg_85_0.animation = nil
+	arg_84_0.animation = nil
 
-	if LeanTween.isTweening(arg_85_0.topPanel.gameObject) then
-		LeanTween.cancel(arg_85_0.topPanel.gameObject)
+	if LeanTween.isTweening(arg_84_0.topPanel.gameObject) then
+		LeanTween.cancel(arg_84_0.topPanel.gameObject)
 	end
 
-	if LeanTween.isTweening(arg_85_0.bottomPanel.gameObject) then
-		LeanTween.cancel(arg_85_0.bottomPanel.gameObject)
+	if LeanTween.isTweening(arg_84_0.bottomPanel.gameObject) then
+		LeanTween.cancel(arg_84_0.bottomPanel.gameObject)
 	end
 
-	if arg_85_0.surfaceShipTpls then
-		for iter_85_0, iter_85_1 in ipairs(arg_85_0.surfaceShipTpls) do
-			if LeanTween.isTweening(iter_85_1.gameObject) then
-				LeanTween.cancel(iter_85_1.gameObject)
+	if arg_84_0.surfaceShipTpls then
+		for iter_84_0, iter_84_1 in ipairs(arg_84_0.surfaceShipTpls) do
+			if LeanTween.isTweening(iter_84_1.gameObject) then
+				LeanTween.cancel(iter_84_1.gameObject)
 			end
 		end
 	end
 
-	if arg_85_0.subShipTpls then
-		for iter_85_2, iter_85_3 in ipairs(arg_85_0.subShipTpls) do
-			if LeanTween.isTweening(iter_85_3.gameObject) then
-				LeanTween.cancel(iter_85_3.gameObject)
+	if arg_84_0.subShipTpls then
+		for iter_84_2, iter_84_3 in ipairs(arg_84_0.subShipTpls) do
+			if LeanTween.isTweening(iter_84_3.gameObject) then
+				LeanTween.cancel(iter_84_3.gameObject)
 			end
 		end
 	end
 
-	if arg_85_0.numeberAnimations then
-		for iter_85_4, iter_85_5 in ipairs(arg_85_0.numeberAnimations) do
-			iter_85_5:Dispose()
+	if arg_84_0.numeberAnimations then
+		for iter_84_4, iter_84_5 in ipairs(arg_84_0.numeberAnimations) do
+			iter_84_5:Dispose()
 		end
 	end
 
-	if arg_85_0.playerAniamtion then
-		arg_85_0.playerAniamtion:Dispose()
+	if arg_84_0.playerAniamtion then
+		arg_84_0.playerAniamtion:Dispose()
 
-		arg_85_0.playerAniamtion = nil
+		arg_84_0.playerAniamtion = nil
 	end
 end
 

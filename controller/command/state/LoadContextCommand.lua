@@ -159,7 +159,7 @@ function var_0_0.loadScene(arg_5_0, arg_5_1, arg_5_2, arg_5_3, arg_5_4)
 	seriesAsync(var_5_6, function()
 		existCall(arg_5_4)
 		pg.UIMgr.GetInstance():LoadingOff()
-		arg_5_0:sendNotification(GAME.LOAD_SCENE_DONE, arg_5_1.scene)
+		arg_5_0:sendNotification(GAME.LOAD_SCENE_DONE, arg_5_1.scene, arg_5_1)
 	end)
 end
 

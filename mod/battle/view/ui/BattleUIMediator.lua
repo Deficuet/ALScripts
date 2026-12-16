@@ -343,6 +343,7 @@ function var_0_8.AddUIEvent(arg_35_0)
 	arg_35_0._dataProxy:RegisterEventListener(arg_35_0, var_0_1.ADD_UI_FX, arg_35_0.OnAddUIFX)
 	arg_35_0._dataProxy:RegisterEventListener(arg_35_0, var_0_1.EDIT_CUSTOM_WARNING_LABEL, arg_35_0.onEditCustomWarning)
 	arg_35_0._dataProxy:RegisterEventListener(arg_35_0, var_0_1.GRIDMAN_SKILL_FLOAT, arg_35_0.onGridmanSkillFloat)
+	arg_35_0._dataProxy:RegisterEventListener(arg_35_0, var_0_1.SKILL_FLOAT_SPECIAL, arg_35_0.onSkillFloatSpecial)
 	arg_35_0._dataProxy:RegisterEventListener(arg_35_0, var_0_6.CARD_PUZZLE_INIT, arg_35_0.OnCardPuzzleInit)
 end
 
@@ -377,6 +378,7 @@ function var_0_8.RemoveUIEvent(arg_36_0)
 	arg_36_0._dataProxy:UnregisterEventListener(arg_36_0, var_0_1.ADD_UI_FX)
 	arg_36_0._dataProxy:UnregisterEventListener(arg_36_0, var_0_1.EDIT_CUSTOM_WARNING_LABEL)
 	arg_36_0._dataProxy:UnregisterEventListener(arg_36_0, var_0_1.GRIDMAN_SKILL_FLOAT)
+	arg_36_0._dataProxy:UnregisterEventListener(arg_36_0, var_0_1.SKILL_FLOAT_SPECIAL)
 	arg_36_0._dataProxy:UnregisterEventListener(arg_36_0, var_0_6.CARD_PUZZLE_INIT)
 	arg_36_0._dataProxy:UnregisterEventListener(arg_36_0, var_0_6.UPDATE_FLEET_SHIP)
 	arg_36_0._dataProxy:UnregisterEventListener(arg_36_0, var_0_6.COMMON_BUTTON_ENABLE)
@@ -906,261 +908,281 @@ function var_0_8.onGridmanSkillFloat(arg_87_0, arg_87_1)
 	end
 end
 
-function var_0_8.registerUnitEvent(arg_88_0, arg_88_1)
-	arg_88_1:RegisterEventListener(arg_88_0, var_0_2.SKILL_FLOAT, arg_88_0.onSkillFloat)
-	arg_88_1:RegisterEventListener(arg_88_0, var_0_2.CUT_INT, arg_88_0.onShowPainting)
+function var_0_8.onSkillFloatSpecial(arg_88_0, arg_88_1)
+	if not arg_88_0._skillFloatSpecial then
+		local var_88_0 = var_0_0.Battle.BattleResourceManager.GetInstance():InstSkillFloatSpecialUI("CombatSkillFloatSpecial")
+
+		arg_88_0._skillFloatSpecial = var_0_0.Battle.BattleSkillFloatSpecialView.New(var_88_0)
+
+		setParent(var_88_0, arg_88_0._ui.uiCanvas, false)
+	end
+
+	local var_88_1 = arg_88_1.Data
+
+	arg_88_0._skillFloatSpecial:DoSkillFloat(var_88_1.prefabName, var_88_1.IFF)
 end
 
-function var_0_8.registerNPCUnitEvent(arg_89_0, arg_89_1)
-	arg_89_1:RegisterEventListener(arg_89_0, var_0_2.UPDATE_HP, arg_89_0.onEnemyHpUpdate)
+function var_0_8.registerUnitEvent(arg_89_0, arg_89_1)
+	arg_89_1:RegisterEventListener(arg_89_0, var_0_2.SKILL_FLOAT, arg_89_0.onSkillFloat)
+	arg_89_1:RegisterEventListener(arg_89_0, var_0_2.CUT_INT, arg_89_0.onShowPainting)
+end
 
-	local var_89_0 = arg_89_1:GetTemplate().type
+function var_0_8.registerNPCUnitEvent(arg_90_0, arg_90_1)
+	arg_90_1:RegisterEventListener(arg_90_0, var_0_2.UPDATE_HP, arg_90_0.onEnemyHpUpdate)
 
-	if table.contains(ShipType.SubShipType, var_89_0) then
-		arg_89_1:RegisterEventListener(arg_89_0, var_0_2.SUBMARINE_DETECTED, arg_89_0.onSubmarineDetected)
+	local var_90_0 = arg_90_1:GetTemplate().type
+
+	if table.contains(ShipType.SubShipType, var_90_0) then
+		arg_90_1:RegisterEventListener(arg_90_0, var_0_2.SUBMARINE_DETECTED, arg_90_0.onSubmarineDetected)
 	end
 end
 
-function var_0_8.registerPlayerMainUnitEvent(arg_90_0, arg_90_1)
-	arg_90_1:RegisterEventListener(arg_90_0, var_0_2.UPDATE_HP, arg_90_0.onPlayerMainUnitHpUpdate)
+function var_0_8.registerPlayerMainUnitEvent(arg_91_0, arg_91_1)
+	arg_91_1:RegisterEventListener(arg_91_0, var_0_2.UPDATE_HP, arg_91_0.onPlayerMainUnitHpUpdate)
 end
 
-function var_0_8.unregisterUnitEvent(arg_91_0, arg_91_1)
-	arg_91_1:UnregisterEventListener(arg_91_0, var_0_2.SKILL_FLOAT)
-	arg_91_1:UnregisterEventListener(arg_91_0, var_0_2.CUT_INT)
-end
-
-function var_0_8.unregisterNPCUnitEvent(arg_92_0, arg_92_1)
+function var_0_8.unregisterUnitEvent(arg_92_0, arg_92_1)
 	arg_92_1:UnregisterEventListener(arg_92_0, var_0_2.SKILL_FLOAT)
 	arg_92_1:UnregisterEventListener(arg_92_0, var_0_2.CUT_INT)
-	arg_92_1:UnregisterEventListener(arg_92_0, var_0_2.UPDATE_HP)
-
-	local var_92_0 = arg_92_1:GetTemplate().type
-
-	if table.contains(ShipType.SubShipType, var_92_0) then
-		arg_92_1:UnregisterEventListener(arg_92_0, var_0_2.SUBMARINE_DETECTED)
-	end
 end
 
-function var_0_8.unregisterPlayerMainUnitEvent(arg_93_0, arg_93_1)
+function var_0_8.unregisterNPCUnitEvent(arg_93_0, arg_93_1)
+	arg_93_1:UnregisterEventListener(arg_93_0, var_0_2.SKILL_FLOAT)
+	arg_93_1:UnregisterEventListener(arg_93_0, var_0_2.CUT_INT)
 	arg_93_1:UnregisterEventListener(arg_93_0, var_0_2.UPDATE_HP)
+
+	local var_93_0 = arg_93_1:GetTemplate().type
+
+	if table.contains(ShipType.SubShipType, var_93_0) then
+		arg_93_1:UnregisterEventListener(arg_93_0, var_0_2.SUBMARINE_DETECTED)
+	end
 end
 
-function var_0_8.Dispose(arg_94_0)
-	LeanTween.cancel(arg_94_0._ui._go)
-	arg_94_0._uiMGR:ClearStick()
+function var_0_8.unregisterPlayerMainUnitEvent(arg_94_0, arg_94_1)
+	arg_94_1:UnregisterEventListener(arg_94_0, var_0_2.UPDATE_HP)
+end
 
-	arg_94_0._uiMGR = nil
+function var_0_8.Dispose(arg_95_0)
+	LeanTween.cancel(arg_95_0._ui._go)
+	arg_95_0._uiMGR:ClearStick()
 
-	if arg_94_0._appearEffect then
-		Destroy(arg_94_0._appearEffect)
+	arg_95_0._uiMGR = nil
+
+	if arg_95_0._appearEffect then
+		Destroy(arg_95_0._appearEffect)
 	end
 
-	arg_94_0:RemoveUIEvent()
+	arg_95_0:RemoveUIEvent()
 
-	arg_94_0._updateViewList = nil
+	arg_95_0._updateViewList = nil
 
-	arg_94_0._timerView:Dispose()
-	arg_94_0._enemyHpBar:Dispose()
-	arg_94_0._skillView:Dispose()
-	arg_94_0._seaView:Dispose()
-	arg_94_0._airStrikeView:Dispose()
-	arg_94_0._sightView:Dispose()
-	arg_94_0._mainDamagedView:Dispose()
-	arg_94_0._warningView:Dispose()
+	arg_95_0._timerView:Dispose()
+	arg_95_0._enemyHpBar:Dispose()
+	arg_95_0._skillView:Dispose()
+	arg_95_0._seaView:Dispose()
+	arg_95_0._airStrikeView:Dispose()
+	arg_95_0._sightView:Dispose()
+	arg_95_0._mainDamagedView:Dispose()
+	arg_95_0._warningView:Dispose()
 
-	arg_94_0._seaView = nil
-	arg_94_0._enemyHpBar = nil
-	arg_94_0._skillView = nil
-	arg_94_0._timerView = nil
-	arg_94_0._joystick = nil
-	arg_94_0._airStrikeView = nil
-	arg_94_0._warningView = nil
-	arg_94_0._mainDamagedView = nil
+	arg_95_0._seaView = nil
+	arg_95_0._enemyHpBar = nil
+	arg_95_0._skillView = nil
+	arg_95_0._timerView = nil
+	arg_95_0._joystick = nil
+	arg_95_0._airStrikeView = nil
+	arg_95_0._warningView = nil
+	arg_95_0._mainDamagedView = nil
 
-	if arg_94_0._duelRateBar then
-		arg_94_0._duelRateBar:Dispose()
+	if arg_95_0._duelRateBar then
+		arg_95_0._duelRateBar:Dispose()
 
-		arg_94_0._duelRateBar = nil
+		arg_95_0._duelRateBar = nil
 	end
 
-	if arg_94_0._simulationBuffCountView then
-		arg_94_0._simulationBuffCountView:Dispose()
+	if arg_95_0._simulationBuffCountView then
+		arg_95_0._simulationBuffCountView:Dispose()
 
-		arg_94_0._simulationBuffCountView = nil
+		arg_95_0._simulationBuffCountView = nil
 	end
 
-	if arg_94_0._jammingView then
-		arg_94_0._jammingView:Dispose()
+	if arg_95_0._jammingView then
+		arg_95_0._jammingView:Dispose()
 
-		arg_94_0._jammingView = nil
+		arg_95_0._jammingView = nil
 	end
 
-	if arg_94_0._inkView then
-		arg_94_0._inkView:Dispose()
+	if arg_95_0._inkView then
+		arg_95_0._inkView:Dispose()
 
-		arg_94_0._inkView = nil
+		arg_95_0._inkView = nil
 	end
 
-	if arg_94_0._alchemistAP then
-		arg_94_0._alchemistAP:Dispose()
+	if arg_95_0._alchemistAP then
+		arg_95_0._alchemistAP:Dispose()
 
-		arg_94_0._alchemistAP = nil
+		arg_95_0._alchemistAP = nil
 	end
 
-	if arg_94_0._alchemistMana then
-		arg_94_0._alchemistMana:Dispose()
+	if arg_95_0._alchemistMana then
+		arg_95_0._alchemistMana:Dispose()
 
-		arg_94_0._alchemistMana = nil
+		arg_95_0._alchemistMana = nil
 	end
 
-	if arg_94_0._gridmanSkillFloat then
-		arg_94_0._gridmanSkillFloat:Dispose()
+	if arg_95_0._gridmanSkillFloat then
+		arg_95_0._gridmanSkillFloat:Dispose()
 	end
 
-	if go(arg_94_0._ui._tf:Find("CardPuzzleConsole")).activeSelf then
-		arg_94_0:DisposeCardPuzzleComponent()
+	if arg_95_0._skillFloatSpecial then
+		arg_95_0._skillFloatSpecial:Dispose()
+
+		arg_95_0._skillFloatSpecial = nil
 	end
 
-	var_0_8.super.Dispose(arg_94_0)
+	if go(arg_95_0._ui._tf:Find("CardPuzzleConsole")).activeSelf then
+		arg_95_0:DisposeCardPuzzleComponent()
+	end
+
+	var_0_8.super.Dispose(arg_95_0)
 end
 
-function var_0_8.OnCardPuzzleInit(arg_95_0, arg_95_1)
-	arg_95_0._cardPuzzleComponent = arg_95_0._dataProxy:GetFleetByIFF(var_0_5.FRIENDLY_CODE):GetCardPuzzleComponent()
+function var_0_8.OnCardPuzzleInit(arg_96_0, arg_96_1)
+	arg_96_0._cardPuzzleComponent = arg_96_0._dataProxy:GetFleetByIFF(var_0_5.FRIENDLY_CODE):GetCardPuzzleComponent()
 
-	arg_95_0:ShowCardPuzzleComponent()
-	arg_95_0:RegisterCardPuzzleEvent()
+	arg_96_0:ShowCardPuzzleComponent()
+	arg_96_0:RegisterCardPuzzleEvent()
 end
 
-function var_0_8.RegisterCardPuzzleEvent(arg_96_0)
-	arg_96_0._cardPuzzleComponent:RegisterEventListener(arg_96_0, var_0_6.UPDATE_FLEET_SHIP, arg_96_0.onUpdateFleetShip)
-	arg_96_0._cardPuzzleComponent:RegisterEventListener(arg_96_0, var_0_6.COMMON_BUTTON_ENABLE, arg_96_0.onBlockCommonButton)
-	arg_96_0._cardPuzzleComponent:RegisterEventListener(arg_96_0, var_0_6.LONG_PRESS_BULLET_TIME, arg_96_0.onLongPressBulletTime)
-	arg_96_0._cardPuzzleComponent:RegisterEventListener(arg_96_0, var_0_6.SHOW_CARD_DETAIL, arg_96_0.onShowCardDetail)
+function var_0_8.RegisterCardPuzzleEvent(arg_97_0)
+	arg_97_0._cardPuzzleComponent:RegisterEventListener(arg_97_0, var_0_6.UPDATE_FLEET_SHIP, arg_97_0.onUpdateFleetShip)
+	arg_97_0._cardPuzzleComponent:RegisterEventListener(arg_97_0, var_0_6.COMMON_BUTTON_ENABLE, arg_97_0.onBlockCommonButton)
+	arg_97_0._cardPuzzleComponent:RegisterEventListener(arg_97_0, var_0_6.LONG_PRESS_BULLET_TIME, arg_97_0.onLongPressBulletTime)
+	arg_97_0._cardPuzzleComponent:RegisterEventListener(arg_97_0, var_0_6.SHOW_CARD_DETAIL, arg_97_0.onShowCardDetail)
 end
 
-function var_0_8.ShowCardPuzzleComponent(arg_97_0)
-	setActive(arg_97_0._ui._tf:Find("CardPuzzleConsole"), true)
-	arg_97_0:InitCardPuzzleCommonHPBar()
-	arg_97_0:InitCardPuzzleEnergyBar()
-	arg_97_0:IntCardPuzzleFleetHead()
-	arg_97_0:InitCameraCardBoardClicker()
-	arg_97_0:InitCardPuzzleMovePile()
-	arg_97_0:InitCardPuzzleDeckPile()
-	arg_97_0:InitCardPuzzleIconList()
-	arg_97_0:InitCardPuzzleHandBoard()
-	arg_97_0:InitCardPuzzleCardDetail()
-	arg_97_0:InitCardPuzzleGoalRemind()
+function var_0_8.ShowCardPuzzleComponent(arg_98_0)
+	setActive(arg_98_0._ui._tf:Find("CardPuzzleConsole"), true)
+	arg_98_0:InitCardPuzzleCommonHPBar()
+	arg_98_0:InitCardPuzzleEnergyBar()
+	arg_98_0:IntCardPuzzleFleetHead()
+	arg_98_0:InitCameraCardBoardClicker()
+	arg_98_0:InitCardPuzzleMovePile()
+	arg_98_0:InitCardPuzzleDeckPile()
+	arg_98_0:InitCardPuzzleIconList()
+	arg_98_0:InitCardPuzzleHandBoard()
+	arg_98_0:InitCardPuzzleCardDetail()
+	arg_98_0:InitCardPuzzleGoalRemind()
 end
 
-function var_0_8.InitCardPuzzleCommonHPBar(arg_98_0)
-	arg_98_0._cardPuzzleHPBar = var_0_0.Battle.CardPuzzleCommonHPBar.New(arg_98_0._ui._tf:Find("CardPuzzleConsole/commonHP"))
+function var_0_8.InitCardPuzzleCommonHPBar(arg_99_0)
+	arg_99_0._cardPuzzleHPBar = var_0_0.Battle.CardPuzzleCommonHPBar.New(arg_99_0._ui._tf:Find("CardPuzzleConsole/commonHP"))
 
-	arg_98_0._cardPuzzleHPBar:SetCardPuzzleComponent(arg_98_0._cardPuzzleComponent)
+	arg_99_0._cardPuzzleHPBar:SetCardPuzzleComponent(arg_99_0._cardPuzzleComponent)
 
-	arg_98_0._updateViewList[arg_98_0._cardPuzzleHPBar] = true
+	arg_99_0._updateViewList[arg_99_0._cardPuzzleHPBar] = true
 end
 
-function var_0_8.InitCardPuzzleEnergyBar(arg_99_0)
-	arg_99_0._cardPuzzleEnergyBar = var_0_0.Battle.CardPuzzleEnergyBar.New(arg_99_0._ui._tf:Find("CardPuzzleConsole/energy_block"))
+function var_0_8.InitCardPuzzleEnergyBar(arg_100_0)
+	arg_100_0._cardPuzzleEnergyBar = var_0_0.Battle.CardPuzzleEnergyBar.New(arg_100_0._ui._tf:Find("CardPuzzleConsole/energy_block"))
 
-	arg_99_0._cardPuzzleEnergyBar:SetCardPuzzleComponent(arg_99_0._cardPuzzleComponent)
+	arg_100_0._cardPuzzleEnergyBar:SetCardPuzzleComponent(arg_100_0._cardPuzzleComponent)
 
-	arg_99_0._updateViewList[arg_99_0._cardPuzzleEnergyBar] = true
+	arg_100_0._updateViewList[arg_100_0._cardPuzzleEnergyBar] = true
 end
 
-function var_0_8.InitCameraCardBoardClicker(arg_100_0)
-	arg_100_0._cardPuzzleBoardClicker = var_0_0.Battle.CardPuzzleBoardClicker.New(arg_100_0._ui._tf:Find("CardBoardController"))
+function var_0_8.InitCameraCardBoardClicker(arg_101_0)
+	arg_101_0._cardPuzzleBoardClicker = var_0_0.Battle.CardPuzzleBoardClicker.New(arg_101_0._ui._tf:Find("CardBoardController"))
 
-	arg_100_0._cardPuzzleBoardClicker:SetCardPuzzleComponent(arg_100_0._cardPuzzleComponent)
+	arg_101_0._cardPuzzleBoardClicker:SetCardPuzzleComponent(arg_101_0._cardPuzzleComponent)
 end
 
-function var_0_8.IntCardPuzzleFleetHead(arg_101_0)
-	arg_101_0._cardPuzzleFleetHead = var_0_0.Battle.CardPuzzleFleetHead.New(arg_101_0._ui._tf:Find("CardPuzzleConsole/fleet"))
+function var_0_8.IntCardPuzzleFleetHead(arg_102_0)
+	arg_102_0._cardPuzzleFleetHead = var_0_0.Battle.CardPuzzleFleetHead.New(arg_102_0._ui._tf:Find("CardPuzzleConsole/fleet"))
 
-	arg_101_0._cardPuzzleFleetHead:SetCardPuzzleComponent(arg_101_0._cardPuzzleComponent)
+	arg_102_0._cardPuzzleFleetHead:SetCardPuzzleComponent(arg_102_0._cardPuzzleComponent)
 end
 
-function var_0_8.InitCardPuzzleMovePile(arg_102_0)
-	arg_102_0._cardPuzzleMovePile = var_0_0.Battle.CardPuzzleMovePile.New(arg_102_0._ui._tf:Find("CardPuzzleConsole/movedeck"))
+function var_0_8.InitCardPuzzleMovePile(arg_103_0)
+	arg_103_0._cardPuzzleMovePile = var_0_0.Battle.CardPuzzleMovePile.New(arg_103_0._ui._tf:Find("CardPuzzleConsole/movedeck"))
 
-	arg_102_0._cardPuzzleMovePile:SetCardPuzzleComponent(arg_102_0._cardPuzzleComponent)
+	arg_103_0._cardPuzzleMovePile:SetCardPuzzleComponent(arg_103_0._cardPuzzleComponent)
 
-	arg_102_0._updateViewList[arg_102_0._cardPuzzleMovePile] = true
+	arg_103_0._updateViewList[arg_103_0._cardPuzzleMovePile] = true
 end
 
-function var_0_8.InitCardPuzzleDeckPile(arg_103_0)
-	arg_103_0._cardPuzzleDeckPile = var_0_0.Battle.CardPuzzleDeckPool.New(arg_103_0._ui._tf:Find("CardPuzzleConsole/deck"))
+function var_0_8.InitCardPuzzleDeckPile(arg_104_0)
+	arg_104_0._cardPuzzleDeckPile = var_0_0.Battle.CardPuzzleDeckPool.New(arg_104_0._ui._tf:Find("CardPuzzleConsole/deck"))
 
-	arg_103_0._cardPuzzleDeckPile:SetCardPuzzleComponent(arg_103_0._cardPuzzleComponent)
+	arg_104_0._cardPuzzleDeckPile:SetCardPuzzleComponent(arg_104_0._cardPuzzleComponent)
 end
 
-function var_0_8.InitCardPuzzleIconList(arg_104_0)
-	arg_104_0._cardPuzzleStatusIcon = var_0_0.Battle.CardPuzzleFleetIconList.New(arg_104_0._ui._tf:Find("CardPuzzleConsole/statusIcon"))
+function var_0_8.InitCardPuzzleIconList(arg_105_0)
+	arg_105_0._cardPuzzleStatusIcon = var_0_0.Battle.CardPuzzleFleetIconList.New(arg_105_0._ui._tf:Find("CardPuzzleConsole/statusIcon"))
 
-	arg_104_0._cardPuzzleStatusIcon:SetCardPuzzleComponent(arg_104_0._cardPuzzleComponent)
+	arg_105_0._cardPuzzleStatusIcon:SetCardPuzzleComponent(arg_105_0._cardPuzzleComponent)
 
-	arg_104_0._updateViewList[arg_104_0._cardPuzzleStatusIcon] = true
+	arg_105_0._updateViewList[arg_105_0._cardPuzzleStatusIcon] = true
 end
 
-function var_0_8.InitCardPuzzleHandBoard(arg_105_0)
-	arg_105_0._cardPuzzleHandBoard = var_0_0.Battle.CardPuzzleHandBoard.New(arg_105_0._ui._tf:Find("CardPuzzleConsole/cardboard"), arg_105_0._ui._tf:Find("CardPuzzleConsole/hand"))
+function var_0_8.InitCardPuzzleHandBoard(arg_106_0)
+	arg_106_0._cardPuzzleHandBoard = var_0_0.Battle.CardPuzzleHandBoard.New(arg_106_0._ui._tf:Find("CardPuzzleConsole/cardboard"), arg_106_0._ui._tf:Find("CardPuzzleConsole/hand"))
 
-	arg_105_0._cardPuzzleHandBoard:SetCardPuzzleComponent(arg_105_0._cardPuzzleComponent)
+	arg_106_0._cardPuzzleHandBoard:SetCardPuzzleComponent(arg_106_0._cardPuzzleComponent)
 
-	arg_105_0._updateViewList[arg_105_0._cardPuzzleHandBoard] = true
+	arg_106_0._updateViewList[arg_106_0._cardPuzzleHandBoard] = true
 end
 
-function var_0_8.InitCardPuzzleGoalRemind(arg_106_0)
-	arg_106_0._cardPuzzleGoalRemind = var_0_0.Battle.CardPuzzleGoalRemind.New(arg_106_0._ui._tf:Find("CardPuzzleConsole/goal"))
+function var_0_8.InitCardPuzzleGoalRemind(arg_107_0)
+	arg_107_0._cardPuzzleGoalRemind = var_0_0.Battle.CardPuzzleGoalRemind.New(arg_107_0._ui._tf:Find("CardPuzzleConsole/goal"))
 
-	arg_106_0._cardPuzzleGoalRemind:SetCardPuzzleComponent(arg_106_0._cardPuzzleComponent)
+	arg_107_0._cardPuzzleGoalRemind:SetCardPuzzleComponent(arg_107_0._cardPuzzleComponent)
 end
 
-function var_0_8.InitCardPuzzleCardDetail(arg_107_0)
-	arg_107_0._cardPuzzleCardDetail = var_0_0.Battle.CardPuzzleCardDetail.New(arg_107_0._ui._tf:Find("CardPuzzleConsole/cardDetail"))
+function var_0_8.InitCardPuzzleCardDetail(arg_108_0)
+	arg_108_0._cardPuzzleCardDetail = var_0_0.Battle.CardPuzzleCardDetail.New(arg_108_0._ui._tf:Find("CardPuzzleConsole/cardDetail"))
 end
 
-function var_0_8.DisposeCardPuzzleComponent(arg_108_0)
-	arg_108_0._cardPuzzleHPBar:Dispose()
-	arg_108_0._cardPuzzleEnergyBar:Dispose()
-	arg_108_0._cardPuzzleBoardClicker:Dispose()
-	arg_108_0._cardPuzzleFleetHead:Dispose()
-	arg_108_0._cardPuzzleMovePile:Dispose()
-	arg_108_0._cardPuzzleDeckPile:Dispose()
-	arg_108_0._cardPuzzleStatusIcon:Dispose()
-	arg_108_0._cardPuzzleHandBoard:Dispose()
-	arg_108_0._cardPuzzleGoalRemind:Dispose()
-	arg_108_0._cardPuzzleCardDetail:Dispose()
+function var_0_8.DisposeCardPuzzleComponent(arg_109_0)
+	arg_109_0._cardPuzzleHPBar:Dispose()
+	arg_109_0._cardPuzzleEnergyBar:Dispose()
+	arg_109_0._cardPuzzleBoardClicker:Dispose()
+	arg_109_0._cardPuzzleFleetHead:Dispose()
+	arg_109_0._cardPuzzleMovePile:Dispose()
+	arg_109_0._cardPuzzleDeckPile:Dispose()
+	arg_109_0._cardPuzzleStatusIcon:Dispose()
+	arg_109_0._cardPuzzleHandBoard:Dispose()
+	arg_109_0._cardPuzzleGoalRemind:Dispose()
+	arg_109_0._cardPuzzleCardDetail:Dispose()
 end
 
-function var_0_8.onUpdateFleetBuff(arg_109_0)
+function var_0_8.onUpdateFleetBuff(arg_110_0)
 	return
 end
 
-function var_0_8.onUpdateFleetShip(arg_110_0, arg_110_1)
-	arg_110_0._cardPuzzleFleetHead:UpdateShipIcon(arg_110_1.Data.teamType)
+function var_0_8.onUpdateFleetShip(arg_111_0, arg_111_1)
+	arg_111_0._cardPuzzleFleetHead:UpdateShipIcon(arg_111_1.Data.teamType)
 end
 
-function var_0_8.onBlockCommonButton(arg_111_0, arg_111_1)
-	local var_111_0 = arg_111_1.Data.flag
+function var_0_8.onBlockCommonButton(arg_112_0, arg_112_1)
+	local var_112_0 = arg_112_1.Data.flag
 
-	arg_111_0:EnableComponent(var_111_0)
+	arg_112_0:EnableComponent(var_112_0)
 end
 
-function var_0_8.onLongPressBulletTime(arg_112_0, arg_112_1)
-	local var_112_0 = arg_112_1.Data.timeScale
+function var_0_8.onLongPressBulletTime(arg_113_0, arg_113_1)
+	local var_113_0 = arg_113_1.Data.timeScale
 
-	arg_112_0._state:ScaleTimer(var_112_0)
+	arg_113_0._state:ScaleTimer(var_113_0)
 end
 
-function var_0_8.onShowCardDetail(arg_113_0, arg_113_1)
-	local var_113_0 = arg_113_1.Data.card
+function var_0_8.onShowCardDetail(arg_114_0, arg_114_1)
+	local var_114_0 = arg_114_1.Data.card
 
-	if var_113_0 then
-		arg_113_0._cardPuzzleCardDetail:Active(true)
-		arg_113_0._cardPuzzleCardDetail:SetReferenceCard(var_113_0)
+	if var_114_0 then
+		arg_114_0._cardPuzzleCardDetail:Active(true)
+		arg_114_0._cardPuzzleCardDetail:SetReferenceCard(var_114_0)
 	else
-		arg_113_0._cardPuzzleCardDetail:Active(false)
+		arg_114_0._cardPuzzleCardDetail:Active(false)
 	end
 end

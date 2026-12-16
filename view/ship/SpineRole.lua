@@ -238,6 +238,10 @@ function var_0_0.CreateOrbitUI(arg_11_0, arg_11_1, arg_11_2, arg_11_3, arg_11_4,
 
 	SetActive(var_11_9, false)
 	onNextTick(function()
+		if arg_11_0.state == var_0_0.STATE_DISPOSE then
+			return
+		end
+
 		SetActive(var_11_9, arg_11_0._visible)
 	end)
 	arg_11_0:sortAttachmentGO()

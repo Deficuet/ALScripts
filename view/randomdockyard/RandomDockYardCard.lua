@@ -44,7 +44,7 @@ function var_0_0.Flush(arg_4_0)
 	local var_4_0 = arg_4_0.ship
 
 	flushShipCard(arg_4_0._tf, var_4_0)
-	setActive(arg_4_0.npcTr, var_4_0:isActivityNpc())
+	UpdateNpcTag(arg_4_0.npcTr, var_4_0)
 	setText(arg_4_0.nameTF, var_4_0:GetColorName(shortenString(var_4_0:getName(), PLATFORM_CODE == PLATFORM_US and 6 or 7)))
 	arg_4_0.lockTr.gameObject:SetActive(var_4_0:GetLockState() == Ship.LOCK_STATE_LOCK)
 end

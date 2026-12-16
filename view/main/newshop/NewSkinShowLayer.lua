@@ -35,10 +35,12 @@ function var_0_0.init(arg_2_0)
 	arg_2_0.spTF = arg_2_0._tf:Find("painting/paint/spinePainting")
 	arg_2_0.spBg = arg_2_0._tf:Find("painting/paintBg/spinePainting")
 	arg_2_0.equipBtn = arg_2_0._tf:Find("adapt/equipBtn")
+	arg_2_0.noShipBtn = arg_2_0._tf:Find("adapt/noShipBtn")
 
 	setText(arg_2_0._tf:Find("bgs/empty/Text"), i18n("shop_new_unfound"))
 	setText(arg_2_0._tf:Find("adapt/top/title/Text"), i18n("shop_new_shop"))
 	setText(arg_2_0.equipBtn:Find("Text"), i18n("shop_new_wear"))
+	setText(arg_2_0.noShipBtn:Find("Text"), i18n("common_not_get_ship"))
 	setActive(arg_2_0.switchPreviewBtn, false)
 	setActive(arg_2_0.limitTime, false)
 
@@ -90,6 +92,9 @@ function var_0_0.didEnter(arg_3_0)
 
 		arg_3_0.selectShipPage:ExecuteAction("Show", arg_3_0.shipSkin)
 	end, SFX_PANEL)
+	onButton(arg_3_0, arg_3_0.noShipBtn, function()
+		pg.TipsMgr.GetInstance():ShowTips(i18n("without_ship_to_wear"))
+	end, SFX_PANEL)
 	onButton(arg_3_0, arg_3_0.changeSkin, function()
 		if ShipSkin.IsChangeSkin(arg_3_0.skinId) then
 			arg_3_0.changeSkinId = ShipSkin.GetChangeSkinNextId(arg_3_0.skinId)
@@ -99,239 +104,244 @@ function var_0_0.didEnter(arg_3_0)
 	end, SFX_PANEL)
 end
 
-function var_0_0.SetResource(arg_11_0)
-	local var_11_0 = getProxy(PlayerProxy):getRawData()
+function var_0_0.SetResource(arg_12_0)
+	local var_12_0 = getProxy(PlayerProxy):getRawData()
 
-	setText(arg_11_0.resources:Find("gem/Text"), var_11_0:getTotalGem())
-	onButton(arg_11_0, arg_11_0.resources:Find("gem"), function()
+	setText(arg_12_0.resources:Find("gem/Text"), var_12_0:getTotalGem())
+	onButton(arg_12_0, arg_12_0.resources:Find("gem"), function()
 		pg.playerResUI:ClickGem()
 	end, SFX_PANEL)
 end
 
-function var_0_0.UpdateMainView(arg_13_0)
-	local var_13_0 = ShipSkin.IsChangeSkin(arg_13_0.skinId)
+function var_0_0.UpdateMainView(arg_14_0)
+	local var_14_0 = ShipSkin.IsChangeSkin(arg_14_0.skinId)
 
-	setActive(arg_13_0.changeSkin, var_13_0)
+	setActive(arg_14_0.changeSkin, var_14_0)
 
-	if var_13_0 then
-		arg_13_0:FlushChangeSkin()
+	if var_14_0 then
+		arg_14_0:FlushChangeSkin()
 	end
 
-	arg_13_0:FlushName()
-	arg_13_0:FlushSkin()
-	arg_13_0:FlushPaintingToggle()
-	arg_13_0:FlushTag()
-	arg_13_0:FlushBG()
-	arg_13_0:FlushPainting()
+	arg_14_0:FlushName()
+	arg_14_0:FlushSkin()
+	arg_14_0:FlushPaintingToggle()
+	arg_14_0:FlushTag()
+	arg_14_0:FlushBG()
+	arg_14_0:FlushPainting()
+
+	local var_14_1 = arg_14_0.shipSkin:CantUse()
+
+	setActive(arg_14_0.equipBtn, not var_14_1)
+	setActive(arg_14_0.noShipBtn, var_14_1)
 end
 
-function var_0_0.FlushChangeSkin(arg_14_0)
-	local var_14_0 = ShipSkin.GetChangeSkinGroupId(arg_14_0.skinId)
+function var_0_0.FlushChangeSkin(arg_15_0)
+	local var_15_0 = ShipSkin.GetChangeSkinGroupId(arg_15_0.skinId)
 
-	if not arg_14_0.changeSkinId then
-		arg_14_0.changeSkinId = arg_14_0.skinId
-	elseif ShipSkin.GetChangeSkinGroupId(arg_14_0.changeSkinId) == var_14_0 then
-		arg_14_0.skinId = arg_14_0.changeSkinId
-		arg_14_0.shipSkin = ShipSkin.New({
-			id = arg_14_0.skinId
+	if not arg_15_0.changeSkinId then
+		arg_15_0.changeSkinId = arg_15_0.skinId
+	elseif ShipSkin.GetChangeSkinGroupId(arg_15_0.changeSkinId) == var_15_0 then
+		arg_15_0.skinId = arg_15_0.changeSkinId
+		arg_15_0.shipSkin = ShipSkin.New({
+			id = arg_15_0.skinId
 		})
 	else
-		arg_14_0.changeSkinId = arg_14_0.skinId
+		arg_15_0.changeSkinId = arg_15_0.skinId
 	end
 
-	arg_14_0._toggleIndex = ShipSkin.GetChangeSkinIndex(arg_14_0.skinId)
+	arg_15_0._toggleIndex = ShipSkin.GetChangeSkinIndex(arg_15_0.skinId)
 
-	arg_14_0.changeSkinToggle:setSkinData(arg_14_0.skinId)
-	setActive(arg_14_0.changeSkin, not arg_14_0.changeSkinToggle:IsAsmrSkin())
+	arg_15_0.changeSkinToggle:setSkinData(arg_15_0.skinId)
+	setActive(arg_15_0.changeSkin, not arg_15_0.changeSkinToggle:IsAsmrSkin())
 end
 
-function var_0_0.FlushName(arg_15_0)
-	local var_15_0 = pg.ship_skin_template[arg_15_0.skinId]
-
-	setScrollText(arg_15_0.skinName, SwitchSpecialChar(var_15_0.name, true))
-
-	if var_15_0.skin_type == ShipSkin.SKIN_TYPE_TB then
-		setScrollText(arg_15_0.shipName, NewEducateHelper.GetShipNameBySecId(NewEducateHelper.GetSecIdBySkinId(arg_15_0.skinId)))
-	else
-		local var_15_1 = ShipGroup.getDefaultShipConfig(var_15_0.ship_group)
-
-		setScrollText(arg_15_0.shipName, var_15_1.name)
-	end
-end
-
-function var_0_0.FlushSkin(arg_16_0)
-	if pg.ship_skin_template[arg_16_0.skinId].skin_type == ShipSkin.SKIN_TYPE_TB then
-		setActive(arg_16_0.charContainer, false)
-
-		return
-	end
-
-	setActive(arg_16_0.charContainer, true)
-
+function var_0_0.FlushName(arg_16_0)
 	local var_16_0 = pg.ship_skin_template[arg_16_0.skinId]
 
-	arg_16_0:FlushChar(var_16_0.prefab, var_16_0.id)
-	GetImageSpriteFromAtlasAsync("qicon/" .. var_16_0.painting, "", arg_16_0.backChara)
+	setScrollText(arg_16_0.skinName, SwitchSpecialChar(var_16_0.name, true))
+
+	if var_16_0.skin_type == ShipSkin.SKIN_TYPE_TB then
+		setScrollText(arg_16_0.shipName, NewEducateHelper.GetShipNameBySecId(NewEducateHelper.GetSecIdBySkinId(arg_16_0.skinId)))
+	else
+		local var_16_1 = ShipGroup.getDefaultShipConfig(var_16_0.ship_group)
+
+		setScrollText(arg_16_0.shipName, var_16_1.name)
+	end
 end
 
-function var_0_0.FlushChar(arg_17_0, arg_17_1, arg_17_2)
-	if arg_17_0.prefabName and arg_17_0.prefabName == arg_17_1 then
+function var_0_0.FlushSkin(arg_17_0)
+	if pg.ship_skin_template[arg_17_0.skinId].skin_type == ShipSkin.SKIN_TYPE_TB then
+		setActive(arg_17_0.charContainer, false)
+
 		return
 	end
 
-	arg_17_0:ReturnChar()
+	setActive(arg_17_0.charContainer, true)
 
-	arg_17_0.prefabName = arg_17_1
-	arg_17_0.requestChar = arg_17_0._loader:GetSpineChar(arg_17_1, true, function(arg_18_0)
-		arg_17_0.spineChar = tf(arg_18_0)
+	local var_17_0 = pg.ship_skin_template[arg_17_0.skinId]
 
-		local var_18_0 = pg.skinshop_spine_scale[arg_17_2]
+	arg_17_0:FlushChar(var_17_0.prefab, var_17_0.id)
+	GetImageSpriteFromAtlasAsync("qicon/" .. var_17_0.painting, "", arg_17_0.backChara)
+end
 
-		if var_18_0 then
-			arg_17_0.spineChar.localScale = Vector3(var_18_0.skinshop_scale, var_18_0.skinshop_scale, 1)
+function var_0_0.FlushChar(arg_18_0, arg_18_1, arg_18_2)
+	if arg_18_0.prefabName and arg_18_0.prefabName == arg_18_1 then
+		return
+	end
+
+	arg_18_0:ReturnChar()
+
+	arg_18_0.prefabName = arg_18_1
+	arg_18_0.requestChar = arg_18_0._loader:GetSpineChar(arg_18_1, true, function(arg_19_0)
+		arg_18_0.spineChar = tf(arg_19_0)
+
+		local var_19_0 = pg.skinshop_spine_scale[arg_18_2]
+
+		if var_19_0 then
+			arg_18_0.spineChar.localScale = Vector3(var_19_0.skinshop_scale, var_19_0.skinshop_scale, 1)
 		else
-			arg_17_0.spineChar.localScale = Vector3(0.9, 0.9, 1)
+			arg_18_0.spineChar.localScale = Vector3(0.9, 0.9, 1)
 		end
 
-		arg_17_0.spineChar.localPosition = Vector3(0, 0, 0)
+		arg_18_0.spineChar.localPosition = Vector3(0, 0, 0)
 
-		pg.ViewUtils.SetLayer(arg_17_0.spineChar, Layer.UI)
-		setParent(arg_17_0.spineChar, arg_17_0.charTf)
-		arg_18_0:GetComponent("SpineAnimUI"):SetAction("normal", 0)
+		pg.ViewUtils.SetLayer(arg_18_0.spineChar, Layer.UI)
+		setParent(arg_18_0.spineChar, arg_18_0.charTf)
+		arg_19_0:GetComponent("SpineAnimUI"):SetAction("normal", 0)
 	end)
 end
 
-function var_0_0.FlushPaintingToggle(arg_19_0)
-	removeOnToggle(arg_19_0.dynamicToggle)
-	removeOnToggle(arg_19_0.showBgToggle)
+function var_0_0.FlushPaintingToggle(arg_20_0)
+	removeOnToggle(arg_20_0.dynamicToggle)
+	removeOnToggle(arg_20_0.showBgToggle)
 
-	local var_19_0 = checkABExist("painting/" .. arg_19_0.shipSkin:getConfig("painting") .. "_n")
+	local var_20_0 = checkABExist("painting/" .. arg_20_0.shipSkin:getConfig("painting") .. "_n")
 
-	if arg_19_0.isToggleShowBg and not var_19_0 then
-		triggerToggle(arg_19_0.showBgToggle, false)
+	if arg_20_0.isToggleShowBg and not var_20_0 then
+		triggerToggle(arg_20_0.showBgToggle, false)
 
-		arg_19_0.isToggleShowBg = false
-	elseif var_19_0 then
-		triggerToggle(arg_19_0.showBgToggle, true)
+		arg_20_0.isToggleShowBg = false
+	elseif var_20_0 then
+		triggerToggle(arg_20_0.showBgToggle, true)
 
-		arg_19_0.isToggleShowBg = true
+		arg_20_0.isToggleShowBg = true
 	end
 
-	local var_19_1 = arg_19_0.shipSkin:IsSpine() or arg_19_0.shipSkin:IsLive2d() or arg_19_0.shipSkin:IsSpinePlus() or arg_19_0.shipSkin:IsLive2dPlus()
+	local var_20_1 = arg_20_0.shipSkin:IsSpine() or arg_20_0.shipSkin:IsLive2d() or arg_20_0.shipSkin:IsSpinePlus() or arg_20_0.shipSkin:IsLive2dPlus()
 
-	if var_19_1 and PlayerPrefs.GetInt("skinShop#l2dPreViewToggle" .. getProxy(PlayerProxy):getRawData().id, 0) == 1 then
-		arg_19_0.isToggleDynamic = true
+	if var_20_1 and PlayerPrefs.GetInt("skinShop#l2dPreViewToggle" .. getProxy(PlayerProxy):getRawData().id, 0) == 1 then
+		arg_20_0.isToggleDynamic = true
 	end
 
-	if var_19_1 then
-		local var_19_2 = 0
+	if var_20_1 then
+		local var_20_2 = 0
 
-		if arg_19_0.shipSkin:IsSpine() then
-			var_19_2 = 6
-		elseif arg_19_0.shipSkin:IsLive2d() then
-			var_19_2 = 1
-		elseif arg_19_0.shipSkin:IsSpinePlus() then
-			var_19_2 = 7
-		elseif arg_19_0.shipSkin:IsLive2dPlus() then
-			var_19_2 = 9
+		if arg_20_0.shipSkin:IsSpine() then
+			var_20_2 = 6
+		elseif arg_20_0.shipSkin:IsLive2d() then
+			var_20_2 = 1
+		elseif arg_20_0.shipSkin:IsSpinePlus() then
+			var_20_2 = 7
+		elseif arg_20_0.shipSkin:IsLive2dPlus() then
+			var_20_2 = 9
 		end
 
-		LoadImageSpriteAsync("SkinIcon", "type_" .. ShipSkin.Tag2Name(var_19_2) .. "_off", arg_19_0.dynamicToggle)
-		LoadImageSpriteAsync("SkinIcon", "type_" .. ShipSkin.Tag2Name(var_19_2), arg_19_0.dynamicToggle:Find("select"))
+		LoadImageSpriteAsync("SkinIcon", "type_" .. ShipSkin.Tag2Name(var_20_2) .. "_off", arg_20_0.dynamicToggle)
+		LoadImageSpriteAsync("SkinIcon", "type_" .. ShipSkin.Tag2Name(var_20_2), arg_20_0.dynamicToggle:Find("select"))
 	end
 
-	if arg_19_0.isToggleDynamic and not var_19_1 then
-		triggerToggle(arg_19_0.dynamicToggle, false)
+	if arg_20_0.isToggleDynamic and not var_20_1 then
+		triggerToggle(arg_20_0.dynamicToggle, false)
 
-		arg_19_0.isToggleDynamic = false
-	elseif arg_19_0.isToggleDynamic and not arg_19_0.dynamicToggle:GetComponent(typeof(Toggle)).isOn then
-		if (arg_19_0.shipSkin:IsLive2d() or arg_19_0.shipSkin:IsLive2dPlus()) and Live2dConst.GetLive2DArm32MatchAble() then
-			arg_19_0.isToggleDynamic = false
+		arg_20_0.isToggleDynamic = false
+	elseif arg_20_0.isToggleDynamic and not arg_20_0.dynamicToggle:GetComponent(typeof(Toggle)).isOn then
+		if (arg_20_0.shipSkin:IsLive2d() or arg_20_0.shipSkin:IsLive2dPlus()) and Live2dConst.GetLive2DArm32MatchAble() then
+			arg_20_0.isToggleDynamic = false
 
-			local var_19_3 = getProxy(PlayerProxy):getRawData().id
+			local var_20_3 = getProxy(PlayerProxy):getRawData().id
 
-			PlayerPrefs.SetInt("skinShop#l2dPreViewToggle" .. var_19_3, 0)
+			PlayerPrefs.SetInt("skinShop#l2dPreViewToggle" .. var_20_3, 0)
 			PlayerPrefs.Save()
-			triggerToggle(arg_19_0.dynamicToggle, false)
+			triggerToggle(arg_20_0.dynamicToggle, false)
 		else
-			triggerToggle(arg_19_0.dynamicToggle, true)
+			triggerToggle(arg_20_0.dynamicToggle, true)
 
-			arg_19_0.isToggleDynamic = true
+			arg_20_0.isToggleDynamic = true
 		end
 	end
 
-	if var_19_0 then
-		onToggle(arg_19_0, arg_19_0.showBgToggle, function(arg_20_0)
-			arg_19_0.isToggleShowBg = arg_20_0
+	if var_20_0 then
+		onToggle(arg_20_0, arg_20_0.showBgToggle, function(arg_21_0)
+			arg_20_0.isToggleShowBg = arg_21_0
 
-			arg_19_0:FlushPainting()
-			arg_19_0:FlushBG()
+			arg_20_0:FlushPainting()
+			arg_20_0:FlushBG()
 		end, SFX_PANEL)
 	end
 
-	if arg_19_0.shipSkin:IsSpine() or arg_19_0.shipSkin:IsLive2d() or arg_19_0.shipSkin:IsSpinePlus() or arg_19_0.shipSkin:IsLive2dPlus() then
-		onToggle(arg_19_0, arg_19_0.dynamicToggle, function(arg_21_0)
-			if arg_21_0 and Live2dConst.GetLive2DArm32MatchAble() and (arg_19_0.shipSkin:IsLive2d() or arg_19_0.shipSkin:IsLive2dPlus()) then
+	if arg_20_0.shipSkin:IsSpine() or arg_20_0.shipSkin:IsLive2d() or arg_20_0.shipSkin:IsSpinePlus() or arg_20_0.shipSkin:IsLive2dPlus() then
+		onToggle(arg_20_0, arg_20_0.dynamicToggle, function(arg_22_0)
+			if arg_22_0 and Live2dConst.GetLive2DArm32MatchAble() and (arg_20_0.shipSkin:IsLive2d() or arg_20_0.shipSkin:IsLive2dPlus()) then
 				Live2dConst.ShowLive2DArm32Tips()
-				triggerToggle(arg_19_0.dynamicToggle, false)
+				triggerToggle(arg_20_0.dynamicToggle, false)
 
 				return
 			end
 
-			arg_19_0.isToggleDynamic = arg_21_0
+			arg_20_0.isToggleDynamic = arg_22_0
 
-			setActive(arg_19_0.showBgToggle, not arg_21_0 and var_19_0)
-			arg_19_0:FlushPainting()
-			arg_19_0:FlushDynamicPaintingResState()
-			arg_19_0:RecordFlag(arg_21_0)
+			setActive(arg_20_0.showBgToggle, not arg_22_0 and var_20_0)
+			arg_20_0:FlushPainting()
+			arg_20_0:FlushDynamicPaintingResState()
+			arg_20_0:RecordFlag(arg_22_0)
 		end, SFX_PANEL)
 	end
 
-	if arg_19_0.isToggleDynamic then
-		arg_19_0:FlushDynamicPaintingResState()
+	if arg_20_0.isToggleDynamic then
+		arg_20_0:FlushDynamicPaintingResState()
 	end
 
-	setActive(arg_19_0.dynamicToggle, var_19_1)
-	setActive(arg_19_0.showBgToggle, not arg_19_0.isToggleDynamic and var_19_0)
+	setActive(arg_20_0.dynamicToggle, var_20_1)
+	setActive(arg_20_0.showBgToggle, not arg_20_0.isToggleDynamic and var_20_0)
 end
 
-function var_0_0.FlushPainting(arg_22_0)
-	local var_22_0 = arg_22_0:GetPaintingState()
-	local var_22_1 = pg.ship_skin_template[arg_22_0.skinId].painting
-	local var_22_2 = ShipSkin.GetChangeSkinData(arg_22_0.skinId) and true or false
+function var_0_0.FlushPainting(arg_23_0)
+	local var_23_0 = arg_23_0:GetPaintingState()
+	local var_23_1 = pg.ship_skin_template[arg_23_0.skinId].painting
+	local var_23_2 = ShipSkin.GetChangeSkinData(arg_23_0.skinId) and true or false
 
-	if var_22_0 == var_0_2 and not arg_22_0:ExistL2dRes(var_22_1) or var_22_0 == var_0_3 and not arg_22_0:ExistSpineRes(var_22_1) then
-		var_22_0 = var_0_1
+	if var_23_0 == var_0_2 and not arg_23_0:ExistL2dRes(var_23_1) or var_23_0 == var_0_3 and not arg_23_0:ExistSpineRes(var_23_1) then
+		var_23_0 = var_0_1
 	end
 
-	if arg_22_0.paintingState and arg_22_0.paintingState.state == var_22_0 and arg_22_0.paintingState.id == arg_22_0.skinId and arg_22_0.paintingState.showBg == arg_22_0.isToggleShowBg and not var_22_2 then
+	if arg_23_0.paintingState and arg_23_0.paintingState.state == var_23_0 and arg_23_0.paintingState.id == arg_23_0.skinId and arg_23_0.paintingState.showBg == arg_23_0.isToggleShowBg and not var_23_2 then
 		return
 	end
 
-	arg_22_0:ClearPainting()
+	arg_23_0:ClearPainting()
 
-	if var_22_0 == var_0_1 then
-		arg_22_0:LoadMeshPainting(arg_22_0.isToggleShowBg)
-	elseif var_22_0 == var_0_2 then
-		arg_22_0:LoadL2dPainting()
-	elseif var_22_0 == var_0_3 then
-		arg_22_0:LoadSpinePainting()
+	if var_23_0 == var_0_1 then
+		arg_23_0:LoadMeshPainting(arg_23_0.isToggleShowBg)
+	elseif var_23_0 == var_0_2 then
+		arg_23_0:LoadL2dPainting()
+	elseif var_23_0 == var_0_3 then
+		arg_23_0:LoadSpinePainting()
 	end
 
-	arg_22_0.paintingState = {
-		state = var_22_0,
-		id = arg_22_0.skinId,
-		showBg = arg_22_0.isToggleShowBg
+	arg_23_0.paintingState = {
+		state = var_23_0,
+		id = arg_23_0.skinId,
+		showBg = arg_23_0.isToggleShowBg
 	}
 
-	arg_22_0:AdjustPainting(false)
+	arg_23_0:AdjustPainting(false)
 end
 
-function var_0_0.GetPaintingState(arg_23_0)
-	if arg_23_0.isToggleDynamic and (arg_23_0.shipSkin:IsLive2d() or arg_23_0.shipSkin:IsLive2dPlus()) then
+function var_0_0.GetPaintingState(arg_24_0)
+	if arg_24_0.isToggleDynamic and (arg_24_0.shipSkin:IsLive2d() or arg_24_0.shipSkin:IsLive2dPlus()) then
 		return var_0_2
-	elseif arg_23_0.isToggleDynamic and (arg_23_0.shipSkin:IsSpine() or arg_23_0.shipSkin:IsSpinePlus()) then
-		if arg_23_0.shipSkin:getConfig("spine_use_live2d") == 1 then
+	elseif arg_24_0.isToggleDynamic and (arg_24_0.shipSkin:IsSpine() or arg_24_0.shipSkin:IsSpinePlus()) then
+		if arg_24_0.shipSkin:getConfig("spine_use_live2d") == 1 then
 			return var_0_2
 		end
 
@@ -341,484 +351,484 @@ function var_0_0.GetPaintingState(arg_23_0)
 	end
 end
 
-function var_0_0.ExistL2dRes(arg_24_0, arg_24_1)
-	local var_24_0 = "live2d/" .. string.lower(arg_24_1)
-	local var_24_1 = HXSet.autoHxShiftPath(var_24_0, nil, true)
-
-	return checkABExist(var_24_1), var_24_1
-end
-
-function var_0_0.ExistSpineRes(arg_25_0, arg_25_1)
-	local var_25_0 = "SpinePainting/" .. string.lower(arg_25_1)
+function var_0_0.ExistL2dRes(arg_25_0, arg_25_1)
+	local var_25_0 = "live2d/" .. string.lower(arg_25_1)
 	local var_25_1 = HXSet.autoHxShiftPath(var_25_0, nil, true)
 
 	return checkABExist(var_25_1), var_25_1
 end
 
-function var_0_0.FlushBG(arg_26_0, arg_26_1)
-	local var_26_0 = arg_26_0.skinId
-	local var_26_1 = pg.ship_skin_template[var_26_0]
-	local var_26_2
+function var_0_0.ExistSpineRes(arg_26_0, arg_26_1)
+	local var_26_0 = "SpinePainting/" .. string.lower(arg_26_1)
+	local var_26_1 = HXSet.autoHxShiftPath(var_26_0, nil, true)
 
-	if var_26_1.skin_type == ShipSkin.SKIN_TYPE_TB then
-		var_26_2 = VirtualEducateCharShip.New(NewEducateHelper.GetSecIdBySkinId(var_26_0))
+	return checkABExist(var_26_1), var_26_1
+end
+
+function var_0_0.FlushBG(arg_27_0, arg_27_1)
+	local var_27_0 = arg_27_0.skinId
+	local var_27_1 = pg.ship_skin_template[var_27_0]
+	local var_27_2
+
+	if var_27_1.skin_type == ShipSkin.SKIN_TYPE_TB then
+		var_27_2 = VirtualEducateCharShip.New(NewEducateHelper.GetSecIdBySkinId(var_27_0))
 	else
-		local var_26_3 = ShipGroup.getDefaultShipConfig(var_26_1.ship_group)
+		local var_27_3 = ShipGroup.getDefaultShipConfig(var_27_1.ship_group)
 
-		var_26_2 = Ship.New({
+		var_27_2 = Ship.New({
 			id = 999,
-			configId = var_26_3.id,
-			skin_id = var_26_0
+			configId = var_27_3.id,
+			skin_id = var_27_0
 		})
 	end
 
-	local var_26_4 = var_26_2:getShipBgPrint(true)
-	local var_26_5 = pg.ship_skin_template[var_26_0].painting
+	local var_27_4 = var_27_2:getShipBgPrint(true)
+	local var_27_5 = pg.ship_skin_template[var_27_0].painting
 
-	if (arg_26_0.isToggleShowBg or not checkABExist("painting/" .. var_26_5 .. "_n")) and var_26_1.bg_sp ~= "" then
-		var_26_4 = var_26_1.bg_sp
+	if (arg_27_0.isToggleShowBg or not checkABExist("painting/" .. var_27_5 .. "_n")) and var_27_1.bg_sp ~= "" then
+		var_27_4 = var_27_1.bg_sp
 	end
 
-	local var_26_6 = var_26_4 ~= var_26_2:rarity2bgPrintForGet()
+	local var_27_6 = var_27_4 ~= var_27_2:rarity2bgPrintForGet()
 
-	if var_26_6 then
-		pg.DynamicBgMgr.GetInstance():LoadBg(arg_26_0, var_26_4, arg_26_0.bgs:Find("diffBg"), arg_26_0.bgs:Find("diffBg/bg"), function(arg_27_0)
-			if arg_26_1 then
-				arg_26_1()
+	if var_27_6 then
+		pg.DynamicBgMgr.GetInstance():LoadBg(arg_27_0, var_27_4, arg_27_0.bgs:Find("diffBg"), arg_27_0.bgs:Find("diffBg/bg"), function(arg_28_0)
+			if arg_27_1 then
+				arg_27_1()
 			end
-		end, function(arg_28_0)
-			if arg_26_1 then
-				arg_26_1()
+		end, function(arg_29_0)
+			if arg_27_1 then
+				arg_27_1()
 			end
 		end)
 	else
-		pg.DynamicBgMgr.GetInstance():ClearBg(arg_26_0:getUIName())
+		pg.DynamicBgMgr.GetInstance():ClearBg(arg_27_0:getUIName())
 
-		if arg_26_1 then
-			arg_26_1()
+		if arg_27_1 then
+			arg_27_1()
 		end
 	end
 
-	setActive(arg_26_0.bgs:Find("diffBg"), var_26_6)
-	setActive(arg_26_0.bgs:Find("default"), not var_26_6)
+	setActive(arg_27_0.bgs:Find("diffBg"), var_27_6)
+	setActive(arg_27_0.bgs:Find("default"), not var_27_6)
 end
 
-function var_0_0.FlushDynamicPaintingResState(arg_29_0)
-	if not arg_29_0.isToggleDynamic then
+function var_0_0.FlushDynamicPaintingResState(arg_30_0)
+	if not arg_30_0.isToggleDynamic then
 		return
 	end
 
-	local var_29_0 = arg_29_0:GetPaintingState()
-	local var_29_1 = false
-	local var_29_2 = ""
-	local var_29_3 = pg.ship_skin_template[arg_29_0.skinId].painting
+	local var_30_0 = arg_30_0:GetPaintingState()
+	local var_30_1 = false
+	local var_30_2 = ""
+	local var_30_3 = pg.ship_skin_template[arg_30_0.skinId].painting
 
-	if var_0_2 == var_29_0 then
-		var_29_1, var_29_2 = arg_29_0:ExistL2dRes(var_29_3)
-	elseif var_0_3 == var_29_0 then
-		var_29_1, var_29_2 = arg_29_0:ExistSpineRes(var_29_3)
+	if var_0_2 == var_30_0 then
+		var_30_1, var_30_2 = arg_30_0:ExistL2dRes(var_30_3)
+	elseif var_0_3 == var_30_0 then
+		var_30_1, var_30_2 = arg_30_0:ExistSpineRes(var_30_3)
 	end
 
-	setActive(arg_29_0.dynamicResToggle, not var_29_1)
-	removeOnButton(arg_29_0.dynamicResToggle)
+	setActive(arg_30_0.dynamicResToggle, not var_30_1)
+	removeOnButton(arg_30_0.dynamicResToggle)
 
-	if not var_29_1 and var_29_2 ~= "" then
-		onButton(arg_29_0, arg_29_0.dynamicResToggle, function()
-			arg_29_0:DownloadDynamicPainting(var_29_2)
+	if not var_30_1 and var_30_2 ~= "" then
+		onButton(arg_30_0, arg_30_0.dynamicResToggle, function()
+			arg_30_0:DownloadDynamicPainting(var_30_2)
 		end, SFX_PANEL)
 	end
 end
 
-function var_0_0.DownloadDynamicPainting(arg_31_0, arg_31_1)
-	local var_31_0 = arg_31_0.skinId
+function var_0_0.DownloadDynamicPainting(arg_32_0, arg_32_1)
+	local var_32_0 = arg_32_0.skinId
 
-	if arg_31_0.downloads[var_31_0] then
+	if arg_32_0.downloads[var_32_0] then
 		return
 	end
 
-	local var_31_1 = SkinShopDownloadRequest.New()
+	local var_32_1 = SkinShopDownloadRequest.New()
 
-	arg_31_0.downloads[var_31_0] = var_31_1
+	arg_32_0.downloads[var_32_0] = var_32_1
 
-	var_31_1:Start(arg_31_1, function(arg_32_0)
-		if arg_32_0 and arg_31_0.paintingState and arg_31_0.paintingState.id == arg_31_0.skinId then
-			arg_31_0:FlushPainting()
-			arg_31_0:FlushDynamicPaintingResState()
+	var_32_1:Start(arg_32_1, function(arg_33_0)
+		if arg_33_0 and arg_32_0.paintingState and arg_32_0.paintingState.id == arg_32_0.skinId then
+			arg_32_0:FlushPainting()
+			arg_32_0:FlushDynamicPaintingResState()
 		end
 
-		var_31_1:Dispose()
+		var_32_1:Dispose()
 
-		arg_31_0.downloads[var_31_0] = nil
+		arg_32_0.downloads[var_32_0] = nil
 	end)
 end
 
-function var_0_0.RecordFlag(arg_33_0, arg_33_1)
-	local var_33_0 = getProxy(PlayerProxy):getRawData().id
+function var_0_0.RecordFlag(arg_34_0, arg_34_1)
+	local var_34_0 = getProxy(PlayerProxy):getRawData().id
 
-	PlayerPrefs.SetInt("skinShop#l2dPreViewToggle" .. var_33_0, arg_33_1 and 1 or 0)
+	PlayerPrefs.SetInt("skinShop#l2dPreViewToggle" .. var_34_0, arg_34_1 and 1 or 0)
 	PlayerPrefs.Save()
-	arg_33_0:emit(LatestSkinShopMediator.ON_RECORD_ANIM_PREVIEW_BTN, arg_33_1)
+	arg_34_0:emit(LatestSkinShopMediator.ON_RECORD_ANIM_PREVIEW_BTN, arg_34_1)
 end
 
-function var_0_0.LoadMeshPainting(arg_34_0, arg_34_1)
-	local var_34_0 = findTF(arg_34_0.paintingTF, "fitter")
-	local var_34_1 = GetOrAddComponent(var_34_0, "PaintingScaler")
+function var_0_0.LoadMeshPainting(arg_35_0, arg_35_1)
+	local var_35_0 = findTF(arg_35_0.paintingTF, "fitter")
+	local var_35_1 = GetOrAddComponent(var_35_0, "PaintingScaler")
 
-	var_34_1.FrameName = "chuanwu"
-	var_34_1.Tween = 1
+	var_35_1.FrameName = "chuanwu"
+	var_35_1.Tween = 1
 
-	local var_34_2 = pg.ship_skin_template[arg_34_0.skinId].painting
-	local var_34_3 = var_34_2
+	local var_35_2 = pg.ship_skin_template[arg_35_0.skinId].painting
+	local var_35_3 = var_35_2
 
-	if not arg_34_1 and checkABExist("painting/" .. var_34_2 .. "_n") then
-		var_34_2 = var_34_2 .. "_n"
+	if not arg_35_1 and checkABExist("painting/" .. var_35_2 .. "_n") then
+		var_35_2 = var_35_2 .. "_n"
 	end
 
-	if not checkABExist("painting/" .. var_34_2) then
+	if not checkABExist("painting/" .. var_35_2) then
 		return
 	end
 
 	pg.UIMgr.GetInstance():LoadingOn()
-	assert(not arg_34_0.requestPaint)
+	assert(not arg_35_0.requestPaint)
 
-	arg_34_0.requestPaint = arg_34_0._loader:GetPainting(var_34_2, true, function(arg_35_0)
+	arg_35_0.requestPaint = arg_35_0._loader:GetPainting(var_35_2, true, function(arg_36_0)
 		pg.UIMgr.GetInstance():LoadingOff()
-		setParent(arg_35_0, var_34_0, false)
-		ShipExpressionHelper.SetExpression(var_34_0:GetChild(0), var_34_3)
+		setParent(arg_36_0, var_35_0, false)
+		ShipExpressionHelper.SetExpression(var_35_0:GetChild(0), var_35_3)
 
-		arg_34_0.paintingName = var_34_2
+		arg_35_0.paintingName = var_35_2
 
-		if arg_34_0.paintingState and arg_34_0.paintingState.id ~= arg_34_0.skinId then
-			arg_34_0:ClearMeshPainting()
+		if arg_35_0.paintingState and arg_35_0.paintingState.id ~= arg_35_0.skinId then
+			arg_35_0:ClearMeshPainting()
 		end
 	end)
 end
 
-function var_0_0.ClearMeshPainting(arg_36_0)
-	local var_36_0 = arg_36_0.paintingTF:Find("fitter")
+function var_0_0.ClearMeshPainting(arg_37_0)
+	local var_37_0 = arg_37_0.paintingTF:Find("fitter")
 
-	if arg_36_0.paintingName and var_36_0.childCount > 0 then
-		local var_36_1 = var_36_0:GetChild(0).gameObject
+	if arg_37_0.paintingName and var_37_0.childCount > 0 then
+		local var_37_1 = var_37_0:GetChild(0).gameObject
 	end
 
-	arg_36_0.paintingName = nil
+	arg_37_0.paintingName = nil
 
-	if arg_36_0.requestPaint then
-		arg_36_0._loader:CancelRequest(arg_36_0.requestPaint)
+	if arg_37_0.requestPaint then
+		arg_37_0._loader:CancelRequest(arg_37_0.requestPaint)
 
-		arg_36_0.requestPaint = nil
+		arg_37_0.requestPaint = nil
 	end
 end
 
-function var_0_0.LoadL2dPainting(arg_37_0)
-	local var_37_0 = arg_37_0.skinId
-	local var_37_1 = pg.ship_skin_template[var_37_0].skin_type
-	local var_37_2
+function var_0_0.LoadL2dPainting(arg_38_0)
+	local var_38_0 = arg_38_0.skinId
+	local var_38_1 = pg.ship_skin_template[var_38_0].skin_type
+	local var_38_2
 
-	if var_37_1 == ShipSkin.SKIN_TYPE_TB then
-		var_37_2 = VirtualEducateCharShip.New(NewEducateHelper.GetSecIdBySkinId(var_37_0))
+	if var_38_1 == ShipSkin.SKIN_TYPE_TB then
+		var_38_2 = VirtualEducateCharShip.New(NewEducateHelper.GetSecIdBySkinId(var_38_0))
 	else
-		local var_37_3 = pg.ship_skin_template[var_37_0].ship_group
-		local var_37_4 = ShipGroup.getDefaultShipConfig(var_37_3)
+		local var_38_3 = pg.ship_skin_template[var_38_0].ship_group
+		local var_38_4 = ShipGroup.getDefaultShipConfig(var_38_3)
 
-		var_37_2 = Ship.New({
+		var_38_2 = Ship.New({
 			noChangeSkin = true,
-			configId = var_37_4.id,
-			skin_id = var_37_0
+			configId = var_38_4.id,
+			skin_id = var_38_0
 		})
 	end
 
-	local var_37_5 = Live2DPainting.GenerateData({
-		ship = var_37_2,
+	local var_38_5 = Live2DPainting.GenerateData({
+		ship = var_38_2,
 		position = Vector3(0, 0, -1),
-		parent = arg_37_0.live2dContainer,
-		offset = var_37_2:GetSkinConfig().shop_offset
+		parent = arg_38_0.live2dContainer,
+		offset = var_38_2:GetSkinConfig().shop_offset
 	})
 
 	pg.UIMgr.GetInstance():LoadingOn()
 
-	arg_37_0.live2dChar = Live2DPainting.New(var_37_5, function(arg_38_0)
-		arg_38_0:IgonreReactPos(true)
+	arg_38_0.live2dChar = Live2DPainting.New(var_38_5, function(arg_39_0)
+		arg_39_0:IgonreReactPos(true)
 
-		if arg_37_0.paintingState and arg_37_0.paintingState.id ~= arg_37_0.skinId then
-			arg_37_0:ClearL2dPainting()
+		if arg_38_0.paintingState and arg_38_0.paintingState.id ~= arg_38_0.skinId then
+			arg_38_0:ClearL2dPainting()
 		end
 
-		arg_38_0:setSortingLayer(LayerWeightConst.L2D_DEFAULT_LAYER)
+		arg_39_0:setSortingLayer(LayerWeightConst.L2D_DEFAULT_LAYER)
 		pg.UIMgr.GetInstance():LoadingOff()
 	end)
 end
 
-function var_0_0.ClearL2dPainting(arg_39_0)
-	if arg_39_0.live2dChar then
-		arg_39_0.live2dChar:Dispose()
+function var_0_0.ClearL2dPainting(arg_40_0)
+	if arg_40_0.live2dChar then
+		arg_40_0.live2dChar:Dispose()
 
-		arg_39_0.live2dChar = nil
+		arg_40_0.live2dChar = nil
 	end
 end
 
-function var_0_0.LoadSpinePainting(arg_40_0)
-	local var_40_0 = arg_40_0.skinId
-	local var_40_1 = pg.ship_skin_template[var_40_0].skin_type
-	local var_40_2
+function var_0_0.LoadSpinePainting(arg_41_0)
+	local var_41_0 = arg_41_0.skinId
+	local var_41_1 = pg.ship_skin_template[var_41_0].skin_type
+	local var_41_2
 
-	if var_40_1 == ShipSkin.SKIN_TYPE_TB then
-		var_40_2 = VirtualEducateCharShip.New(NewEducateHelper.GetSecIdBySkinId(var_40_0))
+	if var_41_1 == ShipSkin.SKIN_TYPE_TB then
+		var_41_2 = VirtualEducateCharShip.New(NewEducateHelper.GetSecIdBySkinId(var_41_0))
 	else
-		local var_40_3 = pg.ship_skin_template[var_40_0].ship_group
-		local var_40_4 = ShipGroup.getDefaultShipConfig(var_40_3)
+		local var_41_3 = pg.ship_skin_template[var_41_0].ship_group
+		local var_41_4 = ShipGroup.getDefaultShipConfig(var_41_3)
 
-		var_40_2 = Ship.New({
+		var_41_2 = Ship.New({
 			noChangeSkin = true,
-			configId = var_40_4.id,
-			skin_id = var_40_0
+			configId = var_41_4.id,
+			skin_id = var_41_0
 		})
 	end
 
-	local var_40_5 = SpinePainting.GenerateData({
-		ship = var_40_2,
+	local var_41_5 = SpinePainting.GenerateData({
+		ship = var_41_2,
 		position = Vector3(0, 0, 0),
-		parent = arg_40_0.spTF,
-		effectParent = arg_40_0.spBg,
-		offset = var_40_2:GetSkinConfig().shop_offset
+		parent = arg_41_0.spTF,
+		effectParent = arg_41_0.spBg,
+		offset = var_41_2:GetSkinConfig().shop_offset
 	})
 
 	pg.UIMgr.GetInstance():LoadingOn()
 
-	arg_40_0.spinePainting = SpinePainting.New(var_40_5, function(arg_41_0)
-		if arg_40_0.paintingState and arg_40_0.paintingState.id ~= arg_40_0.skinId then
-			arg_40_0:ClearSpinePainting()
+	arg_41_0.spinePainting = SpinePainting.New(var_41_5, function(arg_42_0)
+		if arg_41_0.paintingState and arg_41_0.paintingState.id ~= arg_41_0.skinId then
+			arg_41_0:ClearSpinePainting()
 		end
 
-		arg_40_0:InitSpecialTouch(var_40_2, arg_40_0.spTF)
+		arg_41_0:InitSpecialTouch(var_41_2, arg_41_0.spTF)
 		pg.UIMgr.GetInstance():LoadingOff()
 	end)
 end
 
-function var_0_0.ClearSpinePainting(arg_42_0)
-	if arg_42_0.spinePainting and arg_42_0.spinePainting._tf then
-		local var_42_0 = arg_42_0.spinePainting._tf:Find("shop_hx")
+function var_0_0.ClearSpinePainting(arg_43_0)
+	if arg_43_0.spinePainting and arg_43_0.spinePainting._tf then
+		local var_43_0 = arg_43_0.spinePainting._tf:Find("shop_hx")
 
-		arg_42_0.spinePainting:Dispose()
+		arg_43_0.spinePainting:Dispose()
 
-		arg_42_0.spinePainting = nil
+		arg_43_0.spinePainting = nil
 
-		if arg_42_0.dragEvent then
-			ClearEventTrigger(arg_42_0.dragEvent)
+		if arg_43_0.dragEvent then
+			ClearEventTrigger(arg_43_0.dragEvent)
 		end
 	end
 end
 
-function var_0_0.InitSpecialTouch(arg_43_0, arg_43_1, arg_43_2)
-	local var_43_0 = arg_43_1:getPainting()
-	local var_43_1 = findTF(arg_43_2:GetChild(0), "hitArea")
+function var_0_0.InitSpecialTouch(arg_44_0, arg_44_1, arg_44_2)
+	local var_44_0 = arg_44_1:getPainting()
+	local var_44_1 = findTF(arg_44_2:GetChild(0), "hitArea")
 
-	if not var_43_1 then
+	if not var_44_1 then
 		return
 	end
 
-	eachChild(var_43_1, function(arg_44_0)
-		if arg_43_0:getDragTouchAble(arg_44_0.name, var_43_0, false) then
-			arg_43_0.dragEvent = GetOrAddComponent(arg_44_0, typeof(EventTriggerListener))
+	eachChild(var_44_1, function(arg_45_0)
+		if arg_44_0:getDragTouchAble(arg_45_0.name, var_44_0, false) then
+			arg_44_0.dragEvent = GetOrAddComponent(arg_45_0, typeof(EventTriggerListener))
 
-			arg_43_0.dragEvent:AddPointDownFunc(function(arg_45_0, arg_45_1)
-				arg_43_0.dragActive = true
-				arg_43_0.dragStart = arg_45_1.position
+			arg_44_0.dragEvent:AddPointDownFunc(function(arg_46_0, arg_46_1)
+				arg_44_0.dragActive = true
+				arg_44_0.dragStart = arg_46_1.position
 			end)
-			arg_43_0.dragEvent:AddPointUpFunc(function(arg_46_0, arg_46_1)
-				if arg_43_0.dragActive then
-					arg_43_0.dragActive = false
-					arg_43_0.dragOffset = Vector2(arg_43_0.dragStart.x - arg_46_1.position.x, arg_43_0.dragStart.y - arg_46_1.position.y)
+			arg_44_0.dragEvent:AddPointUpFunc(function(arg_47_0, arg_47_1)
+				if arg_44_0.dragActive then
+					arg_44_0.dragActive = false
+					arg_44_0.dragOffset = Vector2(arg_44_0.dragStart.x - arg_47_1.position.x, arg_44_0.dragStart.y - arg_47_1.position.y)
 
-					if math.abs(arg_43_0.dragOffset.x) < 200 or math.abs(arg_43_0.dragOffset.y) < 200 then
-						arg_43_0.dragUp = arg_46_1.position
+					if math.abs(arg_44_0.dragOffset.x) < 200 or math.abs(arg_44_0.dragOffset.y) < 200 then
+						arg_44_0.dragUp = arg_47_1.position
 
-						if arg_43_0.spinePainting:isInAction() then
+						if arg_44_0.spinePainting:isInAction() then
 							return
 						end
 
-						local var_46_0
+						local var_47_0
 
-						if arg_43_0:getDragTouchAble(arg_44_0.name, var_43_0, true) then
-							local var_46_1 = arg_43_0.spinePainting:readyDragAction(arg_44_0.name)
+						if arg_44_0:getDragTouchAble(arg_45_0.name, var_44_0, true) then
+							local var_47_1 = arg_44_0.spinePainting:readyDragAction(arg_45_0.name)
 						end
 					end
 				end
 			end)
-			arg_43_0.dragEvent:AddDragFunc(function(arg_47_0, arg_47_1)
-				if arg_43_0.dragActive then
-					arg_43_0.dragOffset = Vector2(arg_43_0.dragStart.x - arg_47_1.position.x, arg_43_0.dragStart.y - arg_47_1.position.y)
+			arg_44_0.dragEvent:AddDragFunc(function(arg_48_0, arg_48_1)
+				if arg_44_0.dragActive then
+					arg_44_0.dragOffset = Vector2(arg_44_0.dragStart.x - arg_48_1.position.x, arg_44_0.dragStart.y - arg_48_1.position.y)
 
-					if math.abs(arg_43_0.dragOffset.x) > 200 or math.abs(arg_43_0.dragOffset.y) > 200 then
-						arg_43_0.dragActive = false
+					if math.abs(arg_44_0.dragOffset.x) > 200 or math.abs(arg_44_0.dragOffset.y) > 200 then
+						arg_44_0.dragActive = false
 
-						arg_43_0.spinePainting:readyDragAction(arg_44_0.name)
+						arg_44_0.spinePainting:readyDragAction(arg_45_0.name)
 					end
 				end
 			end)
 		else
-			onButton(arg_43_0, arg_44_0, function()
-				if arg_43_0.spinePainting:isInAction() then
+			onButton(arg_44_0, arg_45_0, function()
+				if arg_44_0.spinePainting:isInAction() then
 					return
 				end
 
-				local var_48_0 = pg.AssistantInfo.getPaintingTouchEvents(arg_44_0.name)
+				local var_49_0 = pg.AssistantInfo.getPaintingTouchEvents(arg_45_0.name)
 
-				if arg_43_0:getDragTouchAble(arg_44_0.name, var_43_0, true) then
-					arg_43_0.spinePainting:readyDragAction(arg_44_0.name)
+				if arg_44_0:getDragTouchAble(arg_45_0.name, var_44_0, true) then
+					arg_44_0.spinePainting:readyDragAction(arg_45_0.name)
 				end
 			end)
 		end
 	end)
 end
 
-function var_0_0.getDragTouchAble(arg_49_0, arg_49_1, arg_49_2, arg_49_3)
-	local var_49_0 = SpinePaintingConst.ship_drag_datas[arg_49_2]
+function var_0_0.getDragTouchAble(arg_50_0, arg_50_1, arg_50_2, arg_50_3)
+	local var_50_0 = SpinePaintingConst.ship_drag_datas[arg_50_2]
 
-	if not var_49_0 then
+	if not var_50_0 then
 		return false
 	end
 
-	if var_49_0.drag_data and var_49_0.click_trigger ~= arg_49_3 then
+	if var_50_0.drag_data and var_50_0.click_trigger ~= arg_50_3 then
 		return false
 	end
 
-	if var_49_0.hit_area then
-		return table.contains(var_49_0.hit_area, arg_49_1)
+	if var_50_0.hit_area then
+		return table.contains(var_50_0.hit_area, arg_50_1)
 	end
 
 	return false
 end
 
-function var_0_0.AdjustPainting(arg_50_0, arg_50_1)
-	local var_50_0 = arg_50_0.paintingTF
-	local var_50_1 = pg.ship_skin_newmainui_shift[arg_50_0.skinId]
+function var_0_0.AdjustPainting(arg_51_0, arg_51_1)
+	local var_51_0 = arg_51_0.paintingTF
+	local var_51_1 = pg.ship_skin_newmainui_shift[arg_51_0.skinId]
 
-	if var_50_1 then
-		local var_50_2 = var_50_1.skin_shop_shift
+	if var_51_1 then
+		local var_51_2 = var_51_1.skin_shop_shift
 
-		if arg_50_1 then
-			var_50_0.anchoredPosition = Vector2(var_50_2[1] - 440, var_50_2[2] + arg_50_0.defaultPaintingPosition.y)
+		if arg_51_1 then
+			var_51_0.anchoredPosition = Vector2(var_51_2[1] - 440, var_51_2[2] + arg_51_0.defaultPaintingPosition.y)
 		else
-			var_50_0.anchoredPosition = Vector2(var_50_2[1] + arg_50_0.defaultPaintingPosition.x, var_50_2[2] + arg_50_0.defaultPaintingPosition.y)
+			var_51_0.anchoredPosition = Vector2(var_51_2[1] + arg_51_0.defaultPaintingPosition.x, var_51_2[2] + arg_51_0.defaultPaintingPosition.y)
 		end
 
-		local var_50_3 = var_50_2[4]
+		local var_51_3 = var_51_2[4]
 
-		var_50_0.localScale = Vector3(var_50_3, var_50_3, 1)
+		var_51_0.localScale = Vector3(var_51_3, var_51_3, 1)
 	else
-		var_50_0.anchoredPosition = Vector2(arg_50_0.defaultPaintingPosition.x, arg_50_0.defaultPaintingPosition.y)
-		var_50_0.localScale = arg_50_0.defaultPaintingScale
+		var_51_0.anchoredPosition = Vector2(arg_51_0.defaultPaintingPosition.x, arg_51_0.defaultPaintingPosition.y)
+		var_51_0.localScale = arg_51_0.defaultPaintingScale
 	end
 end
 
-function var_0_0.ReturnChar(arg_51_0)
-	if not IsNil(arg_51_0.spineChar) then
-		arg_51_0.spineChar.gameObject:GetComponent("SpineAnimUI"):SetActionCallBack(nil)
+function var_0_0.ReturnChar(arg_52_0)
+	if not IsNil(arg_52_0.spineChar) then
+		arg_52_0.spineChar.gameObject:GetComponent("SpineAnimUI"):SetActionCallBack(nil)
 
-		arg_51_0.spineChar = nil
-		arg_51_0.prefabName = nil
+		arg_52_0.spineChar = nil
+		arg_52_0.prefabName = nil
 	end
 
-	if arg_51_0.requestChar then
-		arg_51_0._loader:CancelRequest(arg_51_0.requestChar)
+	if arg_52_0.requestChar then
+		arg_52_0._loader:CancelRequest(arg_52_0.requestChar)
 
-		arg_51_0.requestChar = nil
+		arg_52_0.requestChar = nil
 	end
 end
 
-function var_0_0.FlushTag(arg_52_0)
-	local var_52_0 = arg_52_0.skinId
-	local var_52_1 = pg.ship_skin_template[var_52_0]
-	local var_52_2 = Clone(var_52_1.tag)
-	local var_52_3 = false
+function var_0_0.FlushTag(arg_53_0)
+	local var_53_0 = arg_53_0.skinId
+	local var_53_1 = pg.ship_skin_template[var_53_0]
+	local var_53_2 = Clone(var_53_1.tag)
+	local var_53_3 = false
 
-	for iter_52_0 = #var_52_2, 1, -1 do
-		local var_52_4 = var_52_2[iter_52_0]
+	for iter_53_0 = #var_53_2, 1, -1 do
+		local var_53_4 = var_53_2[iter_53_0]
 
-		if var_52_4 == 1 or var_52_4 == 6 or var_52_4 == 7 or var_52_4 == 9 then
-			local var_52_5 = true
+		if var_53_4 == 1 or var_53_4 == 6 or var_53_4 == 7 or var_53_4 == 9 then
+			local var_53_5 = true
 
-			table.remove(var_52_2, iter_52_0)
+			table.remove(var_53_2, iter_53_0)
 		end
 	end
 
-	local var_52_6 = checkABExist("painting/" .. arg_52_0.shipSkin:getConfig("painting") .. "_n")
+	local var_53_6 = checkABExist("painting/" .. arg_53_0.shipSkin:getConfig("painting") .. "_n")
 
-	arg_52_0.tagList:make(function(arg_53_0, arg_53_1, arg_53_2)
-		if arg_53_0 == UIItemList.EventUpdate then
-			local var_53_0 = var_52_2[arg_53_1 + 1]
+	arg_53_0.tagList:make(function(arg_54_0, arg_54_1, arg_54_2)
+		if arg_54_0 == UIItemList.EventUpdate then
+			local var_54_0 = var_53_2[arg_54_1 + 1]
 
-			LoadSpriteAsync("SkinIcon", "type_" .. ShipSkin.Tag2Name(var_52_2[arg_53_1 + 1]), function(arg_54_0)
-				if arg_52_0.exited then
+			LoadSpriteAsync("SkinIcon", "type_" .. ShipSkin.Tag2Name(var_53_2[arg_54_1 + 1]), function(arg_55_0)
+				if arg_53_0.exited then
 					return
 				end
 
-				arg_53_2:GetComponent(typeof(Image)).sprite = arg_54_0
+				arg_54_2:GetComponent(typeof(Image)).sprite = arg_55_0
 			end)
 		end
 	end)
-	arg_52_0.tagList:align(#var_52_2)
+	arg_53_0.tagList:align(#var_53_2)
 end
 
-function var_0_0.ClearPainting(arg_55_0)
-	local var_55_0 = arg_55_0.paintingState
+function var_0_0.ClearPainting(arg_56_0)
+	local var_56_0 = arg_56_0.paintingState
 
-	if not var_55_0 then
+	if not var_56_0 then
 		return
 	end
 
-	if var_55_0.state == var_0_1 then
-		arg_55_0:ClearMeshPainting()
-	elseif var_55_0.state == var_0_2 then
-		arg_55_0:ClearL2dPainting()
-	elseif var_55_0.state == var_0_3 then
-		arg_55_0:ClearSpinePainting()
+	if var_56_0.state == var_0_1 then
+		arg_56_0:ClearMeshPainting()
+	elseif var_56_0.state == var_0_2 then
+		arg_56_0:ClearL2dPainting()
+	elseif var_56_0.state == var_0_3 then
+		arg_56_0:ClearSpinePainting()
 	end
 
-	arg_55_0.paintingState = nil
+	arg_56_0.paintingState = nil
 end
 
-function var_0_0.IsShowSelectShipView(arg_56_0)
-	return arg_56_0.selectShipPage and arg_56_0.selectShipPage:GetLoaded() and arg_56_0.selectShipPage:isShowing()
+function var_0_0.IsShowSelectShipView(arg_57_0)
+	return arg_57_0.selectShipPage and arg_57_0.selectShipPage:GetLoaded() and arg_57_0.selectShipPage:isShowing()
 end
 
-function var_0_0.CloseSelectShipView(arg_57_0)
-	arg_57_0.selectShipPage:Hide()
+function var_0_0.CloseSelectShipView(arg_58_0)
+	arg_58_0.selectShipPage:Hide()
 end
 
-function var_0_0.willExit(arg_58_0)
-	pg.DynamicBgMgr.GetInstance():ClearBg(arg_58_0:getUIName())
+function var_0_0.willExit(arg_59_0)
+	pg.DynamicBgMgr.GetInstance():ClearBg(arg_59_0:getUIName())
 
-	if arg_58_0.live2dChar then
-		arg_58_0.live2dChar:Dispose()
+	if arg_59_0.live2dChar then
+		arg_59_0.live2dChar:Dispose()
 
-		arg_58_0.live2dChar = nil
+		arg_59_0.live2dChar = nil
 	end
 
-	for iter_58_0, iter_58_1 in pairs(arg_58_0.downloads) do
-		iter_58_1:Dispose()
+	for iter_59_0, iter_59_1 in pairs(arg_59_0.downloads) do
+		iter_59_1:Dispose()
 	end
 
-	arg_58_0.downloads = {}
+	arg_59_0.downloads = {}
 
-	arg_58_0:ClearPainting()
-	arg_58_0:ReturnChar()
-	arg_58_0.selectShipPage:Destroy()
+	arg_59_0:ClearPainting()
+	arg_59_0:ReturnChar()
+	arg_59_0.selectShipPage:Destroy()
 
-	arg_58_0.selectShipPage = nil
+	arg_59_0.selectShipPage = nil
 
-	pg.UIMgr.GetInstance():UnOverlayPanel(arg_58_0._tf)
+	pg.UIMgr.GetInstance():UnOverlayPanel(arg_59_0._tf)
 end
 
-function var_0_0.onBackPressed(arg_59_0)
-	if arg_59_0:IsShowSelectShipView() then
-		arg_59_0:CloseSelectShipView()
+function var_0_0.onBackPressed(arg_60_0)
+	if arg_60_0:IsShowSelectShipView() then
+		arg_60_0:CloseSelectShipView()
 
 		return
 	end
 
-	var_0_0.super.onBackPressed(arg_59_0)
+	var_0_0.super.onBackPressed(arg_60_0)
 end
 
 return var_0_0

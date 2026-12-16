@@ -72,10 +72,10 @@ function var_0_0.initFriends(arg_12_0)
 end
 
 function var_0_0.createFriendItem(arg_15_0, arg_15_1)
-	local var_15_0 = {
-		tf = tf(arg_15_1)
-	}
+	local var_15_0 = {}
+	local var_15_1 = arg_15_0._loader
 
+	var_15_0.tf = tf(arg_15_1)
 	var_15_0.nameTF = var_15_0.tf:Find("name"):GetComponent(typeof(Text))
 	var_15_0.iconTF = var_15_0.tf:Find("shipicon/icon"):GetComponent(typeof(Image))
 	var_15_0.circle = var_15_0.tf:Find("shipicon/frame")
@@ -85,7 +85,7 @@ function var_0_0.createFriendItem(arg_15_0, arg_15_1)
 	var_15_0.onlineTF = var_15_0.tf:Find("lv_bg/online")
 	var_15_0.levelTF = var_15_0.tf:Find("lv_bg/Text"):GetComponent(typeof(Text))
 
-	local var_15_1 = arg_15_0.friendVO
+	local var_15_2 = arg_15_0.friendVO
 
 	function var_15_0.update(arg_16_0, arg_16_1, arg_16_2)
 		arg_16_0:clear()
@@ -112,14 +112,14 @@ function var_0_0.createFriendItem(arg_15_0, arg_15_1)
 
 		local var_16_2 = AttireFrame.attireFrameRes(arg_16_1, arg_16_1.id == getProxy(PlayerProxy):getRawData().id, AttireConst.TYPE_ICON_FRAME, arg_16_1.propose)
 
-		arg_16_0:GetLoader():RegisterInst(arg_16_0.circle, arg_16_0:GetLoader():GetPrefab("IconFrame/" .. var_16_2, "", true, function(arg_18_0)
+		var_15_1:RegisterInst(arg_16_0.circle, var_15_1:GetPrefab("IconFrame/" .. var_16_2, "", true, function(arg_18_0)
 			arg_18_0.name = var_16_2
 			findTF(arg_18_0.transform, "icon"):GetComponent(typeof(Image)).raycastTarget = false
 
 			setParent(arg_18_0, arg_16_0.circle, false)
 		end))
 
-		if var_15_1.id == arg_16_1.id and var_15_0.toggle.isOn == false then
+		if var_15_2.id == arg_16_1.id and var_15_0.toggle.isOn == false then
 			triggerToggle(var_15_0.tf, true)
 		end
 
@@ -130,7 +130,7 @@ function var_0_0.createFriendItem(arg_15_0, arg_15_1)
 	end
 
 	function var_15_0.clear(arg_19_0)
-		arg_19_0:GetLoader():RemoveInst(arg_19_0.circle)
+		var_15_1:RemoveInst(arg_19_0.circle)
 	end
 
 	function var_15_0.dispose(arg_20_0)

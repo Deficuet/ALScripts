@@ -47,7 +47,9 @@ end
 function var_0_0.listNotificationInterests(arg_8_0)
 	return {
 		ActivityProxy.ACTIVITY_UPDATED,
-		GAME.SUBMIT_ACTIVITY_TASK_DONE
+		GAME.SUBMIT_ACTIVITY_TASK_DONE,
+		ActivityPageSyncCommand.PAGE_ADD,
+		ActivityPageSyncCommand.PAGE_REMOVE
 	}
 end
 
@@ -61,6 +63,8 @@ function var_0_0.handleNotification(arg_9_0, arg_9_1)
 		end
 	elseif var_9_0 == GAME.SUBMIT_ACTIVITY_TASK_DONE then
 		arg_9_0.viewComponent:UpdateTaskTips()
+	elseif (var_9_0 == ActivityPageSyncCommand.PAGE_ADD or var_9_0 == ActivityPageSyncCommand.PAGE_REMOVE) and table.contains(var_9_1, CowboyTownBackHillScene.STORY_ACT_ID) then
+		arg_9_0.viewComponent:UpdateStoryView()
 	end
 end
 

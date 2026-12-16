@@ -737,6 +737,9 @@ function var_0_0.execute(arg_1_0, arg_1_1)
 	arg_1_0.facade:registerCommand(GAME.ACT_REMASTER_ACTIVE, ActiveActReamsterCommand)
 	arg_1_0.facade:registerCommand(GAME.JUMP_TO_SCENE, JumpToSceneCommand)
 	arg_1_0.facade:registerCommand(GAME.RECORD_ACTIVITY_PERMANENT_PROGRESS, RecordActivityPermanentProgressCommand)
+	arg_1_0.facade:registerCommand(GAME.FORCE_RETURN_HOME, ForceReturnHomeCommand)
+	arg_1_0.facade:registerCommand(GAME.ACTIVITY_PAGE_SYNC, ActivityPageSyncCommand)
+	arg_1_0.facade:registerCommand(GAME.CHANGE_CG_PAINTING, ChangeCgPaintingCommand)
 end
 
 return var_0_0

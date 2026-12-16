@@ -46,7 +46,7 @@ return {
 				uiset = {}
 			},
 			ui = {
-				path = "OverlayCamera/Overlay/UIMain/blur/top/back",
+				path = "OverlayCamera/Overlay/UIMain/blur/adapt/top/back",
 				pathIndex = -1
 			}
 		},

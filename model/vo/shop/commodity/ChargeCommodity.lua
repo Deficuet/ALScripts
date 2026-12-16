@@ -371,15 +371,33 @@ function var_0_0.isTip(arg_37_0)
 	end
 end
 
-function var_0_0.isTip(arg_38_0)
-	local var_38_0 = arg_38_0:getConfig("akashi_pick") > 0 and "payshop_pack_red_dot" or "gemshop_pack_red_dot"
-	local var_38_1, var_38_2 = unpack(getGameset(var_38_0))
+function var_0_0.GetCgSkinList(arg_38_0)
+	local var_38_0 = arg_38_0:getConfig("display")
 
-	if PlayerPrefs.GetInt(var_38_0, 0) ~= var_38_1 and table.contains(var_38_2[2], arg_38_0.id) then
+	if #var_38_0 == 0 then
+		var_38_0 = arg_38_0:getConfig("extra_service_item")
+	end
+
+	local var_38_1 = {}
+
+	for iter_38_0, iter_38_1 in ipairs(var_38_0) do
+		if iter_38_1[1] == DROP_TYPE_CG then
+			table.insert(var_38_1, iter_38_1[2])
+		end
+	end
+
+	return var_38_1
+end
+
+function var_0_0.isTip(arg_39_0)
+	local var_39_0 = arg_39_0:getConfig("akashi_pick") > 0 and "payshop_pack_red_dot" or "gemshop_pack_red_dot"
+	local var_39_1, var_39_2 = unpack(getGameset(var_39_0))
+
+	if PlayerPrefs.GetInt(var_39_0, 0) ~= var_39_1 and table.contains(var_39_2[2], arg_39_0.id) then
 		return true
 	end
 
-	return arg_38_0:isFree()
+	return arg_39_0:isFree()
 end
 
 return var_0_0

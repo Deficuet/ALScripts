@@ -3484,6 +3484,10 @@ function var_0_0.doPlayStrikeAnim(arg_279_0, arg_279_1, arg_279_2, arg_279_3)
 		var_279_4()
 	end)
 
+	arg_279_0.strikeChars = arg_279_0.strikeChars or {}
+
+	table.insert(arg_279_0.strikeChars, var_279_1)
+
 	if not arg_279_0.strikeAnims[arg_279_2] then
 		if arg_279_0.requestDic["strike_" .. arg_279_2] then
 			arg_279_0._loader:CancelRequest(arg_279_0.requestDic["strike_" .. arg_279_2])
@@ -3500,9 +3504,19 @@ function var_0_0.doPlayStrikeAnim(arg_279_0, arg_279_1, arg_279_2, arg_279_3)
 end
 
 function var_0_0.destroyStrikeAnim(arg_290_0)
+	if arg_290_0.strikeChars then
+		for iter_290_0, iter_290_1 in ipairs(arg_290_0.strikeChars) do
+			if iter_290_1 and not iter_290_1:isDispose() then
+				iter_290_1:Dispose()
+			end
+		end
+
+		arg_290_0.strikeChars = nil
+	end
+
 	if arg_290_0.strikeAnims then
-		for iter_290_0, iter_290_1 in pairs(arg_290_0.strikeAnims) do
-			iter_290_1:GetComponent("DftAniEvent"):SetEndEvent(nil)
+		for iter_290_2, iter_290_3 in pairs(arg_290_0.strikeAnims) do
+			iter_290_3:GetComponent("DftAniEvent"):SetEndEvent(nil)
 		end
 
 		arg_290_0.strikeAnims = nil
@@ -3597,6 +3611,10 @@ function var_0_0.doPlayEnemyAnim(arg_291_0, arg_291_1, arg_291_2, arg_291_3)
 		arg_299_0:SetLocalScale(Vector3.one)
 		var_291_3()
 	end)
+
+	arg_291_0.strikeChars = arg_291_0.strikeChars or {}
+
+	table.insert(arg_291_0.strikeChars, var_291_0)
 
 	if not arg_291_0.strikeAnims[arg_291_2] then
 		if arg_291_0.requestDic["strike_" .. arg_291_2] then

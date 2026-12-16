@@ -272,6 +272,7 @@ function var_0_0.clearAll(arg_21_0)
 		table.clear(arg_21_0.walls)
 		arg_21_0:GetLoader():RemoveInst(arg_21_0.cellRoot)
 		arg_21_0:GetLoader():RemoveInst(arg_21_0.quadRoot)
+		arg_21_0:GetLoader():RemoveInst(arg_21_0.UIFXList)
 		arg_21_0:clearPlane()
 	end
 
@@ -380,7 +381,7 @@ function var_0_0.initPlane(arg_24_0)
 				return
 			end
 
-			arg_24_0:GetLoader():GetPrefab("effect/" .. iter_24_1, iter_24_1, true, function(arg_26_0)
+			arg_24_0:GetLoader():RegisterInst(arg_24_0.UIFXList, arg_24_0:GetLoader():GetPrefab("effect/" .. iter_24_1, iter_24_1, true, function(arg_26_0)
 				setParent(arg_26_0, arg_24_0.UIFXList)
 
 				if iter_24_2.offset then
@@ -390,7 +391,7 @@ function var_0_0.initPlane(arg_24_0)
 				if iter_24_2.rotation then
 					tf(arg_26_0).localRotation = Quaternion.Euler(unpack(iter_24_2.rotation))
 				end
-			end)
+			end))
 		end
 	end
 

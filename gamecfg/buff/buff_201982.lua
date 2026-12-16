@@ -1,0 +1,79 @@
+return {
+	time = 0,
+	name = "2026诺曼底活动 R型拟态物 重巡护盾",
+	init_effect = "",
+	stack = 1,
+	id = 201982,
+	picture = "",
+	last_effect = "",
+	effect_list = {
+		{
+			id = 1,
+			type = "BattleBuffShieldWall",
+			trigger = {
+				"onStack",
+				"onUpdate"
+			},
+			arg_list = {
+				do_when_hit = "intercept",
+				effect = "shield02",
+				count = 4,
+				bulletType = 1,
+				cld_list = {
+					{
+						box = {
+							4,
+							6,
+							9
+						},
+						offset = {
+							1.02,
+							0,
+							1.22
+						}
+					}
+				},
+				centerPosFun = function(arg_1_0)
+					return Vector3(3.5, 0.75, 0.5)
+				end,
+				rotationFun = function(arg_2_0)
+					return Vector3(0, 140, 0)
+				end
+			}
+		},
+		{
+			id = 2,
+			type = "BattleBuffShieldWall",
+			trigger = {
+				"onStack",
+				"onUpdate"
+			},
+			arg_list = {
+				do_when_hit = "intercept",
+				effect = "shield02",
+				count = 4,
+				bulletType = 1,
+				cld_list = {
+					{
+						box = {
+							4,
+							6,
+							9
+						},
+						offset = {
+							1.02,
+							0,
+							1.22
+						}
+					}
+				},
+				centerPosFun = function(arg_3_0)
+					return Vector3(3.5, 0.75, -4.5)
+				end,
+				rotationFun = function(arg_4_0)
+					return Vector3(0, -140, 0)
+				end
+			}
+		}
+	}
+}

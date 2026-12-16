@@ -30,7 +30,7 @@ function var_0_0.OnLoad(arg_3_0, arg_3_1)
 		end
 
 		arg_3_0:AdJustOrderInLayer(arg_4_0)
-		arg_3_0:InitSpecialTouch()
+		arg_3_0:InitSpecialTouch(arg_4_0)
 
 		for iter_4_0, iter_4_1 in ipairs(arg_3_0._initCallback) do
 			iter_4_1()
@@ -87,12 +87,12 @@ function var_0_0.AdJustOrderInLayer(arg_6_0, arg_6_1)
 	end
 end
 
-function var_0_0.InitSpecialTouch(arg_7_0)
+function var_0_0.InitSpecialTouch(arg_7_0, arg_7_1)
 	local var_7_0 = arg_7_0.ship:getPainting()
 
 	arg_7_0.specialClickDic = {}
 
-	local var_7_1 = findTF(arg_7_0.spTF:GetChild(0), "hitArea")
+	local var_7_1 = findTF(arg_7_1:GetSpineTransform(), "hitArea")
 
 	if not var_7_1 then
 		return

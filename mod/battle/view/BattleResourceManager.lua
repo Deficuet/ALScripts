@@ -448,17 +448,28 @@ function var_0_4.InstGridmanSkillUI(arg_39_0)
 	return var_39_1
 end
 
-function var_0_4.InstReisalinAPUI(arg_40_0)
-	local var_40_0 = arg_40_0._allPool["UI/combatreisalinapui"]
-	local var_40_1 = var_40_0:GetObject()
+function var_0_4.InstSkillFloatSpecialUI(arg_40_0, arg_40_1)
+	local var_40_0 = var_0_4.GetUIPath(arg_40_1)
+	local var_40_1 = arg_40_0._allPool[var_40_0]
 
-	arg_40_0._ob2Pool[var_40_1] = var_40_0
+	if not var_40_1 then
+		local var_40_2 = arg_40_0._resCacheList[var_40_0]
 
-	return var_40_1
+		assert(var_40_2, "特殊技能弹条资源未预加载：" .. var_40_0)
+
+		var_40_1 = pg.Pool.New(arg_40_0._poolRoot.transform, var_40_2, 1, 20, false, false):InitSize()
+		arg_40_0._allPool[var_40_0] = var_40_1
+	end
+
+	local var_40_3 = var_40_1:GetObject()
+
+	arg_40_0._ob2Pool[var_40_3] = var_40_1
+
+	return var_40_3
 end
 
-function var_0_4.InstYumiaManaUI(arg_41_0)
-	local var_41_0 = arg_41_0._allPool["UI/combatyumiamanaui"]
+function var_0_4.InstReisalinAPUI(arg_41_0)
+	local var_41_0 = arg_41_0._allPool["UI/combatreisalinapui"]
 	local var_41_1 = var_41_0:GetObject()
 
 	arg_41_0._ob2Pool[var_41_1] = var_41_0
@@ -466,25 +477,17 @@ function var_0_4.InstYumiaManaUI(arg_41_0)
 	return var_41_1
 end
 
-function var_0_4.InstPainting(arg_42_0, arg_42_1)
-	local var_42_0 = arg_42_0.GetPaintingPath(arg_42_1)
-	local var_42_1
-	local var_42_2 = arg_42_0._allPool[var_42_0]
+function var_0_4.InstYumiaManaUI(arg_42_0)
+	local var_42_0 = arg_42_0._allPool["UI/combatyumiamanaui"]
+	local var_42_1 = var_42_0:GetObject()
 
-	if var_42_2 then
-		var_42_1 = var_42_2:GetObject()
-		arg_42_0._ob2Pool[var_42_1] = var_42_2
-	elseif arg_42_0._resCacheList[var_42_0] ~= nil then
-		var_42_1 = Object.Instantiate(arg_42_0._resCacheList[var_42_0])
-
-		var_42_1:SetActive(true)
-	end
+	arg_42_0._ob2Pool[var_42_1] = var_42_0
 
 	return var_42_1
 end
 
-function var_0_4.InstMap(arg_43_0, arg_43_1)
-	local var_43_0 = arg_43_0.GetMapPath(arg_43_1)
+function var_0_4.InstPainting(arg_43_0, arg_43_1)
+	local var_43_0 = arg_43_0.GetPaintingPath(arg_43_1)
 	local var_43_1
 	local var_43_2 = arg_43_0._allPool[var_43_0]
 
@@ -493,370 +496,389 @@ function var_0_4.InstMap(arg_43_0, arg_43_1)
 		arg_43_0._ob2Pool[var_43_1] = var_43_2
 	elseif arg_43_0._resCacheList[var_43_0] ~= nil then
 		var_43_1 = Object.Instantiate(arg_43_0._resCacheList[var_43_0])
-	else
-		assert(false, "地图资源没有预加载：" .. arg_43_1)
-	end
 
-	var_43_1:SetActive(true)
+		var_43_1:SetActive(true)
+	end
 
 	return var_43_1
 end
 
-function var_0_4.InstCardPuzzleCard(arg_44_0)
-	local var_44_0 = arg_44_0._allPool["UI/CardTowerCardCombat"]
-	local var_44_1 = var_44_0:GetObject()
+function var_0_4.InstMap(arg_44_0, arg_44_1)
+	local var_44_0 = arg_44_0.GetMapPath(arg_44_1)
+	local var_44_1
+	local var_44_2 = arg_44_0._allPool[var_44_0]
 
-	arg_44_0._ob2Pool[var_44_1] = var_44_0
+	if var_44_2 then
+		var_44_1 = var_44_2:GetObject()
+		arg_44_0._ob2Pool[var_44_1] = var_44_2
+	elseif arg_44_0._resCacheList[var_44_0] ~= nil then
+		var_44_1 = Object.Instantiate(arg_44_0._resCacheList[var_44_0])
+	else
+		assert(false, "地图资源没有预加载：" .. arg_44_1)
+	end
+
+	var_44_1:SetActive(true)
 
 	return var_44_1
 end
 
-function var_0_4.GetCharacterIcon(arg_45_0, arg_45_1)
-	return arg_45_0._resCacheList[var_0_4.GetHrzIcon(arg_45_1)]
+function var_0_4.InstCardPuzzleCard(arg_45_0)
+	local var_45_0 = arg_45_0._allPool["UI/CardTowerCardCombat"]
+	local var_45_1 = var_45_0:GetObject()
+
+	arg_45_0._ob2Pool[var_45_1] = var_45_0
+
+	return var_45_1
 end
 
-function var_0_4.GetCharacterSquareIcon(arg_46_0, arg_46_1)
-	return arg_46_0._resCacheList[var_0_4.GetSquareIcon(arg_46_1)]
+function var_0_4.GetCharacterIcon(arg_46_0, arg_46_1)
+	return arg_46_0._resCacheList[var_0_4.GetHrzIcon(arg_46_1)]
 end
 
-function var_0_4.GetCharacterQIcon(arg_47_0, arg_47_1)
-	return arg_47_0._resCacheList[var_0_4.GetQIcon(arg_47_1)]
+function var_0_4.GetCharacterSquareIcon(arg_47_0, arg_47_1)
+	return arg_47_0._resCacheList[var_0_4.GetSquareIcon(arg_47_1)]
 end
 
-function var_0_4.GetAircraftIcon(arg_48_0, arg_48_1)
-	return arg_48_0._resCacheList[var_0_4.GetAircraftIconPath(arg_48_1)]
+function var_0_4.GetCharacterQIcon(arg_48_0, arg_48_1)
+	return arg_48_0._resCacheList[var_0_4.GetQIcon(arg_48_1)]
 end
 
-function var_0_4.GetShipTypeIcon(arg_49_0, arg_49_1)
-	return arg_49_0._resCacheList[var_0_4.GetShipTypeIconPath(arg_49_1)]
+function var_0_4.GetAircraftIcon(arg_49_0, arg_49_1)
+	return arg_49_0._resCacheList[var_0_4.GetAircraftIconPath(arg_49_1)]
 end
 
-function var_0_4.GetCommanderHrzIcon(arg_50_0, arg_50_1)
-	return arg_50_0._resCacheList[var_0_4.GetCommanderHrzIconPath(arg_50_1)]
+function var_0_4.GetShipTypeIcon(arg_50_0, arg_50_1)
+	return arg_50_0._resCacheList[var_0_4.GetShipTypeIconPath(arg_50_1)]
 end
 
-function var_0_4.GetCommanderIcon(arg_51_0, arg_51_1)
-	return arg_51_0._resCacheList[var_0_4.GetCommanderIconPath(arg_51_1)]
+function var_0_4.GetCommanderHrzIcon(arg_51_0, arg_51_1)
+	return arg_51_0._resCacheList[var_0_4.GetCommanderHrzIconPath(arg_51_1)]
 end
 
-function var_0_4.GetShader(arg_52_0, arg_52_1)
-	return (pg.ShaderMgr.GetInstance():GetShader(var_0_3.BATTLE_SHADER[arg_52_1]))
+function var_0_4.GetCommanderIcon(arg_52_0, arg_52_1)
+	return arg_52_0._resCacheList[var_0_4.GetCommanderIconPath(arg_52_1)]
 end
 
-function var_0_4.AddPreloadResource(arg_53_0, arg_53_1)
-	if type(arg_53_1) == "string" then
-		arg_53_0._preloadList[arg_53_1] = false
-	elseif type(arg_53_1) == "table" then
-		for iter_53_0, iter_53_1 in ipairs(arg_53_1) do
-			arg_53_0._preloadList[iter_53_1] = false
+function var_0_4.GetShader(arg_53_0, arg_53_1)
+	return (pg.ShaderMgr.GetInstance():GetShader(var_0_3.BATTLE_SHADER[arg_53_1]))
+end
+
+function var_0_4.AddPreloadResource(arg_54_0, arg_54_1)
+	if type(arg_54_1) == "string" then
+		arg_54_0._preloadList[arg_54_1] = false
+	elseif type(arg_54_1) == "table" then
+		for iter_54_0, iter_54_1 in ipairs(arg_54_1) do
+			arg_54_0._preloadList[iter_54_1] = false
 		end
 	end
 end
 
-function var_0_4.AddPreloadCV(arg_54_0, arg_54_1)
-	local var_54_0 = ShipWordHelper.RawGetCVKey(arg_54_1)
+function var_0_4.AddPreloadCV(arg_55_0, arg_55_1)
+	local var_55_0 = ShipWordHelper.RawGetCVKey(arg_55_1)
 
-	if var_54_0 > 0 then
-		arg_54_0._battleCVList[var_54_0] = pg.CriMgr.GetBattleCVBankName(var_54_0)
+	if var_55_0 > 0 then
+		arg_55_0._battleCVList[var_55_0] = pg.CriMgr.GetBattleCVBankName(var_55_0)
 	end
 end
 
-function var_0_4.StartPreload(arg_55_0, arg_55_1, arg_55_2)
-	local var_55_0 = 0
-	local var_55_1 = 0
+function var_0_4.StartPreload(arg_56_0, arg_56_1, arg_56_2)
+	local var_56_0 = 0
+	local var_56_1 = 0
 
-	for iter_55_0, iter_55_1 in pairs(arg_55_0._preloadList) do
-		var_55_1 = var_55_1 + 1
+	for iter_56_0, iter_56_1 in pairs(arg_56_0._preloadList) do
+		var_56_1 = var_56_1 + 1
 	end
 
-	for iter_55_2, iter_55_3 in pairs(arg_55_0._battleCVList) do
-		var_55_1 = var_55_1 + 1
+	for iter_56_2, iter_56_3 in pairs(arg_56_0._battleCVList) do
+		var_56_1 = var_56_1 + 1
 	end
 
-	local function var_55_2()
-		if not arg_55_0._poolRoot then
+	local function var_56_2()
+		if not arg_56_0._poolRoot then
 			return
 		end
 
-		var_55_0 = var_55_0 + 1
+		var_56_0 = var_56_0 + 1
 
-		if var_55_0 > var_55_1 then
+		if var_56_0 > var_56_1 then
 			return
 		end
 
-		if arg_55_2 then
-			arg_55_2(var_55_0)
+		if arg_56_2 then
+			arg_56_2(var_56_0)
 		end
 
-		if var_55_0 == var_55_1 then
-			arg_55_0._preloadList = nil
+		if var_56_0 == var_56_1 then
+			arg_56_0._preloadList = nil
 
-			arg_55_1()
+			arg_56_1()
 		end
 	end
 
-	for iter_55_4, iter_55_5 in pairs(arg_55_0._battleCVList) do
-		pg.CriMgr.GetInstance():LoadBattleCV(iter_55_4, var_55_2)
+	for iter_56_4, iter_56_5 in pairs(arg_56_0._battleCVList) do
+		pg.CriMgr.GetInstance():LoadBattleCV(iter_56_4, var_56_2)
 	end
 
-	for iter_55_6, iter_55_7 in pairs(arg_55_0._preloadList) do
-		local var_55_3 = arg_55_0.GetResName(iter_55_6)
+	for iter_56_6, iter_56_7 in pairs(arg_56_0._preloadList) do
+		local var_56_3 = arg_56_0.GetResName(iter_56_6)
 
-		if var_55_3 == "" or arg_55_0._resCacheList[iter_55_6] ~= nil then
-			var_55_2()
-		elseif string.find(iter_55_6, "herohrzicon/") or string.find(iter_55_6, "qicon/") or string.find(iter_55_6, "squareicon/") or string.find(iter_55_6, "commanderhrz/") or string.find(iter_55_6, "commandericon/") or string.find(iter_55_6, "AircraftIcon/") then
-			local var_55_4, var_55_5 = HXSet.autoHxShiftPath(iter_55_6, var_55_3)
+		if var_56_3 == "" or arg_56_0._resCacheList[iter_56_6] ~= nil then
+			var_56_2()
+		elseif string.find(iter_56_6, "herohrzicon/") or string.find(iter_56_6, "qicon/") or string.find(iter_56_6, "squareicon/") or string.find(iter_56_6, "commanderhrz/") or string.find(iter_56_6, "commandericon/") or string.find(iter_56_6, "AircraftIcon/") then
+			local var_56_4, var_56_5 = HXSet.autoHxShiftPath(iter_56_6, var_56_3)
 
-			LoadAnyAsync(iter_55_6, "", typeof(Sprite), function(arg_57_0)
-				if arg_57_0 == nil then
-					originalPrint("资源预加载失败，检查以下目录：>>" .. iter_55_6 .. "<<")
-				else
-					if not arg_55_0._poolRoot then
-						PoolUtil.Destroy(arg_57_0)
-
-						return
-					end
-
-					if arg_55_0._resCacheList then
-						arg_55_0._resCacheList[iter_55_6] = arg_57_0
-					end
-				end
-
-				var_55_2()
-			end)
-		elseif string.find(iter_55_6, "shiptype/") then
-			local var_55_6 = string.split(iter_55_6, "/")[2]
-
-			LoadSpriteAsync("shiptype", var_55_6, function(arg_58_0)
+			LoadAnyAsync(iter_56_6, "", typeof(Sprite), function(arg_58_0)
 				if arg_58_0 == nil then
-					originalPrint("资源预加载失败，检查以下目录：>>" .. iter_55_6 .. "<<")
+					originalPrint("资源预加载失败，检查以下目录：>>" .. iter_56_6 .. "<<")
 				else
-					if not arg_55_0._poolRoot then
+					if not arg_56_0._poolRoot then
 						PoolUtil.Destroy(arg_58_0)
 
 						return
 					end
 
-					if arg_55_0._resCacheList then
-						arg_55_0._resCacheList[iter_55_6] = arg_58_0
+					if arg_56_0._resCacheList then
+						arg_56_0._resCacheList[iter_56_6] = arg_58_0
 					end
 				end
 
-				var_55_2()
+				var_56_2()
 			end)
-		elseif string.find(iter_55_6, "painting/") then
-			local var_55_7
+		elseif string.find(iter_56_6, "shiptype/") then
+			local var_56_6 = string.split(iter_56_6, "/")[2]
 
-			var_55_7 = arg_55_0:GetLoader():GetPainting(var_0_4.GetPaintingName(var_55_3), true, function(arg_59_0)
-				if not arg_55_0._poolRoot then
-					arg_55_0:GetLoader():CancelRequest(var_55_7)
-
-					return
-				end
-
-				ShipExpressionHelper.SetExpression(arg_59_0, var_55_3)
-				arg_59_0:SetActive(false)
-
-				if arg_55_0._resCacheList then
-					arg_55_0._resCacheList[iter_55_6] = arg_59_0
-				end
-
-				arg_55_0:GetLoader():RegisterInst(arg_59_0, var_55_7)
-				var_55_2()
-			end)
-		elseif string.find(iter_55_6, "Char/") then
-			arg_55_0:LoadSpineAsset(var_55_3, function(arg_60_0)
-				if arg_60_0 == nil then
-					originalPrint("资源预加载失败，检查以下目录：>>" .. iter_55_6 .. "<<")
+			LoadSpriteAsync("shiptype", var_56_6, function(arg_59_0)
+				if arg_59_0 == nil then
+					originalPrint("资源预加载失败，检查以下目录：>>" .. iter_56_6 .. "<<")
 				else
-					arg_60_0 = SpineAnim.AnimChar(var_55_3, arg_60_0)
-
-					if not arg_55_0._poolRoot then
-						var_0_4.ClearCharRes(iter_55_6, arg_60_0)
+					if not arg_56_0._poolRoot then
+						PoolUtil.Destroy(arg_59_0)
 
 						return
 					end
 
-					arg_60_0:SetActive(false)
-
-					if arg_55_0._resCacheList then
-						arg_55_0._resCacheList[iter_55_6] = arg_60_0
+					if arg_56_0._resCacheList then
+						arg_56_0._resCacheList[iter_56_6] = arg_59_0
 					end
 				end
 
-				arg_55_0:InitPool(iter_55_6, arg_60_0)
-				var_55_2()
+				var_56_2()
 			end)
-		elseif string.find(iter_55_6, "UI/") then
-			LoadAnyAsync("ui/" .. var_55_3, "", typeof(GameObject), function(arg_61_0)
+		elseif string.find(iter_56_6, "painting/") then
+			local var_56_7
+
+			var_56_7 = arg_56_0:GetLoader():GetPainting(var_0_4.GetPaintingName(var_56_3), true, function(arg_60_0)
+				if not arg_56_0._poolRoot then
+					arg_56_0:GetLoader():CancelRequest(var_56_7)
+
+					return
+				end
+
+				ShipExpressionHelper.SetExpression(arg_60_0, var_56_3)
+				arg_60_0:SetActive(false)
+
+				if arg_56_0._resCacheList then
+					arg_56_0._resCacheList[iter_56_6] = arg_60_0
+				end
+
+				arg_56_0:GetLoader():RegisterInst(arg_60_0, var_56_7)
+				var_56_2()
+			end)
+		elseif string.find(iter_56_6, "Char/") then
+			arg_56_0:LoadSpineAsset(var_56_3, function(arg_61_0)
 				if arg_61_0 == nil then
-					originalPrint("资源预加载失败，检查以下目录：>>" .. iter_55_6 .. "<<")
+					originalPrint("资源预加载失败，检查以下目录：>>" .. iter_56_6 .. "<<")
 				else
-					if not arg_55_0._poolRoot then
-						PoolUtil.Destroy(arg_61_0)
+					arg_61_0 = SpineAnim.AnimChar(var_56_3, arg_61_0)
+
+					if not arg_56_0._poolRoot then
+						var_0_4.ClearCharRes(iter_56_6, arg_61_0)
 
 						return
 					end
 
 					arg_61_0:SetActive(false)
 
-					if arg_55_0._resCacheList then
-						arg_55_0._resCacheList[iter_55_6] = arg_61_0
+					if arg_56_0._resCacheList then
+						arg_56_0._resCacheList[iter_56_6] = arg_61_0
 					end
 				end
 
-				arg_55_0:InitPool(iter_55_6, arg_61_0)
-				var_55_2()
-			end, true, true)
-		else
-			LoadAnyAsync(iter_55_6, "", nil, function(arg_62_0)
+				arg_56_0:InitPool(iter_56_6, arg_61_0)
+				var_56_2()
+			end)
+		elseif string.find(iter_56_6, "UI/") then
+			LoadAnyAsync("ui/" .. var_56_3, "", typeof(GameObject), function(arg_62_0)
 				if arg_62_0 == nil then
-					originalPrint("资源预加载失败，检查以下目录：>>" .. iter_55_6 .. "<<")
+					originalPrint("资源预加载失败，检查以下目录：>>" .. iter_56_6 .. "<<")
 				else
-					if not arg_55_0._poolRoot then
+					if not arg_56_0._poolRoot then
 						PoolUtil.Destroy(arg_62_0)
 
 						return
 					end
 
-					if arg_55_0._resCacheList then
-						arg_55_0._resCacheList[iter_55_6] = arg_62_0
+					arg_62_0:SetActive(false)
+
+					if arg_56_0._resCacheList then
+						arg_56_0._resCacheList[iter_56_6] = arg_62_0
 					end
 				end
 
-				arg_55_0:InitPool(iter_55_6, arg_62_0)
-				var_55_2()
+				arg_56_0:InitPool(iter_56_6, arg_62_0)
+				var_56_2()
+			end, true, true)
+		else
+			LoadAnyAsync(iter_56_6, "", nil, function(arg_63_0)
+				if arg_63_0 == nil then
+					originalPrint("资源预加载失败，检查以下目录：>>" .. iter_56_6 .. "<<")
+				else
+					if not arg_56_0._poolRoot then
+						PoolUtil.Destroy(arg_63_0)
+
+						return
+					end
+
+					if arg_56_0._resCacheList then
+						arg_56_0._resCacheList[iter_56_6] = arg_63_0
+					end
+				end
+
+				arg_56_0:InitPool(iter_56_6, arg_63_0)
+				var_56_2()
 			end)
 		end
 	end
 
-	return var_55_1
+	return var_56_1
 end
 
-function var_0_4.GetPaintingName(arg_63_0)
-	local var_63_0 = false
+function var_0_4.GetPaintingName(arg_64_0)
+	local var_64_0 = false
 
 	if SettingsConst.GetConfigSettingsActivate(SettingsConst.HidePaintingBgInBattle) then
-		var_63_0 = checkABExist("painting/" .. arg_63_0 .. "_n")
+		var_64_0 = checkABExist("painting/" .. arg_64_0 .. "_n")
 	else
-		var_63_0 = PlayerPrefs.GetInt("paint_hide_other_obj_" .. arg_63_0, 0) ~= 0 and checkABExist("painting/" .. arg_63_0 .. "_n")
+		var_64_0 = PlayerPrefs.GetInt("paint_hide_other_obj_" .. arg_64_0, 0) ~= 0 and checkABExist("painting/" .. arg_64_0 .. "_n")
 	end
 
-	return arg_63_0 .. (var_63_0 and "_n" or "")
+	return arg_64_0 .. (var_64_0 and "_n" or "")
 end
 
 local var_0_5 = Vector3(0, 10000, 0)
 
-function var_0_4.HideBullet(arg_64_0)
-	arg_64_0.transform.position = var_0_5
+function var_0_4.HideBullet(arg_65_0)
+	arg_65_0.transform.position = var_0_5
 end
 
-function var_0_4.InitParticleSystemCB(arg_65_0)
-	pg.EffectMgr.GetInstance():CommonEffectEvent(arg_65_0)
+function var_0_4.InitParticleSystemCB(arg_66_0)
+	pg.EffectMgr.GetInstance():CommonEffectEvent(arg_66_0)
 end
 
-function var_0_4.InitPool(arg_66_0, arg_66_1, arg_66_2)
-	local var_66_0 = arg_66_2.name
+function var_0_4.InitPool(arg_67_0, arg_67_1, arg_67_2)
+	local var_67_0 = arg_67_2.name
 
-	if string.find(var_66_0, "(Clone)") then
-		arg_66_2.name = string.gsub(var_66_0, "%(Clone%)", "")
+	if string.find(var_67_0, "(Clone)") then
+		arg_67_2.name = string.gsub(var_67_0, "%(Clone%)", "")
 	end
 
-	setActive(arg_66_2, false)
+	setActive(arg_67_2, false)
 
-	local var_66_1 = arg_66_0._poolRoot.transform
+	local var_67_1 = arg_67_0._poolRoot.transform
 
-	if string.find(arg_66_1, "Item/") then
-		if arg_66_2:GetComponentInChildren(typeof(UnityEngine.TrailRenderer)) ~= nil or arg_66_2:GetComponentInChildren(typeof(ParticleSystem)) ~= nil then
-			arg_66_0._allPool[arg_66_1] = pg.Pool.New(arg_66_0._bulletContainer.transform, arg_66_2, 15, 20, true, false):InitSize()
+	if string.find(arg_67_1, "Item/") then
+		if arg_67_2:GetComponentInChildren(typeof(UnityEngine.TrailRenderer)) ~= nil or arg_67_2:GetComponentInChildren(typeof(ParticleSystem)) ~= nil then
+			arg_67_0._allPool[arg_67_1] = pg.Pool.New(arg_67_0._bulletContainer.transform, arg_67_2, 15, 20, true, false):InitSize()
 		else
-			local var_66_2 = pg.Pool.New(arg_66_0._bulletContainer.transform, arg_66_2, 20, 20, true, true)
+			local var_67_2 = pg.Pool.New(arg_67_0._bulletContainer.transform, arg_67_2, 20, 20, true, true)
 
-			var_66_2:SetRecycleFuncs(var_0_4.HideBullet)
-			var_66_2:InitSize()
+			var_67_2:SetRecycleFuncs(var_0_4.HideBullet)
+			var_67_2:InitSize()
 
-			arg_66_0._allPool[arg_66_1] = var_66_2
+			arg_67_0._allPool[arg_67_1] = var_67_2
 		end
-	elseif string.find(arg_66_1, "Effect/") then
-		if arg_66_2:GetComponent(typeof(UnityEngine.ParticleSystem)) then
-			local var_66_3 = 5
+	elseif string.find(arg_67_1, "Effect/") then
+		if arg_67_2:GetComponent(typeof(UnityEngine.ParticleSystem)) then
+			local var_67_3 = 5
 
-			if string.find(arg_66_1, "smoke") and not string.find(arg_66_1, "smokeboom") then
-				var_66_3 = 30
-			elseif string.find(arg_66_1, "feijiyingzi") then
-				var_66_3 = 1
+			if string.find(arg_67_1, "smoke") and not string.find(arg_67_1, "smokeboom") then
+				var_67_3 = 30
+			elseif string.find(arg_67_1, "feijiyingzi") then
+				var_67_3 = 1
 			end
 
-			local var_66_4 = pg.Pool.New(var_66_1, arg_66_2, var_66_3, 20, false, false)
+			local var_67_4 = pg.Pool.New(var_67_1, arg_67_2, var_67_3, 20, false, false)
 
-			var_66_4:SetInitFuncs(var_0_4.InitParticleSystemCB)
-			var_66_4:InitSize()
+			var_67_4:SetInitFuncs(var_0_4.InitParticleSystemCB)
+			var_67_4:InitSize()
 
-			arg_66_0._allPool[arg_66_1] = var_66_4
+			arg_67_0._allPool[arg_67_1] = var_67_4
 		else
-			local var_66_5 = 8
+			local var_67_5 = 8
 
-			if string.find(arg_66_1, "AntiAirArea") or string.find(arg_66_1, "AntiSubArea") then
-				var_66_5 = 1
+			if string.find(arg_67_1, "AntiAirArea") or string.find(arg_67_1, "AntiSubArea") then
+				var_67_5 = 1
 			end
 
-			GetOrAddComponent(arg_66_2, typeof(ParticleSystemEvent))
+			GetOrAddComponent(arg_67_2, typeof(ParticleSystemEvent))
 
-			local var_66_6 = pg.Pool.New(var_66_1, arg_66_2, var_66_5, 20, false, false)
+			local var_67_6 = pg.Pool.New(var_67_1, arg_67_2, var_67_5, 20, false, false)
 
-			var_66_6:InitSize()
+			var_67_6:InitSize()
 
-			arg_66_0._allPool[arg_66_1] = var_66_6
+			arg_67_0._allPool[arg_67_1] = var_67_6
 		end
-	elseif string.find(arg_66_1, "Char/") then
-		local var_66_7 = 1
+	elseif string.find(arg_67_1, "Char/") then
+		local var_67_7 = 1
 
-		if string.find(arg_66_1, "danchuan") then
-			var_66_7 = 3
+		if string.find(arg_67_1, "danchuan") then
+			var_67_7 = 3
 		end
 
-		local var_66_8 = pg.Pool.New(var_66_1, arg_66_2, var_66_7, 20, false, false):InitSize()
+		local var_67_8 = pg.Pool.New(var_67_1, arg_67_2, var_67_7, 20, false, false):InitSize()
 
-		var_66_8:SetRecycleFuncs(var_0_4.ResetSpineAction)
+		var_67_8:SetRecycleFuncs(var_0_4.ResetSpineAction)
 
-		arg_66_0._allPool[arg_66_1] = var_66_8
-	elseif string.find(arg_66_1, "chargo/") then
-		arg_66_0._allPool[arg_66_1] = pg.Pool.New(var_66_1, arg_66_2, 3, 20, false, false):InitSize()
-	elseif string.find(arg_66_1, "orbit/") then
-		arg_66_0._allPool[arg_66_1] = pg.Pool.New(var_66_1, arg_66_2, 2, 20, false, false):InitSize()
-	elseif arg_66_1 == "UI/SkillPainting" then
-		arg_66_0._allPool[arg_66_1] = pg.Pool.New(var_66_1, arg_66_2, 1, 20, false, false):InitSize()
-	elseif arg_66_1 == "UI/SkillPaintingDAL" then
-		arg_66_0._allPool[arg_66_1] = pg.Pool.New(var_66_1, arg_66_2, 1, 20, false, false):InitSize()
-	elseif arg_66_1 == "UI/MonsterAppearUI" then
-		arg_66_0._allPool[arg_66_1] = pg.Pool.New(var_66_1, arg_66_2, 1, 20, false, false):InitSize()
-	elseif arg_66_1 == "UI/CardTowerCardCombat" then
-		arg_66_0._allPool[arg_66_1] = pg.Pool.New(var_66_1, arg_66_2, 7, 20, false, false):InitSize()
-	elseif arg_66_1 == "UI/combatgridmanskillfloat" then
-		arg_66_0._allPool[arg_66_1] = pg.Pool.New(var_66_1, arg_66_2, 1, 20, false, false):InitSize()
-	elseif arg_66_1 == "UI/combatreisalinapui" then
-		arg_66_0._allPool[arg_66_1] = pg.Pool.New(var_66_1, arg_66_2, 1, 20, false, false):InitSize()
-	elseif arg_66_1 == "UI/combatyumiamanaui" then
-		arg_66_0._allPool[arg_66_1] = pg.Pool.New(var_66_1, arg_66_2, 1, 20, false, false):InitSize()
-	elseif arg_66_1 == "UI/CombatHPBar" .. var_0_0.Battle.BattleState.GetCombatSkinKey() then
-		var_0_0.Battle.BattleHPBarManager.GetInstance():Init(arg_66_2, var_66_1)
-	elseif string.find(arg_66_1, "UI/CombatHPPop") then
-		var_0_0.Battle.BattlePopNumManager.GetInstance():Init(arg_66_2, var_66_1)
+		arg_67_0._allPool[arg_67_1] = var_67_8
+	elseif string.find(arg_67_1, "chargo/") then
+		arg_67_0._allPool[arg_67_1] = pg.Pool.New(var_67_1, arg_67_2, 3, 20, false, false):InitSize()
+	elseif string.find(arg_67_1, "orbit/") then
+		arg_67_0._allPool[arg_67_1] = pg.Pool.New(var_67_1, arg_67_2, 2, 20, false, false):InitSize()
+	elseif arg_67_1 == "UI/SkillPainting" then
+		arg_67_0._allPool[arg_67_1] = pg.Pool.New(var_67_1, arg_67_2, 1, 20, false, false):InitSize()
+	elseif arg_67_1 == "UI/SkillPaintingDAL" then
+		arg_67_0._allPool[arg_67_1] = pg.Pool.New(var_67_1, arg_67_2, 1, 20, false, false):InitSize()
+	elseif arg_67_1 == "UI/MonsterAppearUI" then
+		arg_67_0._allPool[arg_67_1] = pg.Pool.New(var_67_1, arg_67_2, 1, 20, false, false):InitSize()
+	elseif arg_67_1 == "UI/CardTowerCardCombat" then
+		arg_67_0._allPool[arg_67_1] = pg.Pool.New(var_67_1, arg_67_2, 7, 20, false, false):InitSize()
+	elseif arg_67_1 == "UI/combatgridmanskillfloat" then
+		arg_67_0._allPool[arg_67_1] = pg.Pool.New(var_67_1, arg_67_2, 1, 20, false, false):InitSize()
+	elseif arg_67_1 == "UI/CombatSkillFloatSpecial" then
+		arg_67_0._allPool[arg_67_1] = pg.Pool.New(var_67_1, arg_67_2, 1, 20, false, false):InitSize()
+	elseif arg_67_1 == "UI/combatreisalinapui" then
+		arg_67_0._allPool[arg_67_1] = pg.Pool.New(var_67_1, arg_67_2, 1, 20, false, false):InitSize()
+	elseif arg_67_1 == "UI/combatyumiamanaui" then
+		arg_67_0._allPool[arg_67_1] = pg.Pool.New(var_67_1, arg_67_2, 1, 20, false, false):InitSize()
+	elseif arg_67_1 == "UI/CombatHPBar" .. var_0_0.Battle.BattleState.GetCombatSkinKey() then
+		var_0_0.Battle.BattleHPBarManager.GetInstance():Init(arg_67_2, var_67_1)
+	elseif string.find(arg_67_1, "UI/CombatHPPop") then
+		var_0_0.Battle.BattlePopNumManager.GetInstance():Init(arg_67_2, var_67_1)
 	end
 end
 
-function var_0_4.GetRotateScript(arg_67_0, arg_67_1, arg_67_2)
-	local var_67_0 = arg_67_0.rotateScriptMap
+function var_0_4.GetRotateScript(arg_68_0, arg_68_1, arg_68_2)
+	local var_68_0 = arg_68_0.rotateScriptMap
 
-	if var_67_0[arg_67_1] then
-		return var_67_0[arg_67_1]
+	if var_68_0[arg_68_1] then
+		return var_68_0[arg_68_1]
 	end
 
-	local var_67_1 = GetOrAddComponent(arg_67_1, "BulletRotation")
+	local var_68_1 = GetOrAddComponent(arg_68_1, "BulletRotation")
 
-	var_67_0[arg_67_1] = var_67_1
+	var_68_0[arg_68_1] = var_68_1
 
-	return var_67_1
+	return var_68_1
 end
 
 function var_0_4.GetCommonResource()
@@ -894,540 +916,526 @@ function var_0_4.GetDisplayCommonResource()
 	}
 end
 
-function var_0_4.GetMapResource(arg_70_0)
-	local var_70_0 = {}
-	local var_70_1 = var_0_0.Battle.BattleMap
-
-	for iter_70_0, iter_70_1 in ipairs(var_70_1.LAYERS) do
-		local var_70_2 = var_70_1.GetMapResNames(arg_70_0, iter_70_1)
-
-		for iter_70_2, iter_70_3 in ipairs(var_70_2) do
-			var_70_0[#var_70_0 + 1] = var_0_4.GetMapPath(iter_70_3)
-		end
-	end
-
-	return var_70_0
-end
-
-function var_0_4.GetBuffResource()
+function var_0_4.GetMapResource(arg_71_0)
 	local var_71_0 = {}
-	local var_71_1 = require("buffFXPreloadList")
+	local var_71_1 = var_0_0.Battle.BattleMap
 
-	for iter_71_0, iter_71_1 in ipairs(var_71_1) do
-		var_71_0[#var_71_0 + 1] = var_0_4.GetFXPath(iter_71_1)
+	for iter_71_0, iter_71_1 in ipairs(var_71_1.LAYERS) do
+		local var_71_2 = var_71_1.GetMapResNames(arg_71_0, iter_71_1)
+
+		for iter_71_2, iter_71_3 in ipairs(var_71_2) do
+			var_71_0[#var_71_0 + 1] = var_0_4.GetMapPath(iter_71_3)
+		end
 	end
 
 	return var_71_0
 end
 
-function var_0_4.GetShipResource(arg_72_0, arg_72_1, arg_72_2)
+function var_0_4.GetBuffResource()
 	local var_72_0 = {}
-	local var_72_1 = var_0_1.GetPlayerShipTmpDataFromID(arg_72_0)
+	local var_72_1 = require("buffFXPreloadList")
 
-	if arg_72_1 == nil or arg_72_1 == 0 then
-		arg_72_1 = var_72_1.skin_id
-	end
-
-	local var_72_2 = var_0_1.GetPlayerShipSkinDataFromID(arg_72_1)
-
-	var_72_0[#var_72_0 + 1] = var_0_4.GetCharacterPath(var_72_2.prefab)
-	var_72_0[#var_72_0 + 1] = var_0_4.GetHrzIcon(var_72_2.painting)
-	var_72_0[#var_72_0 + 1] = var_0_4.GetQIcon(var_72_2.painting)
-
-	if table.contains(var_0_3.MIRROR_QICON_SHIP_GROUP, var_72_2.ship_group) then
-		var_72_0[#var_72_0 + 1] = var_0_4.GetQIcon(var_72_2.painting .. var_0_3.MIRROR_QICON_KEY)
-	end
-
-	var_72_0[#var_72_0 + 1] = var_0_4.GetSquareIcon(var_72_2.painting)
-
-	if arg_72_2 and var_0_1.GetShipTypeTmp(var_72_1.type).team_type == TeamType.Main then
-		var_72_0[#var_72_0 + 1] = var_0_4.GetPaintingPath(var_72_2.painting)
+	for iter_72_0, iter_72_1 in ipairs(var_72_1) do
+		var_72_0[#var_72_0 + 1] = var_0_4.GetFXPath(iter_72_1)
 	end
 
 	return var_72_0
 end
 
-function var_0_4.GetPlayerShipResource(arg_73_0, arg_73_1)
+function var_0_4.GetShipResource(arg_73_0, arg_73_1, arg_73_2)
 	local var_73_0 = {}
-	local var_73_1 = {}
-	local var_73_2
+	local var_73_1 = var_0_1.GetPlayerShipTmpDataFromID(arg_73_0)
 
-	for iter_73_0, iter_73_1 in ipairs(arg_73_0) do
-		local var_73_3 = iter_73_1.configId
+	if arg_73_1 == nil or arg_73_1 == 0 then
+		arg_73_1 = var_73_1.skin_id
+	end
 
-		table.insert(var_73_1, iter_73_1.skinId)
+	local var_73_2 = var_0_1.GetPlayerShipSkinDataFromID(arg_73_1)
 
-		local var_73_4 = var_0_4.GetShipResource(var_73_3, iter_73_1.skinId, true)
+	var_73_0[#var_73_0 + 1] = var_0_4.GetCharacterPath(var_73_2.prefab)
+	var_73_0[#var_73_0 + 1] = var_0_4.GetHrzIcon(var_73_2.painting)
+	var_73_0[#var_73_0 + 1] = var_0_4.GetQIcon(var_73_2.painting)
 
-		for iter_73_2, iter_73_3 in pairs(var_73_4) do
-			table.insert(var_73_0, iter_73_3)
+	if table.contains(var_0_3.MIRROR_QICON_SHIP_GROUP, var_73_2.ship_group) then
+		var_73_0[#var_73_0 + 1] = var_0_4.GetQIcon(var_73_2.painting .. var_0_3.MIRROR_QICON_KEY)
+	end
+
+	var_73_0[#var_73_0 + 1] = var_0_4.GetSquareIcon(var_73_2.painting)
+
+	if arg_73_2 and var_0_1.GetShipTypeTmp(var_73_1.type).team_type == TeamType.Main then
+		var_73_0[#var_73_0 + 1] = var_0_4.GetPaintingPath(var_73_2.painting)
+	end
+
+	return var_73_0
+end
+
+function var_0_4.GetPlayerShipResource(arg_74_0, arg_74_1)
+	local var_74_0 = {}
+	local var_74_1 = {}
+	local var_74_2
+
+	for iter_74_0, iter_74_1 in ipairs(arg_74_0) do
+		local var_74_3 = iter_74_1.configId
+
+		table.insert(var_74_1, iter_74_1.skinId)
+
+		local var_74_4 = var_0_4.GetShipResource(var_74_3, iter_74_1.skinId, true)
+
+		for iter_74_2, iter_74_3 in pairs(var_74_4) do
+			table.insert(var_74_0, iter_74_3)
 		end
 
-		local var_73_5 = var_0_1.GetPlayerShipTmpDataFromID(var_73_3)
+		local var_74_5 = var_0_1.GetPlayerShipTmpDataFromID(var_74_3)
 
-		for iter_73_4, iter_73_5 in ipairs(iter_73_1:getActiveEquipments()) do
-			local var_73_6
-			local var_73_7
-			local var_73_8 = 0
+		for iter_74_4, iter_74_5 in ipairs(iter_74_1:getActiveEquipments()) do
+			local var_74_6
+			local var_74_7
+			local var_74_8 = 0
 
-			if not iter_73_5 then
-				var_73_6 = var_73_5.default_equip_list[iter_73_4]
+			if not iter_74_5 then
+				var_74_6 = var_74_5.default_equip_list[iter_74_4]
 			else
-				var_73_6 = iter_73_5.configId
-				var_73_8 = iter_73_5.skinId
+				var_74_6 = iter_74_5.configId
+				var_74_8 = iter_74_5.skinId
 			end
 
-			if var_73_6 then
-				local var_73_9 = var_0_1.GetWeaponDataFromID(var_73_6).weapon_id
+			if var_74_6 then
+				local var_74_9 = var_0_1.GetWeaponDataFromID(var_74_6).weapon_id
 
-				if #var_73_9 > 0 then
-					for iter_73_6, iter_73_7 in ipairs(var_73_9) do
-						local var_73_10 = var_0_4.GetWeaponResource(iter_73_7, var_73_8)
+				if #var_74_9 > 0 then
+					for iter_74_6, iter_74_7 in ipairs(var_74_9) do
+						local var_74_10 = var_0_4.GetWeaponResource(iter_74_7, var_74_8)
 
-						for iter_73_8, iter_73_9 in pairs(var_73_10) do
-							table.insert(var_73_0, iter_73_9)
+						for iter_74_8, iter_74_9 in pairs(var_74_10) do
+							table.insert(var_74_0, iter_74_9)
 						end
 					end
 				else
-					local var_73_11 = var_0_4.GetEquipResource(var_73_6, var_73_8, arg_73_1)
+					local var_74_11 = var_0_4.GetEquipResource(var_74_6, var_74_8, arg_74_1)
 
-					for iter_73_10, iter_73_11 in pairs(var_73_11) do
-						table.insert(var_73_0, iter_73_11)
+					for iter_74_10, iter_74_11 in pairs(var_74_11) do
+						table.insert(var_74_0, iter_74_11)
 					end
 				end
 			end
 		end
 
-		local var_73_12 = {}
+		local var_74_12 = {}
 
-		for iter_73_12, iter_73_13 in ipairs(var_73_5.depth_charge_list) do
-			local var_73_13 = var_0_1.GetWeaponDataFromID(iter_73_13).weapon_id
+		for iter_74_12, iter_74_13 in ipairs(var_74_5.depth_charge_list) do
+			local var_74_13 = var_0_1.GetWeaponDataFromID(iter_74_13).weapon_id
 
-			for iter_73_14, iter_73_15 in ipairs(var_73_13) do
-				table.insert(var_73_12, iter_73_15)
+			for iter_74_14, iter_74_15 in ipairs(var_74_13) do
+				table.insert(var_74_12, iter_74_15)
 			end
 		end
 
-		for iter_73_16, iter_73_17 in ipairs(var_73_5.fix_equip_list) do
-			local var_73_14 = var_0_1.GetWeaponDataFromID(iter_73_17).weapon_id
+		for iter_74_16, iter_74_17 in ipairs(var_74_5.fix_equip_list) do
+			local var_74_14 = var_0_1.GetWeaponDataFromID(iter_74_17).weapon_id
 
-			for iter_73_18, iter_73_19 in ipairs(var_73_14) do
-				table.insert(var_73_12, iter_73_19)
+			for iter_74_18, iter_74_19 in ipairs(var_74_14) do
+				table.insert(var_74_12, iter_74_19)
 			end
 		end
 
-		for iter_73_20, iter_73_21 in ipairs(var_73_12) do
-			local var_73_15 = var_0_4.GetWeaponResource(iter_73_21)
+		for iter_74_20, iter_74_21 in ipairs(var_74_12) do
+			local var_74_15 = var_0_4.GetWeaponResource(iter_74_21)
 
-			for iter_73_22, iter_73_23 in pairs(var_73_15) do
-				table.insert(var_73_0, iter_73_23)
+			for iter_74_22, iter_74_23 in pairs(var_74_15) do
+				table.insert(var_74_0, iter_74_23)
 			end
 		end
 
-		local var_73_16 = iter_73_1.GetSpWeapon and iter_73_1:GetSpWeapon()
+		local var_74_16 = iter_74_1.GetSpWeapon and iter_74_1:GetSpWeapon()
 
-		if var_73_16 then
-			local var_73_17 = var_0_4.GetSpWeaponResource(var_73_16:GetConfigID(), arg_73_1)
+		if var_74_16 then
+			local var_74_17 = var_0_4.GetSpWeaponResource(var_74_16:GetConfigID(), arg_74_1)
 
-			for iter_73_24, iter_73_25 in pairs(var_73_17) do
-				table.insert(var_73_0, iter_73_25)
+			for iter_74_24, iter_74_25 in pairs(var_74_17) do
+				table.insert(var_74_0, iter_74_25)
 			end
 		end
 
-		local var_73_18 = var_0_1.GetBuffBulletRes(var_73_3, iter_73_1.skills, arg_73_1, iter_73_1.skinId, var_73_16)
+		local var_74_18 = var_0_1.GetBuffBulletRes(var_74_3, iter_74_1.skills, arg_74_1, iter_74_1.skinId, var_74_16)
 
-		for iter_73_26, iter_73_27 in pairs(var_73_18) do
-			table.insert(var_73_0, iter_73_27)
+		for iter_74_26, iter_74_27 in pairs(var_74_18) do
+			table.insert(var_74_0, iter_74_27)
 		end
 
-		if iter_73_1.buffs then
-			local var_73_19 = var_0_1.GetBuffListRes(iter_73_1.buffs, arg_73_1, iter_73_1.skinId)
+		if iter_74_1.buffs then
+			local var_74_19 = var_0_1.GetBuffListRes(iter_74_1.buffs, arg_74_1, iter_74_1.skinId)
 
-			for iter_73_28, iter_73_29 in pairs(var_73_19) do
-				table.insert(var_73_0, iter_73_29)
+			for iter_74_28, iter_74_29 in pairs(var_74_19) do
+				table.insert(var_74_0, iter_74_29)
 			end
 		end
 	end
 
-	return var_73_0, var_73_1
+	return var_74_0, var_74_1
 end
 
-function var_0_4.GetEnemyResource(arg_74_0)
-	local var_74_0 = {}
-	local var_74_1 = arg_74_0.monsterTemplateID
-	local var_74_2 = arg_74_0.bossData ~= nil
-	local var_74_3 = arg_74_0.buffList or {}
-	local var_74_4 = arg_74_0.phase or {}
-	local var_74_5 = var_0_1.GetMonsterTmpDataFromID(var_74_1)
+function var_0_4.GetEnemyResource(arg_75_0)
+	local var_75_0 = {}
+	local var_75_1 = arg_75_0.monsterTemplateID
+	local var_75_2 = arg_75_0.bossData ~= nil
+	local var_75_3 = arg_75_0.buffList or {}
+	local var_75_4 = arg_75_0.phase or {}
+	local var_75_5 = var_0_1.GetMonsterTmpDataFromID(var_75_1)
 
-	var_74_0[#var_74_0 + 1] = var_0_4.GetCharacterPath(var_74_5.prefab)
-	var_74_0[#var_74_0 + 1] = var_0_4.GetFXPath(var_74_5.wave_fx)
+	var_75_0[#var_75_0 + 1] = var_0_4.GetCharacterPath(var_75_5.prefab)
+	var_75_0[#var_75_0 + 1] = var_0_4.GetFXPath(var_75_5.wave_fx)
 
-	if var_74_5.fog_fx then
-		var_74_0[#var_74_0 + 1] = var_0_4.GetFXPath(var_74_5.fog_fx)
+	if var_75_5.fog_fx then
+		var_75_0[#var_75_0 + 1] = var_0_4.GetFXPath(var_75_5.fog_fx)
 	end
 
-	for iter_74_0, iter_74_1 in ipairs(var_74_5.appear_fx) do
-		var_74_0[#var_74_0 + 1] = var_0_4.GetFXPath(iter_74_1)
+	for iter_75_0, iter_75_1 in ipairs(var_75_5.appear_fx) do
+		var_75_0[#var_75_0 + 1] = var_0_4.GetFXPath(iter_75_1)
 	end
 
-	for iter_74_2, iter_74_3 in ipairs(var_74_5.smoke) do
-		local var_74_6 = iter_74_3[2]
+	for iter_75_2, iter_75_3 in ipairs(var_75_5.smoke) do
+		local var_75_6 = iter_75_3[2]
 
-		for iter_74_4, iter_74_5 in ipairs(var_74_6) do
-			var_74_0[#var_74_0 + 1] = var_0_4.GetFXPath(iter_74_5[1])
+		for iter_75_4, iter_75_5 in ipairs(var_75_6) do
+			var_75_0[#var_75_0 + 1] = var_0_4.GetFXPath(iter_75_5[1])
 		end
 	end
 
-	if arg_74_0.deadFX then
-		var_74_0[#var_74_0 + 1] = var_0_4.GetFXPath(arg_74_0.deadFX)
+	if arg_75_0.deadFX then
+		var_75_0[#var_75_0 + 1] = var_0_4.GetFXPath(arg_75_0.deadFX)
 	end
 
-	if type(var_74_5.bubble_fx) == "table" then
-		var_74_0[#var_74_0 + 1] = var_0_4.GetFXPath(var_74_5.bubble_fx[1])
+	if type(var_75_5.bubble_fx) == "table" then
+		var_75_0[#var_75_0 + 1] = var_0_4.GetFXPath(var_75_5.bubble_fx[1])
 	end
 
-	local function var_74_7(arg_75_0)
-		local var_75_0 = var_0_0.Battle.BattleDataFunction.GetBuffTemplate(arg_75_0, 1)
+	local function var_75_7(arg_76_0)
+		local var_76_0 = var_0_0.Battle.BattleDataFunction.GetBuffTemplate(arg_76_0, 1)
 
-		for iter_75_0, iter_75_1 in pairs(var_75_0.effect_list) do
-			local var_75_1 = iter_75_1.arg_list.skill_id
+		for iter_76_0, iter_76_1 in pairs(var_76_0.effect_list) do
+			local var_76_1 = iter_76_1.arg_list.skill_id
 
-			if var_75_1 then
-				local var_75_2 = var_0_0.Battle.BattleDataFunction.GetSkillTemplate(var_75_1).painting
+			if var_76_1 then
+				local var_76_2 = var_0_0.Battle.BattleDataFunction.GetSkillTemplate(var_76_1).painting
 
-				if var_75_2 == 1 then
-					var_74_0[#var_74_0 + 1] = var_0_4.GetHrzIcon(var_74_5.icon)
-					var_74_0[#var_74_0 + 1] = var_0_4.GetSquareIcon(var_74_5.icon)
-				elseif type(var_75_2) == "string" then
-					var_74_0[#var_74_0 + 1] = var_0_4.GetHrzIcon(var_75_2)
-					var_74_0[#var_74_0 + 1] = var_0_4.GetSquareIcon(var_75_2)
+				if var_76_2 == 1 then
+					var_75_0[#var_75_0 + 1] = var_0_4.GetHrzIcon(var_75_5.icon)
+					var_75_0[#var_75_0 + 1] = var_0_4.GetSquareIcon(var_75_5.icon)
+				elseif type(var_76_2) == "string" then
+					var_75_0[#var_75_0 + 1] = var_0_4.GetHrzIcon(var_76_2)
+					var_75_0[#var_75_0 + 1] = var_0_4.GetSquareIcon(var_76_2)
 				end
 			end
 
-			local var_75_3 = iter_75_1.arg_list.buff_id
+			local var_76_3 = iter_76_1.arg_list.buff_id
 
-			if var_75_3 then
-				var_74_7(var_75_3)
+			if var_76_3 then
+				var_75_7(var_76_3)
 			end
 		end
 	end
 
-	for iter_74_6, iter_74_7 in ipairs(var_74_3) do
-		var_74_7(iter_74_7)
+	for iter_75_6, iter_75_7 in ipairs(var_75_3) do
+		var_75_7(iter_75_7)
 	end
 
-	for iter_74_8, iter_74_9 in ipairs(var_74_4) do
-		if iter_74_9.addBuff then
-			for iter_74_10, iter_74_11 in ipairs(iter_74_9.addBuff) do
-				var_74_7(iter_74_11)
+	for iter_75_8, iter_75_9 in ipairs(var_75_4) do
+		if iter_75_9.addBuff then
+			for iter_75_10, iter_75_11 in ipairs(iter_75_9.addBuff) do
+				var_75_7(iter_75_11)
 			end
 		end
 	end
 
-	if var_74_2 then
-		var_74_0[#var_74_0 + 1] = var_0_4.GetSquareIcon(var_74_5.icon)
+	if var_75_2 then
+		var_75_0[#var_75_0 + 1] = var_0_4.GetSquareIcon(var_75_5.icon)
 	end
 
-	return var_74_0
+	return var_75_0
 end
 
-function var_0_4.GetWeaponResource(arg_76_0, arg_76_1)
-	local var_76_0 = {}
-
-	if arg_76_0 == -1 then
-		return var_76_0
-	end
-
-	local var_76_1 = var_0_1.GetWeaponPropertyDataFromID(arg_76_0)
-
-	if var_76_1.type == var_0_2.EquipmentType.MAIN_CANNON or var_76_1.type == var_0_2.EquipmentType.SUB_CANNON or var_76_1.type == var_0_2.EquipmentType.TORPEDO or var_76_1.type == var_0_2.EquipmentType.ANTI_AIR or var_76_1.type == var_0_2.EquipmentType.ANTI_SEA or var_76_1.type == var_0_2.EquipmentType.POINT_HIT_AND_LOCK or var_76_1.type == var_0_2.EquipmentType.MANUAL_METEOR or var_76_1.type == var_0_2.EquipmentType.BOMBER_PRE_CAST_ALERT or var_76_1.type == var_0_2.EquipmentType.DEPTH_CHARGE or var_76_1.type == var_0_2.EquipmentType.MANUAL_TORPEDO or var_76_1.type == var_0_2.EquipmentType.DISPOSABLE_TORPEDO or var_76_1.type == var_0_2.EquipmentType.MANUAL_AAMISSILE or var_76_1.type == var_0_2.EquipmentType.BEAM or var_76_1.type == var_0_2.EquipmentType.SPACE_LASER or var_76_1.type == var_0_2.EquipmentType.FLEET_RANGE_ANTI_AIR or var_76_1.type == var_0_2.EquipmentType.MANUAL_MISSILE or var_76_1.type == var_0_2.EquipmentType.AUTO_MISSILE or var_76_1.type == var_0_2.EquipmentType.MISSILE then
-		for iter_76_0, iter_76_1 in ipairs(var_76_1.bullet_ID) do
-			local var_76_2 = var_0_4.GetBulletResource(iter_76_1, arg_76_1)
-
-			for iter_76_2, iter_76_3 in ipairs(var_76_2) do
-				var_76_0[#var_76_0 + 1] = iter_76_3
-			end
-		end
-	elseif var_76_1.type == var_0_2.EquipmentType.INTERCEPT_AIRCRAFT or var_76_1.type == var_0_2.EquipmentType.STRIKE_AIRCRAFT then
-		var_76_0 = var_0_4.GetAircraftResource(arg_76_0, nil, arg_76_1)
-	elseif var_76_1.type == var_0_2.EquipmentType.PREVIEW_ARICRAFT then
-		for iter_76_4, iter_76_5 in ipairs(var_76_1.bullet_ID) do
-			var_76_0 = var_0_4.GetAircraftResource(iter_76_5, nil, arg_76_1)
-		end
-	end
-
-	if var_76_1.type == var_0_2.EquipmentType.FLEET_RANGE_ANTI_AIR then
-		local var_76_3 = var_0_4.GetBulletResource(var_0_3.AntiAirConfig.RangeBulletID)
-
-		for iter_76_6, iter_76_7 in ipairs(var_76_3) do
-			var_76_0[#var_76_0 + 1] = iter_76_7
-		end
-	end
-
-	local var_76_4
-
-	if arg_76_1 and arg_76_1 ~= 0 then
-		var_76_4 = var_0_0.Battle.BattleDataFunction.GetEquipSkinDataFromID(arg_76_1)
-	end
-
-	if var_76_4 and var_76_4.fire_fx_name ~= "" then
-		var_76_0[#var_76_0 + 1] = var_0_4.GetFXPath(var_76_4.fire_fx_name)
-	else
-		var_76_0[#var_76_0 + 1] = var_0_4.GetFXPath(var_76_1.fire_fx)
-	end
-
-	if var_76_1.precast_param.fx then
-		var_76_0[#var_76_0 + 1] = var_0_4.GetFXPath(var_76_1.precast_param.fx)
-	end
-
-	if var_76_4 then
-		local var_76_5 = var_76_4.orbit_combat
-
-		if var_76_5 ~= "" then
-			var_76_0[#var_76_0 + 1] = var_0_4.GetOrbitPath(var_76_5)
-		end
-	end
-
-	return var_76_0
-end
-
-function var_0_4.GetEquipResource(arg_77_0, arg_77_1, arg_77_2)
+function var_0_4.GetWeaponResource(arg_77_0, arg_77_1)
 	local var_77_0 = {}
 
-	if arg_77_1 ~= 0 then
-		local var_77_1 = var_0_0.Battle.BattleDataFunction.GetEquipSkinDataFromID(arg_77_1)
-		local var_77_2 = var_77_1.ship_skin_id
+	if arg_77_0 == -1 then
+		return var_77_0
+	end
 
-		if var_77_2 ~= 0 then
-			local var_77_3 = var_0_0.Battle.BattleDataFunction.GetPlayerShipSkinDataFromID(var_77_2)
+	local var_77_1 = var_0_1.GetWeaponPropertyDataFromID(arg_77_0)
 
-			var_77_0[#var_77_0 + 1] = var_0_4.GetCharacterPath(var_77_3.prefab)
+	if var_77_1.type == var_0_2.EquipmentType.MAIN_CANNON or var_77_1.type == var_0_2.EquipmentType.SUB_CANNON or var_77_1.type == var_0_2.EquipmentType.TORPEDO or var_77_1.type == var_0_2.EquipmentType.ANTI_AIR or var_77_1.type == var_0_2.EquipmentType.ANTI_SEA or var_77_1.type == var_0_2.EquipmentType.POINT_HIT_AND_LOCK or var_77_1.type == var_0_2.EquipmentType.MANUAL_METEOR or var_77_1.type == var_0_2.EquipmentType.BOMBER_PRE_CAST_ALERT or var_77_1.type == var_0_2.EquipmentType.DEPTH_CHARGE or var_77_1.type == var_0_2.EquipmentType.MANUAL_TORPEDO or var_77_1.type == var_0_2.EquipmentType.DISPOSABLE_TORPEDO or var_77_1.type == var_0_2.EquipmentType.MANUAL_AAMISSILE or var_77_1.type == var_0_2.EquipmentType.BEAM or var_77_1.type == var_0_2.EquipmentType.SPACE_LASER or var_77_1.type == var_0_2.EquipmentType.FLEET_RANGE_ANTI_AIR or var_77_1.type == var_0_2.EquipmentType.MANUAL_MISSILE or var_77_1.type == var_0_2.EquipmentType.AUTO_MISSILE or var_77_1.type == var_0_2.EquipmentType.MISSILE then
+		for iter_77_0, iter_77_1 in ipairs(var_77_1.bullet_ID) do
+			local var_77_2 = var_0_4.GetBulletResource(iter_77_1, arg_77_1)
+
+			for iter_77_2, iter_77_3 in ipairs(var_77_2) do
+				var_77_0[#var_77_0 + 1] = iter_77_3
+			end
 		end
-
-		local var_77_4 = var_77_1.orbit_combat
-
-		if var_77_4 ~= "" then
-			var_77_0[#var_77_0 + 1] = var_0_4.GetOrbitPath(var_77_4)
+	elseif var_77_1.type == var_0_2.EquipmentType.INTERCEPT_AIRCRAFT or var_77_1.type == var_0_2.EquipmentType.STRIKE_AIRCRAFT then
+		var_77_0 = var_0_4.GetAircraftResource(arg_77_0, nil, arg_77_1)
+	elseif var_77_1.type == var_0_2.EquipmentType.PREVIEW_ARICRAFT then
+		for iter_77_4, iter_77_5 in ipairs(var_77_1.bullet_ID) do
+			var_77_0 = var_0_4.GetAircraftResource(iter_77_5, nil, arg_77_1)
 		end
 	end
 
-	local var_77_5 = var_0_0.Battle.BattleDataFunction.GetWeaponDataFromID(arg_77_0)
-	local var_77_6 = var_77_5.weapon_id
+	if var_77_1.type == var_0_2.EquipmentType.FLEET_RANGE_ANTI_AIR then
+		local var_77_3 = var_0_4.GetBulletResource(var_0_3.AntiAirConfig.RangeBulletID)
 
-	for iter_77_0, iter_77_1 in ipairs(var_77_6) do
-		local var_77_7 = var_0_4.GetWeaponResource(iter_77_1)
-
-		for iter_77_2, iter_77_3 in ipairs(var_77_7) do
-			var_77_0[#var_77_0 + 1] = iter_77_3
-		end
-	end
-
-	local var_77_8 = var_77_5.skill_id
-
-	for iter_77_4, iter_77_5 in ipairs(var_77_8) do
-		local var_77_9 = arg_77_2 and var_0_0.Battle.BattleDataFunction.SkillTranform(arg_77_2, iter_77_5[1]) or iter_77_5[1]
-		local var_77_10 = iter_77_5[2] or 1
-		local var_77_11 = var_0_0.Battle.BattleDataFunction.GetResFromBuff(var_77_9, var_77_10, {})
-
-		for iter_77_6, iter_77_7 in ipairs(var_77_11) do
+		for iter_77_6, iter_77_7 in ipairs(var_77_3) do
 			var_77_0[#var_77_0 + 1] = iter_77_7
+		end
+	end
+
+	local var_77_4
+
+	if arg_77_1 and arg_77_1 ~= 0 then
+		var_77_4 = var_0_0.Battle.BattleDataFunction.GetEquipSkinDataFromID(arg_77_1)
+	end
+
+	if var_77_4 and var_77_4.fire_fx_name ~= "" then
+		var_77_0[#var_77_0 + 1] = var_0_4.GetFXPath(var_77_4.fire_fx_name)
+	else
+		var_77_0[#var_77_0 + 1] = var_0_4.GetFXPath(var_77_1.fire_fx)
+	end
+
+	if var_77_1.precast_param.fx then
+		var_77_0[#var_77_0 + 1] = var_0_4.GetFXPath(var_77_1.precast_param.fx)
+	end
+
+	if var_77_4 then
+		local var_77_5 = var_77_4.orbit_combat
+
+		if var_77_5 ~= "" then
+			var_77_0[#var_77_0 + 1] = var_0_4.GetOrbitPath(var_77_5)
 		end
 	end
 
 	return var_77_0
 end
 
-function var_0_4.GetBulletResource(arg_78_0, arg_78_1)
+function var_0_4.GetEquipResource(arg_78_0, arg_78_1, arg_78_2)
 	local var_78_0 = {}
-	local var_78_1
 
-	if arg_78_1 ~= nil and arg_78_1 ~= 0 then
-		var_78_1 = var_0_1.GetEquipSkinDataFromID(arg_78_1)
-	end
+	if arg_78_1 ~= 0 then
+		local var_78_1 = var_0_0.Battle.BattleDataFunction.GetEquipSkinDataFromID(arg_78_1)
+		local var_78_2 = var_78_1.ship_skin_id
 
-	local var_78_2 = var_0_1.GetBulletTmpDataFromID(arg_78_0)
-	local var_78_3
+		if var_78_2 ~= 0 then
+			local var_78_3 = var_0_0.Battle.BattleDataFunction.GetPlayerShipSkinDataFromID(var_78_2)
 
-	if var_78_1 then
-		var_78_3 = var_78_1.bullet_name
-
-		if var_78_1.mirror == 1 then
-			var_78_0[#var_78_0 + 1] = var_0_4.GetBulletPath(var_78_3 .. var_0_0.Battle.BattleBulletUnit.MIRROR_RES)
+			var_78_0[#var_78_0 + 1] = var_0_4.GetCharacterPath(var_78_3.prefab)
 		end
-	else
-		var_78_3 = var_78_2.modle_ID
-	end
 
-	if var_78_2.type == var_0_2.BulletType.BEAM or var_78_2.type == var_0_2.BulletType.SPACE_LASER or var_78_2.type == var_0_2.BulletType.MISSILE or var_78_2.type == var_0_2.BulletType.ELECTRIC_ARC then
-		var_78_0[#var_78_0 + 1] = var_0_4.GetFXPath(var_78_2.modle_ID)
-	else
-		var_78_0[#var_78_0 + 1] = var_0_4.GetBulletPath(var_78_3)
-	end
+		local var_78_4 = var_78_1.orbit_combat
 
-	if var_78_2.extra_param.mirror then
-		var_78_0[#var_78_0 + 1] = var_0_4.GetBulletPath(var_78_3 .. var_0_0.Battle.BattleBulletUnit.MIRROR_RES)
-	end
-
-	local var_78_4
-
-	if var_78_1 and var_78_1.hit_fx_name ~= "" then
-		var_78_4 = var_78_1.hit_fx_name
-	else
-		var_78_4 = var_78_2.hit_fx
-	end
-
-	var_78_0[#var_78_0 + 1] = var_0_4.GetFXPath(var_78_4)
-	var_78_0[#var_78_0 + 1] = var_0_4.GetFXPath(var_78_2.miss_fx)
-	var_78_0[#var_78_0 + 1] = var_0_4.GetFXPath(var_78_2.alert_fx)
-
-	if var_78_2.extra_param.area_FX then
-		var_78_0[#var_78_0 + 1] = var_0_4.GetFXPath(var_78_2.extra_param.area_FX)
-	end
-
-	if var_78_2.extra_param.shrapnel then
-		for iter_78_0, iter_78_1 in ipairs(var_78_2.extra_param.shrapnel) do
-			local var_78_5 = var_0_4.GetBulletResource(iter_78_1.bullet_ID)
-
-			for iter_78_2, iter_78_3 in ipairs(var_78_5) do
-				var_78_0[#var_78_0 + 1] = iter_78_3
-			end
+		if var_78_4 ~= "" then
+			var_78_0[#var_78_0 + 1] = var_0_4.GetOrbitPath(var_78_4)
 		end
 	end
 
-	for iter_78_4, iter_78_5 in ipairs(var_78_2.attach_buff) do
-		if iter_78_5.effect_id then
-			var_78_0[#var_78_0 + 1] = var_0_4.GetFXPath(iter_78_5.effect_id)
+	local var_78_5 = var_0_0.Battle.BattleDataFunction.GetWeaponDataFromID(arg_78_0)
+	local var_78_6 = var_78_5.weapon_id
+
+	for iter_78_0, iter_78_1 in ipairs(var_78_6) do
+		local var_78_7 = var_0_4.GetWeaponResource(iter_78_1)
+
+		for iter_78_2, iter_78_3 in ipairs(var_78_7) do
+			var_78_0[#var_78_0 + 1] = iter_78_3
 		end
+	end
 
-		if iter_78_5.buff_id then
-			local var_78_6 = var_0_0.Battle.BattleDataFunction.GetResFromBuff(iter_78_5.buff_id, 1, {})
+	local var_78_8 = var_78_5.skill_id
 
-			for iter_78_6, iter_78_7 in ipairs(var_78_6) do
-				var_78_0[#var_78_0 + 1] = iter_78_7
-			end
+	for iter_78_4, iter_78_5 in ipairs(var_78_8) do
+		local var_78_9 = arg_78_2 and var_0_0.Battle.BattleDataFunction.SkillTranform(arg_78_2, iter_78_5[1]) or iter_78_5[1]
+		local var_78_10 = iter_78_5[2] or 1
+		local var_78_11 = var_0_0.Battle.BattleDataFunction.GetResFromBuff(var_78_9, var_78_10, {})
+
+		for iter_78_6, iter_78_7 in ipairs(var_78_11) do
+			var_78_0[#var_78_0 + 1] = iter_78_7
 		end
 	end
 
 	return var_78_0
 end
 
-function var_0_4.GetAircraftResource(arg_79_0, arg_79_1, arg_79_2, arg_79_3)
+function var_0_4.GetBulletResource(arg_79_0, arg_79_1)
 	local var_79_0 = {}
+	local var_79_1
 
-	arg_79_2 = arg_79_2 or 0
-
-	local var_79_1 = var_0_1.GetAircraftTmpDataFromID(arg_79_0)
-
-	if arg_79_2 ~= 0 then
-		for iter_79_0, iter_79_1 in ipairs(var_0_1.GetEquipSkinGroupList(arg_79_2)) do
-			local var_79_2 = var_0_1.GetEquipSkinDataFromID(iter_79_1)
-			local var_79_3, var_79_4, var_79_5, var_79_6 = var_0_1.GetEquipSkin(iter_79_1)
-
-			if var_79_4 ~= "" then
-				var_79_0[#var_79_0 + 1] = var_0_4.GetBulletPath(var_79_4)
-			end
-
-			if var_79_5 ~= "" then
-				var_79_0[#var_79_0 + 1] = var_0_4.GetBulletPath(var_79_5)
-			end
-
-			if var_79_6 ~= "" then
-				var_79_0[#var_79_0 + 1] = var_0_4.GetBulletPath(var_79_6)
-			end
-
-			if var_79_2.fire_fx_name ~= "" then
-				var_79_0[#var_79_0 + 1] = var_0_4.GetFXPath(var_79_2.fire_fx_name)
-			end
-
-			if var_79_2.hit_fx_name ~= "" then
-				var_79_0[#var_79_0 + 1] = var_0_4.GetFXPath(var_79_2.hit_fx_name)
-			end
-
-			var_79_0[#var_79_0 + 1] = var_0_4.GetCharacterGoPath(var_79_3)
-		end
-	else
-		var_79_0[#var_79_0 + 1] = var_0_4.GetCharacterGoPath(var_79_1.model_ID)
+	if arg_79_1 ~= nil and arg_79_1 ~= 0 then
+		var_79_1 = var_0_1.GetEquipSkinDataFromID(arg_79_1)
 	end
 
-	if arg_79_3 then
-		var_79_0[#var_79_0 + 1] = var_0_4.GetAircraftIconPath(var_79_1.model_ID)
-	end
+	local var_79_2 = var_0_1.GetBulletTmpDataFromID(arg_79_0)
+	local var_79_3
 
-	local var_79_7 = arg_79_1 or var_79_1.weapon_ID
+	if var_79_1 then
+		var_79_3 = var_79_1.bullet_name
 
-	if type(var_79_7) == "table" then
-		for iter_79_2, iter_79_3 in ipairs(var_79_7) do
-			local var_79_8 = var_0_4.GetWeaponResource(iter_79_3)
-
-			for iter_79_4, iter_79_5 in ipairs(var_79_8) do
-				var_79_0[#var_79_0 + 1] = iter_79_5
-			end
+		if var_79_1.mirror == 1 then
+			var_79_0[#var_79_0 + 1] = var_0_4.GetBulletPath(var_79_3 .. var_0_0.Battle.BattleBulletUnit.MIRROR_RES)
 		end
 	else
-		local var_79_9 = var_0_4.GetWeaponResource(var_79_7)
+		var_79_3 = var_79_2.modle_ID
+	end
 
-		for iter_79_6, iter_79_7 in ipairs(var_79_9) do
-			var_79_0[#var_79_0 + 1] = iter_79_7
+	if var_79_2.type == var_0_2.BulletType.BEAM or var_79_2.type == var_0_2.BulletType.SPACE_LASER or var_79_2.type == var_0_2.BulletType.MISSILE or var_79_2.type == var_0_2.BulletType.ELECTRIC_ARC then
+		var_79_0[#var_79_0 + 1] = var_0_4.GetFXPath(var_79_2.modle_ID)
+	else
+		var_79_0[#var_79_0 + 1] = var_0_4.GetBulletPath(var_79_3)
+	end
+
+	if var_79_2.extra_param.mirror then
+		var_79_0[#var_79_0 + 1] = var_0_4.GetBulletPath(var_79_3 .. var_0_0.Battle.BattleBulletUnit.MIRROR_RES)
+	end
+
+	local var_79_4
+
+	if var_79_1 and var_79_1.hit_fx_name ~= "" then
+		var_79_4 = var_79_1.hit_fx_name
+	else
+		var_79_4 = var_79_2.hit_fx
+	end
+
+	var_79_0[#var_79_0 + 1] = var_0_4.GetFXPath(var_79_4)
+	var_79_0[#var_79_0 + 1] = var_0_4.GetFXPath(var_79_2.miss_fx)
+	var_79_0[#var_79_0 + 1] = var_0_4.GetFXPath(var_79_2.alert_fx)
+
+	if var_79_2.extra_param.area_FX then
+		var_79_0[#var_79_0 + 1] = var_0_4.GetFXPath(var_79_2.extra_param.area_FX)
+	end
+
+	if var_79_2.extra_param.shrapnel then
+		for iter_79_0, iter_79_1 in ipairs(var_79_2.extra_param.shrapnel) do
+			local var_79_5 = var_0_4.GetBulletResource(iter_79_1.bullet_ID)
+
+			for iter_79_2, iter_79_3 in ipairs(var_79_5) do
+				var_79_0[#var_79_0 + 1] = iter_79_3
+			end
+		end
+	end
+
+	for iter_79_4, iter_79_5 in ipairs(var_79_2.attach_buff) do
+		if iter_79_5.effect_id then
+			var_79_0[#var_79_0 + 1] = var_0_4.GetFXPath(iter_79_5.effect_id)
+		end
+
+		if iter_79_5.buff_id then
+			local var_79_6 = var_0_0.Battle.BattleDataFunction.GetResFromBuff(iter_79_5.buff_id, 1, {})
+
+			for iter_79_6, iter_79_7 in ipairs(var_79_6) do
+				var_79_0[#var_79_0 + 1] = iter_79_7
+			end
 		end
 	end
 
 	return var_79_0
 end
 
-function var_0_4.GetCommanderBuffRes(arg_80_0)
+function var_0_4.GetAircraftResource(arg_80_0, arg_80_1, arg_80_2, arg_80_3)
 	local var_80_0 = {}
 
-	for iter_80_0, iter_80_1 in ipairs(arg_80_0) do
-		local var_80_1 = var_0_4.GetCommanderResource(iter_80_1)
+	arg_80_2 = arg_80_2 or 0
 
-		for iter_80_2, iter_80_3 in ipairs(var_80_1) do
-			table.insert(var_80_0, iter_80_3)
+	local var_80_1 = var_0_1.GetAircraftTmpDataFromID(arg_80_0)
+
+	if arg_80_2 ~= 0 then
+		for iter_80_0, iter_80_1 in ipairs(var_0_1.GetEquipSkinGroupList(arg_80_2)) do
+			local var_80_2 = var_0_1.GetEquipSkinDataFromID(iter_80_1)
+			local var_80_3, var_80_4, var_80_5, var_80_6 = var_0_1.GetEquipSkin(iter_80_1)
+
+			if var_80_4 ~= "" then
+				var_80_0[#var_80_0 + 1] = var_0_4.GetBulletPath(var_80_4)
+			end
+
+			if var_80_5 ~= "" then
+				var_80_0[#var_80_0 + 1] = var_0_4.GetBulletPath(var_80_5)
+			end
+
+			if var_80_6 ~= "" then
+				var_80_0[#var_80_0 + 1] = var_0_4.GetBulletPath(var_80_6)
+			end
+
+			if var_80_2.fire_fx_name ~= "" then
+				var_80_0[#var_80_0 + 1] = var_0_4.GetFXPath(var_80_2.fire_fx_name)
+			end
+
+			if var_80_2.hit_fx_name ~= "" then
+				var_80_0[#var_80_0 + 1] = var_0_4.GetFXPath(var_80_2.hit_fx_name)
+			end
+
+			var_80_0[#var_80_0 + 1] = var_0_4.GetCharacterGoPath(var_80_3)
+		end
+	else
+		var_80_0[#var_80_0 + 1] = var_0_4.GetCharacterGoPath(var_80_1.model_ID)
+	end
+
+	if arg_80_3 then
+		var_80_0[#var_80_0 + 1] = var_0_4.GetAircraftIconPath(var_80_1.model_ID)
+	end
+
+	local var_80_7 = arg_80_1 or var_80_1.weapon_ID
+
+	if type(var_80_7) == "table" then
+		for iter_80_2, iter_80_3 in ipairs(var_80_7) do
+			local var_80_8 = var_0_4.GetWeaponResource(iter_80_3)
+
+			for iter_80_4, iter_80_5 in ipairs(var_80_8) do
+				var_80_0[#var_80_0 + 1] = iter_80_5
+			end
+		end
+	else
+		local var_80_9 = var_0_4.GetWeaponResource(var_80_7)
+
+		for iter_80_6, iter_80_7 in ipairs(var_80_9) do
+			var_80_0[#var_80_0 + 1] = iter_80_7
 		end
 	end
 
 	return var_80_0
 end
 
-function var_0_4.GetCommanderResource(arg_81_0)
+function var_0_4.GetCommanderBuffRes(arg_81_0)
 	local var_81_0 = {}
-	local var_81_1 = arg_81_0[1]
 
-	var_81_0[#var_81_0 + 1] = var_0_4.GetCommanderHrzIconPath(var_81_1:getPainting())
-	var_81_0[#var_81_0 + 1] = var_0_4.GetCommanderIconPath(var_81_1:getPainting())
+	for iter_81_0, iter_81_1 in ipairs(arg_81_0) do
+		local var_81_1 = var_0_4.GetCommanderResource(iter_81_1)
 
-	local var_81_2 = var_81_1:getSkills()[1]:getLevel()
-
-	for iter_81_0, iter_81_1 in ipairs(arg_81_0[2]) do
-		local var_81_3 = var_0_0.Battle.BattleDataFunction.GetResFromBuff(iter_81_1, var_81_2, {})
-
-		for iter_81_2, iter_81_3 in ipairs(var_81_3) do
-			var_81_0[#var_81_0 + 1] = iter_81_3
+		for iter_81_2, iter_81_3 in ipairs(var_81_1) do
+			table.insert(var_81_0, iter_81_3)
 		end
 	end
 
 	return var_81_0
 end
 
-function var_0_4.GetResFromBuffIDList(arg_82_0)
+function var_0_4.GetCommanderResource(arg_82_0)
 	local var_82_0 = {}
+	local var_82_1 = arg_82_0[1]
 
-	for iter_82_0, iter_82_1 in ipairs(arg_82_0) do
-		local var_82_1 = var_0_1.GetResFromBuff(iter_82_1, 1, {})
+	var_82_0[#var_82_0 + 1] = var_0_4.GetCommanderHrzIconPath(var_82_1:getPainting())
+	var_82_0[#var_82_0 + 1] = var_0_4.GetCommanderIconPath(var_82_1:getPainting())
 
-		for iter_82_2, iter_82_3 in ipairs(var_82_1) do
-			table.insert(var_82_0, iter_82_3)
+	local var_82_2 = var_82_1:getSkills()[1]:getLevel()
+
+	for iter_82_0, iter_82_1 in ipairs(arg_82_0[2]) do
+		local var_82_3 = var_0_0.Battle.BattleDataFunction.GetResFromBuff(iter_82_1, var_82_2, {})
+
+		for iter_82_2, iter_82_3 in ipairs(var_82_3) do
+			var_82_0[#var_82_0 + 1] = iter_82_3
 		end
 	end
 
 	return var_82_0
 end
 
-function var_0_4.GetResFromBuffList(arg_83_0)
+function var_0_4.GetResFromBuffIDList(arg_83_0)
 	local var_83_0 = {}
 
 	for iter_83_0, iter_83_1 in ipairs(arg_83_0) do
-		local var_83_1 = var_0_1.GetResFromBuff(iter_83_1.id, iter_83_1.level, {})
+		local var_83_1 = var_0_1.GetResFromBuff(iter_83_1, 1, {})
 
 		for iter_83_2, iter_83_3 in ipairs(var_83_1) do
 			table.insert(var_83_0, iter_83_3)
@@ -1437,354 +1445,368 @@ function var_0_4.GetResFromBuffList(arg_83_0)
 	return var_83_0
 end
 
-function var_0_4.GetStageResource(arg_84_0)
-	local var_84_0 = var_0_0.Battle.BattleDataFunction.GetDungeonTmpDataByID(arg_84_0)
-	local var_84_1 = {}
-	local var_84_2 = {}
+function var_0_4.GetResFromBuffList(arg_84_0)
+	local var_84_0 = {}
 
-	for iter_84_0, iter_84_1 in ipairs(var_84_0.stages) do
-		if iter_84_1.stageBuff then
-			for iter_84_2, iter_84_3 in ipairs(iter_84_1.stageBuff) do
-				local var_84_3 = var_0_0.Battle.BattleDataFunction.GetResFromBuff(iter_84_3.id, iter_84_3.level, {})
+	for iter_84_0, iter_84_1 in ipairs(arg_84_0) do
+		local var_84_1 = var_0_1.GetResFromBuff(iter_84_1.id, iter_84_1.level, {})
 
-				for iter_84_4, iter_84_5 in ipairs(var_84_3) do
-					var_84_1[#var_84_1 + 1] = iter_84_5
+		for iter_84_2, iter_84_3 in ipairs(var_84_1) do
+			table.insert(var_84_0, iter_84_3)
+		end
+	end
+
+	return var_84_0
+end
+
+function var_0_4.GetStageResource(arg_85_0)
+	local var_85_0 = var_0_0.Battle.BattleDataFunction.GetDungeonTmpDataByID(arg_85_0)
+	local var_85_1 = {}
+	local var_85_2 = {}
+
+	for iter_85_0, iter_85_1 in ipairs(var_85_0.stages) do
+		if iter_85_1.stageBuff then
+			for iter_85_2, iter_85_3 in ipairs(iter_85_1.stageBuff) do
+				local var_85_3 = var_0_0.Battle.BattleDataFunction.GetResFromBuff(iter_85_3.id, iter_85_3.level, {})
+
+				for iter_85_4, iter_85_5 in ipairs(var_85_3) do
+					var_85_1[#var_85_1 + 1] = iter_85_5
 				end
 			end
 		end
 
-		for iter_84_6, iter_84_7 in ipairs(iter_84_1.waves) do
-			if iter_84_7.triggerType == var_0_0.Battle.BattleConst.WaveTriggerType.NORMAL then
-				for iter_84_8, iter_84_9 in ipairs(iter_84_7.spawn) do
-					local var_84_4 = var_0_4.GetMonsterRes(iter_84_9)
+		for iter_85_6, iter_85_7 in ipairs(iter_85_1.waves) do
+			if iter_85_7.triggerType == var_0_0.Battle.BattleConst.WaveTriggerType.NORMAL then
+				for iter_85_8, iter_85_9 in ipairs(iter_85_7.spawn) do
+					local var_85_4 = var_0_4.GetMonsterRes(iter_85_9)
 
-					for iter_84_10, iter_84_11 in ipairs(var_84_4) do
-						table.insert(var_84_1, iter_84_11)
+					for iter_85_10, iter_85_11 in ipairs(var_85_4) do
+						table.insert(var_85_1, iter_85_11)
 					end
 				end
 
-				if iter_84_7.reinforcement then
-					for iter_84_12, iter_84_13 in ipairs(iter_84_7.reinforcement) do
-						local var_84_5 = var_0_4.GetMonsterRes(iter_84_13)
+				if iter_85_7.reinforcement then
+					for iter_85_12, iter_85_13 in ipairs(iter_85_7.reinforcement) do
+						local var_85_5 = var_0_4.GetMonsterRes(iter_85_13)
 
-						for iter_84_14, iter_84_15 in ipairs(var_84_5) do
-							table.insert(var_84_1, iter_84_15)
+						for iter_85_14, iter_85_15 in ipairs(var_85_5) do
+							table.insert(var_85_1, iter_85_15)
 						end
 					end
 				end
-			elseif iter_84_7.triggerType == var_0_0.Battle.BattleConst.WaveTriggerType.AID then
-				local var_84_6 = iter_84_7.triggerParams.vanguard_unitList
-				local var_84_7 = iter_84_7.triggerParams.main_unitList
-				local var_84_8 = iter_84_7.triggerParams.sub_unitList
+			elseif iter_85_7.triggerType == var_0_0.Battle.BattleConst.WaveTriggerType.AID then
+				local var_85_6 = iter_85_7.triggerParams.vanguard_unitList
+				local var_85_7 = iter_85_7.triggerParams.main_unitList
+				local var_85_8 = iter_85_7.triggerParams.sub_unitList
 
-				local function var_84_9(arg_85_0)
-					local var_85_0 = var_0_4.GetAidUnitsRes(arg_85_0)
+				local function var_85_9(arg_86_0)
+					local var_86_0 = var_0_4.GetAidUnitsRes(arg_86_0)
 
-					for iter_85_0, iter_85_1 in ipairs(var_85_0) do
-						table.insert(var_84_1, iter_85_1)
+					for iter_86_0, iter_86_1 in ipairs(var_86_0) do
+						table.insert(var_85_1, iter_86_1)
 					end
 
-					for iter_85_2, iter_85_3 in ipairs(arg_85_0) do
-						var_84_2[#var_84_2 + 1] = iter_85_3.skinId
+					for iter_86_2, iter_86_3 in ipairs(arg_86_0) do
+						var_85_2[#var_85_2 + 1] = iter_86_3.skinId
 					end
 				end
 
-				if var_84_6 then
-					var_84_9(var_84_6)
+				if var_85_6 then
+					var_85_9(var_85_6)
 				end
 
-				if var_84_7 then
-					var_84_9(var_84_7)
+				if var_85_7 then
+					var_85_9(var_85_7)
 				end
 
-				if var_84_8 then
-					var_84_9(var_84_8)
+				if var_85_8 then
+					var_85_9(var_85_8)
 				end
-			elseif iter_84_7.triggerType == var_0_0.Battle.BattleConst.WaveTriggerType.ENVIRONMENT then
-				for iter_84_16, iter_84_17 in ipairs(iter_84_7.spawn) do
-					var_0_4.GetEnvironmentRes(var_84_1, iter_84_17)
+			elseif iter_85_7.triggerType == var_0_0.Battle.BattleConst.WaveTriggerType.ENVIRONMENT then
+				for iter_85_16, iter_85_17 in ipairs(iter_85_7.spawn) do
+					var_0_4.GetEnvironmentRes(var_85_1, iter_85_17)
 				end
-			elseif iter_84_7.triggerType == var_0_0.Battle.BattleConst.WaveTriggerType.CARD_PUZZLE then
-				local var_84_10 = var_0_0.Battle.BattleDataFunction.GetCardRes(iter_84_7.triggerParams.card_id)
+			elseif iter_85_7.triggerType == var_0_0.Battle.BattleConst.WaveTriggerType.CARD_PUZZLE then
+				local var_85_10 = var_0_0.Battle.BattleDataFunction.GetCardRes(iter_85_7.triggerParams.card_id)
 
-				for iter_84_18, iter_84_19 in ipairs(var_84_10) do
-					table.insert(var_84_1, iter_84_19)
+				for iter_85_18, iter_85_19 in ipairs(var_85_10) do
+					table.insert(var_85_1, iter_85_19)
 				end
 			end
 
-			if iter_84_7.airFighter ~= nil then
-				for iter_84_20, iter_84_21 in pairs(iter_84_7.airFighter) do
-					local var_84_11 = var_0_4.GetAircraftResource(iter_84_21.templateID, iter_84_21.weaponID, nil, true)
+			if iter_85_7.airFighter ~= nil then
+				for iter_85_20, iter_85_21 in pairs(iter_85_7.airFighter) do
+					local var_85_11 = var_0_4.GetAircraftResource(iter_85_21.templateID, iter_85_21.weaponID, nil, true)
 
-					for iter_84_22, iter_84_23 in ipairs(var_84_11) do
-						var_84_1[#var_84_1 + 1] = iter_84_23
+					for iter_85_22, iter_85_23 in ipairs(var_85_11) do
+						var_85_1[#var_85_1 + 1] = iter_85_23
 					end
 				end
 			end
 		end
 	end
 
-	return var_84_1, var_84_2
+	return var_85_1, var_85_2
 end
 
-function var_0_4.GetStageBGM(arg_86_0)
-	local var_86_0 = var_0_0.Battle.BattleDataFunction.GetDungeonTmpDataByID(arg_86_0)
-	local var_86_1 = {}
+function var_0_4.GetStageBGM(arg_87_0)
+	local var_87_0 = var_0_0.Battle.BattleDataFunction.GetDungeonTmpDataByID(arg_87_0)
+	local var_87_1 = {}
 
-	for iter_86_0, iter_86_1 in ipairs(var_86_0.stages) do
-		for iter_86_2, iter_86_3 in ipairs(iter_86_1.waves) do
-			if iter_86_3.triggerType == var_0_0.Battle.BattleConst.WaveTriggerType.BGM then
-				local var_86_2 = iter_86_3.triggerParams.bgm
+	for iter_87_0, iter_87_1 in ipairs(var_87_0.stages) do
+		for iter_87_2, iter_87_3 in ipairs(iter_87_1.waves) do
+			if iter_87_3.triggerType == var_0_0.Battle.BattleConst.WaveTriggerType.BGM then
+				local var_87_2 = iter_87_3.triggerParams.bgm
 
-				if var_86_2 then
-					table.insert(var_86_1, "cue/bgm-" .. var_86_2 .. ".b")
+				if var_87_2 then
+					table.insert(var_87_1, "cue/bgm-" .. var_87_2 .. ".b")
 				end
 			end
 		end
 	end
 
-	return var_86_1
+	return var_87_1
 end
 
-function var_0_4.GetEnvironmentRes(arg_87_0, arg_87_1)
-	table.insert(arg_87_0, arg_87_1.prefab and var_0_4.GetFXPath(arg_87_1.prefab))
+function var_0_4.GetEnvironmentRes(arg_88_0, arg_88_1)
+	table.insert(arg_88_0, arg_88_1.prefab and var_0_4.GetFXPath(arg_88_1.prefab))
 
-	local var_87_0 = arg_87_1.behaviours
-	local var_87_1 = var_0_0.Battle.BattleDataFunction.GetEnvironmentBehaviour(var_87_0).behaviour_list
-
-	for iter_87_0, iter_87_1 in ipairs(var_87_1) do
-		local var_87_2 = iter_87_1.type
-
-		if var_87_2 == var_0_0.Battle.BattleConst.EnviroumentBehaviour.BUFF then
-			local var_87_3 = var_0_0.Battle.BattleDataFunction.GetResFromBuff(iter_87_1.buff_id, 1, {})
-
-			for iter_87_2, iter_87_3 in ipairs(var_87_3) do
-				arg_87_0[#arg_87_0 + 1] = iter_87_3
-			end
-		elseif var_87_2 == var_0_0.Battle.BattleConst.EnviroumentBehaviour.SPAWN then
-			local var_87_4 = iter_87_1.content and iter_87_1.content.alert and iter_87_1.content.alert.alert_fx
-
-			table.insert(arg_87_0, var_87_4 and var_0_4.GetFXPath(var_87_4))
-
-			local var_87_5 = iter_87_1.content and iter_87_1.content.child_prefab
-
-			if var_87_5 then
-				var_0_4.GetEnvironmentRes(arg_87_0, var_87_5)
-			end
-		elseif var_87_2 == var_0_0.Battle.BattleConst.EnviroumentBehaviour.PLAY_FX then
-			arg_87_0[#arg_87_0 + 1] = var_0_4.GetFXPath(iter_87_1.FX_ID)
-		end
-	end
-end
-
-function var_0_4.GetMonsterRes(arg_88_0)
-	local var_88_0 = {}
-	local var_88_1 = var_0_4.GetEnemyResource(arg_88_0)
+	local var_88_0 = arg_88_1.behaviours
+	local var_88_1 = var_0_0.Battle.BattleDataFunction.GetEnvironmentBehaviour(var_88_0).behaviour_list
 
 	for iter_88_0, iter_88_1 in ipairs(var_88_1) do
-		var_88_0[#var_88_0 + 1] = iter_88_1
+		local var_88_2 = iter_88_1.type
+
+		if var_88_2 == var_0_0.Battle.BattleConst.EnviroumentBehaviour.BUFF then
+			local var_88_3 = var_0_0.Battle.BattleDataFunction.GetResFromBuff(iter_88_1.buff_id, 1, {})
+
+			for iter_88_2, iter_88_3 in ipairs(var_88_3) do
+				arg_88_0[#arg_88_0 + 1] = iter_88_3
+			end
+		elseif var_88_2 == var_0_0.Battle.BattleConst.EnviroumentBehaviour.SPAWN then
+			local var_88_4 = iter_88_1.content and iter_88_1.content.alert and iter_88_1.content.alert.alert_fx
+
+			table.insert(arg_88_0, var_88_4 and var_0_4.GetFXPath(var_88_4))
+
+			local var_88_5 = iter_88_1.content and iter_88_1.content.child_prefab
+
+			if var_88_5 then
+				var_0_4.GetEnvironmentRes(arg_88_0, var_88_5)
+			end
+		elseif var_88_2 == var_0_0.Battle.BattleConst.EnviroumentBehaviour.PLAY_FX then
+			arg_88_0[#arg_88_0 + 1] = var_0_4.GetFXPath(iter_88_1.FX_ID)
+		end
+	end
+end
+
+function var_0_4.GetMonsterRes(arg_89_0)
+	local var_89_0 = {}
+	local var_89_1 = var_0_4.GetEnemyResource(arg_89_0)
+
+	for iter_89_0, iter_89_1 in ipairs(var_89_1) do
+		var_89_0[#var_89_0 + 1] = iter_89_1
 	end
 
-	local var_88_2 = var_0_0.Battle.BattleDataFunction.GetMonsterTmpDataFromID(arg_88_0.monsterTemplateID)
-	local var_88_3 = Clone(var_88_2.equipment_list)
-	local var_88_4 = var_88_2.buff_list
-	local var_88_5 = Clone(arg_88_0.buffList) or {}
+	local var_89_2 = var_0_0.Battle.BattleDataFunction.GetMonsterTmpDataFromID(arg_89_0.monsterTemplateID)
+	local var_89_3 = Clone(var_89_2.equipment_list)
+	local var_89_4 = var_89_2.buff_list
+	local var_89_5 = Clone(arg_89_0.buffList) or {}
 
-	if arg_88_0.phase then
-		for iter_88_2, iter_88_3 in ipairs(arg_88_0.phase) do
-			if iter_88_3.addWeapon then
-				for iter_88_4, iter_88_5 in ipairs(iter_88_3.addWeapon) do
-					var_88_3[#var_88_3 + 1] = iter_88_5
+	if arg_89_0.phase then
+		for iter_89_2, iter_89_3 in ipairs(arg_89_0.phase) do
+			if iter_89_3.addWeapon then
+				for iter_89_4, iter_89_5 in ipairs(iter_89_3.addWeapon) do
+					var_89_3[#var_89_3 + 1] = iter_89_5
 				end
 			end
 
-			if iter_88_3.addRandomWeapon then
-				for iter_88_6, iter_88_7 in ipairs(iter_88_3.addRandomWeapon) do
-					for iter_88_8, iter_88_9 in ipairs(iter_88_7) do
-						var_88_3[#var_88_3 + 1] = iter_88_9
+			if iter_89_3.addRandomWeapon then
+				for iter_89_6, iter_89_7 in ipairs(iter_89_3.addRandomWeapon) do
+					for iter_89_8, iter_89_9 in ipairs(iter_89_7) do
+						var_89_3[#var_89_3 + 1] = iter_89_9
 					end
 				end
 			end
 
-			if iter_88_3.addBuff then
-				for iter_88_10, iter_88_11 in ipairs(iter_88_3.addBuff) do
-					var_88_5[#var_88_5 + 1] = iter_88_11
+			if iter_89_3.addBuff then
+				for iter_89_10, iter_89_11 in ipairs(iter_89_3.addBuff) do
+					var_89_5[#var_89_5 + 1] = iter_89_11
 				end
 			end
 		end
 	end
 
-	for iter_88_12, iter_88_13 in ipairs(var_88_4) do
-		local var_88_6 = var_0_0.Battle.BattleDataFunction.GetResFromBuff(iter_88_13.ID, iter_88_13.LV, {})
+	for iter_89_12, iter_89_13 in ipairs(var_89_4) do
+		local var_89_6 = var_0_0.Battle.BattleDataFunction.GetResFromBuff(iter_89_13.ID, iter_89_13.LV, {})
 
-		for iter_88_14, iter_88_15 in ipairs(var_88_6) do
-			var_88_0[#var_88_0 + 1] = iter_88_15
+		for iter_89_14, iter_89_15 in ipairs(var_89_6) do
+			var_89_0[#var_89_0 + 1] = iter_89_15
 		end
 	end
 
-	for iter_88_16, iter_88_17 in ipairs(var_88_5) do
-		local var_88_7 = var_0_0.Battle.BattleDataFunction.GetResFromBuff(iter_88_17, 1, {})
+	for iter_89_16, iter_89_17 in ipairs(var_89_5) do
+		local var_89_7 = var_0_0.Battle.BattleDataFunction.GetResFromBuff(iter_89_17, 1, {})
 
-		for iter_88_18, iter_88_19 in ipairs(var_88_7) do
-			var_88_0[#var_88_0 + 1] = iter_88_19
+		for iter_89_18, iter_89_19 in ipairs(var_89_7) do
+			var_89_0[#var_89_0 + 1] = iter_89_19
 		end
 
-		local var_88_8 = var_0_0.Battle.BattleDataFunction.GetBuffTemplate(iter_88_17, 1)
+		local var_89_8 = var_0_0.Battle.BattleDataFunction.GetBuffTemplate(iter_89_17, 1)
 
-		for iter_88_20, iter_88_21 in pairs(var_88_8.effect_list) do
-			local var_88_9 = iter_88_21.arg_list.skill_id
+		for iter_89_20, iter_89_21 in pairs(var_89_8.effect_list) do
+			local var_89_9 = iter_89_21.arg_list.skill_id
 
-			if var_88_9 and var_0_0.Battle.BattleDataFunction.NeedSkillPainting(var_88_9) then
-				var_88_0[#var_88_0 + 1] = var_0_4.GetPaintingPath(var_0_1.GetMonsterTmpDataFromID(arg_88_0.monsterTemplateID).icon)
+			if var_89_9 and var_0_0.Battle.BattleDataFunction.NeedSkillPainting(var_89_9) then
+				var_89_0[#var_89_0 + 1] = var_0_4.GetPaintingPath(var_0_1.GetMonsterTmpDataFromID(arg_89_0.monsterTemplateID).icon)
 
 				break
 			end
 		end
 	end
 
-	for iter_88_22, iter_88_23 in ipairs(var_88_3) do
-		local var_88_10 = var_0_4.GetWeaponResource(iter_88_23)
+	for iter_89_22, iter_89_23 in ipairs(var_89_3) do
+		local var_89_10 = var_0_4.GetWeaponResource(iter_89_23)
 
-		for iter_88_24, iter_88_25 in ipairs(var_88_10) do
-			var_88_0[#var_88_0 + 1] = iter_88_25
+		for iter_89_24, iter_89_25 in ipairs(var_89_10) do
+			var_89_0[#var_89_0 + 1] = iter_89_25
 		end
-	end
-
-	return var_88_0
-end
-
-function var_0_4.GetEquipSkinPreviewRes(arg_89_0)
-	local var_89_0 = {}
-	local var_89_1 = var_0_1.GetEquipSkinDataFromID(arg_89_0)
-
-	for iter_89_0, iter_89_1 in ipairs(var_89_1.weapon_ids) do
-		local var_89_2 = var_0_4.GetWeaponResource(iter_89_1)
-
-		for iter_89_2, iter_89_3 in ipairs(var_89_2) do
-			var_89_0[#var_89_0 + 1] = iter_89_3
-		end
-	end
-
-	local function var_89_3(arg_90_0)
-		if arg_90_0 ~= "" then
-			var_89_0[#var_89_0 + 1] = var_0_4.GetBulletPath(arg_90_0)
-		end
-	end
-
-	local var_89_4, var_89_5, var_89_6, var_89_7, var_89_8, var_89_9 = var_0_1.GetEquipSkin(arg_89_0)
-
-	if _.any(EquipType.AirProtoEquipTypes, function(arg_91_0)
-		return table.contains(var_89_1.equip_type, arg_91_0)
-	end) then
-		var_89_0[#var_89_0 + 1] = var_0_4.GetCharacterGoPath(var_89_4)
-	else
-		var_89_0[#var_89_0 + 1] = var_0_4.GetBulletPath(var_89_4)
-	end
-
-	var_89_3(var_89_5)
-	var_89_3(var_89_6)
-	var_89_3(var_89_7)
-
-	if var_89_8 and var_89_8 ~= "" then
-		var_89_0[#var_89_0 + 1] = var_0_4.GetFXPath(var_89_8)
-	end
-
-	if var_89_9 and var_89_9 ~= "" then
-		var_89_0[#var_89_0 + 1] = var_0_4.GetFXPath(var_89_9)
 	end
 
 	return var_89_0
 end
 
-function var_0_4.GetEquipSkinBulletRes(arg_92_0)
-	local var_92_0 = {}
+function var_0_4.GetEquipSkinPreviewRes(arg_90_0)
+	local var_90_0 = {}
+	local var_90_1 = var_0_1.GetEquipSkinDataFromID(arg_90_0)
 
-	local function var_92_1(arg_93_0)
-		if arg_93_0 ~= "" then
-			var_92_0[#var_92_0 + 1] = var_0_4.GetBulletPath(arg_93_0)
+	for iter_90_0, iter_90_1 in ipairs(var_90_1.weapon_ids) do
+		local var_90_2 = var_0_4.GetWeaponResource(iter_90_1)
+
+		for iter_90_2, iter_90_3 in ipairs(var_90_2) do
+			var_90_0[#var_90_0 + 1] = iter_90_3
 		end
 	end
 
-	for iter_92_0, iter_92_1 in ipairs(var_0_1.GetEquipSkinGroupList(arg_92_0)) do
-		local var_92_2, var_92_3, var_92_4, var_92_5 = var_0_1.GetEquipSkin(iter_92_1)
-		local var_92_6 = var_0_1.GetEquipSkinDataFromID(iter_92_1)
-		local var_92_7 = false
-
-		for iter_92_2, iter_92_3 in ipairs(var_92_6.equip_type) do
-			if table.contains(EquipType.AircraftSkinType, iter_92_3) then
-				var_92_7 = true
-			end
+	local function var_90_3(arg_91_0)
+		if arg_91_0 ~= "" then
+			var_90_0[#var_90_0 + 1] = var_0_4.GetBulletPath(arg_91_0)
 		end
-
-		if var_92_7 then
-			if var_92_2 ~= "" then
-				var_92_0[#var_92_0 + 1] = var_0_4.GetCharacterGoPath(var_92_2)
-			end
-		else
-			var_92_1(var_92_2)
-
-			if var_92_6.mirror == 1 then
-				var_92_0[#var_92_0 + 1] = var_0_4.GetBulletPath(var_92_2 .. var_0_0.Battle.BattleBulletUnit.MIRROR_RES)
-			end
-		end
-
-		var_92_1(var_92_3)
-		var_92_1(var_92_4)
-		var_92_1(var_92_5)
 	end
 
-	return var_92_0
+	local var_90_4, var_90_5, var_90_6, var_90_7, var_90_8, var_90_9 = var_0_1.GetEquipSkin(arg_90_0)
+
+	if _.any(EquipType.AirProtoEquipTypes, function(arg_92_0)
+		return table.contains(var_90_1.equip_type, arg_92_0)
+	end) then
+		var_90_0[#var_90_0 + 1] = var_0_4.GetCharacterGoPath(var_90_4)
+	else
+		var_90_0[#var_90_0 + 1] = var_0_4.GetBulletPath(var_90_4)
+	end
+
+	var_90_3(var_90_5)
+	var_90_3(var_90_6)
+	var_90_3(var_90_7)
+
+	if var_90_8 and var_90_8 ~= "" then
+		var_90_0[#var_90_0 + 1] = var_0_4.GetFXPath(var_90_8)
+	end
+
+	if var_90_9 and var_90_9 ~= "" then
+		var_90_0[#var_90_0 + 1] = var_0_4.GetFXPath(var_90_9)
+	end
+
+	return var_90_0
 end
 
-function var_0_4.GetAidUnitsRes(arg_94_0)
-	local var_94_0 = {}
+function var_0_4.GetEquipSkinBulletRes(arg_93_0)
+	local var_93_0 = {}
 
-	for iter_94_0, iter_94_1 in ipairs(arg_94_0) do
-		local var_94_1 = var_0_4.GetShipResource(iter_94_1.tmpID, nil, true)
+	local function var_93_1(arg_94_0)
+		if arg_94_0 ~= "" then
+			var_93_0[#var_93_0 + 1] = var_0_4.GetBulletPath(arg_94_0)
+		end
+	end
 
-		for iter_94_2, iter_94_3 in ipairs(iter_94_1.equipment) do
-			if iter_94_3 ~= 0 then
-				if iter_94_2 <= Ship.WEAPON_COUNT then
-					local var_94_2 = var_0_1.GetWeaponDataFromID(iter_94_3).weapon_id
+	for iter_93_0, iter_93_1 in ipairs(var_0_1.GetEquipSkinGroupList(arg_93_0)) do
+		local var_93_2, var_93_3, var_93_4, var_93_5 = var_0_1.GetEquipSkin(iter_93_1)
+		local var_93_6 = var_0_1.GetEquipSkinDataFromID(iter_93_1)
+		local var_93_7 = false
 
-					for iter_94_4, iter_94_5 in ipairs(var_94_2) do
-						local var_94_3 = var_0_4.GetWeaponResource(iter_94_5)
+		for iter_93_2, iter_93_3 in ipairs(var_93_6.equip_type) do
+			if table.contains(EquipType.AircraftSkinType, iter_93_3) then
+				var_93_7 = true
+			end
+		end
 
-						for iter_94_6, iter_94_7 in ipairs(var_94_3) do
-							table.insert(var_94_1, iter_94_7)
+		if var_93_7 then
+			if var_93_2 ~= "" then
+				var_93_0[#var_93_0 + 1] = var_0_4.GetCharacterGoPath(var_93_2)
+			end
+		else
+			var_93_1(var_93_2)
+
+			if var_93_6.mirror == 1 then
+				var_93_0[#var_93_0 + 1] = var_0_4.GetBulletPath(var_93_2 .. var_0_0.Battle.BattleBulletUnit.MIRROR_RES)
+			end
+		end
+
+		var_93_1(var_93_3)
+		var_93_1(var_93_4)
+		var_93_1(var_93_5)
+	end
+
+	return var_93_0
+end
+
+function var_0_4.GetAidUnitsRes(arg_95_0)
+	local var_95_0 = {}
+
+	for iter_95_0, iter_95_1 in ipairs(arg_95_0) do
+		local var_95_1 = var_0_4.GetShipResource(iter_95_1.tmpID, nil, true)
+
+		for iter_95_2, iter_95_3 in ipairs(iter_95_1.equipment) do
+			if iter_95_3 ~= 0 then
+				if iter_95_2 <= Ship.WEAPON_COUNT then
+					local var_95_2 = var_0_1.GetWeaponDataFromID(iter_95_3).weapon_id
+
+					for iter_95_4, iter_95_5 in ipairs(var_95_2) do
+						local var_95_3 = var_0_4.GetWeaponResource(iter_95_5)
+
+						for iter_95_6, iter_95_7 in ipairs(var_95_3) do
+							table.insert(var_95_1, iter_95_7)
 						end
 					end
 				else
-					local var_94_4 = var_0_4.GetEquipResource(iter_94_3)
+					local var_95_4 = var_0_4.GetEquipResource(iter_95_3)
 
-					for iter_94_8, iter_94_9 in ipairs(var_94_4) do
-						table.insert(var_94_1, iter_94_9)
+					for iter_95_8, iter_95_9 in ipairs(var_95_4) do
+						table.insert(var_95_1, iter_95_9)
 					end
 				end
 			end
 		end
 
-		for iter_94_10, iter_94_11 in ipairs(var_94_1) do
-			table.insert(var_94_0, iter_94_11)
-		end
-	end
-
-	return var_94_0
-end
-
-function var_0_4.GetSpWeaponResource(arg_95_0, arg_95_1)
-	local var_95_0 = {}
-	local var_95_1 = var_0_0.Battle.BattleDataFunction.GetSpWeaponDataFromID(arg_95_0).effect_id
-
-	if var_95_1 ~= 0 then
-		var_95_1 = arg_95_1 and var_0_0.Battle.BattleDataFunction.SkillTranform(arg_95_1, var_95_1) or var_95_1
-
-		local var_95_2 = var_0_0.Battle.BattleDataFunction.GetResFromBuff(var_95_1, 1, {})
-
-		for iter_95_0, iter_95_1 in ipairs(var_95_2) do
-			var_95_0[#var_95_0 + 1] = iter_95_1
+		for iter_95_10, iter_95_11 in ipairs(var_95_1) do
+			table.insert(var_95_0, iter_95_11)
 		end
 	end
 
 	return var_95_0
+end
+
+function var_0_4.GetSpWeaponResource(arg_96_0, arg_96_1)
+	local var_96_0 = {}
+	local var_96_1 = var_0_0.Battle.BattleDataFunction.GetSpWeaponDataFromID(arg_96_0).effect_id
+
+	if var_96_1 ~= 0 then
+		var_96_1 = arg_96_1 and var_0_0.Battle.BattleDataFunction.SkillTranform(arg_96_1, var_96_1) or var_96_1
+
+		local var_96_2 = var_0_0.Battle.BattleDataFunction.GetResFromBuff(var_96_1, 1, {})
+
+		for iter_96_0, iter_96_1 in ipairs(var_96_2) do
+			var_96_0[#var_96_0 + 1] = iter_96_1
+		end
+	end
+
+	return var_96_0
 end

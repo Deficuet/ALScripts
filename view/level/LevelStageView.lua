@@ -1125,22 +1125,32 @@ end
 
 function var_0_0.updateStageStrategyAfterDownload(arg_81_0)
 	local var_81_0 = arg_81_0.contextData.chapterVO
-	local var_81_1 = findTF(arg_81_0.rightStage, "event")
-	local var_81_2 = findTF(var_81_1, "detail")
-	local var_81_3 = findTF(var_81_2, "click")
-	local var_81_4 = findTF(var_81_2, "items")
+	local var_81_1 = var_81_0 and var_81_0.fleet
 
-	var_81_4:GetComponent(typeof(GridLayoutGroup)).cellSize = arg_81_0._showStrategyDetail and var_0_2 or var_0_3
+	if var_81_1 and var_81_1.pendingSpecialFormOffTipName then
+		local var_81_2 = var_81_1.pendingSpecialFormOffTipName
 
-	local var_81_5 = findTF(var_81_4, "item")
-	local var_81_6 = findTF(var_81_1, "collapse")
+		var_81_1.pendingSpecialFormOffTipName = nil
 
-	setActive(var_81_5, false)
+		pg.TipsMgr.GetInstance():ShowTips(i18n("chapter_tip_change_special_off", var_81_2))
+	end
 
-	local var_81_7 = var_81_0:GetInteractableStrategies()
-	local var_81_8
+	local var_81_3 = findTF(arg_81_0.rightStage, "event")
+	local var_81_4 = findTF(var_81_3, "detail")
+	local var_81_5 = findTF(var_81_4, "click")
+	local var_81_6 = findTF(var_81_4, "items")
 
-	local function var_81_9(arg_82_0, arg_82_1, arg_82_2)
+	var_81_6:GetComponent(typeof(GridLayoutGroup)).cellSize = arg_81_0._showStrategyDetail and var_0_2 or var_0_3
+
+	local var_81_7 = findTF(var_81_6, "item")
+	local var_81_8 = findTF(var_81_3, "collapse")
+
+	setActive(var_81_7, false)
+
+	local var_81_9 = var_81_0:GetInteractableStrategies()
+	local var_81_10
+
+	local function var_81_11(arg_82_0, arg_82_1, arg_82_2)
 		if arg_82_0 ~= UIItemList.EventUpdate then
 			return
 		end
@@ -1150,7 +1160,7 @@ function var_0_0.updateStageStrategyAfterDownload(arg_81_0)
 		setActive(var_82_0, arg_81_0._showStrategyDetail)
 
 		local var_82_1 = arg_82_2:Find("icon")
-		local var_82_2 = var_81_7[arg_82_1 + 1]
+		local var_82_2 = var_81_9[arg_82_1 + 1]
 		local var_82_3
 		local var_82_4
 
@@ -1177,7 +1187,7 @@ function var_0_0.updateStageStrategyAfterDownload(arg_81_0)
 		onButton(arg_81_0, var_82_1, function()
 			if var_82_2.id == ChapterConst.StrategyHuntingRange then
 				arg_81_0.grid:toggleHuntingRange()
-				var_81_9(arg_82_0, arg_82_1, arg_82_2)
+				var_81_11(arg_82_0, arg_82_1, arg_82_2)
 			elseif var_82_2.id == ChapterConst.StrategySubAutoAttack then
 				pg.TipsMgr.GetInstance():ShowTips(i18n("ai_change_" .. 1 - var_81_0.subAutoAttack + 1))
 				arg_81_0:emit(LevelMediator2.ON_OP, {
@@ -1234,22 +1244,59 @@ function var_0_0.updateStageStrategyAfterDownload(arg_81_0)
 				arg_81_0.grid:updateQuadCells(ChapterConst.QuadStateExpel)
 			elseif var_82_3 == ChapterConst.StgTypeForm then
 				local var_83_2 = var_81_0.fleet
-				local var_83_3 = table.indexof(ChapterConst.StrategyForms, var_82_2.id)
+				local var_83_3 = var_82_2.id == var_83_2:getActiveFormationStg()
+				local var_83_4
+
+				if var_83_3 then
+					local var_83_5 = table.indexof(ChapterConst.StrategyForms, var_82_2.id)
+
+					var_83_4 = ChapterConst.StrategyForms[var_83_5 % #ChapterConst.StrategyForms + 1]
+				else
+					var_83_4 = var_82_2.id
+				end
 
 				arg_81_0:emit(LevelMediator2.ON_OP, {
 					type = ChapterConst.OpStrategy,
 					id = var_83_2.id,
-					arg1 = ChapterConst.StrategyForms[var_83_3 % #ChapterConst.StrategyForms + 1]
+					arg1 = var_83_4
+				})
+			elseif var_82_3 == ChapterConst.StgTypeSpecialForm then
+				local var_83_6 = var_81_0.fleet
+				local var_83_7 = var_82_2.id == var_83_6:getActiveFormationStg()
+				local var_83_8 = var_83_6:getSpecialFormClickTarget(var_82_2.id, var_83_7)
+
+				if var_83_8 == 0 then
+					pg.TipsMgr.GetInstance():ShowTips(i18n("chapter_tip_change_special_ban"))
+
+					return
+				end
+
+				arg_81_0:emit(LevelMediator2.ON_OP, {
+					type = ChapterConst.OpStrategy,
+					id = var_83_6.id,
+					arg1 = var_83_8
 				})
 			else
 				arg_81_0:emit(LevelUIConst.DISPLAY_STRATEGY_INFO, var_82_2)
 			end
 		end, SFX_PANEL)
 
-		if var_82_3 == ChapterConst.StgTypeForm then
+		if var_82_3 == ChapterConst.StgTypeForm or var_82_3 == ChapterConst.StgTypeSpecialForm then
 			setText(var_82_1:Find("nums"), "")
-			setActive(var_82_1:Find("mask"), false)
-			setActive(var_82_1:Find("selected"), true)
+
+			local var_82_6 = var_81_0.fleet
+			local var_82_7 = var_82_6:getActiveFormationStg()
+			local var_82_8 = var_82_2.id == var_82_7
+
+			setActive(var_82_1:Find("selected"), var_82_8)
+
+			if var_82_3 == ChapterConst.StgTypeSpecialForm then
+				local var_82_9 = not var_82_6:canActivateSpecialForm(var_82_2.id)
+
+				setActive(var_82_1:Find("mask"), var_82_9)
+			else
+				setActive(var_82_1:Find("mask"), false)
+			end
 		else
 			setText(var_82_1:Find("nums"), var_82_2.count or "")
 			setActive(var_82_1:Find("mask"), var_82_2.count == 0)
@@ -1257,14 +1304,14 @@ function var_0_0.updateStageStrategyAfterDownload(arg_81_0)
 		end
 	end
 
-	UIItemList.StaticAlign(var_81_4, var_81_5, #var_81_7, var_81_9)
-	onButton(arg_81_0, var_81_3, function()
-		shiftPanel(var_81_2, var_81_2.rect.width + 200, nil, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
-		shiftPanel(var_81_6, -30, nil, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
+	UIItemList.StaticAlign(var_81_6, var_81_7, #var_81_9, var_81_11)
+	onButton(arg_81_0, var_81_5, function()
+		shiftPanel(var_81_4, var_81_4.rect.width + 200, nil, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
+		shiftPanel(var_81_8, -30, nil, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
 	end, SFX_PANEL)
-	onButton(arg_81_0, var_81_6, function()
-		shiftPanel(var_81_2, 35, nil, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
-		shiftPanel(var_81_6, var_81_6.rect.width + 200, nil, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
+	onButton(arg_81_0, var_81_8, function()
+		shiftPanel(var_81_4, 35, nil, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
+		shiftPanel(var_81_8, var_81_8.rect.width + 200, nil, 0.3, 0, true, nil, LeanTweenType.easeOutSine)
 	end, SFX_PANEL)
 end
 

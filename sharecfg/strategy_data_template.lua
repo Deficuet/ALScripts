@@ -178,6 +178,7 @@ pg.strategy_data_template.all = {
 	10031,
 	10032,
 	10033,
+	80110,
 	200000,
 	200003,
 	200006,
@@ -390,6 +391,11 @@ pg.strategy_data_template.all = {
 	201928,
 	201935,
 	201940,
+	201983,
+	201985,
+	201986,
+	201987,
+	201988,
 	205001,
 	205002,
 	205003,
@@ -430,7 +436,7 @@ pg.base.strategy_data_template = {}
 		id = 1,
 		icon = "1",
 		buff_type = 0,
-		desc = "下一场战斗，舰队全员炮击、雷击提高15%，机动降低10%",
+		desc = "下一场战斗，先锋舰队炮击、雷击提高15%，机动降低10%",
 		arg = {}
 	}
 	pg.base.strategy_data_template[2] = {
@@ -441,7 +447,7 @@ pg.base.strategy_data_template = {}
 		id = 2,
 		icon = "2",
 		buff_type = 0,
-		desc = "下一场战斗，舰队全员机动提高30%，炮击、雷击降低5%",
+		desc = "下一场战斗，先锋舰队机动提高30%，炮击、雷击降低5%",
 		arg = {}
 	}
 	pg.base.strategy_data_template[3] = {
@@ -2381,6 +2387,19 @@ end)()
 		desc = "舰队全员在战斗中受到的伤害降低5%",
 		arg = {}
 	}
+	pg.base.strategy_data_template[80110] = {
+		buff_id = 153219,
+		name = "空想故事会",
+		iconSize = "",
+		type = 11,
+		id = 80110,
+		icon = "80110",
+		buff_type = 0,
+		desc = "下一场战斗，先锋舰队机动属性提高40%，炮击属性降低8%",
+		arg = {
+			80110
+		}
+	}
 	pg.base.strategy_data_template[200000] = {
 		buff_id = 200000,
 		name = "飞空战舰支援",
@@ -2656,6 +2675,8 @@ end)()
 		desc = "当前采集地产出火属性素材：小晶石、可燃之砂\n拥有工具-蓝炎烧杖后额外产出火属性素材：岩浆粉",
 		arg = {}
 	}
+end)()
+;(function()
 	pg.base.strategy_data_template[200082] = {
 		buff_id = 0,
 		name = "失落之都",
@@ -2667,8 +2688,6 @@ end)()
 		desc = "当前采集地产出冰属性素材：普鲁姆鲁螺、沙丁鱼\n拥有工具-神竿慈悲后额外产出冰属性素材：湖底之主",
 		arg = {}
 	}
-end)()
-;(function()
 	pg.base.strategy_data_template[200083] = {
 		buff_id = 0,
 		name = "核心之所",
@@ -3758,6 +3777,8 @@ end)()
 		desc = "星空之下，一切尽收眼底。\n我方舰队在海域内战斗时，会不间断地受到来自高空的垂直打击。",
 		arg = {}
 	}
+end)()
+;(function()
 	pg.base.strategy_data_template[201194] = {
 		buff_id = 201194,
 		name = "ID-50-飞剑龙",
@@ -3769,8 +3790,6 @@ end)()
 		desc = "战斗中，将会得到来自抵抗军基地的“飞剑龙”式双翼无人机群支援。",
 		arg = {}
 	}
-end)()
-;(function()
 	pg.base.strategy_data_template[201197] = {
 		buff_id = 201197,
 		name = "永恒之星",
@@ -4717,6 +4736,61 @@ end)()
 		desc = "长蛇号初始处于沉星领主-奥尔姆的守护之中，玩家此时只能对奥尔姆造成伤害；奥尔姆耐久小于20%时进入虚影状态无法被攻击，并<color=#92fc63>解除对长蛇号的守护</color>，虚影状态下每秒恢复5%耐久，耐久<color=#92fc63>恢复至60%后会再度进入守护状态</color>。\n沉星领主-奥尔姆免疫常规点燃，同时<color=#92fc63>在被点燃状态下会额外受到50%伤害，且无法恢复耐久</color>。\n\n困难模式特性：\n我方先锋舰队角色<color=#92fc63>受击判定大幅度缩小，且同一时间只有处于领舰位置的角色拥有受击判定</color>，其余角色为无敌状态，同时角色获得受击判定时也会附带短暂无敌效果。\n敌方伤害<color=#ffc038>极大幅度提高</color>，且子弹无法被主动消除，不过相应的，我方发动空袭时会额外为先锋领舰添加<color=#92fc63>持续3秒的伤害免疫护盾</color>。\n\n以下装备或技能中的<color=#92fc63>减伤/回避及其派生效果</color>无法在本挑战中生效：\n【背水之战】、【彩虹计划】、【绝体绝命】、【不屈意志】",
 		arg = {}
 	}
+	pg.base.strategy_data_template[201983] = {
+		buff_id = 201983,
+		name = "交汇点支援",
+		iconSize = "",
+		type = 10,
+		id = 201983,
+		icon = "201983",
+		buff_type = 0,
+		desc = "「交汇点」已展开，支援体系已建立。我方角色战斗中全属性提升3%，皇家与鸢尾阵营角色额外提升2%，并在进入战斗时恢复1%的耐久。",
+		arg = {}
+	}
+	pg.base.strategy_data_template[201985] = {
+		buff_id = 0,
+		name = "ÄâĚŹÎďR",
+		iconSize = "",
+		type = 10,
+		id = 201985,
+		icon = "201985",
+		buff_type = 0,
+		desc = "/*ÄâĚŹÎďR*/被击破时，会释放出/*ÄâĚŹÎďR*/，为周围的/*ÄâĚŹÎďR*/提供更多/*ÄâĚŹÎďR*/.\n\n——你注意到/ÄâĚŹÎďR*/的存在了，/*ÄâĚŹÎďR*/可爱么？",
+		arg = {}
+	}
+	pg.base.strategy_data_template[201986] = {
+		buff_id = 201986,
+		name = "潘多拉的赠礼",
+		iconSize = "",
+		type = 10,
+		id = 201986,
+		icon = "201986",
+		buff_type = 0,
+		desc = "战场中受到未知冲击影响，我方所有META单位全属性降低3%，敌方所有META单位造成与受到的伤害同时提升3%，所有R型拟态物全属性提升3%。\n——收下吧，来自潘多拉的赠礼。",
+		arg = {}
+	}
+	pg.base.strategy_data_template[201987] = {
+		buff_id = 0,
+		name = "挑战说明",
+		iconSize = "",
+		type = 10,
+		id = 201987,
+		icon = "200908",
+		buff_type = 0,
+		desc = "诺曼底在战斗中会使用长枪进行两种特殊攻击，第一种为直接发射，长枪在<color=#92fc63>离开视野后会调头并重新锁定攻击</color>一次。第二种长枪会从天而降造成<color=#92fc63>坠落打击并生成特殊伤害区域</color>，被二者攻击命中均会陷入【秩序重塑】状态，在<color=#92fc63>8秒内航速降低30%并额外受到40%伤害</color>。\n二次锁定攻击与特殊伤害区域的效果均<color=#ffff00>不分敌我</color>。",
+		arg = {}
+	}
+	pg.base.strategy_data_template[201988] = {
+		buff_id = 0,
+		name = "挑战说明",
+		iconSize = "",
+		type = 10,
+		id = 201988,
+		icon = "200908",
+		buff_type = 0,
+		desc = "诺曼底在战斗中会使用长枪进行两种特殊攻击，第一种为直接发射，长枪在<color=#92fc63>离开视野后会调头并重新锁定攻击</color>一次。第二种长枪会从天而降造成<color=#92fc63>坠落打击并生成特殊伤害区域</color>，被二者攻击命中均会陷入【秩序重塑】状态，在<color=#92fc63>8秒内航速降低30%并额外受到40%伤害</color>。\n二次锁定攻击与特殊伤害区域的效果均<color=#ffff00>不分敌我</color>。\n\n困难模式特性：\n我方先锋舰队角色<color=#92fc63>受击判定大幅度缩小，且同一时间只有处于领舰位置的角色拥有受击判定</color>，其余角色为无敌状态，同时角色获得受击判定时也会附带短暂无敌效果。\n敌方伤害<color=#ffc038>极大幅度提高</color>，且子弹无法被主动消除，不过相应的，我方发动空袭时会额外为先锋领舰添加<color=#92fc63>持续3秒的伤害免疫护盾</color>。\n\n以下装备或技能中的<color=#92fc63>减伤/回避及其派生效果</color>无法在本挑战中生效：\n【背水之战】、【彩虹计划】、【绝体绝命】、【不屈意志】",
+		arg = {}
+	}
 	pg.base.strategy_data_template[205001] = {
 		buff_id = 205001,
 		name = "活动关卡标志A",
@@ -4805,6 +4879,8 @@ end)()
 		desc = "战斗中，己方角色的炮击、航空、雷击属性值提高3%",
 		arg = {}
 	}
+end)()
+;(function()
 	pg.base.strategy_data_template[300002] = {
 		buff_id = 0,
 		name = "核心等级LV2",
@@ -4871,8 +4947,6 @@ end)()
 		desc = "战斗开始后第15秒及之后每过20秒释放支援弹幕，造成持续8秒的3%易伤效果",
 		arg = {}
 	}
-end)()
-;(function()
 	pg.base.strategy_data_template[300008] = {
 		buff_id = 0,
 		name = "核心等级LV4",

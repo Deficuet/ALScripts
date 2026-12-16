@@ -872722,7 +872722,7 @@ end)()
 		miss_sfx = "",
 		range = 100,
 		miss_fx = "None",
-		pierce_count = 0,
+		pierce_count = 50,
 		ammo_type = 5,
 		alert_fx = "TorAlert",
 		velocity = 10,

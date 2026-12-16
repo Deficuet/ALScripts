@@ -107,8 +107,8 @@ function var_0_0.load(arg_10_0, arg_10_1, arg_10_2)
 		end
 	end
 
-	var_10_0:StartPreload(var_10_1, nil)
 	pg.UIMgr.GetInstance():LoadingOn()
+	var_10_0:StartPreload(var_10_1, nil)
 end
 
 function var_0_0.LoadShip(arg_12_0, arg_12_1, arg_12_2, arg_12_3, arg_12_4)

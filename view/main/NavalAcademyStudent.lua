@@ -207,8 +207,6 @@ function var_0_0.clear(arg_19_0)
 	arg_19_0:clearLogic()
 
 	if arg_19_0.model then
-		arg_19_0.model:SetActionCallBack(nil)
-		arg_19_0.model:SetLocalScale(Vector3.one)
 		arg_19_0.model:Dispose()
 	end
 

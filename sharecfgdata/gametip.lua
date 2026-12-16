@@ -125,8 +125,26 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.BlackSunSkinMagazinePage_tip = {
+		tip = "后续内容将于24日维护后解锁"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.island_share_gift_success = {
 		tip = "已公开邀请"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.carracing_minigame_own_rank = {
+		tip = "我的排名"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.resource_repair_op5 = {
+		tip = "语音资源"
 	}
 end)()
 
@@ -155,8 +173,30 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.carracing_minigame_ranktip = {
+		tip = "排行榜仅显示好友与大舰队成员"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.guild_total_effect = {
 		tip = "总效率:"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.carracing_minigame_timetext = {
+		tip = "完成时间"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.decodegame_gametip = {
+		tip = {
+			{
+				info = "活动简介：\n 1.活动期间，完成七日活动任务，可以获得情报点，最多可获得60点 \n 2.每次点击情报页的单元格进行破译，需要消耗1点情报点\n 3.完成一定次数的情报破译即可获得如下奖励：\n 完成10次：物资*1000\n 完成20次：T3通用改造部件*5\n 完成30次：物资*1000\n 完成40次：T3攻击教材*2\n 完成50次：T3随机改造图纸*2\n 完成60次：T3支援教材*2 \n 4.3张情报页全部破译后，会出现密码页按钮，点击密码页按钮可进入解密模式，解密模式下再次点击情报页可进行比对，比对后每张情报页可以获取三个密码，点击密码所在单元格可进行输入，<color=#92fc63>9位密码全部输入正确后可获取最终奖励</color>\n5.9位密码每3个为一组，每组密码都属于同一张情报页\n6.当密码输入错误时，左侧红灯会亮起，当密码输入正确时，右侧绿灯会亮起，同时将密码保存在密码框中"
+			}
+		}
 	}
 end)()
 
@@ -185,6 +225,12 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.CarRacingGame_Settlement_Time_Text = {
+		tip = "自动视角跟随"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.match_ui_point = {
 		tip = "已获得积分"
 	}
@@ -197,12 +243,24 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.CarRacingGame_Settlement_best_Text = {
+		tip = "最好记录"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip["2023spring_minigame_help"] = {
 		tip = {
 			{
 				info = "活动规则：\n1.<color=#92fc63>2025.1.22</color>为止每日0点开放<color=#92fc63>1</color>关新的游戏，总计<color=#92fc63>7</color>关，可累计。完成游戏可以获得限定角色<color=#92fc63>「抚顺」</color>、改造道具<color=#92fc63>「朱雀之印」</color>。\n\n游戏规则：\n1.指挥官需要帮助抚顺躲避年兽，收集地图上的资源完成大冒险！\n\n2.收集资源可以获取游戏积分，游戏积分可在「作战准备」处解锁和升级道具、技能、祝福，详细内容可在「作战准备」处查看。\n\n3.游戏不同关卡的年兽会持有不同特性，越往后的关卡年兽会越强大但关卡积分倍率也会越高！\n\n4.指挥官可以通过「弱化年兽」降低年兽的强度，但同时关卡积分倍率也会减少。\n\n5.游戏时间归零或点击游戏内退出按钮均视为游戏完成。因其他原因中途退出游戏则视为未完成。\n"
 			}
 		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_plan_event = {
+		tip = "重要活动"
 	}
 end)()
 
@@ -237,6 +295,12 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.CarRacingGame_Leave_Text = {
+		tip = "退出游戏会丢失本次游戏进度，确定要退出吗？"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.mall_title_lock = {
 		tip = "提升购物中心等级后\n解锁"
 	}
@@ -251,6 +315,18 @@ end)()
 (function()
 	_G.pg.base.gametip.word_activity = {
 		tip = "活动"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_shop_title = {
+		tip = "舰队"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.kongxiang_activity_end_prompt = {
+		tip = "已拥有换装「怦然心动！」"
 	}
 end)()
 
@@ -316,16815 +392,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.ship_profile_voice_locked_design = {
-		tip = "开发等级达到$1级后解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.catchteasure_help = {
-		tip = {
-			{
-				info = "活动规则：\n活动期间每日可获得<color=#92fc63>1</color>次可用次数，可用次数最多可以叠加<color=#92fc63>7</color>次\n1.在有可用次数的情况下参与啾啾打捞团会消耗掉可用次数并获得签到次数，集齐<color=#92fc63>7</color>次签到次数可以获得<color=#92fc63>「庆典邀请函」</color>\n2.可用次数可以在啾啾水上乐园页面右侧看到，签到进度可以通过点击啾啾水上乐园页面<color=#92fc63>「邀请函」</color>按钮查看\n3.在没有可用次数的情况下进行啾啾打捞团不会获得签到次数"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.buyProp_noResource_error = {
-		tip = "<color=#92fc63>$1</color>不足"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_formationUI_fleetName_challenge = {
-		tip = "限界挑战舰队"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.index_rare5 = {
-		tip = "超稀有"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.no_found_record_equipment = {
-		tip = "未找到空闲的$1装备,是否自动搜索其他强化等级的同种装备进行换装"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.help_sub_limits = {
-		tip = "关闭/显示潜艇范围"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.spweapon_ui_skill_tag = {
-		tip = "技能专属强化"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_additional_production_tip1 = {
-		tip = "追加生产"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.activity_build_end_tip = {
-		tip = "该活动已结束，无法建造"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.grapihcs3d_setting_character_quality_optionname1 = {
-		tip = "中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_cannot_repeat_purchase = {
-		tip = "不能重复购买"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_clothing_choose = {
-		tip = "选择换装"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.area_dangan = {
-		tip = "档案海域"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.sham_battle_help_tip = {
-		tip = {
-			{
-				info = "                                  「模拟战」作战准则\n"
-			},
-			{
-				info = "·「模拟战」将会<color=#92fc63>限时</color>开放；\n·进入「模拟战」前，指挥官需要选择<color=#92fc63>15名</color>参战角色，并且\n    可以选择一名<color=#92fc63>好友</color>的秘书舰协力作战；\n·作战过程中，角色已损失的耐久不会自动恢复;\n·每回挑战需要击败<color=#92fc63>10个</color>「镜像」，每击败一个「镜像」即可\n    获得<color=#92fc63>核心数据</color>奖励， 可在补给商店的<color=#92fc63>核心兑换</color>中使用\n   （核心数据不会因系统暂时关闭而消失）；\n·指挥官的挑战进度会自动保存。并且，从第二天起，指挥官\n    每日有<color=#92fc63>一次</color>机会重置挑战；\n·<color=#92fc63>该海域内出击不消耗石油</color>\n                                                    ——以上，期待诸君的奋斗"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.index_BGM = {
-		tip = "附带音乐"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_is_in_fleet = {
-		tip = "该指挥喵在编队中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_trade_price_unrefresh = {
-		tip = "岛主尚未更新价格无法交易"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_apply_erro = {
-		tip = "大舰队申请失败"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_reset_sure_tip = {
-		tip = "重置后将从第一回合重新开始，是否重置？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.text_buy = {
-		tip = "购 买"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.challenge_end_tip = {
-		tip = "活动已结束"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.meta_switch_skill_box_title = {
-		tip = "是否开始技能$1的研习？\n"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_trade_send_msg_match_label = {
-		tip = "神秘商人"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_battle_log = {
-		tip = "[$1] $2 消耗大舰队资金$3 开启大舰队作战"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.charge_menu_month_tip = {
-		tip = "目前贸易许可剩余$1天，暂时无法购买"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.levelScene_tracking_error_pre = {
-		tip = "通关<color=#92fc63>$1</color>后开启"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.defense_formation_tip_npc = {
-		tip = "第一舰队中存在<color=#92fc63>临时加入的角色</color>， 无法编入演习队伍"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_backyardGranaryLayer_buyCountLimit = {
-		tip = "最多只能购买<color=#92fc63>$1</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_oil = {
-		tip = "石油"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_target_filter_tip2 = {
-		tip = "未完成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.query_role = {
-		tip = "查询中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.attribute_luck = {
-		tip = "幸运"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_gold_input_success_tip = {
-		tip = "提交成功！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["261210_story_title_en"] = {
-		tip = "Prelude of the Entombed"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_guide_fish_max_weight = {
-		tip = "最大重量"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_text_yingxiv4_2 = {
-		tip = "战争骑士似乎在向<color=#f1f102>正前方</color>向蓄势"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.exchange_code_error_7 = {
-		tip = "该兑换码已被使用"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.npc_upgrade_max_level = {
-		tip = "临时加入的角色无法进行认知觉醒"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.winter_luckybag_9027 = {
-		tip = "本次返场换装已拥有$1/$2，购买本礼包可获得<color=#92fc63>换装折扣券（冬日）</color>，用于购买未获得的其他返场换装。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.winter_luckybag_9026 = {
-		tip = "本次返场换装已拥有$1/$2，购买本礼包可获得<color=#92fc63>换装折扣券（冬日）</color>，用于购买未获得的其他返场换装。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_tech_can_get = {
-		tip = "可领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.chapter_tip_bp_ammo = {
-		tip = "由于充分的战前准备，队伍弹药量+2"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.msgbox_repair_painting = {
-		tip = "修复立绘"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.xiaoankeleiqi_npc = {
-		tip = {
-			{
-				info = "「画出漫天小星星」活动说明："
-			},
-			{
-				info = "1. 活动期间，玩家可获得临时 npc 角色「小安克雷奇」，临时角色不可誓约、不可退役、不可被选为强化突破材料。"
-			},
-			{
-				info = "2. 活动期间，通关指定关卡可累积临时 npc 角色「小安克雷奇」的友好度。"
-			},
-			{
-				info = "3.5 月 1 日为止，每日解锁 1 个可达成的友好度阶段。"
-			},
-			{
-				info = "4. 在活动结束前累计获得 1000 点友好度，可领取奖励并将临时角色「小安克雷奇」转化为永久角色。"
-			},
-			{
-				info = "5. 在活动结束后，未完成转化的临时角色「小安克雷奇」将离开港区，不返还已经消耗的强化、突破等培养材料。"
-			},
-			{
-				info = "6.npc 角色无法参与大型作战。"
-			},
-			{
-				info = "7.npc 角色无法参与大舰队作战中的事件派遣、攻坚队和首领战。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_event_info_desc1 = {
-		tip = "$5名角色$1值达到$2: <color=$3>$4/$5</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dreamland_label_day = {
-		tip = "白天"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loveactivity_ui_3 = {
-		tip = "心跳回廊"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_shop_purchase_count = {
-		tip = "兑换数量"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_boss_auto_battle_no_oil = {
-		tip = "当前石油储备不足！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_shipUpgradeLayer2_mod_uncommon_tip = {
-		tip = "强化材料角色中有<color=#92fc63>精锐</color>以上的角色，是否确认？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_dressup_titile = {
-		tip = "装扮"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blackfriday_battlepass_main_help_1210 = {
-		tip = {
-			{
-				info = "世界巡游 冬日赠礼(2026.12.10-2026.12.30)\n\n·<color=#92fc63>开放时间</color>\n 2026.12.10 维护 ~ 2026.12.30 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「冬日巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「冬日巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达15。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>换装折扣券</color>、<color=#ff5c5c>高级定向蓝图·八期</color>等奖励；\n 当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>战斗UI：心动购物季 </color>、<color=#ff5c5c>钻石</color>等奖励；\n 购买「冬日特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n 注：购买「冬日特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「冬日特许巡游凭证」说明</color>\n（1）「冬日特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>200点</color>「冬日巡游点数」同时解锁特许巡游奖励。\n（2）「冬日特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即12.30 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每日任务 \n 巡游任务中共有12组每日任务。自活动开始后解锁第一日任务，之后每日的0点解锁下一天任务\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_chapter_unlock_tip_series_multi = {
-		tip = "完成一次多队出击后开启"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.file_down_msgbox = {
-		tip = "检测到客户端存在关键资源缺失的情况，\n需要下载<color=#92fc63>$1</color>的资源才能继续进行游戏，\n是否开始下载？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_touch2 = {
-		tip = "触摸（$1）"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.vote_tip_level_limit = {
-		tip = "需要指挥官等级<color=#92fc63>Lv25</color>后，才可使用换票处"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.exercise_formation_title = {
-		tip = "演习防守舰队"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_series_tip = {
-		tip = "※完成一次多队出击后，使用作战全权委托书的作战委托将追加多队出击额外奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.zhenli_series_help = {
-		tip = {
-			{
-				info = "<b>活动时间：</b>\n·<color=#92fc63>11.24-12.10维护；</color>\n·活动期间开启限时活动「真理学院的转校生」。\n\n<b>活动说明：</b>\n·本次作战分为<color=#92fc63>【作战模式】</color>和<color=#92fc63>【剧情模式】</color>。\n·在【作战模式】中，指挥官可上阵多只队伍按照顺序分别挑战各个关卡，完成关卡内全部挑战后视为关卡通关并获得奖励。\n·同时，部分关卡可切换<color=#92fc63>「单队连战」</color>、<color=#92fc63>「多队出击」</color>两种模式：\n--「单队连战」为单只队伍挑战各个关卡。选择「单队连战」模式时，每个关卡开始前角色耐久值及各类状态均将重置。\n--「多队出击」为不同队伍挑战各个关卡。选择「多队出击」模式时，可获得额外奖励。\n\n·指挥官可以通过作战模式获取「罗曼蒂克圣杯」，累计收集「罗曼蒂克圣杯」可获得角色<color=#92fc63>「玛丽亚皇后」</color>、装备<color=#92fc63>「魔导秘典」</color>在内的大量奖励。\n\n·完成【剧情模式】的全部内容后，可获得限定纪念外观<color=#92fc63>「魔导之力」</color>。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shipchange_alert_inpvp = {
-		tip = "舰船在演习攻击舰队编成中，是否移出编队？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_agora_label_floor = {
-		tip = "地板"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_task_notask = {
-		tip = "指挥官，当前还没有接到任务哦"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.sofmapsd_2 = {
-		tip = "快帮{namecode:98}投放礼品券喵！\n会给指挥官报酬的喵！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_task_main = {
-		tip = "主线历程"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_task_all = {
-		tip = "任务汇总"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_task_view = {
-		tip = "查看"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_task_get = {
-		tip = "领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equipment_select_device_destroy_bonus_tip = {
-		tip = "分解获得素材:"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_cost_extra = {
-		tip = "预计额外消耗"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cruise_task_help_2412 = {
-		tip = {
-			{
-				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n 2024.12.1 0点 ~ 2025.1.31 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.school_title_xueyuan = {
-		tip = "战术学院"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_skin_already_inuse = {
-		tip = "正在穿戴"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.multiple_sorties_stop = {
-		tip = "连续作战已中止。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_drop_book_expired = {
-		tip = "返还的作战委托书将过期，确定终止作战委托吗？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.easter_egg_complate = {
-		tip = ""
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.report_sent_desc = {
-		tip = "请选择举报类型（单选）"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cruise_task_help_2304 = {
-		tip = {
-			{
-				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n    2023.3.31 0点 ~ 2023.5.31 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_currency_noenough = {
-		tip = "虚拟币不足 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_chapter_unlock_tip_series = {
-		tip = "完成一次未被打断且全程自律的出击后开启"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.returner_push_tip = {
-		tip = "此操作将会发布您的UID进入系统,以供回归指挥官进行匹配。一旦发布后,<color=#FF5C5C>将无法撤销</color>\n是否确认发布?"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guaitan_story_reward_count = {
-		tip = "通关全部剧情后可以获得限定纪念外观"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.other_world_temple_toggle_3 = {
-		tip = "智慧神像"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.zhenhai_nianye = {
-		tip = "做好了。就祝愿港区在新的一年能够多多生财吧~"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.memory_activity_daily = {
-		tip = "日常"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCore_re5_1 = {
-		tip = "樊笼内的神光"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.oil = {
-		tip = "石油"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.draw_little_luck_3 = {
-		tip = "多来茗的小店，运气会变更好喵～"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cruise_task_help_2612 = {
-		tip = {
-			{
-				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n 2026.12.1 0点 ~ 2027.1.31 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battlepass_main_tip_2602 = {
-		tip = "2026/2/1-2026/3/31期间，完成巡游任务累计<icon name=pt w=0.5 h=0.5/>可获取<color=#854747>「龙骑兵·META 」</color>在内的丰富奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.roll_card_skill = {
-		tip = "技能"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guide_skin_shop_tips = {
-		tip = "购买限时换装"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battlepass_main_tip_2612 = {
-		tip = "2026/12/1-2027/1/31期间，完成巡游任务累计<icon name=pt w=0.5 h=0.5/>可获取<color=#854747>「凯尔圣·META 」</color>在内的丰富奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.technology_is_actived = {
-		tip = "已有研发中的科研项目"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.memorybook_notice = {
-		tip = {
-			{
-				info = "活动说明："
-			},
-			{
-				info = "1.活动期间参与游戏收集「港区回忆」，收集全部24张回忆后\n   可获得限定家具「晃悠悠纪念章」"
-			},
-			{
-				info = "2.参与以下内容可以收集「港区回忆」：\n   通过活动关卡、完成日常篇每日任务、完成净化虚拟空间、\n完成活动任务、累积Pt-绊"
-			},
-			{
-				info = "3.通过一次Black-SP后重返SP1—SP4，收集全新的回忆吧！"
-			},
-			{
-				info = "4.<color=#92fc63>注意：</color>获取条件为？？？的「港区回忆」\n仅能在非周回模式的海域中收集线索"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.combatUI_stick_set = {
-		tip = "开启自律战斗时的轮盘显示"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.twopointfive_role_name_2 = {
-		tip = "莉莉艾露 天使空降队/理理沙"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tec_target_catchup_pry_char = {
-		tip = "最高方案"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_addition_influence = {
-		tip = "吸引力"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.twopointfive_role_name_1 = {
-		tip = "美莉艾拉 天使空降队/美花莉"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_title = {
-		tip = "浮金湾"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.setting_resdownload_title_dorm = {
-		tip = "宿舍资源更新"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.game_ticket_current_month = {
-		tip = "本月上限"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.other_world_task_type_repeat = {
-		tip = "重复任务"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.winter_cruise_task_tips = {
-		tip = "已完成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tec_tendency_cur_0 = {
-		tip = "科研倾向 / 无倾向"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.exchange_op = {
-		tip = "使用兑换券"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_room_type1 = {
-		tip = "进行中…"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_order_ship_unlock_tip = {
-		tip = "该泊位可通过岛屿科技解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blackfriday_luckybag_177 = {
-		tip = "当前已拥有换装（$1/$2）。如果已拥有礼盒内全部换装，则自动置换成等价钻石。\n是否确认购买该礼包？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.words_settings_unlock_commander = {
-		tip = "解锁指挥喵"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battlepass_main_help_2212 = {
-		tip = {
-			{
-				info = "世界巡游(2022.12.1-2023.1.31)\n\n·<color=#92fc63>开放时间</color>\n    2022.12.1 0点 ~ 2023.1.31 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达100。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>「命运女神·META」</color>、<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>高级定向蓝图·五期</color>等奖励；\n    当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>克利夫兰换装「南方之旅</color>」、<color=#ff5c5c>钻石</color>等奖励；\n    购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n    注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>1500点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即1.31 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每周任务 \n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成大部分巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的完成券数量固定，与当前任务进度无关\n（4）「巡游任务快速完成券」不会随本期活动结束而消失\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blackfriday_luckybag_172 = {
-		tip = "当前已拥有换装（$1/$2）。如果已拥有礼盒内全部换装，则返还1080钻石。\n是否确认购买该礼包？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ryza_composite_words = {
-		tip = {
-			{
-				"ryza_atellier1",
-				"做些什么好呢~"
-			},
-			{
-				"ryza_atellier2",
-				"放些什么好呢~"
-			},
-			{
-				"ryza_atellier3",
-				"各种各样的东西都想试试呢~"
-			},
-			{
-				"ryza_atellier4",
-				"先把材料放进去再考虑做什么也不错吧~"
-			},
-			{
-				"ryza_atellier5",
-				"这个感觉不错~"
-			},
-			{
-				"ryza_atellier6",
-				"好像能做出很厉害的东西呢！"
-			},
-			{
-				"ryza_atellier7",
-				"嗯嗯，就是这种感觉！"
-			},
-			{
-				"ryza_atellier8",
-				"会不会顺利呢~"
-			},
-			{
-				"ryza_atellier9",
-				"好，上吧！"
-			},
-			{
-				"ryza_atellier10",
-				"锵~！就是这种感觉吧~？"
-			},
-			{
-				"ryza_atellier11",
-				"太好了，完成了！"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_create_confirm = {
-		tip = "是否花费<icon name=diamond w=0.7 h=0.7/><color=#92fc63FF>$1</color>创建大舰队"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.charge_tip_crusing_label = {
-		tip = "恭喜获得"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.technology_queue_waiting = {
-		tip = "等待进行"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blackfriday_cruise_task_help_1119 = {
-		tip = {
-			{
-				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n 2026.11.19 0点 ~ 2026.12.9 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每日任务\n 巡游任务中共有12组每日任务。自活动开始后解锁第一日任务，之后每日0点解锁下一组每日任务。\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.LiquorFloor_character_unlock = {
-		tip = "等级达到$1后解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blackfriday_battlepass_main_help_1119 = {
-		tip = {
-			{
-				info = "世界巡游(2026.11.19-2026.12.9)\n\n·<color=#92fc63>开放时间</color>\n 2026.11.19 0点 ~ 2026.12.9 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达15。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>皮肤折扣券</color>、<color=#ff5c5c>高级定向蓝图·八期</color>等奖励；\n 当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>钻石</color>等奖励；\n 购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n 注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>200点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即12.9 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每日任务 \n 巡游任务中共有12组每日任务。自活动开始后解锁第一天任务，之后每日0点解锁下一组每日任务\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_soundfiles_update_end = {
-		tip = "更新完成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.challenge_infinite_click_switch = {
-		tip = "当前模式:无限模式\n当前关卡:$1\n是否切换模式?"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_rename_input_tip = {
-		tip = "点击输入名称"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_item_recycle_1 = {
-		tip = "重置后道具将被转化"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equipment_equipmentInfoLayer_error_canNotEquip = {
-		tip = "无法装备:<color=#92fc63>$1</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_remould_warning_201524 = {
-		tip = "此次改造操作后<color=#92fc63>【主炮底座+1】</color>\n是否确认继续操作？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.Normalbuild_URexchange_confirm = {
-		tip = "是否消耗400累计点数，兑换角色$1？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_equipment_type = {
-		tip = "类型"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["20260908gameplay_hire"] = {
-		tip = {
-			{
-				info = "幽影面试："
-			},
-			{
-				info = "1.消耗1张<color=#92fc63>「OPA招募函」</color>可招募1名已解锁的幽影，可通过完成任务获取「OPA招募函」。"
-			},
-			{
-				info = "2.部分幽影需先阅读「幽影迷城」指定剧情，解锁后才可参加面试。"
-			},
-			{
-				info = "3.不同幽影在「幽影速度」「幽影特性」和「追击习惯」上各有差异，可点击幽影查看简历后再决定招募。"
-			},
-			{
-				info = "4.「幽影速度」由基础速度决定；基础速度越高，通常移动越快，但实际速度还会受到幽影所处地形与强化效果影响。"
-			},
-			{
-				info = "5.「幽影特性」会改变移动方式，例如在直路、转角或路口加速或减速，部分幽影还会保持静止或间歇行动。"
-			},
-			{
-				info = "6.「追击习惯」分为三类：追击型偏向敌方当前位置，适合持续追踪；预判型偏向敌方前进路线，适合提前堵截；机动型偏向截击位置，适合绕后包抄。"
-			},
-			{
-				info = "7.同类型幽影也可能拥有不同的路线、地形或空投拾取偏好，具体以简历中的特性说明为准。"
-			},
-			{
-				info = "8.成功招募后会播放该幽影的面试剧情，并可在收容玩法关卡中部署该幽影。"
-			},
-			{
-				info = "9.可在「幽影档案」中赠送「希望的旋律」提升共感并解锁后续剧情。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_equipment_medium_cannon = {
-		tip = "中型舰炮"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_shipNation_ai = {
-		tip = "KizunaAI"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_automode_setting_all_3_2 = {
-		tip = "开"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.SkinDiscountHelp_BlackFriday2026 = {
-		tip = {
-			{
-				info = "1.活动期间，以<color=#92fc63>原价</color>（不使用换装折扣券）购买一件黑五返场换装或一个换装礼盒(黑五)时，可领取一张<color=#92fc63>换装折扣券（黑五）</color>\n2.<color=#92fc63>换装折扣券（黑五）</color>可用于购买黑五返场任意换装时抵扣300钻石（购买福袋时不可抵扣）\n3.未使用的<color=#92fc63>换装折扣券（黑五）</color>将会在活动结束后（2026年12月9日23:59:59）消失"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guide_activity_link = {
-		tip = "前往"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_shipState_sham = {
-		tip = "该角色正在「模拟战」作战哦~"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_book_times_reached = {
-		tip = "已达作战次数限制"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_ship_title4 = {
-		tip = "消耗材料"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equip_info_24 = {
-		tip = "挂载武器"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.main_playerInfoLayer_inputManifesto = {
-		tip = "请输入您的宣言"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_draw_S_order_title = {
-		tip = "S奖顺序"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guide_normal_activity_title = {
-		tip = "常驻活动"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_new_member_join = {
-		tip = "新成员加入成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.friend_request_msg_sent = {
-		tip = "好友申请成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guide_limited_activity_title = {
-		tip = "限时活动"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_new_dynamic = {
-		tip = "动态"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.graphi_api_switch_opengl = {
-		tip = "部分机型使用默认模式会出现黑屏的问题，切换模式后需要重新进入游戏，是否立即切换？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.honor_medal_support_tips_confirm = {
-		tip = "进行<color=#ff5c5c>「$1次」</color>舰船支援申请，需要消耗:\n<color=$3>「$2个荣誉勋章」</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_production_collect = {
-		tip = "收取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cruise_task_help_2312 = {
-		tip = {
-			{
-				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n    2023.11.30 0点 ~ 2024.1.31 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.index_marry = {
-		tip = "已誓约"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_dafeng_table = {
-		tip = "厨房"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.destroy_importantequipment_tip = {
-		tip = "<color=#92fc63>重要</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_supply_prop = {
-		tip = "补给道具"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.roll_room_unexplored = {
-		tip = "???"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_room_filter4 = {
-		tip = "所有房间"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_confirm_tip = {
-		tip = "*确认后负责陪玩的指挥喵会消失"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.easter_egg_tips = {
-		tip = ""
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_agora_label_base = {
-		tip = "主宅"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_chara_gather_no_target = {
-		tip = "无剩余可采集目标"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_guide_active = {
-		tip = "可解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cruise_task_help_2112 = {
-		tip = {
-			{
-				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n    2021.12.1 0点 ~ 2022.1.31 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guide_main_tips = {
-		tip = "可获得角色、物资及多种养成资源"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guide_main_title = {
-		tip = "主线"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guide_equipment_tips = {
-		tip = "可研发获得高级装备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_privatechat_nonew_topics = {
-		tip = "暂无新好友圈状态"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_secretary_skin_expire = {
-		tip = "当前不在换装售卖时间段内"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.random_ship_custom_mode_remove_complete = {
-		tip = "移除角色成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_help_character_info = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/island_help_character_info1",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/island_help_character_info2",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/island_help_character_info3",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tip_add_task = {
-		tip = "接到新任务：$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.coloring_color_missmatch = {
-		tip = "所选颜料不符"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_word_ship_buff_desc = {
-		tip = "详情"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.text_nextpage = {
-		tip = "下一页"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_season_window_ranking = {
-		tip = "最终排名"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_instruction_detect_1 = {
-		tip = "是否消耗$1行动力，\n侦查当前海域的全部区域？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.common_ship_type = {
-		tip = "舰艇类型"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guide_technology_tips = {
-		tip = "可获得角色蓝图、装备设计图、物资等"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_live2dfiles_update_failed = {
-		tip = "Live2D角色包更新失败"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_remould_finished = {
-		tip = "已完成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.newplayer_notice_1 = {
-		tip = "完成新兵阶段所有任务后解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.random_ship_frequse_mode = {
-		tip = "常用角色"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.multiple_sorties_stop_end = {
-		tip = "，连续作战已中止。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guide_cruise_tips = {
-		tip = "可获得多种养成资源、META舰船、魔方等"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mail_take_all_mail_msgbox = {
-		tip = "※是否领取所有选中的邮件"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_text_common_1 = {
-		tip = "敌人正在准备着某种强大的攻击，请<color=#f1f102>集中火力将其打断</color>！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.memory_filter_title_2 = {
-		tip = "FILTER"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equip_ammo_type_4 = {
-		tip = "声导"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.number_10 = {
-		tip = "十"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.challenge_normal_reset = {
-		tip = "是否结束本轮挑战?"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.activityboss_sp_best_score = {
-		tip = "最佳纪录"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.levelScene_chapter_not_open = {
-		tip = "未开放"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guide_minigame_tips = {
-		tip = "可获得角色换装或外观装备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.islandnode_tips3 = {
-		tip = "*只能选择一次哦"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.spweapon_tip_locked = {
-		tip = "角色完成三阶突破后解锁<color=#92fc63>特殊兵装栏位</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_maintain = {
-		tip = "维护后"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guide_minigame_title = {
-		tip = "游戏屋"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_profile_words = {
-		tip = "台词鉴赏"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_visit_teammate = {
-		tip = "大舰队"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guide_exercise_title = {
-		tip = "演习"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.other_world_temple_pay = {
-		tip = "祈求$1次"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battlepass_main_help_2612 = {
-		tip = {
-			{
-				info = "世界巡游(2026.12.1-2027.1.31)\n\n·<color=#92fc63>开放时间</color>\n 2026.12.1 0点 ~ 2027.1.31 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达100。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>「凯尔圣·META」</color>、<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>高级定向蓝图·九期</color>等奖励；\n 当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>优可可洛换装「小恶魔女仆的限定芭菲 </color>」、<color=#ff5c5c>钻石</color>等奖励；\n 购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n 注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>1500点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即01.31 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每周任务 \n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成大部分巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的完成券数量固定，与当前任务进度无关\n（4）「巡游任务快速完成券」不会随本期活动结束而消失\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cattery_style_change_success = {
-		tip = "换装成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guide_skin_shop_title = {
-		tip = "换装商店"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_material_is_rarity = {
-		tip = "列表中有SSR以上的的指挥喵，是否确定？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.liner_log_event_group_title2 = {
-		tip = "记录·二"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_shop_label_3 = {
-		tip = "确 定"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.md5_error = {
-		tip = "检测到有最新版数据，请关闭游戏并更新"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.practise_idol_tip = {
-		tip = "是否对$1进行练习？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_oilField = {
-		tip = "油田"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_shipUpgradeLayer2_levelError = {
-		tip = "等级不足"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guide_trade_title = {
-		tip = "贸易许可证"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.help_build = {
-		tip = "\t\t\t\t\t   <size=25>$1建造概率分布</size>\n\n\t\t\t\t\t\t\t<color=#ffde38>超稀有舰船</color>：$2%\n\t\t\t\t\t\t\t <color=#d797ff>精锐舰船</color>：$3%\n\t\t\t\t\t\t\t <color=#3dc6ff>稀有舰船</color>：$4%\n\t\t\t\t\t\t\t 普通舰船：$5%"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_photo_filter = {
-		tip = "滤镜"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_order_not_get_award = {
-		tip = "不可领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guide_build_tips = {
-		tip = "使用心智魔方和物资，拓展舰队规模"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guide_build_title = {
-		tip = "建造"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guide_build_limit_tips = {
-		tip = "$1、$2限时建造概率提升！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guide_build_limit_title = {
-		tip = "限时建造"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.spweapon_ui_change_attr_text2 = {
-		tip = "是否确定<color=#ffde38>保留属性</color>？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_maingroup_checktoupdate = {
-		tip = "点击下载"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_shipNation_ziyou = {
-		tip = "自由鸢尾"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guide_daily_battle_tips = {
-		tip = "可获得物资、舰艇教材、装备箱等多种养成资源"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guide_daily_battle_subtitle = {
-		tip = "轮流开放"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mail_search = {
-		tip = "点击输入"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.text_shop = {
-		tip = "商 店"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_faxipt = {
-		tip = "爱丽丝之徽"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tec_speedup_progress = {
-		tip = "$1万/$2万"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guide_daily_battle_title = {
-		tip = "每日挑战"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.sculpture_drawline_done = {
-		tip = "一番忙碌后，所有部件都按照设计图制作完了！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_extendArea_ok = {
-		tip = "扩建后宅成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.PopularityVoteAwardMainPage_title = {
-		tip = "人气投票-心意回礼"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_word_turndown = {
-		tip = "驳回"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.PopularityVoteAwardMainTaskPanel_pt_progress = {
-		tip = "当前:"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blueprint_simulation_confirm_49907 = {
-		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n试作型双联装406mmSKC主炮\n双联装TbtsKC36式150mm主炮\n试作型四联装30mm机炮\n</color></size>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.course_state_lession = {
-		tip = "上课时长："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_collect_entry = {
-		tip = "释义"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cruise_task_help_2406 = {
-		tip = {
-			{
-				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n    2024.5.31 0点 ~ 2024.7.31 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_task_refuse1 = {
-		tip = "任务已到达领取上限，请完成一些任务后再来领取吧"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.icon_frame_prefix = {
-		tip = "头像框"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.windfog_skin_stroy_finish = {
-		tip = "完成所有故事可获得"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.resource_repair_finish_tips = {
-		tip = "修复完毕，需要重启游戏"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.lv70_package_tip = {
-		tip = "当前指挥官等级大于等于70级，购买即刻出战礼包后，指挥官等级将不会发生变化(可以正常获得礼包内其他物品)，是否确认购买"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.charge_limit_weekly = {
-		tip = "本周可购买次数：$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.enter_theme_name = {
-		tip = "输入主题名"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_equipToShip_error = {
-		tip = "装备到船失败:"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.resource_repair_report3 = {
-		tip = "修复失败的资源组：$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.resource_repair_report2 = {
-		tip = "修复成功的资源组：$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.exchange_code_error_12 = {
-		tip = "当前系统出现异常，请稍后重试 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.resource_repair_report1 = {
-		tip = "没有异常文件的资源组：$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_date_text1 = {
-		tip = "居家阶段"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.storyline_chapter5 = {
-		tip = "间章"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.help_firework_produce = {
-		tip = "点击开始按钮进行装药，每次装药值会不停浮动，需要在合适的时机分别按下第一次、第二次、第三次按钮完成三次装药\n装药总值显示在右上方横向进度条\n三次装药总值在\n一等奖：\n<color=#c80a00>140%-160%</color> \n二等奖：\n<color=#e66f00>120%-140% 160-180%</color>\n三等奖：<color=#ffea01>90-120% 180-210%</color>\n其余结果 四等奖"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_backyardShipInfoMediator_error_noFood = {
-		tip = "没有足够的食物"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.resource_repair_op5 = {
-		tip = "语音资源"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_tool = {
-		tip = "工具"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.main_silent_tip_2 = {
-		tip = "艘新船建造完毕 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_dresscolorunlock_tips = {
-		tip = "解锁消耗"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_end_sure_tip = {
-		tip = "是否进行结局判定"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_longpress_ship_tip = {
-		tip = "※长按可以跳转至角色养成界面"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.item_lack_title = {
-		tip = "<color=#92fc63>$1</color>不足， 可通过以下方式获取："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_break_finish = {
-		tip = "<color=#39bfff>[ 突破完成 ]</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_resourceSiteMediator_ok_end = {
-		tip = "返航成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.resource_repair_op1 = {
-		tip = "默认资源"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["not yet completed"] = {
-		tip = "尚未完成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.resource_repair_tips2 = {
-		tip = "<color=#c5cfdf>期间无法进行其他操作，请耐心等待</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.LiquorFloorTaskUI_go = {
-		tip = "前往"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_boss_fleet_desc = {
-		tip = "1.最多选择<color=#92fc63>9</color>名角色，组成舰队。\n2.先锋和主力需要至少各有<color=#92fc63>1</color>名指挥官自身港区的角色。\n3.最多可以从攻坚队选择<color=#92fc63>3</color>名角色参与首领战。\n4.首领敌人血量归零后，首领战结束。\n5.每位指挥官每天只能挑战<color=#92fc63>1</color>次首领战。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.text_nofood_no = {
-		tip = "无视"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.trun_off_display_ship_get_repeat = {
-		tip = "重复获得提示已关闭（仅限海域掉落）"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.courtyard_label_empty_collection_list = {
-		tip = "没有找到符合条件的收藏"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.autofight_function1 = {
-		tip = "道中战斗"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.friend_msg_forbid = {
-		tip = "不能发送带有<color=#92fc63>屏蔽字</color>的申请"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.settings_flagship_interaction = {
-		tip = "秘书舰主动互动"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.levelScene_sphunt_help_tip = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/sphunt_1",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/sphunt_2",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/sphunt_3",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/sphunt_4",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/sphunt_5",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.skin_double_coupon_confirm = {
-		tip = "是否消耗<color=#92fc63>$1*1</color>购买折扣价\n<icon name=gem w=0.6 h=0.6/><color=#FFDE38FF>$2</color>的<color=#92fc63>$3</color>皮肤？折扣券不可同时使用。 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_season_activity = {
-		tip = "活动总览"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_visit_set_close = {
-		tip = "岛屿不对任何人开放"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.HurricaneTreasureCoreActivityUI_subtitle_1 = {
-		tip = "飓风的藏宝地"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.activity_level_pass_easy_tip = {
-		tip = "需要<color=#92fc63>通关普通模式</color>才可进入EXTRA模式"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.common_limit_cmd = {
-		tip = "指挥官，现在的条件不足以执行这个命令哟~TAT"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemaster_NoticeJump_AlreadySelected = {
-		tip = "当前已有开启中的轻量化复刻活动，请通过主界面活动入口进入"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.random_ship_before = {
-		tip = "返回随机秘书组"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cd_normal = {
-		tip = "标准射速"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCoreActivityAdaptUI_TITLE_EN = {
-		tip = "ACTIVITY"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_mapbuff_attrtxt_1 = {
-		tip = "攻击调整"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.secondarypassword_confirm_tips = {
-		tip = "请再次确认密码提示文本\n<color=#FFDE38>“%s”</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_photo_saturation = {
-		tip = "饱和度"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_shipNation_np = {
-		tip = "海王星"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_not_exist_tech = {
-		tip = "不存在该舰队科技"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.islandshop_tips3 = {
-		tip = "消耗"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_nengdai_minigame_day2 = {
-		tip = "周二"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.flagship_display_mode_1 = {
-		tip = "不显示特殊秘书舰"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_transport_disable = {
-		tip = "当前海域无法通过边界区域离开。是否继续？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_card_choose_achievement = {
-		tip = "已选择：$1/4"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_normal = {
-		tip = "<color=#46F200>平常</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.levelScene_chapter_lock = {
-		tip = "请先完成<color=#92fc63>前一关卡</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.formation_suggestion_next_chapter = {
-		tip = "下一章"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.lesson_classOver_error = {
-		tip = "领取奖励失败:"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.formation_suggestion_prev_chapter = {
-		tip = "上一章"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.formation_suggestion_info_level_recommend = {
-		tip = "推荐等级：$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.storyline_camp = {
-		tip = "登场阵营"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.friend_sendFriendMsg_error = {
-		tip = "发送消息失败:"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.pre_combat_targets = {
-		tip = "目标"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.formation_suggestion_info_obtain = {
-		tip = "获取途径：$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_live2dfiles_checkend_title = {
-		tip = "Live2D角色包校验完毕"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.formation_suggestion_info_equip_tip = {
-		tip = "部分装备获取难度较高，可更换对应下位装备作为临时配装使用"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_ing_stop_tips = {
-		tip = "是否终止作战委托？将领取已完成次数的委托奖励，未完成的委托将返还材料，返还的石油将被储存在作战委托中仅供下次委托使用"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.amercian_notice_4 = {
-		tip = "女王的恩典"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.formation_suggestion_info_equip_copy = {
-		tip = "复制装备码"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equip_ammo_type_10 = {
-		tip = "无"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.level_fleet_lease_one_ship = {
-		tip = "至少需要保留一支出击舰队"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ins_word_day = {
-		tip = "$1天前"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.formation_suggestion_info_equip_transitional = {
-		tip = "下位替代"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.workbench_tips5 = {
-		tip = "- 暂无可制作清单 - "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.formation_suggestion_info_equip_recommend = {
-		tip = "推荐装备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.brs_main_tip = {
-		tip = "期间参与活动，获得限定奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.venusvolleyball_rule_tip = {
-		tip = "先得$1分"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.clue_got = {
-		tip = "已领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.LiquorFloor_story_title = {
-		tip = "客栈故事"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.yumia_stronghold_1 = {
-		tip = "前往据点"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.oil_max_tip_title = {
-		tip = "石油已经达到上限"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.formation_suggestion_info_go_dock = {
-		tip = "前往船坞"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_upgradeStar_notConfig = {
-		tip = "找不到突破配置<color=#92fc63>$1</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.formation_suggestion_info_got = {
-		tip = "已获取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.retire_importantequipment_tips = {
-		tip = "重要装备无法批量拆解，请到仓库内手动拆解"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_nengdai_minigame_behavior5 = {
-		tip = "排球 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.formation_suggestion_info_not_get = {
-		tip = "未获取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.liner_target_type4 = {
-		tip = "前往指挥官船舱休息"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.formation_suggestion_info_level = {
-		tip = "等级：Lv.$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_follower_state_no_normal = {
-		tip = "该船处于其他状态"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.help_attribute_dodge_limit = {
-		tip = {
-			{
-				info = "属性说明\n\n回避上限：舰载机被敌方防空舰攻击时回避其攻击的几率上限\n\n舰载机回避率由舰载机、装备舰载机的航母航空值和敌方防空舰防空值决定"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_boss_tip = {
-		tip = "「<color=#7e7e7f>$1</color>」为演习做出了<color=#8299bc>$2</color>贡献"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_public_office_tip = {
-		tip = {
-			{
-				info = "后勤说明："
-			},
-			{
-				info = "1.指挥官可以在后勤处提交军需筹备任务。"
-			},
-			{
-				info = "2.军需筹备：指挥官可通过军需筹备获取舰队币奖励。"
-			},
-			{
-				info = "3.军需筹备每人每天可以执行<color=#92fc63>3</color>次。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_shipNation_senran = {
-		tip = "闪乱神乐"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.report_ship_cannot_comment = {
-		tip = "评论功能正在维护中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.summerland_tip = {
-		tip = {
-			{
-				info = "活动时间：<color=#92fc63>2022.8.18-2022.9.1</color>\n活动简介：\n「啾啾冰淇淋」：参与小游戏获取限定头像\n「急速！骑马战！」：参与活动获取限定换装\n「换装商店」：购买限时换装\n「限时建造」：建造限时角色"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_missile = {
-		tip = "导弹"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.formation_suggestion_tip_title = {
-		tip = "推荐编队"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.exchangecode_use_error_8 = {
-		tip = "兑换码不存在"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.index_shipType_zhongXun = {
-		tip = "重巡"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.formation_suggestion = {
-		tip = "编队指引"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.autofight_tip_bigworld_stop = {
-		tip = "当前所选舰队自律寻敌停止"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_start = {
-		tip = "开始"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_collection = {
-		tip = "收藏"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.storyline_goto = {
-		tip = "查看回忆"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_text_yingxiv4_8 = {
-		tip = "战争骑士开始用特殊装置<color=#f1f102>锁定</color>我方主力舰队"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cruise_task_help_2508 = {
-		tip = {
-			{
-				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n 2025.8.1 0点 ~ 2025.9.30 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_vo_mainFleet_exist_same_ship = {
-		tip = "主力舰队不能存在相同的船"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.skinshop_on_sale_tip_2 = {
-		tip = "福袋在售"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_download_btn = {
-		tip = "前往设置"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.upgrade_to_next_maxlevel_succeed = {
-		tip = "认知觉醒完成\n等级上限提升为<color=#92fc63FF>$1</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_yuanchou_bed = {
-		tip = "卧室"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cruise_task_help_2606 = {
-		tip = {
-			{
-				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n 2026.6.1 0点 ~ 2026.7.30 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_production_cost_notenough = {
-		tip = "无法委派，请查看所需资材和角色体力"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_yuanchou_chair = {
-		tip = "客厅"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_backyardShipInfoMediator_error_fullEnergy = {
-		tip = "该船体力已经满了"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_shop_exchange_tip = {
-		tip = "确认兑换该商品"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_nailing_minigame_help = {
-		tip = {
-			{
-				info = "在锤子移动到黑色钉子上方的瞬间按下“<color=#ff5c5c>敲！</color>”按钮，可将黑色钉子砸入木板，注意要避开红色钉子哦。\n\n下砸需要消耗机会，每砸下一颗钉子可+1分，砸到模板不加分，砸到红色钉子则-1分。次数用尽后将根据得分结算奖励。\n\n有机会获得释义和属性等各项奖励！\n\n<color=#ff5c5c>一等奖：</color>\n·限定释义、塔罗牌、大量属性、大量金钱、行动力、心情中的一项。\n\n<color=#ff5c5c>二等奖：</color>：\n·限定释义、中量属性、中量金钱、行动力、心情中的一项。\n\n<color=#ff5c5c>三等奖：</color>：\n·少量属性、少量金钱中的一项。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.multiple_sorties_stopped = {
-		tip = "已中止"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.HelenaCoreActivity_title2 = {
-		tip = "ACTIVITY"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_yuanchou_table = {
-		tip = "密室"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCore_award_own_desc = {
-		tip = "已获得：<color=#39bfff>$1</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.holiday_tip_trans_desc1 = {
-		tip = "海岛别墅的主码头，可供大型邮轮和运输船停靠。入口处竖着一块印着猫猫爪印的巨大欢迎牌，附带方向指引。——终点果然是某绿头猫咪的贵价果汁摊。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCore_award_preview_other = {
-		tip = "其他($1)"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCore_award_preview_es = {
-		tip = "外观装备($1)"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_exist_report_award_when_exit = {
-		tip = "存在作战奖励未领取，是否前往领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_duty_shoule_be_deputy_commander = {
-		tip = "舰队司令仅能从副司令成员中任命"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCore_award_preview_ship = {
-		tip = "角色($1)"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_lock_erro = {
-		tip = "锁定失败$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.item_type13_tip2 = {
-		tip = "兑换列表"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blackfriday_cruise_title_1119 = {
-		tip = "Black Friday Cruise Missions"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_cafe_minigame2 = {
-		tip = "抓拍$1期待的照片吧！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.meta_shop_exchange_limit_tip = {
-		tip = "尚未获得角色$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_formationUI_fleetName2 = {
-		tip = "第二舰队"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.series_enemy_help = {
-		tip = "活动规则：\n<color=#92fc63>2025.4.17-2025.4.24维护</color>期间开启限时复刻活动「极地风暴」\n1. 本次活分为「作战模式」、「故事模式」，在「作战模式」中通关关卡可获得PT值，逐步解锁「故事模式」中阶段剧情。\n2. 「作战模式」中采用连战玩法，即上阵多只队伍逐一挑战多个小关，全部获胜后整个关卡通关，获得奖励\n3. 部分关卡可通过切换「多队出击」、「单队连战」两种模式，「单队连战」可使用单个队伍挑战所有小关，「多队出击」为不同队伍挑战各个关卡，「多队出击」可获得额外奖励\n4. 「作战模式」中EX关卡不具有任何消耗，EX关卡中获得积分计入排行榜，不会获得任何奖励\n5. 累计PT值可在「作战模式」中领取各色奖励，完成「故事模式」中所有阶段剧情，可获得「限定装备」"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.upgrade_idol_tip = {
-		tip = "「选择想要练习的项目」"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCore_re2_5 = {
-		tip = "建造支援"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.Supplement_pay2 = {
-		tip = "完成右侧全部异常交易补款后，才能继续进行游戏"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.feast_label_make_ticket_tip = {
-		tip = "拖动邀请函部件按照顺序制作邀请函"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCore_re2_4 = {
-		tip = "朱红迷局"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCore_re2_3 = {
-		tip = "作战准备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.data_erro = {
-		tip = "数据出错啦"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCore_re2_2 = {
-		tip = "铁翼擎风"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mini_game_crossroad_cnt = {
-		tip = "已通过角色："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCore_re2_1 = {
-		tip = "铁翼擎风"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_carwash_title = {
-		tip = "玩法说明"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_privatechat_furniture = {
-		tip = "拥有家具"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.meta_repair_effect_special = {
-		tip = "强化率达到$1%，获得以下提升"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_guide_item_en = {
-		tip = "MATERIALS"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.agora_belong_theme_none = {
-		tip = "-无-"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.launch_ball_hatsuduki_skill_1 = {
-		tip = "主动技能:百鬼退散"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.option_desc4 = {
-		tip = "功能关闭后，重复获得已拥有的稀有及以下稀有度的舰船时（仅限海域掉落）取消弹出舰船获得界面"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ad_3 = {
-		tip = "<material=underline c=#92fc63 event=clickPlayer args=1><color=#92fc63>$1</color></material> 获得角色 <icon name=shiptype2 w=0.8 h=0.8/><material=underline c=#shipcolor2 event=clickShip args=2><color=#shipcolor2>$2</color></material>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.levelScene_chapter_strategying = {
-		tip = "关卡<color=#92fc63>$1</color> 正在攻略中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_new_lower_price = {
-		tip = "最低"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCore_re3_5 = {
-		tip = "建造支援"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.juuschat_background_tip2 = {
-		tip = "暂未拥有此换装"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_faction_unknown = {
-		tip = "????"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.nodisplay_player_home_name = {
-		tip = "后宅"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.fengfanV3_20251023_Sidebar1 = {
-		tip = "飓风与自由群岛"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.activity_permanent_tips1 = {
-		tip = "<size=40>是否开启活动<color=#92fc63>「$1」</color>？</size>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.courtyard_label_empty_template_list = {
-		tip = "没有找到符合条件的家具主题"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_heavyarmor = {
-		tip = "重型装甲"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCore_re3_4 = {
-		tip = "汇聚于此岸之尘"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battlepass_main_tip_2308 = {
-		tip = "8/1-9/30期间，完成巡游任务累计<icon name=pt w=0.5 h=0.5/>可获取<color=#854747>「樋·META」</color>在内的丰富奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCore_re3_3 = {
-		tip = "作战准备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_season_charts_level = {
-		tip = "岛屿开发等级"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_item_type_consume = {
-		tip = "消耗品"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCore_re3_1 = {
-		tip = "唤醒苍红之炎"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCore_re4_6 = {
-		tip = "UR兑换"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCore_re4_5 = {
-		tip = "建造支援"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.danmachi_award_name2 = {
-		tip = "琉·璃昂"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCore_re4_3 = {
-		tip = "作战准备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mingshi_task_tip_4 = {
-		tip = "被发现了喵？\n暗号是……<<color=#92fc63>C</color>>\n下一个目标是……<<color=#92fc63>接受任务之处</color>>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_chara_power_limit = {
-		tip = "体力上限"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tech_catchup_sentence_pauses = {
-		tip = "——"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCore_re4_1 = {
-		tip = "星光下的余晖"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCore_re5_5 = {
-		tip = "建造支援"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.query_role_button = {
-		tip = "角色查询"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_spoperation_tip_2611_1 = {
-		tip = "活动期间，佩芮会连续发布特产订单，完成特产订单可获得开发季PT等奖励。\n*特产订单不占用岛屿订单完成上限、也不提升好评等级\t"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.login_newPlayerScene_word_laFei = {
-		tip = "我是本森级的拉菲...夜战...还是比较擅长的...指挥官…您叫什么名字呢？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCore_re5_4 = {
-		tip = "受选者之路"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.energy_desc_4 = {
-		tip = "感觉一定会有好事情发生呢~\n<color=#92fc63>（经验收益增加）</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.practise_idol_help = {
-		tip = {
-			{
-				info = "活动规则：\n1.活动期间指挥官获得<color=#92fc63>「激唱徽章」</color>后可以在活动页面对\n偶像组合进行练习，当练习进度达到特殊阶段时会出现偶\n像能力选择界面，指挥官需要选择能力进行练习\n2.偶像能力分为演唱力、舞蹈力、表演力三种，每种能力\n可以练习两次，并且会提供额外的加成：\n①演唱力：主线、困难、活动、作战档案关卡中，造成的\n伤害提高\n②舞蹈力：主线、困难、活动、作战档案关卡中，受到的\n伤害减少\n③表演力：主线、困难、活动、作战档案关卡中，角色经\n验获取提高\n3.当每种能力练习至MAX时，指挥官还可以获得对应的奖\n励\n4.点击页面右侧偶像能力图标可以查看每种能力提供的额\n外加成与对应奖励"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.sham_ship_level_limit = {
-		tip = "出战角色等级不能低于$1级"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCore_re5_3 = {
-		tip = "作战准备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_dockyardScene_noRole = {
-		tip = "没有选择角色"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCore_re5_2 = {
-		tip = "樊笼内的神光"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_card_view_detaills = {
-		tip = "查看所有评价标签"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.event_same_type_not_allowed = {
-		tip = "不能添加相同类型的舰船"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.build_times_tip = {
-		tip = "建造数量"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.multiple_sorties_tip = {
-		tip = "※连续作战默认开启<color=#92fc63>「自律作战」</color>、<color=#92fc63>「自动呼叫潜艇」</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.course_class_help = {
-		tip = {
-			{
-				info = "大讲堂功能详情：\n\n· 熟练度：\n完成三阶突破的100级角色，出击时将根据获得经验同时获取一定比例的熟练度，每周周日时出击获取的熟练度比例翻倍。\n\n· 大讲堂等级：\n提升大讲堂等级，可以提高<color=#92fc63>舰艇演习数据库存上限、熟练度上限</color>和<color=#92fc63>熟练度获取比例</color>等相关数值\n\n大讲堂会随着时间自动消耗舰船出击获得的熟练度生成舰艇演习数据，若熟练度不足舰艇演习数据的生成过程将会暂停。\n\n舰艇演习数据：\n每消耗3000熟练度会生成一本「舰艇演习数据」T1\n [舰艇演习数据]可以提供给其他角色快速获取经验 \n\n· 大讲堂课程：\n根据课程表，大讲堂每天将教授不同的课程\n\n· 课程表：\n周一：《驱逐雷击教学—鱼雷发射技巧分析》\n周二：《巡洋炮击教学—如何正确地选择弹药》\n周三：《战列理论教学—大炮巨舰的优势分析》\n周四：《航母理论教学—论海空综合作战的重要性》\n周五：《驱逐实战教学—实用阵型技巧分析》\n周六：《巡洋实战教学—火力最大化手段分析》\n周日：自主学习"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.skinstory_20251225 = {
-		tip = "专属心动时刻(下)"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_refresh_title = {
-		tip = "剩余重抽次数："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_shipNation_jinghuanlianmeng = {
-		tip = "晶环联盟"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shops_rest_day = {
-		tip = "本次兑换剩余时间:"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ryza_tip_no_recipe = {
-		tip = "-暂无可调合配方-"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_main_cannons = {
-		tip = "主炮"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ANTTFFCoreActivityPtpage_title2 = {
-		tip = "movement"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cruise_title_2612 = {
-		tip = "世界巡游·第三十二期"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_new_category = {
-		tip = "舰种"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_dissolve_sucess = {
-		tip = "解散大舰队成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCore_re6_5 = {
-		tip = "建造支援"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCore_re6_4 = {
-		tip = "日不落的远征"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_shop_limit_error = {
-		tip = "该道具已经达到持有上限，无法兑换"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCore_re6_3 = {
-		tip = "作战准备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.uscastle2023_minigame_help = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/uscastle2023_help1",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/uscastle2023_help2",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_formationUI_exercise_fleetName = {
-		tip = "演习舰队"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ranking_word_8 = {
-		tip = "名称"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCore_re6_2 = {
-		tip = "高塔上的蔷薇"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commandercat_label_custom_name = {
-		tip = "自定义名称"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.report_type_other_2 = {
-		tip = "输入内容不能为空"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["card_battle_card details_switchto_hand"] = {
-		tip = "查看当前指令 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ryza_tip_max_composite_count = {
-		tip = "当前已达到最大可调合数量"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.act_remaster_time_desc_with_hours_without_ch = {
-		tip = "$1.$2-$3.$4 $5:$6:$7"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.res_downloading = {
-		tip = "下载中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.act_remaster_time_desc_with_hours = {
-		tip = "$1月$2日-$3月$4日 $5时"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ambush_display_1 = {
-		tip = "安全"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.act_remaster_time_desc = {
-		tip = "$1月$2日-$3月$4日 维护"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_dress_skin_buy = {
-		tip = "是否使用$1购买$2？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.act_remaster_extend_time = {
-		tip = "奖励领取时间截至$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cryptolalia_delete_res_title = {
-		tip = "删除资源"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_guildgold = {
-		tip = "舰队币"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.SuperBulin2_tip2 = {
-		tip = "从船坞中寻找密码burin！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_formationUI_fleetName_9 = {
-		tip = "T1 住院大楼(夜晚)"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.couplete_pass_1 = {
-		tip = "没错，就是这样的~"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.change = {
-		tip = "更换"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.act_remaster_active_erro = {
-		tip = "每个活动仅可激活一次"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.empty_tip_mailboxui = {
-		tip = "暂未收到任何邮件"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.retire_3 = {
-		tip = "仅选择LV.1的舰船"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loveactivity_ui_4 = {
-		tip = "是否给予$1额外甜蜜回忆。\n 甜蜜回忆给予后无法进行更改。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_capcity_is_max = {
-		tip = "猫窝已满"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_toast_level = {
-		tip = "$2提升至等级$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.storyline_chapter0 = {
-		tip = "序章"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battlepass_main_help_2210 = {
-		tip = {
-			{
-				info = "世界巡游(2022.10.1-2022.11.30)\n\n·<color=#92fc63>开放时间</color>\n    2022.10.1 0点 ~ 2022.11.30 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达100。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>「猎人·META」</color>、<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>高级定向蓝图·五期</color>等奖励；\n    当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>水星纪念换装「愉快的“待机”时间</color>」、<color=#ff5c5c>钻石</color>等奖励；\n    购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n    注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>1500点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即11.30 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每周任务 \n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成大部分巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的完成券数量固定，与当前任务进度无关\n（4）「巡游任务快速完成券」不会随本期活动结束而消失\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.purplebulin_help_2026 = {
-		tip = {
-			{
-				info = "活动说明：\n1.活动期间，在特定界面或关卡中可收集相应的线索\n2.当收集线索遇到困难时，可以点击线索格解锁提示\n注意：10分钟内只能解锁一个提示哦\n3.线索收集完成可以开启特别关卡，挑战特别关卡并取\n得胜利可以获得特殊奖励"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.chat_msg_inform = {
-		tip = "已对该信息进行过举报，正在审查中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ActivityRemasterCore_award_preview_btn = {
-		tip = "奖励汇总"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.meta_class_t_level_3 = {
-		tip = "逐光之焰"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_joint_whitout_guild = {
-		tip = "还没有加入大舰队哦"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_setting_mapautotip = {
-		tip = "功能开启后，进入安全海域时将会默认开启自律模式"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loveletter_exchange_confirm = {
-		tip = "是否确认更换情人节邮件与礼物，更换后将\n删除此<color=#ff5c5c>{namecode:98}的情人节礼物与邮箱内对应的情人节邮件</color>\n同时发放一封<color=#92fc63>新的谢菲尔德·META情人节邮件</color>(包含谢菲尔德·META情人节礼物)"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.exercise_time_tip = {
-		tip = "   当前赛季时间：$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.destroy_confirm_cancel = {
-		tip = "取 消"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battlepass_main_help_2610 = {
-		tip = {
-			{
-				info = "世界巡游(2026.10.1-2026.11.30)\n\n·<color=#92fc63>开放时间</color>\n 2026.10.1 0点 ~ 2026.11.30 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达100。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>「灵敏·META」</color>、<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>高级定向蓝图·九期</color>等奖励；\n 当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>格拉哈姆换装「漫游微缩世界 </color>」、<color=#ff5c5c>钻石</color>等奖励；\n 购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n 注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>1500点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即11.30 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每周任务 \n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成大部分巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的完成券数量固定，与当前任务进度无关\n（4）「巡游任务快速完成券」不会随本期活动结束而消失\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.school_title_shoucang = {
-		tip = "收藏室"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battlepass_main_tip_2610 = {
-		tip = "2026/10/1-2026/11/30期间，完成巡游任务累计<icon name=pt w=0.5 h=0.5/>可获取<color=#854747>「灵敏·META 」</color>在内的丰富奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_no_char = {
-		tip = "请先前往「<color=#92fc63>调查任务</color>」和「<color=#92fc63>幽影招募</color>」，招募任意幽影后方可继续"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.winter_cruise_btn_all = {
-		tip = "全部领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_guide_character = {
-		tip = "角色"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["3ddorm_beach_slide_tip4"] = {
-		tip = "游玩选择"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.technology_refresh_tip = {
-		tip = "确定刷新科研项目吗?"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.attrset_input_ill = {
-		tip = "输入不合法"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.index_L2D = {
-		tip = "L2D"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tolovegame_puzzle_cheat = {
-		tip = "这个轻松，就交给我吧！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cruise_tip_base = {
-		tip = "-基础巡游奖励-"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_auto_buy_unlock = {
-		tip = "<icon name=lock /> 购买使用<icon name=icon w=0.3 h=0.3 />后解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.outpost_20250904_Sidebar3 = {
-		tip = "UR兑换"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.attire_combatui_confirm = {
-		tip = "装扮"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.return_lock_tip = {
-		tip = "当前功能正在维护中，预计于11月17日解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.otherworld_map_help = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/otherworld_help1",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/otherworld_help2",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/otherworld_help3",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/otherworld_help4",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/otherworld_help5",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_auto_plan_error_tip4 = {
-		tip = "已完成的委托奖励已转化为相应数量的「战备物资兑换券」"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_help_cafe_minigame = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/island_help_cafe_minigame",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_shipNation_doa = {
-		tip = "维纳斯假期"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.special_animal6 = {
-		tip = "[朴的可爱<怪奇>生物图鉴No.6]\n肌肉啾：热衷于健身的肌肉啾，似乎有点练过头了"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.energy_desc_2 = {
-		tip = "已经感到有点不开心啦~\n适当的休息一下吧？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commission_get_award = {
-		tip = "领取资源:$1 x $2"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_auto_plan_error_tip3 = {
-		tip = "当前没有更多可以委派的海域"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.level_ammo_supply_p1 = {
-		tip = "获得弹药补给，舰队弹药+$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cryptolalia_entrance_coming_soom = {
-		tip = "密语档案室建设中..."
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.feast_label_make_ticket_click_tip = {
-		tip = "点击物品查看详情"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_auto_plan_error_tip2 = {
-		tip = "资源不足，无法进行委托"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_auto_plan_error_tip1 = {
-		tip = "有正在执行的作战委托"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_rank_a = {
-		tip = "A"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_auto_plan_in_progress = {
-		tip = "作战委托进行中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_auto_plan_cancel_tip = {
-		tip = "是否取消作战委托"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.acceleration_tips_1 = {
-		tip = "<color=#66472a><size=34>是否使用$1个喵箱训练加速工具\n依次加速$2个喵箱？</size></color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_auto_plan_progress = {
-		tip = "完成进度"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.idolmaster_voice_name_feeling2 = {
-		tip = "普通"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_beach_buy = {
-		tip = "是否消耗<color=#39bfff>$1</color> 解锁 <color=#169fff>$2</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_auto_plan_quantity = {
-		tip = "海域数量选择"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_auto_plan_level = {
-		tip = "需要委托的侵蚀等级"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loveletter_recover_tip5 = {
-		tip = "邮箱收藏室已满，请整理收藏室后进行恢复邮件"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_benefit_summary = {
-		tip = "获取量加成下限："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.adventure_unlock_tip = {
-		tip = "目标关卡尚未解锁，请通关<color=#92fc63>前置关卡</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.RapidSeasideMonopolyPage_turn_cnt_tip = {
-		tip = "当前圈数："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ssssmedal_name3 = {
-		tip = "领洋者武装:「侵袭」"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_auto_plan_award = {
-		tip = "委托产出"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_season_review_achinum = {
-		tip = "成就数量"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.month_card_set_ratio_success = {
-		tip = "资源比例修改成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_furniture_interaction_tip1 = {
-		tip = "该家具当前已被岛主占用，请稍后再试"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_help = {
-		tip = {
-			{
-				info = "<color=#92fc63>作战委托</color>说明:\n\n作战委托系统是通过自动委托的方式通关已攻略关卡的系统，对目标关卡执行作战委托后，等待倒计时结束，即可收获委托奖励。作战委托倒计时在玩家离线时<color=#92fc63>不会暂停</color>，将继续保持计时。\n1 作战委托系统仅能委托完成过一次<color=#92fc63>未中断且全程自律的连续作战</color>的关卡。\n2 单次作战委托所需等待时间为目标关卡一次<color=#92fc63>未中断且全程自律的连续作战</color>通关的最短时间（<color=#92fc63>舰队跨射不会影响时间统计</color>，仅记录功能上线后的通关时间）。\n3 每日可获得<color=#92fc63>8小时作战委托可用时间</color>，委托可用时间耗尽后，将无法进行作战委托。每次进行作战委托时，将<color=#92fc63>消耗与等待时间相同</color>的委托可用时间，剩余时间<color=#92fc63>不足1次委托所需时间时，仍可完成最后一次委托</color>。委托可用时间会在<color=#92fc63>每天0时</color>重置。\n4 作战委托<color=#92fc63>期间无法出击主线关卡、活动关卡以及活动档案</color>。\n5 作战委托产出大讲堂熟练度，使用<color=#92fc63>作战全权委托书可以为一次作战委托追加额外产出</color>。\n\n<color=#92fc63>作战全权委托书</color>介绍：\n\n1 作战全权委托书是用于<color=#92fc63>增加作战委托产出</color>的物品，使用后可为<color=#92fc63>一次作战委托</color>追加额外产出。可通过<color=#92fc63>每日任务</color>等途径获取\n2 在使用作战全权委托书追加产出的同时，还需要支付一定数量的<color=#92fc63>石油资源</color>，消耗石油数量依据关卡固定，不受通关记录所用队伍影响。\n3 作战全权委托书追加的额外产出将<color=#92fc63>基于关卡通关奖励</color>，不同关卡会有不同的通关奖励，包括<color=#92fc63>角色、物资、材料、活动掉落</color>等。\n4 使用作战全权委托书的作战委托会为<color=#92fc63>部分任务增加任务进度</color>。\n5 使用作战全权委托书的作战委托将有概率出现<color=#92fc63>紧急委托</color>，一次作战委托最多出现一个。\n6 作战全权委托书还可在“兑换可用时间”界面中用于<color=#92fc63>增加当日的作战委托可用时间</color>，每本作战全权委托书可增加<color=#92fc63>1小时</color>的委托可用时间。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mail = {
-		tip = "邮件\n提醒"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.NieRAutomataCoreActivityUI_subtitle_2 = {
-		tip = "旅程：A2"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_manga_checking = {
-		tip = "校验中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.friend_searchFriend_wait_time = {
-		tip = "$1秒后可以再次搜索"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_draw_tip1 = {
-		tip = "是否消耗$1进行一次抽取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_drop_is_activation_cancle = {
-		tip = "取消"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.littleyunxian_npc = {
-		tip = {
-			{
-				info = "独立小仙寻宝中说明："
-			},
-			{
-				info = "1.活动期间，玩家可获得临时npc角色「{namecode:563}」，临时角色不可誓约、不可退役、不可被选为强化突破材料。"
-			},
-			{
-				info = "2.活动期间，完成活动任务，可获得临时npc角色「{namecode:563}」的友好度。"
-			},
-			{
-				info = "3.6月3日为止，每日解锁1个可达成的友好度阶段。"
-			},
-			{
-				info = "4.在活动结束前累计获得10000点友好度，可领取奖励并将临时角色「{namecode:563}」转化为永久角色。"
-			},
-			{
-				info = "5.在活动结束后，未完成转化的临时角色「{namecode:563}」将离开港区，不返还已经消耗的强化、突破等培养材料。"
-			},
-			{
-				info = "6.npc角色无法参与大型作战。"
-			},
-			{
-				info = "7.npc角色无法参与大舰队作战中的事件派遣、攻坚队和首领战。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_street_Equipment_skin_box_help = {
-		tip = "<color=#A1E400FF>$1</COLOR> 出现时间为：<color=#A1E400FF>$2</COLOR>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_drop_is_activation = {
-		tip = "正在进行关卡<color=#92fc63>$1</color>的作战委托，请等待作战委托完成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_book_expire_warning = {
-		tip = "x$1 即将过期"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_ship_repair_all = {
-		tip = "修复所有舰船需要：\n<icon name=world_money w=0.7 h=0.7/>*$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dal_main_sheet5 = {
-		tip = "奖励汇总"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.utaware_warmup_notice = {
-		tip = {
-			{
-				info = "活动说明："
-			},
-			{
-				info = "    1.活动期间，玩家可获得临时npc角色芙米露露，临时角色不\n    可誓约、不可退役、不可被选为强化突破材料；"
-			},
-			{
-				info = "    2.活动期间，击破普通难度主线第三章及之后章节旗舰&传颂\n    之物活动地图旗舰，可增加临时npc角色芙米露露的友好度；"
-			},
-			{
-				info = "    3.上阵芙米露露参与战斗，且未被击沉，可增加双倍友好度；"
-			},
-			{
-				info = "    4.在活动结束前累计获得1500点好友度，可领取奖励并将临时\n    角色【芙米露露】转化为永久角色；"
-			},
-			{
-				info = "    5.在活动结束后，未完成转化的临时角色【芙米露露】将离开\n    港区，不返还已经消耗的强化、突破等培养材料；"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.HelenaPTPage_title = {
-		tip = "忆海留声"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mail_take_maildetail_msgbox = {
-		tip = "邮件详情"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_use_box_queue = {
-		tip = "培育队列"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_photo_depthoffield = {
-		tip = "镜头虚化"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loveactivity_ui_18 = {
-		tip = "当前角色已被选择"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_end_exp = {
-		tip = "获得大讲堂熟练度<color=#92fc63>$1</color>点"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_nengdai_minigame_day5 = {
-		tip = "周五"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_formation_prefab_fleet = {
-		tip = "当\n前\n编\n队"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_finish = {
-		tip = "作战委托已完成。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_click_close = {
-		tip = "点击空白关闭"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_stop = {
-		tip = "作战委托已终止。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_drop_bookEXP_overflow = {
-		tip = "将有$1本舰艇演习数据T1因溢出而无法获取，是否确定领取？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_ing_cnt = {
-		tip = "完成次数  <color=#92fc63>$1/$2</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_drop_classEXP_overflow = {
-		tip = "大讲堂熟练度因溢出无法全部获取，是否确定领取？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_vo_inClass = {
-		tip = "该角色正在上课中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equipment_info_change_text_before = {
-		tip = "变更前"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.manuals_dont_remind_today = {
-		tip = "今日不再显示"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.holiday_tip_spring = {
-		tip = {
-			{
-				info = "活动规则：\n<color=#92fc63>5.20-6.12维护</color>期间限时开启「假日大浴场」\n指挥官可以邀请角色前往「假日大浴场」，可以提高入浴角色的心情回复速度"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.attr_hunting_range = {
-		tip = "狩猎范围"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_input_btn = {
-		tip = "提交享梦心情"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_callname_tip = {
-		tip = "请输入..."
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_info_update = {
-		tip = "大舰队信息更新成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.liner_schedule_award_tip1 = {
-		tip = "当日日程完成奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_ing_finish = {
-		tip = "领取奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_boss_title_total_damage = {
-		tip = "总伤害"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.random_ship_custom_mode_remove_shadow_complete = {
-		tip = "已从随机秘书组移除"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loveactivity_ui_1 = {
-		tip = "出击可获得甜蜜回忆"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_month = {
-		tip = "月"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.firework_2025_unlock_tip1 = {
-		tip = "氛围值达到"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.submarine_approach = {
-		tip = "潜艇接近"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_photo_focusdistance = {
-		tip = "虚化距离"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_ing_time = {
-		tip = "剩余时间  <color=#92fc63>$1</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.grapihcs3d_setting_shadow_quality_optionname3 = {
-		tip = "高"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_ing_headline = {
-		tip = "委托作战中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.grapihcs3d_setting_gpgpu_warning = {
-		tip = "开启该选项，有可能导致部分机型闪退"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_new_bgm = {
-		tip = "音乐"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.roll_room14 = {
-		tip = "主卧"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_fleet_in_vortex = {
-		tip = "舰队进入水流湍急的漩涡之中，移动能力受限。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_time_add_confirm = {
-		tip = "确认"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.compensate_ui_nothing1 = {
-		tip = "暂未收到任何补偿"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.OutPostCoreActivityUI_subtitle_1 = {
-		tip = "作战准备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_backyardGranaryLayer_error_noResource = {
-		tip = "购买失败，<color=#92fc63>$1</color>不足"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_synthesize_power = {
-		tip = "综合性能"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_word_get = {
-		tip = "领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.text_noRes_info_tip2 = {
-		tip = "<color=#ff5c5c>$2</color>个<color=#ff5c5c>$1</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.game_cannot_go = {
-		tip = "本游戏目前不在开放时间内"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.zengke_series_pt_small = {
-		tip = "PT REWARD"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.login_game_midnightpressure = {
-		tip = "当前登录通道较为拥挤，请稍后再试，避免频繁登录"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_street_activity_tip = {
-		tip = "*活动期间(<color=#539b2c>$1</COLOR>)每次刷新必定出现<color=#539b2c>外观装备箱</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_time_add_info = {
-		tip = "剩余可用时间：<color=#ffffff>$1</color>   +   <color=#92fc63>$2</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_time_add_headline_en = {
-		tip = "INFORM"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.fighterplane_score_tip = {
-		tip = "总计"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equip_ammo_type_5 = {
-		tip = "通常"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.give_up_cloth_change = {
-		tip = "是否放弃换装直接退出？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_weektask_log = {
-		tip = "[$1] 大舰队任务完成 获得大舰队资金$2"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_remould_warning_105214 = {
-		tip = "此次改造操作后<color=#92fc63>【BIG SEVEN】</color>技能\n将升级为<color=#92fc63>【BIG SEVEN·科罗拉多】</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_base_exp_warning = {
-		tip = "预期产出的大讲堂熟练度将会溢出，是否继续？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.spring_present_tips2 = {
-		tip = "当前秘书舰无法收取春日同心之礼，请指挥官更换秘书舰再进行尝试哦～"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.courtyard_label_week = {
-		tip = "一周内"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.levelscene_airexpel_select_confirm_right = {
-		tip = "发布指令：将<color=#92fc63>$1</color>向<color=#92fc63>右</color>驱离一格，是否确认"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_not_enough_resource = {
-		tip = "资源不足，无法开始"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_start_tips = {
-		tip = "开始作战委托"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_ship_attrName_6 = {
-		tip = "制造"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_unlock_polaroid = {
-		tip = "瞬间"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_times_zero = {
-		tip = "请设置作战次数"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_reload_gift = {
-		tip = "专属礼物剧情"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.launch_ball_shinano_skill_2 = {
-		tip = "被动技能:幽蝶之梦"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_confirm_button = {
-		tip = "开始"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tec_target_catchup_none_x = {
-		tip = "定向追赶:$1期/未选"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_extra_loot_lock = {
-		tip = "使用委托书后可获得额外产出"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_extra_loot = {
-		tip = "委托书额外产出"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_summary_title = {
-		tip = "营收情况"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_class_exp_head = {
-		tip = "大讲堂熟练度"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_video_mode = {
-		tip = "视频"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_furnitrue_type_wallpaper = {
-		tip = "墙纸"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.levelScene_destroy_torpedo = {
-		tip = "成功拆除水雷"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.autofight_tip_bigworld_begin = {
-		tip = "当前所选舰队开始自律寻敌"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.masaina_main_sheet3 = {
-		tip = "港区时尚特刊"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.resource_max_tip_shop = {
-		tip = "无法购买资源"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_add_time = {
-		tip = "兑换可用时间"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_removable = {
-		tip = "(拖动屏幕左侧移动，靠近角色吧）"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equip_info_20 = {
-		tip = "舰载机航速"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.intimacy_desc_propose = {
-		tip = "爱为引路之灯，情乃系心之线\n期盼对方之笑容，祈愿对方之期盼\n相互尊重、相互信任、相互守望，直至永远\n至此，命运结而为一，誓约成立\n                                         誓约日 $1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.exchange_item_success = {
-		tip = "兑换成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equip_info_26 = {
-		tip = "技能更换为"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_cost_book = {
-		tip = "<color=#92fc63><icon name=weituo w=0.7 h=0.7/>$1作战全权委托书</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_cost_oil = {
-		tip = "<color=#92fc63><icon name=oil w=0.7 h=0.7/>$1石油</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_manage_title = {
-		tip = "店铺经营"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.entrance_maintain = {
-		tip = "当前功能正在维护中……"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.jp6th_lihoushan_pt1 = {
-		tip = "可获得奖励的游玩次数"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_cost_time = {
-		tip = "剩余可用时间"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.clue_title_1 = {
-		tip = "地点情报"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_time_left = {
-		tip = "委托所需时间"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.msgbox_text_cancel_fight = {
-		tip = "退出战斗"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_book_max_reached = {
-		tip = "委托书数量不足"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_success_cnt_title = {
-		tip = "中标局数"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_remould_warning_520044 = {
-		tip = "此次改造操作后舰艇类型变化为：\n导弹驱逐舰（先锋舰队模式）\n舰船数值及特性将有部分调整\n是否确认继续操作？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_formationUI_fleetName_7 = {
-		tip = "T3 后勤中心(黄昏)"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_cnt_book = {
-		tip = "使用委托书"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_interAction_no_open = {
-		tip = "家具互动尚未开启"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.indexsort_index = {
-		tip = "索引"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_remould_warning_521034 = {
-		tip = "此次改造操作后舰艇类型变化为：\n导弹驱逐舰（主力舰队模式）\n舰船数值及特性将有部分调整\n是否确认继续操作？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.player_changeManifesto_ok = {
-		tip = "更换宣言成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_theme_word_apply = {
-		tip = "布置"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_item_type1 = {
-		tip = "书籍"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_tech_empty = {
-		tip = "待开启"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.err_cloth_change_noship = {
-		tip = "未获得$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_dec_en = {
-		tip = "HANDOVER."
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.activity_yanhua_tip6 = {
-		tip = "今日制作次数已用完~"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.pray_build_help = {
-		tip = {
-			{
-				info = "活动说明：\n"
-			},
-			{
-				info = "1.指挥官可以从轻型建造、重型建造、特型建造中\n任选一个构建为祈愿建造"
-			},
-			{
-				info = "2.祈愿建造中各稀有度出现概率与通常建造相同："
-			},
-			{
-				info = "轻型建造:<color=#ffde38>超稀有</color>:7%  <color=#d797ff>精锐</color>:12%  <color=#3dc6ff>稀有</color>:26%  普通:55%"
-			},
-			{
-				info = "重型建造:<color=#ff5e39>海上传奇舰船</color>：1.2%  <color=#ffde38>超稀有舰船</color>：7%  <color=#d797ff>精锐舰船</color>：12%  <color=#3dc6ff>稀有舰船</color>：51%  普通舰船：28.8%"
-			},
-			{
-				info = "特型建造:<color=#ff5e39>海上传奇舰船</color>：1.2%  <color=#ffde38>超稀有舰船</color>：7%  <color=#d797ff>精锐舰船</color>：12%  <color=#3dc6ff>稀有舰船</color>：51%  普通舰船：28.8%"
-			},
-			{
-				info = "3.构建时指挥官可以查看该建造中所有可出现角色列表，仅有重型建造及特型建造内包含<color=#ff5e39>海上传奇舰船</color>角色"
-			},
-			{
-				info = "4.指挥官可以从中选择2名角色作为祈愿角色，其中仅能最多选择1名<color=#ff5e39>海上传奇舰船</color>角色"
-			},
-			{
-				info = "5.可选名单仅包含7月10日前常驻加入对应建造的角色"
-			},
-			{
-				info = "6.有建造解锁条件的角色无法被选为祈愿角色，\n不会在祈愿建造中出现。"
-			},
-			{
-				info = "7.所选祈愿角色的建造概率因稀有度差异而有所不同"
-			},
-			{
-				info = "<color=#ff5e39>海上传奇舰船</color>：1.2%  <color=#ffde38>超稀有</color>:2.0%  <color=#d797ff>精锐</color>:2.5%  <color=#3dc6ff>稀有</color>:2.5%  普通:2.5%"
-			},
-			{
-				info = "8.选择完2名角色后，才算构建祈愿建造成功"
-			},
-			{
-				info = "9.祈愿建造构建完成后，活动期间内不可进行修改"
-			},
-			{
-				info = "10.祈愿建造的消耗与所选建造的消耗相同建造后的\n角色进入队列等待，可以使用快速完成工具"
-			},
-			{
-				info = "11.进行祈愿建造也可以积累常驻UR兑换点数"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_target_lock_tip = {
-		tip = "当前阶段目标已设定，不可修改"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_remould_warning_301934 = {
-		tip = "此次改造操作后<color=#92fc63>【防空炮底座+1】</color>\n<color=#92fc63>【防空炮武器效率+40%】</color>\n是否确认继续操作？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.setting_label_licence = {
-		tip = "用户协议"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_mood_desc4 = {
-		tip = "当前心情阶段：心花怒放  <color=#72bc42>收益增加40%%</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.nier_core_countdown = {
-		tip = "活动时间剩余：$1天$2小时"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_theme_template_collection_cnt_max = {
-		tip = "当前收藏已达到上限"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.main_mailLayer_mailBoxClear = {
-		tip = "邮箱已被清空"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.SkinDiscountHelp_Carnival = {
-		tip = {
-			{
-				info = "1.活动期间，以<color=#92fc63>原价</color>（不使用换装折扣券）购买一件「宴会礼服」系列换装或一个换装礼盒(宴会礼服)时，可领取一张<color=#92fc63>换装折扣券（宴会礼服）</color>\n2.<color=#92fc63>换装折扣券（宴会礼服）</color>可用于购买「宴会礼服」系列内任意换装时抵扣300钻石（购买福袋时不可抵扣）\n3.未使用的<color=#92fc63>换装折扣券（宴会礼服）</color>将会在活动结束后（2026年4月8日23:59:59）消失"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.other_world_task_type_daily = {
-		tip = "每日任务"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.help_equipment = {
-		tip = {
-			{
-				info = "不同级别的角色可以装备的武器口径也各不相同：\n\n· 140mm以下的舰炮：\n作为驱逐和部分轻巡的主炮，以及战列、战巡、重巡、轻巡的副炮使用。\n\n· 140mm以上，200mm以下的舰炮：\n作为轻巡的主炮，以及部分战列的副炮使用。\n\n· 200mm以上，283mm以下的舰炮：\n作为重巡的主炮使用。\n\n· 283mm以上的舰炮：\n作为战列、战巡的主炮使用。\n\n· 鱼雷可以作为驱逐、部分轻巡和部分重巡的副武器使用。\n\n· 防空炮可以被大部分舰船使用。\n\n· 根据航母角色身上的装备栏不同，可以装备不同的舰载机。\n\n· 部分角色有特殊性能，可以装备不适用于自身舰种的装备\n\n· 回避上限：舰载机被敌方防空舰攻击时回避其攻击的几率上限\n\n舰载机回避率由舰载机、装备舰载机的航母航空值和敌方防空舰防空值决定\n\n· 远程防空炮的防空机制说明：\n        远程防空炮仅有战列、战巡、航战类型角色的防空炮栏位可以装备\n将根据队伍中带有的远程防空炮的伤害、射速、索敌范围、索敌角度、伤害范围、瞄准提前量等参数，综合计算出一个实际攻击的远程防空炮\n        整合后的远程防空炮，将由一名装备了远程防空炮的角色发射，优先选择旗舰作为发射角色\n        远程防空炮通过综合后的索敌范围、索敌角度形成扇面形的索敌区域。敌方进入索敌区域后，会对其开火\n        远程防空炮开火时，会根据综合后的瞄准提前量，调整目标位置开火，对目标位置造成范围伤害（依据综合后的伤害范围）\n        远程防空炮对命中单位的伤害计算规则与近程防空炮一致\n\n· 外观装备可以用于改变对应的装备发射效果。\n（外观装备不占用仓库位置）   "
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_agora_save_success = {
-		tip = "保存成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equip_info_3 = {
-		tip = "射速"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.spweapon_tip_gold_no_enough = {
-		tip = "物资不足"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.class_attr_getproficiency = {
-		tip = "熟练度获取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_headline = {
-		tip = "作战委托"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_shop_tag6 = {
-		tip = "解锁互动游戏"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cruise_task_help_2202 = {
-		tip = {
-			{
-				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n    2022.2.1 0点 ~ 2022.3.31 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.exchangecode_use_error_6 = {
-		tip = "已到使用上限"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_bar_quick_game = {
-		tip = "快速游戏"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.refresh_shopStreet_erro = {
-		tip = "手动刷新失败"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_game_match_warning = {
-		tip = "提前退出对局，不参与当局收益结算，仅扣除门票 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_unlock_tip = {
-		tip = "通关主线1-3后开放"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_play_erro = {
-		tip = "陪玩失败$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_char_talk8 = {
-		tip = "目标已从视野内消失"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_char_talk7 = {
-		tip = "好像要跟丢了……"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_shop_must_select_goods = {
-		tip = "请选择想要兑换的商品："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.levelscene_airexpel_select_boss = {
-		tip = "无法选择敌方旗舰作为目标"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_char_talk6 = {
-		tip = "报告，已顺利执行收容"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_order_btn_staff = {
-		tip = "分配店员"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.challenge_exit_warning = {
-		tip = "退出挑战关卡战斗，将重置挑战并直接结算至当前关卡前的得分\n是否确定退出挑战？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.roll_attr_list = {
-		tip = {
-			"交涉",
-			"急救",
-			"META研究",
-			"塞壬研究",
-			"情报分析",
-			"机械维修",
-			"药理学",
-			"民俗研究",
-			"心理学",
-			"地质学",
-			"开锁",
-			"观察力",
-			"潜行",
-			"奔跑",
-			"潜水",
-			"机甲驾驶",
-			"战术研究",
-			"格斗",
-			"射击",
-			"荒野求生",
-			"魔方研究",
-			"危机感应",
-			"魅惑术",
-			"钓鱼",
-			"法律学",
-			"量产型驾驶",
-			"舰装维修",
-			"陷阱制作",
-			"炮术",
-			"天文学",
-			"密码学",
-			"法律研究",
-			"烹饪",
-			"石油勘探",
-			"快速阅读",
-			"导航学",
-			"骑术",
-			"催眠术",
-			"追踪术",
-			"语言学",
-			"攀爬",
-			"物品整理",
-			"时间规划",
-			"文件处理",
-			"舰队集结",
-			"后勤调度",
-			"外交学",
-			"养生术",
-			"农学",
-			"土木工程学",
-			"战场指挥"
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shops_msgbox_exchange_count = {
-		tip = "兑换数量:"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.NewMusic_4 = {
-		tip = "暂无符合条件的专辑"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_char_talk4 = {
-		tip = "抓住目标了！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ShiningMagicCoreActivityUI_subtitle_1 = {
-		tip = "闪耀的“魔法”"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_second = {
-		tip = "秒"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cryptolalia_lock_res = {
-		tip = "尚未获得资源"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_resourceSiteMediator_shipState_same = {
-		tip = "不能选择相同的船"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blueprint_mod_success = {
-		tip = "开发成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_furnitrue_type_decoration = {
-		tip = "装饰"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_char_talk3 = {
-		tip = "报告，目标就在附近区域"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_char_talk2 = {
-		tip = "发现目标，准备实行收容"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_char_talk1 = {
-		tip = "已接近目标，收容行动即将开始"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.text_prepage = {
-		tip = "上一页"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["260908activity_shop_title"] = {
-		tip = "幽影迷城"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.draw_medium_luck_1 = {
-		tip = "看来会是顺利的一天喵"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_agora_save_theme = {
-		tip = "保存模板"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.liner_schedule_award_tip2 = {
-		tip = "当日日程完成奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_3Dshop_chara_set = {
-		tip = "设置默认角色"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.military_shop_title = {
-		tip = "军需"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_shipNation_bili = {
-		tip = "哔哩哔哩"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.change_player_name_subtitle = {
-		tip = "请输入名字"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_settle_escape = {
-		tip = "敌方幽影已逃离包围"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_settle_timeout = {
-		tip = "时间耗尽"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equip_ammo_type_6 = {
-		tip = "三式弹"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.help_music_game = {
-		tip = {
-			{
-				info = "<size=31><color=#92fc63>TIPS：\n没有演出次数也可以进行游戏，但无法收集演唱音符</color></size>\n\n1.点击开始演出，在3秒的倒计时后开始游戏，完成<color=#92fc63>B</color>以\n上评价即可收集演唱音符\n2.当音符到达谱面最中间时，按下对应按键进行演出\n3.简单模式：\n3.1.所有音符单击屏幕即可演出\n3.2.无论点击左右半屏均可进行演出\n4.困难模式：\n4.1.屏幕左右半屏分边对应左侧(蓝色)、右侧(红色)音符\n4.2.音符后跟随的白色长条代表需要长按直至长条结束，若提前结束长按则会获得good评价\n4.3.黄色音符需要两侧同时点击\n5.在歌曲选择界面，可以调整音符的平移速度，1x为最\n慢，4x为最快\n6.根据演出时机，会有不同的评价，perfect获得<color=#92fc63>600</color>分，\ngood获得<color=#92fc63>300</color>分，miss不得分\n7.perfect和good为有效演出，均可累计combo，累计\ncombo达到10/20/40/60/80/100时，分别为每次有效\n演出额外附加<color=#92fc63>100</color>分\n8.FullCombo额外获得<color=#92fc63>5000</color>分"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_settle_arrest = {
-		tip = "出动我方幽影数量：$1\n收容敌方幽影数量：$2"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_combo_unlock = {
-		tip = "套餐制作已解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.littleChaijun_npc = {
-		tip = {
-			{
-				info = "「奶油曲奇带夹心！」说明："
-			},
-			{
-				info = "1.活动期间，玩家可获得临时npc角色「小柴郡」，临时角色不可誓约、不可退役、不可被选为强化突破材料。"
-			},
-			{
-				info = "2.活动期间，完成活动任务，可获得「奶油曲奇」奖励，赠送「奶油曲奇」可累积临时npc角色「小柴郡」的友好度。"
-			},
-			{
-				info = "3.4月17日为止，每日解锁1个可达成的友好度阶段。"
-			},
-			{
-				info = "4.在活动结束前累计获得10000点友好度，可领取奖励并将临时角色「小柴郡」转化为永久角色。"
-			},
-			{
-				info = "5.在活动结束后，未完成转化的临时角色「小柴郡」将离开港区，不返还已经消耗的强化、突破等培养材料。"
-			},
-			{
-				info = "6.npc角色无法参与大型作战。"
-			},
-			{
-				info = "7.npc角色无法参与大舰队作战中的事件派遣、攻坚队和首领战。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.aprilfool_2026_cd = {
-		tip = "冷却时间"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_pt_tip = {
-		tip = "已获得："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_backyardGranaryLayer_error_entendFail = {
-		tip = "<color=#92fc63>扩充失败,资源不足</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loveletter_recover_tip7 = {
-		tip = "检查完毕，邮箱中已有对应的情人节邮件，不可使用恢复功能。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.levelScene_coastalgun_help_tip = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/coastalgun_1",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/coastalgun_2",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 836,
-				y = 740
-			},
-			windowPos = {
-				y = 15
-			},
-			helpSize = {
-				x = 836,
-				y = 660
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.meta_voice_name_feeling2 = {
-		tip = "调率"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.resource_max_tip_retire_1 = {
-		tip = "退役将无法正常获得石油，是否继续退役？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reduce_sp3_pass_count = {
-		tip = "累计通关sp3次数："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ryza_ui_show_acess = {
-		tip = "查看\n获取途径"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_settle_statistics = {
-		tip = "任务统计"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_settle_fail_tips = {
-		tip = "TIPS：尝试根据敌人的行动偏好选择应对幽影，或派遣速度更快的幽影"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blueprint_simulation_confirm_49904 = {
-		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n试作型三联装305mmSKC39主炮\n四联装533mm磁性鱼雷\n双联105mmSKC高炮\n</color></size>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.activityboss_sp_score_bonus = {
-		tip = "分数加成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shadowcitycollectpage_title_2 = {
-		tip = "主题家具"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.answer_exit_tip = {
-		tip = "正在答题中，是否退出？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_pick_speed = {
-		tip = "速度加快！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.l2d_tip_on = {
-		tip = "Live2D交互提示已开启"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.report_cannot_comment_level_2 = {
-		tip = "当前处于评论受限状态，无法发送评论！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_ticket_use = {
-		tip = "使用加速券"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_season_charts = {
-		tip = "开发排行榜"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_bag_upgrade_max_level = {
-		tip = "已经达到满级"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equip_add = {
-		tip = "— 点击添加装备 —"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cruise_task_phase = {
-		tip = "巡游进度 | PHASE.$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_is_in_fleet_already = {
-		tip = "该指挥喵已在其他编队中～"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.qingdianguangchang_help = {
-		tip = {
-			{
-				info = "活动时间：2020.9.17-10.12\n活动规则：\n1.9月23日为止每天零点解锁1个任务，完成活动任务可以\n获得「庆典建材」、「探索点数」及奖励，活动任务可累\n积\n2.消耗「庆典建材」可以在庆典广场中升级建筑，每种建\n筑会提供不同的BUFF加成\n3.每种建筑分为三个等级，随着等级的提升，提供的\nBUFF加成也会增加\n4.可升级建筑有四种：\n啾啾咖啡\n啾啾模型店\n啾啾书店\n啾啾游戏店"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.meta_class_t_level_1 = {
-		tip = "破敌之炬"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.text_noRes_tip = {
-		tip = "还需要:$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.test_ship_upgrade_tip = {
-		tip = "布里无法进行突破"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.resource_max_tip_event = {
-		tip = "无法领取委托奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.collect_chapter_is_activation = {
-		tip = "有其他关卡正在攻略中，是否撤退?"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_box_was_finished = {
-		tip = "该喵箱已训练完成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.exercise_replace_rivals_ok_tip = {
-		tip = "更新对手成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_game_speed_up_tip = {
-		tip = "剩余时间不足30秒，行动速度提升！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_unlock_date_tip = {
-		tip = "$1月$2日解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.elite_condition_dodge = {
-		tip = "机动总值"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.firend_relieve_blacklist_tip = {
-		tip = "确定将玩家$1从黑名单移除？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.feast_label_give_invitation = {
-		tip = "赠送邀请函"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ssssmedal_desc1 = {
-		tip = "名为「漫游」的探索者特化武装，行动迅捷，是海洋竞速达人"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.res_cartoon_new_tip = {
-		tip = "本次更新新增了$1张漫画"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.meta_energy_preview_tip = {
-		tip = "*不包含好感度及誓约等额外加成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_deploy_empty = {
-		tip = "请至少部署一名我方幽影"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_ship_type_3 = {
-		tip = "机动"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_create_error_nomanifesto = {
-		tip = "大舰队宣言不能为空"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_ship_type_2 = {
-		tip = "预判"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_room_filtertitle3 = {
-		tip = "状态"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_shipModMediator_noticeSameButLargerStar = {
-		tip = "相同但星级较高"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.LiquorFloor_update_unlock = {
-		tip = "客栈等级达到$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_votes = {
-		tip = "得票数量"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.danmachi_award_3 = {
-		tip = "外观装备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_angry = {
-		tip = "<color=#E40006>生气</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equipcode_share_errorcode7 = {
-		tip = "今天已经分享过该船的配装方案了"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.challenge_total_score = {
-		tip = "最高得分：$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_theme_total_print = {
-		tip = "总价"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_word_guild = {
-		tip = "大舰队"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.pray_build_UR_warning = {
-		tip = "仅能最多选择1名<color=#ff5e39>海上传奇舰船</color>角色"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_automode_setting_new_1_5 = {
-		tip = "全部"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.wwf_bamboo_tip1 = {
-		tip = "大宝的伙伴（宁海篇）"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_event_is_finish = {
-		tip = "事件已完成，参与事件的成员请到作战报告内领取奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.already_have_the_skin = {
-		tip = "已经拥有该换装"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.words_settings_resolve_equip = {
-		tip = "拆解装备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tactics_continue_to_learn_other_skill = {
-		tip = "是否继续学习该角色技能？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.black5_bundle_purchased = {
-		tip = "已购买"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shadowcitycollectpage_toggle_3 = {
-		tip = "外观装备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_need_star = {
-		tip = "需突破至$1星"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.MonopolyCar2024Game_title1 = {
-		tip = "完成次数"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blueprint_shipperformance = {
-		tip = "舰船性能"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_level_type_2 = {
-		tip = "危险"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.main_navalAcademyScene_work_done = {
-		tip = "暂时没有可以接受的任务哦"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_level_type_1 = {
-		tip = "可控"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_select_ship_title = {
-		tip = "部署我方幽影"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.holiday_tip_shop = {
-		tip = "重建补给站"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_select_level_title = {
-		tip = "选择关卡"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_filter_type1 = {
-		tip = "行程类型"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_help_greet = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/island_help_greet1",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/island_help_greet2",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_deploy_tip = {
-		tip = "选择位置，部署我方幽影"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_photo_hidecharacter = {
-		tip = "隐藏角色"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_select_ship_speed = {
-		tip = "速度：$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.apartment_level_unenough = {
-		tip = "等级$1解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_speed_level = {
-		tip = "<color=$1>$2</color>级"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_type_planner_1 = {
-		tip = "机动型"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.friend_relieveblacklist_success = {
-		tip = "移除黑名单成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.exchange_code_error_6 = {
-		tip = "兑换次数已用完"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.level_fleet_not_enough = {
-		tip = "该舰队没有成型，不能出击"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.levelScene_activate_remaster = {
-		tip = "进入所选关卡需要消耗<color=#ffde38>档案秘钥x1</color>，\n是否进入？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_text_luodeni_1 = {
-		tip = "随着「罗德尼」减少，罗德尼·META获得了<color=#f1f102>强化</color>。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.common_go_to_analyze = {
-		tip = "前往解析"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_instruction_redeploy_1 = {
-		tip = "当前海域无法进行舰队部署，请前往我方港口海域"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_type_ambusher_1 = {
-		tip = "预判型"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_boss_challenge_cnt = {
-		tip = "挑战人数"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_type_chaser_1 = {
-		tip = "追击型"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["7th_main_tip"] = {
-		tip = {
-			{
-				info = "活动规则：\n·<color=#92fc63>5.21-6.13维护</color>期间开启限时活动「假日！心跳！大邮轮！」\n·指挥官可以通过邮轮探索，完成航海日志，获得限定<color=#92fc63>头像框</color>、<color=#92fc63>聊天气泡</color>、<color=#92fc63>纪念章</color>等奖励\n·5.27为止，每日可获得一次「啾啾水管工」游戏次数，参与游戏可获取「假日邮轮纪念票」与「审判庭事件报告书」\n·累计7张「假日邮轮纪念票」可获得限定道具<color=#92fc63>「7th庆典邀请函」</color>\n"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equip_part_main_title = {
-		tip = "适用(主炮)"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_resume_close_1 = {
-		tip = "收起简历"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_draw_sort = {
-		tip = "奖励获取顺序设置成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.game_ticket_max_all = {
-		tip = "当前游戏奖券持有数量即将达到上限，继续游玩可能会有部分奖券无法获得，是否继续游玩"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.index_equip = {
-		tip = "装备中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.yumia_stronghold_3 = {
-		tip = "舒适度"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.five_shujuhuigu1 = {
-		tip = "推进至$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_resume_close = {
-		tip = "点击X或空白处可关闭弹窗"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.task_get = {
-		tip = "领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_resume_ai_type = {
-		tip = "追击习惯"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_site_drop_reduce = {
-		tip = "$1降低 $2 ▶ $3  减少了$4"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.islandnode_tips9 = {
-		tip = "请指挥官提高海岛据点等级以解锁更多后续主线事件~！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_unhire_role = {
-		tip = "该幽影尚未入职，请先完成面试"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_search = {
-		tip = "搜索"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.LiquorFloorTaskUI_title = {
-		tip = "经营要务"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ssssmedal_name = {
-		tip = "<color=#946EFF>名字：</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_unlock_role = {
-		tip = "该幽影尚未解锁，请先前往「幽影迷城」剧情模式阅读对应剧情"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.yumia_buff_4 = {
-		tip = "核心等级<color=#7bd2ceff>LV.$1</color>解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_equipment_rarity = {
-		tip = "稀有度"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_hired_role = {
-		tip = "已入职"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.GeZiURCoreActivityUI_subtitle_2 = {
-		tip = "深潜补给站"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_anyone_is_in_fleet = {
-		tip = "材料存在编队中的指挥喵"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_chara_gather_money = {
-		tip = "消耗资金"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_result_continue = {
-		tip = "点击继续"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_ship_order_delegate_auto_refresh_time = {
-		tip = "委托列表自动刷新时间："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_level_upgrade = {
-		tip = "升级"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_visit_search_mineid = {
-		tip = "我的ID"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_count = {
-		tip = "$1个"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.grapihcs3d_setting_shader_quality_optionname1 = {
-		tip = "高"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_point_name_type1 = {
-		tip = "城市地标"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loveletter2018_ui_3 = {
-		tip = "注意：切换次数仅一次，切换后不可更改"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.workbench_tips7 = {
-		tip = "素材"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_shop_reach_last_page = {
-		tip = "本次排序已经没有更多主题了"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.technology_mission_unfinish = {
-		tip = "条件未达成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_story_name = {
-		tip = "指挥官"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cryptolalia_download_task_already_exists = {
-		tip = "$1密语正在下载中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_favourite_increased = {
-		tip = "与$1的共感增加了！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dal_story_tip_name_en_5 = {
-		tip = "AREA-5"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.technology_finish_success = {
-		tip = "完成研发成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_remaining_gifts = {
-		tip = "希望的旋律：$1个"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_map_dangerous = {
-		tip = "未配置tip"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.wwf_bamboo_help = {
-		tip = {
-			{
-				info = "活动时间：<color=#92fc63>2021.3.12-2021.3.25</color>\n活动简介：\n1.活动分为<color=#92fc63>大宝的伙伴（宁海篇）</color>和<color=#92fc63>二宝的伙伴（平海篇）</color>两个部分，点击页面右下方按钮可以进行切换\n2.活动期间完成任务可以获取<color=#92fc63>美味竹子</color>，消耗美味竹子照顾大熊猫达到指定亲密度可以领取奖励\n3.指挥官点击页面左下方美味竹子图标可以查看任务列表，任务分为三类：\n①活动任务：活动期间只可完成一次\n②每日任务：活动期间每天零点刷新\n③每周任务：活动期间每周一零点刷新"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.meta_learn_skill = {
-		tip = "习得技能：$1(未使用)"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.couplete_fail_2 = {
-		tip = "唔……好像不太押韵呢。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.course_proficiency_tip = {
-		tip = "完成三阶突破的<material=outline c=#3D3D3DFF x1y-1><color=#92fc63FF>$1级</color></material>角色，出击时将获取等于出击经验<material=outline c=#3D3D3DFF x1y-1><color=#92fc63FF>$2%</color></material>的熟练度"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_replace_talent_not_exist = {
-		tip = "替换的天赋存在"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_select_logistics_sys = {
-		tip = "选择后勤系统"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_deploy = {
-		tip = "现场调度"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_support = {
-		tip = "后勤补给"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.friend_event_count = {
-		tip = "完成委托:"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.unique_ship_tip2 = {
-		tip = "包含<color=#92fc63>唯一</color>角色，请输入<color=#92fc63>$1</color>进行确认"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_archive = {
-		tip = "幽影档案"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_notExist = {
-		tip = "不存在"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["20260908gameplay_main_window"] = {
-		tip = {
-			{
-				info = "玩法说明："
-			},
-			{
-				info = "1.在<color=#92fc63>「幽影面试」</color>中消耗<color=#92fc63>「OPA招募函」</color>招募已解锁的幽影，可通过完成任务获取「OPA招募函」；部分幽影需先阅读「幽影迷城」指定剧情后解锁。"
-			},
-			{
-				info = "2.收容玩法关卡分为「可控」与「危险」两种难度。首次通关任意「可控」关卡后解锁「危险」关卡；活动开始后前7日，两种难度每日各解锁2关，共各14关。"
-			},
-			{
-				info = "3.行动前需部署至少1名已入职的我方幽影并选择空投。「可控」关卡可选择1种空投，「危险」关卡可选择2种空投。"
-			},
-			{
-				info = "4.行动中可选择位置投放空投，为我方幽影提供增益或部署路障；在时限内收容全部敌方幽影即可通关，剩余时间越多，通关评价越高。"
-			},
-			{
-				info = "5.在<color=#92fc63>「现场调度」</color>中消耗「调查经费」升级空投；每次升级都会增加对应空投在每场行动中的可使用次数。"
-			},
-			{
-				info = "6.在<color=#92fc63>「后勤补给」</color>中可补充「希望的旋律」或购买「速行补给」；每次购买「速行补给」都会永久提高本活动中我方幽影的移动速度。"
-			},
-			{
-				info = "7.在<color=#92fc63>「幽影档案」</color>中向已入职幽影赠送「希望的旋律」可提升共感。每赠送2份「希望的旋律」，共感提升1级，最高5级，每次升级均会解锁一段对应剧情。"
-			},
-			{
-				info = "8.首次通关关卡及完成活动任务可获得「调查经费」，累计获取调查经费可获得限定奖励。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ShiningMagicCoreActivityUI_subtitle_4 = {
-		tip = "动员指令"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ShiningMagicCoreActivityUI_subtitle_3 = {
-		tip = "纪念签到"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.activity_holiday_function_lock = {
-		tip = "随着重建进度推进解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shiningmagicsignpage_sign_remain = {
-		tip = "剩余可签到次数："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.main_mailLayer_noAttach = {
-		tip = "无附件"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_should_input_keyword = {
-		tip = "尚未输入关键字"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_result_toggle_on = {
-		tip = "潜 艇 编 队"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_profile_label_common = {
-		tip = "通用"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_talk = {
-		tip = "对话"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loveactivity_ui_4_1 = {
-		tip = "是否给予<color=#3DC6FFFF>$1</color>额外<color=#3DC6FFFF>500</color>甜蜜回忆？\n 给予后<color=#FF5C5CFF>无法更改</color>，注意选定邀约角色哦。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_backyardShipInfoMediator_error_vanguardFleetOnlyOneShip = {
-		tip = "先锋编队必须存在一艘船"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_production_harvestable = {
-		tip = "可收获"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_gift_title = {
-		tip = "优惠礼包"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_add_temp_bag = {
-		tip = "以下物品将存入临时仓库"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_cancel_tech_tip = {
-		tip = "正在取消【$1】的研发，取消后当前进度保留，但在再次开启任意项目研发前，军需筹备不再获得筹备进度"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shadowcitycollectpage_title_4 = {
-		tip = "活动期间限定奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.avatar_upgrad_1 = {
-		tip = "一阶突破的"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.fightfail_up = {
-		tip = "是否退出本次战斗以前往其他关卡进行战斗<color=#92fc63>提升等级</color>？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cruise_task_help_2506 = {
-		tip = {
-			{
-				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n 2025.6.1 0点 ~ 2025.7.31 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.destory_ship_input_erro = {
-		tip = "请输入正确的确认文本后进行拆解"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.roll_reward_word6 = {
-		tip = "第五幕"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shadowcitycollectpage_title_3 = {
-		tip = "外观装备箱"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.last_building_not_shown = {
-		tip = "上次建造时未能展示的已获取角色"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.bismarck_award_tip = {
-		tip = "完成所有条件后获得奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_soundfiles_update_failed = {
-		tip = "语音包更新失败"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_appellation_waring1 = {
-		tip = "当前称呼存在屏蔽字"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shadowcitycollectpage_title_1 = {
-		tip = "纪念章"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ShadowCityCoreActivityUI_subtitle_2 = {
-		tip = "都市求职大作战"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.SardiniaSPCoreActivityUI_fleetconfirm = {
-		tip = "当前编队为空，是否导入上一关编队？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.returner_help = {
-		tip = {
-			{
-				info = "活动说明：\n\n被邀请者：\n回归指挥官：\n在2026年8月26日至9月8日维护期间没有过登录行为的\n指挥官\n新人指挥官：\n在2026年9月8日至9月30日23:59:59期间新注册的指挥官\n满足被邀请资格的指挥官在活动期间登录可在特别活动页内输入邀请者的UID参与活动\n邀请者：\n2026年8月26日至9月8日维护前有过登录行为的指挥官\n邀请者可以使用自己的UID邀请满足被邀请资格的指挥官参与活动\n召集指挥官：\n单个邀请者最多可邀请两位指挥官，在其完成专属任务后可获得集结积分。召集信号发布后还可以解锁邀请者专属任务，完成任务后也可获得集结积分。集结积分达到指定数值后可以获得丰富奖励。\n被邀请者在输入邀请指挥官的UID后，即可激活专属任务。\n完成专属任务可获得丰富奖励并为邀请者提供集结积分。\n邀请可跨港区进行，但无法跨区服进行。\nUID：\n司令部为每位指挥官下发的唯一身份证明，可以从个人信息页进行查看"
-			},
-			{
-				info = "UID发布及匹配系统："
-			},
-			{
-				info = "邀请者：\n可以点击【召集信息发布】按钮，将自身的UID信息发布至系统，为被邀请者提供快速匹配。\n<color=#ff5c5c>召集信息发布后将无法撤销</color>"
-			},
-			{
-				info = "被邀请者：\n可以点击【匹配并绑定】按钮，随机与系统中一名邀请者的UID信息进行快速绑定。\n<color=#ff5c5c>绑定成功后将无法变更</color>"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ShadowCityCoreActivityUI_subtitle_1 = {
-		tip = "作战准备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.event_worldboss_0827_title_en = {
-		tip = "JOINT OPERATION"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_boss_no_select_archives = {
-		tip = "请先在信标档案中开启解析"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blackfriday_gift = {
-		tip = "促销礼包"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_levelScene_noRaderCount = {
-		tip = "扫描次数不足"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_fleet_choose = {
-		tip = "<color=#80e742>在大型作战中，战斗将不会影响心情与消耗石油</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_levelScene_chapter_lock = {
-		tip = "目标关卡尚未开放，无法挑战。请通关<color=#92fc63>前置关卡</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.choose_secretary_change_to_this_ship = {
-		tip = "请选择需要放入的位置"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.destroy_high_intensify_tip = {
-		tip = "<color=#92fc63>$1经过强化</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_enter_island_ban = {
-		tip = "禁止访问"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_automode_setting_all_2_3 = {
-		tip = "满200点提示"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.story_autoplay_setting_label = {
-		tip = "剧情自动播放"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.autofight_tip_bigworld_loop = {
-		tip = "因目标点无法抵达，自律寻敌已终止。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_help_manage = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/island_help_manage1",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/island_help_manage2",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/island_help_manage3",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/island_help_manage4",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/island_help_manage5",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.spweapon_tip_type = {
-		tip = "适配舰种"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.event_worldboss_0827_title = {
-		tip = "特别演习"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.common_proficiency = {
-		tip = "效率"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.challenge_combat_score = {
-		tip = "本关得分：$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.star_require_enemy_text = {
-		tip = "距离达成「击破全部敌人」剩余：$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.StarsCityCoreActivityUI_subtitle_5 = {
-		tip = "星光城补给站"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.LeMarsReSkinPage_reward_target = {
-		tip = "当前消耗石油："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_skill_consume_title = {
-		tip = "消耗材料"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_go_shop = {
-		tip = "前往占星馆"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.intimacy_desc_1 = {
-		tip = "$1对你感到很失望"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_new_ptshop = {
-		tip = "补给商店"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loading_pic_btn = {
-		tip = "过场图"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["2023spring_minigame_tip6"] = {
-		tip = "$1解锁成功~"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.help_monopoly_car2026 = {
-		tip = {
-			{
-				info = " 活动说明："
-			},
-			{
-				info = "1. 活动期间，玩家每日登录可获得 3 次加速机会，完成活动每日任务可额外获得 2 次加速机会；"
-			},
-			{
-				info = "2. 玩家每次经过终点，可选择指定角色的其中一人作为协助者；"
-			},
-			{
-				info = "3. 玩家在投出特定点数、抵达指定格子时将触发协助者的不同台词；"
-			},
-			{
-				info = "4. 活动期间，玩家完成 9 圈比赛即可获得限定家具奖励；玩家首次与不同的协助者一同比赛时将获得物资 * 1000 奖励 "
-			},
-			{
-				info = "5. 游戏中，根据玩家所处位置可获得不同奖励 "
-			},
-			{
-				info = " 5km&11km ：获得一定数量物资；"
-			},
-			{
-				info = " 4km&9km ：获得一定数量石油；"
-			},
-			{
-				info = " 3km&7km ：触发随机事件；"
-			},
-			{
-				info = " 2km&6km：触发随机奖励；"
-			},
-			{
-				info = " 10km ：触发随机移动事件；"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_code = {
-		tip = "访问码"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.inform_level_limit = {
-		tip = "举报将在指挥官等级达到20级后开放"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mono_car_2026_toggle_story = {
-		tip = "剧情模式"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_season_review_titleone = {
-		tip = "开发季"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mono_car_2026_toggle_main = {
-		tip = "比赛模式"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mini_game_crossroad_score = {
-		tip = "分数："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_btn_target = {
-		tip = "目标"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.RapidSeasideMonopolyPage_award_loop3 = {
-		tip = "9LAP"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_new_during_minite = {
-		tip = "剩余$1分钟"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_card_edit_label = {
-		tip = "添加评价标签"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.vote_vote_count = {
-		tip = "$1票"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_naximofu_table = {
-		tip = "工房"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyarad_theme_replace = {
-		tip = "主题【$1】中部分家具正在被其他楼层使用，已跳过布置部分家具"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.RapidSeasideMonopolyPage_award_loop2 = {
-		tip = "6LAP"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ex_pass_use = {
-		tip = "使用"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.RapidSeasideMonopolyPage_award_loop1 = {
-		tip = "3LAP"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.RapidSeasideMonopolyPage_progress_tip = {
-		tip = "当前圈进度："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mail_manager_all = {
-		tip = "所有邮件"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.caibulin_tip5 = {
-		tip = "从作战中搜寻线索，目标1-4Burin！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.naval_academy_res_desc_shop = {
-		tip = "学院的小卖部，升级设施可以提高每日<color=#92fc63>金币的产量</color>和<color=#92fc63>库存上限</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.StarsCityMainPage_no_time = {
-		tip = "即将结束"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.levelScene_openCargo_erro = {
-		tip = "打开宝箱失败"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equip_ammo_type_1 = {
-		tip = "穿甲弹"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.StarsCityMainPage_res_day_time = {
-		tip = "剩余$1时"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.help_monopoly = {
-		tip = {
-			{
-				info = "活动说明："
-			},
-			{
-				info = "1.活动期间，玩家首日可获得4个骰子，此后每日24点可获得4个骰子；"
-			},
-			{
-				info = "2.玩家每投掷8次骰子，即可获得一个红包；"
-			},
-			{
-				info = "3.玩家获得的前7个红包为特殊红包（奖励丰厚），第8个及之后为普通红包；"
-			},
-			{
-				info = "4.活动期间，玩家还可以通过抚顺大冒险、鞍山绘图教室与厌战的特别训练活动中获得额外的骰子；"
-			},
-			{
-				info = "5.活动期间，玩家完成10圈大富翁游戏（第11次经过起点）即可获得金伯利换装【东煌之风】；"
-			},
-			{
-				info = "6.游戏中，根据玩家停留的格子可获得不同奖励，每次经过起点可获得200物资；"
-			},
-			{
-				info = "    ：获得一定数量物资；",
-				icon = {
-					path = "jinbi",
-					atlas = "attricon",
-					posY = 0,
-					scale = 0.19,
-					posX = 0
-				}
-			},
-			{
-				info = "    ：获得一定数量石油；",
-				icon = {
-					path = "shiyou",
-					atlas = "attricon",
-					posY = 0,
-					scale = 0.19,
-					posX = 0
-				}
-			},
-			{
-				info = "    ：触发随机事件；",
-				icon = {
-					path = "minyun",
-					atlas = "attricon",
-					posY = 0,
-					scale = 0.19,
-					posX = 0
-				}
-			},
-			{
-				info = "    ：触发随机奖励；",
-				icon = {
-					path = "daoju",
-					atlas = "attricon",
-					posY = 0,
-					scale = 0.19,
-					posX = 0
-				}
-			},
-			{
-				info = "    ：触发随机移动事件；",
-				icon = {
-					path = "teshu",
-					atlas = "attricon",
-					posY = 0,
-					scale = 0.19,
-					posX = 0
-				}
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_spoperation_item_2602_4 = {
-		tip = "风信子"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blackfriday_task = {
-		tip = "限时任务"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_network_timeout = {
-		tip = "网络环境异常，已退出对局"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.exchangecode_use_placeholder = {
-		tip = "仅限英文数字组合"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.escape_story_reward_count = {
-		tip = "通关全部剧情后可以获得限定纪念外观"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equip_info_11 = {
-		tip = "机枪射角"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_task_system_type3 = {
-		tip = "主线"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.roll_room5 = {
-		tip = "会客厅"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_proficiency = {
-		tip = "熟练度"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_game_rarity_5 = {
-		tip = "彩"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.levelScene_chapter_is_activation = {
-		tip = "关卡<color=#92fc63>$1</color>正在攻略中，\n请选择前往继续攻略或撤退"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_preCombatLayer_changeFormationError = {
-		tip = "试切换阵型出错，请检查阵型"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.escape_series_rank = {
-		tip = "排行榜"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_duty_tip_2 = {
-		tip = "<color=#C3C3C3>不可委任</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_start_event_consume_tip = {
-		tip = "是否确认花费$1大舰队物资开启“$2”？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_endless_stage = {
-		tip = "长伴模式"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ninja_game_wave = {
-		tip = "防线迎战波数"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.nier_a2_item_got = {
-		tip = "已领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.venusvolleyball_suspend_tip = {
-		tip = "是否继续游戏？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ConsumeGem_tip = {
-		tip = {
-			{
-				info = "远航回礼说明："
-			},
-			{
-				info = "1.活动期间，通过在游戏内消耗钻石，累计达到指定数量，可以在活动页面领取阶段奖励。"
-			},
-			{
-				info = "2.该活动仅消耗钻石生效，商店内的直购礼包不参与活动。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_tech_gold_no_enough = {
-		tip = "物资不足，无法学习该舰队科技"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_resourceSiteMediator_shipState_event = {
-		tip = "该角色在很远的地方进行委托任务哟~"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_plan_check_tip4 = {
-		tip = "行程所需金钱不足"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_getResource_emptry = {
-		tip = "你下手慢了..."
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.roll_times_left = {
-		tip = "剩余次数:$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.win_condition_display_qijian = {
-		tip = "击破敌方旗舰"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_ship_title_info = {
-		tip = "角色信息"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_relief_tip_2 = {
-		tip = "当前虚拟币少于500000，可领取竞拍补给：虚拟币*500000\n 今日可领取次数$1/$2"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_relief_tip = {
-		tip = "竞拍补给准备就绪，\n请指挥官注意查收。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.terminal_guardian_title = {
-		tip = "守护神"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_set_manifesto_success = {
-		tip = "修改成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.feast_res_window_title = {
-		tip = "详情"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_new_recommend = {
-		tip = "推荐"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.Normalbuild_URexchange_text4 = {
-		tip = "兑换角色"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_show_personal_event = {
-		tip = "显示个人事件"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_show_common_event = {
-		tip = "显示公共事件"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_event_exist_assult_ship = {
-		tip = "攻坚队的舰船无法参与事件"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.words_desc_create_inherit = {
-		tip = "进行敏感操作需要输入密码确认"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_collect_unlock = {
-		tip = "已解锁："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_save_video = {
-		tip = "录制已完成,\n是否保存该录像? "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.couplete_pair_6 = {
-		tip = "和风细雨兆丰年"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.MonopolyCar2024Game_lock_auto_tip = {
-		tip = "累计加速10次后解锁自动加速模式，当前已加速$1次"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.agora_belong_theme = {
-		tip = "主题：$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.towerclimbing_sign_help = {
-		tip = {
-			{
-				info = "活动规则：\n活动期间每日可获得一次可用次数，可用次数最多可以叠\n加7次\n1.在有可用次数的情况下参与啾啾大冒险会消耗掉可用次\n数并获得签到次数，集齐7次签到次数可以获得\n「三周年邀请函」\n2.可用次数可以在庆典广场页面右侧看到，签到进度可以\n通过点击庆典广场页面「邀请函」按钮查看\n3.在没有可用次数的情况下进行啾啾大冒险不会获得签到\n次数\n4.因为其他原因中途退出小游戏不会消耗可用次数，同时\n也不会获得任何奖励"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_settlement_value = {
-		tip = "藏品总价值"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.random_flag_ship = {
-		tip = "随机秘书舰"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_bid_keyboard_clear = {
-		tip = "归零"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.settings_pwd_label_open = {
-		tip = "开启"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_backyardShipInfoLayer_quest_quickAddEnergy = {
-		tip = "加速需要<color=#92fc63>消耗快速道具</color>,是否加速"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.attire_time_stamp = {
-		tip = "$1天$2小时$3分钟"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shipyard_button_2 = {
-		tip = "完成「秘密船厂」的全部建造任务后解锁 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_task_challenge = {
-		tip = "挑战"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_tip_quit_operation = {
-		tip = "正在参与大舰队作战，退出大舰队将损失已经消耗的大舰队作战次数(本月参与次数剩余：$1)，是否确认退出大舰队？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_make_unlock_tip = {
-		tip = "$1$2级解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_attr_air = {
-		tip = "航空"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.secretary_special_name = {
-		tip = "领航员-TB"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_collection_price_title = {
-		tip = "藏品总价值"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_collection_type_title = {
-		tip = "藏品种类"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_highest_profit_title = {
-		tip = "单局最高收益"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.course_exit_confirm = {
-		tip = "学生还没有开始上课，是否退出大讲堂？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_total_profit_title = {
-		tip = "总盈利"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.urdraw_complement = {
-		tip = "当前累计建造：<color=#92fc63>$1</color>\n剩余时间：<color=#ff5c5c>$2</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.help_battle_warspite = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/battle_warspite",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = false,
-			buttonsHeight = -130,
-			ImageMode = true,
-			windowSize = {
-				x = 836,
-				y = 740
-			},
-			windowPos = {
-				y = 15
-			},
-			helpSize = {
-				x = 1176,
-				y = 924
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_currency_title = {
-		tip = "持有虚拟币"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_mind_finish_title = {
-		tip = "已达成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.meta_award_get = {
-		tip = "可领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.feast_tip = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/feast_invitation_help1",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/feast_invitation_help2",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/feast_invitation_help3",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_matches_title = {
-		tip = "参与局数"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_modify_info_tip = {
-		tip = "是否使用<color=#92fc63><icon name=diamond w=0.7 h=0.7/>$1</color>钻石更改大舰队代号"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.couplete_help = {
-		tip = {
-			{
-				info = "活动规则：\n1.<color=#92fc63>2023.1.24</color>为止每日0点解锁1个新任务，完成后可解锁一副新对联，总计<color=#92fc63>7</color>副。春联的下联已被打乱，请指挥官将它调整为对应上联的正确排序吧。\n\n2.对联解锁后，指挥官可以拖动下联的文字调整顺序；成功出对可以获得红包奖励，完成所有对联获取逸仙专属设备<color=#92fc63>「梅之语」</color>\n\n对联规则说明：\n1.仄起平收，上联末尾字要仄音，下联尾字要平音。\n平音（ā）（á）\n仄音（ǎ）（à）\n例如：\n酒绿灯红辞旧岁——仄仄平平平仄仄\n莺歌燕舞庆新春——平平仄仄仄平平\n\n2.联上下联相同位置要求词性相对，内容相互关联。\n"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dal_main_sheet2_en = {
-		tip = "Milestone"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.activity_puzzle_get15 = {
-		tip = "<color=#92fc63FF>获得方式\n拼图任务6</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_resource_downloading = {
-		tip = "资源正在下载中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equip_info_29 = {
-		tip = "伤害属性类型"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_complete_item_tip = {
-		tip = "已压制所有海域，无法购买战役信息记录仪"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.energy_desc_normal = {
-		tip = "平常状态下，大家能发挥正常实力"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_tab_text_1 = {
-		tip = "竞拍时刻"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_rename_title = {
-		tip = "修改名称"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_mecha_task_description = {
-		tip = "6月11日为止，每天零点解锁1个任务\n完成七日活动任务，可获得限定指挥官装扮【核心链接】等奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_low_morale = {
-		tip = "当前舰队士气过低，无法与强敌战斗！\n提示：取得任意战斗胜利均可恢复舰队的士气。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_collection_title = {
-		tip = "藏品图鉴"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_queue_display = {
-		tip = "当前目标岛屿访客已达上限，进入等候队列中\n您在队列中的位置：$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_follower_cnt_max = {
-		tip = "跟随数量已达上限"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_production_selected_tip1 = {
-		tip = "暂无符合条件的角色"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_nengdai_minigame_behavior2 = {
-		tip = "画画 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battlepass_main_help_2304 = {
-		tip = {
-			{
-				info = "世界巡游(2023.4.1-2023.5.31)\n\n·<color=#92fc63>开放时间</color>\n    2023.4.1 0点 ~ 2023.5.31 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达100。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>「拉·加利索尼埃·META」</color>、<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>高级定向蓝图·五期</color>等奖励；\n    当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>沃克兰换装「异世界的“不速之客”</color>」、<color=#ff5c5c>钻石</color>等奖励；\n    购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n    注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>1500点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即5.31 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每周任务 \n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成大部分巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的完成券数量固定，与当前任务进度无关\n（4）「巡游任务快速完成券」不会随本期活动结束而消失\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_no_position_to_reponse_action = {
-		tip = "未找到合适的响应位置，已跳过动画"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.spweapon_tip_breakout_materal_check = {
-		tip = "请确认突破消耗材料后进行突破"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.apply_permission_record_audio_tip2 = {
-		tip = "您关闭了录音权限，需要到setting界面确认权限开启"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_privatechat_telephone_calllog = {
-		tip = "视频记录"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_assistant = {
-		tip = "形象展示"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.SardiniaSPCoreActivityUI_story_reward_count = {
-		tip = "点击角色，消耗<icon name=65812 w=0.4 h=0.4/><color=#10a7a9>(剩余数量$1)</color>进入拍摄剧情\n完成全部剧情后可获得纪念外观<color=#10a7a9>($2/8)</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.DAL_stage_label_data = {
-		tip = "海域情报"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_ticket = {
-		tip = "门票"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_visit_code = {
-		tip = "访问码"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_ok = {
-		tip = "确定"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_value = {
-		tip = "藏品价值"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_nengdai_minigame_day3 = {
-		tip = "周三"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_not_enough_assets = {
-		tip = "虚拟币要求：$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["2023Valentine_minigame_c"] = {
-		tip = "……指挥官，你真的要品尝这一份么？是不是重新做一份比较好……"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.series_enemy_empty_commander_main = {
-		tip = "暂无司令"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_pt_info = {
-		tip = "※奖励领取时间于8月12日24时截止"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_game_rarity_3 = {
-		tip = "紫"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.meta_unlock_skill_tip = {
-		tip = "习得$1的技能<color=#92fc63>$2</color>需要消耗以下技能书"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.retire_rarity = {
-		tip = "选择优先级$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mail_get_oneclick = {
-		tip = "一键领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ninja_game_buildcost = {
-		tip = "修复需消耗"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_text_yingxiv4_10 = {
-		tip = "战争骑士陷入了<color=#f1f102>瘫痪状态</color>，舰队可以随意开火"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_signin_task = {
-		tip = "任务"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.show_chat_warning = {
-		tip = "解除屏蔽聊天后将会显示收到的聊天信息，是否确定？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cook_game_constellation = {
-		tip = "上对甜品有概率让评委进入<color=#FFE555>【特殊状态】</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_collect_favor_plus = {
-		tip = "奖励：契合度+"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.intimacy_desc_1_buff = {
-		tip = "当前补正：无加成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_all_entry_title = {
-		tip = "已解读释义："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cultivating_plant_task_title = {
-		tip = "完成一周目："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_privatechat_welcome = {
-		tip = "邀请角色"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_ready = {
-		tip = "对局准备中，请稍等"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_block_emoji = {
-		tip = "屏蔽表情"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_settlement_dividend = {
-		tip = "分红"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_settlement_revenue = {
-		tip = "收益"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_round_instant_buy = {
-		tip = "当前轮次中标倍率：$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_sairen_description2 = {
-		tip = "当前海域塞壬控制力为<color=#ffde38>$1%</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_settlement_price = {
-		tip = "中标价"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_collection_title_en = {
-		tip = "Azur Lane"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_settlement_name = {
-		tip = "中标人"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_shipNation_link = {
-		tip = "联动"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_settlement_session = {
-		tip = "场次"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_settlement_quick = {
-		tip = "一键跳过"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_main_match_exit = {
-		tip = "是否确认取消匹配"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_vo_isCharacter = {
-		tip = "该角色是秘书舰，无法执行操作"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_order_ship_loadup_nores = {
-		tip = "数量不足"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_buy_collect_success = {
-		tip = "购买成功！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.meta_tactics_unlock = {
-		tip = "习得技能"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tec_speedup_help_tip = {
-		tip = "在研发加速功能中，可以将科研测试数据转化为技术测试所需经验，科研测试数据可以从研发加速任务获得"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_help = {
-		tip = {
-			{
-				info = "<color=#92fc63>「奢华！享梦！浮金湾！」</color>活动说明\n\n<b>玩法说明</b>：\n 1. 活动期间，指挥官可以为购物中心各楼层分配<color=#92fc63>「店员啾」</color>，以此提升对应楼层的服务评分。分配完毕后，点击<color=#92fc63>「开始经营」</color>即可开启活动，还可以查看各舰船对购物中心的评价，获取<color=#92fc63>「享梦心情」</color>。\n 2. 在经营活动之外，指挥官还可以接取并完成各位舰船发起的<color=#92fc63>「啾啾定制」</color>订单，分配店员啾完成订单后，可解锁指定舰船的<color=#92fc63>「倾心旅伴」</color>剧情，并获得新<color=#92fc63>「店员啾」</color>，以及<color=#92fc63>「享梦心情」</color>等奖励。\n 3. 指挥官可以通过经营页面右侧的<color=#92fc63>「查看升级条件」</color>按钮，来确认提升<color=#92fc63>「购物中心等级」</color>所需的各项要求。满足对应要求后，即可提升等级，解锁更多可经营楼层和<color=#92fc63>「啾啾定制」</color>订单，并提升<color=#92fc63>「享梦心情」</color>的获取数量。\n\n<b>奖励说明</b>：\n 1. 活动期间，点击经营页面右侧的<color=#92fc63>「查看经营奖励」</color>按钮，提交持有的<color=#92fc63>「享梦心情」</color>，可以兑换丰富奖励。\n 2. 对应<color=#92fc63>「享梦心情」</color>提交数量的奖励档位，将随活动日期逐步解锁。档位未解锁时无法领取对应的奖励，也无法继续进行经营活动。指挥官最快可以在05月24日解锁并获取全部<color=#92fc63>「享梦心情」</color>档位奖励。\n\n<b>活动时间</b>：\n2026.05.20~2026.06.11 维护，经营奖励可领取时间延长至2026.06.17 24时\n"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.other_world_task_tag_main = {
-		tip = "主线"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.channel_name_1 = {
-		tip = "全部"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.senran_pt_words_feiniao = {
-		tip = {
-			{
-				"1100001/pt1",
-				"指挥官，你可算来了！"
-			},
-			{
-				"1100001/pt2",
-				"感觉有点紧张呢。"
-			},
-			{
-				"1100001/pt3",
-				"有好好出成果吗？"
-			},
-			{
-				"1100001/pt4",
-				"我还能继续努力！"
-			},
-			{
-				"1100001/pt5",
-				"今后也请你继续给予我指导和鞭策!"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_endless_boss_value = {
-		tip = "考核需求：$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_material_is_in_fleet_tip = {
-		tip = "正在编队中，是否让指挥喵休息？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equipment_upgrade_quick_interface_source_chosen = {
-		tip = "请选择装备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_main_win = {
-		tip = "中标"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_main_bid_price = {
-		tip = "已出价："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.coloring_wait_open = {
-		tip = "等待开启"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.anniversary_task_title_3 = {
-		tip = "在遇见你之前，我一个人在孤独的角落，现实的艰辛差点让我放弃"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.text_goto = {
-		tip = "前 往"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_reward_preview = {
-		tip = "奖励预览"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_main_select_event = {
-		tip = "选择本轮个人事件"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_draw_num = {
-		tip = "抽取次数"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.winterwish_20251225_tip1 = {
-		tip = "送出贺卡次数"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_set_duty_sucess = {
-		tip = "设置职务成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_main_personal_event = {
-		tip = "个人事件"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.worldinpicture_tavel_point_tip = {
-		tip = "游历点数不足"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.activity_xiaotiane_progress = {
-		tip = "进度: $1/$2"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.diamond = {
-		tip = "钻石"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_production_byproduct = {
-		tip = "额外产出 × $1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_levelScene_0Oil = {
-		tip = "石油产量为0"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_ship_working = {
-		tip = "工作中："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.text_cancel_fight = {
-		tip = "退出战斗"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.Settings_title_Redeem = {
-		tip = "兑换码"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_main_done = {
-		tip = "已完成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.levelscene_airexpel_select_battle = {
-		tip = "无法选择处于交战状态的敌方舰队作为目标 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.newplayer_notice_7 = {
-		tip = "完成上阶段挑战任务后开启"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.clue_buff_empty_ticket = {
-		tip = "道具数量不足，前往调查任务获取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_appellation_interval = {
-		tip = "专属称呼每48小时可以修改一次"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_food_remind = {
-		tip = "继续使用<color=yellow>$1</color>将会超出存粮上限，是否继续使用?"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.random_ship_on = {
-		tip = "已开启随机秘书组功能"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_main_handbook = {
-		tip = "藏品图鉴"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.challenge_season_update_casual_clear = {
-		tip = "累计得分:$1\n新一轮挑战已开启,本轮挑战数据不计入统计.\n是否开始继续挑战?"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.limit_team_character_tips = {
-		tip = "※参战的舰队中不可出现同名角色"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_game_prepare = {
-		tip = "拍卖场准备中……"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_resourceSiteLayer_quest_end = {
-		tip = "提前返航将会失去当前资源点，是否继续?"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cruise_task_week = {
-		tip = "第$1周"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mail_move_button = {
-		tip = "一键转移"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.yumia_atelier_tip22 = {
-		tip = {
-			{
-				"atelier_yumia_1",
-				"要做什么好呢？"
-			},
-			{
-				"atelier_yumia_2",
-				"哪个比较好呢？"
-			},
-			{
-				"atelier_yumia_3",
-				"怎么办呢....."
-			},
-			{
-				"atelier_yumia_4",
-				"能用上的有......"
-			},
-			{
-				"atelier_yumia_5",
-				"这个可以吗？"
-			},
-			{
-				"atelier_yumia_6",
-				"这个应该可以！"
-			},
-			{
-				"atelier_yumia_7",
-				"嗯，完美！"
-			},
-			{
-				"atelier_yumia_8",
-				"希望能成功....."
-			},
-			{
-				"atelier_yumia_9",
-				"会变成什么样子呢？"
-			},
-			{
-				"atelier_yumia_10",
-				"好，成功了！"
-			},
-			{
-				"atelier_yumia_11",
-				"大概就是这样吧？"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_game_exceeds_max_value = {
-		tip = "持有虚拟币已达上限"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.activity_switch_award_pool_failed = {
-		tip = "本阶段主要奖励未全部获取，不能进入下一阶段"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_photo_active_zone = {
-		tip = "$1区域专属"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.main_navalAcademyScene_upgrade_complete = {
-		tip = "<color=#92fc63>$1</color> 升级完成，最大容量<color=#9CFF5CE6>+$2</color>！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.level_remaster_tip4 = {
-		tip = "击破$1敌方旗舰次数"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_remould_warning_502114 = {
-		tip = "此次改造操作后<color=#92fc63>【东煌之绊】</color>技能\n将升级为<color=#92fc63>【东煌之绊 ·改】</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.SuperBulin2_tip8 = {
-		tip = "从图鉴中寻找密码burin！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mail_boxroom_extend_title = {
-		tip = "储藏室扩展"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.number_0 = {
-		tip = "零"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.zan_ship_eva_success = {
-		tip = "点评成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.spweapon_activity_ui_text1 = {
-		tip = "* 完成活动任务，获得特殊兵装核心、兵装强化石等奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_game_min_bid = {
-		tip = "出价需大于$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_draw_ready = {
-		tip = "确认抽取星彩奖？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.archives_whether_to_retreat = {
-		tip = "真的要<color=#92fc63>撤退</color>吗?\n（撤退不返还档案密钥）"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.common_limit_equip = {
-		tip = "装备类型错误"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_game_forfeit_tip = {
-		tip = "放弃后，本轮及后续所有轮次将不可出价，是否确认?"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.winter_luckybag_9006 = {
-		tip = "当前已拥有换装（$1/$2）。若已经拥有换装，则对应的换装抵扣券不生效。如果已拥有礼盒内全部换装，则返还1080钻石，此时不会掉落换装抵扣券。\n确认购买该礼包吗？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.common_compare_smaller = {
-		tip = "小于"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_game_cannot_forfeit = {
-		tip = "已经出价，无法弃权"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_game_nobid_tip = {
-		tip = "当前无有效出价，本局竞拍流局"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.juuschat_filter_tip1 = {
-		tip = "全部"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_game_kick = {
-		tip = "检测到竞拍者多次未操作，已被请离拍卖场"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_game_bid_phase = {
-		tip = "开始出价"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_matching_loading = {
-		tip = "场景搭建中…"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_game_match_forbidden = {
-		tip = "禁止匹配"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_skill_effect = {
-		tip = "技能效果"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.levelScene_oni_retreat = {
-		tip = "撤退后将无法获得奖励，是否撤退？\n（关卡仍算作胜利）"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.CurlingGame_tips1 = {
-		tip = {
-			{
-				info = "活动规则：\n1.<color=#92fc63>12月25日</color>为止每日0点开放<color=#92fc63>1</color>场新游戏，总计<color=#92fc63>7</color>场，可累计。完成7场游戏可以获得包括限定家具在内的奖励。\n游戏规则：\n1.每局游戏由三小局组成，最终得分为三小局的分数和\n2.按住左侧肌肉指挥喵可进行蓄力，上下移动可改变冰球发射的方向；松开后将会发射冰壶。冰壶碰到障碍则会根据碰撞角度进行反弹，<color=#92fc63>反弹时获得额外积分</color>\n3.将冰壶发射至冰面上的圈内可获得积分，蓝色区域1000分，黄色区域2000分，红色区域3000分；不在圈内不得分\n4.完成游戏或点击游戏内退出按钮均视为游戏完成。因为其他原因中途退出游戏则视为未完成。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.gift_giving_dislike = {
-		tip = "对你送的礼物表示疑惑。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_max_star = {
-		tip = "该船已经达到<color=#92fc63>最大星级</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loveletter_recover_tip2 = {
-		tip = "角色错误"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.touch_special = {
-		tip = "触摸3"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_game_rarity_4 = {
-		tip = "金"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_pt_collected = {
-		tip = "前往竞拍"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tactics_class_get_exp = {
-		tip = "获得技能经验"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.index_reform = {
-		tip = "可改造"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_open_settings_tip2 = {
-		tip = "岛屿不对任何人开放"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_help_archive = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/island_help_archive1",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_game_rarity_1 = {
-		tip = "白"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_game_rarity_0 = {
-		tip = "全部"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_preorder_tips_1 = {
-		tip = "预购藏品将在倒计时结束后可查看"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.levelScene_chapter_unlock_tip = {
-		tip = "指挥官等级到达<color=#92fc63>$1级</color>时解锁该章节"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_new_remaining_time = {
-		tip = "已购买，剩余$1天"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_spoperation_btn_2611_3 = {
-		tip = "活动管理员"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.indexsort_camp = {
-		tip = "阵营"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_help = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/auction_help_1",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/auction_help_2",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/auction_help_3",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/auction_help_4",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/auction_help_5",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/auction_help_6",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/auction_help_7",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/auction_help_8",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tech_select_tip5 = {
-		tip = "使用后将获得以下道具"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ryza_word_equip = {
-		tip = "装备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cruise_title_2608 = {
-		tip = "世界巡游·第三十期"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.friend_resume_title_detail = {
-		tip = "履历详情"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.several_days_before = {
-		tip = "<color=#92fc63>$1天</color>前"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.street_shop_title = {
-		tip = "军火"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_exp_overflow_tip = {
-		tip = "陪玩后获得的经验将会超出上限，是否确认"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cruise_task_help_2608 = {
-		tip = {
-			{
-				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n 2026.8.1 0点 ~ 2026.9.30 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battlepass_main_help_2608 = {
-		tip = {
-			{
-				info = "世界巡游(2026.8.1-2026.9.30)\n\n·<color=#92fc63>开放时间</color>\n 2026.8.1 0点 ~ 2026.9.30 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达100。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>「诺菈·META」</color>、<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>高级定向蓝图·九期</color>等奖励；\n 当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>昆西换装「放学后的补习时间 </color>」、<color=#ff5c5c>钻石</color>等奖励；\n 购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n 注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>1500点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即9.30 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每周任务 \n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成大部分巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的完成券数量固定，与当前任务进度无关\n（4）「巡游任务快速完成券」不会随本期活动结束而消失\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battlepass_main_tip_2608 = {
-		tip = "2026/8/1-2026/9/30期间，完成巡游任务累计<icon name=pt w=0.5 h=0.5/>可获取<color=#854747>「诺菈·META 」</color>在内的丰富奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.monopoly2026_story_award = {
-		tip = "阅读全部剧情($1/$2)"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_buff_lasttime = {
-		tip = "剩余时间:$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_upgrade_unequip_tip = {
-		tip = "此次突破操作将会导致<color=$2>$1</color>的装备栏发生变化，部分装备将会被卸下，是否确认继续操作？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.settings_battle_tip = {
-		tip = "点 击 编 辑 设 置 键 位"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.DAL_upgrade_unlock = {
-		tip = "未解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.vote_vote_time = {
-		tip = "投票时间:$1—$2"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.login_newPlayerScene_word_z23 = {
-		tip = "指挥官，真是的，你是不是忘了告诉我你的名字？还是说你就叫指挥官呢？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.yumia_main_tip_3 = {
-		tip = "换装商店"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.msgbox_text_noPos_clear = {
-		tip = "整 理"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_mood_desc2 = {
-		tip = "当前心情阶段：心情不佳  <color=#72bc42>收益减少20%%</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_naximofu_bed = {
-		tip = "卧室"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blackfriday_pack_purchased = {
-		tip = "已购买"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_naximofu_chair = {
-		tip = "客厅"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.player_changePlayerIcon_ok = {
-		tip = "秘书舰更换成功！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.meta_simulated_btn = {
-		tip = "是否进入当前信标META的模拟战斗？\n战斗强度：Lv$1\n*该战斗不消耗石油，不会获得任何奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_collection_carwash = {
-		tip = "维修区工作站"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.random_ship_tips1 = {
-		tip = "随机秘书组将于每日8点和19点进行随机"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_carwash_exit = {
-		tip = "退出"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.technology_queue_in_doublecheck = {
-		tip = "确定将该科研项目加入研究队列吗，加入队列的研究项目将顺序完成，不可取消"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.attr_motion = {
-		tip = "机动"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.stage_beginStage_error_noTicket = {
-		tip = "特别挑战券数量不足，无法开始哦"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_carwash_retry = {
-		tip = "再来一次"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.player_name_change_windows_tip = {
-		tip = "*更名需要消耗<color=#92fc63>$1:$2</color>，且<color=#92fc63>30</color>天内不允许再次更改"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_carwash_clean = {
-		tip = "清洁度 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_tech_unlock_tip = {
-		tip = "未满足所需等级&道具条件"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dont_remind_today = {
-		tip = "今日不再提示"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_carwash_tiiiiiip = {
-		tip = "1.在限定时间内清除车辆上的所有污渍，即可完成洗车任务。\n2.共有3种污渍：灰尘、油渍和猫爪印，\n3.不同污渍需要使用对应的水枪才能清除干净。\n4.赛车女郎会在洗车过程中陪伴玩家完成任务。\n5.水流不小心冲到赛车女郎的话，将根据被冲到的部位影响她的心情值。\n6.心情值提升到一定阶段，会解锁新的动作。\n7.心情值达到满值后，会发生意想不到的事情。\n8.限定时间结束后，会根据车辆的清洁度进行评分。 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.skin_discount_item_return_tip = {
-		tip = "换装抵扣券可返还为300钻石"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_carwash_button = {
-		tip = "洗车游戏"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.NieRAutomataCoreActivityUI_subtitle_4 = {
-		tip = "挑战关"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_dockyardMediator_destroy = {
-		tip = "退役完成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.NieRAutomataCoreActivityUI_subtitle_1 = {
-		tip = "自动步兵人形之旅"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.multiple_sorties_auto_on = {
-		tip = "<color=#92fc63>自律战斗</color>已开启"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_new_purchase_gem = {
-		tip = "购买钻石"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guidl_r_box_time_desc = {
-		tip = "R喵箱训练时间减少$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["2023Valentine_minigame_label3"] = {
-		tip = "当前完成："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.autofight_task = {
-		tip = "本次作战完成任务：$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.SkinDiscount_Owned_Tips = {
-		tip = "当前已拥有活动返场换装（$1/$2）。若已拥有全部活动返场换装，则该活动掉落的换装抵扣券无法使用。\n是否确认购买该礼包？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_photo_special_anim = {
-		tip = "特殊"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.destination_not_in_range = {
-		tip = "目标点超出移动范围"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_shipNation_holo = {
-		tip = "hololive"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mingshi_task_tip_1 = {
-		tip = "被发现了喵？\n暗号是……<<color=#92fc63>T</color>>\n下一个目标是……<<color=#92fc63>堆存材料之处</color>>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.nier_award_equip_skin = {
-		tip = "外观装备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.words_desc_close_password = {
-		tip = "停用二级密码需要输入密码确认"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.nier_award_furniture = {
-		tip = "家具"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_upgrade_preview = {
-		tip = "升级预览"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.class_label_oilfield = {
-		tip = "石油生产"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_shipNation_danmachi = {
-		tip = "danmachi"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_resourceSiteLayer_collecTimeDefault = {
-		tip = "采集时间: <color=#92fc63>--:--:--</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_create_error = {
-		tip = "创建大舰队失败"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tolovegame_tutorial = {
-		tip = {
-			{
-				info = "异世界的王女为指挥官专门制作的特训装置！\n"
-			},
-			{
-				info = "1. 游戏开始后，指挥官需要记下角色上方依次出现的方向箭头；"
-			},
-			{
-				info = "2. 箭头不久之后就会消失，爆炸即将开始！不过好在只要按照刚刚记下的顺序依次按下方向键即可躲避炸弹；"
-			},
-			{
-				info = "3. 躲避的轮次越高，可获得越高分数；"
-			},
-			{
-				info = "4. 充分利用「特训修正」中的强化效果，在有限的时间内取得高分吧！ "
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_beach_download = {
-		tip = "需要下载$1的资源"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_date_text2 = {
-		tip = "学前准备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_chara_buff_nomal = {
-		tip = "将会覆盖当前生效的增益效果，是否继续？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.text_clear = {
-		tip = "清 理"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.spweapon_tip_breakout_overflow = {
-		tip = "将会溢出<color=#ff5c5c>$1</color>的强化点数，是否确认？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equipment_upgrade_feedback_compose_tip = {
-		tip = "选择装备设计图进行装备改造，将会额外消耗对应设计图合成所需的物资，是否确认？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.nier_a2_mission_detail = {
-		tip = "查看详情"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.nier_a2_mission_unlock_desc = {
-		tip = "$1月$2日解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.nier_a2_mission_day = {
-		tip = "DAY$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.nier_core_task_desc = {
-		tip = "击沉任意敌人"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.challenge_season_update = {
-		tip = "新一轮挑战已开启"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.roll_room12 = {
-		tip = "收藏室"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.text_win_condition = {
-		tip = "胜利条件"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_shipInfoScene_modLvMax = {
-		tip = "该突破项目已经满级"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.nier_core_award_check = {
-		tip = "查看奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_book_hour = {
-		tip = "$1时"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.monopoly_world_tip1 = {
-		tip = "※点击进行移动"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backhill_notenoughbuilding = {
-		tip = "升级所需材料不足，请前往<color=#92fc63>碳酸与红茶</color>活动完成<color=#92fc63>活动任务</color>获取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["3ddorm_beach_slide_tip5"] = {
-		tip = "滑梯邀请"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_scratch_minigame_help = {
-		tip = {
-			{
-				info = " 滑动屏幕刮开图层可获取奖励。\n\n有机会获得释义和属性等各项奖励！\n\n<color=#ff5c5c>一等奖：</color>\n·随机释义、随机塔罗牌、大量属性、大量金钱、行动力、心情中的一项。\n\n<color=#ff5c5c>二等奖：</color>\n·随机释义、中量属性、中量金钱、行动力、心情中的一项。\n\n<color=#ff5c5c>三等奖：</color>\n·少量属性、少量金钱中的一项。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.nier_2b_text_block_day6 = {
-		tip = {
-			{
-				info = "终于，在推开某扇和上一扇别无二致的门后，2B看到了似曾相识的灰蓝色天空与大海。"
-			},
-			{
-				info = "//:区域识别：NODE-B-6\n//:阶段识别：6-7\n//:通行密码：EXPERIMENTERSYSTEM\n<b>2B</b>：又来到了海面上……也就是说，敌人又要出现了。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.sham_can_not_change_ship = {
-		tip = "「模拟战」中不能更换支援角色"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.fightfail_choicestrengthen = {
-		tip = "请点击出击舰船以对其进行<color=#92fc63>强化和突破</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commission_label_go = {
-		tip = "前 往"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.LiquorFloor_character_num = {
-		tip = "角色容量"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.pac_game_start_btn = {
-		tip = "开始游戏"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.nier_2b_text_block_day4 = {
-		tip = {
-			{
-				info = "2B穿戴好装备后，一面书架出现在房间中，随之一起出现的还有一扇虚掩的门。"
-			},
-			{
-				info = "//:区域识别：NODE-B-4\n//:阶段识别：4-7\n//:通行密码：▇▇▇▇\n//:通行密码更新：SKILLBOOK\n<b>2B</b>：攻击教材，防御教材，辅助教材……原来如此，配合那些装备一同使用的么。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_code_refresh_cnt = {
-		tip = "刷新($1/1)"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ryza_tip_composite_invalid = {
-		tip = "此配方调合次数已达到上限"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.nier_2b_text_block_day3 = {
-		tip = {
-			{
-				info = "海滩的尽头突兀的矗立着一扇大门。2B穿过门扉，发现自己进入了一处封闭的房间，房间的中央静静陈列着一套型号未知的装备。"
-			},
-			{
-				info = "//:区域识别：NODE-B-3\n//:阶段识别：3-7\n//:通行密码：▇▇▇▇\n//:通行密码更新：UPGRADE\n<b>2B</b>：“舰装”？这装备…似乎是海战特化型。使用起来的话应该没什么危险。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ai_change_2 = {
-		tip = "已切换为自主寻敌模式"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.liner_event_award_tip3 = {
-		tip = "鉴于以上线索，我认为本次事件的真相是："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_furnitrue_type_bed = {
-		tip = "床"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.nier_2b_text_block_day2 = {
-		tip = {
-			{
-				info = "果然，敌人如预期般蜂拥而至。一场并不艰难但仍需谨慎应对的战斗后，2B调查起这些从未见过的新型敌人来。"
-			},
-			{
-				info = "//:区域识别：NODE-B-2\n//:阶段识别：2-7\n//:通行密码：EXECUTOR\n<b>2B</b>：刚才的敌人不像是机械生命体呢……"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.nier_2b_text_block_day1 = {
-		tip = {
-			{
-				info = "不知是何时开始，2B发现自己来到了一片滨海沙滩上。近在咫尺的海水与天空呈现出一种病态的灰蓝色，仿佛彰显着其中蕴含的危险。"
-			},
-			{
-				info = "//:区域识别：NODE-B-1\n//:阶段识别：1-7\n//:通行密码：MIRRORSEA\n<b>2B</b>：辅助机不见了，这里是……大海？"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.return_award_bind_erro = {
-		tip = "绑定失败$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_remould_warning_205154 = {
-		tip = "此次改造操作后<color=#92fc63>【BIG SEVEN】</color>技能\n将升级为<color=#92fc63>【BIG SEVEN·纳尔逊】</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equipment_design_chapter = {
-		tip = "作战档案"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.nier_a2_text_block_day7 = {
-		tip = {
-			{
-				info = "终于，在A2的耐心即将彻底耗尽，打算抛开地图，使用某些更加直接的手段创造捷径的时候，地图上出现了代表出口的房间。"
-			},
-			{
-				info = "//:区域识别：NODE-A-7\n//:阶段识别：7-7\n//:通行密码：▇▇▇▇\n//:通行密码更新：EXIT\n<b>A2</b>：这就意味着能出去了吧？多谢帮忙。那么，外面的世界现在变成了什么样呢……"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.nier_a2_text_block_day6 = {
-		tip = {
-			{
-				info = "走廊连接着房间，房间又连着新一条走廊，整座设施仿佛是一个无穷无尽的循环。唯一有明确变化的，只有特殊区域的通行密码。"
-			},
-			{
-				info = "//:区域识别：NODE-A-6\n//:阶段识别：6-7\n//:通行密码：UNKNOWN_UNDEFINED\n<b>A2</b>：……这次算是什么密码。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_stage_desc2 = {
-		tip = "成长阶段"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.nier_a2_text_block_day4 = {
-		tip = {
-			{
-				info = "有了地图的帮助，A2顺利穿过了如同血管般复杂的走廊。在一处标记为重要物资点的房间中，A2发现了一身从未见过的装备。"
-			},
-			{
-				info = "//:区域识别：NODE-A-4\n//:阶段识别：4-7\n//:通行密码：▇▇▇▇\n//:通行密码更新：UPGRADE\n<b>A2</b>：这身装备……是定制的啊。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tech_character_get = {
-		tip = "角色已获得"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.nier_a2_text_block_day3 = {
-		tip = {
-			{
-				info = "大门打开后，走廊的结构在A2的眼前发生了改变。在一处凭空出现的房间中，A2找到了一份地图。"
-			},
-			{
-				info = "//:区域识别：NODE-A-3\n//:阶段识别：3-7\n//:通行密码：▇▇▇▇\n//:通行密码更新：REVISEDMAP\n<b>A2</b>：地图似乎没有问题……肯定有人在外部帮忙。可会是谁呢？"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.grapihcs3d_setting_common_unstuck = {
-		tip = "脱离卡死"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.extra_chapter_socre_tip = {
-		tip = "本次挑战积分：<color=#92fc63>$1</color>\n\n历史最高积分：<color=#92fc63>$2</color>\n\n$3"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.nier_a2_text_block_day2 = {
-		tip = {
-			{
-				info = "不过，A2还是设法抵达了走廊的尽头。她调查了紧闭的大门，在数据库中寻找起继续前进的“钥匙”。"
-			},
-			{
-				info = "//:区域识别：NODE-A-2\n//:阶段识别：2-7\n//:通行密码：▇▇▇▇\n//:通行密码更新：HELLO\n<b>A2</b>：这种门直接破坏掉更方便……嗯？通行密码正在被修改……"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.nier_a2_text_block_day1 = {
-		tip = {
-			{
-				info = "不知是何时开始，A2发现自己正行走在一条金属走廊中。走廊的窗外高楼林立，走廊的前方似乎永无尽头。"
-			},
-			{
-				info = "//:区域识别：NODE-A-1\n//:阶段识别：1-7\n//:通行密码：D.O.S\n<b>A2</b>：进入陷阱了？在什么时候……"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_text_yunxian_2 = {
-		tip = "驱除部分黑色气息，无形投影的<color=#f1f102>防御永久下降</color>了！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.escape_manor_series_help = {
-		tip = {
-			{
-				info = "<b>活动时间：</b>\n·<color=#92fc63>7.23-8.6维护；</color>\n·活动期间开启限时活动「怪谈纪实：逃离白夜山庄！」。\n\n<b>活动说明：</b>\n·本次作战分为<color=#92fc63>【作战模式】</color>和<color=#92fc63>【剧情模式】</color>。\n·在【作战模式】中，指挥官可上阵多只队伍按照顺序分别挑战各个关卡，完成关卡内全部挑战后视为关卡通关并获得奖励。\n·同时，部分关卡可切换<color=#92fc63>「单队连战」</color>、<color=#92fc63>「多队出击」</color>两种模式：\n--「单队连战」为单只队伍挑战各个关卡。选择「单队连战」模式时，每个关卡开始前角色耐久值及各类状态均将重置。\n--「多队出击」为不同队伍挑战各个关卡。选择「多队出击」模式时，可获得额外奖励。\n\n·指挥官可以通过作战模式获取「白夜山庄纪实」，累计收集「怪谈纪实」可获得角色<color=#92fc63>「格里芬」</color>、装备<color=#92fc63>「试作型双联装234mm主炮」</color>在内的大量奖励。\n\n·完成【剧情模式】的全部内容后，可获得限定纪念外观<color=#92fc63>「假牙炮弹」</color>。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_backyardGranaryLayer_noTimer = {
-		tip = "<color=#92fc63>添加食物</color>可让大家回复疲劳和获得经验哦"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.apply_permission_camera_tip2 = {
-		tip = "您关闭了相机权限，需要到setting界面确认权限开启"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.EscapeManorCoreActivity_subtitle_3 = {
-		tip = "奖励汇总"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.EscapeManorCoreActivity_subtitle_2 = {
-		tip = "逃生补给站"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_backyardScene_Disable_Rotation = {
-		tip = "该家具无法旋转"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.login_game_not_ready = {
-		tip = "游戏服务器尚未开放"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.spece_illegal_tip = {
-		tip = "不能使用空格"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_label_unlimt_cnt = {
-		tip = "可重复兑换"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_event_exist_same_kind_ship = {
-		tip = "不能存在多个同名的舰船"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.multiple_sorties_stop_tip = {
-		tip = "<color=#92fc63>连续作战</color>已中止，将在本次战斗结算后退出"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tec_tendency_3 = {
-		tip = "科研三期"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["260806_story_title_en"] = {
-		tip = "fateful encounter"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_quick_change_noequip = {
-		tip = "缺少可替换的装备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.activity_1024_memory = {
-		tip = "道具数量不足，完成活动任务可获取「假日故事页」"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_boss_title_spend_time = {
-		tip = "所需时间"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_buildShipImmediately_error_finished = {
-		tip = "建造已完成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.Outpost_20260806_rule = {
-		tip = "※任务可同步记录达成条件，但需按日程顺序领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.StarsCityCoreActivityUI_subtitle_3 = {
-		tip = "律动储物间"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.StarsCityCoreActivityUI_subtitle_2 = {
-		tip = "有客自来"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blueprint_exchange_fate_unlock_over = {
-		tip = "兑换的<color=#22ff22>$1</color>超出所需数量<color=#ff5c5c>$2张</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.escape_series_pt = {
-		tip = "累计：$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_comingSoon = {
-		tip = "敬请期待"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.common_no_item = {
-		tip = "道具<color=#92fc63>[$1]</color>不足"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equip_ammo_type_8 = {
-		tip = "定深式"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_post_btn_set_meal = {
-		tip = "套餐图鉴"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.zengke_series_rank = {
-		tip = "排行榜"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.take_nothing = {
-		tip = "没什么可领的"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_event_teleport_alter = {
-		tip = "即将前往其他海域，当前交战中的舰队将会撤退"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.level_remaster_tip1 = {
-		tip = "产出关卡："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.inform_failed = {
-		tip = "举报失败"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_favor_progress = {
-		tip = "当前进度：$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_nailing_game_score = {
-		tip = "当前得分："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.report_sent_help = {
-		tip = {
-			{
-				info = "举报说明：\n1.遇到恶意发言的违规玩家，通过点击举报按钮即可对该玩家进行举报\n2.选择对应违规内容类别，如果有其他类别，请您附上投诉内容。填写完毕后点击举报即可\n3. 被举报的评论会根据违规情况进行处理，违规严重的玩家将会面临处罚"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.DreamTourCoreActivity_subtitle_2 = {
-		tip = "美梦补给站"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_rename_success = {
-		tip = "角色更名成功！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.story_skip_confirm = {
-		tip = "还未观看过本段剧情，是否确定跳过？\n跳过的剧情可以在<color=#A1E400FF>回忆</COLOR>中回看"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.change_player_name_input_tip = {
-		tip = "输入名称"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.idolmaster_game_tip5 = {
-		tip = "分数 :"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_log_gift = {
-		tip = " 邀请你领取补给"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.DreamTourCoreActivity_subtitle_1 = {
-		tip = "美梦巡演奇妙夜"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.yearly_sign_in = {
-		tip = "年度累计签到"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_mapbuff_tip = {
-		tip = "海域内所有敌人战斗力上升中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_season_review_blank = {
-		tip = "未参与该开发季"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cruise_task_help_2308 = {
-		tip = {
-			{
-				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n    2023.7.31 0点 ~ 2023.9.30 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_status_inClass = {
-		tip = "上课中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.bossrush_act_remaster_close_prev_one_tip = {
-		tip = "确认要开启该档案吗？当前开启的旧档案将关闭"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_mecha_task_lock_tip = {
-		tip = "$1月$2日解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ranking_word_4 = {
-		tip = "挑战分数"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_mecha_task_progress = {
-		tip = "当前阶段 DAY$1/$2 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_text_common_2 = {
-		tip = "警告：侦测到<color=#ffc038>战斗数据异常</color>，我方<color=#f1f102>特定装备与技能效果失效！</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_nengdai_minigame_behavior9 = {
-		tip = "洗衣服 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_guild_res = {
-		tip = "舰队资源"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_dress_tag_sp_animator = {
-		tip = "专属动作"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battlepass_main_help_2508 = {
-		tip = {
-			{
-				info = "世界巡游(2025.8.1-2025.9.30)\n\n·<color=#92fc63>开放时间</color>\n 2025.8.1 0点 ~ 2025.9.30 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达100。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>「敦刻尔克·META」</color>、<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>高级定向蓝图·八期</color>等奖励；\n 当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>蒙彼利埃换装「微醺时的降温措施 </color>」、<color=#ff5c5c>钻石</color>等奖励；\n 购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n 注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>1500点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即9.30 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每周任务 \n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成大部分巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的完成券数量固定，与当前任务进度无关\n（4）「巡游任务快速完成券」不会随本期活动结束而消失\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_dress_tag_twins = {
-		tip = "双形态服装"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_automode_treasure_2 = {
-		tip = "使用隐秘海域信息记录仪后解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.feast_invitation_part2 = {
-		tip = "城堡宴会的邀请函，凑近了还能闻到淡淡的墨香，使用了名贵的纸张进行制作，表面的花纹与烫金字体等尽显华丽。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.main_3 = {
-		tip = "主界\n面 3"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tolovegame_buff_name_3 = {
-		tip = "时限 up！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loveletter_recover_text2 = {
-		tip = "请选择<color=#ffde38>恢复年份</color>。选择后，邮箱收藏室将获得一封由<color=#ffde38>$1</color>角色向您发送的所选年份情人节邮件（不包含附件内容）\n*每件情人节礼物的恢复邮件功能仅能使用一次"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battlepass_main_help_2602 = {
-		tip = {
-			{
-				info = "世界巡游(2026.2.1-2026.3.31)\n\n·<color=#92fc63>开放时间</color>\n 2026.2.1 0点 ~ 2026.3.31 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达100。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>「龙骑兵·META」</color>、<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>高级定向蓝图·八期</color>等奖励；\n 当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>希娜换装「击球手★全垒打 </color>」、<color=#ff5c5c>钻石</color>等奖励；\n 购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n 注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>1500点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即3.31 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每周任务 \n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成大部分巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的完成券数量固定，与当前任务进度无关\n（4）「巡游任务快速完成券」不会随本期活动结束而消失\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ambush_display_0 = {
-		tip = "遇敌"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.littleyunxian_tip2 = {
-		tip = "累计"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cattery_remove_commander_success = {
-		tip = "移除指挥喵成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_status_series_enemy = {
-		tip = "特别行动中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battlepass_main_help_2410 = {
-		tip = {
-			{
-				info = "世界巡游(2024.10.1-2024.11.30)\n\n·<color=#92fc63>开放时间</color>\n    2024.10.1 0点 ~ 2024.11.30 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达100。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>「{namecode:237}」</color>、<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>高级定向蓝图·七期</color>等奖励；\n    当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>絮弗伦换装「华美无双 </color>」、<color=#ff5c5c>钻石</color>等奖励；\n    购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n    注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>1500点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即11.30 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每周任务 \n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成大部分巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的完成券数量固定，与当前任务进度无关\n（4）「巡游任务快速完成券」不会随本期活动结束而消失\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_instruction_submarine_7 = {
-		tip = "是否消耗$1行动力，\n为潜艇舰队补充弹药并恢复状态？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.charge_extra_gem_tip = {
-		tip = "额外赠送$1钻石"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["2023spring_minigame_item_firecracker"] = {
-		tip = "鞭炮|可以吓跑年兽，使其进入无法攻击的恐惧状态，持续5秒"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_combo_produced_times = {
-		tip = "$1次"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tag_ship_locked = {
-		tip = "图鉴未解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.danmachi_main_sheet3 = {
-		tip = "疾风不息"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.main_notificationLayer_quest_deletFriend = {
-		tip = "您是否确认要删除好友<color=#92fc63>「$1」</color>？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_new_static = {
-		tip = "静态"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_theme_delete_themplate_tip = {
-		tip = "确认要删除主题么？删除主题后点赞数与收藏数将不再保留"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.destroy_eliteequipment_tip = {
-		tip = "拆解装备中有$1的装备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_photo_paramaters = {
-		tip = "参数"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ryza_composite_confirm_single = {
-		tip = "是否确认调合 $1？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.pre_combat_vanguard = {
-		tip = "先锋舰队"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equipment_design_btn_skip = {
-		tip = "前往"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tactics_lesson_system_introduce = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/tactics",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.resource_clear_gallery = {
-		tip = "是否清理所有插画资源？\n资源大小：$1\n（清理完成后查看插画需要重新下载资源）"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_end_subtitle2 = {
-		tip = "战术研习"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.five_shujuhuigu = {
-		tip = "暂未开放"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.file_down_mgr_error = {
-		tip = "资源下载失败:$1\n错误代码:$2\n是否重试?"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_boss_lefttime = {
-		tip = "$1天"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equipment_design_btn_fold = {
-		tip = "收起"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_not_found_theme_template = {
-		tip = "未搜索到对应主题"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equipment_design_btn_expand = {
-		tip = "展开"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.main_silent_tip_6 = {
-		tip = "个岗位空缺中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ranking_word_2 = {
-		tip = "收藏率"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_shipInfoScene_equipUnlockSlostYesText = {
-		tip = "强化角色"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equipment_design_tech = {
-		tip = "军部研究室：科研项目研发"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_level_max = {
-		tip = "购物中心已达到最高等级"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.Outpost_20260514_Detail = {
-		tip = "查看详情"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_reset_3 = {
-		tip = "再次进入大型作战后重置生效"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.grapihcs3d_setting_bloom_intensity = {
-		tip = "辉光强度"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.home = {
-		tip = "回港"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_cruise_due_tips = {
-		tip = "$1剩余$2天结束，注意关注阶段和奖励领取情况哦！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_chara_list = {
-		tip = "角色列表"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.simulation_advantage_counting = {
-		tip = "$1秒后敌军将启用特别战术"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.avatar_upgrad_3 = {
-		tip = "满星"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.anniversary_nine_main_page = {
-		tip = "纪念手册"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.AnniversaryNineCoreActivityUI_subtitle_3 = {
-		tip = "动员指令"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_bag_max_level = {
-		tip = "已是最大等级"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.anniversary_task_title_13 = {
-		tip = "你的背影，就在前方，只要再走一小步，我就能搭上你的肩膀"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mktea_5 = {
-		tip = "最后是辉锅，将茶叶的香气和形态炒至最理想的状态，使其色泽绿润，叶片扁平光滑。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cumulative_victory_now_tip = {
-		tip = "当前胜利次数："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equip_info_5 = {
-		tip = "弹药"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_sirius_bath = {
-		tip = "换衣间"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_operation = {
-		tip = "参与行动"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.report_type_other = {
-		tip = "其他"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.common_get_player_info_erro = {
-		tip = "获取玩家信息错误"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.course_state_rest = {
-		tip = "下课时间"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.AnniversaryNineCoreActivityUI_subtitle_1 = {
-		tip = "九周年纪念签到"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.GeZiURCoreActivityUI_subtitle_3 = {
-		tip = "UR兑换"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.sham_enter_error_friend_ship_expired = {
-		tip = "好友支援角色已经变更，请重新选取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_result_toggle_off = {
-		tip = "水 面 编 队"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.extra_chapter_locked_tip_1 = {
-		tip = "需要通关普通模式才能开启ex关卡"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.fur_onekey_buy = {
-		tip = "购买整套"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.without_ship_to_wear = {
-		tip = "没有可换装的角色"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_select_role = {
-		tip = "选择要面试的幽影"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.GeZiURCoreActivityUI_subtitle_1 = {
-		tip = "圣印前的同盟"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.handbook_new_player_task_locked_by_section = {
-		tip = "完成上一阶段所有任务后解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_day = {
-		tip = "日"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_continue_to_unlock = {
-		tip = "提升购物中心等级后解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_visit_on = {
-		tip = "开启"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_plan_check_tip2 = {
-		tip = "行程不满足前置属性"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.fengfanV3_20251023_Sidebar3 = {
-		tip = "鬼怪故事集Ⅱ"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backhill_campusfestival_tip = {
-		tip = {
-			{
-				info = "活动时间：2022.9.15-10.13\n活动规则：\n1.<color=#92fc63>9月21日</color>为止每天零点解锁1个任务，完成活动任务可以获得「装饰用品」及奖励，活动任务可累积\n2.消耗「装饰用品」可以在啾啾学园庆典中升级建筑，每种建筑会提供不同的BUFF加成\n3.每种建筑分为三个等级，随着等级的提升，提供的BUFF加成也会增加\n4.可升级建筑有四种：\n主教学楼\n校园商街\n演唱台\n占卜屋\n5.活动期间每日可获得一次可用次数，可用次数最多可以叠加7次\n6.在有可用次数的情况下参与甜品大作战会消耗掉可用次数并获得签到次数，集齐7次签到次数可以获得<color=#92fc63>「庆典邀请函」</color>\n7.可用次数可以在啾啾学园庆典页面右侧看到，签到进度可以通过点击啾啾学园庆典页面「邀请函」按钮查看\n8.在没有可用次数的情况下进行甜品大作战不会获得签到次数"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_result_dead_score = {
-		tip = "我方阵亡*$1："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_manage_real_price = {
-		tip = "显示售价"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.liner_activity_lock = {
-		tip = "完成「于启航之前」后可解锁航海日志功能"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guide_cruise_title = {
-		tip = "世界巡游"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tec_notice_not_open_tip = {
-		tip = "完成前一阶段所有研发加速任务后开启"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.jp6th_spring_tip1 = {
-		tip = "是否消耗1个温泉手牌<icon name=wenquanshoupai w=0.7 h=0.7/>扩建温泉?"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.memory_filter_title_1 = {
-		tip = "筛选"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_left_supply_day = {
-		tip = "剩余$1天"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_agora_btn_label_clear = {
-		tip = "清空"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_propose_tiara_tip = {
-		tip = "为她戴上誓约之冠吧"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_default_callname = {
-		tip = "指挥官"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.lose_condition_display_quanmie = {
-		tip = "我方舰队全灭"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tips_summergame_exit = {
-		tip = "游戏正在进行中，现在离开将无法保存进度，是否确认离开？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.random_ship_custom_mode_main_button_remove = {
-		tip = "移除"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.memory_filter_option_5 = {
-		tip = "已解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.course_sunday_tip = {
-		tip = "学生自主学习，出击熟练度获取比例翻倍"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.memory_filter_option_4 = {
-		tip = "可解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_data_Invite_lack = {
-		tip = "邀请角色数量不足"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.islandnode_tips8 = {
-		tip = "事件未解锁，指挥官可以通过升级海岛据点、推进主线事件来解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mail_getbox_title = {
-		tip = "领取邮件"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.eventshop_time_hint2 = {
-		tip = "兑换时间截止至$1 24时"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equip_share_label_3 = {
-		tip = "重型护甲"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_setting_submititem = {
-		tip = "自律时自动提交道具"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.memory_filter_option_2 = {
-		tip = "进度"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_ship_in_assult_fleet = {
-		tip = "该舰船在大舰队作战攻坚队中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.meta_unlock_skill_select = {
-		tip = "请先选择一种材料(未使用)"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.black5_bundle_receive = {
-		tip = "领取奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.levelScene_remaster_do_not_open = {
-		tip = "该关卡尚未开放，敬请期待"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_pressing = {
-		tip = "压制统计"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_shop_preview_tip = {
-		tip = "重置后可购买商品预览"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_time_remaining_tip = {
-		tip = "作战剩余时间:"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.Normalbuild_URexchange_text2 = {
-		tip = "累计点数"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.intimacy_desc_3 = {
-		tip = "$1觉得你是值得信赖的指挥官"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_bag_empty_tip = {
-		tip = "-暂未获得任何道具-"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_agora_max_level = {
-		tip = "已是最大等级"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equip_info_13 = {
-		tip = "特性"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_talent_learn_erro = {
-		tip = "天赋学习失败：$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ambush_display_5 = {
-		tip = "较高"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.secretary_unlock2 = {
-		tip = "完成关卡3-4后解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_backyardShipInfoMediator_error_fleetOnlyOneShip = {
-		tip = "操作失败，当前编队中只剩下该角色"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.random_ship_off = {
-		tip = "已关闭随机秘书组功能，秘书组角色已还原"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.sham_friend_ship_tip = {
-		tip = "未选择外援，进入后将无法修改，是否确认？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_hunting_level_tips = {
-		tip = "当前狩猎范围等级仅包括突破、装备增加的狩猎范围等级，最大为Lv5"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_manage_sel_worker = {
-		tip = "选择员工"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_room_filter7 = {
-		tip = "所有状态"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_equip_to_fleet_erro = {
-		tip = "装备指挥喵失败$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.venusvolleyball_return_tip = {
-		tip = "是否退出游戏？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_formationMediator_request_replace_support = {
-		tip = "舰船在支援舰队编成中，是否移出编队？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.sort_minigame_help = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/sortgame_help1",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/sortgame_help2",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/sortgame_help3",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.fighterplane_J20_tip = {
-		tip = "歼20由航空工业集团研制，是一款具备高隐身性、高态势感知、高机动性等能力的战斗机。 歼20于1997年正式立项，经过工程技术人员的奋发努力和国家的大力支持，首架技术工程验证机于2009年制造成功，并于2011年1月11日在成都实现首飞。歼20采用了单座、双发、全动双垂尾、DSI进气道、上反鸭翼带尖拱边条的鸭式气动布局。头部、机身呈菱形，垂直尾翼向外倾斜。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blueprint_simulation_confirm_49903 = {
-		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n三联装SKC25式150mm主炮\n四联装533mm磁性鱼雷\n双联105mmSKC高炮\n</color></size>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_reset_talent_erro = {
-		tip = "重置天赋失败$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_buy = {
-		tip = "购买"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.snowball_help = {
-		tip = {
-			{
-				info = "活动规则：\n1.<color=#92fc63>1月4日</color>为止每日0点开放<color=#92fc63>1</color>场新的比赛，总计<color=#92fc63>7</color>场，可累\n计。全部完成后可以获得<color=#92fc63>桸</color>限定换装<color=#92fc63>「迎春的神乐舞」</color>\n2.指挥官每完成1场新的比赛还可以获得2次敲钟祈福次数，\n<color=#ff5c5c>最多可获得14次敲钟祈福有效次数</color>，花费物资消耗敲钟祈\n福次数可以获得不同效果\n游戏规则：\n1.指挥官需要点击左侧按钮控制小人上下移动躲避敌方雪\n球，被雪球击中会扣除生命值，生命值耗尽游戏结束。\n2.指挥官点击敌方小人即可使用雪球攻击，击中不同敌人\n会获得不同分数。\n特别注意：击中乱入场地的无辜路人会扣分哦！\n得分规则：\n击中：樟、松、楙、橗、椿、莲 <color=#92fc63>加100分</color>\n击中：皇家方舟 <color=#92fc63>加200分</color>\n击中：挖矿啾啾、梿 <color=#ff5c5c>扣50分</color>\n3.画面右侧支援槽会随着时间上涨，当支援槽涨满时指挥\n官可以点击支援槽呼叫空袭支援。空袭支援会清除当前场\n上敌方雪球并对敌人进行雪球轰炸\n4.指挥官生命值耗尽结束游戏或是点击游戏内退出按钮退\n出游戏都视为完成游戏。因为其他原因中途退出游戏则算\n作未完成游戏"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_fire_erro = {
-		tip = "大舰队成员开除失败"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.card_pairs_help_tip = {
-		tip = {
-			{
-				info = "活动规则："
-			},
-			{
-				info = "    <color=#A1E400FF>1.活动期间每天0:00:00增加一次可获得[月饼]的次数</color>"
-			},
-			{
-				info = "    2.翻开两张相同的牌时即可消除这两张牌"
-			},
-			{
-				info = "    3.当玩家开始翻动卡牌时，计时器才会开始计时"
-			},
-			{
-				info = "    4.当所有牌消除完后，如果拥有可获得[月饼]的次数，\n       可获得一个[月饼]，并消耗一次次数"
-			},
-			{
-				info = "    5.当所有牌消除完后，点击任意区域可以开启一轮新\n       的游戏"
-			},
-			{
-				info = "    6.获得七个[月饼]会自动获得换装[月饼、不来一点吗？]"
-			},
-			{
-				info = "    7.重复进行游戏会记录玩家的最佳成绩并在活动页面\n       显示"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_formationUI_fleetName_2 = {
-		tip = "T2 疗养中心(正午)"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.map_event_open = {
-		tip = "拦截机关已启动"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_minigame_button1 = {
-		tip = "游戏"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_benefit_moeny_effect = {
-		tip = "当前金钱获取量加成： "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_live2dfiles_checkfailed = {
-		tip = "Live2D角色包校验失败"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loading_quit_tip = {
-		tip = "退出自定义模式后，将随机选用系统默认过场图，确认退出吗？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.friend_sendFriendMsg_error_noFriend = {
-		tip = "对方不是您的好友"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battlepass_main_tip_2502 = {
-		tip = "2025/2/1-2025/3/31期间，完成巡游任务累计<icon name=pt w=0.5 h=0.5/>可获取<color=#854747>「博尔扎诺·META」</color>在内的丰富奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.luckybag_skin_islive2d = {
-		tip = "Live 2d"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_manage_upgrade_worker_level = {
-		tip = "需提升至金牌店铺"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.returner_match_tip = {
-		tip = "匹配后,您将随机绑定一名系统中召集者的UID信息,点击确定后直接绑定<color=#FF5C5C>无法变更</color>,是否确定绑定？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loading_pic_tip = {
-		tip = "当前修改未保存，是否确认退出？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loading_pic_chosen = {
-		tip = "已选择图片"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_attr_hit = {
-		tip = "命中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loading_start_set = {
-		tip = "开启自定义设置"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_guide_collectionpoint = {
-		tip = "领取收集点"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loading_picture_lack = {
-		tip = "未开启自定义过场图"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blueprint_max_level_tip = {
-		tip = "已达最大等级"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cruise_tip_upgrade = {
-		tip = "-特许巡游奖励-"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_equipment_intensify = {
-		tip = "强化"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battlepass_main_tip_2406 = {
-		tip = "2024/6/1-2024/7/31期间，完成巡游任务累计<icon name=pt w=0.5 h=0.5/>可获取<color=#854747>「福煦·META」</color>在内的丰富奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_impeach_tip = {
-		tip = "确定弹劾司令？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.index_shipType_zhanLie = {
-		tip = "战列"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_formationUI_fleetName6 = {
-		tip = "第六舰队"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_get_all_btn = {
-		tip = "全部领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_order_need_staff_header = {
-		tip = "需求店员数量："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.level_ammo_supply = {
-		tip = "获得弹药补给，舰队弹药+$1，补给点剩余弹药$2/3"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.launch_ball_hatsuduki_skill_1_desc = {
-		tip = "百鬼退散：5秒内射出的所有符咒会对轨道上的其他妖怪产生击退效果"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.help_shipblueprintui = {
-		tip = {
-			{
-				info = "\n开始研究\n1. 开始方案舰的研究之前，需要满足对应方案舰的研究前置条件\n2. 研究前置条件会显示在画面中央\n3. 当满足前置条件后，点击开始研究按钮，即可开始研究\n4. 方案舰同时只能研究一艘\n\n研究任务\n1. 开始研究后，需要完成指定方案舰的所有研究任务才能获得该方案舰\n2. 研究任务每24小时解锁一个\n3. 第一个研究任务在开始研究后默认解锁\n4. 部分研究任务有前置任务，必须完成前置任务后才能开展后续的任务\n\n切换研究对象\n1. 在研究过程中，可以切换研究其他方案舰\n2. 切换后，原先的方案舰的研究任务解锁进度、任务完成进度会被暂停\n3. 切换研究对象后，需要等待24小时后才能再次切换研究对象\n\n完成研究\n1. 当完成方案舰的所有研究任务后，即可获得该方案舰，并解锁该方案舰的开发功能\n2. 完成研究后，需要手动指定新的研究对象\n\n进行开发\n1. 获得方案舰后，会解锁该方案舰的开发功能\n2. 通常情况下，开发需要消耗对应方案舰的蓝图，当没有蓝图时无法进行开发\n3. 蓝图主要在军部科研室中通过完成科研项目获得\n4. 开发可以提高方案舰的能力，到开发等级达到指定等级后，还能解锁开发加成能力\n\n物资追赶\n1. 方案舰角色开放达到一定时间后，将会解锁物资追赶功能\n2. 解锁物资追赶功能的方案舰，当没有蓝图可以进行开发时，可以使用物资替代蓝图进行开发，根据稀有度不同所需物资价格不同\n3. 物资追赶每日有折扣次数，根据方案舰稀有度分别计数\n\n最高方案\n免费-2次，1折-2次，2折-3次，4折-3次，7折-5次\n决战方案\n免费-2次，1折-4次，2折-4次，5折-5次\n  *折扣次数所有同稀有度的方案舰共享，每日凌晨4点重置\n4. 《天运拟合》系统同样可使用物资代替蓝图提升完成度，折扣次数与通常开发共用\n\n5. 换装投影\n1.换装投影是针对方案舰研发的新功能，目前只有方案舰可以使用；\n2.投影可以加入秘书组，可以共享方案舰的所有已拥有换装，方便指挥官同时展示方案舰的多种换装；\n3.完成投影制作任务即可获得投影；\n4.投影管理界面有两个入口，分别在角色换装界面和开发船坞界面。\n"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.text_confirm = {
-		tip = "确 定"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.notify_clock_tip = {
-		tip = "未开启闹钟权限，无法进行通知"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.attr_durability = {
-		tip = "耐久"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_award_get = {
-		tip = "已领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_shop_gift = {
-		tip = "是否花费$1 <color=#169fff>$2</color> 购买<color=#169fff>$3</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.activity_ninjia_main_title = {
-		tip = "活动汇总"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.special_animal2 = {
-		tip = "[朴的可爱<怪奇>生物图鉴No.2]\n鲸头鹳ESP：发呆时会使出超能力的鲸头鹳，身体周围包裹着能量"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_change_order_sure = {
-		tip = "该店员当前正在啾啾定制订单，无法被分配到本层"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.street_shop_titleen = {
-		tip = "StreetShop"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_right_title_summary = {
-		tip = "升级条件"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_formationUI_fleetName_normal = {
-		tip = "普通舰队"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_privatechat_telephone_call = {
-		tip = "语音通话"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_upgrade_title = {
-		tip = "购物中心等级提升！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_order_btn_start = {
-		tip = "开始制作"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.springfes_tips1 = {
-		tip = {
-			{
-				info = "活动时间：<color=#92fc63>2022.1.27-2022.2.10</color>\n活动简介：\n<color=#92fc63>「抚顺大冒险III」</color>：参与小游戏获取限定角色<color=#92fc63>「抚顺」</color>\n<color=#92fc63>「海天与海祈的画中世界」</color>：参与活动获取限定角色<color=#92fc63>「海天」</color>与<color=#92fc63>「海祈」</color>\n<color=#92fc63>「绘图日记」</color>：参与活动获取限定角色<color=#92fc63>「鞍山」</color>\n<color=#92fc63>「龙腾虎跃」</color>：参与活动获取鞍山、长春<color=#92fc63>专属改造道具</color>\n<color=#92fc63>「啾啾大酒楼」</color>：参与活动开启红包获取丰厚奖励\n<color=#92fc63>「换装商店」</color>：购买春节限时换装\n<color=#92fc63>「限时建造」</color>：建造限时角色"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_site_again = {
-		tip = "再来一次"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_order_btn_doing = {
-		tip = "定制中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_preCombatLayer_clear_confirm = {
-		tip = "是否确定要清除已经选择的编队？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_intimacy = {
-		tip = "亲密度"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_name_invaild = {
-		tip = "该名字已被占用"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.levelScene_nothing = {
-		tip = "什么也没有"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_theme = {
-		tip = "主题"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.workbench_need_materials = {
-		tip = "消耗材料"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.danmachi_award_2 = {
-		tip = "家具"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.pray_cant_tips = {
-		tip = "送出贺卡可以获取心愿有效次数"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_text_tianchengCV_2 = {
-		tip = "「啊——<color=#ff1800>彼岸之花</color>，尽情燃烧吧！」"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_remove_floor_sure = {
-		tip = "该店员正在购物中心服务，是否确认将其分配到啾啾定制中？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_staff_in_order = {
-		tip = "定制中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loveletter2018_ui_tips = {
-		tip = "情人节礼物切换成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_minigame_again = {
-		tip = "再来一局"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.login_loginMediator_kickTimeError = {
-		tip = "离线时间过长"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_seek_game_tip = {
-		tip = "请小心避开四周的警报装置"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.icecreamgame_tip = {
-		tip = {
-			{
-				info = "活动规则：\n1.<color=#92fc63>8月24日</color>为止每日0点开放<color=#92fc63>1</color>场新的游戏，总计<color=#92fc63>7</color>场，可累计。完成游戏可以获得限定头像框在内的丰富奖励。\n\n游戏规则：\n1.店长需要根据客人们的需求在规定的时间内制作冰淇淋；如果超过时间或者不符合客人们的需求就会判定为失败\n\n2.选择冰淇淋的口味和配料制作冰淇淋，每种冰淇淋的口味和配料选择次数有限，到达规定的次数就会制作成冰淇淋交给客人\n\n3.根据制作的冰淇淋客人们会有不同的表现，也会有相应的评价分数\n\n4.冰淇淋口味100分，配料50分，顺序20分，制作剩余时间也会转换为分数；冰淇淋难度分为简单、一般、困难三种类型\n\n5.时间归零或点击游戏内退出按钮均视为游戏完成。因为其他原因中途退出游戏则视为未完成。\n\n特殊效果：\n1.完美制作困难冰淇淋的时候有概率触发，下一次冰淇淋制作时间减缓90%，持续4秒，触发之后冷却时间为5秒\n\n2.连续2次制作的冰淇淋符合客人的需求，下一位客人的等待时间增加2秒\n\n3.连续2次达成同一位客人的需求，下一位客人的评价分数增加100%（每位客人每场小游戏仅能触发一次）"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.yingrui_nianye = {
-		tip = "完成了~新年怎么能少了一点甜味呢？ "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mail_manage_3 = {
-		tip = "没有符合条件的邮件"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_staff_in_floor = {
-		tip = "工作中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.expedition_award_tip = {
-		tip = "指挥官不在的这段时间探险队带回来了一些材料："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_rank_b = {
-		tip = "B"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equip_ammo_type_3 = {
-		tip = "通常弹"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.fengfanV3_20251023_jinianshouce = {
-		tip = "纪念手册"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_gem = {
-		tip = "钻石"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.liner_event_reasoning_title = {
-		tip = "神秘事件调查"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_policy_relax = {
-		tip = "休闲舰队"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_rank_s = {
-		tip = "S"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["2023Valentine_minigame_a"] = {
-		tip = "这份巧克力看起来相当不错呢！指挥官，请第一时间品尝一下吧！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.event_ui_start = {
-		tip = "开始"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commission_idle = {
-		tip = "空闲中..."
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.area_yinmi = {
-		tip = "隐秘海域"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.multiple_sorties_challenge_ticket_use = {
-		tip = "自动使用"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.danmachi_award_get = {
-		tip = "已获得"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_book_collection_award_title = {
-		tip = "收藏等级奖励-Lv$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_own1 = {
-		tip = "拥有："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.vote_primary_rule = {
-		tip = "一期投票文案废弃废弃废弃 看到这个需要检查   <size=20>预选赛</size>\n<size=19>将所有角色随机分为四组，每组进行为期5天的人气投票，根据全服务器投票结果从每个小组中选出3名得票最多的角色，共12名进入决赛阶段</size>\n\n<size=20>决赛投票</size>\n<size=19>预选赛中诞生的12名人气角色，将进行为期10天的决赛投票，该阶段之前累积的投票数量清零</size>\n\n<size=20>活动奖励</size>\n<size=19>将根据决赛排名优先制作角色的誓约换装（如果获得冠军的角色已有誓约换装，原则上誓约制作权顺延一位）</size>\n\n<size=20>选票获取</size>\n<size=19>25级以上玩家每天可以通过活动任务获得选票，普通选票限当天使用\n真爱选票可以保留至决赛，只有当日进行过普通投票的角色，才能进行真爱投票</size>\n\n<size=20>同票规则</size>\n<size=19>当小组赛、决赛最终排名出现影响结果的同票情况时，以最后被投票的角色优先</size>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_season_review_relax = {
-		tip = "成就"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.like_ship_success = {
-		tip = "操作成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_boss_formation_exist_event_ship = {
-		tip = "$1正在执行军事委托中，无法参与首领战"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_shop_sold_out = {
-		tip = "已售罄"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.channel_name_3 = {
-		tip = "公告"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_balance_header = {
-		tip = "剩余享梦心情"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.attribute_armor = {
-		tip = "装甲"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.building_upgrade_tip = {
-		tip = "是否升级？升级会消耗对应材料"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_total_income_header = {
-		tip = "总收入"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_floor_income_header = {
-		tip = "$1层收入"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_3Dshop_buy_have = {
-		tip = "持有"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ryza_composite_confirm = {
-		tip = "是否确认调合 $1 * $2？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.attribute_speed = {
-		tip = "航速"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_new_coupon_tip2 = {
-		tip = "$1换装$2\n"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.PopularityVoteAwardMainPage_desc = {
-		tip = "<color=#5c83ac>活动期间可领取，以人气投票2025投票第一名\n[长风]、[金狮]、[阿尔萨斯]\n为主题制作的<color=#1450d4>特殊外观奖励</color>\n完成活动任务，累积<icon name=pt w=0.4 h=0.4/>还可获得<color=#1450d4>过场图</color>等奖励</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.login_newPlayerScene_word_biaoqiang = {
-		tip = "指挥官，标枪已经告诉你名字了，你不告诉我你的名字可不公平哦~"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_season_charts_ranking = {
-		tip = "开发排名"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_shop_others = {
-		tip = "其他"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guide_world_title = {
-		tip = "大型作战"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.attribute_speciality = {
-		tip = "特性"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.skinatlas_search_result_is_empty = {
-		tip = "未找到符合条件的换装"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.chargetip_giftpackage = {
-		tip = "购买成功！放入邮箱中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.buy_item_quest = {
-		tip = "是否购买该商品？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_round_header = {
-		tip = "回合数："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_remould_warning_101994 = {
-		tip = "此次改造操作将消耗<color=#92fc63>电气增幅装置</color>\n是否确认继续操作？\n改造后 <color=#92fc63>【防空炮底座+1】、【装备特殊反潜武器】</color>\n技能<color=#92fc63>【彩虹计划】</color>将升级为<color=#92fc63>【彩虹计划·改】</color>\n技能<color=#92fc63>【专属弹幕-埃尔德里奇II】</color>\n将升级为<color=#92fc63>【专属弹幕-埃尔德里奇III】</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_right_title_upgrade = {
-		tip = "购物中心总览"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.zengke_series_sp = {
-		tip = "S.P"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.five_duomaomao = {
-		tip = {
-			{
-				info = "活动规则：\n1.<color=#92fc63>6月1日</color>为止每日0点开放<color=#92fc63>1</color>场新游戏，总计<color=#92fc63>7</color>场，可累计。完成7场游戏可以获得包括限定家具在内的丰富奖励。\n游戏规则：\n1.每局游戏持续60S，60S时间结束即为游戏结束\n2.游戏进行时会从家具各处出现躲猫猫的角色，<color=#92fc63>点击抓住出现的角色即可获得积分</color>\n3.抓住躲藏角色会获得100分，在2S内成功抓住躲藏角色会额外获得50分，可叠加至高300分；抓住跑动角色会获得400分\n4.完成游戏或点击游戏内退出按钮均视为游戏完成。因为其他原因中途退出游戏则视为未完成。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_order_need_attrs_header = {
-		tip = "需求店员属性："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_remould_material_ship_on_exist = {
-		tip = "材料船不存在"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_agora_label_search = {
-		tip = "点击搜索"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tec_target_catchup_all_finish_tip = {
-		tip = "定向追赶已完成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.terminal_personal_title = {
-		tip = "个人信息"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_point_name_type3 = {
-		tip = "同游见闻"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_spoperation_item_2611_2 = {
-		tip = "水仙花"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equip_skin_detail_tip = {
-		tip = "可能获得以下外观装备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_new_gem_transform = {
-		tip = "如果该换装已拥有，则会转化为等价钻石"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.juese_tiyan = {
-		tip = "是否开始角色体验关卡？（体验关卡中我方舰船属性仅供参考，<color=#ff5c5c>实际性能以获得舰船为准</color>）"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_point_name_type2 = {
-		tip = "旅途纪行"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.login_createNewPlayer_error = {
-		tip = "注册失败:"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_personal_id2_tag2 = {
-		tip = "外向"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["260514_story_title_en"] = {
-		tip = "Omen in dust spot"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.brs_reward_tip_2 = {
-		tip = "前往"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.buy_furniture_overtime = {
-		tip = "当前时间不能购买该家具"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.player_changeManifesto_error = {
-		tip = "宣言更换失败:"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.meta_tactics_switch = {
-		tip = "研习技能"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["card_battle_card details_deck"] = {
-		tip = "待抽取指令 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["260514_story_title"] = {
-		tip = "灰点预兆"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.littleMusashi_npc = {
-		tip = {
-			{
-				info = "尚未成熟的守护者说明："
-			},
-			{
-				info = "1.活动期间，玩家可获得临时npc角色「小鳄」，临时角色不可誓约、不可退役、不可被选为强化突破材料。"
-			},
-			{
-				info = "2.活动期间，完成活动任务，可获得临时npc角色「小鳄」的友好度。"
-			},
-			{
-				info = "3.5月6日为止，每日解锁1个可达成的友好度阶段。"
-			},
-			{
-				info = "4.在活动结束前累计获得10000点友好度，可领取奖励并将临时角色「小鳄」转化为永久角色。"
-			},
-			{
-				info = "5.在活动结束后，未完成转化的临时角色「小鳄」将离开港区，不返还已经消耗的强化、突破等培养材料。"
-			},
-			{
-				info = "6.npc角色无法参与大型作战。"
-			},
-			{
-				info = "7.npc角色无法参与大舰队作战中的事件派遣、攻坚队和首领战。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_event_start_tip2 = {
-		tip = "已有正在进行的作战，无法开启作战，点击确定"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_get = {
-		tip = "是否消耗$1物资购买$2个喵箱？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cruise_title_2606 = {
-		tip = "世界巡游·第二十九期"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_operation_event_occurrence = {
-		tip = "大舰队作战中有新的事件可以派遣，请前往确认"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_3Dshop_last = {
-		tip = "(剩余:$1)"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battlepass_main_tip_2606 = {
-		tip = "2026/6/1-2026/7/31期间，完成巡游任务累计<icon name=pt w=0.5 h=0.5/>可获取<color=#854747>「阿尔伯缇娜·META」</color>在内的丰富奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_dress_no_item = {
-		tip = "暂无该分类装扮"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_consume = {
-		tip = "消耗"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_preCombatLayer_destory_transport_ship = {
-		tip = "至少摧毁$1艘运输舰"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_status_rest = {
-		tip = "休息中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_chara_attribute3 = {
-		tip = "养护"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.bulin_tip5 = {
-		tip = "出击喵！目标1-4喵！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_card_edit_name = {
-		tip = "修改名称"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.exchange_code_skin_tip = {
-		tip = "换装"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_text_bisimaiz_3 = {
-		tip = "当前空间侵蚀等级为<color=#f1f102>2</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.help_oil_buy_limit = {
-		tip = {
-			{
-				line = true,
-				info = "                                     今日购买次数已用尽",
-				icon = {
-					path = "",
-					atlas = "helpbg/nooil",
-					posY = -41,
-					scale = 1,
-					posX = 30
-				}
-			},
-			disableScroll = true,
-			helpbg = true,
-			helpSize = {
-				y = 264
-			},
-			windowSize = {
-				y = 440
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_limit_notice = {
-		tip = "*不计算潜艇舰队的数据"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.exchange_code_after_time = {
-		tip = "兑换码已过期"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_dress_color_unlock = {
-		tip = "已解锁颜色 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_lock_done = {
-		tip = "锁定成功！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.worldinpicture_not_area_can_draw = {
-		tip = "当前没有可绘制区域"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_traning_tip = {
-		tip = "训练提供对应舰船经验增长与提升少量心情恢复速度"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.exchange_code_before_time = {
-		tip = "未到该兑换码生效时间，请在兑换开放时间内使用。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.qiuqiu_total_count = {
-		tip = "累计pt："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.card_puzzel_goal_en = {
-		tip = "TARGET"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.adventure_award_title = {
-		tip = "冒险等级奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_already_gifted = {
-		tip = "已赠送"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.exchange_code_error_16 = {
-		tip = "当前账号已达到该礼包码兑换上限，无法再次兑换。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.event_oil_consume = {
-		tip = "本次委托需要花费<icon name=oil w=0.7 h=0.7/><color=#92fc63>$1</color>石油"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equipment_max_level = {
-		tip = "装备最大等级"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.event_giveup_success = {
-		tip = "放弃委托成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.salvage_tips = {
-		tip = {
-			{
-				info = "游戏规则：\n1.屏幕内会出现不同的打捞物，点击屏幕可伸出抓钩进行打捞。部分打捞物可获得积分，部分打捞物会扣取积分。\n2.打捞物积分表：\n怀表：20秒游戏时间\n宝箱：600分\n珍珠：500分\n潜水啾：400分\n金砖：300分\n蝴蝶鱼：200分\n贝壳：200分\n鲨鱼：250分\n海龟：180分\n小丑鱼：150分\n石头：50分\n十纱：-150分\n衣玖：-100分\n双叶梦：-80分\n伊吕波：-50分\n鱼雷：-50分\n3.游戏时间归零或点击游戏内退出按钮均视为游戏完成。因为其他原因中途退出游戏则视为未完成。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.exchange_code_skin = {
-		tip = "<color=#FF4A45>检测到您已经拥有该换装，继续兑换将转换为钻石</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.msgbox_text_noPos_intensify = {
-		tip = "强 化"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_need_star_1 = {
-		tip = "需突破至$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.exchange_code_tip = {
-		tip = "即将兑换以下物品\n"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_text_bisimaiz_10 = {
-		tip = "革律翁已被击破——等等，侦测到强烈的<color=#ffc038>META</color>化波动！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_word_sbumit = {
-		tip = "交付"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.bar_tips_game7 = {
-		tip = "是否立即退出当前进行中的对局。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.help_activitypool_1 = {
-		tip = {
-			{
-				{
-					3,
-					17260,
-					1
-				},
-				{
-					3,
-					1260,
-					1
-				}
-			},
-			{
-				{
-					3,
-					11240,
-					1
-				},
-				{
-					3,
-					16440,
-					1
-				},
-				{
-					3,
-					14340,
-					1
-				},
-				{
-					2,
-					54006,
-					1
-				},
-				{
-					2,
-					54033,
-					1
-				},
-				{
-					2,
-					54050,
-					1
-				},
-				{
-					2,
-					54016,
-					1
-				},
-				{
-					2,
-					54005,
-					1
-				},
-				{
-					2,
-					54049,
-					1
-				},
-				{
-					2,
-					54015,
-					1
-				},
-				{
-					2,
-					54004,
-					1
-				},
-				{
-					2,
-					50003,
-					1
-				},
-				{
-					2,
-					50002,
-					1
-				},
-				{
-					2,
-					50001,
-					1
-				},
-				{
-					2,
-					54014,
-					1
-				},
-				{
-					1,
-					1,
-					100
-				},
-				{
-					1,
-					2,
-					100
-				}
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_season_review_ordernum = {
-		tip = "订单数量"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_shiporder_refresh_tip1 = {
-		tip = "该货运委托已装载资材，无法更换"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.bar_tips_game6 = {
-		tip = "是否立即退出当前进行中的对局。\n强行退出会造成对局失败，无法正常获得分数。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.yumia_storymode_tip2 = {
-		tip = "炼金工房调合获得"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.bar_tips_game4 = {
-		tip = "$1未受到惩罚,游戏继续"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_privatechat_screen_floor_3 = {
-		tip = "聆风之隅 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.bar_tips_game2 = {
-		tip = "$1质疑失败"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_guide_help_fish = {
-		tip = "积累收集点可以提升收藏等级，并解锁对应的收藏奖励。\n达成以下条件可以领取钓鱼收集点：\n\n1.<color=#39bfff>获取</color>鱼类：每种鱼类解锁后可领取<color=#39bfff>10</color>收集点\n2.<color=#39bfff>获取鱼类的大小皇冠</color>：获取某种鱼类的重量纪录满足大小皇冠的条件后可领取收集点，每种鱼类的大小皇冠重量条件各不相同，满足条件后会在重量纪录前显示皇冠"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_formationMediator_leastLimit = {
-		tip = "无法取消，第一舰队上必须要有舰船！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_formationUI_fleetName_13 = {
-		tip = "ESP 诊疗中心"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.yumia_stronghold_10 = {
-		tip = "制作家具"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.bar_tips_game1 = {
-		tip = "$1质疑成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.autofight_leave = {
-		tip = "离开"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_remould_warning_521014 = {
-		tip = "此次改造操作后舰艇类型变化为：\n导弹驱逐舰（主力舰队模式）\n舰船数值及特性将有部分调整\n是否确认继续操作？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.town_place_next_title = {
-		tip = "下一等级效果"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.bar_ui_end1 = {
-		tip = "退出"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_remould_warning_202994 = {
-		tip = "此次改造操作将消耗<color=#92fc63>女仆长的坚守</color>\n是否确认？改造后武器效率调整为130%/155%/120%\n <color=#92fc63>【主炮底座+1】【鱼雷预装填+1】【防空炮底座+1】</color>\n技能<color=#92fc63>【烟雾弹·轻巡】</color>将升级为<color=#92fc63>【烟雾弹·贝尔法斯特】</color>\n技能<color=#92fc63>【专属弹幕-贝尔法斯特II】</color>\n将升级为<color=#92fc63>【专属弹幕-贝尔法斯特III】</color>\n"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.bar_ui_game3 = {
-		tip = "积分"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.class_attr_proficiency = {
-		tip = "熟练度上限"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_supply_award_got = {
-		tip = "大舰队补给已领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.course_stop_confirm = {
-		tip = "是否结束当前课程，获得经验？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.bar_ui_game1 = {
-		tip = "已淘汰"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_exp_item_label_confirm = {
-		tip = "确 认"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.bar_ui_check2 = {
-		tip = "已获得积分"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_3Dshop_buy_confirm = {
-		tip = "购买"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.which_day_2 = {
-		tip = "第$1天"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_chara_list_sort = {
-		tip = "排序"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.bar_ui_check1 = {
-		tip = "前往游戏"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.caibulin_tip7 = {
-		tip = "从作战中搜寻线索，目标2-4Burin！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.bar_ui_start2 = {
-		tip = "真实战术"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.bar_ui_start1 = {
-		tip = "真实战术"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_remould_warning_303154 = {
-		tip = "此次改造操作将导致<color=#92fc63>$1</color>舰艇类型变化\n<color=#92fc63>【主炮（轻巡主炮）】</color>变更为\n<color=#92fc63>【主炮（重巡主炮）】</color>栏位<color=#92fc63><material=underline c=#92fc63 event=clickDetail>查看详情</material></color>\n<color=#92fc63>【主炮】</color>栏的装备将被卸下\n<color=#92fc63>【特殊兵装】</color>栏改造后不符合装备要求的兵装将被卸下\n是否确认继续操作？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_agora_exit_and_save = {
-		tip = "保存修改"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_matching_fail = {
-		tip = "暂无匹配玩家 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["2023spring_minigame_skill_icewall_up"] = {
-		tip = "解锁冰墙，冰墙长度7格，冷却时间1秒|冰墙长度增加2格|冰墙长度增加2格"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_window_out = {
-		tip = "暂未上榜"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.trade_card_tips4 = {
-		tip = "$1年$2月$3日"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_new_purchase = {
-		tip = "购买"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_matching2 = {
-		tip = "正在匹配中……"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.login_loginMediator_kickIntError = {
-		tip = "网络异常"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.skin_shop_tag_5 = {
-		tip = "活动"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battlepass_main_tip_2604 = {
-		tip = "2026/4/1-2026/5/31期间，完成巡游任务累计<icon name=pt w=0.5 h=0.5/>可获取<color=#854747>「克劳迪亚·META 」</color>在内的丰富奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.query_role_none = {
-		tip = "无角色"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_matching = {
-		tip = "匹配中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_package_sort_en_1 = {
-		tip = "ForNewCommander"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.target_get_tip = {
-		tip = "目标"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_accept = {
-		tip = "接受"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_attr_speciality = {
-		tip = "特性"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["2023spring_minigame_bless_speed_up"] = {
-		tip = "基础移动速度+3%|基础移动速度+3%|基础移动速度+4%"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equipcode_unsaved_tips = {
-		tip = "装备变更还未导入，是否确认退出？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_chat = {
-		tip = "房间"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.attr_torpedo = {
-		tip = "雷击"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.coloring_help_tip = {
-		tip = {
-			{
-				info = "游戏规则"
-			},
-			{
-				info = "1.每张绘图日记的单元格上标注有对应的颜料编号，点击右侧对应编号的颜料即可自动进行上色。\n2.绘图区域可以通过双指拉伸或缩小。\n3.上色会对同色单元格自动上色，直到颜料耗尽或涂满。\n4.上色会消耗颜料，剩余颜料为0时不可以上色。\n5.颜料可通过活动任务累计消耗石油获得。\n6.完成上色可以获得奖励。\n7.各图完成奖励明细如下：\n\t完成图1获得T3随机教材 x2；\n\t完成图2获得红包 x1；\n\t完成图3获得应瑞 x1；\n\t完成图4获得红包 x1；\n\t完成图5获得红包 x2；\n\t完成图6获得红包 x1；\n\t完成图7获得肇和 x1、 红包 x2。\n8.活动结束后，未消耗的颜料会被清除。\n9.<color=#92fc63>2月18日</color>为止每天解锁一个可完成的绘图。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mail_input_erro = {
-		tip = "请输入正确的确认文本后进行领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.pt_total_count = {
-		tip = "当前$1："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.vote_2023_reward_word_1 = {
-		tip = "呼呼呼，让模拟程序来发表感言也太无趣了，明明开幕的时候直接邀请我我也会来的~不过闭幕式也挺不错，我玩的很开心。顺便给你留了一份伴手礼，希望你喜欢哟♪"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_ranking_list3 = {
-		tip = "所有"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.anniversary_task_title_5 = {
-		tip = "我知道，这会是一条充满了荆棘的道路，但我的身后已无路可退"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.launch_ball_yura_skill_1 = {
-		tip = "主动技能:刹那永恒"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.common_limit_type = {
-		tip = "指挥官，所选择的类型不能执行此命令哟~TAT"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_theme_set_tip = {
-		tip = "请选择将要对<color=#72bc42>$1</color>进行的操作"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_agora_no_size = {
-		tip = "剩余空间不足"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_equipment_warship_torpedo = {
-		tip = "水面鱼雷"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_sirius_table = {
-		tip = "餐厅"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_matching_waiting1 = {
-		tip = "等待时间：$1秒"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.spweapon_attr_effect = {
-		tip = "兵装效果"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_collection_task_tip_1 = {
-		tip = "已有正在进行中的档案任务，无法继续购买。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.other_world_temple_char_title = {
-		tip = "守护神总览"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.collection_nostar = {
-		tip = "星星数量不足"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_matching_invitation = {
-		tip = "好友邀请"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_publicroom_unlock = {
-		tip = "请先解锁公共房间 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_appellation_waring4 = {
-		tip = "修改冷却中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_room = {
-		tip = "ROOM$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_room_ready2 = {
-		tip = "已准备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_is_in_bigworld = {
-		tip = "该指挥喵在大型作战中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_room_ready1 = {
-		tip = "准备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_nengdai_minigame_behavior1 = {
-		tip = "阅读"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_room_send = {
-		tip = "发送"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_pool_exhausted = {
-		tip = "无可重抽内容"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_aijier_bed = {
-		tip = "卧室"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tack_tickets_max_warning = {
-		tip = "所持<color=#ffde38>档案密钥</color>数量达到上限，完成任务后只能获得<color=#ff5c5c>$1</color>份<color=#ffde38>档案密钥</color>，是否确认领取？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tolovegame_buff_desc_3 = {
-		tip = "游戏开始时计时延长10秒。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_room_filter8 = {
-		tip = "未开始"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["2023spring_minigame_skill_icewall"] = {
-		tip = "冰墙|建造一面冰墙能够阻挡年兽"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_map_version = {
-		tip = "当前海域由于版本更新被重置"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blueprint_commit_tip = {
-		tip = "需要提交<color=#92fc63>$1</color>，是否确认提交？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_help_renovation = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/island_help_renovation1",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/island_help_renovation2",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.remove_friend_tip = {
-		tip = "确认要移除好友吗?"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.spweapon_ui_create = {
-		tip = "制造"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equip_info_8 = {
-		tip = "对甲比例"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_room_filter3 = {
-		tip = "建立时间"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.racing_rank_top_text = {
-		tip = "好友排行"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_room_filter2 = {
-		tip = "观战人数"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.attribute_cd = {
-		tip = "射速"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_material = {
-		tip = "材料"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_air_defense_artillery = {
-		tip = "防空炮"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_room_filter1 = {
-		tip = "房间人数"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_ship_type_1 = {
-		tip = "追击"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_room_filtertitle2 = {
-		tip = "房间"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_room_filtertitle1 = {
-		tip = "排序"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ninja_game_time = {
-		tip = "击破耗时："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.military_shop_titleen = {
-		tip = "MilitaryShop"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_formationMediator_changeNameError_sameShip = {
-		tip = "舰队中不能存在相同的舰船"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tec_tendency_cur_x = {
-		tip = "科研倾向 / $1期"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_room_type4 = {
-		tip = "私人"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.exercise_replace_rivals_question = {
-		tip = "是否花费<color=#92fc63>$1</color>钻石更换对手?"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_get_git_cnt_tip = {
-		tip = "今天的领取次数已经用完了"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ryza_mini_game = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/ryza_mini_game_1",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/ryza_mini_game_2",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.spweapon_ui_ptitem = {
-		tip = "强化石"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shan_luan_task_buff_default = {
-		tip = "？？？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_room_type2 = {
-		tip = "加入"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.index_rare6 = {
-		tip = "海上传奇"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.msgbox_text_unload = {
-		tip = "卸 下"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_battle_pause2 = {
-		tip = "大型作战"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.friend_relieve_backlist_tip = {
-		tip = "对方在你的黑名单中是否移出黑名单"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_resourceSiteLayer_avgLv = {
-		tip = "平均等级<color=#92fc63>LV$1</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.random_ship_custom_mode_main_tip2 = {
-		tip = "总数："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_room_create = {
-		tip = "创建房间"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_room_name = {
-		tip = "$1的房间"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.autofight_function4 = {
-		tip = "待机"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.result_firework_produce = {
-		tip = "烟花制作完成，本次评价："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.fleet_repairShips_error_noResource = {
-		tip = "物资不足"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_no_search_room = {
-		tip = "没有搜索到指定房间"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_room_full2 = {
-		tip = "房间已满，无法加入"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.item_assigned_type_limit_error = {
-		tip = "该道具已经达到持有上限，无法兑换"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.meta_repair_effect_unlock = {
-		tip = "强化率$1%后获得"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_room_num_full1 = {
-		tip = "房间已到达上限，不可再新建房间"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_point_gap = {
-		tip = "积分差距过大，无法发起匹配"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_exit = {
-		tip = "$1玩家，因为退出匹配，需要等待$2秒"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_manga_updating = {
-		tip = "更新中，进度:$1/$2"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.friend_no_request = {
-		tip = "当前没有请求"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_bar_quick_tip = {
-		tip = "暂时没有找到房间，是否立即创建新房间？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.friend_confirm_add_blacklist = {
-		tip = "确定将<color=#92fc63>$1</color>屏蔽并拉入黑名单？\n（可在好友系统中看到黑名单列表）"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_nailing_game_result = {
-		tip = "得分："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.sham_team_limit = {
-		tip = "请确保阵容中至少有一个先锋和一个主力"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.npcfriendly_total_count = {
-		tip = "当前友好度："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.roll_room10 = {
-		tip = "观景台"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.intimacy_desc_5 = {
-		tip = "$1看向你的眼神充满了爱意"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.yumia_atelier_tip7 = {
-		tip = "点击星盘核心放入对应素材"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_theme_word_buy = {
-		tip = "购买"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_invite_confirm_discount = {
-		tip = "是否消耗$1<color=#39bfff>$2</color>(原价$3)解锁<color=#39bfff>$4</color>的$5邀约"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.play_room_viewer_tip = {
-		tip = "观看人数: $1/$2"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.play_room_season_en = {
-		tip = "SEASON"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.play_room_season = {
-		tip = "赛季"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_ship_healthy = {
-		tip = "所选目标无需修理！\n是否继续使用"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.OutPostOmenPage_task_tip2 = {
-		tip = "领取前一日任务奖励后解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.meta_voice_name_propose = {
-		tip = "誓约"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_open_settings_tip3 = {
-		tip = "来访许可开启：属于所选权限组内的成员可以自由来访\n来访许可关闭：不允许任何其他人来访\n岛屿访问码：在访问许可开启时，允许所有黑名单外的指挥官通过访问码自由来访\n刷新访问码：岛屿访问码每日可以刷新一次"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.metalgearsub_help_tip = {
-		tip = {
-			{
-				info = "小小的誓言活动说明："
-			},
-			{
-				info = "    1.指挥官操作潜艇躲避敌方护卫舰队和水雷到达关底并\n    击沉运输舰即可获得战斗胜利，返回活动页后可以获得\n    活动道具；"
-			},
-			{
-				info = "    2.活动道具每天有一次获得机会，可累积，活动关每天\n    可以无限次挑战。集齐7个活动道具后可以得到限定设\n    备"
-			},
-			{
-				info = "    3.关卡内护卫舰队拥有“无状态”、“疑惑”、“警惕”、\n    “攻击”四种警戒状态，\n    四种状态分别对应提示：\n    无状态：空\n    疑惑：？\n    警惕：！\n    攻击：！！\n   当潜艇浮出水面、进入敌方声呐范围、攻击敌方或引爆\n   水雷时，护卫舰队的警戒状态会改变，警戒条也会随之\n   上涨，当警戒条涨满时，护卫舰队会开始攻击，此时潜\n   艇可以通过下潜、远离声呐范围来消除敌方警戒；"
-			},
-			{
-				info = "    4.关卡内水雷分为水上和水下两种，可以通过下潜或\n   上浮躲避，也可用武器击毁。撞上水雷会引爆并造成\n   伤害 ；"
-			},
-			{
-				info = "    5.潜艇的弹药数是有限的，指挥官需要合理规划弹\n    药使用，预留足够弹药来击沉关底的运输舰才能获得胜\n    利。"
-			},
-			{
-				info = "    6.小小的誓言活动关卡内胜利或失败不计入数据统计；"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.meta_shop_exchange_limit_2 = {
-		tip = "尚未解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.lesson_startToLearn_error = {
-		tip = "开课失败:"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_target_set_sure_tip = {
-		tip = "是否确认设定该成长目标？将以<color=#72bc42>$1</color>作为主要养成内容\n确认后本阶段内成长目标将不可修改"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.msgbox_text_unlock = {
-		tip = "解 锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm_2f_lock = {
-		tip = "未解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.other_world_temple_got = {
-		tip = "已获得"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.Announcements_News = {
-		tip = "资讯速览"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guide_equipment_title = {
-		tip = "装备研发"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ssssmedal_belonging1 = {
-		tip = "塞壬-执行者系列"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["20260514_story_unlock_tip"] = {
-		tip = "5月20日维护后解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_nengdai_minigame_behavior10 = {
-		tip = "游戏 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mail_getone_button = {
-		tip = "领取奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.YidaliV5FramePage_got = {
-		tip = "已领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_open_ship_tip = {
-		tip = "将跳转至研发中枢 确定跳转？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.main_notificationMediator_deleteFriend = {
-		tip = "您与<color=#92fc63>「$1」</color>解除好友"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.YidaliV5FramePage_go = {
-		tip = "前往"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.grapihcs3d_setting_enable_reflection = {
-		tip = "反射"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_ship_energy_limit = {
-		tip = "等级上限"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_shop_benefit_sure2 = {
-		tip = "目前已持有此状态，继续购买不会产生效果，是否继续？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.SuperBulin2_tip6 = {
-		tip = "从学院中寻找密码burin！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_ins_no_topics = {
-		tip = "暂无新好友圈状态"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_visit_off = {
-		tip = "关闭"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_volleyball_title = {
-		tip = "沙滩"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_new_cannot_use_coupon = {
-		tip = "在商店折扣下，您所拥有的折扣券暂无法使用"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ryza_tip_unlock_all_tools = {
-		tip = "获取全部工具后解锁配方合成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dal_main_sheet1_en = {
-		tip = "Main Page"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_filter_all = {
-		tip = "全部"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.common_flag_ship = {
-		tip = "秘书舰"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_backyardGranaryLayer_foodTimeNotice_bottom = {
-		tip = "后被吃光光呢~快加餐~~"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.workbench_tips3 = {
-		tip = "当前已达到最大可制作数量"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_cancel_only_once_pre_day = {
-		tip = "舰队科技研发每天只能取消一次"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_chat_settings = {
-		tip = "聊天设置"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_player_in_cd_time = {
-		tip = "对方离开公会时间未到24小时无法加入"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_benefit_summary2 = {
-		tip = "获取量加成上限："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.help_commander_info = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/commander_build",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/commander_info",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/commander_ability1",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/commander_ability2",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/commander_ability3",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/commander_up",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/commander_skill1",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/commander_skill2",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/commander_9",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/commander_10",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 2,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_equipskin_type = {
-		tip = "类型"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cut_fruit_minigame_help = {
-		tip = {
-			{
-				info = "活动规则：\n1.每日0点开放<color=#92fc63>1</color>回新游戏，总计<color=#92fc63>7</color>回，可累计。完成7回游戏可以获得丰富奖励。\n游戏规则：\n1.每局游戏限时60秒，输出正确指令可靠近西瓜进行劈砍。\n2.输入错误指令原地等待。\n3.劈砍到西瓜后，完成游戏~"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.LiquorFloor_story_title_4 = {
-		tip = "客\n栈\n故\n事"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_draw_tab_en = {
-		tip = "Stellar Prize Draw"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_msg_owned = {
-		tip = "已拥有：$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equipcode_like_limited = {
-		tip = "今天已经点赞过该配装方案了"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.doa3_activityPageUI_6 = {
-		tip = "查看\n奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blueprint_select_overflow = {
-		tip = "超出所需数量"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tec_target_catchup_progress = {
-		tip = "追赶进度"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.doa3_activityPageUI_5 = {
-		tip = "阅读剧情后获得"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.friend_resume_collection_rate = {
-		tip = "收藏率:"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.level_remaster_tip3 = {
-		tip = "领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.doa3_activityPageUI_4 = {
-		tip = "阅读角色故事获得活动限定外观奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_shipType_all = {
-		tip = "全舰种"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_equipment_torpedo_bomber = {
-		tip = "鱼雷机"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_nengdai_minigame_evaluate4 = {
-		tip = "痴迷 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_theme_apply_tip1 = {
-		tip = "未拥有全部家具，继续布置或者前往购买"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.doa3_activityPageUI_2 = {
-		tip = "解锁剧情并阅读后\n可获得奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.doa3_activityPageUI_1 = {
-		tip = "累计假日闪耀回忆"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.juusoa_title = {
-		tip = "啾啾热点频道"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.Settings_title_Redeem_input_label = {
-		tip = "输入兑换码:"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.attribute_range = {
-		tip = "射程"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cruise_title_2604 = {
-		tip = "世界巡游·第二十八期"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.amercian_notice_2 = {
-		tip = "※当前奖池主要奖励获取完毕后，可以解锁下一奖池"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battlepass_main_help_2306 = {
-		tip = {
-			{
-				info = "世界巡游(2023.6.1-2023.7.31)\n\n·<color=#92fc63>开放时间</color>\n    2023.6.1 0点 ~ 2023.7.31 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达100。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>「女灶神·META」</color>、<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>高级定向蓝图·五期</color>等奖励；\n    当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>鸾换装「狐舞白绢</color>」、<color=#ff5c5c>钻石</color>等奖励；\n    购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n    注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>1500点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即6.31 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每周任务 \n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成大部分巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的完成券数量固定，与当前任务进度无关\n（4）「巡游任务快速完成券」不会随本期活动结束而消失\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_manage_sp_event = {
-		tip = "经营事件"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battlepass_main_help_2604 = {
-		tip = {
-			{
-				info = "世界巡游(2026.4.1-2026.5.31)\n\n·<color=#92fc63>开放时间</color>\n 2026.4.1 0点 ~ 2026.5.31 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达100。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>「克劳迪亚·META」</color>、<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>高级定向蓝图·八期</color>等奖励；\n 当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>阿芙乐尔换装「微醺的海风 </color>」、<color=#ff5c5c>钻石</color>等奖励；\n 购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n 注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>1500点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即5.31 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每周任务 \n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成大部分巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的完成券数量固定，与当前任务进度无关\n（4）「巡游任务快速完成券」不会随本期活动结束而消失\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.spring_present_tips3 = {
-		tip = "邮件收取成功，请指挥官前往邮箱查看并收取她为您准备的礼物。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.gametip_xiaokewei = {
-		tip = {
-			{
-				info = "「“小淑女”的礼仪课」说明："
-			},
-			{
-				info = "1.活动期间，玩家可获得临时npc角色小可畏，临时角色不可誓约、不可退役、不可被选为强化突破材料。"
-			},
-			{
-				info = "2.活动期间，击破普通难度主线第三章及之后章节或活动地图旗舰，可增加临时npc角色小可畏的友好度。（不包括大型作战）"
-			},
-			{
-				info = "3.上阵小可畏参与战斗，且未被击沉，可增加双倍友好度。"
-			},
-			{
-				info = "4.在活动结束前累计获得1000点好友度，可领取奖励并将临时角色「小可畏」转化为永久角色。"
-			},
-			{
-				info = "5.在活动结束后，未完成转化的临时角色「小可畏」将离开港区，不返还已经消耗的强化、突破等培养材料。"
-			},
-			{
-				info = "6.npc角色无法参与大型作战"
-			},
-			{
-				info = "7.npc角色无法参与大舰队作战中的事件派遣、攻坚队和首领战"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.courtyard_label_floor = {
-		tip = "当前楼层 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.spring_present_tips1 = {
-		tip = "指挥官，您将通过邮件收到第一栏位秘书舰的春日同心之礼，是否确认?"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.open_today = {
-		tip = "今日开放："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_resourceSiteLayer_endError_notStar = {
-		tip = "尚未开始采集"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.spring_present_tips0 = {
-		tip = "当前为随机秘书组，请关闭随机秘书组后再进行尝试哦"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cruise_task_help_2306 = {
-		tip = {
-			{
-				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n    2023.5.31 0点 ~ 2023.7.31 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tolovegame_buff_switch_2 = {
-		tip = "停止修正"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_unlock_out = {
-		tip = "出行"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.spring_present_tips_btn = {
-		tip = "春日同心"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.chargetip_monthcard_1 = {
-		tip = "贸易许可证购买成功，恭喜获得"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_joint_whitout_friend = {
-		tip = "还没有任何战友哦"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.main_1 = {
-		tip = "主界\n面 1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.skin_exchange_usetip = {
-		tip = "购买的礼包内包含限时道具$1，前往仓库使用"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_ship_energy_full = {
-		tip = "体力已满"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loveactivity_help_tips = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/love_help_1",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/love_help_2",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/love_help_3",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/love_help_4",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_open_event_info_when_exist_active = {
-		tip = "正在进行$1，无法选择该作战"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_target_get_all = {
-		tip = "是否一键领取所有海域探索奖励？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_shipState_activity = {
-		tip = "该角色在特殊作战编队中哦~"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_task_type_6 = {
-		tip = "活动计划"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_stage_help = {
-		tip = {
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.AR_plane_distance_near = {
-		tip = "距离过近角色将会隐藏"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["2023spring_minigame_nenjuu_skill6"] = {
-		tip = "迟滞|角色技能冷却时间增加20%"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cruise_title_2510 = {
-		tip = "世界巡游·二十五期"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.msgbox_text_battle = {
-		tip = "出击"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mini_game_score = {
-		tip = "分数:"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.map_event_lighthouse_tip_1 = {
-		tip = "灯塔已点亮，后续战斗中将获得灯塔照明效果"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.feast_task_tag_activity = {
-		tip = "特别任务-"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.event_ui_consume = {
-		tip = "消耗:"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.level_chapter_state_high_risk = {
-		tip = "<color=#EE2C00>【高危海域】</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.worldboss_rank_timer_label = {
-		tip = "排行榜统计中\n剩余："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_ship_on_furnitrue = {
-		tip = "该家具上有角色是否继续移除？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_text_common_3 = {
-		tip = "<color=#f1f102>敌方伤害大幅度提高，同时会随时间流逝增加其受到的伤害。</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_word_ordinary = {
-		tip = "普通"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_dafeng_bed = {
-		tip = "卧室"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.sham_count_reset = {
-		tip = "本次「模拟战」作战已全部完成\n是否重置？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.pt_count_tip = {
-		tip = "累计"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.index_strengthen = {
-		tip = "可强化"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.list_empty_tip_billboardui = {
-		tip = "暂无排行数据"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.LiquorFloor_gold_get = {
-		tip = "收取金币"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.multiple_sorties_times = {
-		tip = "作战次数"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.fushun_game3_tip = {
-		tip = {
-			{
-				info = "活动规则：\n1.<color=#92fc63>2月22日</color>为止每日0点开放<color=#92fc63>1</color>回新游戏，总计<color=#92fc63>7</color>回，可累计。完成7回游戏可以获得包括抚顺在内的丰富奖励。\n游戏规则：\n1.每局游戏不限时间，损失4点血量或掉下屋顶游戏结束\n2.点击左侧跳跃按钮抚顺会进行跳跃，点击右侧攻击按钮抚顺会进行攻击\n3.吃到不同的道具将会有不同的效果\n金币：获得50分\n玉佩：获得300分\n跑鞋：跳跃力&移速增加，可通过跳跃踩消灭年兽啾\n导弹炮：攻击变为远程导弹攻击\n磁铁：会自动吸引附近的道具\n护盾：可以抵消一次伤害，最多同时持有三个\n消灭年兽啾会获得500分\n4.完成游戏或点击游戏内退出按钮均视为游戏完成。因为其他原因中途退出游戏则视为未完成。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.LiquorFloorTaskUI_got = {
-		tip = "已领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_photo_postexposure = {
-		tip = "曝光度"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.LiquorFloorTaskUI_get = {
-		tip = "领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_energy_qiuck_up_tip = {
-		tip = "立即恢复需要<color=#92fc63FF>$1杯</color>能量恢复咖啡\n\n剩余能量咖啡：<color=$2>$3杯</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equipcode_report_type_2 = {
-		tip = "已过时的配装"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.pocky_jiujiu = {
-		tip = "啾啾日常"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.meta_cur_pt = {
-		tip = "当前同步值"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.hololive_goodmorning = {
-		tip = {
-			{
-				info = "「早安碧蓝航线」说明："
-			},
-			{
-				info = "1.活动期间，每天会获得一次转盘机会。"
-			},
-			{
-				info = "2.转盘机会可以累积，最多可以累积7次。"
-			},
-			{
-				info = "3.转动转盘后，会随机转出七位联动角色中的一位，并发布\n    今日的任务。"
-			},
-			{
-				info = "4.完成当日任务后，如果还有剩余的转盘机会，可以继续转\n    动。"
-			},
-			{
-				info = "5. 完成7次任务后，可获得最终奖励。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.resource_repair_tips1 = {
-		tip = "点击确认开始修复，修复过程需要一定时间"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_add_friend = {
-		tip = "添加"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["2023spring_minigame_tip1"] = {
-		tip = "装备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tolovegame_buff_name_1 = {
-		tip = "护盾up！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equipment_upgrade_feedback_lack_of_materials = {
-		tip = "材料不足"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.Settings_title_Secpwlimop = {
-		tip = "二级密码限制行为"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_levelScene_hard_lock = {
-		tip = "目标地图对应主线章节未通关，无法挑战。请通关<color=#92fc63>前置关卡</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guide_naval_academy_tips = {
-		tip = "可提升角色技能等级"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_secretary_skin_confirm = {
-		tip = "尚未获得换装，前往换装商店购买？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_room_homeowner = {
-		tip = "房主"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.play_room_switch_tip = {
-		tip = "是否切换私人/公共房间？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_automode_setting_1_4 = {
-		tip = "全部"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.town_unlcok_level = {
-		tip = "等级上限提升"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.achieve_propose_tip = {
-		tip = "「$1」换装解锁！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_boss_none = {
-		tip = "所选信标已变为不可挑战状态，请尝试其他信标！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_priority_tip = {
-		tip = "请先选择塔罗牌或释义"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battlepass_main_help_2208 = {
-		tip = {
-			{
-				info = "世界巡游(2022.8.1-2022.9.30)\n\n·<color=#92fc63>开放时间</color>\n    2022.8.1 0点 ~ 2022.9.30 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达100。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>「特伦托·META」</color>、<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>高级定向蓝图·五期</color>等奖励；\n    当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>苝换装「鸽子与魔法之夜</color>」、<color=#ff5c5c>钻石</color>等奖励；\n    购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n    注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>1500点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即9.30 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每周任务 \n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成大部分巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的完成券数量固定，与当前任务进度无关\n（4）「巡游任务快速完成券」不会随本期活动结束而消失\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cultivating_plant_part_3 = {
-		tip = "前往养成计划三期"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.doa_pt_help = {
-		tip = {
-			{
-				info = "活动规则：\n1.活动期间指挥官获得<color=#92fc63>「维纳斯点数」</color>后可以在活动页面对执照等级进行升级，当执照等级提升时会出现能力值强化选择界面，指挥官可以选择能力值进行强化\n2.能力值分为力量、技巧、体力、魅力四种，每种能力值可以强化两次，并且会提供额外的加成：\n①力量：主线、困难、活动、作战档案关卡中，造成的伤害提高\n②技巧：战术学院学习时间缩短\n③体力：主线、困难、活动、作战档案关卡中，角色经验获取提高\n④魅力：后宅经验加成提高\n3.点击页面右侧执照等级图标可以查看每种能力值提供的额外加成"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cultivating_plant_part_2 = {
-		tip = "前往养成计划二期"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_season_pt_collectall = {
-		tip = "全部领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.specialshipyard_tip = {
-		tip = "*META阵营舰船进入特殊船坞，不占用船坞容量"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cultivating_plant_island_task = {
-		tip = "前往岛屿完成计划"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_chara_breakout_button = {
-		tip = "突破"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_nailing_game_result2 = {
-		tip = "得分："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_word_upgrade = {
-		tip = "升级"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_lightArmor = {
-		tip = "轻型装甲"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_manga_updatesuccess = {
-		tip = "更新完成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_collect_talent_progress = {
-		tip = "已获得天赋数量"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.option_desc2 = {
-		tip = "功能开启后，自律战斗结束时设备震动提示战斗结束"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_gift_favor_exceed = {
-		tip = "赠送后会溢出$1点契合度，是否确定赠送"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_theme_name_forbid = {
-		tip = "主题名存在屏蔽字"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ambush_display_3 = {
-		tip = "低"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_collect_entry_progress = {
-		tip = "已解读释义数量"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.spweapon_ui_upgrade_exp = {
-		tip = "强化所需经验:"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.task_submitTask_error = {
-		tip = "提交任务失败:"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equip_info_31 = {
-		tip = "空袭"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.other_world_temple_progress = {
-		tip = "向$1供奉$2/$3次后生效"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.prop_destroyProp_error = {
-		tip = "道具出售失败:"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.help_daily_task = {
-		tip = {
-			{
-				info = "※ 兵装训练开启时间：每天开放，每周最多可挑战两次\n◆ 敌方会使用<color=#92fc63>特殊烟雾弹</color>，降低受到来自我方主力编队单位的伤害，我方主力编队单位的命中率大幅降低\n◆ 敌方会使用<color=#92fc63>特殊斩击</color>，清除部分炮击和鱼雷弹幕\n\n※ 破交作战开启时间：每天开放，每周最多可挑战两次\n◆ 破交作战模式下，指挥官将操纵<color=#92fc63>潜艇编队</color>出战\n◆ 不同的<color=#92fc63>鱼雷武器</color>将为<color=#92fc63>装备舰船</color>提供不同数量的<color=#92fc63>弹药</color>\n<color=#92fc63>◆ 鱼雷设备</color>将为<color=#92fc63>装备舰船</color>提供额外的<color=#92fc63>弹药</color>\n◆ 破交作战模式下，<color=#92fc63>所有潜艇技能</color>不生效，潜艇的全弹发射、专属弹幕通过<color=#92fc63>特殊攻击按钮</color>触发(<color=#92fc63>絮库夫专属弹幕</color>通过<color=#92fc63>上浮</color>触发，每场战斗仅限1次)\n◆ 破交作战模式下，全弹发射、专属弹幕<color=#92fc63>伤害提高</color>\n◆ 计分方式：\n◆ 通关基础分：<color=#92fc63>100</color>分\n◆ 击破1艘运输舰：<color=#92fc63>+10</color>分\n◆ 1位己方舰船被重创：<color=#92fc63>-15</color>分\n◆ S评价：<color=#92fc63>120</color>分\n◆ A评价：<color=#92fc63>100</color>分\n◆ B评价：<color=#92fc63>70</color>分\n\n※ 商船护送开启时间为：每周一、周四、周日\n\n※ 海域突进开启时间为：每周二、周五、周日\n\n※ 斩首行动开启时间为：每周三、周六、周日\n\n※ 战术研修开启时间为：每天开放\n◆ <color=#92fc63>航空</color> 敌方旗舰拥有极高的耐久，使用<color=#92fc63>航空兵器</color>能造成巨量伤害\n◆ <color=#92fc63>炮击</color> 敌方旗舰拥有极高的耐久，使用<color=#92fc63>炮击兵器</color>能造成巨量伤害\n◆ <color=#92fc63>雷击</color> 敌方旗舰拥有极高的耐久，使用<color=#92fc63>鱼雷兵器</color>能造成巨量伤害\n\n※快速挑战功能将在获得对应关卡的S胜后开启\n◆快速挑战可以<color=#92fc63>直接获得</color>每日挑战关卡中应得的全部掉落奖励\n◆快速挑战<color=#92fc63>不消耗</color>石油，不会获得任何指挥官经验、舰船经验，也不会影响舰船的心情与好感度，同时不计入个人信息中的作战次数\n◆快速挑战可以完成出征获得胜利、以B/A/S胜通关、进行/完成每日挑战，击败小/中/大型舰队，累计从日常关卡中获得道具的任务\n◆请注意，快速挑战<color=#92fc63>无法完成</color>个人角色任务。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.haidaojudian_upgrade_limit = {
-		tip = "当前建筑暂时不能继续升级，指挥官先去升级其他建筑吧~"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_switch_sure = {
-		tip = "进阶模式下将解锁更多塔罗牌和释义，但挑战目标也会更高，是否确认切换模式？\n<color=#f37a86>当前模式的所有进度都将丢失，但已计入排行榜的数据不会重置。</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.item_is_max_cnt = {
-		tip = "持有道具已达上限"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_preview = {
-		tip = "预览"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.course_student_max_level = {
-		tip = "有学生已经满级，还不能开始上课"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_boss_not_reach_target = {
-		tip = "未达到指定数据量"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.number_7 = {
-		tip = "七"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.other_world_temple_toggle_1 = {
-		tip = "力量神像"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_hard = {
-		tip = "进阶模式"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ssss_medal_tip = {
-		tip = {
-			{
-				info = "活动时间：<color=#92fc63>7.20-8.3 维护前</color>\n1.活动期间，参与活动收集「塞壬情报」，收集全部<color=#92fc63>12</color>个「塞壬情报」后可获得限定家具<color=#92fc63>「SSSS纪念章」</color>和3件随机<color=#92fc63>「SSSS」系列外观装备</color>"
-			},
-			{
-				info = "2.塞壬情报的获取条件可以在「茜的手办台」活动界面中查看"
-			},
-			{
-				info = "3.领取时间截止8月9日23点59分"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blueprint_simulation_confirm_59901 = {
-		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n试作型双联装130mm主炮Model1936\n三联装533mm鱼雷\n37mm防空炮70-K\n</color></size>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_equip = {
-		tip = "装备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_achieved_item = {
-		tip = "入手时间"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.handbook_research_final_task_btn_locked = {
-		tip = "未完成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_endless_current_wave = {
-		tip = "当前长伴回合数：第$1回合"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_result_targets = {
-		tip = "战斗评价"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_boss_item_info = {
-		tip = "信标记录仪|用于记录在大型作战中收集到的「信标数据」的装置，达到指定数据量后可据此数据进行解析，发现特定的信标\nP.S.记录仪的记录容量有限，请务必及时前往解析\n每日获取上限:$1/$2\n记录容量上限:$3/$4"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.spweapon_tip_bag_no_enough = {
-		tip = "特殊兵装仓库容量不足"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.memory_goto = {
-		tip = "前往"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_endless_assest_wave = {
-		tip = "长伴模式-第$1回合"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.valentinesday__txt3_tip = {
-		tip = "唔，做巧克力的巧克力粉，好像还不够……"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.activity_puzzle_get12 = {
-		tip = "<color=#92fc63FF>获得方式\n拼图任务3</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_cur_wave = {
-		tip = "第$1回合"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.StarsCityCoreActivityUI_subtitle_1 = {
-		tip = "作战准备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.stage_beginStage_error = {
-		tip = "开始关卡失败:"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.amusementpark_shop_carousel1 = {
-		tip = "♫高举毫无迷茫的旗帜~朝着应抵达的彼岸~航行~♫"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.meta_repair = {
-		tip = "属性提升:"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_new_member_get_award_tip = {
-		tip = "新成员进入大舰队当日无法领取大舰队补给"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.idol3rd_collection = {
-		tip = {
-			{
-				info = "活动时间：<color=#92fc63>4.25-5.9</color>\n1.活动期间，参与活动收集「周边」，收集全部<color=#92fc63>12</color>个周边后可获得限定家具「共鸣舞台微缩模型」"
-			},
-			{
-				info = "2.参与以下内容可以收集「周边」：\n①通过活动关卡\n②完成活动任务\n③累积共鸣徽章"
-			},
-			{
-				info = "3.周边收集完成后会解锁自由组合模式，指挥官可以将收集到的周边任意放置在手账页面上\n4.点击分享按钮还可以将自己的手账分享给他人\n5.领取时间截止5月15日23点59分"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.masaina_pt_claimed = {
-		tip = "已获取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.err_resloveequip_nochoice = {
-		tip = "未选择拆除的装备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.nier_2b_text_block_day7 = {
-		tip = {
-			{
-				info = "这一次的战斗结束后，2B穿过门扉来到了一个放满补给品的房间。房间中还有一扇敞开的门，门外的惊涛巨浪清晰可见。"
-			},
-			{
-				info = "//:区域识别：NODE-B-2\n//:阶段识别：7-7\n//:通行密码：▇▇▇▇\n//:通行密码更新：EXIT\n<b>2B</b>：出口……或许是陷阱，但还是优先离开这里。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_spoperation_level_2509_1 = {
-		tip = "开放条件：岛屿开发等级Lv.1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.LeMarsReSkinPage_reward_title = {
-		tip = "目标消耗石油"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cruise_btn_pay = {
-		tip = "解锁特许巡游奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_no_resource = {
-		tip = "资源不够啦"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_title_en = {
-		tip = "EVENT"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equip_enhancement_lv = {
-		tip = "级"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.main_playerInfoLayer_error_changeNameNoGem = {
-		tip = "钻石不足"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.Supplement_pay4 = {
-		tip = "前往处理"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_production_speed_tip1 = {
-		tip = "工作速度 <color=#39bfff>+$1%</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_shop_price_title = {
-		tip = "合计："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battlepass_main_tip_2302 = {
-		tip = "2023.2.1-2023.3.31期间，完成巡游任务累计<icon name=pt w=0.5 h=0.5/>可获取<color=#854747>「谢菲尔德·META」</color>在内的丰富奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equipment_skin_no_new_ship = {
-		tip = "不存在新船"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_personal_id2_tag1 = {
-		tip = "内向"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_rank_header_wave = {
-		tip = "最高陪伴回合"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_word_giveup = {
-		tip = "放弃升级"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.quick_equip_tip6 = {
-		tip = "是否<color=#FF2222>卸下</color><color=#22ff22> $1</color>的<color=#22ff22>$2</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tolovegame_awards = {
-		tip = "参与奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_cafe_minigame4 = {
-		tip = "再来一次"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_join_cd = {
-		tip = "退出公会需要24小时后才能申请其他公会"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.towerclimbing_reward_tip = {
-		tip = "完成手册收集后可领取奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.adventure_progress_title = {
-		tip = "距离下次升级："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_replace_sure = {
-		tip = "确认替换"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.build_ship_quickly_buy_tool = {
-		tip = "是否使用<color=#92fc63><icon name=diamond w=0.7 h=0.7/>$1</color>钻石购买<color=$3>$2</color>个快速完成工具"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mail_delet_button = {
-		tip = "删除"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.series_enemy_empty_commander_assistant = {
-		tip = "暂无参谋"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.doa_main = {
-		tip = {
-			{
-				info = "活动规则：\n<color=#92fc63>4.23-5.1 24时</color>期间开启限时活动「假日航线」\n1.通过特别作战获取「维纳斯点数」，在「累计奖励」和「补给商店」处兑换丰厚奖励\n2.完成「砰砰咚挑战赛」可获得露娜特殊兵装<color=#92fc63>「烤白薯」</color>、环特殊兵装<color=#92fc63>「马卡龙」</color>等奖励\n3.完成「排球练习赛」小游戏第七战可以获得限定装备<color=#92fc63>「觉醒宝珠」</color>\n注意：每日开放1场新的比赛，总计7场\n4.在活动中收集18个「角色喜好」道具后，可在「纪念章」处获取<color=#92fc63>「维纳斯假期纪念像」</color>等奖励详细获取条件可在「纪念章」界面查看\n5.点击「限时建造」可以前往建造界面\n6.点击「换装商店」可以前往换装商店界面\n7.<color=#92fc63>4.23-5.1 24时</color> 每日刷新一个活动特殊委托，该委托不占用可派出舰队上限，完成委托可获取活动奖励未进行的委托将于次日消失，进行中的委托可于次日领取奖励，领取奖励后可刷新次日的活动特殊委托"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.longxiang_total_count = {
-		tip = "当前式符-J："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.help_vote = {
-		tip = {
-			{
-				info = "<color=#FFDD00>2021人气投票活动规则说明</color>\n\n活动说明：\n· 2021年10月14日起，至2021年12月23日，将举行2021人气投票活动\n· 本次人气投票活动，将显示服务器合计投票情况\n· 2017、2019年投票活动进入决胜阶段<color=#92fc63>前三名</color>的角色，本次将加入<color=#92fc63>荣耀殿堂</color>，不参与人气投票\n· 除6名殿堂角色外，其余<color=#92fc63>2021年10月14日前</color>加入游戏的角色将参与投票（方案舰角色参与投票；联动、μ兵装、META角色不参与投票）\n，\n\n获取投票方式：\n指挥官等级达到25级的玩家，可以通过以下方式获得<color=#92fc63>投票卷</color>\n· 活动期间，通过完成<color=#92fc63>投票活动任务</color>，获得<color=#92fc63>投票券</color>\n· 活动期间，通过出击获得<color=#92fc63>应援资格</color>，通过应援资格获取<color=#92fc63>应援棒</color>。累积<color=#92fc63>应援棒</color>数量，可在活动页面领取<color=#92fc63>投票券</color>\n\n<color=#92fc63>应援资格</color>获得后，在<color=#92fc63>有效时间</color>内未完成将会消失\n\n※在<color=#92fc63>主线普通关卡</color>及<color=#92fc63>限时活动关卡</color>中可获得<color=#92fc63>应援资格</color>\n各关卡获得的<color=#92fc63>应援资格</color>产出的<color=#92fc63>应援棒</color>数量不同\n　第3章……120\n　第4章……150\n　第5章……180\n　第6章……220\n　第7章……270\n　第8章……350\n　第9章……450\n　第10章……550\n　第11章……700\n　第12章……850\n　第13章……1000\n　第14章……1150\n\n每日前两次<color=#92fc63>应援资格</color>在完成关卡时必定获得，<color=#92fc63>应援资格</color>过期不会计入次数，作战档案及主线困难关卡不可获取<color=#92fc63>应援资格</color>\n· 每轮投票结束时，剩余的<color=#92fc63>应援棒</color>、<color=#92fc63>投票卷</color>、<color=#92fc63>应援棒累积进度</color>将<color=#92fc63>重置清空</color>\n\n赛程安排：\n本次投票分为以下9个阶段\n<color=#92fc63>预选赛</color>：2021年10月14日维护后-2021年10月25日23：59\n<color=#92fc63>预选复活赛</color>：2021年10月28日00：00-11月01日23：59\n<color=#92fc63>小组赛A组</color>：2021年11月04日00：00-11月08日23：59\n<color=#92fc63>小组赛B组</color>：2021年11月11日00：00-11月15日23：59\n<color=#92fc63>小组赛C组</color>：2021年11月18日00：00-11月22日23：59\n<color=#92fc63>小组赛D组</color>：2021年11月25日00：00-11月29日23：59\n<color=#92fc63>小组赛E组</color>：2021年12月02日00：00-12月06日23：59\n<color=#92fc63>决胜复活赛</color>：2021年12月09日00：00-12月12日23：59\n<color=#92fc63>决赛</color>：2021年12月17日00：00-12月23日23：59\n\n每轮投票结束的次日中午12点，将展示该轮投票的统计\n结果\n\n各阶段规则：\n<color=#92fc63>预选赛</color>\n<color=#92fc63>预选赛</color>该轮投票结果仅展示角色得票排名，不展示得票数量\n<color=#92fc63>预选赛</color>由除殿堂角色、联动角色、μ兵装角色、META角色外，其他角色参加\n<color=#92fc63>预选赛</color>获得票数排名前200名的角色，将根据排名，自动\n分成5组，每组40名角色，进入<color=#92fc63>小组赛</color>\n（排名个位数为1或0为A组，2或9为B组，3或8为C组，4或7为D组，5或6为E组）\n\n<color=#92fc63>预选复活赛</color>\n<color=#92fc63>预选复活赛</color>由<color=#92fc63>预选赛</color>未进入<color=#92fc63>小组赛</color>的角色参加，最终得票数排名前15的角色，进入<color=#92fc63>决胜复活赛</color>其余角色将被淘汰\n\n<color=#92fc63>小组赛</color>\n<color=#92fc63>小组赛</color>由<color=#92fc63>预选赛</color>前200名的角色自动分组组成，共5个小\n组，每组40名角色\n每个小组内获得前4名的角色，将直接进入<color=#92fc63>决赛</color>，第5至第12名的角色，将进入<color=#92fc63>决胜复活赛</color>\n其余角色将被淘汰\n\n<color=#92fc63>决胜复活赛</color>\n<color=#92fc63>决胜复活赛</color>由<color=#92fc63>预选复活赛</color>晋级，及<color=#92fc63>小组赛</color>每个小组第5名\n至第12名的角色参加\n<color=#92fc63>决胜复活赛</color>中的前12名角色，将进入<color=#92fc63>决赛</color>，其余角色将被淘汰\n\n<color=#92fc63>决赛</color>\n<color=#92fc63>决赛</color>由<color=#92fc63>小组赛</color>各小组的前4名，<color=#92fc63>决胜复活赛</color>的前12名，共32名角色参加\n\n同票规则：\n<color=#92fc63>预选赛</color>中若出现同票情况，按照达到票数的\n先后处理\n<color=#92fc63>预选复活赛</color>、<color=#92fc63>小组赛</color>、<color=#92fc63>决赛</color>中若出现同票情况，按照<color=#92fc63>预\n选赛</color>的排名先后处理\n"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_replace_tip = {
-		tip = "同一时间只能持有一张塔罗牌。获得新塔罗牌后，之前的塔罗牌将被替换。\n已获得的所有释义都将保留。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_kind = {
-		tip = "种类"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_replace_title = {
-		tip = "确认替换为新塔罗牌？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_rank_header_attr = {
-		tip = "通关时总属性"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_get_item_tip = {
-		tip = "获得物品"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_instruction_submarine_10 = {
-		tip = "未配置tip"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shan_luan_task_help = {
-		tip = {
-			{
-				info = "活动时间：<color=#92fc63>11.23-12.7 维护 </color>\n1.活动期间，完成「秘传忍法书」活动任务，可获得<color=#92fc63>联动角色特殊兵装</color>在内的丰厚奖励。\n2.完成7名角色的特定任务，收集7个<color=#92fc63>「秘传玉」</color>，可获得纪念家具<color=#92fc63>「风云之卷」</color>。\n3.完成一定数量的「秘传忍法书」任务可提升秘传等级获得加成效果。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tec_target_catchup_selected = {
-		tip = "定向追赶"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_rank_header_info = {
-		tip = "昵称"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ssssmedal_name1 = {
-		tip = "探索者武装:「漫游」"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.other_world_temple_award_desc = {
-		tip = "※活动期间向啾啾三神像献上贡品，可以获得丰富奖励与守护神的加护。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.week_task_pt_name = {
-		tip = "活跃度"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_rank_refresh_tip = {
-		tip = "排行榜每半小时更新一次"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.fightfail_noequip = {
-		tip = "当前没有装备任何装备，无法强化"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.settings_sound_title_cv = {
-		tip = " 角色配音"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_rank_not_on = {
-		tip = "暂未上榜"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.random_ship_custom_mode_add_title = {
-		tip = "添加角色"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.activity_kill = {
-		tip = "累计击沉"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_rank_toggle_endless = {
-		tip = "长伴模式"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_redeploy_warn = {
-		tip = "重新部署时，停留在港口的舰船将会返回港区船坞，是否继续？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.UrExchange_Pt_charges = {
-		tip = "（剩余$1次）"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_collect_talent = {
-		tip = "天赋"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_unlock_attr2 = {
-		tip = "个性"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dal_story_tip_name_en_3 = {
-		tip = "AREA-3"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_boss_item_count_noenough = {
-		tip = "情报解析数据不足"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.limit_skin_time_before_maintenance = {
-		tip = "$1月$2日维护前"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.main_notificationMediator_sendFriendRequest = {
-		tip = "好友请求已发送"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.multiple_sorties_cost2 = {
-		tip = "和<color=#92fc63>「<icon name=ticket w=0.7 h=0.7/>$1个特别挑战券」</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.coures_level_tip = {
-		tip = "<color=#E0E0E0>*使用「舰艇演习数据」可以快速获得经验 </color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_collect_tarot_progress = {
-		tip = "已收集的啾啾塔罗牌："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.yumia_buff_name_3 = {
-		tip = "核心：L2区段"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.confirm_unlock_lv = {
-		tip = "是否解锁<color=#ff5c5c>$1的$2</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_joint_boss_is_death = {
-		tip = "所选信标已消失，请尝试其他信标！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_mood_stage5 = {
-		tip = "当前心情阶段：心花怒放"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_xinzexi_table = {
-		tip = "餐厅"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_mood_stage3 = {
-		tip = "当前心情阶段：心平气和"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.meta_skill_maxtip = {
-		tip = "$1的当前研习技能已达满级，是否前往切换研习技能？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.rect_ship_card_tpl_add = {
-		tip = "点击添加"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.zengke_series_task = {
-		tip = "活动任务"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_backyardScene_exitShipAfterAddEnergy = {
-		tip = "疲劳恢复完成，从后宅离开"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.card_puzzel_goal_ch = {
-		tip = "关卡目标"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cruise_title_2504 = {
-		tip = "世界巡游·二十二期"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shipyard_favorability_exceed = {
-		tip = "好感度将溢出，确认继续吗？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battlepass_main_tip_2404 = {
-		tip = "2024/4/1-2024/5/31期间，完成巡游任务累计<icon name=pt w=0.5 h=0.5/>可获取<color=#854747>「吸血鬼·META」</color>在内的丰富奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_no_time_to_auto_battle = {
-		tip = "当前信标剩余时间不足！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.activityboss_sp_display_reward = {
-		tip = "查看奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_mood_benefit = {
-		tip = "额外收益："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equipment_skin_no_equipment_tip = {
-		tip = "该角色未穿戴装备，无法使用外观"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shipmodechange_reject_inactivity = {
-		tip = "舰船在共斗/连战活动编成中，请调整编队阵容后重试"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_benefit_result = {
-		tip = "获取量加成："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_help_season = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/island_help_season1",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/island_help_season2",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/island_help_season3",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/island_help_season4",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/island_help_season5",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_extend_tip_3 = {
-		tip = "剩余扩展许可证："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tactics_lesson_full = {
-		tip = "学院课程已满"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_automode_start_tip4 = {
-		tip = "当前海域无法离开"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.doa_liliang = {
-		tip = "力量"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_tarot_title = {
-		tip = "啾啾塔罗牌"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.holiday_tip_gametip = {
-		tip = {
-			{
-				info = "活动规则：\n<color=#92fc63>5.20-6.12维护</color>期间开启限时活动「夏日重建！海岛别墅度假计划！」\n◆夏日重建◆\n指挥官需要通过活动任务获得「码头运力」，消耗「码头运力」可以在「货物码头区」进行资源运输，并获得4种资源；\n消耗对应的资源可修复岛上的6个区域，并解锁对应区域的剧情。\n◆重建补给站◆\n参与活动可以获得「重建币」，消耗「重建币」可以在「重建补给站」中兑换限定装扮组、限定外观在内的丰富奖励。\n◆更多功能◆\n参与「合成\"大\"舰船」、「啾啾打捞团」小游戏可以获得丰富奖励；\n指挥官可以邀请角色前往「假日大浴场」，可以提高入浴角色的心情回复速度。\n「合成\"大\"舰船」、「啾啾打捞团」、「假日大浴场」会随着海岛修复进度解锁。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equipcode_share_titleeng = {
-		tip = "EQUIPMENTS"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.fighterplane_J15_tip = {
-		tip = "歼15战斗机是我国自主研制的第一型重型舰载多用途战斗机。拥有较强的空空/空面作战能力,用于在航母编队的统一指挥引导下,遂行空中攻防作战,夺取局部海域的制空权、制海权等任务,标志着我国远洋海上攻防作战立体化取得重大突破。在2015年纪念中国人民抗日战争暨世界反法西斯战争胜利70周年阅兵活动中首次亮相。\n\n\n"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_cancel = {
-		tip = "取 消"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_deputy_commander_cnt_is_full = {
-		tip = "<color=#C3C3C3>人数已满</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.settle_rewards_text = {
-		tip = "结算奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_tech_gold_desc = {
-		tip = "物资存储上限提升$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_new_akashi_recommend = {
-		tip = "明石精选"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["2025Valentine_minigame_a"] = {
-		tip = "啊，居然做得这么漂亮！果然有指挥官在就不一样呢~指挥官，快来尝尝看，这可是我们一起的成果哦！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.no_share_skin_gametip = {
-		tip = "*该换装为$1换装，无法与$2共享使用"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_tarot_tag_current = {
-		tip = "当前塔罗牌 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.meta_energy_preview_title = {
-		tip = "最终默认本体属性如下"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.idolmaster_game_tip2 = {
-		tip = "是否退出游戏?"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loveletter2018_ui_4 = {
-		tip = "确认将$1礼物切换$2礼物么？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_plan_type3 = {
-		tip = "社会活动"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_choose_giveup = {
-		tip = "放弃选择"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.yumia_pt_1 = {
-		tip = "活动期间，累计Pt可获取活动限定奖励。※领取时间延长至8月13日 24时"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_item_title = {
-		tip = "功能道具"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_tarot_empty = {
-		tip = "当前暂无塔罗牌"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battlepass_main_help_2502 = {
-		tip = {
-			{
-				info = "世界巡游(2025.2.1-2025.3.31)\n\n·<color=#92fc63>开放时间</color>\n 2025.2.1 0点 ~ 2025.3.31 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达100。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>「博尔扎诺·META」</color>、<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>高级定向蓝图·七期</color>等奖励；\n 当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>反击换装「武韵春华 </color>」、<color=#ff5c5c>钻石</color>等奖励；\n 购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n 注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>1500点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即3.31 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每周任务 \n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成大部分巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的完成券数量固定，与当前任务进度无关\n（4）「巡游任务快速完成券」不会随本期活动结束而消失\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_destoryShips_error = {
-		tip = "退役船失败:"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.attribute_damage = {
-		tip = "伤害"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.settings_battle_Btn_save = {
-		tip = "保 存"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dailyLevel_unopened = {
-		tip = "暂未开放"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.msgbox_text_buy = {
-		tip = "购 买"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.meta_repair_success = {
-		tip = "舰装强化成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_show_detail_desc = {
-		tip = "显示详细描述"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blueprint_simulation_confirm_39905 = {
-		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n试作型彩云（舰攻型）\n试作舰载型天雷\n试作型彩云（舰攻型）\n</color></size>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_gold = {
-		tip = "物资"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_shipNation_huangJia = {
-		tip = "皇家"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.newserver_activity_tip = {
-		tip = {
-			{
-				info = "「新服开服庆典」活动说明：\n"
-			},
-			{
-				info = "<color=#92fc63>·活动时间</color>\n活动将于指挥官注册并第一次成功登陆游戏后第21天的次日23:59结束，请指挥官留意界面中活动剩余时间。\n"
-			},
-			{
-				info = "<color=#92fc63>·活动任务</color>\n活动任务分为「每日任务」与「历程任务」,「每日任务」于每天0点刷新，「历程任务」只能完成一次，不会刷新；\n完成活动任务可获取「新服庆典Pt」，完成通关系列任务还可额外获得角色「皇家方舟」、「{namecode:413}」、「天狼星」。\n"
-			},
-			{
-				info = "<color=#92fc63>·活动商店</color>\n消耗「新服庆典Pt」可于活动商店中兑换角色「鲨」、「新手建造单抽券」、「心智魔方」等大量奖励；\n活动商店分为3个阶段，阶段1商品于首次登录后解锁，阶段2商品于首次登录的7天后解锁，阶段3商品于首次登录的14天后解锁；\n活动商店在活动结束后会额外开放7天，期间仍然可消耗「新服庆典Pt」兑换商品。\n"
-			},
-			{
-				info = "<color=#92fc63>·庆典新手建造</color>\n庆典新手建造只能使用「新手单次建造券」，建造40次后，可于建造界面领取角色「企业」，领取角色后庆典新手建造将会关闭。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.series_enemy_unlock = {
-		tip = "请按照顺序依次推进关卡 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_drop_desc_default = {
-		tip = "获得一名角色"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.skin_page_sign = {
-		tip = "点击签到"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_buildShip_error_noTemplate = {
-		tip = "造船配置不存在: <color=#92fc63>$1</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_buildShip_error_notEnoughItem = {
-		tip = "材料不足，无法进行建造"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_can_not_be_upgrade = {
-		tip = "该指挥喵不能升级"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.reverse_pacman_send_gift = {
-		tip = "赠送"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_text_lumei_1 = {
-		tip = "「还愣着干嘛，跟紧我！」"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.spweapon_ui_levelmax2 = {
-		tip = "已到达强化上限"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.storyline_chapter3 = {
-		tip = "第三章"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_talent_learned = {
-		tip = "习得天赋「$1」"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.technology_uplevel_error_no_res = {
-		tip = "是否消耗<color=#92fc63>$1</color>物资解锁科技等级？\n所需时间：<color=#92fc63>$2</color>\n等级变化：<color=#92fc63>Lv.$3->Lv.$4</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_build_rate_tip = {
-		tip = "获得概率：喵箱SSR 5%、喵箱SR 35%、喵箱R 60%"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.LiquorFloor_gold_max_tip = {
-		tip = "金币容量已达上限"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_backyardScene_comforChatContent2 = {
-		tip = "各类家具的n值受后宅扩建次数影响，当前扩建次数： <color=#72bc42>$1</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.attrset_save_success = {
-		tip = "保存成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.msgbox_text_go = {
-		tip = "立即前往"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_renameShip_error_4 = {
-		tip = "时间未到"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.LiquorFloor_update = {
-		tip = "升级"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.LiquorFloor_gold = {
-		tip = "每秒产量"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_text_bisimaiz_7 = {
-		tip = "革律翁成功完成净化，当前空间侵蚀等级变为<color=#92fc63>0</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.LiquorFloor_character_tip = {
-		tip = "角色入住，每隔一段时间可以获得额外的金币，同时入住角色出击获得的好感度提升"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commission_normal = {
-		tip = "军事委托:"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.nier_2b_text_block_day5 = {
-		tip = {
-			{
-				info = "2B走出房间后，看到的是一条通向下一个房间的走廊。而后，是更多的走廊和更多的房间。整条路如此漫长，仿佛永无尽头。"
-			},
-			{
-				info = "//:区域识别：NODE-B-5\n//:阶段识别：5-7\n//:通行密码：VITUALTOWER\n<b>2B</b>：……或许，这里是某个超巨型设施的内部。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.memory_filter_option_3 = {
-		tip = "全部"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_registerFull = {
-		tip = "<color=#ff5c5c>爆满</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ryza_tip_control_buff_not_obtain_tip = {
-		tip = "前往炼金工房调合获得"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.roll_room16 = {
-		tip = "密室"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_can_not_select_same_group = {
-		tip = "不能选择同名指挥喵"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equip_share_label_1 = {
-		tip = "轻型护甲"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.LiquorFloor_story_go = {
-		tip = "前往"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.doa3_activityPageUI_7 = {
-		tip = "友好度"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_draw_null = {
-		tip = "全部获取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.LiquorFloor_story_title_3 = {
-		tip = "神秘邂逅"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.LiquorFloor_story_title_2 = {
-		tip = "檐下趣闻"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.LiquorFloor_story_title_1 = {
-		tip = "经营日记"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.LiquorFloor_level = {
-		tip = "客栈等级"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.series_enemy_reward_tip2 = {
-		tip = "多队出击额外奖励 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.LiquorFloor_title_en = {
-		tip = "Springtide"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.LiquorFloor_title = {
-		tip = "春满客栈Online"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loveletter2018_ui_5 = {
-		tip = "※切换次数仅一次,2018礼物已兑换勋章等级同时切换。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.clue_task_goto = {
-		tip = "前往调查"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_fleetName5 = {
-		tip = "潜 艇 舰 队"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tactics_skill_level_up = {
-		tip = "(技能等级提升:$1→$2）！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_build_level = {
-		tip = "据点等级"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_buy_polaroid_tip = {
-		tip = "一周目通关后可使用物资解锁瞬间"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_task_autoaccept_1 = {
-		tip = "本次作战自动领取任务：$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.common_no_oil = {
-		tip = "<color=#92fc63>石油</color>不够啦！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_buy_memory_tip = {
-		tip = "一周目通关后可使用物资解锁记忆"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_formationMediator_addShipError_overlimit = {
-		tip = "舰队中最多只能有<color=#92fc63>$1</color>艘<color=#92fc63>$2</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_material_noenough = {
-		tip = "材料不足"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_plan_skip_event = {
-		tip = "跳过随机事件动画"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_quick_delegation_notenough_onduty = {
-		tip = "$1正在进行其他工作，无法委派"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_quick_delegation_notenough_encourage = {
-		tip = "$1体力不足，无法委派"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_report_get_all = {
-		tip = "全部领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.map_event_skip = {
-		tip = "跳过已阅读的关卡剧情"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.compensate_ui_title2 = {
-		tip = "compensate"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.meta_help = {
-		tip = {
-			{
-				info = "META研究室说明："
-			},
-			{
-				info = "·META研究室是进行META角色获取、养成的专用系统\n·META角色拥有<color=#92fc63>「能量激活」</color>、<color=#92fc63>「战术研习」</color>、<color=#92fc63>「舰装强化」</color>、<color=#92fc63>「资讯同步」</color>4个系统模块\n·重复获取的META角色将会自动转换为1个对应的角色结晶，可用于在<color=#92fc63>「能量激活」</color>中使用。\n"
-			},
-			{
-				info = "1.<color=#92fc63>资讯同步</color>\n·<color=#92fc63>2026.12.10-2027.3.11</color>期间限时开放「可怖·META」的「资讯同步」，通过「信标可怖·META」战斗获取其同步值，达到一定同步值可以获取<color=#92fc63>「可怖·META」角色</color>\n·获得META角色后可以通过角色的<color=#92fc63>「资讯同步」</color>模块在<color=#92fc63>上述时间</color>内继续获取包含养成材料在内的丰厚奖励\n·注意：<color=#ff5c5c>「可怖·META」的「资讯同步」将于时间结束后暂时关闭,已累计的同步值也会消失。</color>\n\n2.<color=#92fc63>能量激活</color>\n·META角色达到指定等级后可以使用对应的角色结晶进行激活。激活后可以提升角色星级\n·角色结晶可以通过「资讯同步」奖励获取\n"
-			},
-			{
-				info = "3.<color=#92fc63>战术研习</color>\n·完成战术研习任务获得META角色的技能升级经验，部分任务可以重复完成\n·一名角色只能同时进行一项技能的战术研习任务，多名角色之间彼此独立，同时进行\n·一名角色每日最多获取<color=#92fc63>30000</color>点技能升级经验，其中前<color=#92fc63>60%</color>的技能升级经验拥有双倍任务完成效率\n（剩余次数不满2次时不生效）\n·任务类型和可完成次数会随着技能等级升级而刷新\n"
-			},
-			{
-				info = "4.<color=#92fc63>舰装强化</color>\n·META角色可以通过消耗舰装强化材料对「炮击」「雷击」「航空」「装填」4个属性中的若干个进行强化\n·强化会提升相应属性值，当强化进度达到一定数值后还可获得额外属性提升。\n·舰装强化材料可通过「资讯同步」奖励及大型作战内港口商店购买获取"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["2023spring_minigame_nenjuu_skill8"] = {
-		tip = "诡秘|年兽每10秒会进入诡秘状态，增加30%移动速度，持续5秒；诡秘期间年兽攻击退出诡秘状态"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_input_header = {
-		tip = "已提交享梦心情："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_chara_gather_done = {
-		tip = "采集完成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mail_all_price = {
-		tip = "总价："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.main_navalAcademyScene_quest_startClass = {
-		tip = "<color=#92fc63>上课啦，同学们请坐好，不要开小差~</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_post_btn_sign = {
-		tip = "日常补给"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_chara_gather_tag_2 = {
-		tip = "矿物及木材"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.pre_combat_consume = {
-		tip = "消耗："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.yumia_pt_4 = {
-		tip = "已获取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_chara_gather_tag_1 = {
-		tip = "野外采集物"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.couplete_pair_3 = {
-		tip = "夜雨瞒人去润花"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dreamland_main_tip = {
-		tip = {
-			{
-				info = "活动规则：\n·<color=#92fc63>9.12-10.2</color>期间开启限时活动「梦幻乐园的梦幻假日」\n·随剧情解锁梦幻乐园的各个区域，获得<color=#92fc63>限定家具</color>、<color=#92fc63>外观装备箱</color>等奖励\n·梦幻乐园各区域地图上均有可交互的探索点。指挥官在享受梦幻假日的同时，可通过留意地图上的<color=#92fc63>「星星」</color>指引及<color=#92fc63>乐园手册</color>中的探索指引，进行梦幻乐园探索，获得<color=#92fc63>限定家具</color>、<color=#92fc63>外观装备箱</color>等奖励\n·部分探索仅在特殊时间内触发，在完成「梦幻乐园的梦幻假日」全部剧情后，可以通过<color=#92fc63>时间转换</color>调整梦幻乐园时间\n·邀请角色进入安眠梦境，加快心情回复。安眠梦境随梦幻乐园区域解锁扩展\n·9.18为止，每日可获得一次「啾啾蛋糕塔」游戏次数，参与游戏可获取「梦幻蛋糕券」\n·累计7张「梦幻蛋糕券」可获得限定道具<color=#92fc63>「庆典邀请函」</color>"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_chara_gather_start = {
-		tip = "出发"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.text_goon_fight = {
 		tip = "继续战斗"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.disassemble_available = {
-		tip = "可获得"
+	_G.pg.base.gametip.ship_profile_voice_locked_design = {
+		tip = "开发等级达到$1级后解锁"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.reverse_pacman_sold_out = {
-		tip = "已售罄"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.elite_fleet_confirm = {
-		tip = "$1<color=#ff5c5c>不满足</color>出击条件，无法进入战斗"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_nengdai_minigame_evaluate3 = {
-		tip = "热爱 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_chara_gather_power = {
-		tip = "消耗体力"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_manage_addition = {
-		tip = "角色加成汇总"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.charge_trade_no_error = {
-		tip = "订单id异常，请重新尝试购买。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_editFleet = {
-		tip = "调整编队"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_gift_tip = {
-		tip = "继续赠送该礼物将会超出体力上限，是否继续赠送"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.roll_reward_word3 = {
-		tip = "第二幕"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cook_game_flandre = {
-		tip = "拥有一名女仆啾协助者"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.activity_puzzle_get9 = {
-		tip = "<color=#92fc63FF>获得方式\n普通难度4-4</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.friend_offline = {
-		tip = "好友不在线"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_remould_warning_205124 = {
-		tip = "此次改造操作将消耗<color=#92fc63>战士的心得</color>\n是否确认继续操作？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.help_chunjie_jiulou_2026 = {
-		tip = {
-			{
-				info = "活动说明：\n1.活动期间可以通过<color=#92fc63>「飞云大冒险」</color>、<color=#92fc63>「绘图日记」</color>、<color=#92fc63>「伏波的完美计划」</color>、<color=#92fc63>「新春烟花会」</color>获得红包，开启红包可以获得钻石及其他丰厚奖励\n2.红包分为bonus和普通红包，其中有<color=#92fc63>15</color>个bonus红包，其余为普通红包，开启红包时优先开启bonus红包，bonus红包开完后开启普通红包\n3.累计打开<color=#92fc63>15</color>个红包，可获得<color=#92fc63>「抚顺」限定换装</color>，累计打开<color=#92fc63>25</color>个红包，可获得<color=#92fc63>「长岛」限定换装</color>"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.courtyard_label_decoration = {
-		tip = "管理"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loveactivity_ui_20 = {
-		tip = "累计幸福共鸣勋章等级奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.SkinDiscountHelp_School = {
-		tip = {
-			{
-				info = "1.活动期间，以<color=#92fc63>原价</color>（不使用换装折扣券）购买一件「校园生活」系列换装或一个换装礼盒(校园生活)时，可领取一张<color=#92fc63>换装折扣券（校园生活）</color>\n2.<color=#92fc63>换装折扣券（校园生活）</color>可用于购买「校园生活」系列内任意换装时抵扣300钻石（购买福袋时不可抵扣）\n3.未使用的<color=#92fc63>换装折扣券（校园生活）</color>将会在活动结束后（2025年4月9日23:59:59）消失"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tolovegame_collected = {
-		tip = "已领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.switch_to_shop_tip_2 = {
-		tip = "$1不足，是否前往商店购买？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loveactivity_ui_16 = {
-		tip = "暂无奖励可领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_main_pos = {
-		tip = "司令位"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loveactivity_ui_14 = {
-		tip = "$1幸福共鸣勋章"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mail_manage_button = {
-		tip = "邮件管理"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.levelscene_mapselect_advanced = {
-		tip = "进阶"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.autofight_change_tip = {
-		tip = "由于舰队发生变化，舰队职能变为<color=#92fc63>全部战斗</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_could_buy = {
-		tip = "消耗<icon name=gold w=0.4 h=0.4/>解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.feast_res_window_go_label = {
-		tip = "前往"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_no_remind_today = {
-		tip = "今日不再提醒"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_cg_buy = {
-		tip = "确认消耗$1物资<icon name=gold w=0.4 h=0.4/>购买：$2？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_appellation_cd = {
-		tip = "$1后可以再次修改专属称呼"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_buff_name = {
-		tip = "状态"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.formationScene_use_oil_limit_flagship = {
-		tip = "旗舰"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loveactivity_ui_13 = {
-		tip = "新的情人节信件已解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loveactivity_ui_12 = {
-		tip = "※只有邀约对象可获得关卡及签到产出的甜蜜回忆（切换次数$1/$2）"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.hand_account_tip = {
-		tip = "完成周边收集后解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.yumia_stronghold_2 = {
-		tip = "完成据点建造，获得限定奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ninja_buff_effect3 = {
-		tip = "敌方\n血量-$1%"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.npc_propse_tip = {
-		tip = "临时加入的角色不可进行誓约"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.report_type_2_1 = {
-		tip = "脏话、语言攻击"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dont_add_self = {
-		tip = "不能添加自己"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loveactivity_ui_9 = {
-		tip = "$1年情人节礼物"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_appellation_waring2 = {
-		tip = "当前称呼过长"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loveactivity_ui_8 = {
-		tip = "回忆 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_remould_warning_206134 = {
-		tip = "此次改造操作后<color=#92fc63>【所有战斗机+1】</color>，\n<color=#92fc63>【支援空母】</color>技能\n将升级为<color=#92fc63>【独角兽的应援】</color>是否确认继续操作？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.resource_max_tip_collect = {
-		tip = "无法领取收藏奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loveactivity_ui_7 = {
-		tip = "※用于回忆的情人节礼物不会被消耗"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_lock_setting_title = {
-		tip = "喵箱训练完成并同时满足以下条件时询问是否锁定"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_nailing_game_tip = {
-		tip = "点击“敲！”按钮，，把黑色钉子砸入木板吧！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ryza_task_get_all = {
-		tip = "全部领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.box_equipment_del_click = {
-		tip = "点击输入"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loveactivity_ui_5 = {
-		tip = "珍藏回忆 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_shipNation_ririsa = {
-		tip = "2.5次元的诱惑"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.vote_rank_refresh_time = {
-		tip = "*排名每半小时刷新一次"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.grapihcs3d_setting_common_title = {
-		tip = "岛屿通用功能"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blueprint_lab_exchange_fate_unlock = {
-		tip = "当前方案舰暂未拥有天运拟合，是否继续兑换"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loveactivity_ui_4_2 = {
-		tip = "是否给予<color=#3DC6FFFF>$1</color>额外<color=#3DC6FFFF>800</color>甜蜜回忆？\n 给予后<color=#FF5C5CFF>无法更改</color>，注意选定邀约角色哦。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_shipUpgradeLayer2_noMaterail = {
-		tip = "素材不足"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.activity_event_building = {
-		tip = {
-			{
-				info = "活动时间：2021.9.16-10.14\n活动规则：\n1.<color=#92fc63>9月22日</color>为止每天零点解锁1个任务，完成活动任务可以获得「乐园建材」及奖励，活动任务可累积\n2.消耗「乐园建材」可以在啾啾水上乐园中升级建筑，每种建筑会提供不同的BUFF加成\n3.每种建筑分为三个等级，随着等级的提升，提供的BUFF加成也会增加\n4.可升级建筑有四种：\n啾啾冲浪\n啾啾跳水\n滑滑世界\n啾啾瀑布\n5.活动期间每日可获得一次可用次数，可用次数最多可以叠加7次\n6.在有可用次数的情况下参与啾啾打捞团会消耗掉可用次数并获得签到次数，集齐7次签到次数可以获得<color=#92fc63>「庆典邀请函」</color>\n7.可用次数可以在啾啾水上乐园页面右侧看到，签到进度可以通过点击啾啾水上乐园页面「邀请函」按钮查看\n8.在没有可用次数的情况下进行啾啾打捞团不会获得签到次数"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.act_remaster_open_tip = {
-		tip = "是否开启<color=#39bfff>$1</color>的轻量化复刻\n每个活动仅有一次开启机会，开启活动后，活动关卡、兑换商店等内容将同步开启，开启后活动将于<color=#39bfff>$2</color>日维护结束"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_status_inEventFinished = {
-		tip = "已完成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.elite_disable_no_fleet = {
-		tip = "没有可用舰队，无法出击"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.fate_phase_word = {
-		tip = "阶段达成率"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_in_one_week = {
-		tip = "一周内"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_chara_skill_tip = {
-		tip = "技能解锁："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tech_shadow_limit_text = {
-		tip = "$1级后开启"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.index_shipType_weiXiu = {
-		tip = "维修"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.drawdiary_ui_2026 = {
-		tip = "绘图日记"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_select_ship_gift = {
-		tip = "请选择想要赠送的礼物"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_chapter_unlock_tip = {
-		tip = "完成一次未中断且全程自律的连续作战后开启"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.launchball_minigame_un_select = {
-		tip = "再次点击相同角色以取消选中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_furniture = {
-		tip = "家具"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.caibulin_tip1 = {
-		tip = "从作战中搜寻线索，目标1-2Burin！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.winter_cruise_pay_reward = {
-		tip = "升级奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.spweapon_ui_index_shipType_weiXiu = {
-		tip = "维修"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.event_start_success = {
-		tip = "开始委托成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_tech_non_admin = {
-		tip = "操作权限不足，需要副司令以上职位方可进行舰队科技研发操作"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_prefab_rename_time = {
-		tip = "$1秒后可以继续改名"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.indexsort_type = {
-		tip = "类型"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_modShip_error_notEnoughGold = {
-		tip = "<color=#92fc63>物资不足</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_season_charts_out = {
-		tip = "暂未上榜"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_is_auto_time = {
-		tip = "随时间自动切换昼夜装扮"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shipchange_alert_infleet = {
-		tip = "舰船在已有舰队编成中，是否移出编队？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equipment_skin_unload = {
-		tip = "装备外观已卸载至仓库中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blueprint_stop_erro = {
-		tip = "中止研究失败"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.help_build_2 = {
-		tip = "\t\t\t\t\t   <size=25>$1建造概率分布</size>\n\n\t\t\t\t\t\t\t<color=#ffde38>超稀有舰船</color>：$2%\n\t\t\t\t\t\t\t <color=#d797ff>精锐舰船</color>：$3%\n\t\t\t\t\t\t\t <color=#3dc6ff>稀有舰船</color>：$4%\n\t\t\t\t\t\t\t 普通舰船：$5%"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_trade_invite_success = {
-		tip = "邀请成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_trade_msg_pop = {
-		tip = "$1邀请你前往他的岛屿，该岛屿今日珍珠售价$3"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_trade_help_2 = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/island_trade_help1",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/island_trade_help2",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/island_trade_help3",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.indexsort_labeleng = {
-		tip = "LABEL"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_stamina_resetwarning = {
-		tip = "注意：大型作战即将<color=#ff5c5c>重置</color>，重置后多于$1的行动力<color=#ff5c5c>不会被保留</color>，指挥官请合理制定舰队作战策略！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.littleRenown_npc = {
-		tip = {
-			{
-				info = "「小骑士de训练日」说明："
-			},
-			{
-				info = "1.活动期间，玩家可获得临时npc角色「小声望」，临时角色不可誓约、不可退役、不可被选为强化突破材料。"
-			},
-			{
-				info = "2.活动期间，击破普通难度主线第三章及之后章节或活动地图旗舰，可增加临时npc角色「小声望」的友好度。（不包括大型作战）"
-			},
-			{
-				info = "3.上阵「小声望」参与战斗，且未被击沉，可增加双倍友好度。"
-			},
-			{
-				info = "4.在活动结束前累计获得1000点好友度，可领取奖励并将临时角色「小声望」转化为永久角色。"
-			},
-			{
-				info = "5.在活动结束后，未完成转化的临时角色「小声望」将离开港区，不返还已经消耗的强化、突破等培养材料。"
-			},
-			{
-				info = "6.npc角色无法参与大型作战"
-			},
-			{
-				info = "7.npc角色无法参与大舰队作战中的事件派遣、攻坚队和首领战"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.vote_help_2023 = {
-		tip = {
-			{
-				info = "<color=#FFDD00>AZURLANE人气投票2023活动规则说明</color>\n\n活动说明：\n· 活动时间：<color=#92fc63>2023年12月7日 – 2024年2月5日24时</color>\n· 本次人气投票活动，将显示服务器合计投票情况。\n· 2021年投票活动进入决胜阶段<color=#92fc63>前三名</color>的角色，本次将加入<color=#92fc63>荣耀殿堂</color>。包括2017、2019年往届荣耀殿堂角色在内，共9名角色，不参与本次投票。\n· 除9名殿堂角色外，其余<color=#92fc63>2023年11月23日前</color>加入游戏的角色将参与常规投票（方案舰角色参与常规投票；联动、META、小船角色不参与常规投票；II型、Zwei型、μ型、IF型视为与本体同一角色，不参与本次人气投票）。\n\n投票券获取方式：\n指挥官等级达到25级的玩家，可以通过以下方式获得<color=#92fc63>投票券</color>。\n除趣味投票外的其他投票阶段：\n· 活动期间，通过完成<color=#92fc63>每日任务</color>，可获得<color=#92fc63>投票券</color>。每个每日任务可获得<color=#92fc63>投票券x2</color>，每日可获得上限为20张。\n· 活动期间，通过完成<color=#92fc63>期间任务</color>，可获得<color=#92fc63>投票券</color>。每个投票阶段可通过期间任务获得的投票券数量有上限。\n\t期间任务可获取投票券上限：\n\t\t预选赛：480\n\t\t小组赛A：200\n\t\t小组赛B：200\n\t\t小组赛C：200\n\t\t小组赛D：200\n\t\t决胜复活赛：160\n\t\t决赛：280\n· 每轮投票结束时，剩余的<color=#92fc63>投票券</color>、<color=#92fc63>期间任务进度</color>将<color=#92fc63>重置清空</color>。\n趣味投票阶段：\n活动期间，每日登陆可获得<color=#92fc63>投票券</color>。\n\n赛程安排：\n本次投票分为以下10个阶段：\n<color=#92fc63>预选赛</color>：\t2023年12月7日维护后-2023年12月18日24时\n<color=#92fc63>小组赛A</color>：\t2023年12月21日0时-2023年12月25日24时\n<color=#92fc63>趣味投票一</color>：2023年12月26日0时-2023年12月28日24时\n<color=#92fc63>小组赛B</color>：\t2023年12月30日0时-2024年1月3日24时\n<color=#92fc63>趣味投票二</color>：2024年1月4日0时-2024年1月6日24时\n<color=#92fc63>小组赛C</color>：\t2024年1月8日0时-2024年1月12日24时\n<color=#92fc63>趣味投票三</color>：2024年1月13日0时-2024年1月15日24时\n<color=#92fc63>小组赛D</color>：\t2024年1月17日0时-2024年1月21日24时\n<color=#92fc63>决胜复活赛</color>：2024年1月23日0时-2024年1月26日24时\n<color=#92fc63>决赛</color>：\t2024年1月30日12时-2024年2月5日24时\n\n每轮投票结束后，将在<color=#92fc63>赛程信息</color>中展示该轮投票的统计结果。\n\n各阶段规则：\n<color=#92fc63>预选赛</color>\n<color=#92fc63>预选赛</color>投票结果仅展示角色得票排名，不展示得票数量。\n<color=#92fc63>预选赛</color>由除9名殿堂角色、联动角色、META角色、小船角色外，其他角色参加。II型、Zwei型、μ型、IF型视为与本体同一角色，不参与本次人气投票。\n<color=#92fc63>预选赛</color>获得票数排名前240名的角色，将根据排名，自动\n分成4组，每组60名角色，进入<color=#92fc63>小组赛</color>。\n\n<color=#92fc63>小组赛</color>\n<color=#92fc63>小组赛</color>由<color=#92fc63>预选赛</color>前240名的角色自动分组组成，共4个小\n组，每组60名角色。\n每个小组内获得前5名的角色，将直接进入<color=#92fc63>决赛</color>，第6至第15名的角色，将进入<color=#92fc63>决胜复活赛</color>。其余角色将被淘汰。\n\n<color=#92fc63>趣味投票</color>\n<color=#92fc63>趣味投票</color>共分为3场：塞壬、META、小船。趣味投票角色不参与常规投票。\n\n<color=#92fc63>决胜复活赛</color>\n<color=#92fc63>决胜复活赛</color>由<color=#92fc63>小组赛</color>每个小组第6名至第15名的角色参加。\n<color=#92fc63>决胜复活赛</color>中的前15名角色，将进入<color=#92fc63>决赛</color>，其余角色将被淘汰。\n\n<color=#92fc63>决赛</color>\n<color=#92fc63>决赛</color>由<color=#92fc63>小组赛</color>各小组的前5名，<color=#92fc63>决胜复活赛</color>的前15名，共35名角色参加。\n\n同票规则：\n<color=#92fc63>预选赛</color>中若出现同票情况，按照达到票数的先后处理。\n<color=#92fc63>小组赛</color>、<color=#92fc63>决胜复活赛</color>、<color=#92fc63>决赛</color>中若出现同票情况，按照<color=#92fc63>预\n选赛</color>的排名先后处理。\n"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_trade_help_1 = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/island_trade_help4",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_index_potency = {
-		tip = "能力未满"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mail_mail_page = {
-		tip = "邮件"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_photo_lighting = {
-		tip = "灯光"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_trade_reset_label = {
-		tip = "今日价格已重置"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_soundfiles_download = {
-		tip = "开始下载"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mail_storeroom_resourcetaken = {
-		tip = "取出资源"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_trade_sell_failed_label2 = {
-		tip = "本日该岛珍珠可售卖数量已达上限"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.same_player_name_tip = {
-		tip = "不能与当前指挥官昵称相同"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_trade_purchase_failed_label = {
-		tip = "本周珍珠采购数量已达上限"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_trade_sell_tip_label = {
-		tip = "今日可在该岛售卖数量$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tolovegame_rank_tip = {
-		tip = "仅显示好友与大舰队成员 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_use_batch = {
-		tip = "使用$1个"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_trade_send_msg_label = {
-		tip = "<material=underline c=#006400 ><color=#006400>今日珍珠售价$2</color></material>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mail_takeAttachment_error_equipment_overlimit = {
-		tip = "以下奖励因超出持有上限，领取后会转换为$1，是否继续领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_trade_limit_label = {
-		tip = "本周可采购数量$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_trade_tip_label2 = {
-		tip = "每日03：00刷新售卖价格"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_equipment_small_cannon = {
-		tip = "小型舰炮"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_op_only_administrator = {
-		tip = "大舰队司令或者副司令才能进行此操作"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_trade_invite_label = {
-		tip = "邀请玩家"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.list_empty_tip_storehouseui_item = {
-		tip = "暂未获得任何材料"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.challenge_count_unlimit = {
-		tip = "<size=28>无限制</size>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_like_title = {
-		tip = "常用访问码"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.main_mailMediator_notingToTake = {
-		tip = "并没有什么可领的"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.level_ammo_enough = {
-		tip = "舰队弹药充足，无需补给"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_trade_rank_level_label = {
-		tip = "岛屿等级"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_study = {
-		tip = "学习"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_should_input = {
-		tip = "尚未输入关键字"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_trade_rank_price_label = {
-		tip = "今日价格"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.login_newPlayerScene_name_tooShort = {
-		tip = "名字太短"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_trade_rank_info_label = {
-		tip = "岛屿信息"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.settings_pwd_label_close = {
-		tip = "关闭"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_shipState_guild_event = {
-		tip = "角色正在参与大舰队作战，无法退役"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_boss_archives_are_clear = {
-		tip = "全部META解析完成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_trade_rank_num_label = {
-		tip = "开发排名"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_matching_waiting2 = {
-		tip = "匹配中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.notice_label_send = {
-		tip = "发送消息"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_trade_rank_label = {
-		tip = "好友排名"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["card_battle_card details_switchto_deck"] = {
-		tip = "查看待抽取指令 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.activity_victory = {
-		tip = "舰队出征，累计获得胜利"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equipment_upgrade_coin_consume = {
-		tip = "消耗物资"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_trade_purchase_label = {
-		tip = "珍珠采购"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.holiday_tip_trans = {
-		tip = "运输码头"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_trade_sell_label = {
-		tip = "珍珠售卖"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.levelScene_chapter_win = {
-		tip = "BOSS击破，关卡攻略完成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.main_notificationLayer_quest_request = {
-		tip = "请求加您为好友，是否接受？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_furniture_window_acesses = {
-		tip = "获取途径"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_word_place = {
-		tip = "布置"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.new_version_tip = {
-		tip = "指挥官，当前客户端的游戏版本不是最新的，推荐您重新打开游戏进行更新"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.voting_page_reward = {
-		tip = "点击领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_putFurniture_ok = {
-		tip = "保存成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.avatarframe_got = {
-		tip = "已领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_post_event_addition_label = {
-		tip = "下列餐品获得加成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.intimacy_desc_2_buff = {
-		tip = "当前补正：无加成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.SuperBulin2_tip4 = {
-		tip = "从后宅中寻找密码burin！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_post_event_close_label = {
-		tip = "关闭"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dream_land_tip = {
-		tip = {
-			{
-				info = "活动规则：\n·<color=#92fc63>9.12-10.2</color>期间开启限时活动「梦幻乐园的梦幻假日」\n·随剧情解锁梦幻乐园的各个区域，获得<color=#92fc63>限定家具</color>、<color=#92fc63>外观装备箱</color>等奖励\n·梦幻乐园各区域地图上均有可交互的探索点。指挥官在享受梦幻假日的同时，可通过留意地图上的<color=#92fc63>「星星」</color>指引及<color=#92fc63>乐园手册</color>中的探索指引，进行梦幻乐园探索，获得<color=#92fc63>限定家具</color>、<color=#92fc63>外观装备箱</color>等奖励\n·部分探索仅在特殊时间内触发，在完成「梦幻乐园的梦幻假日」全部剧情后，可以通过<color=#92fc63>时间转换</color>调整梦幻乐园时间\n·邀请角色进入安眠梦境，加快心情回复。安眠梦境随梦幻乐园区域解锁扩展"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_status_time1 = {
-		tip = "$1回合"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.SpringFestival2026CoreActivity_subtitle_7 = {
-		tip = "港区时尚特刊"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.sure_resume_volume = {
-		tip = "确定要恢复默认音量大小设置？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.show_design_demand_count = {
-		tip = "切换至<color=#92fc63>科研等级30</color>所需数量"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_shipState_tactics = {
-		tip = "该角色正在认真上课哟~"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.SpringFestival2026CoreActivity_subtitle_6 = {
-		tip = "飞云大冒险"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.grapihcs3d_setting_bloom_intensity_0 = {
-		tip = "关"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.SpringFestival2026CoreActivity_subtitle_5 = {
-		tip = "新春烟花会"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_now_clothing = {
-		tip = "当前"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.fate_unlock_icon_desc = {
-		tip = "※方案舰已拥有天运拟合"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.SpringFestival2026CoreActivity_subtitle_3 = {
-		tip = "啾啾大酒楼"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.main_mailLayer_quest_clear = {
-		tip = "确定要删除所有已读邮件吗？<color=#238c40>（未领取附件的邮件将会保留）</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.SpringFestival2026CoreActivity_subtitle_2 = {
-		tip = "伏波的完美计划"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.SpringFestival2026CoreActivity_subtitle_1 = {
-		tip = "春宴怀玉香满庭 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_upgradeStar_maxLevel = {
-		tip = "角色突破达到最高等级，无法突破"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.index_meta_tactics = {
-		tip = "可战术研修"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.main_navalAcademyScene_quest_stopClass = {
-		tip = "同学们努力学习中，确认让她们一起逃课？\n<color=#92fc63>（逃课将不获得属性值加成）</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_boss_archives_stop_auto_battle = {
-		tip = "结束作战"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_purchase_weekly_limit = {
-		tip = "（本周购买$1/$2）"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mini_game_continue = {
-		tip = "继续"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.pac_game_gaming_score = {
-		tip = "得分："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.pac_game_gaming_time_desc = {
-		tip = "用时："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.technology_refresh_sucess = {
-		tip = "刷新研发列表成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.pac_game_rule_btn = {
-		tip = "游戏规则"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.pac_game_high_score_tip = {
-		tip = "最佳成绩：$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_setduty_erro = {
-		tip = "设置职务失败"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.main_notificationMediator_beFriend = {
-		tip = "您与<color=#92fc63>「$1」</color>成为好友"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_automode_start_tip2 = {
-		tip = "行动力不足"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["common_already owned"] = {
-		tip = "已拥有"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.SardiniaSPCoreActivityUI_help = {
-		tip = {
-			{
-				info = "<b>活动时间：</b>\n·<color=#92fc63>1.22-2.5维护；</color>\n·活动期间开启限时活动「光影风尚——拍摄进行时！」。\n\n<b>活动说明：</b>\n·本次作战分为<color=#92fc63>【作战模式】</color>和<color=#92fc63>【剧情模式】</color>。\n·在【作战模式】中，指挥官可上阵多只队伍按照顺序分别挑战各个关卡，完成关卡内全部挑战后视为关卡通关并获得奖励。\n·同时，部分关卡可切换<color=#92fc63>「单队连战」</color>、<color=#92fc63>「多队出击」</color>两种模式：\n--「单队连战」为单只队伍挑战各个关卡。选择「单队连战」模式时，每个关卡开始前角色耐久值及各类状态均将重置。\n--「多队出击」为不同队伍挑战各个关卡。选择「多队出击」模式时，可获得额外奖励。\n\n·指挥官可以通过作战模式获取「摄影底片」，累计收集「摄影底片」可获得角色<color=#92fc63>「乌戈里诺·维瓦尔迪」</color>、装备<color=#92fc63>「试作型三联装406mm主炮Model1940」</color>在内的大量奖励。\n\n·完成【剧情模式】的全部内容后，可获得限定纪念外观<color=#92fc63>「爱之甜心炮弹」</color>。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.SardiniaSPCoreActivityUI_unlock = {
-		tip = "可解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_task_maplock = {
-		tip = "当前海域存在尚未完成的任务，目前无法离开。\n请在<color=#ff5c5c>情报</color>中进行确认。\n是否继续？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.printblue_build_success = {
-		tip = "开始研究"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_matching = {
-		tip = "匹配中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battlepass_main_help_1211 = {
-		tip = {
-			{
-				info = "世界巡游 冬日赠礼(2025.12.11-2025.12.31)\n\n·<color=#92fc63>开放时间</color>\n 2025.12.11 0点 ~ 2025.12.31 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「冬日巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「冬日巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达15。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>换装折扣券（世界巡游 冬日赠礼）</color>、<color=#ff5c5c>高级定向蓝图·八期</color>等奖励；\n 当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>战斗UI：冬日促销 </color>、<color=#ff5c5c>钻石</color>等奖励；\n 购买「冬日特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n 注：购买「冬日特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「冬日特许巡游凭证」说明</color>\n（1）「冬日特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>200点</color>「冬日巡游点数」同时解锁特许巡游奖励。\n（2）「冬日特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即12.31 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每日任务 \n 巡游任务中共有12组每日任务。自活动开始后解锁第一日任务，之后每日的0点解锁下一天任务\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.vote_vote_group = {
-		tip = "$1组"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_msg_title_tip = {
-		tip = "提示"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_endless_sure_tip = {
-		tip = "在长伴模式中，指挥官可以与艾普洛在虚拟小镇中继续生活。\n\n长伴模式的<color=#ff5c5c>考核频率和难度将增加</color>，如果艾普洛<color=#ff5c5c>没能通过考核</color>则长伴模式将<color=#ff5c5c>终止</color>，并根据已伴随的最高回合数计入排行。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.quota_shop_title = {
-		tip = "「核心兑换·限定」"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blueprint_simulation_confirm_49908 = {
-		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n试作型双联装TbtsKC42T式150mm主炮\n四联装533mm磁性鱼雷\n试作型55mm Gerät 58防空炮\n</color></size>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.msgbox_text_upgrade = {
-		tip = "升 级"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mail_boxroom_page = {
-		tip = "收藏室"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.SardiniaSPCoreActivityUI_title = {
-		tip = "活动汇总"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dal_chapter_tip = {
-		tip = "<color=#92fc63><DATE A LANE>作战</color>\n1. 作战分为AREA-1~AREA-6：6个异常海域，每一次成功通关都可获得「战役贡献」\n2. 活动期间，根据本服所有玩家通关获得的「战役贡献」，减少对应「异常海域」的待压制进度，并逐步解锁剧情\n3. 在成功通关并完全压制AREA-1后，将解锁AREA-2~AREA-5；\n    在成功通关并完全压制AREA-2~AREA-5后，将解锁AREA-6；\n*4. 若在完全压制前未成功通关过对应异常海域，则需要再通关一次方可解锁对应剧情与后续关卡\n当每个「异常海域」完全压制后，成功通关过海域的指挥官将获得压制奖励，并记录当前港区的达成时间；\n5. 奖励将通过邮件发放，当前邮箱中邮件达到100封后将无法收到其他邮件，为保证奖励邮件正常领取，还请指挥官留意邮箱空间；\n6. 若指挥官在完全压制各异常海域前，未成功通关过对应异常海域，则在对应异常海域完全压制后将自动获得对应任务，完成任务后可获得对应异常海域压制奖励；\n7. 「活动关卡」多队作战时，「时崎狂三」需被编入最后一个编队。若作战通关且未被重创，可获取双倍「梦魇音符」\n<color=#92fc63><飞船升级></color>\n1. 通过活动任务获得「佛拉克西纳斯AL升级数据」，使用数据进行飞船升级可以获得阵营科技模块加成\n2. 加成效果对作战中的所有异常海域生效"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ANTTFFCoreActivityPtpage_title = {
-		tip = "响彻于天穹之音·F"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ANTTFFCoreActivity_title2 = {
-		tip = "movement"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.touch_cake_minigame_help = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/touchcake_help1",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/touchcake_help2",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_instruction_supply_1 = {
-		tip = "是否消耗$1行动力申请一份基础补给？(当前行动力：$2)(未使用)"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ANTTFFCoreActivity_title = {
-		tip = "响彻于天穹之音·F"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.technology_queue_complete = {
-		tip = "研究完成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ANTTFFCoreActivity_subtitle_1 = {
-		tip = "响彻于天穹之音·F"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_collect_not_owned = {
-		tip = "暂未收集到该物品"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.destroy_equip_rarity_tip = {
-		tip = "请输入<color=#92fc63>$1</color>进行确认"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.caibulin_tip3 = {
-		tip = "从作战中搜寻线索，目标2-2Burin！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_survey_ui_award = {
-		tip = "作为感谢，完成问卷后可获得："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_Ankeleiqi_chair = {
-		tip = "客厅"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.lanternRiddles_wait_for_reanswer = {
-		tip = "请等待重答时间重新作答"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.help_shipinfo_upgrate = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/strength",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/equip",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/bullet",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/energy",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/maxlevel",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/levelup",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/fanqian",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/break",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 8,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.attribute_air = {
-		tip = "航空"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_survey_ui_1 = {
-		tip = "为了更好地收集指挥官的意见与建议,司令部在此为您准备了一份问卷。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_text_luodeni_3 = {
-		tip = "尚有「罗德尼」留存，无法释放<color=#ffc038>「我们」的终结</color>。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_battleMediator_quest_exist_submarine_support = {
-		tip = "现在退出将按照BOSS当前剩余耐久进行战斗结算，您确定要退出吗？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_3Dshop_lack_res = {
-		tip = "岛屿资源不足"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.liner_log_schedule_title = {
-		tip = "·航行日程表"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.LiquorFloor_tip = {
-		tip = {
-			{
-				info = "活动简介：\n「春满客栈Online」：经营客栈，获得活动限定奖励\n1.酒楼、水榭楼台、花园、池塘提供金币产出，升级这四个建筑可以提高金币产出效率，每个建筑产出的金币最多留存6小时\n2.神秘仓库可以用来存放金币，升级建筑可以提升金币容量上限\n3.旅舍可以被用来邀请角色入住，角色入住期间每隔一段时间就会提供额外的金币产出，同时携带这些角色出击也将获得好感度提升。升级建筑后，可以邀请更多角色入住\n4.建筑达到一定等级时，继续升级需要消耗元宝。元宝可以通过完成经营要务中的通关活动关卡来获得\n5.客栈等级的提升，需要累积获得一定数量的金币\n6.客栈故事将在客栈等级或指定建筑升级至对应等级后解锁\n7.完成经营要务可以获得头像框、限定家具等活动奖励"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.touch_body = {
-		tip = "触摸"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_battleMediator_goOnFight = {
-		tip = "继续战斗"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.vote_final_title1 = {
-		tip = "决胜投票"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_fleet_is_legal = {
-		tip = "编队未满足要求，至少需要1位先锋和1位主力"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equipment_select_device_destroy_tip = {
-		tip = "请选择要分解的装备:"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cruise_task_help_2602 = {
-		tip = {
-			{
-				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n 2026.2.1 0点 ~ 2026.3.30 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.setting_resdownload_title_sound = {
-		tip = "语音包资源更新"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_log_duty_change = {
-		tip = "<color=#92fc63><material=underline event=clickPlayer args=1>$1</material></color> 职务变更为 $2"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.OutPostCoreActivityUI_subtitle_4 = {
-		tip = "红树林的守护精灵"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_spoperation_item_2602_1 = {
-		tip = "春笋"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.Valentine_minigame_label1 = {
-		tip = "最终得分："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_choice_talent_4 = {
-		tip = "*使用天赋点可能获得天赋的成长"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.winterwish_20251225_tip2 = {
-		tip = "收获心愿有效次数"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.attrset_save = {
-		tip = "保存修改"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tactics_class_cancel = {
-		tip = "取消"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_word_award = {
-		tip = "奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_profile_voice_locked_intimacy = {
-		tip = "好感度达到$1后解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.emoji_type_4 = {
-		tip = "小表情"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.main_mailMediator_mailmove = {
-		tip = "邮件已转移"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auction_main_public_event = {
-		tip = "公共事件"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.winterwish_20251225 = {
-		tip = "冬日贺卡与心愿"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_instruction_submarine_3 = {
-		tip = "当前地图已部署有潜艇舰队"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_room_out = {
-		tip = "您已被房主踢出房间"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_resource_fill = {
-		tip = "战备物资兑换券已达到收集上限。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_tech_livness_no_enough = {
-		tip = "还需要<color=#ff5c5c>$1</color>活跃度可学习，继续提升所需消耗为公共舰队科技提升消耗，是否继续升级？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_aijier_chair = {
-		tip = "客厅"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.resolve_amount_prefix = {
-		tip = "分解数量："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_item_allocate_panel_fleet_info_text = {
-		tip = "未配置tip"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.spweapon_tip_upgrade = {
-		tip = "强化点数已经达到上限"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tolovegame_buff_name_7 = {
-		tip = "全能upup！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.player_change_chat_room_erro = {
-		tip = "切换聊天室失败"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.login_gate_not_ready = {
-		tip = "服务器尚未开放"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.attr_reload = {
-		tip = "装填"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.not_exist_guild_use_item = {
-		tip = "未加入大舰队，无法使用该道具"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cook_game_noshiro = {
-		tip = "上错甜品也会加1分"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.quick_equip_tip1 = {
-		tip = "装备中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_chara_list_level = {
-		tip = "生活等级"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.words_information = {
-		tip = "信息"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_furniture_locked = {
-		tip = "未解锁该家具"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.skinstory_20251218 = {
-		tip = "专属心动时刻(上)"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equipskin_typewrong = {
-		tip = "— 该外观与装备类型不符 —"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.loveactivity_ui_4_3 = {
-		tip = "是否给予<color=#3DC6FFFF>$1</color>额外<color=#3DC6FFFF>1500</color>甜蜜回忆？\n 给予后<color=#FF5C5CFF>无法更改</color>，注意选定邀约角色哦。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.backyard_backyardShipInfoMediator_shipState_collect = {
-		tip = "该角色在很远的地方进行委托任务哟~"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_serverLoadFull = {
-		tip = "<color=#ff5c5c>已满</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blueprint_lab_fate_unlock = {
-		tip = "<color=#92fc63>已拥有</color>天运拟合"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_setting_mapauto = {
-		tip = "安全海域默认开启自律"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blueprint_lab_fate_lock = {
-		tip = "<color=#ff5c5c>未拥有</color>天运拟合"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blueprint_exchange_fate_unlock = {
-		tip = "当前方案舰暂未拥有天运拟合，是否继续兑换"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_log_title = {
-		tip = "舰队日志"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_manage_sale_ratio = {
-		tip = "售出概率"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_joint_call_support_failed = {
-		tip = "请求支援失败！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.amusementpark_shop_carousel3 = {
-		tip = "请慢慢挑，我会用唱歌打发时间的~"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.build_ticket_expire_warning = {
-		tip = "x$1 即将过期"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_battle_is_end = {
-		tip = "大舰队作战已结束"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equip_info_33 = {
-		tip = "迎击标准射速"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ninja_buff_name8 = {
-		tip = "阵列协同"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_privatechat_visit_time_now = {
-		tip = "今天"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.winter__battlepass_rewards = {
-		tip = "奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.words_display_ship_get_effect = {
-		tip = "重复角色获得提示"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equip_info_30 = {
-		tip = "属性效率"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.elite_disable_unusable = {
-		tip = "该地图的困难模式尚未开放"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dailyLevel_quickfinish = {
-		tip = "是否进行快速挑战？\n快速挑战可以直接获得每日挑战关卡中应得的全部掉落奖励。\n<color=#92fc63>不消耗</color>石油，不会获得任何指挥官经验、舰船经验，也不会影响舰船的心情与好感度。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_trade_activity_desc_2 = {
-		tip = "　珍珠可从开发季管理员佩芮处采购，每日采购和售卖的价格会出现波动。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_repeat_blacklist = {
-		tip = "该玩家已在黑名单中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.common_hardmode = {
-		tip = "困难"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_word_exchange = {
-		tip = "兑 换"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.BackYard_collection_be_delete_tip = {
-		tip = "部分主题因他人删除已从收藏列表中移除"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.settings_battle_title = {
-		tip = "键位设置"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_skin_already = {
-		tip = "已装备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.couplete_stay = {
-		tip = "指挥官~~~需要帮忙吗！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.winter_battlepass_mission = {
-		tip = "任务"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blueprint_simulation_confirm_19901 = {
-		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n试作型三联装152mm高平两用炮Mk17\n试作型三联装152mm高平两用炮Mk17\n四联40mm博福斯对空机炮\n</color></size>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.common_play = {
-		tip = "逗喵"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.winter_battlepass_pay_acquire = {
-		tip = "购买后立即获得："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.clue_lock_tip1 = {
-		tip = "解锁相关角色线索"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_catsearch_stop = {
-		tip = "是否中断搜寻作业，并召回指挥喵？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.roll_reward_word8 = {
-		tip = "终幕"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.winter_cruise_task_day = {
-		tip = "第$1日"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.winter_cruise_task_unlock = {
-		tip = "该日任务将于$1天$2时后解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tech_package_tip = {
-		tip = "只能购买一种礼包，礼包将发送到邮箱请注意查收\n购买标准版礼包后仍可花费差价升级为高级版"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.exchange_op1 = {
-		tip = "<color=#92fc63>全额抵扣</color>"
+	_G.pg.base.gametip.world_automode_setting_all_2_2 = {
+		tip = "满100点提示"
 	}
 end)()
 
@@ -17311,14 +592,16882 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.catchteasure_help = {
+		tip = {
+			{
+				info = "活动规则：\n活动期间每日可获得<color=#92fc63>1</color>次可用次数，可用次数最多可以叠加<color=#92fc63>7</color>次\n1.在有可用次数的情况下参与啾啾打捞团会消耗掉可用次数并获得签到次数，集齐<color=#92fc63>7</color>次签到次数可以获得<color=#92fc63>「庆典邀请函」</color>\n2.可用次数可以在啾啾水上乐园页面右侧看到，签到进度可以通过点击啾啾水上乐园页面<color=#92fc63>「邀请函」</color>按钮查看\n3.在没有可用次数的情况下进行啾啾打捞团不会获得签到次数"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.buyProp_noResource_error = {
+		tip = "<color=#92fc63>$1</color>不足"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blueprint_stop_success = {
+		tip = "中止研发成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_formationUI_fleetName_challenge = {
+		tip = "限界挑战舰队"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.index_rare5 = {
+		tip = "超稀有"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cg_skin_toggle_item = {
+		tip = "映像"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.no_found_record_equipment = {
+		tip = "未找到空闲的$1装备,是否自动搜索其他强化等级的同种装备进行换装"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cg_skin_shop_buy_time_out = {
+		tip = "未在映像上架时间内，敬请期待"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.help_sub_limits = {
+		tip = "关闭/显示潜艇范围"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.npc_time_over_and_replace = {
+		tip = "当前设置$1（npc）已过期\n已自动替换为$2"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.spweapon_ui_skill_tag = {
+		tip = "技能专属强化"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_additional_production_tip1 = {
+		tip = "追加生产"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.activity_build_end_tip = {
+		tip = "该活动已结束，无法建造"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.npc_time_skip_btn_txt = {
+		tip = "前往活动"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.grapihcs3d_setting_character_quality_optionname1 = {
+		tip = "中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_cannot_repeat_purchase = {
+		tip = "不能重复购买"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_clothing_choose = {
+		tip = "选择换装"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.area_dangan = {
+		tip = "档案海域"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ssss_medal_tip = {
+		tip = {
+			{
+				info = "活动时间：<color=#92fc63>7.20-8.3 维护前</color>\n1.活动期间，参与活动收集「塞壬情报」，收集全部<color=#92fc63>12</color>个「塞壬情报」后可获得限定家具<color=#92fc63>「SSSS纪念章」</color>和3件随机<color=#92fc63>「SSSS」系列外观装备</color>"
+			},
+			{
+				info = "2.塞壬情报的获取条件可以在「茜的手办台」活动界面中查看"
+			},
+			{
+				info = "3.领取时间截止8月9日23点59分"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.sham_battle_help_tip = {
+		tip = {
+			{
+				info = "                                  「模拟战」作战准则\n"
+			},
+			{
+				info = "·「模拟战」将会<color=#92fc63>限时</color>开放；\n·进入「模拟战」前，指挥官需要选择<color=#92fc63>15名</color>参战角色，并且\n    可以选择一名<color=#92fc63>好友</color>的秘书舰协力作战；\n·作战过程中，角色已损失的耐久不会自动恢复;\n·每回挑战需要击败<color=#92fc63>10个</color>「镜像」，每击败一个「镜像」即可\n    获得<color=#92fc63>核心数据</color>奖励， 可在补给商店的<color=#92fc63>核心兑换</color>中使用\n   （核心数据不会因系统暂时关闭而消失）；\n·指挥官的挑战进度会自动保存。并且，从第二天起，指挥官\n    每日有<color=#92fc63>一次</color>机会重置挑战；\n·<color=#92fc63>该海域内出击不消耗石油</color>\n                                                    ——以上，期待诸君的奋斗"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.index_BGM = {
+		tip = "附带音乐"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_is_in_fleet = {
+		tip = "该指挥喵在编队中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_trade_price_unrefresh = {
+		tip = "岛主尚未更新价格无法交易"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_apply_erro = {
+		tip = "大舰队申请失败"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_reset_sure_tip = {
+		tip = "重置后将从第一回合重新开始，是否重置？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.npc_time_tip = {
+		tip = "当前设置换装角色为NPC角色\n将于$1天后过期"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.text_buy = {
+		tip = "购 买"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.challenge_end_tip = {
+		tip = "活动已结束"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.meta_switch_skill_box_title = {
+		tip = "是否开始技能$1的研习？\n"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["261210_story_title_en"] = {
+		tip = "Prelude of the Entombed"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_trade_send_msg_match_label = {
+		tip = "神秘商人"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_battle_log = {
+		tip = "[$1] $2 消耗大舰队资金$3 开启大舰队作战"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.charge_menu_month_tip = {
+		tip = "目前贸易许可剩余$1天，暂时无法购买"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.levelScene_tracking_error_pre = {
+		tip = "通关<color=#92fc63>$1</color>后开启"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.level_ammo_supply = {
+		tip = "获得弹药补给，舰队弹药+$1，补给点剩余弹药$2/3"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.defense_formation_tip_npc = {
+		tip = "第一舰队中存在<color=#92fc63>临时加入的角色</color>， 无法编入演习队伍"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.winter_luckybag_9027 = {
+		tip = "本次返场换装已拥有$1/$2，购买本礼包可获得<color=#92fc63>换装折扣券（冬日）</color>，用于购买未获得的其他返场换装。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_backyardGranaryLayer_buyCountLimit = {
+		tip = "最多只能购买<color=#92fc63>$1</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_oil = {
+		tip = "石油"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_target_filter_tip2 = {
+		tip = "未完成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.winter_luckybag_9026 = {
+		tip = "本次返场换装已拥有$1/$2，购买本礼包可获得<color=#92fc63>换装折扣券（冬日）</color>，用于购买未获得的其他返场换装。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_tech_dev_cost = {
+		tip = "科研消耗"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.query_role = {
+		tip = "查询中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.attribute_luck = {
+		tip = "幸运"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_shop_purchase_count = {
+		tip = "兑换数量"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_gold_input_success_tip = {
+		tip = "提交成功！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_shipUpgradeLayer2_mod_uncommon_tip = {
+		tip = "强化材料角色中有<color=#92fc63>精锐</color>以上的角色，是否确认？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blackfriday_battlepass_main_help_1210 = {
+		tip = {
+			{
+				info = "世界巡游 冬日赠礼(2026.12.10-2026.12.30)\n\n·<color=#92fc63>开放时间</color>\n 2026.12.10 维护 ~ 2026.12.30 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「冬日巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「冬日巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达15。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>换装折扣券</color>、<color=#ff5c5c>高级定向蓝图·八期</color>等奖励；\n 当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>战斗UI：心动购物季 </color>、<color=#ff5c5c>钻石</color>等奖励；\n 购买「冬日特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n 注：购买「冬日特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「冬日特许巡游凭证」说明</color>\n（1）「冬日特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>200点</color>「冬日巡游点数」同时解锁特许巡游奖励。\n（2）「冬日特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即12.30 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每日任务 \n 巡游任务中共有12组每日任务。自活动开始后解锁第一日任务，之后每日的0点解锁下一天任务\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_text_yingxiv4_2 = {
+		tip = "战争骑士似乎在向<color=#f1f102>正前方</color>向蓄势"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.exchange_code_error_7 = {
+		tip = "该兑换码已被使用"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.npc_upgrade_max_level = {
+		tip = "临时加入的角色无法进行认知觉醒"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_chapter_unlock_tip_series_multi = {
+		tip = "完成一次多队出击后开启"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_shop_lock_tip = {
+		tip = "当期世界巡游等级达到50"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_series_tip = {
+		tip = "※完成一次多队出击后，使用作战全权委托书的作战委托将追加多队出击额外奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.chapter_tip_bp_ammo = {
+		tip = "由于充分的战前准备，队伍弹药量+2"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.msgbox_repair_painting = {
+		tip = "修复立绘"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.xiaoankeleiqi_npc = {
+		tip = {
+			{
+				info = "「画出漫天小星星」活动说明："
+			},
+			{
+				info = "1. 活动期间，玩家可获得临时 npc 角色「小安克雷奇」，临时角色不可誓约、不可退役、不可被选为强化突破材料。"
+			},
+			{
+				info = "2. 活动期间，通关指定关卡可累积临时 npc 角色「小安克雷奇」的友好度。"
+			},
+			{
+				info = "3.5 月 1 日为止，每日解锁 1 个可达成的友好度阶段。"
+			},
+			{
+				info = "4. 在活动结束前累计获得 1000 点友好度，可领取奖励并将临时角色「小安克雷奇」转化为永久角色。"
+			},
+			{
+				info = "5. 在活动结束后，未完成转化的临时角色「小安克雷奇」将离开港区，不返还已经消耗的强化、突破等培养材料。"
+			},
+			{
+				info = "6.npc 角色无法参与大型作战。"
+			},
+			{
+				info = "7.npc 角色无法参与大舰队作战中的事件派遣、攻坚队和首领战。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_event_info_desc1 = {
+		tip = "$5名角色$1值达到$2: <color=$3>$4/$5</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dreamland_label_day = {
+		tip = "白天"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveactivity_ui_3 = {
+		tip = "心跳回廊"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.zhenli_series_help = {
+		tip = {
+			{
+				info = "<b>活动时间：</b>\n·<color=#92fc63>11.24-12.10维护；</color>\n·活动期间开启限时活动「真理学院的转校生」。\n\n<b>活动说明：</b>\n·本次作战分为<color=#92fc63>【作战模式】</color>和<color=#92fc63>【剧情模式】</color>。\n·在【作战模式】中，指挥官可上阵多只队伍按照顺序分别挑战各个关卡，完成关卡内全部挑战后视为关卡通关并获得奖励。\n·同时，部分关卡可切换<color=#92fc63>「单队连战」</color>、<color=#92fc63>「多队出击」</color>两种模式：\n--「单队连战」为单只队伍挑战各个关卡。选择「单队连战」模式时，每个关卡开始前角色耐久值及各类状态均将重置。\n--「多队出击」为不同队伍挑战各个关卡。选择「多队出击」模式时，可获得额外奖励。\n\n·指挥官可以通过作战模式获取「罗曼蒂克圣杯」，累计收集「罗曼蒂克圣杯」可获得角色<color=#92fc63>「玛丽亚皇后」</color>、装备<color=#92fc63>「魔导秘典」</color>在内的大量奖励。\n\n·完成【剧情模式】的全部内容后，可获得限定纪念外观<color=#92fc63>「魔导之力」</color>。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_boss_auto_battle_no_oil = {
+		tip = "当前石油储备不足！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_task_notask = {
+		tip = "指挥官，当前还没有接到任务哦"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_dressup_titile = {
+		tip = "装扮"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_task_main = {
+		tip = "主线历程"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_task_all = {
+		tip = "任务汇总"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_task_view = {
+		tip = "查看"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_touch2 = {
+		tip = "触摸（$1）"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.vote_tip_level_limit = {
+		tip = "需要指挥官等级<color=#92fc63>Lv25</color>后，才可使用换票处"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.exercise_formation_title = {
+		tip = "演习防守舰队"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_task_get = {
+		tip = "领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_dec_en = {
+		tip = "HANDOVER."
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shipchange_alert_inpvp = {
+		tip = "舰船在演习攻击舰队编成中，是否移出编队？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_agora_label_floor = {
+		tip = "地板"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reselect_music_game = {
+		tip = "返回选歌将失去已经获得的分数，是否确认？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.sofmapsd_2 = {
+		tip = "快帮{namecode:98}投放礼品券喵！\n会给指挥官报酬的喵！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.easter_egg_complate = {
+		tip = "收集进度"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_chapter_unlock_tip_series = {
+		tip = "完成一次未被打断且全程自律的出击后开启"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guaitan_story_reward_count = {
+		tip = "通关全部剧情后可以获得限定纪念外观"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_shop_flash_success = {
+		tip = "刷新成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipment_select_device_destroy_bonus_tip = {
+		tip = "分解获得素材:"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_task_help_2612 = {
+		tip = {
+			{
+				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n 2026.12.1 0点 ~ 2027.1.31 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_task_help_2412 = {
+		tip = {
+			{
+				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n 2024.12.1 0点 ~ 2025.1.31 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.school_title_xueyuan = {
+		tip = "战术学院"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_skin_already_inuse = {
+		tip = "正在穿戴"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.multiple_sorties_stop = {
+		tip = "连续作战已中止。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guide_build_limit_tips = {
+		tip = "$1、$2限时建造概率提升！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battlepass_main_tip_2612 = {
+		tip = "2026/12/1-2027/1/31期间，完成巡游任务累计<icon name=pt w=0.5 h=0.5/>可获取<color=#854747>「凯尔圣·META 」</color>在内的丰富奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.report_sent_desc = {
+		tip = "请选择举报类型（单选）"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_task_help_2304 = {
+		tip = {
+			{
+				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n    2023.3.31 0点 ~ 2023.5.31 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_currency_noenough = {
+		tip = "虚拟币不足 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.combatUI_stick_set = {
+		tip = "开启自律战斗时的轮盘显示"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.returner_push_tip = {
+		tip = "此操作将会发布您的UID进入系统,以供回归指挥官进行匹配。一旦发布后,<color=#FF5C5C>将无法撤销</color>\n是否确认发布?"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.twopointfive_role_name_2 = {
+		tip = "莉莉艾露 天使空降队/理理沙"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.other_world_temple_toggle_3 = {
+		tip = "智慧神像"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.zhenhai_nianye = {
+		tip = "做好了。就祝愿港区在新的一年能够多多生财吧~"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.memory_activity_daily = {
+		tip = "日常"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.twopointfive_role_name_1 = {
+		tip = "美莉艾拉 天使空降队/美花莉"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.oil = {
+		tip = "石油"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.draw_little_luck_3 = {
+		tip = "多来茗的小店，运气会变更好喵～"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.activityboss_sp_score_update = {
+		tip = "最高积分更新"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battlepass_main_tip_2602 = {
+		tip = "2026/2/1-2026/3/31期间，完成巡游任务累计<icon name=pt w=0.5 h=0.5/>可获取<color=#854747>「龙骑兵·META 」</color>在内的丰富奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.roll_card_skill = {
+		tip = "技能"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.exchange_op = {
+		tip = "使用兑换券"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blackfriday_luckybag_177 = {
+		tip = "当前已拥有换装（$1/$2）。如果已拥有礼盒内全部换装，则自动置换成等价钻石。\n是否确认购买该礼包？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.technology_is_actived = {
+		tip = "已有研发中的科研项目"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.memorybook_notice = {
+		tip = {
+			{
+				info = "活动说明："
+			},
+			{
+				info = "1.活动期间参与游戏收集「港区回忆」，收集全部24张回忆后\n   可获得限定家具「晃悠悠纪念章」"
+			},
+			{
+				info = "2.参与以下内容可以收集「港区回忆」：\n   通过活动关卡、完成日常篇每日任务、完成净化虚拟空间、\n完成活动任务、累积Pt-绊"
+			},
+			{
+				info = "3.通过一次Black-SP后重返SP1—SP4，收集全新的回忆吧！"
+			},
+			{
+				info = "4.<color=#92fc63>注意：</color>获取条件为？？？的「港区回忆」\n仅能在非周回模式的海域中收集线索"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blackfriday_luckybag_172 = {
+		tip = "当前已拥有换装（$1/$2）。如果已拥有礼盒内全部换装，则返还1080钻石。\n是否确认购买该礼包？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blackfriday_cruise_task_help_1119 = {
+		tip = {
+			{
+				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n 2026.11.19 0点 ~ 2026.12.9 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每日任务\n 巡游任务中共有12组每日任务。自活动开始后解锁第一日任务，之后每日0点解锁下一组每日任务。\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tec_target_catchup_pry_char = {
+		tip = "最高方案"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_addition_influence = {
+		tip = "吸引力"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blackfriday_battlepass_main_help_1119 = {
+		tip = {
+			{
+				info = "世界巡游(2026.11.19-2026.12.9)\n\n·<color=#92fc63>开放时间</color>\n 2026.11.19 0点 ~ 2026.12.9 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达15。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>皮肤折扣券</color>、<color=#ff5c5c>高级定向蓝图·八期</color>等奖励；\n 当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>钻石</color>等奖励；\n 购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n 注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>200点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即12.9 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每日任务 \n 巡游任务中共有12组每日任务。自活动开始后解锁第一天任务，之后每日0点解锁下一组每日任务\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_title = {
+		tip = "浮金湾"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.setting_resdownload_title_dorm = {
+		tip = "宿舍资源更新"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.game_ticket_current_month = {
+		tip = "本月上限"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.other_world_task_type_repeat = {
+		tip = "重复任务"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCore_re2_1 = {
+		tip = "铁翼擎风"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tec_tendency_cur_0 = {
+		tip = "科研倾向 / 无倾向"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.SkinDiscountHelp_BlackFriday2026 = {
+		tip = {
+			{
+				info = "1.活动期间，以<color=#92fc63>原价</color>（不使用换装折扣券）购买一件黑五返场换装或一个换装礼盒(黑五)时，可领取一张<color=#92fc63>换装折扣券（黑五）</color>\n2.<color=#92fc63>换装折扣券（黑五）</color>可用于购买黑五返场任意换装时抵扣300钻石（购买福袋时不可抵扣）\n3.未使用的<color=#92fc63>换装折扣券（黑五）</color>将会在活动结束后（2026年12月9日23:59:59）消失"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_room_type1 = {
+		tip = "进行中…"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_order_ship_unlock_tip = {
+		tip = "该泊位可通过岛屿科技解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guide_activity_link = {
+		tip = "前往"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.words_settings_unlock_commander = {
+		tip = "解锁指挥喵"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battlepass_main_help_2212 = {
+		tip = {
+			{
+				info = "世界巡游(2022.12.1-2023.1.31)\n\n·<color=#92fc63>开放时间</color>\n    2022.12.1 0点 ~ 2023.1.31 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达100。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>「命运女神·META」</color>、<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>高级定向蓝图·五期</color>等奖励；\n    当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>克利夫兰换装「南方之旅</color>」、<color=#ff5c5c>钻石</color>等奖励；\n    购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n    注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>1500点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即1.31 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每周任务 \n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成大部分巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的完成券数量固定，与当前任务进度无关\n（4）「巡游任务快速完成券」不会随本期活动结束而消失\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_new_sort = {
+		tip = "筛选"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ryza_composite_words = {
+		tip = {
+			{
+				"ryza_atellier1",
+				"做些什么好呢~"
+			},
+			{
+				"ryza_atellier2",
+				"放些什么好呢~"
+			},
+			{
+				"ryza_atellier3",
+				"各种各样的东西都想试试呢~"
+			},
+			{
+				"ryza_atellier4",
+				"先把材料放进去再考虑做什么也不错吧~"
+			},
+			{
+				"ryza_atellier5",
+				"这个感觉不错~"
+			},
+			{
+				"ryza_atellier6",
+				"好像能做出很厉害的东西呢！"
+			},
+			{
+				"ryza_atellier7",
+				"嗯嗯，就是这种感觉！"
+			},
+			{
+				"ryza_atellier8",
+				"会不会顺利呢~"
+			},
+			{
+				"ryza_atellier9",
+				"好，上吧！"
+			},
+			{
+				"ryza_atellier10",
+				"锵~！就是这种感觉吧~？"
+			},
+			{
+				"ryza_atellier11",
+				"太好了，完成了！"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_create_confirm = {
+		tip = "是否花费<icon name=diamond w=0.7 h=0.7/><color=#92fc63FF>$1</color>创建大舰队"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.charge_tip_crusing_label = {
+		tip = "恭喜获得"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.technology_queue_waiting = {
+		tip = "等待进行"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guide_normal_activity_title = {
+		tip = "常驻活动"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.LiquorFloor_character_unlock = {
+		tip = "等级达到$1后解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guide_limited_activity_title = {
+		tip = "限时活动"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_soundfiles_update_end = {
+		tip = "更新完成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.challenge_infinite_click_switch = {
+		tip = "当前模式:无限模式\n当前关卡:$1\n是否切换模式?"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_ticket_expired_day = {
+		tip = "到期时间：$1天"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_item_recycle_1 = {
+		tip = "重置后道具将被转化"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipment_equipmentInfoLayer_error_canNotEquip = {
+		tip = "无法装备:<color=#92fc63>$1</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_remould_warning_201524 = {
+		tip = "此次改造操作后<color=#92fc63>【主炮底座+1】</color>\n是否确认继续操作？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.Normalbuild_URexchange_confirm = {
+		tip = "是否消耗400累计点数，兑换角色$1？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_equipment_type = {
+		tip = "类型"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["20260908gameplay_hire"] = {
+		tip = {
+			{
+				info = "幽影面试："
+			},
+			{
+				info = "1.消耗1张<color=#92fc63>「OPA招募函」</color>可招募1名已解锁的幽影，可通过完成任务获取「OPA招募函」。"
+			},
+			{
+				info = "2.部分幽影需先阅读「幽影迷城」指定剧情，解锁后才可参加面试。"
+			},
+			{
+				info = "3.不同幽影在「幽影速度」「幽影特性」和「追击习惯」上各有差异，可点击幽影查看简历后再决定招募。"
+			},
+			{
+				info = "4.「幽影速度」由基础速度决定；基础速度越高，通常移动越快，但实际速度还会受到幽影所处地形与强化效果影响。"
+			},
+			{
+				info = "5.「幽影特性」会改变移动方式，例如在直路、转角或路口加速或减速，部分幽影还会保持静止或间歇行动。"
+			},
+			{
+				info = "6.「追击习惯」分为三类：追击型偏向敌方当前位置，适合持续追踪；预判型偏向敌方前进路线，适合提前堵截；机动型偏向截击位置，适合绕后包抄。"
+			},
+			{
+				info = "7.同类型幽影也可能拥有不同的路线、地形或空投拾取偏好，具体以简历中的特性说明为准。"
+			},
+			{
+				info = "8.成功招募后会播放该幽影的面试剧情，并可在收容玩法关卡中部署该幽影。"
+			},
+			{
+				info = "9.可在「幽影档案」中赠送「希望的旋律」提升共感并解锁后续剧情。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_equipment_medium_cannon = {
+		tip = "中型舰炮"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_shipNation_ai = {
+		tip = "KizunaAI"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_automode_setting_all_3_2 = {
+		tip = "开"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_subtile_ablity = {
+		tip = "能力加成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.roll_room9 = {
+		tip = "宴会厅"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_shipState_sham = {
+		tip = "该角色正在「模拟战」作战哦~"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_book_times_reached = {
+		tip = "已达作战次数限制"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_ship_title4 = {
+		tip = "消耗材料"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equip_info_24 = {
+		tip = "挂载武器"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.main_playerInfoLayer_inputManifesto = {
+		tip = "请输入您的宣言"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.msgbox_text_consume = {
+		tip = "消耗"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.other_world_task_tag_daily = {
+		tip = "每日"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_new_member_join = {
+		tip = "新成员加入成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.friend_request_msg_sent = {
+		tip = "好友申请成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guide_main_tips = {
+		tip = "可获得角色、物资及多种养成资源"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_new_dynamic = {
+		tip = "动态"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.graphi_api_switch_opengl = {
+		tip = "部分机型使用默认模式会出现黑屏的问题，切换模式后需要重新进入游戏，是否立即切换？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.honor_medal_support_tips_confirm = {
+		tip = "进行<color=#ff5c5c>「$1次」</color>舰船支援申请，需要消耗:\n<color=$3>「$2个荣誉勋章」</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_production_collect = {
+		tip = "收取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_task_help_2312 = {
+		tip = {
+			{
+				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n    2023.11.30 0点 ~ 2024.1.31 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.index_marry = {
+		tip = "已誓约"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_dafeng_table = {
+		tip = "厨房"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.destroy_importantequipment_tip = {
+		tip = "<color=#92fc63>重要</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guide_main_title = {
+		tip = "主线"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.roll_room_unexplored = {
+		tip = "???"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_room_filter4 = {
+		tip = "所有房间"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guide_equipment_tips = {
+		tip = "可研发获得高级装备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.easter_egg_tips = {
+		tip = "收集空想留下的浪漫印迹，即可兑换「守护之心」装备奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_priority_tip = {
+		tip = "请先选择塔罗牌或释义"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_season_review_blank = {
+		tip = "未参与该开发季"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_guide_active = {
+		tip = "可解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_task_help_2112 = {
+		tip = {
+			{
+				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n    2021.12.1 0点 ~ 2022.1.31 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guide_technology_tips = {
+		tip = "可获得角色蓝图、装备设计图、物资等"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.multiple_sorties_stop_end = {
+		tip = "，连续作战已中止。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guide_cruise_tips = {
+		tip = "可获得多种养成资源、META舰船、魔方等"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.memory_filter_option_2 = {
+		tip = "进度"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guide_minigame_tips = {
+		tip = "可获得角色换装或外观装备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.random_ship_custom_mode_remove_complete = {
+		tip = "移除角色成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_help_character_info = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/island_help_character_info1",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/island_help_character_info2",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/island_help_character_info3",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tip_add_task = {
+		tip = "接到新任务：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.coloring_color_missmatch = {
+		tip = "所选颜料不符"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_word_ship_buff_desc = {
+		tip = "详情"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.text_nextpage = {
+		tip = "下一页"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guide_minigame_title = {
+		tip = "游戏屋"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_instruction_detect_1 = {
+		tip = "是否消耗$1行动力，\n侦查当前海域的全部区域？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.common_ship_type = {
+		tip = "舰艇类型"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_chara_buff_nomal = {
+		tip = "将会覆盖当前生效的增益效果，是否继续？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_live2dfiles_update_failed = {
+		tip = "Live2D角色包更新失败"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_remould_finished = {
+		tip = "已完成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.newplayer_notice_1 = {
+		tip = "完成新兵阶段所有任务后解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.random_ship_frequse_mode = {
+		tip = "常用角色"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guide_exercise_title = {
+		tip = "演习"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guide_skin_shop_tips = {
+		tip = "购买限时换装"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mail_take_all_mail_msgbox = {
+		tip = "※是否领取所有选中的邮件"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_text_common_1 = {
+		tip = "敌人正在准备着某种强大的攻击，请<color=#f1f102>集中火力将其打断</color>！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guide_skin_shop_title = {
+		tip = "换装商店"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equip_ammo_type_4 = {
+		tip = "声导"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.number_10 = {
+		tip = "十"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.challenge_normal_reset = {
+		tip = "是否结束本轮挑战?"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.activityboss_sp_best_score = {
+		tip = "最佳纪录"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.levelScene_chapter_not_open = {
+		tip = "未开放"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_word_ship_enengy_recover = {
+		tip = "体力恢复"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.islandnode_tips3 = {
+		tip = "*只能选择一次哦"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.spweapon_tip_locked = {
+		tip = "角色完成三阶突破后解锁<color=#92fc63>特殊兵装栏位</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_maintain = {
+		tip = "维护后"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guide_trade_title = {
+		tip = "贸易许可证"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_profile_words = {
+		tip = "台词鉴赏"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guide_build_tips = {
+		tip = "使用心智魔方和物资，拓展舰队规模"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guide_build_title = {
+		tip = "建造"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.other_world_temple_pay = {
+		tip = "祈求$1次"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battlepass_main_help_2612 = {
+		tip = {
+			{
+				info = "世界巡游(2026.12.1-2027.1.31)\n\n·<color=#92fc63>开放时间</color>\n 2026.12.1 0点 ~ 2027.1.31 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达100。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>「凯尔圣·META」</color>、<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>高级定向蓝图·九期</color>等奖励；\n 当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>优可可洛换装「小恶魔女仆的限定芭菲 </color>」、<color=#ff5c5c>钻石</color>等奖励；\n 购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n 注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>1500点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即01.31 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每周任务 \n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成大部分巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的完成券数量固定，与当前任务进度无关\n（4）「巡游任务快速完成券」不会随本期活动结束而消失\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cattery_style_change_success = {
+		tip = "换装成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guide_build_limit_title = {
+		tip = "限时建造"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guide_daily_battle_tips = {
+		tip = "可获得物资、舰艇教材、装备箱等多种养成资源"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.liner_log_event_group_title2 = {
+		tip = "记录·二"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_shop_label_3 = {
+		tip = "确 定"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.md5_error = {
+		tip = "检测到有最新版数据，请关闭游戏并更新"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.practise_idol_tip = {
+		tip = "是否对$1进行练习？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_oilField = {
+		tip = "油田"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_shipUpgradeLayer2_levelError = {
+		tip = "等级不足"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guide_daily_battle_subtitle = {
+		tip = "轮流开放"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.help_build = {
+		tip = "\t\t\t\t\t   <size=25>$1建造概率分布</size>\n\n\t\t\t\t\t\t\t<color=#ffde38>超稀有舰船</color>：$2%\n\t\t\t\t\t\t\t <color=#d797ff>精锐舰船</color>：$3%\n\t\t\t\t\t\t\t <color=#3dc6ff>稀有舰船</color>：$4%\n\t\t\t\t\t\t\t 普通舰船：$5%"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_photo_filter = {
+		tip = "滤镜"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_order_not_get_award = {
+		tip = "不可领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guide_daily_battle_title = {
+		tip = "每日挑战"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_attr_luck = {
+		tip = "消耗"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.PopularityVoteAwardMainPage_title = {
+		tip = "人气投票-心意回礼"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.PopularityVoteAwardMainTaskPanel_pt_progress = {
+		tip = "当前:"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.spweapon_ui_change_attr_text2 = {
+		tip = "是否确定<color=#ffde38>保留属性</color>？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_maingroup_checktoupdate = {
+		tip = "点击下载"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_shipNation_ziyou = {
+		tip = "自由鸢尾"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blueprint_simulation_confirm_49907 = {
+		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n试作型双联装406mmSKC主炮\n双联装TbtsKC36式150mm主炮\n试作型四联装30mm机炮\n</color></size>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.icon_frame_prefix = {
+		tip = "头像框"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mail_search = {
+		tip = "点击输入"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.text_shop = {
+		tip = "商 店"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_faxipt = {
+		tip = "爱丽丝之徽"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tec_speedup_progress = {
+		tip = "$1万/$2万"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.windfog_skin_stroy_finish = {
+		tip = "完成所有故事可获得"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.resource_repair_finish_tips = {
+		tip = "修复完毕，需要重启游戏"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_extendArea_ok = {
+		tip = "扩建后宅成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.resource_repair_report3 = {
+		tip = "修复失败的资源组：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_word_turndown = {
+		tip = "驳回"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.resource_repair_report2 = {
+		tip = "修复成功的资源组：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.resource_repair_report1 = {
+		tip = "没有异常文件的资源组：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.course_state_lession = {
+		tip = "上课时长："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_collect_entry = {
+		tip = "释义"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_task_help_2406 = {
+		tip = {
+			{
+				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n    2024.5.31 0点 ~ 2024.7.31 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_task_refuse1 = {
+		tip = "任务已到达领取上限，请完成一些任务后再来领取吧"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.yumia_stronghold_7 = {
+		tip = "制作完成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.courtyard_label_empty_collection_list = {
+		tip = "没有找到符合条件的收藏"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.carracing_minigame_help = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/carracing_minigame_help1",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/carracing_minigame_help2",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/carracing_minigame_help3",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/carracing_minigame_help4",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/carracing_minigame_help5",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.lv70_package_tip = {
+		tip = "当前指挥官等级大于等于70级，购买即刻出战礼包后，指挥官等级将不会发生变化(可以正常获得礼包内其他物品)，是否确认购买"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.charge_limit_weekly = {
+		tip = "本周可购买次数：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.enter_theme_name = {
+		tip = "输入主题名"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_equipToShip_error = {
+		tip = "装备到船失败:"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.help_battle_auto = {
+		tip = {
+			{
+				line = true,
+				info = "                        注意，自律战斗时可能出现以下情况",
+				icon = {
+					path = "",
+					atlas = "helpbg/zilv",
+					posY = -55,
+					scale = 1.5,
+					posX = -18
+				}
+			},
+			disableScroll = true,
+			helpbg = true,
+			windowSize = {
+				y = 720
+			},
+			helpSize = {
+				y = 400
+			},
+			helpPos = {
+				y = 50
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_commontips_close = {
+		tip = "点击空白处关闭"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.exchange_code_error_12 = {
+		tip = "当前系统出现异常，请稍后重试 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_resourceSiteMediator_ok_end = {
+		tip = "返航成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.resource_repair_op1 = {
+		tip = "默认资源"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.storyline_chapter5 = {
+		tip = "间章"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.help_firework_produce = {
+		tip = "点击开始按钮进行装药，每次装药值会不停浮动，需要在合适的时机分别按下第一次、第二次、第三次按钮完成三次装药\n装药总值显示在右上方横向进度条\n三次装药总值在\n一等奖：\n<color=#c80a00>140%-160%</color> \n二等奖：\n<color=#e66f00>120%-140% 160-180%</color>\n三等奖：<color=#ffea01>90-120% 180-210%</color>\n其余结果 四等奖"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.building_tip = {
+		tip = "升级所需材料不足，请前往<color=#92fc63>任务界面</color>完成<color=#92fc63>活动任务</color>获取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.resource_repair_tips2 = {
+		tip = "<color=#c5cfdf>期间无法进行其他操作，请耐心等待</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_tool = {
+		tip = "工具"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_nailing_game_result = {
+		tip = "得分："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.trun_off_display_ship_get_repeat = {
+		tip = "重复获得提示已关闭（仅限海域掉落）"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_end_sure_tip = {
+		tip = "是否进行结局判定"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_longpress_ship_tip = {
+		tip = "※长按可以跳转至角色养成界面"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.item_lack_title = {
+		tip = "<color=#92fc63>$1</color>不足， 可通过以下方式获取："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_break_finish = {
+		tip = "<color=#39bfff>[ 突破完成 ]</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.liner_log_event_group_title1 = {
+		tip = "记录·一"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.autofight_function1 = {
+		tip = "道中战斗"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.settings_enable_standby_mode = {
+		tip = "启用待机模式"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.skin_double_coupon_confirm = {
+		tip = "是否消耗<color=#92fc63>$1*1</color>购买折扣价\n<icon name=gem w=0.6 h=0.6/><color=#FFDE38FF>$2</color>的<color=#92fc63>$3</color>皮肤？折扣券不可同时使用。 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.HurricaneTreasureCoreActivityUI_subtitle_1 = {
+		tip = "飓风的藏宝地"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_boss_fleet_desc = {
+		tip = "1.最多选择<color=#92fc63>9</color>名角色，组成舰队。\n2.先锋和主力需要至少各有<color=#92fc63>1</color>名指挥官自身港区的角色。\n3.最多可以从攻坚队选择<color=#92fc63>3</color>名角色参与首领战。\n4.首领敌人血量归零后，首领战结束。\n5.每位指挥官每天只能挑战<color=#92fc63>1</color>次首领战。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.text_nofood_no = {
+		tip = "无视"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemaster_NoticeJump_AlreadySelected = {
+		tip = "当前已有开启中的轻量化复刻活动，请通过主界面活动入口进入"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCoreActivityAdaptUI_TITLE_EN = {
+		tip = "ACTIVITY"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_card_close = {
+		tip = "点击屏幕任意空白处关闭"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.friend_msg_forbid = {
+		tip = "不能发送带有<color=#92fc63>屏蔽字</color>的申请"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.formation_suggestion_next_chapter = {
+		tip = "下一章"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.levelScene_sphunt_help_tip = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/sphunt_1",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/sphunt_2",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/sphunt_3",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/sphunt_4",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/sphunt_5",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.formation_suggestion_prev_chapter = {
+		tip = "上一章"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_season_activity = {
+		tip = "活动总览"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_visit_set_close = {
+		tip = "岛屿不对任何人开放"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.formation_suggestion_info_level_recommend = {
+		tip = "推荐等级：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.activity_level_pass_easy_tip = {
+		tip = "需要<color=#92fc63>通关普通模式</color>才可进入EXTRA模式"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.common_limit_cmd = {
+		tip = "指挥官，现在的条件不足以执行这个命令哟~TAT"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.formation_suggestion_info_obtain = {
+		tip = "获取途径：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.random_ship_before = {
+		tip = "返回随机秘书组"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cd_normal = {
+		tip = "标准射速"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_live2dfiles_checkend_title = {
+		tip = "Live2D角色包校验完毕"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_mapbuff_attrtxt_1 = {
+		tip = "攻击调整"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.secondarypassword_confirm_tips = {
+		tip = "请再次确认密码提示文本\n<color=#FFDE38>“%s”</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_photo_saturation = {
+		tip = "饱和度"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_shipNation_np = {
+		tip = "海王星"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_not_exist_tech = {
+		tip = "不存在该舰队科技"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.islandshop_tips3 = {
+		tip = "消耗"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_nengdai_minigame_day2 = {
+		tip = "周二"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.flagship_display_mode_1 = {
+		tip = "不显示特殊秘书舰"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_transport_disable = {
+		tip = "当前海域无法通过边界区域离开。是否继续？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.formation_suggestion_info_equip_tip = {
+		tip = "部分装备获取难度较高，可更换对应下位装备作为临时配装使用"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_normal = {
+		tip = "<color=#46F200>平常</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.levelScene_chapter_lock = {
+		tip = "请先完成<color=#92fc63>前一关卡</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.formation_suggestion_info_equip_copy = {
+		tip = "复制装备码"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.lesson_classOver_error = {
+		tip = "领取奖励失败:"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.formation_suggestion_info_equip_transitional = {
+		tip = "下位替代"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.formation_suggestion_info_equip_recommend = {
+		tip = "推荐装备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.storyline_camp = {
+		tip = "登场阵营"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.friend_sendFriendMsg_error = {
+		tip = "发送消息失败:"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.pre_combat_targets = {
+		tip = "目标"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.formation_suggestion_info_go_dock = {
+		tip = "前往船坞"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.formation_suggestion_info_got = {
+		tip = "已获取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.formation_suggestion_info_not_get = {
+		tip = "未获取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_ing_stop_tips = {
+		tip = "是否终止作战委托？将领取已完成次数的委托奖励，未完成的委托将返还材料，返还的石油将被储存在作战委托中仅供下次委托使用"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.amercian_notice_4 = {
+		tip = "女王的恩典"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.formation_suggestion_info_level = {
+		tip = "等级：Lv.$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equip_ammo_type_10 = {
+		tip = "无"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.level_fleet_lease_one_ship = {
+		tip = "至少需要保留一支出击舰队"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ins_word_day = {
+		tip = "$1天前"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_spoperation_tip_2611_2 = {
+		tip = "活动期间，岛屿特定区域中每天都会生长出新的活动采集物，快去寻找吧！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.workbench_tips5 = {
+		tip = "- 暂无可制作清单 - "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_boss_tip = {
+		tip = "「<color=#7e7e7f>$1</color>」为演习做出了<color=#8299bc>$2</color>贡献"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.brs_main_tip = {
+		tip = "期间参与活动，获得限定奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.venusvolleyball_rule_tip = {
+		tip = "先得$1分"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.clue_got = {
+		tip = "已领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.LiquorFloor_story_title = {
+		tip = "客栈故事"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.yumia_stronghold_1 = {
+		tip = "前往据点"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.oil_max_tip_title = {
+		tip = "石油已经达到上限"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.formation_suggestion_tip_title = {
+		tip = "推荐编队"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_upgradeStar_notConfig = {
+		tip = "找不到突破配置<color=#92fc63>$1</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.exchangecode_use_error_8 = {
+		tip = "兑换码不存在"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.retire_importantequipment_tips = {
+		tip = "重要装备无法批量拆解，请到仓库内手动拆解"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_nengdai_minigame_behavior5 = {
+		tip = "排球 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.formation_suggestion = {
+		tip = "编队指引"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.liner_target_type4 = {
+		tip = "前往指挥官船舱休息"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.collection_book_tag_1 = {
+		tip = "区域\n记录"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_text_yingxiv4_8 = {
+		tip = "战争骑士开始用特殊装置<color=#f1f102>锁定</color>我方主力舰队"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.help_attribute_dodge_limit = {
+		tip = {
+			{
+				info = "属性说明\n\n回避上限：舰载机被敌方防空舰攻击时回避其攻击的几率上限\n\n舰载机回避率由舰载机、装备舰载机的航母航空值和敌方防空舰防空值决定"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.black5_bundle_popup = {
+		tip = "是否消耗<color=#92fc63>$1</color>钻石购买<color=#92fc63>$2</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_public_office_tip = {
+		tip = {
+			{
+				info = "后勤说明："
+			},
+			{
+				info = "1.指挥官可以在后勤处提交军需筹备任务。"
+			},
+			{
+				info = "2.军需筹备：指挥官可通过军需筹备获取舰队币奖励。"
+			},
+			{
+				info = "3.军需筹备每人每天可以执行<color=#92fc63>3</color>次。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_shipNation_senran = {
+		tip = "闪乱神乐"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.report_ship_cannot_comment = {
+		tip = "评论功能正在维护中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.summerland_tip = {
+		tip = {
+			{
+				info = "活动时间：<color=#92fc63>2022.8.18-2022.9.1</color>\n活动简介：\n「啾啾冰淇淋」：参与小游戏获取限定头像\n「急速！骑马战！」：参与活动获取限定换装\n「换装商店」：购买限时换装\n「限时建造」：建造限时角色"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_missile = {
+		tip = "导弹"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_download_btn = {
+		tip = "前往设置"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.grapihcs3d_setting_enable_post_process = {
+		tip = "后处理"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.index_shipType_zhongXun = {
+		tip = "重巡"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_yuanchou_bed = {
+		tip = "卧室"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.autofight_tip_bigworld_stop = {
+		tip = "当前所选舰队自律寻敌停止"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_start = {
+		tip = "开始"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_collection = {
+		tip = "收藏"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_yuanchou_chair = {
+		tip = "客厅"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_yuanchou_table = {
+		tip = "密室"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_task_help_2508 = {
+		tip = {
+			{
+				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n 2025.8.1 0点 ~ 2025.9.30 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_vo_mainFleet_exist_same_ship = {
+		tip = "主力舰队不能存在相同的船"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCore_award_own_desc = {
+		tip = "已获得：<color=#39bfff>$1</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCore_award_preview_other = {
+		tip = "其他($1)"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCore_award_preview_es = {
+		tip = "外观装备($1)"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCore_award_preview_ship = {
+		tip = "角色($1)"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_task_help_2606 = {
+		tip = {
+			{
+				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n 2026.6.1 0点 ~ 2026.7.30 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_production_cost_notenough = {
+		tip = "无法委派，请查看所需资材和角色体力"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_lock_erro = {
+		tip = "锁定失败$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_backyardShipInfoMediator_error_fullEnergy = {
+		tip = "该船体力已经满了"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_shop_exchange_tip = {
+		tip = "确认兑换该商品"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_nailing_minigame_help = {
+		tip = {
+			{
+				info = "在锤子移动到黑色钉子上方的瞬间按下“<color=#ff5c5c>敲！</color>”按钮，可将黑色钉子砸入木板，注意要避开红色钉子哦。\n\n下砸需要消耗机会，每砸下一颗钉子可+1分，砸到模板不加分，砸到红色钉子则-1分。次数用尽后将根据得分结算奖励。\n\n有机会获得释义和属性等各项奖励！\n\n<color=#ff5c5c>一等奖：</color>\n·限定释义、塔罗牌、大量属性、大量金钱、行动力、心情中的一项。\n\n<color=#ff5c5c>二等奖：</color>：\n·限定释义、中量属性、中量金钱、行动力、心情中的一项。\n\n<color=#ff5c5c>三等奖：</color>：\n·少量属性、少量金钱中的一项。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.multiple_sorties_stopped = {
+		tip = "已中止"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.HelenaCoreActivity_title2 = {
+		tip = "ACTIVITY"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_shop_title_equip_skin = {
+		tip = "外观"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_unlock_bag = {
+		tip = "背包"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.holiday_tip_trans_desc1 = {
+		tip = "海岛别墅的主码头，可供大型邮轮和运输船停靠。入口处竖着一块印着猫猫爪印的巨大欢迎牌，附带方向指引。——终点果然是某绿头猫咪的贵价果汁摊。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.upgrade_idol_tip = {
+		tip = "「选择想要练习的项目」"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCore_re2_5 = {
+		tip = "建造支援"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_exist_report_award_when_exit = {
+		tip = "存在作战奖励未领取，是否前往领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_duty_shoule_be_deputy_commander = {
+		tip = "舰队司令仅能从副司令成员中任命"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCore_re2_4 = {
+		tip = "朱红迷局"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCore_re2_3 = {
+		tip = "作战准备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCore_re2_2 = {
+		tip = "铁翼擎风"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blackfriday_cruise_title_1119 = {
+		tip = "Black Friday Cruise Missions"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_cafe_minigame2 = {
+		tip = "抓拍$1期待的照片吧！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.meta_shop_exchange_limit_tip = {
+		tip = "尚未获得角色$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_formationUI_fleetName2 = {
+		tip = "第二舰队"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.series_enemy_help = {
+		tip = "活动规则：\n<color=#92fc63>2025.4.17-2025.4.24维护</color>期间开启限时复刻活动「极地风暴」\n1. 本次活分为「作战模式」、「故事模式」，在「作战模式」中通关关卡可获得PT值，逐步解锁「故事模式」中阶段剧情。\n2. 「作战模式」中采用连战玩法，即上阵多只队伍逐一挑战多个小关，全部获胜后整个关卡通关，获得奖励\n3. 部分关卡可通过切换「多队出击」、「单队连战」两种模式，「单队连战」可使用单个队伍挑战所有小关，「多队出击」为不同队伍挑战各个关卡，「多队出击」可获得额外奖励\n4. 「作战模式」中EX关卡不具有任何消耗，EX关卡中获得积分计入排行榜，不会获得任何奖励\n5. 累计PT值可在「作战模式」中领取各色奖励，完成「故事模式」中所有阶段剧情，可获得「限定装备」"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCore_re3_5 = {
+		tip = "建造支援"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCore_re3_4 = {
+		tip = "汇聚于此岸之尘"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.Supplement_pay2 = {
+		tip = "完成右侧全部异常交易补款后，才能继续进行游戏"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.feast_label_make_ticket_tip = {
+		tip = "拖动邀请函部件按照顺序制作邀请函"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCore_re3_3 = {
+		tip = "作战准备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_cancel_assult_ship_recommend = {
+		tip = "推荐状态更新成功，推荐攻坚队角色取消成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.data_erro = {
+		tip = "数据出错啦"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCore_re3_1 = {
+		tip = "唤醒苍红之炎"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mini_game_crossroad_cnt = {
+		tip = "已通过角色："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCore_re4_6 = {
+		tip = "UR兑换"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_carwash_title = {
+		tip = "玩法说明"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_privatechat_furniture = {
+		tip = "拥有家具"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.meta_repair_effect_special = {
+		tip = "强化率达到$1%，获得以下提升"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_guide_item_en = {
+		tip = "MATERIALS"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.agora_belong_theme_none = {
+		tip = "-无-"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.launch_ball_hatsuduki_skill_1 = {
+		tip = "主动技能:百鬼退散"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.option_desc4 = {
+		tip = "功能关闭后，重复获得已拥有的稀有及以下稀有度的舰船时（仅限海域掉落）取消弹出舰船获得界面"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ad_3 = {
+		tip = "<material=underline c=#92fc63 event=clickPlayer args=1><color=#92fc63>$1</color></material> 获得角色 <icon name=shiptype2 w=0.8 h=0.8/><material=underline c=#shipcolor2 event=clickShip args=2><color=#shipcolor2>$2</color></material>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.levelScene_chapter_strategying = {
+		tip = "关卡<color=#92fc63>$1</color> 正在攻略中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_new_lower_price = {
+		tip = "最低"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCore_re4_5 = {
+		tip = "建造支援"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.juuschat_background_tip2 = {
+		tip = "暂未拥有此换装"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_faction_unknown = {
+		tip = "????"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.nodisplay_player_home_name = {
+		tip = "后宅"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.fengfanV3_20251023_Sidebar1 = {
+		tip = "飓风与自由群岛"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.activity_permanent_tips1 = {
+		tip = "<size=40>是否开启活动<color=#92fc63>「$1」</color>？</size>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.courtyard_label_empty_template_list = {
+		tip = "没有找到符合条件的家具主题"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_heavyarmor = {
+		tip = "重型装甲"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.danmachi_main_time = {
+		tip = "剩余$1小时"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battlepass_main_tip_2308 = {
+		tip = "8/1-9/30期间，完成巡游任务累计<icon name=pt w=0.5 h=0.5/>可获取<color=#854747>「樋·META」</color>在内的丰富奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCore_re4_3 = {
+		tip = "作战准备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_season_charts_level = {
+		tip = "岛屿开发等级"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_chara_consum = {
+		tip = "消耗"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCore_re4_1 = {
+		tip = "星光下的余晖"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCore_re5_5 = {
+		tip = "建造支援"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCore_re5_4 = {
+		tip = "受选者之路"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCore_re5_3 = {
+		tip = "作战准备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCore_re5_2 = {
+		tip = "樊笼内的神光"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mingshi_task_tip_4 = {
+		tip = "被发现了喵？\n暗号是……<<color=#92fc63>C</color>>\n下一个目标是……<<color=#92fc63>接受任务之处</color>>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCore_re5_1 = {
+		tip = "樊笼内的神光"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tech_catchup_sentence_pauses = {
+		tip = "——"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.common_clean = {
+		tip = "清扫"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCore_re6_5 = {
+		tip = "建造支援"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.query_role_button = {
+		tip = "角色查询"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_spoperation_tip_2611_1 = {
+		tip = "活动期间，佩芮会连续发布特产订单，完成特产订单可获得开发季PT等奖励。\n*特产订单不占用岛屿订单完成上限、也不提升好评等级\t"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.login_newPlayerScene_word_laFei = {
+		tip = "我是本森级的拉菲...夜战...还是比较擅长的...指挥官…您叫什么名字呢？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCore_re6_4 = {
+		tip = "日不落的远征"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.energy_desc_4 = {
+		tip = "感觉一定会有好事情发生呢~\n<color=#92fc63>（经验收益增加）</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.practise_idol_help = {
+		tip = {
+			{
+				info = "活动规则：\n1.活动期间指挥官获得<color=#92fc63>「激唱徽章」</color>后可以在活动页面对\n偶像组合进行练习，当练习进度达到特殊阶段时会出现偶\n像能力选择界面，指挥官需要选择能力进行练习\n2.偶像能力分为演唱力、舞蹈力、表演力三种，每种能力\n可以练习两次，并且会提供额外的加成：\n①演唱力：主线、困难、活动、作战档案关卡中，造成的\n伤害提高\n②舞蹈力：主线、困难、活动、作战档案关卡中，受到的\n伤害减少\n③表演力：主线、困难、活动、作战档案关卡中，角色经\n验获取提高\n3.当每种能力练习至MAX时，指挥官还可以获得对应的奖\n励\n4.点击页面右侧偶像能力图标可以查看每种能力提供的额\n外加成与对应奖励"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.sham_ship_level_limit = {
+		tip = "出战角色等级不能低于$1级"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCore_re6_3 = {
+		tip = "作战准备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_dockyardScene_noRole = {
+		tip = "没有选择角色"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCore_re6_2 = {
+		tip = "高塔上的蔷薇"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_card_view_detaills = {
+		tip = "查看所有评价标签"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.event_same_type_not_allowed = {
+		tip = "不能添加相同类型的舰船"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.build_times_tip = {
+		tip = "建造数量"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.multiple_sorties_tip = {
+		tip = "※连续作战默认开启<color=#92fc63>「自律作战」</color>、<color=#92fc63>「自动呼叫潜艇」</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.course_class_help = {
+		tip = {
+			{
+				info = "大讲堂功能详情：\n\n· 熟练度：\n完成三阶突破的100级角色，出击时将根据获得经验同时获取一定比例的熟练度，每周周日时出击获取的熟练度比例翻倍。\n\n· 大讲堂等级：\n提升大讲堂等级，可以提高<color=#92fc63>舰艇演习数据库存上限、熟练度上限</color>和<color=#92fc63>熟练度获取比例</color>等相关数值\n\n大讲堂会随着时间自动消耗舰船出击获得的熟练度生成舰艇演习数据，若熟练度不足舰艇演习数据的生成过程将会暂停。\n\n舰艇演习数据：\n每消耗3000熟练度会生成一本「舰艇演习数据」T1\n [舰艇演习数据]可以提供给其他角色快速获取经验 \n\n· 大讲堂课程：\n根据课程表，大讲堂每天将教授不同的课程\n\n· 课程表：\n周一：《驱逐雷击教学—鱼雷发射技巧分析》\n周二：《巡洋炮击教学—如何正确地选择弹药》\n周三：《战列理论教学—大炮巨舰的优势分析》\n周四：《航母理论教学—论海空综合作战的重要性》\n周五：《驱逐实战教学—实用阵型技巧分析》\n周六：《巡洋实战教学—火力最大化手段分析》\n周日：自主学习"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.skinstory_20251225 = {
+		tip = "专属心动时刻(下)"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_refresh_title = {
+		tip = "剩余重抽次数："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_shipNation_jinghuanlianmeng = {
+		tip = "晶环联盟"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shops_rest_day = {
+		tip = "本次兑换剩余时间:"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ryza_tip_no_recipe = {
+		tip = "-暂无可调合配方-"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_main_cannons = {
+		tip = "主炮"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ANTTFFCoreActivityPtpage_title2 = {
+		tip = "movement"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_title_2612 = {
+		tip = "世界巡游·第三十二期"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.act_remaster_time_desc_with_hours_without_ch = {
+		tip = "$1.$2-$3.$4 $5:$6:$7"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_dissolve_sucess = {
+		tip = "解散大舰队成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.act_remaster_time_desc_with_hours = {
+		tip = "$1月$2日-$3月$4日 $5时"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.act_remaster_time_desc = {
+		tip = "$1月$2日-$3月$4日 维护"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_shop_limit_error = {
+		tip = "该道具已经达到持有上限，无法兑换"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.act_remaster_extend_time = {
+		tip = "奖励领取时间截至$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.uscastle2023_minigame_help = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/uscastle2023_help1",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/uscastle2023_help2",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_formationUI_exercise_fleetName = {
+		tip = "演习舰队"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ranking_word_8 = {
+		tip = "名称"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_formationUI_fleetName_4 = {
+		tip = "T4 研究中心(正午)"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.act_remaster_active_erro = {
+		tip = "每个活动仅可激活一次"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.report_type_other_2 = {
+		tip = "输入内容不能为空"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["card_battle_card details_switchto_hand"] = {
+		tip = "查看当前指令 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ryza_tip_max_composite_count = {
+		tip = "当前已达到最大可调合数量"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_bar_quick_game = {
+		tip = "快速游戏"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.res_downloading = {
+		tip = "下载中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_task_lefttime = {
+		tip = "$1天$2小时"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ambush_display_1 = {
+		tip = "安全"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.holiday_tip_trans_get = {
+		tip = "完成重建任务可以获得更多运力"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_dress_skin_buy = {
+		tip = "是否使用$1购买$2？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_profile_voice_locked_propose = {
+		tip = "誓约后解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cryptolalia_delete_res_title = {
+		tip = "删除资源"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_guildgold = {
+		tip = "舰队币"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.SuperBulin2_tip2 = {
+		tip = "从船坞中寻找密码burin！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_member_max_cnt_desc = {
+		tip = "大舰队席位上限增加$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.couplete_pass_1 = {
+		tip = "没错，就是这样的~"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.change = {
+		tip = "更换"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battlepass_main_help_2610 = {
+		tip = {
+			{
+				info = "世界巡游(2026.10.1-2026.11.30)\n\n·<color=#92fc63>开放时间</color>\n 2026.10.1 0点 ~ 2026.11.30 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达100。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>「灵敏·META」</color>、<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>高级定向蓝图·九期</color>等奖励；\n 当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>格拉哈姆换装「漫游微缩世界 </color>」、<color=#ff5c5c>钻石</color>等奖励；\n 购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n 注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>1500点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即11.30 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每周任务 \n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成大部分巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的完成券数量固定，与当前任务进度无关\n（4）「巡游任务快速完成券」不会随本期活动结束而消失\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.empty_tip_mailboxui = {
+		tip = "暂未收到任何邮件"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.retire_3 = {
+		tip = "仅选择LV.1的舰船"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battlepass_main_tip_2610 = {
+		tip = "2026/10/1-2026/11/30期间，完成巡游任务累计<icon name=pt w=0.5 h=0.5/>可获取<color=#854747>「灵敏·META 」</color>在内的丰富奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_capcity_is_max = {
+		tip = "猫窝已满"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_no_char = {
+		tip = "请先前往「<color=#92fc63>调查任务</color>」和「<color=#92fc63>幽影招募</color>」，招募任意幽影后方可继续"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.openGLerror_warning = {
+		tip = "当前机型不支持OpenGL渲染，请前往设置开启兼容渲染模式，切换模式后需要重新进入游戏"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battlepass_main_help_2210 = {
+		tip = {
+			{
+				info = "世界巡游(2022.10.1-2022.11.30)\n\n·<color=#92fc63>开放时间</color>\n    2022.10.1 0点 ~ 2022.11.30 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达100。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>「猎人·META」</color>、<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>高级定向蓝图·五期</color>等奖励；\n    当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>水星纪念换装「愉快的“待机”时间</color>」、<color=#ff5c5c>钻石</color>等奖励；\n    购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n    注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>1500点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即11.30 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每周任务 \n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成大部分巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的完成券数量固定，与当前任务进度无关\n（4）「巡游任务快速完成券」不会随本期活动结束而消失\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.purplebulin_help_2026 = {
+		tip = {
+			{
+				info = "活动说明：\n1.活动期间，在特定界面或关卡中可收集相应的线索\n2.当收集线索遇到困难时，可以点击线索格解锁提示\n注意：10分钟内只能解锁一个提示哦\n3.线索收集完成可以开启特别关卡，挑战特别关卡并取\n得胜利可以获得特殊奖励"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.chat_msg_inform = {
+		tip = "已对该信息进行过举报，正在审查中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ActivityRemasterCore_award_preview_btn = {
+		tip = "奖励汇总"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_auto_buy_unlock = {
+		tip = "<icon name=lock /> 购买使用<icon name=icon w=0.3 h=0.3 />后解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_joint_whitout_guild = {
+		tip = "还没有加入大舰队哦"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_setting_mapautotip = {
+		tip = "功能开启后，进入安全海域时将会默认开启自律模式"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveletter_exchange_confirm = {
+		tip = "是否确认更换情人节邮件与礼物，更换后将\n删除此<color=#ff5c5c>{namecode:98}的情人节礼物与邮箱内对应的情人节邮件</color>\n同时发放一封<color=#92fc63>新的谢菲尔德·META情人节邮件</color>(包含谢菲尔德·META情人节礼物)"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.exercise_time_tip = {
+		tip = "   当前赛季时间：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.destroy_confirm_cancel = {
+		tip = "取 消"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_month = {
+		tip = "月度商店"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.school_title_shoucang = {
+		tip = "收藏室"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.return_lock_tip = {
+		tip = "当前功能正在维护中，预计于11月17日解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_auto_plan_error_tip4 = {
+		tip = "已完成的委托奖励已转化为相应数量的「战备物资兑换券」"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.winter_cruise_btn_all = {
+		tip = "全部领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_guide_character = {
+		tip = "角色"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_auto_plan_error_tip3 = {
+		tip = "当前没有更多可以委派的海域"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.technology_refresh_tip = {
+		tip = "确定刷新科研项目吗?"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.attrset_input_ill = {
+		tip = "输入不合法"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.index_L2D = {
+		tip = "L2D"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tolovegame_puzzle_cheat = {
+		tip = "这个轻松，就交给我吧！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_auto_plan_error_tip2 = {
+		tip = "资源不足，无法进行委托"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_auto_plan_error_tip1 = {
+		tip = "有正在执行的作战委托"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.outpost_20250904_Sidebar3 = {
+		tip = "UR兑换"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_auto_plan_in_progress = {
+		tip = "作战委托进行中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_auto_plan_cancel_tip = {
+		tip = "是否取消作战委托"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.otherworld_map_help = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/otherworld_help1",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/otherworld_help2",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/otherworld_help3",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/otherworld_help4",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/otherworld_help5",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_auto_plan_progress = {
+		tip = "完成进度"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_help_cafe_minigame = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/island_help_cafe_minigame",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_shipNation_doa = {
+		tip = "维纳斯假期"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.special_animal6 = {
+		tip = "[朴的可爱<怪奇>生物图鉴No.6]\n肌肉啾：热衷于健身的肌肉啾，似乎有点练过头了"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.energy_desc_2 = {
+		tip = "已经感到有点不开心啦~\n适当的休息一下吧？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commission_get_award = {
+		tip = "领取资源:$1 x $2"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_auto_plan_quantity = {
+		tip = "海域数量选择"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.level_ammo_supply_p1 = {
+		tip = "获得弹药补给，舰队弹药+$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cryptolalia_entrance_coming_soom = {
+		tip = "密语档案室建设中..."
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.feast_label_make_ticket_click_tip = {
+		tip = "点击物品查看详情"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_auto_plan_level = {
+		tip = "需要委托的侵蚀等级"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_auto_plan_award = {
+		tip = "委托产出"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_rank_a = {
+		tip = "A"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_btn_all = {
+		tip = "全部领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_furniture_interaction_tip1 = {
+		tip = "该家具当前已被岛主占用，请稍后再试"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.acceleration_tips_1 = {
+		tip = "<color=#66472a><size=34>是否使用$1个喵箱训练加速工具\n依次加速$2个喵箱？</size></color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_help = {
+		tip = {
+			{
+				info = "<color=#92fc63>作战委托</color>说明:\n\n作战委托系统是通过自动委托的方式通关已攻略关卡的系统，对目标关卡执行作战委托后，等待倒计时结束，即可收获委托奖励。作战委托倒计时在玩家离线时<color=#92fc63>不会暂停</color>，将继续保持计时。\n1 作战委托系统仅能委托完成过一次<color=#92fc63>未中断且全程自律的连续作战</color>的关卡。\n2 单次作战委托所需等待时间为目标关卡一次<color=#92fc63>未中断且全程自律的连续作战</color>通关的最短时间（<color=#92fc63>舰队跨射不会影响时间统计</color>，仅记录功能上线后的通关时间）。\n3 每日可获得<color=#92fc63>8小时作战委托可用时间</color>，委托可用时间耗尽后，将无法进行作战委托。每次进行作战委托时，将<color=#92fc63>消耗与等待时间相同</color>的委托可用时间，剩余时间<color=#92fc63>不足1次委托所需时间时，仍可完成最后一次委托</color>。委托可用时间会在<color=#92fc63>每天0时</color>重置。\n4 作战委托<color=#92fc63>期间无法出击主线关卡、活动关卡以及活动档案</color>。\n5 作战委托产出大讲堂熟练度，使用<color=#92fc63>作战全权委托书可以为一次作战委托追加额外产出</color>。\n\n<color=#92fc63>作战全权委托书</color>介绍：\n\n1 作战全权委托书是用于<color=#92fc63>增加作战委托产出</color>的物品，使用后可为<color=#92fc63>一次作战委托</color>追加额外产出。可通过<color=#92fc63>每日任务</color>等途径获取\n2 在使用作战全权委托书追加产出的同时，还需要支付一定数量的<color=#92fc63>石油资源</color>，消耗石油数量依据关卡固定，不受通关记录所用队伍影响。\n3 作战全权委托书追加的额外产出将<color=#92fc63>基于关卡通关奖励</color>，不同关卡会有不同的通关奖励，包括<color=#92fc63>角色、物资、材料、活动掉落</color>等。\n4 使用作战全权委托书的作战委托会为<color=#92fc63>部分任务增加任务进度</color>。\n5 使用作战全权委托书的作战委托将有概率出现<color=#92fc63>紧急委托</color>，一次作战委托最多出现一个。\n6 作战全权委托书还可在“兑换可用时间”界面中用于<color=#92fc63>增加当日的作战委托可用时间</color>，每本作战全权委托书可增加<color=#92fc63>1小时</color>的委托可用时间。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.idolmaster_voice_name_feeling2 = {
+		tip = "普通"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_beach_buy = {
+		tip = "是否消耗<color=#39bfff>$1</color> 解锁 <color=#169fff>$2</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_not_exist_activation_tech = {
+		tip = "当前没有正在进行研发的舰队科技"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_drop_is_activation_cancle = {
+		tip = "取消"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveletter_recover_tip5 = {
+		tip = "邮箱收藏室已满，请整理收藏室后进行恢复邮件"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_benefit_summary = {
+		tip = "获取量加成下限："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.adventure_unlock_tip = {
+		tip = "目标关卡尚未解锁，请通关<color=#92fc63>前置关卡</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.RapidSeasideMonopolyPage_turn_cnt_tip = {
+		tip = "当前圈数："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ssssmedal_name3 = {
+		tip = "领洋者武装:「侵袭」"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_drop_is_activation = {
+		tip = "正在进行关卡<color=#92fc63>$1</color>的作战委托，请等待作战委托完成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_book_expire_warning = {
+		tip = "x$1 即将过期"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.month_card_set_ratio_success = {
+		tip = "资源比例修改成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipment_equipmentScene_selectError_more = {
+		tip = "最多选择 <color=#92fc63>$1</color> 个装备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_end_exp = {
+		tip = "获得大讲堂熟练度<color=#92fc63>$1</color>点"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_finish = {
+		tip = "作战委托已完成。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.NieRAutomataCoreActivityUI_subtitle_2 = {
+		tip = "旅程：A2"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_manga_checking = {
+		tip = "校验中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.friend_searchFriend_wait_time = {
+		tip = "$1秒后可以再次搜索"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_draw_tip1 = {
+		tip = "是否消耗$1进行一次抽取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_stop = {
+		tip = "作战委托已终止。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.littleyunxian_npc = {
+		tip = {
+			{
+				info = "独立小仙寻宝中说明："
+			},
+			{
+				info = "1.活动期间，玩家可获得临时npc角色「{namecode:563}」，临时角色不可誓约、不可退役、不可被选为强化突破材料。"
+			},
+			{
+				info = "2.活动期间，完成活动任务，可获得临时npc角色「{namecode:563}」的友好度。"
+			},
+			{
+				info = "3.6月3日为止，每日解锁1个可达成的友好度阶段。"
+			},
+			{
+				info = "4.在活动结束前累计获得10000点友好度，可领取奖励并将临时角色「{namecode:563}」转化为永久角色。"
+			},
+			{
+				info = "5.在活动结束后，未完成转化的临时角色「{namecode:563}」将离开港区，不返还已经消耗的强化、突破等培养材料。"
+			},
+			{
+				info = "6.npc角色无法参与大型作战。"
+			},
+			{
+				info = "7.npc角色无法参与大舰队作战中的事件派遣、攻坚队和首领战。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_street_Equipment_skin_box_help = {
+		tip = "<color=#A1E400FF>$1</COLOR> 出现时间为：<color=#A1E400FF>$2</COLOR>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_drop_bookEXP_overflow = {
+		tip = "将有$1本舰艇演习数据T1因溢出而无法获取，是否确定领取？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_drop_classEXP_overflow = {
+		tip = "大讲堂熟练度因溢出无法全部获取，是否确定领取？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_ship_repair_all = {
+		tip = "修复所有舰船需要：\n<icon name=world_money w=0.7 h=0.7/>*$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dal_main_sheet5 = {
+		tip = "奖励汇总"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.utaware_warmup_notice = {
+		tip = {
+			{
+				info = "活动说明："
+			},
+			{
+				info = "    1.活动期间，玩家可获得临时npc角色芙米露露，临时角色不\n    可誓约、不可退役、不可被选为强化突破材料；"
+			},
+			{
+				info = "    2.活动期间，击破普通难度主线第三章及之后章节旗舰&传颂\n    之物活动地图旗舰，可增加临时npc角色芙米露露的友好度；"
+			},
+			{
+				info = "    3.上阵芙米露露参与战斗，且未被击沉，可增加双倍友好度；"
+			},
+			{
+				info = "    4.在活动结束前累计获得1500点好友度，可领取奖励并将临时\n    角色【芙米露露】转化为永久角色；"
+			},
+			{
+				info = "    5.在活动结束后，未完成转化的临时角色【芙米露露】将离开\n    港区，不返还已经消耗的强化、突破等培养材料；"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.HelenaPTPage_title = {
+		tip = "忆海留声"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mail_take_maildetail_msgbox = {
+		tip = "邮件详情"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_drop_book_expired = {
+		tip = "返还的作战委托书将过期，确定终止作战委托吗？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_photo_depthoffield = {
+		tip = "镜头虚化"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveactivity_ui_18 = {
+		tip = "当前角色已被选择"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_ing_finish = {
+		tip = "领取奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_nengdai_minigame_day5 = {
+		tip = "周五"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_formation_prefab_fleet = {
+		tip = "当\n前\n编\n队"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shadow_skin_change_success = {
+		tip = "投影换装更换成功！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_click_close = {
+		tip = "点击空白关闭"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.submarine_approach = {
+		tip = "潜艇接近"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_ing_time = {
+		tip = "剩余时间  <color=#92fc63>$1</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_ing_cnt = {
+		tip = "完成次数  <color=#92fc63>$1/$2</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_ing_headline = {
+		tip = "委托作战中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_vo_inClass = {
+		tip = "该角色正在上课中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipment_info_change_text_before = {
+		tip = "变更前"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.manuals_dont_remind_today = {
+		tip = "今日不再显示"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.holiday_tip_spring = {
+		tip = {
+			{
+				info = "活动规则：\n<color=#92fc63>5.20-6.12维护</color>期间限时开启「假日大浴场」\n指挥官可以邀请角色前往「假日大浴场」，可以提高入浴角色的心情回复速度"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.attr_hunting_range = {
+		tip = "狩猎范围"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_input_btn = {
+		tip = "提交享梦心情"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_callname_tip = {
+		tip = "请输入..."
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_info_update = {
+		tip = "大舰队信息更新成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.liner_schedule_award_tip1 = {
+		tip = "当日日程完成奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_gift_favor_max = {
+		tip = "契合度已经到达上限，送礼将不会获得契合度，是否确认赠送？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_boss_title_total_damage = {
+		tip = "总伤害"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_time_add_confirm = {
+		tip = "确认"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveactivity_ui_1 = {
+		tip = "出击可获得甜蜜回忆"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_month = {
+		tip = "月"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.firework_2025_unlock_tip1 = {
+		tip = "氛围值达到"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_synthesize_power = {
+		tip = "综合性能"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_photo_focusdistance = {
+		tip = "虚化距离"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_upgrade_preview = {
+		tip = "升级预览"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.grapihcs3d_setting_shadow_quality_optionname3 = {
+		tip = "高"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_time_add_info = {
+		tip = "剩余可用时间：<color=#ffffff>$1</color>   +   <color=#92fc63>$2</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.grapihcs3d_setting_gpgpu_warning = {
+		tip = "开启该选项，有可能导致部分机型闪退"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_new_bgm = {
+		tip = "音乐"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_time_add_headline_en = {
+		tip = "INFORM"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equip_ammo_type_5 = {
+		tip = "通常"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_weektask_log = {
+		tip = "[$1] 大舰队任务完成 获得大舰队资金$2"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.compensate_ui_nothing1 = {
+		tip = "暂未收到任何补偿"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.OutPostCoreActivityUI_subtitle_1 = {
+		tip = "作战准备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_backyardGranaryLayer_error_noResource = {
+		tip = "购买失败，<color=#92fc63>$1</color>不足"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_base_exp_warning = {
+		tip = "预期产出的大讲堂熟练度将会溢出，是否继续？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_not_enough_resource = {
+		tip = "资源不足，无法开始"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.text_noRes_info_tip2 = {
+		tip = "<color=#ff5c5c>$2</color>个<color=#ff5c5c>$1</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.game_cannot_go = {
+		tip = "本游戏目前不在开放时间内"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.zengke_series_pt_small = {
+		tip = "PT REWARD"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.login_game_midnightpressure = {
+		tip = "当前登录通道较为拥挤，请稍后再试，避免频繁登录"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_street_activity_tip = {
+		tip = "*活动期间(<color=#539b2c>$1</COLOR>)每次刷新必定出现<color=#539b2c>外观装备箱</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_start_tips = {
+		tip = "开始作战委托"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_times_zero = {
+		tip = "请设置作战次数"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.fighterplane_score_tip = {
+		tip = "总计"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_confirm_button = {
+		tip = "开始"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.give_up_cloth_change = {
+		tip = "是否放弃换装直接退出？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_photo_lighting = {
+		tip = "灯光"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_remould_warning_105214 = {
+		tip = "此次改造操作后<color=#92fc63>【BIG SEVEN】</color>技能\n将升级为<color=#92fc63>【BIG SEVEN·科罗拉多】</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_extra_loot_lock = {
+		tip = "使用委托书后可获得额外产出"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.spring_present_tips2 = {
+		tip = "当前秘书舰无法收取春日同心之礼，请指挥官更换秘书舰再进行尝试哦～"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.courtyard_label_week = {
+		tip = "一周内"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.levelscene_airexpel_select_confirm_right = {
+		tip = "发布指令：将<color=#92fc63>$1</color>向<color=#92fc63>右</color>驱离一格，是否确认"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_extra_loot = {
+		tip = "委托书额外产出"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_class_exp_head = {
+		tip = "大讲堂熟练度"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_ship_attrName_6 = {
+		tip = "制造"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_unlock_polaroid = {
+		tip = "瞬间"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battlepass_main_tip_2310 = {
+		tip = "10/1-11/30期间，完成巡游任务累计<icon name=pt w=0.5 h=0.5/>可获取<color=#854747>「普林斯顿·META」</color>在内的丰富奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_reload_gift = {
+		tip = "专属礼物剧情"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.launch_ball_shinano_skill_2 = {
+		tip = "被动技能:幽蝶之梦"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_add_time = {
+		tip = "兑换可用时间"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_cost_book = {
+		tip = "<color=#92fc63><icon name=weituo w=0.7 h=0.7/>$1作战全权委托书</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_cost_oil = {
+		tip = "<color=#92fc63><icon name=oil w=0.7 h=0.7/>$1石油</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_cost_extra = {
+		tip = "预计额外消耗"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_summary_title = {
+		tip = "营收情况"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_cost_time = {
+		tip = "剩余可用时间"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_video_mode = {
+		tip = "视频"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_furnitrue_type_wallpaper = {
+		tip = "墙纸"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.levelScene_destroy_torpedo = {
+		tip = "成功拆除水雷"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.autofight_tip_bigworld_begin = {
+		tip = "当前所选舰队开始自律寻敌"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_time_left = {
+		tip = "委托所需时间"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.resource_max_tip_shop = {
+		tip = "无法购买资源"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_book_max_reached = {
+		tip = "委托书数量不足"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_removable = {
+		tip = "(拖动屏幕左侧移动，靠近角色吧）"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equip_info_20 = {
+		tip = "舰载机航速"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.intimacy_desc_propose = {
+		tip = "爱为引路之灯，情乃系心之线\n期盼对方之笑容，祈愿对方之期盼\n相互尊重、相互信任、相互守望，直至永远\n至此，命运结而为一，誓约成立\n                                         誓约日 $1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.exchange_item_success = {
+		tip = "兑换成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equip_info_26 = {
+		tip = "技能更换为"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_cnt_book = {
+		tip = "使用委托书"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_item_type1 = {
+		tip = "书籍"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_manage_title = {
+		tip = "店铺经营"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.entrance_maintain = {
+		tip = "当前功能正在维护中……"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.jp6th_lihoushan_pt1 = {
+		tip = "可获得奖励的游玩次数"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.pray_build_help = {
+		tip = {
+			{
+				info = "活动说明：\n"
+			},
+			{
+				info = "1.指挥官可以从轻型建造、重型建造、特型建造中\n任选一个构建为祈愿建造"
+			},
+			{
+				info = "2.祈愿建造中各稀有度出现概率与通常建造相同："
+			},
+			{
+				info = "轻型建造:<color=#ffde38>超稀有</color>:7%  <color=#d797ff>精锐</color>:12%  <color=#3dc6ff>稀有</color>:26%  普通:55%"
+			},
+			{
+				info = "重型建造:<color=#ff5e39>海上传奇舰船</color>：1.2%  <color=#ffde38>超稀有舰船</color>：7%  <color=#d797ff>精锐舰船</color>：12%  <color=#3dc6ff>稀有舰船</color>：51%  普通舰船：28.8%"
+			},
+			{
+				info = "特型建造:<color=#ff5e39>海上传奇舰船</color>：1.2%  <color=#ffde38>超稀有舰船</color>：7%  <color=#d797ff>精锐舰船</color>：12%  <color=#3dc6ff>稀有舰船</color>：51%  普通舰船：28.8%"
+			},
+			{
+				info = "3.构建时指挥官可以查看该建造中所有可出现角色列表，仅有重型建造及特型建造内包含<color=#ff5e39>海上传奇舰船</color>角色"
+			},
+			{
+				info = "4.指挥官可以从中选择2名角色作为祈愿角色，其中仅能最多选择1名<color=#ff5e39>海上传奇舰船</color>角色"
+			},
+			{
+				info = "5.可选名单仅包含7月10日前常驻加入对应建造的角色"
+			},
+			{
+				info = "6.有建造解锁条件的角色无法被选为祈愿角色，\n不会在祈愿建造中出现。"
+			},
+			{
+				info = "7.所选祈愿角色的建造概率因稀有度差异而有所不同"
+			},
+			{
+				info = "<color=#ff5e39>海上传奇舰船</color>：1.2%  <color=#ffde38>超稀有</color>:2.0%  <color=#d797ff>精锐</color>:2.5%  <color=#3dc6ff>稀有</color>:2.5%  普通:2.5%"
+			},
+			{
+				info = "8.选择完2名角色后，才算构建祈愿建造成功"
+			},
+			{
+				info = "9.祈愿建造构建完成后，活动期间内不可进行修改"
+			},
+			{
+				info = "10.祈愿建造的消耗与所选建造的消耗相同建造后的\n角色进入队列等待，可以使用快速完成工具"
+			},
+			{
+				info = "11.进行祈愿建造也可以积累常驻UR兑换点数"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.clue_title_1 = {
+		tip = "地点情报"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.nier_2b_text_block_day3 = {
+		tip = {
+			{
+				info = "海滩的尽头突兀的矗立着一扇大门。2B穿过门扉，发现自己进入了一处封闭的房间，房间的中央静静陈列着一套型号未知的装备。"
+			},
+			{
+				info = "//:区域识别：NODE-B-3\n//:阶段识别：3-7\n//:通行密码：▇▇▇▇\n//:通行密码更新：UPGRADE\n<b>2B</b>：“舰装”？这装备…似乎是海战特化型。使用起来的话应该没什么危险。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.msgbox_text_cancel_fight = {
+		tip = "退出战斗"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.levelscene_mapselect_ex = {
+		tip = "EX"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_success_cnt_title = {
+		tip = "中标局数"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_remould_warning_520044 = {
+		tip = "此次改造操作后舰艇类型变化为：\n导弹驱逐舰（先锋舰队模式）\n舰船数值及特性将有部分调整\n是否确认继续操作？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_formationUI_fleetName_7 = {
+		tip = "T3 后勤中心(黄昏)"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_order_cant_replace = {
+		tip = "当前不可替换"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_interAction_no_open = {
+		tip = "家具互动尚未开启"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.indexsort_index = {
+		tip = "索引"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_remould_warning_521034 = {
+		tip = "此次改造操作后舰艇类型变化为：\n导弹驱逐舰（主力舰队模式）\n舰船数值及特性将有部分调整\n是否确认继续操作？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.player_changeManifesto_ok = {
+		tip = "更换宣言成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_theme_word_apply = {
+		tip = "布置"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_headline = {
+		tip = "作战委托"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_tech_empty = {
+		tip = "待开启"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.err_cloth_change_noship = {
+		tip = "未获得$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["2023spring_minigame_item_firecracker"] = {
+		tip = "鞭炮|可以吓跑年兽，使其进入无法攻击的恐惧状态，持续5秒"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.activity_yanhua_tip6 = {
+		tip = "今日制作次数已用完~"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_unlock_tip = {
+		tip = "通关主线1-3后开放"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_target_lock_tip = {
+		tip = "当前阶段目标已设定，不可修改"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_remould_warning_301934 = {
+		tip = "此次改造操作后<color=#92fc63>【防空炮底座+1】</color>\n<color=#92fc63>【防空炮武器效率+40%】</color>\n是否确认继续操作？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.setting_label_licence = {
+		tip = "用户协议"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_mood_desc4 = {
+		tip = "当前心情阶段：心花怒放  <color=#72bc42>收益增加40%%</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_ship_upgrade_favor = {
+		tip = "与$1的熟稔度提升到$2级了"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_theme_template_collection_cnt_max = {
+		tip = "当前收藏已达到上限"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.main_mailLayer_mailBoxClear = {
+		tip = "邮箱已被清空"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.SkinDiscountHelp_Carnival = {
+		tip = {
+			{
+				info = "1.活动期间，以<color=#92fc63>原价</color>（不使用换装折扣券）购买一件「宴会礼服」系列换装或一个换装礼盒(宴会礼服)时，可领取一张<color=#92fc63>换装折扣券（宴会礼服）</color>\n2.<color=#92fc63>换装折扣券（宴会礼服）</color>可用于购买「宴会礼服」系列内任意换装时抵扣300钻石（购买福袋时不可抵扣）\n3.未使用的<color=#92fc63>换装折扣券（宴会礼服）</color>将会在活动结束后（2026年4月8日23:59:59）消失"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_char_talk8 = {
+		tip = "目标已从视野内消失"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.help_equipment = {
+		tip = {
+			{
+				info = "不同级别的角色可以装备的武器口径也各不相同：\n\n· 140mm以下的舰炮：\n作为驱逐和部分轻巡的主炮，以及战列、战巡、重巡、轻巡的副炮使用。\n\n· 140mm以上，200mm以下的舰炮：\n作为轻巡的主炮，以及部分战列的副炮使用。\n\n· 200mm以上，283mm以下的舰炮：\n作为重巡的主炮使用。\n\n· 283mm以上的舰炮：\n作为战列、战巡的主炮使用。\n\n· 鱼雷可以作为驱逐、部分轻巡和部分重巡的副武器使用。\n\n· 防空炮可以被大部分舰船使用。\n\n· 根据航母角色身上的装备栏不同，可以装备不同的舰载机。\n\n· 部分角色有特殊性能，可以装备不适用于自身舰种的装备\n\n· 回避上限：舰载机被敌方防空舰攻击时回避其攻击的几率上限\n\n舰载机回避率由舰载机、装备舰载机的航母航空值和敌方防空舰防空值决定\n\n· 远程防空炮的防空机制说明：\n        远程防空炮仅有战列、战巡、航战类型角色的防空炮栏位可以装备\n将根据队伍中带有的远程防空炮的伤害、射速、索敌范围、索敌角度、伤害范围、瞄准提前量等参数，综合计算出一个实际攻击的远程防空炮\n        整合后的远程防空炮，将由一名装备了远程防空炮的角色发射，优先选择旗舰作为发射角色\n        远程防空炮通过综合后的索敌范围、索敌角度形成扇面形的索敌区域。敌方进入索敌区域后，会对其开火\n        远程防空炮开火时，会根据综合后的瞄准提前量，调整目标位置开火，对目标位置造成范围伤害（依据综合后的伤害范围）\n        远程防空炮对命中单位的伤害计算规则与近程防空炮一致\n\n· 外观装备可以用于改变对应的装备发射效果。\n（外观装备不占用仓库位置）   "
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_char_talk7 = {
+		tip = "好像要跟丢了……"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equip_info_3 = {
+		tip = "射速"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.spweapon_tip_gold_no_enough = {
+		tip = "物资不足"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.class_attr_getproficiency = {
+		tip = "熟练度获取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_char_talk6 = {
+		tip = "报告，已顺利执行收容"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_shop_tag6 = {
+		tip = "解锁互动游戏"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_task_help_2202 = {
+		tip = {
+			{
+				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n    2022.2.1 0点 ~ 2022.3.31 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.exchangecode_use_error_6 = {
+		tip = "已到使用上限"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.levelscene_airexpel_outrange = {
+		tip = "目标点不在驱离范围内"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.refresh_shopStreet_erro = {
+		tip = "手动刷新失败"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_game_match_warning = {
+		tip = "提前退出对局，不参与当局收益结算，仅扣除门票 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_char_talk4 = {
+		tip = "抓住目标了！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_char_talk3 = {
+		tip = "报告，目标就在附近区域"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_char_talk2 = {
+		tip = "发现目标，准备实行收容"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_char_talk1 = {
+		tip = "已接近目标，收容行动即将开始"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_shop_must_select_goods = {
+		tip = "请选择想要兑换的商品："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.levelscene_airexpel_select_boss = {
+		tip = "无法选择敌方旗舰作为目标"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["260908activity_shop_title"] = {
+		tip = "幽影迷城"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_order_btn_staff = {
+		tip = "分配店员"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.challenge_exit_warning = {
+		tip = "退出挑战关卡战斗，将重置挑战并直接结算至当前关卡前的得分\n是否确定退出挑战？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_settle_escape = {
+		tip = "敌方幽影已逃离包围"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shops_msgbox_exchange_count = {
+		tip = "兑换数量:"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.NewMusic_4 = {
+		tip = "暂无符合条件的专辑"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_settle_timeout = {
+		tip = "时间耗尽"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ShiningMagicCoreActivityUI_subtitle_1 = {
+		tip = "闪耀的“魔法”"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_second = {
+		tip = "秒"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cryptolalia_lock_res = {
+		tip = "尚未获得资源"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_resourceSiteMediator_shipState_same = {
+		tip = "不能选择相同的船"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blueprint_mod_success = {
+		tip = "开发成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_furnitrue_type_decoration = {
+		tip = "装饰"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_settle_arrest = {
+		tip = "出动我方幽影数量：$1\n收容敌方幽影数量：$2"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveletter_recover_tip7 = {
+		tip = "检查完毕，邮箱中已有对应的情人节邮件，不可使用恢复功能。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_settle_statistics = {
+		tip = "任务统计"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.text_prepage = {
+		tip = "上一页"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_settle_fail_tips = {
+		tip = "TIPS：尝试根据敌人的行动偏好选择应对幽影，或派遣速度更快的幽影"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.draw_medium_luck_1 = {
+		tip = "看来会是顺利的一天喵"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_agora_save_theme = {
+		tip = "保存模板"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.liner_schedule_award_tip2 = {
+		tip = "当日日程完成奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_3Dshop_chara_set = {
+		tip = "设置默认角色"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.military_shop_title = {
+		tip = "军需"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_shipNation_bili = {
+		tip = "哔哩哔哩"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.change_player_name_subtitle = {
+		tip = "请输入名字"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_collect_not_found = {
+		tip = "前往$1获取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_help_farm = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/island_help_farm",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equip_ammo_type_6 = {
+		tip = "三式弹"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.help_music_game = {
+		tip = {
+			{
+				info = "<size=31><color=#92fc63>TIPS：\n没有演出次数也可以进行游戏，但无法收集演唱音符</color></size>\n\n1.点击开始演出，在3秒的倒计时后开始游戏，完成<color=#92fc63>B</color>以\n上评价即可收集演唱音符\n2.当音符到达谱面最中间时，按下对应按键进行演出\n3.简单模式：\n3.1.所有音符单击屏幕即可演出\n3.2.无论点击左右半屏均可进行演出\n4.困难模式：\n4.1.屏幕左右半屏分边对应左侧(蓝色)、右侧(红色)音符\n4.2.音符后跟随的白色长条代表需要长按直至长条结束，若提前结束长按则会获得good评价\n4.3.黄色音符需要两侧同时点击\n5.在歌曲选择界面，可以调整音符的平移速度，1x为最\n慢，4x为最快\n6.根据演出时机，会有不同的评价，perfect获得<color=#92fc63>600</color>分，\ngood获得<color=#92fc63>300</color>分，miss不得分\n7.perfect和good为有效演出，均可累计combo，累计\ncombo达到10/20/40/60/80/100时，分别为每次有效\n演出额外附加<color=#92fc63>100</color>分\n8.FullCombo额外获得<color=#92fc63>5000</color>分"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_pick_speed = {
+		tip = "速度加快！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_combo_unlock = {
+		tip = "套餐制作已解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.littleChaijun_npc = {
+		tip = {
+			{
+				info = "「奶油曲奇带夹心！」说明："
+			},
+			{
+				info = "1.活动期间，玩家可获得临时npc角色「小柴郡」，临时角色不可誓约、不可退役、不可被选为强化突破材料。"
+			},
+			{
+				info = "2.活动期间，完成活动任务，可获得「奶油曲奇」奖励，赠送「奶油曲奇」可累积临时npc角色「小柴郡」的友好度。"
+			},
+			{
+				info = "3.4月17日为止，每日解锁1个可达成的友好度阶段。"
+			},
+			{
+				info = "4.在活动结束前累计获得10000点友好度，可领取奖励并将临时角色「小柴郡」转化为永久角色。"
+			},
+			{
+				info = "5.在活动结束后，未完成转化的临时角色「小柴郡」将离开港区，不返还已经消耗的强化、突破等培养材料。"
+			},
+			{
+				info = "6.npc角色无法参与大型作战。"
+			},
+			{
+				info = "7.npc角色无法参与大舰队作战中的事件派遣、攻坚队和首领战。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.aprilfool_2026_cd = {
+		tip = "冷却时间"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_pt_tip = {
+		tip = "已获得："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_backyardGranaryLayer_error_entendFail = {
+		tip = "<color=#92fc63>扩充失败,资源不足</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_season_pt_collectall = {
+		tip = "全部领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.levelScene_coastalgun_help_tip = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/coastalgun_1",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/coastalgun_2",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 836,
+				y = 740
+			},
+			windowPos = {
+				y = 15
+			},
+			helpSize = {
+				x = 836,
+				y = 660
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.meta_voice_name_feeling2 = {
+		tip = "调率"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.resource_max_tip_retire_1 = {
+		tip = "退役将无法正常获得石油，是否继续退役？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reduce_sp3_pass_count = {
+		tip = "累计通关sp3次数："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ryza_ui_show_acess = {
+		tip = "查看\n获取途径"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_game_speed_up_tip = {
+		tip = "剩余时间不足30秒，行动速度提升！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_unlock_date_tip = {
+		tip = "$1月$2日解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_deploy_empty = {
+		tip = "请至少部署一名我方幽影"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_ship_type_3 = {
+		tip = "机动"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shadowcitycollectpage_title_2 = {
+		tip = "主题家具"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.answer_exit_tip = {
+		tip = "正在答题中，是否退出？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_ship_type_2 = {
+		tip = "预判"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.l2d_tip_on = {
+		tip = "Live2D交互提示已开启"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.report_cannot_comment_level_2 = {
+		tip = "当前处于评论受限状态，无法发送评论！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_ticket_use = {
+		tip = "使用加速券"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_room_type2 = {
+		tip = "加入"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_bag_upgrade_max_level = {
+		tip = "已经达到满级"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equip_add = {
+		tip = "— 点击添加装备 —"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_task_phase = {
+		tip = "巡游进度 | PHASE.$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_is_in_fleet_already = {
+		tip = "该指挥喵已在其他编队中～"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.qingdianguangchang_help = {
+		tip = {
+			{
+				info = "活动时间：2020.9.17-10.12\n活动规则：\n1.9月23日为止每天零点解锁1个任务，完成活动任务可以\n获得「庆典建材」、「探索点数」及奖励，活动任务可累\n积\n2.消耗「庆典建材」可以在庆典广场中升级建筑，每种建\n筑会提供不同的BUFF加成\n3.每种建筑分为三个等级，随着等级的提升，提供的\nBUFF加成也会增加\n4.可升级建筑有四种：\n啾啾咖啡\n啾啾模型店\n啾啾书店\n啾啾游戏店"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.meta_class_t_level_1 = {
+		tip = "破敌之炬"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.text_noRes_tip = {
+		tip = "还需要:$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.test_ship_upgrade_tip = {
+		tip = "布里无法进行突破"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.resource_max_tip_event = {
+		tip = "无法领取委托奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.collect_chapter_is_activation = {
+		tip = "有其他关卡正在攻略中，是否撤退?"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_box_was_finished = {
+		tip = "该喵箱已训练完成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.exercise_replace_rivals_ok_tip = {
+		tip = "更新对手成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_angry = {
+		tip = "<color=#E40006>生气</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipcode_unsaved_tips = {
+		tip = "装备变更还未导入，是否确认退出？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.elite_condition_dodge = {
+		tip = "机动总值"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.firend_relieve_blacklist_tip = {
+		tip = "确定将玩家$1从黑名单移除？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.feast_label_give_invitation = {
+		tip = "赠送邀请函"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ssssmedal_desc1 = {
+		tip = "名为「漫游」的探索者特化武装，行动迅捷，是海洋竞速达人"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.res_cartoon_new_tip = {
+		tip = "本次更新新增了$1张漫画"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.meta_energy_preview_tip = {
+		tip = "*不包含好感度及誓约等额外加成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_level_type_2 = {
+		tip = "危险"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_level_type_1 = {
+		tip = "可控"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_create_error_nomanifesto = {
+		tip = "大舰队宣言不能为空"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_select_ship_title = {
+		tip = "部署我方幽影"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_select_level_title = {
+		tip = "选择关卡"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_shipModMediator_noticeSameButLargerStar = {
+		tip = "相同但星级较高"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.LiquorFloor_update_unlock = {
+		tip = "客栈等级达到$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_votes = {
+		tip = "得票数量"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.danmachi_award_3 = {
+		tip = "外观装备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_deploy_tip = {
+		tip = "选择位置，部署我方幽影"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_select_ship_speed = {
+		tip = "速度：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.challenge_total_score = {
+		tip = "最高得分：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_theme_total_print = {
+		tip = "总价"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_word_guild = {
+		tip = "大舰队"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.pray_build_UR_warning = {
+		tip = "仅能最多选择1名<color=#ff5e39>海上传奇舰船</color>角色"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_automode_setting_new_1_5 = {
+		tip = "全部"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.wwf_bamboo_tip1 = {
+		tip = "大宝的伙伴（宁海篇）"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_event_is_finish = {
+		tip = "事件已完成，参与事件的成员请到作战报告内领取奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.already_have_the_skin = {
+		tip = "已经拥有该换装"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.words_settings_resolve_equip = {
+		tip = "拆解装备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tactics_continue_to_learn_other_skill = {
+		tip = "是否继续学习该角色技能？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.black5_bundle_purchased = {
+		tip = "已购买"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shadowcitycollectpage_toggle_3 = {
+		tip = "外观装备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_need_star = {
+		tip = "需突破至$1星"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.MonopolyCar2024Game_title1 = {
+		tip = "完成次数"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blueprint_shipperformance = {
+		tip = "舰船性能"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_speed_level = {
+		tip = "<color=$1>$2</color>级"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.main_navalAcademyScene_work_done = {
+		tip = "暂时没有可以接受的任务哦"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_type_planner_1 = {
+		tip = "机动型"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_type_ambusher_1 = {
+		tip = "预判型"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.holiday_tip_shop = {
+		tip = "重建补给站"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_type_chaser_1 = {
+		tip = "追击型"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_filter_type1 = {
+		tip = "行程类型"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_help_greet = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/island_help_greet1",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/island_help_greet2",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_resume_close_1 = {
+		tip = "收起简历"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_photo_hidecharacter = {
+		tip = "隐藏角色"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_resume_close = {
+		tip = "点击X或空白处可关闭弹窗"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.apartment_level_unenough = {
+		tip = "等级$1解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_shipType_qinXun = {
+		tip = "轻巡"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_resume_ai_type = {
+		tip = "追击习惯"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.friend_relieveblacklist_success = {
+		tip = "移除黑名单成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.exchange_code_error_6 = {
+		tip = "兑换次数已用完"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.level_fleet_not_enough = {
+		tip = "该舰队没有成型，不能出击"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.levelScene_activate_remaster = {
+		tip = "进入所选关卡需要消耗<color=#ffde38>档案秘钥x1</color>，\n是否进入？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_text_luodeni_1 = {
+		tip = "随着「罗德尼」减少，罗德尼·META获得了<color=#f1f102>强化</color>。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.common_go_to_analyze = {
+		tip = "前往解析"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_instruction_redeploy_1 = {
+		tip = "当前海域无法进行舰队部署，请前往我方港口海域"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.islandnode_tips9 = {
+		tip = "请指挥官提高海岛据点等级以解锁更多后续主线事件~！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_boss_challenge_cnt = {
+		tip = "挑战人数"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_unhire_role = {
+		tip = "该幽影尚未入职，请先完成面试"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["7th_main_tip"] = {
+		tip = {
+			{
+				info = "活动规则：\n·<color=#92fc63>5.21-6.13维护</color>期间开启限时活动「假日！心跳！大邮轮！」\n·指挥官可以通过邮轮探索，完成航海日志，获得限定<color=#92fc63>头像框</color>、<color=#92fc63>聊天气泡</color>、<color=#92fc63>纪念章</color>等奖励\n·5.27为止，每日可获得一次「啾啾水管工」游戏次数，参与游戏可获取「假日邮轮纪念票」与「审判庭事件报告书」\n·累计7张「假日邮轮纪念票」可获得限定道具<color=#92fc63>「7th庆典邀请函」</color>\n"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equip_part_main_title = {
+		tip = "适用(主炮)"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_unlock_role = {
+		tip = "该幽影尚未解锁，请先前往「幽影迷城」剧情模式阅读对应剧情"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_draw_sort = {
+		tip = "奖励获取顺序设置成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.game_ticket_max_all = {
+		tip = "当前游戏奖券持有数量即将达到上限，继续游玩可能会有部分奖券无法获得，是否继续游玩"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.index_equip = {
+		tip = "装备中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.yumia_stronghold_3 = {
+		tip = "舒适度"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.five_shujuhuigu1 = {
+		tip = "推进至$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.yumia_buff_desc_5 = {
+		tip = "此核心效果生效于：TS5采集地：天际层 \n 提交以下素材升级能源核心"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_hired_role = {
+		tip = "已入职"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ANTTFFCoreActivity_title2 = {
+		tip = "movement"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_site_drop_reduce = {
+		tip = "$1降低 $2 ▶ $3  减少了$4"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.activity_puzzle_get9 = {
+		tip = "<color=#92fc63FF>获得方式\n普通难度4-4</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_level_upgrade = {
+		tip = "升级"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_search = {
+		tip = "搜索"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.LiquorFloorTaskUI_title = {
+		tip = "经营要务"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ssssmedal_name = {
+		tip = "<color=#946EFF>名字：</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_visit_more = {
+		tip = "更多"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_count = {
+		tip = "$1个"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_equipment_rarity = {
+		tip = "稀有度"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.grapihcs3d_setting_rendering_quality = {
+		tip = "渲染精度"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.LiquorFloor_gold_max_tip = {
+		tip = "金币容量已达上限"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_anyone_is_in_fleet = {
+		tip = "材料存在编队中的指挥喵"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_shop_reach_last_page = {
+		tip = "本次排序已经没有更多主题了"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_result_continue = {
+		tip = "点击继续"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_ship_order_delegate_auto_refresh_time = {
+		tip = "委托列表自动刷新时间："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_favourite_increased = {
+		tip = "与$1的共感增加了！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_remaining_gifts = {
+		tip = "希望的旋律：$1个"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_select_logistics_sys = {
+		tip = "选择后勤系统"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_deploy = {
+		tip = "现场调度"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_point_name_type1 = {
+		tip = "城市地标"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_support = {
+		tip = "后勤补给"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.workbench_tips7 = {
+		tip = "素材"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_archive = {
+		tip = "幽影档案"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.technology_mission_unfinish = {
+		tip = "条件未达成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_story_name = {
+		tip = "指挥官"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cryptolalia_download_task_already_exists = {
+		tip = "$1密语正在下载中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["20260908gameplay_main_window"] = {
+		tip = {
+			{
+				info = "玩法说明："
+			},
+			{
+				info = "1.在<color=#92fc63>「幽影面试」</color>中消耗<color=#92fc63>「OPA招募函」</color>招募已解锁的幽影，可通过完成任务获取「OPA招募函」；部分幽影需先阅读「幽影迷城」指定剧情后解锁。"
+			},
+			{
+				info = "2.收容玩法关卡分为「可控」与「危险」两种难度。首次通关任意「可控」关卡后解锁「危险」关卡；活动开始后前7日，两种难度每日各解锁2关，共各14关。"
+			},
+			{
+				info = "3.行动前需部署至少1名已入职的我方幽影并选择空投。「可控」关卡可选择1种空投，「危险」关卡可选择2种空投。"
+			},
+			{
+				info = "4.行动中可选择位置投放空投，为我方幽影提供增益或部署路障；在时限内收容全部敌方幽影即可通关，剩余时间越多，通关评价越高。"
+			},
+			{
+				info = "5.在<color=#92fc63>「现场调度」</color>中消耗「调查经费」升级空投；每次升级都会增加对应空投在每场行动中的可使用次数。"
+			},
+			{
+				info = "6.在<color=#92fc63>「后勤补给」</color>中可补充「希望的旋律」或购买「速行补给」；每次购买「速行补给」都会永久提高本活动中我方幽影的移动速度。"
+			},
+			{
+				info = "7.在<color=#92fc63>「幽影档案」</color>中向已入职幽影赠送「希望的旋律」可提升共感。每赠送2份「希望的旋律」，共感提升1级，最高5级，每次升级均会解锁一段对应剧情。"
+			},
+			{
+				info = "8.首次通关关卡及完成活动任务可获得「调查经费」，累计获取调查经费可获得限定奖励。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dal_story_tip_name_en_5 = {
+		tip = "AREA-5"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.technology_finish_success = {
+		tip = "完成研发成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ShiningMagicCoreActivityUI_subtitle_4 = {
+		tip = "动员指令"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_map_dangerous = {
+		tip = "未配置tip"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.wwf_bamboo_help = {
+		tip = {
+			{
+				info = "活动时间：<color=#92fc63>2021.3.12-2021.3.25</color>\n活动简介：\n1.活动分为<color=#92fc63>大宝的伙伴（宁海篇）</color>和<color=#92fc63>二宝的伙伴（平海篇）</color>两个部分，点击页面右下方按钮可以进行切换\n2.活动期间完成任务可以获取<color=#92fc63>美味竹子</color>，消耗美味竹子照顾大熊猫达到指定亲密度可以领取奖励\n3.指挥官点击页面左下方美味竹子图标可以查看任务列表，任务分为三类：\n①活动任务：活动期间只可完成一次\n②每日任务：活动期间每天零点刷新\n③每周任务：活动期间每周一零点刷新"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.meta_learn_skill = {
+		tip = "习得技能：$1(未使用)"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.couplete_fail_2 = {
+		tip = "唔……好像不太押韵呢。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.course_proficiency_tip = {
+		tip = "完成三阶突破的<material=outline c=#3D3D3DFF x1y-1><color=#92fc63FF>$1级</color></material>角色，出击时将获取等于出击经验<material=outline c=#3D3D3DFF x1y-1><color=#92fc63FF>$2%</color></material>的熟练度"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_replace_talent_not_exist = {
+		tip = "替换的天赋存在"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ShiningMagicCoreActivityUI_subtitle_3 = {
+		tip = "纪念签到"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shiningmagicsignpage_sign_remain = {
+		tip = "剩余可签到次数："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.destroy_ur_rarity_tip = {
+		tip = "包含<color=#92fc63>海上传奇舰船</color>，请输入<color=#92fc63>$1</color>进行确认"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.friend_event_count = {
+		tip = "完成委托:"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.unique_ship_tip2 = {
+		tip = "包含<color=#92fc63>唯一</color>角色，请输入<color=#92fc63>$1</color>进行确认"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_production_log_recover = {
+		tip = "采集次数已耗尽，恢复时间：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_notExist = {
+		tip = "不存在"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shadowcitycollectpage_title_4 = {
+		tip = "活动期间限定奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shadowcitycollectpage_title_3 = {
+		tip = "外观装备箱"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shadowcitycollectpage_title_1 = {
+		tip = "纪念章"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.activity_holiday_function_lock = {
+		tip = "随着重建进度推进解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ShadowCityCoreActivityUI_subtitle_2 = {
+		tip = "都市求职大作战"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.main_mailLayer_noAttach = {
+		tip = "无附件"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ShadowCityCoreActivityUI_subtitle_1 = {
+		tip = "作战准备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_result_toggle_on = {
+		tip = "潜 艇 编 队"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_profile_label_common = {
+		tip = "通用"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_talk = {
+		tip = "对话"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveactivity_ui_4_1 = {
+		tip = "是否给予<color=#3DC6FFFF>$1</color>额外<color=#3DC6FFFF>500</color>甜蜜回忆？\n 给予后<color=#FF5C5CFF>无法更改</color>，注意选定邀约角色哦。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_backyardShipInfoMediator_error_vanguardFleetOnlyOneShip = {
+		tip = "先锋编队必须存在一艘船"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.event_worldboss_0827_title_en = {
+		tip = "JOINT OPERATION"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_gift_title = {
+		tip = "优惠礼包"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_add_temp_bag = {
+		tip = "以下物品将存入临时仓库"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_cancel_tech_tip = {
+		tip = "正在取消【$1】的研发，取消后当前进度保留，但在再次开启任意项目研发前，军需筹备不再获得筹备进度"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.event_worldboss_0827_title = {
+		tip = "特别演习"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.avatar_upgrad_1 = {
+		tip = "一阶突破的"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.fightfail_up = {
+		tip = "是否退出本次战斗以前往其他关卡进行战斗<color=#92fc63>提升等级</color>？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_task_help_2506 = {
+		tip = {
+			{
+				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n 2025.6.1 0点 ~ 2025.7.31 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.destory_ship_input_erro = {
+		tip = "请输入正确的确认文本后进行拆解"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.roll_reward_word6 = {
+		tip = "第五幕"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.LeMarsReSkinPage_reward_target = {
+		tip = "当前消耗石油："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.last_building_not_shown = {
+		tip = "上次建造时未能展示的已获取角色"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.bismarck_award_tip = {
+		tip = "完成所有条件后获得奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_soundfiles_update_failed = {
+		tip = "语音包更新失败"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_appellation_waring1 = {
+		tip = "当前称呼存在屏蔽字"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_join_cd = {
+		tip = "退出公会需要24小时后才能申请其他公会"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loading_pic_btn = {
+		tip = "过场图"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.SardiniaSPCoreActivityUI_fleetconfirm = {
+		tip = "当前编队为空，是否导入上一关编队？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.returner_help = {
+		tip = {
+			{
+				info = "活动说明：\n\n被邀请者：\n回归指挥官：\n在2026年8月26日至9月8日维护期间没有过登录行为的\n指挥官\n新人指挥官：\n在2026年9月8日至9月30日23:59:59期间新注册的指挥官\n满足被邀请资格的指挥官在活动期间登录可在特别活动页内输入邀请者的UID参与活动\n邀请者：\n2026年8月26日至9月8日维护前有过登录行为的指挥官\n邀请者可以使用自己的UID邀请满足被邀请资格的指挥官参与活动\n召集指挥官：\n单个邀请者最多可邀请两位指挥官，在其完成专属任务后可获得集结积分。召集信号发布后还可以解锁邀请者专属任务，完成任务后也可获得集结积分。集结积分达到指定数值后可以获得丰富奖励。\n被邀请者在输入邀请指挥官的UID后，即可激活专属任务。\n完成专属任务可获得丰富奖励并为邀请者提供集结积分。\n邀请可跨港区进行，但无法跨区服进行。\nUID：\n司令部为每位指挥官下发的唯一身份证明，可以从个人信息页进行查看"
+			},
+			{
+				info = "UID发布及匹配系统："
+			},
+			{
+				info = "邀请者：\n可以点击【召集信息发布】按钮，将自身的UID信息发布至系统，为被邀请者提供快速匹配。\n<color=#ff5c5c>召集信息发布后将无法撤销</color>"
+			},
+			{
+				info = "被邀请者：\n可以点击【匹配并绑定】按钮，随机与系统中一名邀请者的UID信息进行快速绑定。\n<color=#ff5c5c>绑定成功后将无法变更</color>"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.help_monopoly_car2026 = {
+		tip = {
+			{
+				info = " 活动说明："
+			},
+			{
+				info = "1. 活动期间，玩家每日登录可获得 3 次加速机会，完成活动每日任务可额外获得 2 次加速机会；"
+			},
+			{
+				info = "2. 玩家每次经过终点，可选择指定角色的其中一人作为协助者；"
+			},
+			{
+				info = "3. 玩家在投出特定点数、抵达指定格子时将触发协助者的不同台词；"
+			},
+			{
+				info = "4. 活动期间，玩家完成 9 圈比赛即可获得限定家具奖励；玩家首次与不同的协助者一同比赛时将获得物资 * 1000 奖励 "
+			},
+			{
+				info = "5. 游戏中，根据玩家所处位置可获得不同奖励 "
+			},
+			{
+				info = " 5km&11km ：获得一定数量物资；"
+			},
+			{
+				info = " 4km&9km ：获得一定数量石油；"
+			},
+			{
+				info = " 3km&7km ：触发随机事件；"
+			},
+			{
+				info = " 2km&6km：触发随机奖励；"
+			},
+			{
+				info = " 10km ：触发随机移动事件；"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_select_ship_overview = {
+		tip = "角色加成汇总"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_boss_no_select_archives = {
+		tip = "请先在信标档案中开启解析"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blackfriday_gift = {
+		tip = "促销礼包"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_levelScene_noRaderCount = {
+		tip = "扫描次数不足"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_fleet_choose = {
+		tip = "<color=#80e742>在大型作战中，战斗将不会影响心情与消耗石油</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_levelScene_chapter_lock = {
+		tip = "目标关卡尚未开放，无法挑战。请通关<color=#92fc63>前置关卡</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.choose_secretary_change_to_this_ship = {
+		tip = "请选择需要放入的位置"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.destroy_high_intensify_tip = {
+		tip = "<color=#92fc63>$1经过强化</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_enter_island_ban = {
+		tip = "禁止访问"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_automode_setting_all_2_3 = {
+		tip = "满200点提示"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.story_autoplay_setting_label = {
+		tip = "剧情自动播放"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.autofight_tip_bigworld_loop = {
+		tip = "因目标点无法抵达，自律寻敌已终止。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_help_manage = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/island_help_manage1",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/island_help_manage2",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/island_help_manage3",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/island_help_manage4",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/island_help_manage5",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.spweapon_tip_type = {
+		tip = "适配舰种"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mono_car_2026_toggle_story = {
+		tip = "剧情模式"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.common_proficiency = {
+		tip = "效率"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.challenge_combat_score = {
+		tip = "本关得分：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.star_require_enemy_text = {
+		tip = "距离达成「击破全部敌人」剩余：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.StarsCityCoreActivityUI_subtitle_5 = {
+		tip = "星光城补给站"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mono_car_2026_toggle_main = {
+		tip = "比赛模式"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_skill_consume_title = {
+		tip = "消耗材料"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mini_game_crossroad_score = {
+		tip = "分数："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.intimacy_desc_1 = {
+		tip = "$1对你感到很失望"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_new_ptshop = {
+		tip = "补给商店"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.RapidSeasideMonopolyPage_award_loop3 = {
+		tip = "9LAP"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["2023spring_minigame_tip6"] = {
+		tip = "$1解锁成功~"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.RapidSeasideMonopolyPage_award_loop2 = {
+		tip = "6LAP"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.RapidSeasideMonopolyPage_award_loop1 = {
+		tip = "3LAP"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.inform_level_limit = {
+		tip = "举报将在指挥官等级达到20级后开放"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.RapidSeasideMonopolyPage_progress_tip = {
+		tip = "当前圈进度："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_season_review_titleone = {
+		tip = "开发季"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.StarsCityMainPage_no_time = {
+		tip = "即将结束"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.StarsCityMainPage_res_day_time = {
+		tip = "剩余$1时"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_btn_target = {
+		tip = "目标"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dont_remind_session = {
+		tip = "本次登录不再提示"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_new_during_minite = {
+		tip = "剩余$1分钟"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_card_edit_label = {
+		tip = "添加评价标签"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.vote_vote_count = {
+		tip = "$1票"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_naximofu_table = {
+		tip = "工房"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyarad_theme_replace = {
+		tip = "主题【$1】中部分家具正在被其他楼层使用，已跳过布置部分家具"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_network_timeout = {
+		tip = "网络环境异常，已退出对局"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ex_pass_use = {
+		tip = "使用"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.escape_story_reward_count = {
+		tip = "通关全部剧情后可以获得限定纪念外观"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_preCombatLayer_changeFormationError = {
+		tip = "试切换阵型出错，请检查阵型"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mail_manager_all = {
+		tip = "所有邮件"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.caibulin_tip5 = {
+		tip = "从作战中搜寻线索，目标1-4Burin！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.naval_academy_res_desc_shop = {
+		tip = "学院的小卖部，升级设施可以提高每日<color=#92fc63>金币的产量</color>和<color=#92fc63>库存上限</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.escape_series_rank = {
+		tip = "排行榜"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.levelScene_openCargo_erro = {
+		tip = "打开宝箱失败"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equip_ammo_type_1 = {
+		tip = "穿甲弹"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_season_review_gamenum = {
+		tip = "总收集点"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.nier_a2_item_got = {
+		tip = "已领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_spoperation_item_2602_4 = {
+		tip = "风信子"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blackfriday_task = {
+		tip = "限时任务"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ConsumeGem_tip = {
+		tip = {
+			{
+				info = "远航回礼说明："
+			},
+			{
+				info = "1.活动期间，通过在游戏内消耗钻石，累计达到指定数量，可以在活动页面领取阶段奖励。"
+			},
+			{
+				info = "2.该活动仅消耗钻石生效，商店内的直购礼包不参与活动。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.exchangecode_use_placeholder = {
+		tip = "仅限英文数字组合"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipcode_report_warning = {
+		tip = "短期内大量异常举报可能导致该功能被禁用 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equip_info_11 = {
+		tip = "机枪射角"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_task_system_type3 = {
+		tip = "主线"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.roll_room5 = {
+		tip = "会客厅"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_proficiency = {
+		tip = "熟练度"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_game_rarity_5 = {
+		tip = "彩"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.levelScene_chapter_is_activation = {
+		tip = "关卡<color=#92fc63>$1</color>正在攻略中，\n请选择前往继续攻略或撤退"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_relief_tip_2 = {
+		tip = "当前虚拟币少于500000，可领取竞拍补给：虚拟币*500000\n 今日可领取次数$1/$2"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_relief_tip = {
+		tip = "竞拍补给准备就绪，\n请指挥官注意查收。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_duty_tip_2 = {
+		tip = "<color=#C3C3C3>不可委任</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_start_event_consume_tip = {
+		tip = "是否确认花费$1大舰队物资开启“$2”？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_order_difficulty_2 = {
+		tip = "轻松"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ninja_game_wave = {
+		tip = "防线迎战波数"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_show_personal_event = {
+		tip = "显示个人事件"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.venusvolleyball_suspend_tip = {
+		tip = "是否继续游戏？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_show_common_event = {
+		tip = "显示公共事件"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_tech_gold_no_enough = {
+		tip = "物资不足，无法学习该舰队科技"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_resourceSiteMediator_shipState_event = {
+		tip = "该角色在很远的地方进行委托任务哟~"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_plan_check_tip4 = {
+		tip = "行程所需金钱不足"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_getResource_emptry = {
+		tip = "你下手慢了..."
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.roll_times_left = {
+		tip = "剩余次数:$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_collect_unlock = {
+		tip = "已解锁："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_ship_title_info = {
+		tip = "角色信息"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.senran_pt_not_enough = {
+		tip = "<color=#92fc63>忍指南</color>不足"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_bid_keyboard_clear = {
+		tip = "归零"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.terminal_guardian_title = {
+		tip = "守护神"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_task_challenge = {
+		tip = "挑战"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.feast_res_window_title = {
+		tip = "详情"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_new_recommend = {
+		tip = "推荐"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.Normalbuild_URexchange_text4 = {
+		tip = "兑换角色"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.flagship_display_mode_cg_2 = {
+		tip = "仅显示映像"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_collection_price_title = {
+		tip = "藏品总价值"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_event_exist_assult_ship = {
+		tip = "攻坚队的舰船无法参与事件"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.words_desc_create_inherit = {
+		tip = "进行敏感操作需要输入密码确认"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_collection_type_title = {
+		tip = "藏品种类"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_save_video = {
+		tip = "录制已完成,\n是否保存该录像? "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.couplete_pair_6 = {
+		tip = "和风细雨兆丰年"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.MonopolyCar2024Game_lock_auto_tip = {
+		tip = "累计加速10次后解锁自动加速模式，当前已加速$1次"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.agora_belong_theme = {
+		tip = "主题：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.towerclimbing_sign_help = {
+		tip = {
+			{
+				info = "活动规则：\n活动期间每日可获得一次可用次数，可用次数最多可以叠\n加7次\n1.在有可用次数的情况下参与啾啾大冒险会消耗掉可用次\n数并获得签到次数，集齐7次签到次数可以获得\n「三周年邀请函」\n2.可用次数可以在庆典广场页面右侧看到，签到进度可以\n通过点击庆典广场页面「邀请函」按钮查看\n3.在没有可用次数的情况下进行啾啾大冒险不会获得签到\n次数\n4.因为其他原因中途退出小游戏不会消耗可用次数，同时\n也不会获得任何奖励"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_highest_profit_title = {
+		tip = "单局最高收益"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.random_flag_ship = {
+		tip = "随机秘书舰"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_total_profit_title = {
+		tip = "总盈利"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.settings_pwd_label_open = {
+		tip = "开启"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_backyardShipInfoLayer_quest_quickAddEnergy = {
+		tip = "加速需要<color=#92fc63>消耗快速道具</color>,是否加速"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.attire_time_stamp = {
+		tip = "$1天$2小时$3分钟"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shipyard_button_2 = {
+		tip = "完成「秘密船厂」的全部建造任务后解锁 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_currency_title = {
+		tip = "持有虚拟币"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_tip_quit_operation = {
+		tip = "正在参与大舰队作战，退出大舰队将损失已经消耗的大舰队作战次数(本月参与次数剩余：$1)，是否确认退出大舰队？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_make_unlock_tip = {
+		tip = "$1$2级解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_attr_air = {
+		tip = "航空"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.meta_award_get = {
+		tip = "可领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_matches_title = {
+		tip = "参与局数"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dal_main_sheet3 = {
+		tip = "梦魇狂想曲"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_tab_text_1 = {
+		tip = "竞拍时刻"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.course_exit_confirm = {
+		tip = "学生还没有开始上课，是否退出大讲堂？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_collection_title = {
+		tip = "藏品图鉴"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.urdraw_complement = {
+		tip = "当前累计建造：<color=#92fc63>$1</color>\n剩余时间：<color=#ff5c5c>$2</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.help_battle_warspite = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/battle_warspite",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = false,
+			buttonsHeight = -130,
+			ImageMode = true,
+			windowSize = {
+				x = 836,
+				y = 740
+			},
+			windowPos = {
+				y = 15
+			},
+			helpSize = {
+				x = 1176,
+				y = 924
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_spoperation_item_2611_3 = {
+		tip = "冬菇"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_mind_finish_title = {
+		tip = "已达成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_production_finish = {
+		tip = "本轮委派已完成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.feast_tip = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/feast_invitation_help1",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/feast_invitation_help2",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/feast_invitation_help3",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_assistant = {
+		tip = "形象展示"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_modify_info_tip = {
+		tip = "是否使用<color=#92fc63><icon name=diamond w=0.7 h=0.7/>$1</color>钻石更改大舰队代号"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.couplete_help = {
+		tip = {
+			{
+				info = "活动规则：\n1.<color=#92fc63>2023.1.24</color>为止每日0点解锁1个新任务，完成后可解锁一副新对联，总计<color=#92fc63>7</color>副。春联的下联已被打乱，请指挥官将它调整为对应上联的正确排序吧。\n\n2.对联解锁后，指挥官可以拖动下联的文字调整顺序；成功出对可以获得红包奖励，完成所有对联获取逸仙专属设备<color=#92fc63>「梅之语」</color>\n\n对联规则说明：\n1.仄起平收，上联末尾字要仄音，下联尾字要平音。\n平音（ā）（á）\n仄音（ǎ）（à）\n例如：\n酒绿灯红辞旧岁——仄仄平平平仄仄\n莺歌燕舞庆新春——平平仄仄仄平平\n\n2.联上下联相同位置要求词性相对，内容相互关联。\n"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dal_AwardPage_name_1 = {
+		tip = "Gear"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.activity_puzzle_get15 = {
+		tip = "<color=#92fc63FF>获得方式\n拼图任务6</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_resource_downloading = {
+		tip = "资源正在下载中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equip_info_29 = {
+		tip = "伤害属性类型"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_complete_item_tip = {
+		tip = "已压制所有海域，无法购买战役信息记录仪"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.energy_desc_normal = {
+		tip = "平常状态下，大家能发挥正常实力"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_ticket = {
+		tip = "门票"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_rename_title = {
+		tip = "修改名称"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_mecha_task_description = {
+		tip = "6月11日为止，每天零点解锁1个任务\n完成七日活动任务，可获得限定指挥官装扮【核心链接】等奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_low_morale = {
+		tip = "当前舰队士气过低，无法与强敌战斗！\n提示：取得任意战斗胜利均可恢复舰队的士气。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_value = {
+		tip = "藏品价值"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_queue_display = {
+		tip = "当前目标岛屿访客已达上限，进入等候队列中\n您在队列中的位置：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_shop_gift_owned = {
+		tip = "购买次数已达上限"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_not_enough_assets = {
+		tip = "虚拟币要求：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_nengdai_minigame_behavior2 = {
+		tip = "画画 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battlepass_main_help_2304 = {
+		tip = {
+			{
+				info = "世界巡游(2023.4.1-2023.5.31)\n\n·<color=#92fc63>开放时间</color>\n    2023.4.1 0点 ~ 2023.5.31 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达100。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>「拉·加利索尼埃·META」</color>、<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>高级定向蓝图·五期</color>等奖励；\n    当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>沃克兰换装「异世界的“不速之客”</color>」、<color=#ff5c5c>钻石</color>等奖励；\n    购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n    注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>1500点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即5.31 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每周任务 \n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成大部分巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的完成券数量固定，与当前任务进度无关\n（4）「巡游任务快速完成券」不会随本期活动结束而消失\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_no_position_to_reponse_action = {
+		tip = "未找到合适的响应位置，已跳过动画"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.spweapon_tip_breakout_materal_check = {
+		tip = "请确认突破消耗材料后进行突破"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.apply_permission_record_audio_tip2 = {
+		tip = "您关闭了录音权限，需要到setting界面确认权限开启"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_privatechat_telephone_calllog = {
+		tip = "视频记录"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_pt_info = {
+		tip = "※奖励领取时间于8月12日24时截止"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_help = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/auction_help_1",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/auction_help_2",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/auction_help_3",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/auction_help_4",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/auction_help_5",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/auction_help_6",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/auction_help_7",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/auction_help_8",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.DAL_stage_label_data = {
+		tip = "海域情报"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.retire_rarity = {
+		tip = "选择优先级$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_visit_code = {
+		tip = "访问码"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_ok = {
+		tip = "确定"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mail_get_oneclick = {
+		tip = "一键领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_signin_task = {
+		tip = "任务"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mingshi_task_tip_7 = {
+		tip = "被发现了喵？\n暗号是……<<color=#92fc63>K</color>>\n下一个目标是……<<color=#92fc63>鉴赏收藏之所</color>>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["2023Valentine_minigame_c"] = {
+		tip = "……指挥官，你真的要品尝这一份么？是不是重新做一份比较好……"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.series_enemy_empty_commander_main = {
+		tip = "暂无司令"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_tarot_empty = {
+		tip = "当前暂无塔罗牌"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_ready = {
+		tip = "对局准备中，请稍等"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.meta_unlock_skill_tip = {
+		tip = "习得$1的技能<color=#92fc63>$2</color>需要消耗以下技能书"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_block_emoji = {
+		tip = "屏蔽表情"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_settlement_dividend = {
+		tip = "分红"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ninja_game_buildcost = {
+		tip = "修复需消耗"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_text_yingxiv4_10 = {
+		tip = "战争骑士陷入了<color=#f1f102>瘫痪状态</color>，舰队可以随意开火"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_settlement_revenue = {
+		tip = "收益"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.show_chat_warning = {
+		tip = "解除屏蔽聊天后将会显示收到的聊天信息，是否确定？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cook_game_constellation = {
+		tip = "上对甜品有概率让评委进入<color=#FFE555>【特殊状态】</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_settlement_value = {
+		tip = "藏品总价值"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.intimacy_desc_1_buff = {
+		tip = "当前补正：无加成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_settlement_price = {
+		tip = "中标价"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cultivating_plant_task_title = {
+		tip = "完成一周目："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_privatechat_welcome = {
+		tip = "邀请角色"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_settlement_name = {
+		tip = "中标人"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_settlement_session = {
+		tip = "场次"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_settlement_quick = {
+		tip = "一键跳过"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_main_match_exit = {
+		tip = "是否确认取消匹配"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_round_instant_buy = {
+		tip = "当前轮次中标倍率：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_sairen_description2 = {
+		tip = "当前海域塞壬控制力为<color=#ffde38>$1%</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_main_win = {
+		tip = "中标"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_collection_title_en = {
+		tip = "Azur Lane"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_main_bid_price = {
+		tip = "已出价："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_shipNation_link = {
+		tip = "联动"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_draw_pick = {
+		tip = "奖励自选"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_main_select_event = {
+		tip = "选择本轮个人事件"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.attr_reload = {
+		tip = "装填"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_vo_isCharacter = {
+		tip = "该角色是秘书舰，无法执行操作"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_order_ship_loadup_nores = {
+		tip = "数量不足"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_buy_collect_success = {
+		tip = "购买成功！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.meta_tactics_unlock = {
+		tip = "习得技能"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tec_speedup_help_tip = {
+		tip = "在研发加速功能中，可以将科研测试数据转化为技术测试所需经验，科研测试数据可以从研发加速任务获得"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_help = {
+		tip = {
+			{
+				info = "<color=#92fc63>「奢华！享梦！浮金湾！」</color>活动说明\n\n<b>玩法说明</b>：\n 1. 活动期间，指挥官可以为购物中心各楼层分配<color=#92fc63>「店员啾」</color>，以此提升对应楼层的服务评分。分配完毕后，点击<color=#92fc63>「开始经营」</color>即可开启活动，还可以查看各舰船对购物中心的评价，获取<color=#92fc63>「享梦心情」</color>。\n 2. 在经营活动之外，指挥官还可以接取并完成各位舰船发起的<color=#92fc63>「啾啾定制」</color>订单，分配店员啾完成订单后，可解锁指定舰船的<color=#92fc63>「倾心旅伴」</color>剧情，并获得新<color=#92fc63>「店员啾」</color>，以及<color=#92fc63>「享梦心情」</color>等奖励。\n 3. 指挥官可以通过经营页面右侧的<color=#92fc63>「查看升级条件」</color>按钮，来确认提升<color=#92fc63>「购物中心等级」</color>所需的各项要求。满足对应要求后，即可提升等级，解锁更多可经营楼层和<color=#92fc63>「啾啾定制」</color>订单，并提升<color=#92fc63>「享梦心情」</color>的获取数量。\n\n<b>奖励说明</b>：\n 1. 活动期间，点击经营页面右侧的<color=#92fc63>「查看经营奖励」</color>按钮，提交持有的<color=#92fc63>「享梦心情」</color>，可以兑换丰富奖励。\n 2. 对应<color=#92fc63>「享梦心情」</color>提交数量的奖励档位，将随活动日期逐步解锁。档位未解锁时无法领取对应的奖励，也无法继续进行经营活动。指挥官最快可以在05月24日解锁并获取全部<color=#92fc63>「享梦心情」</color>档位奖励。\n\n<b>活动时间</b>：\n2026.05.20~2026.06.11 维护，经营奖励可领取时间延长至2026.06.17 24时\n"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.other_world_task_tag_main = {
+		tip = "主线"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.channel_name_1 = {
+		tip = "全部"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_main_personal_event = {
+		tip = "个人事件"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_endless_boss_value = {
+		tip = "考核需求：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_material_is_in_fleet_tip = {
+		tip = "正在编队中，是否让指挥喵休息？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipment_upgrade_quick_interface_source_chosen = {
+		tip = "请选择装备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_levelScene_0Oil = {
+		tip = "石油产量为0"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_main_done = {
+		tip = "已完成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.coloring_wait_open = {
+		tip = "等待开启"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.anniversary_task_title_3 = {
+		tip = "在遇见你之前，我一个人在孤独的角落，现实的艰辛差点让我放弃"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.text_goto = {
+		tip = "前 往"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_reward_preview = {
+		tip = "奖励预览"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_main_handbook = {
+		tip = "藏品图鉴"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_draw_num = {
+		tip = "抽取次数"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_game_prepare = {
+		tip = "拍卖场准备中……"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_set_duty_sucess = {
+		tip = "设置职务成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_game_exceeds_max_value = {
+		tip = "持有虚拟币已达上限"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.worldinpicture_tavel_point_tip = {
+		tip = "游历点数不足"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.activity_xiaotiane_progress = {
+		tip = "进度: $1/$2"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.diamond = {
+		tip = "钻石"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_production_byproduct = {
+		tip = "额外产出 × $1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.main_navalAcademyScene_upgrade_complete = {
+		tip = "<color=#92fc63>$1</color> 升级完成，最大容量<color=#9CFF5CE6>+$2</color>！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_ship_working = {
+		tip = "工作中："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.text_cancel_fight = {
+		tip = "退出战斗"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.Settings_title_Redeem = {
+		tip = "兑换码"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_game_min_bid = {
+		tip = "出价需大于$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.levelscene_airexpel_select_battle = {
+		tip = "无法选择处于交战状态的敌方舰队作为目标 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.archives_whether_to_retreat = {
+		tip = "真的要<color=#92fc63>撤退</color>吗?\n（撤退不返还档案密钥）"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.clue_buff_empty_ticket = {
+		tip = "道具数量不足，前往调查任务获取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_appellation_interval = {
+		tip = "专属称呼每48小时可以修改一次"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_food_remind = {
+		tip = "继续使用<color=yellow>$1</color>将会超出存粮上限，是否继续使用?"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.random_ship_on = {
+		tip = "已开启随机秘书组功能"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_game_forfeit_tip = {
+		tip = "放弃后，本轮及后续所有轮次将不可出价，是否确认?"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.challenge_season_update_casual_clear = {
+		tip = "累计得分:$1\n新一轮挑战已开启,本轮挑战数据不计入统计.\n是否开始继续挑战?"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.limit_team_character_tips = {
+		tip = "※参战的舰队中不可出现同名角色"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_game_cannot_forfeit = {
+		tip = "已经出价，无法弃权"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_resourceSiteLayer_quest_end = {
+		tip = "提前返航将会失去当前资源点，是否继续?"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_task_week = {
+		tip = "第$1周"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mail_move_button = {
+		tip = "一键转移"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.yumia_atelier_tip22 = {
+		tip = {
+			{
+				"atelier_yumia_1",
+				"要做什么好呢？"
+			},
+			{
+				"atelier_yumia_2",
+				"哪个比较好呢？"
+			},
+			{
+				"atelier_yumia_3",
+				"怎么办呢....."
+			},
+			{
+				"atelier_yumia_4",
+				"能用上的有......"
+			},
+			{
+				"atelier_yumia_5",
+				"这个可以吗？"
+			},
+			{
+				"atelier_yumia_6",
+				"这个应该可以！"
+			},
+			{
+				"atelier_yumia_7",
+				"嗯，完美！"
+			},
+			{
+				"atelier_yumia_8",
+				"希望能成功....."
+			},
+			{
+				"atelier_yumia_9",
+				"会变成什么样子呢？"
+			},
+			{
+				"atelier_yumia_10",
+				"好，成功了！"
+			},
+			{
+				"atelier_yumia_11",
+				"大概就是这样吧？"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_game_nobid_tip = {
+		tip = "当前无有效出价，本局竞拍流局"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.activity_switch_award_pool_failed = {
+		tip = "本阶段主要奖励未全部获取，不能进入下一阶段"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_photo_active_zone = {
+		tip = "$1区域专属"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_game_kick = {
+		tip = "检测到竞拍者多次未操作，已被请离拍卖场"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.level_remaster_tip4 = {
+		tip = "击破$1敌方旗舰次数"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_remould_warning_502114 = {
+		tip = "此次改造操作后<color=#92fc63>【东煌之绊】</color>技能\n将升级为<color=#92fc63>【东煌之绊 ·改】</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.SuperBulin2_tip8 = {
+		tip = "从图鉴中寻找密码burin！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mail_boxroom_extend_title = {
+		tip = "储藏室扩展"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.number_0 = {
+		tip = "零"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.zan_ship_eva_success = {
+		tip = "点评成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.spweapon_activity_ui_text1 = {
+		tip = "* 完成活动任务，获得特殊兵装核心、兵装强化石等奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_game_bid_phase = {
+		tip = "开始出价"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_draw_ready = {
+		tip = "确认抽取星彩奖？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_game_match_forbidden = {
+		tip = "禁止匹配"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.common_limit_equip = {
+		tip = "装备类型错误"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_confirm_tip = {
+		tip = "*确认后负责陪玩的指挥喵会消失"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.winter_luckybag_9006 = {
+		tip = "当前已拥有换装（$1/$2）。若已经拥有换装，则对应的换装抵扣券不生效。如果已拥有礼盒内全部换装，则返还1080钻石，此时不会掉落换装抵扣券。\n确认购买该礼包吗？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.common_compare_smaller = {
+		tip = "小于"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_game_rarity_4 = {
+		tip = "金"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_game_rarity_3 = {
+		tip = "紫"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.juuschat_filter_tip1 = {
+		tip = "全部"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_spweapon_success = {
+		tip = "特殊兵装栏位扩展成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_game_rarity_1 = {
+		tip = "白"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_matching_loading = {
+		tip = "场景搭建中…"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_game_rarity_0 = {
+		tip = "全部"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_preorder_tips_1 = {
+		tip = "预购藏品将在倒计时结束后可查看"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.levelScene_oni_retreat = {
+		tip = "撤退后将无法获得奖励，是否撤退？\n（关卡仍算作胜利）"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.CurlingGame_tips1 = {
+		tip = {
+			{
+				info = "活动规则：\n1.<color=#92fc63>12月25日</color>为止每日0点开放<color=#92fc63>1</color>场新游戏，总计<color=#92fc63>7</color>场，可累计。完成7场游戏可以获得包括限定家具在内的奖励。\n游戏规则：\n1.每局游戏由三小局组成，最终得分为三小局的分数和\n2.按住左侧肌肉指挥喵可进行蓄力，上下移动可改变冰球发射的方向；松开后将会发射冰壶。冰壶碰到障碍则会根据碰撞角度进行反弹，<color=#92fc63>反弹时获得额外积分</color>\n3.将冰壶发射至冰面上的圈内可获得积分，蓝色区域1000分，黄色区域2000分，红色区域3000分；不在圈内不得分\n4.完成游戏或点击游戏内退出按钮均视为游戏完成。因为其他原因中途退出游戏则视为未完成。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.gift_giving_dislike = {
+		tip = "对你送的礼物表示疑惑。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_max_star = {
+		tip = "该船已经达到<color=#92fc63>最大星级</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveletter_recover_tip2 = {
+		tip = "角色错误"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.touch_special = {
+		tip = "触摸3"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_spoperation_item_2605_3 = {
+		tip = "西瓜"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_pt_collected = {
+		tip = "前往竞拍"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tactics_class_get_exp = {
+		tip = "获得技能经验"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.index_reform = {
+		tip = "可改造"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_title_2608 = {
+		tip = "世界巡游·第三十期"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_help_archive = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/island_help_archive1",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_task_help_2608 = {
+		tip = {
+			{
+				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n 2026.8.1 0点 ~ 2026.9.30 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battlepass_main_help_2608 = {
+		tip = {
+			{
+				info = "世界巡游(2026.8.1-2026.9.30)\n\n·<color=#92fc63>开放时间</color>\n 2026.8.1 0点 ~ 2026.9.30 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达100。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>「诺菈·META」</color>、<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>高级定向蓝图·九期</color>等奖励；\n 当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>昆西换装「放学后的补习时间 </color>」、<color=#ff5c5c>钻石</color>等奖励；\n 购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n 注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>1500点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即9.30 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每周任务 \n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成大部分巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的完成券数量固定，与当前任务进度无关\n（4）「巡游任务快速完成券」不会随本期活动结束而消失\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battlepass_main_tip_2608 = {
+		tip = "2026/8/1-2026/9/30期间，完成巡游任务累计<icon name=pt w=0.5 h=0.5/>可获取<color=#854747>「诺菈·META 」</color>在内的丰富奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.levelScene_chapter_unlock_tip = {
+		tip = "指挥官等级到达<color=#92fc63>$1级</color>时解锁该章节"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_new_remaining_time = {
+		tip = "已购买，剩余$1天"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.monopoly2026_story_award = {
+		tip = "阅读全部剧情($1/$2)"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.indexsort_camp = {
+		tip = "阵营"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_upgrade_unequip_tip = {
+		tip = "此次突破操作将会导致<color=$2>$1</color>的装备栏发生变化，部分装备将会被卸下，是否确认继续操作？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tech_select_tip5 = {
+		tip = "使用后将获得以下道具"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ryza_word_equip = {
+		tip = "装备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.grapihcs3d_setting_bloom_optionname1 = {
+		tip = "弱"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.friend_resume_title_detail = {
+		tip = "履历详情"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.several_days_before = {
+		tip = "<color=#92fc63>$1天</color>前"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.street_shop_title = {
+		tip = "军火"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_exp_overflow_tip = {
+		tip = "陪玩后获得的经验将会超出上限，是否确认"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.msgbox_text_noPos_clear = {
+		tip = "整 理"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_naximofu_bed = {
+		tip = "卧室"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_naximofu_chair = {
+		tip = "客厅"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_collection_carwash = {
+		tip = "维修区工作站"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_buff_lasttime = {
+		tip = "剩余时间:$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_carwash_exit = {
+		tip = "退出"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.settings_battle_tip = {
+		tip = "点 击 编 辑 设 置 键 位"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.DAL_upgrade_unlock = {
+		tip = "未解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.vote_vote_time = {
+		tip = "投票时间:$1—$2"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.login_newPlayerScene_word_z23 = {
+		tip = "指挥官，真是的，你是不是忘了告诉我你的名字？还是说你就叫指挥官呢？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_carwash_retry = {
+		tip = "再来一次"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_carwash_clean = {
+		tip = "清洁度 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_mood_desc2 = {
+		tip = "当前心情阶段：心情不佳  <color=#72bc42>收益减少20%%</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_tech_nodev = {
+		tip = "无研发"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blackfriday_pack_purchased = {
+		tip = "已购买"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.SkinDiscountHelp_School = {
+		tip = {
+			{
+				info = "1.活动期间，以<color=#92fc63>原价</color>（不使用换装折扣券）购买一件「校园生活」系列换装或一个换装礼盒(校园生活)时，可领取一张<color=#92fc63>换装折扣券（校园生活）</color>\n2.<color=#92fc63>换装折扣券（校园生活）</color>可用于购买「校园生活」系列内任意换装时抵扣300钻石（购买福袋时不可抵扣）\n3.未使用的<color=#92fc63>换装折扣券（校园生活）</color>将会在活动结束后（2025年4月9日23:59:59）消失"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.player_changePlayerIcon_ok = {
+		tip = "秘书舰更换成功！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.meta_simulated_btn = {
+		tip = "是否进入当前信标META的模拟战斗？\n战斗强度：Lv$1\n*该战斗不消耗石油，不会获得任何奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_carwash_button = {
+		tip = "洗车游戏"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.random_ship_tips1 = {
+		tip = "随机秘书组将于每日8点和19点进行随机"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.NieRAutomataCoreActivityUI_subtitle_4 = {
+		tip = "挑战关"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.technology_queue_in_doublecheck = {
+		tip = "确定将该科研项目加入研究队列吗，加入队列的研究项目将顺序完成，不可取消"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.attr_motion = {
+		tip = "机动"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.stage_beginStage_error_noTicket = {
+		tip = "特别挑战券数量不足，无法开始哦"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.yumia_atelier_tip19 = {
+		tip = "是否确认调合 $1？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.player_name_change_windows_tip = {
+		tip = "*更名需要消耗<color=#92fc63>$1:$2</color>，且<color=#92fc63>30</color>天内不允许再次更改"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.NieRAutomataCoreActivityUI_subtitle_1 = {
+		tip = "自动步兵人形之旅"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.activity_ninjia_main_title = {
+		tip = "活动汇总"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dont_remind_today = {
+		tip = "今日不再提示"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_carwash_tiiiiiip = {
+		tip = "1.在限定时间内清除车辆上的所有污渍，即可完成洗车任务。\n2.共有3种污渍：灰尘、油渍和猫爪印，\n3.不同污渍需要使用对应的水枪才能清除干净。\n4.赛车女郎会在洗车过程中陪伴玩家完成任务。\n5.水流不小心冲到赛车女郎的话，将根据被冲到的部位影响她的心情值。\n6.心情值提升到一定阶段，会解锁新的动作。\n7.心情值达到满值后，会发生意想不到的事情。\n8.限定时间结束后，会根据车辆的清洁度进行评分。 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.skin_discount_item_return_tip = {
+		tip = "换装抵扣券可返还为300钻石"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.nier_award_equip_skin = {
+		tip = "外观装备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.nier_award_furniture = {
+		tip = "家具"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_bag_upgrade_capacity = {
+		tip = "资材仓库容量"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_guide = {
+		tip = "图鉴"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.multiple_sorties_auto_on = {
+		tip = "<color=#92fc63>自律战斗</color>已开启"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_new_purchase_gem = {
+		tip = "购买钻石"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guidl_r_box_time_desc = {
+		tip = "R喵箱训练时间减少$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.nier_a2_mission_detail = {
+		tip = "查看详情"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.autofight_task = {
+		tip = "本次作战完成任务：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.nier_a2_mission_unlock_desc = {
+		tip = "$1月$2日解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_photo_special_anim = {
+		tip = "特殊"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.destination_not_in_range = {
+		tip = "目标点超出移动范围"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_shipNation_holo = {
+		tip = "hololive"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mingshi_task_tip_1 = {
+		tip = "被发现了喵？\n暗号是……<<color=#92fc63>T</color>>\n下一个目标是……<<color=#92fc63>堆存材料之处</color>>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.nier_a2_mission_day = {
+		tip = "DAY$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.words_desc_close_password = {
+		tip = "停用二级密码需要输入密码确认"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.nier_core_task_desc = {
+		tip = "击沉任意敌人"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.nier_core_award_check = {
+		tip = "查看奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.class_label_oilfield = {
+		tip = "石油生产"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_shipNation_danmachi = {
+		tip = "danmachi"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_resourceSiteLayer_collecTimeDefault = {
+		tip = "采集时间: <color=#92fc63>--:--:--</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_create_error = {
+		tip = "创建大舰队失败"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tolovegame_tutorial = {
+		tip = {
+			{
+				info = "异世界的王女为指挥官专门制作的特训装置！\n"
+			},
+			{
+				info = "1. 游戏开始后，指挥官需要记下角色上方依次出现的方向箭头；"
+			},
+			{
+				info = "2. 箭头不久之后就会消失，爆炸即将开始！不过好在只要按照刚刚记下的顺序依次按下方向键即可躲避炸弹；"
+			},
+			{
+				info = "3. 躲避的轮次越高，可获得越高分数；"
+			},
+			{
+				info = "4. 充分利用「特训修正」中的强化效果，在有限的时间内取得高分吧！ "
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_beach_download = {
+		tip = "需要下载$1的资源"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_date_text2 = {
+		tip = "学前准备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.nier_core_countdown = {
+		tip = "活动时间剩余：$1天$2小时"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.text_clear = {
+		tip = "清 理"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.spweapon_tip_breakout_overflow = {
+		tip = "将会溢出<color=#ff5c5c>$1</color>的强化点数，是否确认？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipment_upgrade_feedback_compose_tip = {
+		tip = "选择装备设计图进行装备改造，将会额外消耗对应设计图合成所需的物资，是否确认？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["3ddorm_beach_slide_tip1"] = {
+		tip = "游玩滑梯"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_word_giveup = {
+		tip = "放弃升级"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.nier_2b_text_block_day6 = {
+		tip = {
+			{
+				info = "终于，在推开某扇和上一扇别无二致的门后，2B看到了似曾相识的灰蓝色天空与大海。"
+			},
+			{
+				info = "//:区域识别：NODE-B-6\n//:阶段识别：6-7\n//:通行密码：EXPERIMENTERSYSTEM\n<b>2B</b>：又来到了海面上……也就是说，敌人又要出现了。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.LiquorFloor_story_title_4 = {
+		tip = "客\n栈\n故\n事"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.challenge_season_update = {
+		tip = "新一轮挑战已开启"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.roll_room12 = {
+		tip = "收藏室"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.text_win_condition = {
+		tip = "胜利条件"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_shipInfoScene_modLvMax = {
+		tip = "该突破项目已经满级"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.nier_2b_text_block_day4 = {
+		tip = {
+			{
+				info = "2B穿戴好装备后，一面书架出现在房间中，随之一起出现的还有一扇虚掩的门。"
+			},
+			{
+				info = "//:区域识别：NODE-B-4\n//:阶段识别：4-7\n//:通行密码：▇▇▇▇\n//:通行密码更新：SKILLBOOK\n<b>2B</b>：攻击教材，防御教材，辅助教材……原来如此，配合那些装备一同使用的么。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_battle_book_hour = {
+		tip = "$1时"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.monopoly_world_tip1 = {
+		tip = "※点击进行移动"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backhill_notenoughbuilding = {
+		tip = "升级所需材料不足，请前往<color=#92fc63>碳酸与红茶</color>活动完成<color=#92fc63>活动任务</color>获取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.nier_2b_text_block_day2 = {
+		tip = {
+			{
+				info = "果然，敌人如预期般蜂拥而至。一场并不艰难但仍需谨慎应对的战斗后，2B调查起这些从未见过的新型敌人来。"
+			},
+			{
+				info = "//:区域识别：NODE-B-2\n//:阶段识别：2-7\n//:通行密码：EXECUTOR\n<b>2B</b>：刚才的敌人不像是机械生命体呢……"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.nier_2b_text_block_day1 = {
+		tip = {
+			{
+				info = "不知是何时开始，2B发现自己来到了一片滨海沙滩上。近在咫尺的海水与天空呈现出一种病态的灰蓝色，仿佛彰显着其中蕴含的危险。"
+			},
+			{
+				info = "//:区域识别：NODE-B-1\n//:阶段识别：1-7\n//:通行密码：MIRRORSEA\n<b>2B</b>：辅助机不见了，这里是……大海？"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_remould_warning_205154 = {
+		tip = "此次改造操作后<color=#92fc63>【BIG SEVEN】</color>技能\n将升级为<color=#92fc63>【BIG SEVEN·纳尔逊】</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.sham_can_not_change_ship = {
+		tip = "「模拟战」中不能更换支援角色"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.fightfail_choicestrengthen = {
+		tip = "请点击出击舰船以对其进行<color=#92fc63>强化和突破</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commission_label_go = {
+		tip = "前 往"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.nier_a2_text_block_day7 = {
+		tip = {
+			{
+				info = "终于，在A2的耐心即将彻底耗尽，打算抛开地图，使用某些更加直接的手段创造捷径的时候，地图上出现了代表出口的房间。"
+			},
+			{
+				info = "//:区域识别：NODE-A-7\n//:阶段识别：7-7\n//:通行密码：▇▇▇▇\n//:通行密码更新：EXIT\n<b>A2</b>：这就意味着能出去了吧？多谢帮忙。那么，外面的世界现在变成了什么样呢……"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.pac_game_start_btn = {
+		tip = "开始游戏"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.nier_a2_text_block_day6 = {
+		tip = {
+			{
+				info = "走廊连接着房间，房间又连着新一条走廊，整座设施仿佛是一个无穷无尽的循环。唯一有明确变化的，只有特殊区域的通行密码。"
+			},
+			{
+				info = "//:区域识别：NODE-A-6\n//:阶段识别：6-7\n//:通行密码：UNKNOWN_UNDEFINED\n<b>A2</b>：……这次算是什么密码。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_code_refresh_cnt = {
+		tip = "刷新($1/1)"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ryza_tip_composite_invalid = {
+		tip = "此配方调合次数已达到上限"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_stage_desc2 = {
+		tip = "成长阶段"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ai_change_2 = {
+		tip = "已切换为自主寻敌模式"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.liner_event_award_tip3 = {
+		tip = "鉴于以上线索，我认为本次事件的真相是："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_furnitrue_type_bed = {
+		tip = "床"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.nier_a2_text_block_day4 = {
+		tip = {
+			{
+				info = "有了地图的帮助，A2顺利穿过了如同血管般复杂的走廊。在一处标记为重要物资点的房间中，A2发现了一身从未见过的装备。"
+			},
+			{
+				info = "//:区域识别：NODE-A-4\n//:阶段识别：4-7\n//:通行密码：▇▇▇▇\n//:通行密码更新：UPGRADE\n<b>A2</b>：这身装备……是定制的啊。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.nier_a2_text_block_day3 = {
+		tip = {
+			{
+				info = "大门打开后，走廊的结构在A2的眼前发生了改变。在一处凭空出现的房间中，A2找到了一份地图。"
+			},
+			{
+				info = "//:区域识别：NODE-A-3\n//:阶段识别：3-7\n//:通行密码：▇▇▇▇\n//:通行密码更新：REVISEDMAP\n<b>A2</b>：地图似乎没有问题……肯定有人在外部帮忙。可会是谁呢？"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.return_award_bind_erro = {
+		tip = "绑定失败$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.nier_a2_text_block_day2 = {
+		tip = {
+			{
+				info = "不过，A2还是设法抵达了走廊的尽头。她调查了紧闭的大门，在数据库中寻找起继续前进的“钥匙”。"
+			},
+			{
+				info = "//:区域识别：NODE-A-2\n//:阶段识别：2-7\n//:通行密码：▇▇▇▇\n//:通行密码更新：HELLO\n<b>A2</b>：这种门直接破坏掉更方便……嗯？通行密码正在被修改……"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipment_design_chapter = {
+		tip = "作战档案"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.nier_a2_text_block_day1 = {
+		tip = {
+			{
+				info = "不知是何时开始，A2发现自己正行走在一条金属走廊中。走廊的窗外高楼林立，走廊的前方似乎永无尽头。"
+			},
+			{
+				info = "//:区域识别：NODE-A-1\n//:阶段识别：1-7\n//:通行密码：D.O.S\n<b>A2</b>：进入陷阱了？在什么时候……"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.escape_manor_series_help = {
+		tip = {
+			{
+				info = "<b>活动时间：</b>\n·<color=#92fc63>7.23-8.6维护；</color>\n·活动期间开启限时活动「怪谈纪实：逃离白夜山庄！」。\n\n<b>活动说明：</b>\n·本次作战分为<color=#92fc63>【作战模式】</color>和<color=#92fc63>【剧情模式】</color>。\n·在【作战模式】中，指挥官可上阵多只队伍按照顺序分别挑战各个关卡，完成关卡内全部挑战后视为关卡通关并获得奖励。\n·同时，部分关卡可切换<color=#92fc63>「单队连战」</color>、<color=#92fc63>「多队出击」</color>两种模式：\n--「单队连战」为单只队伍挑战各个关卡。选择「单队连战」模式时，每个关卡开始前角色耐久值及各类状态均将重置。\n--「多队出击」为不同队伍挑战各个关卡。选择「多队出击」模式时，可获得额外奖励。\n\n·指挥官可以通过作战模式获取「白夜山庄纪实」，累计收集「怪谈纪实」可获得角色<color=#92fc63>「格里芬」</color>、装备<color=#92fc63>「试作型双联装234mm主炮」</color>在内的大量奖励。\n\n·完成【剧情模式】的全部内容后，可获得限定纪念外观<color=#92fc63>「假牙炮弹」</color>。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.EscapeManorCoreActivity_subtitle_3 = {
+		tip = "奖励汇总"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.EscapeManorCoreActivity_subtitle_2 = {
+		tip = "逃生补给站"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tech_character_get = {
+		tip = "角色已获得"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.spece_illegal_tip = {
+		tip = "不能使用空格"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.grapihcs3d_setting_common_unstuck = {
+		tip = "脱离卡死"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.extra_chapter_socre_tip = {
+		tip = "本次挑战积分：<color=#92fc63>$1</color>\n\n历史最高积分：<color=#92fc63>$2</color>\n\n$3"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["260806_story_title_en"] = {
+		tip = "fateful encounter"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_quick_change_noequip = {
+		tip = "缺少可替换的装备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_text_yunxian_2 = {
+		tip = "驱除部分黑色气息，无形投影的<color=#f1f102>防御永久下降</color>了！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.Outpost_20260806_rule = {
+		tip = "※任务可同步记录达成条件，但需按日程顺序领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_backyardGranaryLayer_noTimer = {
+		tip = "<color=#92fc63>添加食物</color>可让大家回复疲劳和获得经验哦"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.apply_permission_camera_tip2 = {
+		tip = "您关闭了相机权限，需要到setting界面确认权限开启"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.StarsCityCoreActivityUI_subtitle_3 = {
+		tip = "律动储物间"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.StarsCityCoreActivityUI_subtitle_2 = {
+		tip = "有客自来"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_backyardScene_Disable_Rotation = {
+		tip = "该家具无法旋转"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.login_game_not_ready = {
+		tip = "游戏服务器尚未开放"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_personal_id2_tag1 = {
+		tip = "内向"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_label_unlimt_cnt = {
+		tip = "可重复兑换"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_event_exist_same_kind_ship = {
+		tip = "不能存在多个同名的舰船"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.multiple_sorties_stop_tip = {
+		tip = "<color=#92fc63>连续作战</color>已中止，将在本次战斗结算后退出"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tec_tendency_3 = {
+		tip = "科研三期"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.chapter_tip_change_special_ban = {
+		tip = "当前不满足特殊阵型条件"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_post_btn_set_meal = {
+		tip = "套餐图鉴"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.activity_1024_memory = {
+		tip = "道具数量不足，完成活动任务可获取「假日故事页」"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_boss_title_spend_time = {
+		tip = "所需时间"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_buildShipImmediately_error_finished = {
+		tip = "建造已完成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.DreamTourCoreActivity_subtitle_2 = {
+		tip = "美梦补给站"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.DreamTourCoreActivity_subtitle_1 = {
+		tip = "美梦巡演奇妙夜"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.yearly_sign_in = {
+		tip = "年度累计签到"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blueprint_exchange_fate_unlock_over = {
+		tip = "兑换的<color=#22ff22>$1</color>超出所需数量<color=#ff5c5c>$2张</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.escape_series_pt = {
+		tip = "累计：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_comingSoon = {
+		tip = "敬请期待"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.bossrush_act_remaster_close_prev_one_tip = {
+		tip = "确认要开启该档案吗？当前开启的旧档案将关闭"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equip_ammo_type_8 = {
+		tip = "定深式"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_mecha_task_lock_tip = {
+		tip = "$1月$2日解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.zengke_series_rank = {
+		tip = "排行榜"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.take_nothing = {
+		tip = "没什么可领的"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_event_teleport_alter = {
+		tip = "即将前往其他海域，当前交战中的舰队将会撤退"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.level_remaster_tip1 = {
+		tip = "产出关卡："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.inform_failed = {
+		tip = "举报失败"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_favor_progress = {
+		tip = "当前进度：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_nailing_game_score = {
+		tip = "当前得分："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.report_sent_help = {
+		tip = {
+			{
+				info = "举报说明：\n1.遇到恶意发言的违规玩家，通过点击举报按钮即可对该玩家进行举报\n2.选择对应违规内容类别，如果有其他类别，请您附上投诉内容。填写完毕后点击举报即可\n3. 被举报的评论会根据违规情况进行处理，违规严重的玩家将会面临处罚"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_mecha_task_progress = {
+		tip = "当前阶段 DAY$1/$2 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_rename_success = {
+		tip = "角色更名成功！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.story_skip_confirm = {
+		tip = "还未观看过本段剧情，是否确定跳过？\n跳过的剧情可以在<color=#A1E400FF>回忆</COLOR>中回看"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.change_player_name_input_tip = {
+		tip = "输入名称"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.idolmaster_game_tip5 = {
+		tip = "分数 :"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_log_gift = {
+		tip = " 邀请你领取补给"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.zengke_series_confirm = {
+		tip = "立即前往"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_guild_res = {
+		tip = "舰队资源"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_mapbuff_tip = {
+		tip = "海域内所有敌人战斗力上升中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_dress_tag_sp_animator = {
+		tip = "专属动作"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_task_help_2308 = {
+		tip = {
+			{
+				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n    2023.7.31 0点 ~ 2023.9.30 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_status_inClass = {
+		tip = "上课中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_dress_tag_twins = {
+		tip = "双形态服装"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_aijier_bed = {
+		tip = "卧室"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ranking_word_4 = {
+		tip = "挑战分数"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ambush_display_0 = {
+		tip = "遇敌"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.littleyunxian_tip2 = {
+		tip = "累计"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_nengdai_minigame_behavior9 = {
+		tip = "洗衣服 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battlepass_main_help_2410 = {
+		tip = {
+			{
+				info = "世界巡游(2024.10.1-2024.11.30)\n\n·<color=#92fc63>开放时间</color>\n    2024.10.1 0点 ~ 2024.11.30 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达100。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>「{namecode:237}」</color>、<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>高级定向蓝图·七期</color>等奖励；\n    当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>絮弗伦换装「华美无双 </color>」、<color=#ff5c5c>钻石</color>等奖励；\n    购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n    注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>1500点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即11.30 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每周任务 \n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成大部分巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的完成券数量固定，与当前任务进度无关\n（4）「巡游任务快速完成券」不会随本期活动结束而消失\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_order_ship_sel_delegate_label = {
+		tip = "- 点击选择货运委托 -"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battlepass_main_help_2508 = {
+		tip = {
+			{
+				info = "世界巡游(2025.8.1-2025.9.30)\n\n·<color=#92fc63>开放时间</color>\n 2025.8.1 0点 ~ 2025.9.30 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达100。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>「敦刻尔克·META」</color>、<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>高级定向蓝图·八期</color>等奖励；\n 当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>蒙彼利埃换装「微醺时的降温措施 </color>」、<color=#ff5c5c>钻石</color>等奖励；\n 购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n 注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>1500点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即9.30 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每周任务 \n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成大部分巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的完成券数量固定，与当前任务进度无关\n（4）「巡游任务快速完成券」不会随本期活动结束而消失\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tag_ship_locked = {
+		tip = "图鉴未解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_automode_treasure_2 = {
+		tip = "使用隐秘海域信息记录仪后解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.feast_invitation_part2 = {
+		tip = "城堡宴会的邀请函，凑近了还能闻到淡淡的墨香，使用了名贵的纸张进行制作，表面的花纹与烫金字体等尽显华丽。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.main_3 = {
+		tip = "主界\n面 3"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tolovegame_buff_name_3 = {
+		tip = "时限 up！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveletter_recover_text2 = {
+		tip = "请选择<color=#ffde38>恢复年份</color>。选择后，邮箱收藏室将获得一封由<color=#ffde38>$1</color>角色向您发送的所选年份情人节邮件（不包含附件内容）\n*每件情人节礼物的恢复邮件功能仅能使用一次"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_dresscolorunlock_tips = {
+		tip = "解锁消耗"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.clue_buff_ticket_tips = {
+		tip = "勾选使用道具，通关后可以获得一份额外掉落"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.hotspring_shop_touch2 = {
+		tip = "再、再怎么请求，奖品也不能白送的喵！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cattery_remove_commander_success = {
+		tip = "移除指挥喵成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_status_series_enemy = {
+		tip = "特别行动中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipment_design_btn_skip = {
+		tip = "前往"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_instruction_submarine_7 = {
+		tip = "是否消耗$1行动力，\n为潜艇舰队补充弹药并恢复状态？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.charge_extra_gem_tip = {
+		tip = "额外赠送$1钻石"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipment_design_btn_fold = {
+		tip = "收起"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_combo_produced_times = {
+		tip = "$1次"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipment_design_btn_expand = {
+		tip = "展开"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_shipInfoScene_equipUnlockSlostYesText = {
+		tip = "强化角色"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.main_notificationLayer_quest_deletFriend = {
+		tip = "您是否确认要删除好友<color=#92fc63>「$1」</color>？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_new_static = {
+		tip = "静态"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipment_design_tech = {
+		tip = "军部研究室：科研项目研发"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.destroy_eliteequipment_tip = {
+		tip = "拆解装备中有$1的装备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_level_max = {
+		tip = "购物中心已达到最高等级"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ryza_composite_confirm_single = {
+		tip = "是否确认调合 $1？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.pre_combat_vanguard = {
+		tip = "先锋舰队"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.Outpost_20260514_Detail = {
+		tip = "查看详情"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tactics_lesson_system_introduce = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/tactics",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.resource_clear_gallery = {
+		tip = "是否清理所有插画资源？\n资源大小：$1\n（清理完成后查看插画需要重新下载资源）"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_end_subtitle2 = {
+		tip = "战术研习"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.five_shujuhuigu = {
+		tip = "暂未开放"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.file_down_mgr_error = {
+		tip = "资源下载失败:$1\n错误代码:$2\n是否重试?"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_boss_lefttime = {
+		tip = "$1天"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.grapihcs3d_setting_global_illumination_optionname0 = {
+		tip = "低"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_not_found_theme_template = {
+		tip = "未搜索到对应主题"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_cruise_due_tips = {
+		tip = "$1剩余$2天结束，注意关注阶段和奖励领取情况哦！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.main_silent_tip_6 = {
+		tip = "个岗位空缺中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ranking_word_2 = {
+		tip = "收藏率"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_own_favor = {
+		tip = "拥有该角色，增加100点契合度"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.anniversary_nine_main_page = {
+		tip = "纪念手册"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.AnniversaryNineCoreActivityUI_subtitle_3 = {
+		tip = "动员指令"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_agora_no_pos_place = {
+		tip = "没有可以保存的位置"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_reset_3 = {
+		tip = "再次进入大型作战后重置生效"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.AnniversaryNineCoreActivityUI_subtitle_1 = {
+		tip = "九周年纪念签到"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.home = {
+		tip = "回港"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.GeZiURCoreActivityUI_subtitle_3 = {
+		tip = "UR兑换"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.GeZiURCoreActivityUI_subtitle_2 = {
+		tip = "深潜补给站"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.simulation_advantage_counting = {
+		tip = "$1秒后敌军将启用特别战术"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.avatar_upgrad_3 = {
+		tip = "满星"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.GeZiURCoreActivityUI_subtitle_1 = {
+		tip = "圣印前的同盟"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_dress_save2 = {
+		tip = "保存成功，未拥有装扮已自动卸下"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_continue_to_unlock = {
+		tip = "提升购物中心等级后解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.anniversary_task_title_13 = {
+		tip = "你的背影，就在前方，只要再走一小步，我就能搭上你的肩膀"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mktea_5 = {
+		tip = "最后是辉锅，将茶叶的香气和形态炒至最理想的状态，使其色泽绿润，叶片扁平光滑。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cumulative_victory_now_tip = {
+		tip = "当前胜利次数："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equip_info_5 = {
+		tip = "弹药"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_sirius_bath = {
+		tip = "换衣间"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_operation = {
+		tip = "参与行动"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.report_type_other = {
+		tip = "其他"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.common_get_player_info_erro = {
+		tip = "获取玩家信息错误"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.course_state_rest = {
+		tip = "下课时间"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_tech_detail_unlocktitle = {
+		tip = "解锁条件"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_manage_food_cnt = {
+		tip = "餐品数量"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.sham_enter_error_friend_ship_expired = {
+		tip = "好友支援角色已经变更，请重新选取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_result_toggle_off = {
+		tip = "水 面 编 队"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.extra_chapter_locked_tip_1 = {
+		tip = "需要通关普通模式才能开启ex关卡"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.fur_onekey_buy = {
+		tip = "购买整套"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.without_ship_to_wear = {
+		tip = "没有可换装的角色"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_select_role = {
+		tip = "选择要面试的幽影"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.memory_filter_title_2 = {
+		tip = "FILTER"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.memory_filter_title_1 = {
+		tip = "筛选"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_day = {
+		tip = "日"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.lose_condition_display_quanmie = {
+		tip = "我方舰队全灭"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.memory_filter_option_5 = {
+		tip = "已解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_plan_check_tip2 = {
+		tip = "行程不满足前置属性"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.fengfanV3_20251023_Sidebar3 = {
+		tip = "鬼怪故事集Ⅱ"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backhill_campusfestival_tip = {
+		tip = {
+			{
+				info = "活动时间：2022.9.15-10.13\n活动规则：\n1.<color=#92fc63>9月21日</color>为止每天零点解锁1个任务，完成活动任务可以获得「装饰用品」及奖励，活动任务可累积\n2.消耗「装饰用品」可以在啾啾学园庆典中升级建筑，每种建筑会提供不同的BUFF加成\n3.每种建筑分为三个等级，随着等级的提升，提供的BUFF加成也会增加\n4.可升级建筑有四种：\n主教学楼\n校园商街\n演唱台\n占卜屋\n5.活动期间每日可获得一次可用次数，可用次数最多可以叠加7次\n6.在有可用次数的情况下参与甜品大作战会消耗掉可用次数并获得签到次数，集齐7次签到次数可以获得<color=#92fc63>「庆典邀请函」</color>\n7.可用次数可以在啾啾学园庆典页面右侧看到，签到进度可以通过点击啾啾学园庆典页面「邀请函」按钮查看\n8.在没有可用次数的情况下进行甜品大作战不会获得签到次数"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_result_dead_score = {
+		tip = "我方阵亡*$1："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.memory_filter_option_4 = {
+		tip = "可解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.LiquorFloor_story_title_3 = {
+		tip = "神秘邂逅"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guide_cruise_title = {
+		tip = "世界巡游"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tec_notice_not_open_tip = {
+		tip = "完成前一阶段所有研发加速任务后开启"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.jp6th_spring_tip1 = {
+		tip = "是否消耗1个温泉手牌<icon name=wenquanshoupai w=0.7 h=0.7/>扩建温泉?"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.file_down_mgr_progress = {
+		tip = "$1/$2"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_left_supply_day = {
+		tip = "剩余$1天"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_agora_btn_label_clear = {
+		tip = "清空"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_propose_tiara_tip = {
+		tip = "为她戴上誓约之冠吧"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_default_callname = {
+		tip = "指挥官"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_time_remaining_tip = {
+		tip = "作战剩余时间:"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tips_summergame_exit = {
+		tip = "游戏正在进行中，现在离开将无法保存进度，是否确认离开？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.random_ship_custom_mode_main_button_remove = {
+		tip = "移除"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.compensate_ui_nothing2 = {
+		tip = "No compensation received yet"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.course_sunday_tip = {
+		tip = "学生自主学习，出击熟练度获取比例翻倍"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_equip_to_fleet_erro = {
+		tip = "装备指挥喵失败$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_data_Invite_lack = {
+		tip = "邀请角色数量不足"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.islandnode_tips8 = {
+		tip = "事件未解锁，指挥官可以通过升级海岛据点、推进主线事件来解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.help_supportfleet_16 = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/supportfleet_help1",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/supportfleet_help_16",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.eventshop_time_hint2 = {
+		tip = "兑换时间截止至$1 24时"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equip_share_label_3 = {
+		tip = "重型护甲"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_setting_submititem = {
+		tip = "自律时自动提交道具"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.sort_minigame_help = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/sortgame_help1",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/sortgame_help2",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/sortgame_help3",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_ship_in_assult_fleet = {
+		tip = "该舰船在大舰队作战攻坚队中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.meta_unlock_skill_select = {
+		tip = "请先选择一种材料(未使用)"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blueprint_simulation_confirm_19906 = {
+		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n试作型三联装406mm/45主炮Mk7\n双联装127mm高平两用炮Mk12\n四联40mm博福斯对空机炮\n</color></size>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.levelScene_remaster_do_not_open = {
+		tip = "该关卡尚未开放，敬请期待"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_pressing = {
+		tip = "压制统计"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_shop_preview_tip = {
+		tip = "重置后可购买商品预览"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blueprint_simulation_confirm_49903 = {
+		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n三联装SKC25式150mm主炮\n四联装533mm磁性鱼雷\n双联105mmSKC高炮\n</color></size>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.Normalbuild_URexchange_text2 = {
+		tip = "累计点数"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.intimacy_desc_3 = {
+		tip = "$1觉得你是值得信赖的指挥官"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_bag_empty_tip = {
+		tip = "-暂未获得任何道具-"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_agora_max_level = {
+		tip = "已是最大等级"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equip_info_13 = {
+		tip = "特性"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_talent_learn_erro = {
+		tip = "天赋学习失败：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ambush_display_5 = {
+		tip = "较高"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.secretary_unlock2 = {
+		tip = "完成关卡3-4后解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loading_quit_tip = {
+		tip = "退出自定义模式后，将随机选用系统默认过场图，确认退出吗？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.random_ship_off = {
+		tip = "已关闭随机秘书组功能，秘书组角色已还原"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.sham_friend_ship_tip = {
+		tip = "未选择外援，进入后将无法修改，是否确认？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_hunting_level_tips = {
+		tip = "当前狩猎范围等级仅包括突破、装备增加的狩猎范围等级，最大为Lv5"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_manage_sel_worker = {
+		tip = "选择员工"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_room_filter7 = {
+		tip = "所有状态"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.luckybag_skin_islive2d = {
+		tip = "Live 2d"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.venusvolleyball_return_tip = {
+		tip = "是否退出游戏？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_manage_view = {
+		tip = "经营情况"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loading_pic_tip = {
+		tip = "当前修改未保存，是否确认退出？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loading_pic_chosen = {
+		tip = "已选择图片"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loading_start_set = {
+		tip = "开启自定义设置"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_reset_talent_erro = {
+		tip = "重置天赋失败$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_buy = {
+		tip = "购买"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.snowball_help = {
+		tip = {
+			{
+				info = "活动规则：\n1.<color=#92fc63>1月4日</color>为止每日0点开放<color=#92fc63>1</color>场新的比赛，总计<color=#92fc63>7</color>场，可累\n计。全部完成后可以获得<color=#92fc63>桸</color>限定换装<color=#92fc63>「迎春的神乐舞」</color>\n2.指挥官每完成1场新的比赛还可以获得2次敲钟祈福次数，\n<color=#ff5c5c>最多可获得14次敲钟祈福有效次数</color>，花费物资消耗敲钟祈\n福次数可以获得不同效果\n游戏规则：\n1.指挥官需要点击左侧按钮控制小人上下移动躲避敌方雪\n球，被雪球击中会扣除生命值，生命值耗尽游戏结束。\n2.指挥官点击敌方小人即可使用雪球攻击，击中不同敌人\n会获得不同分数。\n特别注意：击中乱入场地的无辜路人会扣分哦！\n得分规则：\n击中：樟、松、楙、橗、椿、莲 <color=#92fc63>加100分</color>\n击中：皇家方舟 <color=#92fc63>加200分</color>\n击中：挖矿啾啾、梿 <color=#ff5c5c>扣50分</color>\n3.画面右侧支援槽会随着时间上涨，当支援槽涨满时指挥\n官可以点击支援槽呼叫空袭支援。空袭支援会清除当前场\n上敌方雪球并对敌人进行雪球轰炸\n4.指挥官生命值耗尽结束游戏或是点击游戏内退出按钮退\n出游戏都视为完成游戏。因为其他原因中途退出游戏则算\n作未完成游戏"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_fire_erro = {
+		tip = "大舰队成员开除失败"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.card_pairs_help_tip = {
+		tip = {
+			{
+				info = "活动规则："
+			},
+			{
+				info = "    <color=#A1E400FF>1.活动期间每天0:00:00增加一次可获得[月饼]的次数</color>"
+			},
+			{
+				info = "    2.翻开两张相同的牌时即可消除这两张牌"
+			},
+			{
+				info = "    3.当玩家开始翻动卡牌时，计时器才会开始计时"
+			},
+			{
+				info = "    4.当所有牌消除完后，如果拥有可获得[月饼]的次数，\n       可获得一个[月饼]，并消耗一次次数"
+			},
+			{
+				info = "    5.当所有牌消除完后，点击任意区域可以开启一轮新\n       的游戏"
+			},
+			{
+				info = "    6.获得七个[月饼]会自动获得换装[月饼、不来一点吗？]"
+			},
+			{
+				info = "    7.重复进行游戏会记录玩家的最佳成绩并在活动页面\n       显示"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_formationUI_fleetName_2 = {
+		tip = "T2 疗养中心(正午)"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.map_event_open = {
+		tip = "拦截机关已启动"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_minigame_button1 = {
+		tip = "游戏"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_benefit_moeny_effect = {
+		tip = "当前金钱获取量加成： "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_live2dfiles_checkfailed = {
+		tip = "Live2D角色包校验失败"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_guide_character_en = {
+		tip = "CHARACTER"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.friend_sendFriendMsg_error_noFriend = {
+		tip = "对方不是您的好友"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battlepass_main_tip_2502 = {
+		tip = "2025/2/1-2025/3/31期间，完成巡游任务累计<icon name=pt w=0.5 h=0.5/>可获取<color=#854747>「博尔扎诺·META」</color>在内的丰富奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loading_picture_lack = {
+		tip = "未开启自定义过场图"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.black5_bundle_receive = {
+		tip = "领取奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.returner_match_tip = {
+		tip = "匹配后,您将随机绑定一名系统中召集者的UID信息,点击确定后直接绑定<color=#FF5C5C>无法变更</color>,是否确定绑定？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_get_all_btn = {
+		tip = "全部领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_order_need_staff_header = {
+		tip = "需求店员数量："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_attr_hit = {
+		tip = "命中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_guide_character_help = {
+		tip = "信息"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.launch_ball_hatsuduki_skill_1_desc = {
+		tip = "百鬼退散：5秒内射出的所有符咒会对轨道上的其他妖怪产生击退效果"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_award_get = {
+		tip = "已领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blueprint_max_level_tip = {
+		tip = "已达最大等级"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_tip_upgrade = {
+		tip = "-特许巡游奖励-"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ninja_buff_effect7 = {
+		tip = "战备建筑\n造成伤害+$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battlepass_main_tip_2406 = {
+		tip = "2024/6/1-2024/7/31期间，完成巡游任务累计<icon name=pt w=0.5 h=0.5/>可获取<color=#854747>「福煦·META」</color>在内的丰富奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_impeach_tip = {
+		tip = "确定弹劾司令？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.index_shipType_zhanLie = {
+		tip = "战列"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_formationUI_fleetName6 = {
+		tip = "第六舰队"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_change_order_sure = {
+		tip = "该店员当前正在啾啾定制订单，无法被分配到本层"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_goods_left_day = {
+		tip = "剩余$1天"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_right_title_summary = {
+		tip = "升级条件"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_upgrade_title = {
+		tip = "购物中心等级提升！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.help_shipblueprintui = {
+		tip = {
+			{
+				info = "\n开始研究\n1. 开始方案舰的研究之前，需要满足对应方案舰的研究前置条件\n2. 研究前置条件会显示在画面中央\n3. 当满足前置条件后，点击开始研究按钮，即可开始研究\n4. 方案舰同时只能研究一艘\n\n研究任务\n1. 开始研究后，需要完成指定方案舰的所有研究任务才能获得该方案舰\n2. 研究任务每24小时解锁一个\n3. 第一个研究任务在开始研究后默认解锁\n4. 部分研究任务有前置任务，必须完成前置任务后才能开展后续的任务\n\n切换研究对象\n1. 在研究过程中，可以切换研究其他方案舰\n2. 切换后，原先的方案舰的研究任务解锁进度、任务完成进度会被暂停\n3. 切换研究对象后，需要等待24小时后才能再次切换研究对象\n\n完成研究\n1. 当完成方案舰的所有研究任务后，即可获得该方案舰，并解锁该方案舰的开发功能\n2. 完成研究后，需要手动指定新的研究对象\n\n进行开发\n1. 获得方案舰后，会解锁该方案舰的开发功能\n2. 通常情况下，开发需要消耗对应方案舰的蓝图，当没有蓝图时无法进行开发\n3. 蓝图主要在军部科研室中通过完成科研项目获得\n4. 开发可以提高方案舰的能力，到开发等级达到指定等级后，还能解锁开发加成能力\n\n物资追赶\n1. 方案舰角色开放达到一定时间后，将会解锁物资追赶功能\n2. 解锁物资追赶功能的方案舰，当没有蓝图可以进行开发时，可以使用物资替代蓝图进行开发，根据稀有度不同所需物资价格不同\n3. 物资追赶每日有折扣次数，根据方案舰稀有度分别计数\n\n最高方案\n免费-2次，1折-2次，2折-3次，4折-3次，7折-5次\n决战方案\n免费-2次，1折-4次，2折-4次，5折-5次\n  *折扣次数所有同稀有度的方案舰共享，每日凌晨4点重置\n4. 《天运拟合》系统同样可使用物资代替蓝图提升完成度，折扣次数与通常开发共用\n\n5. 换装投影\n1.换装投影是针对方案舰研发的新功能，目前只有方案舰可以使用；\n2.投影可以加入秘书组，可以共享方案舰的所有已拥有换装，方便指挥官同时展示方案舰的多种换装；\n3.完成投影制作任务即可获得投影；\n4.投影管理界面有两个入口，分别在角色换装界面和开发船坞界面。\n"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.text_confirm = {
+		tip = "确 定"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.notify_clock_tip = {
+		tip = "未开启闹钟权限，无法进行通知"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.attr_durability = {
+		tip = "耐久"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_order_btn_start = {
+		tip = "开始制作"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_shop_gift = {
+		tip = "是否花费$1 <color=#169fff>$2</color> 购买<color=#169fff>$3</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_schedule_sure_tip2 = {
+		tip = "存在未消耗的行动力，是否确认进入下一回合？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.special_animal2 = {
+		tip = "[朴的可爱<怪奇>生物图鉴No.2]\n鲸头鹳ESP：发呆时会使出超能力的鲸头鹳，身体周围包裹着能量"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_order_btn_doing = {
+		tip = "定制中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_remove_floor_sure = {
+		tip = "该店员正在购物中心服务，是否确认将其分配到啾啾定制中？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_staff_in_order = {
+		tip = "定制中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_formationUI_fleetName_normal = {
+		tip = "普通舰队"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_privatechat_telephone_call = {
+		tip = "语音通话"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_staff_in_floor = {
+		tip = "工作中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_rank_b = {
+		tip = "B"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.springfes_tips1 = {
+		tip = {
+			{
+				info = "活动时间：<color=#92fc63>2022.1.27-2022.2.10</color>\n活动简介：\n<color=#92fc63>「抚顺大冒险III」</color>：参与小游戏获取限定角色<color=#92fc63>「抚顺」</color>\n<color=#92fc63>「海天与海祈的画中世界」</color>：参与活动获取限定角色<color=#92fc63>「海天」</color>与<color=#92fc63>「海祈」</color>\n<color=#92fc63>「绘图日记」</color>：参与活动获取限定角色<color=#92fc63>「鞍山」</color>\n<color=#92fc63>「龙腾虎跃」</color>：参与活动获取鞍山、长春<color=#92fc63>专属改造道具</color>\n<color=#92fc63>「啾啾大酒楼」</color>：参与活动开启红包获取丰厚奖励\n<color=#92fc63>「换装商店」</color>：购买春节限时换装\n<color=#92fc63>「限时建造」</color>：建造限时角色"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_rank_s = {
+		tip = "S"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.grapihcs3d_setting_bloom_intensity = {
+		tip = "辉光强度"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_preCombatLayer_clear_confirm = {
+		tip = "是否确定要清除已经选择的编队？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_intimacy = {
+		tip = "亲密度"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_name_invaild = {
+		tip = "该名字已被占用"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.levelScene_nothing = {
+		tip = "什么也没有"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_theme = {
+		tip = "主题"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.workbench_need_materials = {
+		tip = "消耗材料"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.danmachi_award_2 = {
+		tip = "家具"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.pray_cant_tips = {
+		tip = "送出贺卡可以获取心愿有效次数"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_text_tianchengCV_2 = {
+		tip = "「啊——<color=#ff1800>彼岸之花</color>，尽情燃烧吧！」"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.like_ship_success = {
+		tip = "操作成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_privatechat_video_call = {
+		tip = "视频通话"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveletter2018_ui_tips = {
+		tip = "情人节礼物切换成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_minigame_again = {
+		tip = "再来一局"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.login_loginMediator_kickTimeError = {
+		tip = "离线时间过长"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_seek_game_tip = {
+		tip = "请小心避开四周的警报装置"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.icecreamgame_tip = {
+		tip = {
+			{
+				info = "活动规则：\n1.<color=#92fc63>8月24日</color>为止每日0点开放<color=#92fc63>1</color>场新的游戏，总计<color=#92fc63>7</color>场，可累计。完成游戏可以获得限定头像框在内的丰富奖励。\n\n游戏规则：\n1.店长需要根据客人们的需求在规定的时间内制作冰淇淋；如果超过时间或者不符合客人们的需求就会判定为失败\n\n2.选择冰淇淋的口味和配料制作冰淇淋，每种冰淇淋的口味和配料选择次数有限，到达规定的次数就会制作成冰淇淋交给客人\n\n3.根据制作的冰淇淋客人们会有不同的表现，也会有相应的评价分数\n\n4.冰淇淋口味100分，配料50分，顺序20分，制作剩余时间也会转换为分数；冰淇淋难度分为简单、一般、困难三种类型\n\n5.时间归零或点击游戏内退出按钮均视为游戏完成。因为其他原因中途退出游戏则视为未完成。\n\n特殊效果：\n1.完美制作困难冰淇淋的时候有概率触发，下一次冰淇淋制作时间减缓90%，持续4秒，触发之后冷却时间为5秒\n\n2.连续2次制作的冰淇淋符合客人的需求，下一位客人的等待时间增加2秒\n\n3.连续2次达成同一位客人的需求，下一位客人的评价分数增加100%（每位客人每场小游戏仅能触发一次）"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.yingrui_nianye = {
+		tip = "完成了~新年怎么能少了一点甜味呢？ "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mail_manage_3 = {
+		tip = "没有符合条件的邮件"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_balance_header = {
+		tip = "剩余享梦心情"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.expedition_award_tip = {
+		tip = "指挥官不在的这段时间探险队带回来了一些材料："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_total_income_header = {
+		tip = "总收入"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equip_ammo_type_3 = {
+		tip = "通常弹"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.fengfanV3_20251023_jinianshouce = {
+		tip = "纪念手册"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_gem = {
+		tip = "钻石"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.liner_event_reasoning_title = {
+		tip = "神秘事件调查"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_policy_relax = {
+		tip = "休闲舰队"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_floor_income_header = {
+		tip = "$1层收入"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["2023Valentine_minigame_a"] = {
+		tip = "这份巧克力看起来相当不错呢！指挥官，请第一时间品尝一下吧！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.event_ui_start = {
+		tip = "开始"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commission_idle = {
+		tip = "空闲中..."
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.area_yinmi = {
+		tip = "隐秘海域"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.multiple_sorties_challenge_ticket_use = {
+		tip = "自动使用"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.danmachi_award_get = {
+		tip = "已获得"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_season_shop_stage2 = {
+		tip = "阶段二"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_own1 = {
+		tip = "拥有："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.vote_primary_rule = {
+		tip = "一期投票文案废弃废弃废弃 看到这个需要检查   <size=20>预选赛</size>\n<size=19>将所有角色随机分为四组，每组进行为期5天的人气投票，根据全服务器投票结果从每个小组中选出3名得票最多的角色，共12名进入决赛阶段</size>\n\n<size=20>决赛投票</size>\n<size=19>预选赛中诞生的12名人气角色，将进行为期10天的决赛投票，该阶段之前累积的投票数量清零</size>\n\n<size=20>活动奖励</size>\n<size=19>将根据决赛排名优先制作角色的誓约换装（如果获得冠军的角色已有誓约换装，原则上誓约制作权顺延一位）</size>\n\n<size=20>选票获取</size>\n<size=19>25级以上玩家每天可以通过活动任务获得选票，普通选票限当天使用\n真爱选票可以保留至决赛，只有当日进行过普通投票的角色，才能进行真爱投票</size>\n\n<size=20>同票规则</size>\n<size=19>当小组赛、决赛最终排名出现影响结果的同票情况时，以最后被投票的角色优先</size>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_season_review_relax = {
+		tip = "成就"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.sculpture_drawline_done = {
+		tip = "一番忙碌后，所有部件都按照设计图制作完了！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_boss_formation_exist_event_ship = {
+		tip = "$1正在执行军事委托中，无法参与首领战"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_chara_gather_tag_1 = {
+		tip = "野外采集物"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.channel_name_3 = {
+		tip = "公告"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.attribute_speciality = {
+		tip = "特性"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.attribute_armor = {
+		tip = "装甲"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.building_upgrade_tip = {
+		tip = "是否升级？升级会消耗对应材料"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_round_header = {
+		tip = "回合数："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_right_title_upgrade = {
+		tip = "购物中心总览"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_order_need_attrs_header = {
+		tip = "需求店员属性："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ryza_composite_confirm = {
+		tip = "是否确认调合 $1 * $2？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.attribute_speed = {
+		tip = "航速"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_new_coupon_tip2 = {
+		tip = "$1换装$2\n"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.PopularityVoteAwardMainPage_desc = {
+		tip = "<color=#5c83ac>活动期间可领取，以人气投票2025投票第一名\n[长风]、[金狮]、[阿尔萨斯]\n为主题制作的<color=#1450d4>特殊外观奖励</color>\n完成活动任务，累积<icon name=pt w=0.4 h=0.4/>还可获得<color=#1450d4>过场图</color>等奖励</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.login_newPlayerScene_word_biaoqiang = {
+		tip = "指挥官，标枪已经告诉你名字了，你不告诉我你的名字可不公平哦~"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_season_charts_ranking = {
+		tip = "开发排名"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_shop_others = {
+		tip = "其他"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guide_world_title = {
+		tip = "大型作战"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_point_name_type3 = {
+		tip = "同游见闻"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.skinatlas_search_result_is_empty = {
+		tip = "未找到符合条件的换装"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.chargetip_giftpackage = {
+		tip = "购买成功！放入邮箱中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.buy_item_quest = {
+		tip = "是否购买该商品？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_point_name_type2 = {
+		tip = "旅途纪行"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_remould_warning_101994 = {
+		tip = "此次改造操作将消耗<color=#92fc63>电气增幅装置</color>\n是否确认继续操作？\n改造后 <color=#92fc63>【防空炮底座+1】、【装备特殊反潜武器】</color>\n技能<color=#92fc63>【彩虹计划】</color>将升级为<color=#92fc63>【彩虹计划·改】</color>\n技能<color=#92fc63>【专属弹幕-埃尔德里奇II】</color>\n将升级为<color=#92fc63>【专属弹幕-埃尔德里奇III】</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveactivity_ui_4 = {
+		tip = "是否给予$1额外甜蜜回忆。\n 甜蜜回忆给予后无法进行更改。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.zengke_series_sp = {
+		tip = "S.P"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.five_duomaomao = {
+		tip = {
+			{
+				info = "活动规则：\n1.<color=#92fc63>6月1日</color>为止每日0点开放<color=#92fc63>1</color>场新游戏，总计<color=#92fc63>7</color>场，可累计。完成7场游戏可以获得包括限定家具在内的丰富奖励。\n游戏规则：\n1.每局游戏持续60S，60S时间结束即为游戏结束\n2.游戏进行时会从家具各处出现躲猫猫的角色，<color=#92fc63>点击抓住出现的角色即可获得积分</color>\n3.抓住躲藏角色会获得100分，在2S内成功抓住躲藏角色会额外获得50分，可叠加至高300分；抓住跑动角色会获得400分\n4.完成游戏或点击游戏内退出按钮均视为游戏完成。因为其他原因中途退出游戏则视为未完成。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["260514_story_title_en"] = {
+		tip = "Omen in dust spot"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_remould_material_ship_on_exist = {
+		tip = "材料船不存在"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["260514_story_title"] = {
+		tip = "灰点预兆"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tec_target_catchup_all_finish_tip = {
+		tip = "定向追赶已完成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.littleMusashi_npc = {
+		tip = {
+			{
+				info = "尚未成熟的守护者说明："
+			},
+			{
+				info = "1.活动期间，玩家可获得临时npc角色「小鳄」，临时角色不可誓约、不可退役、不可被选为强化突破材料。"
+			},
+			{
+				info = "2.活动期间，完成活动任务，可获得临时npc角色「小鳄」的友好度。"
+			},
+			{
+				info = "3.5月6日为止，每日解锁1个可达成的友好度阶段。"
+			},
+			{
+				info = "4.在活动结束前累计获得10000点友好度，可领取奖励并将临时角色「小鳄」转化为永久角色。"
+			},
+			{
+				info = "5.在活动结束后，未完成转化的临时角色「小鳄」将离开港区，不返还已经消耗的强化、突破等培养材料。"
+			},
+			{
+				info = "6.npc角色无法参与大型作战。"
+			},
+			{
+				info = "7.npc角色无法参与大舰队作战中的事件派遣、攻坚队和首领战。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_title_2606 = {
+		tip = "世界巡游·第二十九期"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_spoperation_item_2611_2 = {
+		tip = "水仙花"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equip_skin_detail_tip = {
+		tip = "可能获得以下外观装备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_new_gem_transform = {
+		tip = "如果该换装已拥有，则会转化为等价钻石"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.juese_tiyan = {
+		tip = "是否开始角色体验关卡？（体验关卡中我方舰船属性仅供参考，<color=#ff5c5c>实际性能以获得舰船为准</color>）"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_operation_event_occurrence = {
+		tip = "大舰队作战中有新的事件可以派遣，请前往确认"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.login_createNewPlayer_error = {
+		tip = "注册失败:"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battlepass_main_tip_2606 = {
+		tip = "2026/6/1-2026/7/31期间，完成巡游任务累计<icon name=pt w=0.5 h=0.5/>可获取<color=#854747>「阿尔伯缇娜·META」</color>在内的丰富奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.exchange_code_outside_valid_period = {
+		tip = "兑换开放时间为$1至$2"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.brs_reward_tip_2 = {
+		tip = "前往"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.buy_furniture_overtime = {
+		tip = "当前时间不能购买该家具"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.player_changeManifesto_error = {
+		tip = "宣言更换失败:"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.meta_tactics_switch = {
+		tip = "研习技能"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["card_battle_card details_deck"] = {
+		tip = "待抽取指令 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.exchange_code_skin_tip = {
+		tip = "换装"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.exchange_code_after_time = {
+		tip = "兑换码已过期"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_event_start_tip2 = {
+		tip = "已有正在进行的作战，无法开启作战，点击确定"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_get = {
+		tip = "是否消耗$1物资购买$2个喵箱？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.exchange_code_before_time = {
+		tip = "未到该兑换码生效时间，请在兑换开放时间内使用。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_ship_newskill_unlock = {
+		tip = "技能解锁："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_3Dshop_last = {
+		tip = "(剩余:$1)"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.personal_info_title = {
+		tip = "基础信息"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_dress_no_item = {
+		tip = "暂无该分类装扮"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_consume = {
+		tip = "消耗"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_preCombatLayer_destory_transport_ship = {
+		tip = "至少摧毁$1艘运输舰"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_status_rest = {
+		tip = "休息中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_chara_attribute3 = {
+		tip = "养护"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.bulin_tip5 = {
+		tip = "出击喵！目标1-4喵！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_card_edit_name = {
+		tip = "修改名称"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.exchange_code_error_16 = {
+		tip = "当前账号已达到该礼包码兑换上限，无法再次兑换。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_text_bisimaiz_3 = {
+		tip = "当前空间侵蚀等级为<color=#f1f102>2</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.help_oil_buy_limit = {
+		tip = {
+			{
+				line = true,
+				info = "                                     今日购买次数已用尽",
+				icon = {
+					path = "",
+					atlas = "helpbg/nooil",
+					posY = -41,
+					scale = 1,
+					posX = 30
+				}
+			},
+			disableScroll = true,
+			helpbg = true,
+			helpSize = {
+				y = 264
+			},
+			windowSize = {
+				y = 440
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_limit_notice = {
+		tip = "*不计算潜艇舰队的数据"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.exchange_code_skin = {
+		tip = "<color=#FF4A45>检测到您已经拥有该换装，继续兑换将转换为钻石</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_dress_color_unlock = {
+		tip = "已解锁颜色 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_lock_done = {
+		tip = "锁定成功！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.worldinpicture_not_area_can_draw = {
+		tip = "当前没有可绘制区域"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_traning_tip = {
+		tip = "训练提供对应舰船经验增长与提升少量心情恢复速度"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.exchange_code_tip = {
+		tip = "即将兑换以下物品\n"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.bar_tips_game7 = {
+		tip = "是否立即退出当前进行中的对局。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.card_puzzel_goal_en = {
+		tip = "TARGET"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.bar_tips_game6 = {
+		tip = "是否立即退出当前进行中的对局。\n强行退出会造成对局失败，无法正常获得分数。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_already_gifted = {
+		tip = "已赠送"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.yumia_atelier_tip21 = {
+		tip = "当前已达到最大可调合数量"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.event_oil_consume = {
+		tip = "本次委托需要花费<icon name=oil w=0.7 h=0.7/><color=#92fc63>$1</color>石油"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipment_max_level = {
+		tip = "装备最大等级"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.event_giveup_success = {
+		tip = "放弃委托成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.salvage_tips = {
+		tip = {
+			{
+				info = "游戏规则：\n1.屏幕内会出现不同的打捞物，点击屏幕可伸出抓钩进行打捞。部分打捞物可获得积分，部分打捞物会扣取积分。\n2.打捞物积分表：\n怀表：20秒游戏时间\n宝箱：600分\n珍珠：500分\n潜水啾：400分\n金砖：300分\n蝴蝶鱼：200分\n贝壳：200分\n鲨鱼：250分\n海龟：180分\n小丑鱼：150分\n石头：50分\n十纱：-150分\n衣玖：-100分\n双叶梦：-80分\n伊吕波：-50分\n鱼雷：-50分\n3.游戏时间归零或点击游戏内退出按钮均视为游戏完成。因为其他原因中途退出游戏则视为未完成。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.bar_tips_game4 = {
+		tip = "$1未受到惩罚,游戏继续"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.msgbox_text_noPos_intensify = {
+		tip = "强 化"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_need_star_1 = {
+		tip = "需突破至$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blueprint_simulation_confirm_49911 = {
+		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n试作舰载型La-9\n试作舰载型Ta 152C-1/R14\n试作舰载型La-9\n</color></size>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_text_bisimaiz_10 = {
+		tip = "革律翁已被击破——等等，侦测到强烈的<color=#ffc038>META</color>化波动！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_word_sbumit = {
+		tip = "交付"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.bar_tips_game2 = {
+		tip = "$1质疑失败"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.help_activitypool_1 = {
+		tip = {
+			{
+				{
+					3,
+					17260,
+					1
+				},
+				{
+					3,
+					1260,
+					1
+				}
+			},
+			{
+				{
+					3,
+					11240,
+					1
+				},
+				{
+					3,
+					16440,
+					1
+				},
+				{
+					3,
+					14340,
+					1
+				},
+				{
+					2,
+					54006,
+					1
+				},
+				{
+					2,
+					54033,
+					1
+				},
+				{
+					2,
+					54050,
+					1
+				},
+				{
+					2,
+					54016,
+					1
+				},
+				{
+					2,
+					54005,
+					1
+				},
+				{
+					2,
+					54049,
+					1
+				},
+				{
+					2,
+					54015,
+					1
+				},
+				{
+					2,
+					54004,
+					1
+				},
+				{
+					2,
+					50003,
+					1
+				},
+				{
+					2,
+					50002,
+					1
+				},
+				{
+					2,
+					50001,
+					1
+				},
+				{
+					2,
+					54014,
+					1
+				},
+				{
+					1,
+					1,
+					100
+				},
+				{
+					1,
+					2,
+					100
+				}
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_season_review_ordernum = {
+		tip = "订单数量"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_shiporder_refresh_tip1 = {
+		tip = "该货运委托已装载资材，无法更换"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.bar_tips_game1 = {
+		tip = "$1质疑成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.levelScene_tracking_error_pre_2 = {
+		tip = "通关$1或$2后开启 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.bar_ui_end1 = {
+		tip = "退出"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_remould_warning_202994 = {
+		tip = "此次改造操作将消耗<color=#92fc63>女仆长的坚守</color>\n是否确认？改造后武器效率调整为130%/155%/120%\n <color=#92fc63>【主炮底座+1】【鱼雷预装填+1】【防空炮底座+1】</color>\n技能<color=#92fc63>【烟雾弹·轻巡】</color>将升级为<color=#92fc63>【烟雾弹·贝尔法斯特】</color>\n技能<color=#92fc63>【专属弹幕-贝尔法斯特II】</color>\n将升级为<color=#92fc63>【专属弹幕-贝尔法斯特III】</color>\n"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.bar_ui_game3 = {
+		tip = "积分"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_guide_help_fish = {
+		tip = "积累收集点可以提升收藏等级，并解锁对应的收藏奖励。\n达成以下条件可以领取钓鱼收集点：\n\n1.<color=#39bfff>获取</color>鱼类：每种鱼类解锁后可领取<color=#39bfff>10</color>收集点\n2.<color=#39bfff>获取鱼类的大小皇冠</color>：获取某种鱼类的重量纪录满足大小皇冠的条件后可领取收集点，每种鱼类的大小皇冠重量条件各不相同，满足条件后会在重量纪录前显示皇冠"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_formationMediator_leastLimit = {
+		tip = "无法取消，第一舰队上必须要有舰船！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_formationUI_fleetName_13 = {
+		tip = "ESP 诊疗中心"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.yumia_stronghold_10 = {
+		tip = "制作家具"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.bar_ui_game1 = {
+		tip = "已淘汰"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.autofight_leave = {
+		tip = "离开"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_remould_warning_521014 = {
+		tip = "此次改造操作后舰艇类型变化为：\n导弹驱逐舰（主力舰队模式）\n舰船数值及特性将有部分调整\n是否确认继续操作？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.bar_ui_check2 = {
+		tip = "已获得积分"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.bar_ui_check1 = {
+		tip = "前往游戏"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.bar_ui_start2 = {
+		tip = "真实战术"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.bar_ui_start1 = {
+		tip = "真实战术"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.class_attr_proficiency = {
+		tip = "熟练度上限"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_supply_award_got = {
+		tip = "大舰队补给已领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.course_stop_confirm = {
+		tip = "是否结束当前课程，获得经验？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_matching_fail = {
+		tip = "暂无匹配玩家 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_exp_item_label_confirm = {
+		tip = "确 认"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_window_out = {
+		tip = "暂未上榜"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_3Dshop_buy_confirm = {
+		tip = "购买"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.which_day_2 = {
+		tip = "第$1天"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_chara_list_sort = {
+		tip = "排序"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_new_during_hour = {
+		tip = "剩余$1小时"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.caibulin_tip7 = {
+		tip = "从作战中搜寻线索，目标2-4Burin！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_matching2 = {
+		tip = "正在匹配中……"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.login_loginMediator_kickIntError = {
+		tip = "网络异常"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_remould_warning_303154 = {
+		tip = "此次改造操作将导致<color=#92fc63>$1</color>舰艇类型变化\n<color=#92fc63>【主炮（轻巡主炮）】</color>变更为\n<color=#92fc63>【主炮（重巡主炮）】</color>栏位<color=#92fc63><material=underline c=#92fc63 event=clickDetail>查看详情</material></color>\n<color=#92fc63>【主炮】</color>栏的装备将被卸下\n<color=#92fc63>【特殊兵装】</color>栏改造后不符合装备要求的兵装将被卸下\n是否确认继续操作？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_agora_exit_and_save = {
+		tip = "保存修改"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_matching = {
+		tip = "匹配中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["2023spring_minigame_skill_icewall_up"] = {
+		tip = "解锁冰墙，冰墙长度7格，冷却时间1秒|冰墙长度增加2格|冰墙长度增加2格"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_accept = {
+		tip = "接受"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.trade_card_tips4 = {
+		tip = "$1年$2月$3日"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_shipNation_baiYing = {
+		tip = "白鹰"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_chat = {
+		tip = "房间"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.coloring_help_tip = {
+		tip = {
+			{
+				info = "游戏规则"
+			},
+			{
+				info = "1.每张绘图日记的单元格上标注有对应的颜料编号，点击右侧对应编号的颜料即可自动进行上色。\n2.绘图区域可以通过双指拉伸或缩小。\n3.上色会对同色单元格自动上色，直到颜料耗尽或涂满。\n4.上色会消耗颜料，剩余颜料为0时不可以上色。\n5.颜料可通过活动任务累计消耗石油获得。\n6.完成上色可以获得奖励。\n7.各图完成奖励明细如下：\n\t完成图1获得T3随机教材 x2；\n\t完成图2获得红包 x1；\n\t完成图3获得应瑞 x1；\n\t完成图4获得红包 x1；\n\t完成图5获得红包 x2；\n\t完成图6获得红包 x1；\n\t完成图7获得肇和 x1、 红包 x2。\n8.活动结束后，未消耗的颜料会被清除。\n9.<color=#92fc63>2月18日</color>为止每天解锁一个可完成的绘图。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.skin_shop_tag_5 = {
+		tip = "活动"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battlepass_main_tip_2604 = {
+		tip = "2026/4/1-2026/5/31期间，完成巡游任务累计<icon name=pt w=0.5 h=0.5/>可获取<color=#854747>「克劳迪亚·META 」</color>在内的丰富奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.query_role_none = {
+		tip = "无角色"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.secretary_special_character_buy_unlock = {
+		tip = "尚未获得此角色，参与此角色的<color=#39bfff>「养成计划」</color>后即可解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_package_sort_en_1 = {
+		tip = "ForNewCommander"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.target_get_tip = {
+		tip = "目标"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.pt_total_count = {
+		tip = "当前$1："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_attr_speciality = {
+		tip = "特性"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["2023spring_minigame_bless_speed_up"] = {
+		tip = "基础移动速度+3%|基础移动速度+3%|基础移动速度+4%"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_ranking_list3 = {
+		tip = "所有"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.anniversary_task_title_5 = {
+		tip = "我知道，这会是一条充满了荆棘的道路，但我的身后已无路可退"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.attr_torpedo = {
+		tip = "雷击"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.launch_ball_yura_skill_1 = {
+		tip = "主动技能:刹那永恒"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.NewMusic_6 = {
+		tip = "专辑列表"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_matching_waiting1 = {
+		tip = "等待时间：$1秒"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.vote_2023_reward_word_1 = {
+		tip = "呼呼呼，让模拟程序来发表感言也太无趣了，明明开幕的时候直接邀请我我也会来的~不过闭幕式也挺不错，我玩的很开心。顺便给你留了一份伴手礼，希望你喜欢哟♪"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.other_world_temple_toggle_2 = {
+		tip = "丰饶神像"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_matching_invitation = {
+		tip = "好友邀请"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.Settings_title_resManage_Main = {
+		tip = "主体资源管理"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.common_limit_type = {
+		tip = "指挥官，所选择的类型不能执行此命令哟~TAT"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_theme_set_tip = {
+		tip = "请选择将要对<color=#72bc42>$1</color>进行的操作"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_room_ready2 = {
+		tip = "已准备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_equipment_warship_torpedo = {
+		tip = "水面鱼雷"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_sirius_table = {
+		tip = "餐厅"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_room_ready1 = {
+		tip = "准备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.spweapon_attr_effect = {
+		tip = "兵装效果"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_collection_task_tip_1 = {
+		tip = "已有正在进行中的档案任务，无法继续购买。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_room_send = {
+		tip = "发送"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.collection_nostar = {
+		tip = "星星数量不足"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cultivating_plant_part_2 = {
+		tip = "前往养成计划二期"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_story_unlock_tip = {
+		tip = "已解锁剧情"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_appellation_waring4 = {
+		tip = "修改冷却中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_room = {
+		tip = "ROOM$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tolovegame_buff_name_6 = {
+		tip = "时限超级upup！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_is_in_bigworld = {
+		tip = "该指挥喵在大型作战中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_room_filter8 = {
+		tip = "未开始"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_nengdai_minigame_behavior1 = {
+		tip = "阅读"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_map_version = {
+		tip = "当前海域由于版本更新被重置"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_help_signin = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/island_help_signin1",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/island_help_signin2",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_room_filter3 = {
+		tip = "建立时间"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tack_tickets_max_warning = {
+		tip = "所持<color=#ffde38>档案密钥</color>数量达到上限，完成任务后只能获得<color=#ff5c5c>$1</color>份<color=#ffde38>档案密钥</color>，是否确认领取？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_room_filter2 = {
+		tip = "观战人数"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_room_filter1 = {
+		tip = "房间人数"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["2023spring_minigame_skill_icewall"] = {
+		tip = "冰墙|建造一面冰墙能够阻挡年兽"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_room_filtertitle3 = {
+		tip = "状态"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blueprint_commit_tip = {
+		tip = "需要提交<color=#92fc63>$1</color>，是否确认提交？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_room_filtertitle2 = {
+		tip = "房间"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.remove_friend_tip = {
+		tip = "确认要移除好友吗?"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.spweapon_ui_create = {
+		tip = "制造"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equip_info_8 = {
+		tip = "对甲比例"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_room_filtertitle1 = {
+		tip = "排序"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.racing_rank_top_text = {
+		tip = "好友排行"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_room_type4 = {
+		tip = "私人"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.attribute_cd = {
+		tip = "射速"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_material = {
+		tip = "材料"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_air_defense_artillery = {
+		tip = "防空炮"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.skin_exchange_timelimit = {
+		tip = "以下道具的可兑换列表将于$1维护后变更，请及时前往仓库使用 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_ship_type_1 = {
+		tip = "追击"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_battle_pause2 = {
+		tip = "大型作战"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_room_create = {
+		tip = "创建房间"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ninja_game_time = {
+		tip = "击破耗时："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.military_shop_titleen = {
+		tip = "MilitaryShop"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_formationMediator_changeNameError_sameShip = {
+		tip = "舰队中不能存在相同的舰船"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tec_tendency_cur_x = {
+		tip = "科研倾向 / $1期"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_room_name = {
+		tip = "$1的房间"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.exercise_replace_rivals_question = {
+		tip = "是否花费<color=#92fc63>$1</color>钻石更换对手?"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_get_git_cnt_tip = {
+		tip = "今天的领取次数已经用完了"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ryza_mini_game = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/ryza_mini_game_1",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/ryza_mini_game_2",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.spweapon_ui_ptitem = {
+		tip = "强化石"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_no_search_room = {
+		tip = "没有搜索到指定房间"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_room_full2 = {
+		tip = "房间已满，无法加入"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.index_rare6 = {
+		tip = "海上传奇"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.msgbox_text_unload = {
+		tip = "卸 下"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_room_num_full1 = {
+		tip = "房间已到达上限，不可再新建房间"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.friend_relieve_backlist_tip = {
+		tip = "对方在你的黑名单中是否移出黑名单"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_resourceSiteLayer_avgLv = {
+		tip = "平均等级<color=#92fc63>LV$1</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.random_ship_custom_mode_main_tip2 = {
+		tip = "总数："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_point_gap = {
+		tip = "积分差距过大，无法发起匹配"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_exit = {
+		tip = "$1玩家，因为退出匹配，需要等待$2秒"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.autofight_function4 = {
+		tip = "待机"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.result_firework_produce = {
+		tip = "烟花制作完成，本次评价："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.fleet_repairShips_error_noResource = {
+		tip = "物资不足"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.friend_no_request = {
+		tip = "当前没有请求"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_bar_quick_tip = {
+		tip = "暂时没有找到房间，是否立即创建新房间？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.item_assigned_type_limit_error = {
+		tip = "该道具已经达到持有上限，无法兑换"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.meta_repair_effect_unlock = {
+		tip = "强化率$1%后获得"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_visit_tip7 = {
+		tip = "常用访问码已满"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.yumia_main_tip_3 = {
+		tip = "换装商店"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_beach_switch = {
+		tip = "沙滩维护中……"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_manga_updating = {
+		tip = "更新中，进度:$1/$2"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.play_room_viewer_tip = {
+		tip = "观看人数: $1/$2"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.play_room_season_en = {
+		tip = "SEASON"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.friend_confirm_add_blacklist = {
+		tip = "确定将<color=#92fc63>$1</color>屏蔽并拉入黑名单？\n（可在好友系统中看到黑名单列表）"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.play_room_season = {
+		tip = "赛季"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.OutPostOmenPage_task_tip2 = {
+		tip = "领取前一日任务奖励后解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.npcfriendly_total_count = {
+		tip = "当前友好度："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.roll_room10 = {
+		tip = "观景台"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.intimacy_desc_5 = {
+		tip = "$1看向你的眼神充满了爱意"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.yumia_atelier_tip7 = {
+		tip = "点击星盘核心放入对应素材"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_theme_word_buy = {
+		tip = "购买"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_status_inPVP = {
+		tip = "演习中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_privatechat_topics = {
+		tip = "好友圈"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["20260514_story_unlock_tip"] = {
+		tip = "5月20日维护后解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.YidaliV5FramePage_got = {
+		tip = "已领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_ship_healthy = {
+		tip = "所选目标无需修理！\n是否继续使用"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_batch_covert = {
+		tip = "批量转化"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.meta_voice_name_propose = {
+		tip = "誓约"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_open_settings_tip3 = {
+		tip = "来访许可开启：属于所选权限组内的成员可以自由来访\n来访许可关闭：不允许任何其他人来访\n岛屿访问码：在访问许可开启时，允许所有黑名单外的指挥官通过访问码自由来访\n刷新访问码：岛屿访问码每日可以刷新一次"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.metalgearsub_help_tip = {
+		tip = {
+			{
+				info = "小小的誓言活动说明："
+			},
+			{
+				info = "    1.指挥官操作潜艇躲避敌方护卫舰队和水雷到达关底并\n    击沉运输舰即可获得战斗胜利，返回活动页后可以获得\n    活动道具；"
+			},
+			{
+				info = "    2.活动道具每天有一次获得机会，可累积，活动关每天\n    可以无限次挑战。集齐7个活动道具后可以得到限定设\n    备"
+			},
+			{
+				info = "    3.关卡内护卫舰队拥有“无状态”、“疑惑”、“警惕”、\n    “攻击”四种警戒状态，\n    四种状态分别对应提示：\n    无状态：空\n    疑惑：？\n    警惕：！\n    攻击：！！\n   当潜艇浮出水面、进入敌方声呐范围、攻击敌方或引爆\n   水雷时，护卫舰队的警戒状态会改变，警戒条也会随之\n   上涨，当警戒条涨满时，护卫舰队会开始攻击，此时潜\n   艇可以通过下潜、远离声呐范围来消除敌方警戒；"
+			},
+			{
+				info = "    4.关卡内水雷分为水上和水下两种，可以通过下潜或\n   上浮躲避，也可用武器击毁。撞上水雷会引爆并造成\n   伤害 ；"
+			},
+			{
+				info = "    5.潜艇的弹药数是有限的，指挥官需要合理规划弹\n    药使用，预留足够弹药来击沉关底的运输舰才能获得胜\n    利。"
+			},
+			{
+				info = "    6.小小的誓言活动关卡内胜利或失败不计入数据统计；"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.meta_shop_exchange_limit_2 = {
+		tip = "尚未解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.YidaliV5FramePage_go = {
+		tip = "前往"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_target_set_sure_tip = {
+		tip = "是否确认设定该成长目标？将以<color=#72bc42>$1</color>作为主要养成内容\n确认后本阶段内成长目标将不可修改"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.msgbox_text_unlock = {
+		tip = "解 锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm_2f_lock = {
+		tip = "未解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.other_world_temple_got = {
+		tip = "已获得"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.Announcements_News = {
+		tip = "资讯速览"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guide_equipment_title = {
+		tip = "装备研发"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ssssmedal_belonging1 = {
+		tip = "塞壬-执行者系列"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_tech_detail_desctitle = {
+		tip = "科技成果"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_nengdai_minigame_behavior10 = {
+		tip = "游戏 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mail_getone_button = {
+		tip = "领取奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.workbench_tips3 = {
+		tip = "当前已达到最大可制作数量"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_season_review_charnum = {
+		tip = "角色数量"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.main_notificationMediator_deleteFriend = {
+		tip = "您与<color=#92fc63>「$1」</color>解除好友"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cut_fruit_minigame_help = {
+		tip = {
+			{
+				info = "活动规则：\n1.每日0点开放<color=#92fc63>1</color>回新游戏，总计<color=#92fc63>7</color>回，可累计。完成7回游戏可以获得丰富奖励。\n游戏规则：\n1.每局游戏限时60秒，输出正确指令可靠近西瓜进行劈砍。\n2.输入错误指令原地等待。\n3.劈砍到西瓜后，完成游戏~"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.grapihcs3d_setting_enable_reflection = {
+		tip = "反射"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_ship_energy_limit = {
+		tip = "等级上限"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.LiquorFloor_level = {
+		tip = "客栈等级"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.SuperBulin2_tip6 = {
+		tip = "从学院中寻找密码burin！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_ins_no_topics = {
+		tip = "暂无新好友圈状态"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.doa3_activityPageUI_6 = {
+		tip = "查看\n奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_volleyball_title = {
+		tip = "沙滩"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_new_cannot_use_coupon = {
+		tip = "在商店折扣下，您所拥有的折扣券暂无法使用"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ryza_tip_unlock_all_tools = {
+		tip = "获取全部工具后解锁配方合成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dal_main_sheet1_en = {
+		tip = "Main Page"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_filter_all = {
+		tip = "全部"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.common_flag_ship = {
+		tip = "秘书舰"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_backyardGranaryLayer_foodTimeNotice_bottom = {
+		tip = "后被吃光光呢~快加餐~~"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.doa3_activityPageUI_5 = {
+		tip = "阅读剧情后获得"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.doa3_activityPageUI_4 = {
+		tip = "阅读角色故事获得活动限定外观奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_chat_settings = {
+		tip = "聊天设置"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_player_in_cd_time = {
+		tip = "对方离开公会时间未到24小时无法加入"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_benefit_summary2 = {
+		tip = "获取量加成上限："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.help_commander_info = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/commander_build",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/commander_info",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/commander_ability1",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/commander_ability2",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/commander_ability3",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/commander_up",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/commander_skill1",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/commander_skill2",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/commander_9",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/commander_10",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 2,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_equipskin_type = {
+		tip = "类型"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_nengdai_minigame_behavior11 = {
+		tip = "散步 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.doa3_activityPageUI_2 = {
+		tip = "解锁剧情并阅读后\n可获得奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_draw_tab_en = {
+		tip = "Stellar Prize Draw"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_msg_owned = {
+		tip = "已拥有：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipcode_like_limited = {
+		tip = "今天已经点赞过该配装方案了"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.doa3_activityPageUI_1 = {
+		tip = "累计假日闪耀回忆"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blueprint_select_overflow = {
+		tip = "超出所需数量"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tec_target_catchup_progress = {
+		tip = "追赶进度"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.juusoa_title = {
+		tip = "啾啾热点频道"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.friend_resume_collection_rate = {
+		tip = "收藏率:"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.level_remaster_tip3 = {
+		tip = "领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.Settings_title_Redeem_input_label = {
+		tip = "输入兑换码:"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_shipType_all = {
+		tip = "全舰种"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_equipment_torpedo_bomber = {
+		tip = "鱼雷机"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_title_2604 = {
+		tip = "世界巡游·第二十八期"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_theme_apply_tip1 = {
+		tip = "未拥有全部家具，继续布置或者前往购买"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battlepass_main_help_2306 = {
+		tip = {
+			{
+				info = "世界巡游(2023.6.1-2023.7.31)\n\n·<color=#92fc63>开放时间</color>\n    2023.6.1 0点 ~ 2023.7.31 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达100。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>「女灶神·META」</color>、<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>高级定向蓝图·五期</color>等奖励；\n    当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>鸾换装「狐舞白绢</color>」、<color=#ff5c5c>钻石</color>等奖励；\n    购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n    注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>1500点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即6.31 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每周任务 \n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成大部分巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的完成券数量固定，与当前任务进度无关\n（4）「巡游任务快速完成券」不会随本期活动结束而消失\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battlepass_main_help_2604 = {
+		tip = {
+			{
+				info = "世界巡游(2026.4.1-2026.5.31)\n\n·<color=#92fc63>开放时间</color>\n 2026.4.1 0点 ~ 2026.5.31 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达100。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>「克劳迪亚·META」</color>、<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>高级定向蓝图·八期</color>等奖励；\n 当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>阿芙乐尔换装「微醺的海风 </color>」、<color=#ff5c5c>钻石</color>等奖励；\n 购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n 注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>1500点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即5.31 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每周任务 \n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成大部分巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的完成券数量固定，与当前任务进度无关\n（4）「巡游任务快速完成券」不会随本期活动结束而消失\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.spring_present_tips3 = {
+		tip = "邮件收取成功，请指挥官前往邮箱查看并收取她为您准备的礼物。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.spring_present_tips1 = {
+		tip = "指挥官，您将通过邮件收到第一栏位秘书舰的春日同心之礼，是否确认?"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.attribute_range = {
+		tip = "射程"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.spring_present_tips0 = {
+		tip = "当前为随机秘书组，请关闭随机秘书组后再进行尝试哦"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.amercian_notice_2 = {
+		tip = "※当前奖池主要奖励获取完毕后，可以解锁下一奖池"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tolovegame_lock_1 = {
+		tip = "$1天$2小时后解锁 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_manage_sp_event = {
+		tip = "经营事件"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.spring_present_tips_btn = {
+		tip = "春日同心"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveactivity_help_tips = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/love_help_1",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/love_help_2",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/love_help_3",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/love_help_4",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.gametip_xiaokewei = {
+		tip = {
+			{
+				info = "「“小淑女”的礼仪课」说明："
+			},
+			{
+				info = "1.活动期间，玩家可获得临时npc角色小可畏，临时角色不可誓约、不可退役、不可被选为强化突破材料。"
+			},
+			{
+				info = "2.活动期间，击破普通难度主线第三章及之后章节或活动地图旗舰，可增加临时npc角色小可畏的友好度。（不包括大型作战）"
+			},
+			{
+				info = "3.上阵小可畏参与战斗，且未被击沉，可增加双倍友好度。"
+			},
+			{
+				info = "4.在活动结束前累计获得1000点好友度，可领取奖励并将临时角色「小可畏」转化为永久角色。"
+			},
+			{
+				info = "5.在活动结束后，未完成转化的临时角色「小可畏」将离开港区，不返还已经消耗的强化、突破等培养材料。"
+			},
+			{
+				info = "6.npc角色无法参与大型作战"
+			},
+			{
+				info = "7.npc角色无法参与大舰队作战中的事件派遣、攻坚队和首领战"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.courtyard_label_floor = {
+		tip = "当前楼层 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_open_event_info_when_exist_active = {
+		tip = "正在进行$1，无法选择该作战"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.open_today = {
+		tip = "今日开放："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_resourceSiteLayer_endError_notStar = {
+		tip = "尚未开始采集"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_gift_maximum = {
+		tip = "已达到最大数量限制"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_task_help_2306 = {
+		tip = {
+			{
+				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n    2023.5.31 0点 ~ 2023.7.31 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_file_tip = {
+		tip = "※上下滑动查看，点击空白处关闭"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_unlock_out = {
+		tip = "出行"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_card_no_label_tip = {
+		tip = "暂未获得岛屿评价标签"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.chargetip_monthcard_1 = {
+		tip = "贸易许可证购买成功，恭喜获得"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_joint_whitout_friend = {
+		tip = "还没有任何战友哦"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.main_1 = {
+		tip = "主界\n面 1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.skin_exchange_usetip = {
+		tip = "购买的礼包内包含限时道具$1，前往仓库使用"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_ship_energy_full = {
+		tip = "体力已满"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.LiquorFloor_gold_get = {
+		tip = "收取金币"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.LiquorFloorTaskUI_got = {
+		tip = "已领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_target_get_all = {
+		tip = "是否一键领取所有海域探索奖励？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_shipState_activity = {
+		tip = "该角色在特殊作战编队中哦~"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_task_type_6 = {
+		tip = "活动计划"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_stage_help = {
+		tip = {
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.LiquorFloorTaskUI_get = {
+		tip = "领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["2023spring_minigame_nenjuu_skill6"] = {
+		tip = "迟滞|角色技能冷却时间增加20%"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_title_2510 = {
+		tip = "世界巡游·二十五期"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.msgbox_text_battle = {
+		tip = "出击"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mini_game_score = {
+		tip = "分数:"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.map_event_lighthouse_tip_1 = {
+		tip = "灯塔已点亮，后续战斗中将获得灯塔照明效果"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.feast_task_tag_activity = {
+		tip = "特别任务-"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.event_ui_consume = {
+		tip = "消耗:"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.level_chapter_state_high_risk = {
+		tip = "<color=#EE2C00>【高危海域】</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.worldboss_rank_timer_label = {
+		tip = "排行榜统计中\n剩余："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.LiquorFloorTaskUI_go = {
+		tip = "前往"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_text_common_3 = {
+		tip = "<color=#f1f102>敌方伤害大幅度提高，同时会随时间流逝增加其受到的伤害。</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_word_ordinary = {
+		tip = "普通"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["2023spring_minigame_tip1"] = {
+		tip = "装备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.sham_count_reset = {
+		tip = "本次「模拟战」作战已全部完成\n是否重置？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.pt_count_tip = {
+		tip = "累计"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.index_strengthen = {
+		tip = "可强化"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.list_empty_tip_billboardui = {
+		tip = "暂无排行数据"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_secretary_skin_expire = {
+		tip = "当前不在换装售卖时间段内"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.multiple_sorties_times = {
+		tip = "作战次数"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.fushun_game3_tip = {
+		tip = {
+			{
+				info = "活动规则：\n1.<color=#92fc63>2月22日</color>为止每日0点开放<color=#92fc63>1</color>回新游戏，总计<color=#92fc63>7</color>回，可累计。完成7回游戏可以获得包括抚顺在内的丰富奖励。\n游戏规则：\n1.每局游戏不限时间，损失4点血量或掉下屋顶游戏结束\n2.点击左侧跳跃按钮抚顺会进行跳跃，点击右侧攻击按钮抚顺会进行攻击\n3.吃到不同的道具将会有不同的效果\n金币：获得50分\n玉佩：获得300分\n跑鞋：跳跃力&移速增加，可通过跳跃踩消灭年兽啾\n导弹炮：攻击变为远程导弹攻击\n磁铁：会自动吸引附近的道具\n护盾：可以抵消一次伤害，最多同时持有三个\n消灭年兽啾会获得500分\n4.完成游戏或点击游戏内退出按钮均视为游戏完成。因为其他原因中途退出游戏则视为未完成。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_secretary_skin_confirm = {
+		tip = "尚未获得换装，前往换装商店购买？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_photo_postexposure = {
+		tip = "曝光度"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_pool_exhausted = {
+		tip = "无可重抽内容"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_energy_qiuck_up_tip = {
+		tip = "立即恢复需要<color=#92fc63FF>$1杯</color>能量恢复咖啡\n\n剩余能量咖啡：<color=$2>$3杯</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipcode_report_type_2 = {
+		tip = "已过时的配装"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.pocky_jiujiu = {
+		tip = "啾啾日常"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.meta_cur_pt = {
+		tip = "当前同步值"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.hololive_goodmorning = {
+		tip = {
+			{
+				info = "「早安碧蓝航线」说明："
+			},
+			{
+				info = "1.活动期间，每天会获得一次转盘机会。"
+			},
+			{
+				info = "2.转盘机会可以累积，最多可以累积7次。"
+			},
+			{
+				info = "3.转动转盘后，会随机转出七位联动角色中的一位，并发布\n    今日的任务。"
+			},
+			{
+				info = "4.完成当日任务后，如果还有剩余的转盘机会，可以继续转\n    动。"
+			},
+			{
+				info = "5. 完成7次任务后，可获得最终奖励。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.resource_repair_tips1 = {
+		tip = "点击确认开始修复，修复过程需要一定时间"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_add_friend = {
+		tip = "添加"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.town_place_next_title = {
+		tip = "下一等级效果"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tolovegame_buff_name_1 = {
+		tip = "护盾up！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipment_upgrade_feedback_lack_of_materials = {
+		tip = "材料不足"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.Settings_title_Secpwlimop = {
+		tip = "二级密码限制行为"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_levelScene_hard_lock = {
+		tip = "目标地图对应主线章节未通关，无法挑战。请通关<color=#92fc63>前置关卡</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guide_naval_academy_tips = {
+		tip = "可提升角色技能等级"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cultivating_plant_part_3 = {
+		tip = "前往养成计划三期"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_room_homeowner = {
+		tip = "房主"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.play_room_switch_tip = {
+		tip = "是否切换私人/公共房间？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_automode_setting_1_4 = {
+		tip = "全部"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cultivating_plant_island_task = {
+		tip = "前往岛屿完成计划"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.achieve_propose_tip = {
+		tip = "「$1」换装解锁！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_boss_none = {
+		tip = "所选信标已变为不可挑战状态，请尝试其他信标！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_chara_up_button = {
+		tip = "升级"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battlepass_main_help_2208 = {
+		tip = {
+			{
+				info = "世界巡游(2022.8.1-2022.9.30)\n\n·<color=#92fc63>开放时间</color>\n    2022.8.1 0点 ~ 2022.9.30 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达100。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>「特伦托·META」</color>、<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>高级定向蓝图·五期</color>等奖励；\n    当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>苝换装「鸽子与魔法之夜</color>」、<color=#ff5c5c>钻石</color>等奖励；\n    购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n    注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>1500点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即9.30 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每周任务 \n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成大部分巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的完成券数量固定，与当前任务进度无关\n（4）「巡游任务快速完成券」不会随本期活动结束而消失\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_nailing_game_result2 = {
+		tip = "得分："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.doa_pt_help = {
+		tip = {
+			{
+				info = "活动规则：\n1.活动期间指挥官获得<color=#92fc63>「维纳斯点数」</color>后可以在活动页面对执照等级进行升级，当执照等级提升时会出现能力值强化选择界面，指挥官可以选择能力值进行强化\n2.能力值分为力量、技巧、体力、魅力四种，每种能力值可以强化两次，并且会提供额外的加成：\n①力量：主线、困难、活动、作战档案关卡中，造成的伤害提高\n②技巧：战术学院学习时间缩短\n③体力：主线、困难、活动、作战档案关卡中，角色经验获取提高\n④魅力：后宅经验加成提高\n3.点击页面右侧执照等级图标可以查看每种能力值提供的额外加成"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_word_upgrade = {
+		tip = "升级"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_collect_talent_progress = {
+		tip = "已获得天赋数量"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.specialshipyard_tip = {
+		tip = "*META阵营舰船进入特殊船坞，不占用船坞容量"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_collect_entry_progress = {
+		tip = "已解读释义数量"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_switch_sure = {
+		tip = "进阶模式下将解锁更多塔罗牌和释义，但挑战目标也会更高，是否确认切换模式？\n<color=#f37a86>当前模式的所有进度都将丢失，但已计入排行榜的数据不会重置。</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_show_extra_reward_at_fudai_dialog = {
+		tip = "（<color=#92fc63>赠送$1</color> ）"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_hard = {
+		tip = "进阶模式"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_lightArmor = {
+		tip = "轻型装甲"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_manga_updatesuccess = {
+		tip = "更新完成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.npc_time_over = {
+		tip = "秘书组中设置$1（npc）已过期\n已自动移出秘书组"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.option_desc2 = {
+		tip = "功能开启后，自律战斗结束时设备震动提示战斗结束"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_gift_favor_exceed = {
+		tip = "赠送后会溢出$1点契合度，是否确定赠送"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_theme_name_forbid = {
+		tip = "主题名存在屏蔽字"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ambush_display_3 = {
+		tip = "低"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_endless_current_wave = {
+		tip = "当前长伴回合数：第$1回合"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.spweapon_ui_upgrade_exp = {
+		tip = "强化所需经验:"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.task_submitTask_error = {
+		tip = "提交任务失败:"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equip_info_31 = {
+		tip = "空袭"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.other_world_temple_progress = {
+		tip = "向$1供奉$2/$3次后生效"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.prop_destroyProp_error = {
+		tip = "道具出售失败:"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.help_daily_task = {
+		tip = {
+			{
+				info = "※ 兵装训练开启时间：每天开放，每周最多可挑战两次\n◆ 敌方会使用<color=#92fc63>特殊烟雾弹</color>，降低受到来自我方主力编队单位的伤害，我方主力编队单位的命中率大幅降低\n◆ 敌方会使用<color=#92fc63>特殊斩击</color>，清除部分炮击和鱼雷弹幕\n\n※ 破交作战开启时间：每天开放，每周最多可挑战两次\n◆ 破交作战模式下，指挥官将操纵<color=#92fc63>潜艇编队</color>出战\n◆ 不同的<color=#92fc63>鱼雷武器</color>将为<color=#92fc63>装备舰船</color>提供不同数量的<color=#92fc63>弹药</color>\n<color=#92fc63>◆ 鱼雷设备</color>将为<color=#92fc63>装备舰船</color>提供额外的<color=#92fc63>弹药</color>\n◆ 破交作战模式下，<color=#92fc63>所有潜艇技能</color>不生效，潜艇的全弹发射、专属弹幕通过<color=#92fc63>特殊攻击按钮</color>触发(<color=#92fc63>絮库夫专属弹幕</color>通过<color=#92fc63>上浮</color>触发，每场战斗仅限1次)\n◆ 破交作战模式下，全弹发射、专属弹幕<color=#92fc63>伤害提高</color>\n◆ 计分方式：\n◆ 通关基础分：<color=#92fc63>100</color>分\n◆ 击破1艘运输舰：<color=#92fc63>+10</color>分\n◆ 1位己方舰船被重创：<color=#92fc63>-15</color>分\n◆ S评价：<color=#92fc63>120</color>分\n◆ A评价：<color=#92fc63>100</color>分\n◆ B评价：<color=#92fc63>70</color>分\n\n※ 商船护送开启时间为：每周一、周四、周日\n\n※ 海域突进开启时间为：每周二、周五、周日\n\n※ 斩首行动开启时间为：每周三、周六、周日\n\n※ 战术研修开启时间为：每天开放\n◆ <color=#92fc63>航空</color> 敌方旗舰拥有极高的耐久，使用<color=#92fc63>航空兵器</color>能造成巨量伤害\n◆ <color=#92fc63>炮击</color> 敌方旗舰拥有极高的耐久，使用<color=#92fc63>炮击兵器</color>能造成巨量伤害\n◆ <color=#92fc63>雷击</color> 敌方旗舰拥有极高的耐久，使用<color=#92fc63>鱼雷兵器</color>能造成巨量伤害\n\n※快速挑战功能将在获得对应关卡的S胜后开启\n◆快速挑战可以<color=#92fc63>直接获得</color>每日挑战关卡中应得的全部掉落奖励\n◆快速挑战<color=#92fc63>不消耗</color>石油，不会获得任何指挥官经验、舰船经验，也不会影响舰船的心情与好感度，同时不计入个人信息中的作战次数\n◆快速挑战可以完成出征获得胜利、以B/A/S胜通关、进行/完成每日挑战，击败小/中/大型舰队，累计从日常关卡中获得道具的任务\n◆请注意，快速挑战<color=#92fc63>无法完成</color>个人角色任务。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.haidaojudian_upgrade_limit = {
+		tip = "当前建筑暂时不能继续升级，指挥官先去升级其他建筑吧~"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.liner_event_title3 = {
+		tip = "线索三"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.item_is_max_cnt = {
+		tip = "持有道具已达上限"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_preview = {
+		tip = "预览"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.course_student_max_level = {
+		tip = "有学生已经满级，还不能开始上课"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_boss_not_reach_target = {
+		tip = "未达到指定数据量"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.number_7 = {
+		tip = "七"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_endless_assest_wave = {
+		tip = "长伴模式-第$1回合"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.valentinesday__txt3_tip = {
+		tip = "唔，做巧克力的巧克力粉，好像还不够……"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_cur_wave = {
+		tip = "第$1回合"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blueprint_simulation_confirm_59901 = {
+		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n试作型双联装130mm主炮Model1936\n三联装533mm鱼雷\n37mm防空炮70-K\n</color></size>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_equip = {
+		tip = "装备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_achieved_item = {
+		tip = "入手时间"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.handbook_research_final_task_btn_locked = {
+		tip = "未完成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_endless_stage = {
+		tip = "长伴模式"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_result_targets = {
+		tip = "战斗评价"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_boss_item_info = {
+		tip = "信标记录仪|用于记录在大型作战中收集到的「信标数据」的装置，达到指定数据量后可据此数据进行解析，发现特定的信标\nP.S.记录仪的记录容量有限，请务必及时前往解析\n每日获取上限:$1/$2\n记录容量上限:$3/$4"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.spweapon_tip_bag_no_enough = {
+		tip = "特殊兵装仓库容量不足"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.memory_goto = {
+		tip = "前往"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_scratch_minigame_help = {
+		tip = {
+			{
+				info = " 滑动屏幕刮开图层可获取奖励。\n\n有机会获得释义和属性等各项奖励！\n\n<color=#ff5c5c>一等奖：</color>\n·随机释义、随机塔罗牌、大量属性、大量金钱、行动力、心情中的一项。\n\n<color=#ff5c5c>二等奖：</color>\n·随机释义、中量属性、中量金钱、行动力、心情中的一项。\n\n<color=#ff5c5c>三等奖：</color>\n·少量属性、少量金钱中的一项。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_go_shop = {
+		tip = "前往占星馆"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.activity_puzzle_get12 = {
+		tip = "<color=#92fc63FF>获得方式\n拼图任务3</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_personal_id2_tag2 = {
+		tip = "外向"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.StarsCityCoreActivityUI_subtitle_1 = {
+		tip = "作战准备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.stage_beginStage_error = {
+		tip = "开始关卡失败:"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.amusementpark_shop_carousel1 = {
+		tip = "♫高举毫无迷茫的旗帜~朝着应抵达的彼岸~航行~♫"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.meta_repair = {
+		tip = "属性提升:"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_new_member_get_award_tip = {
+		tip = "新成员进入大舰队当日无法领取大舰队补给"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.idol3rd_collection = {
+		tip = {
+			{
+				info = "活动时间：<color=#92fc63>4.25-5.9</color>\n1.活动期间，参与活动收集「周边」，收集全部<color=#92fc63>12</color>个周边后可获得限定家具「共鸣舞台微缩模型」"
+			},
+			{
+				info = "2.参与以下内容可以收集「周边」：\n①通过活动关卡\n②完成活动任务\n③累积共鸣徽章"
+			},
+			{
+				info = "3.周边收集完成后会解锁自由组合模式，指挥官可以将收集到的周边任意放置在手账页面上\n4.点击分享按钮还可以将自己的手账分享给他人\n5.领取时间截止5月15日23点59分"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.masaina_pt_claimed = {
+		tip = "已获取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_rank_header_wave = {
+		tip = "最高陪伴回合"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.nier_2b_text_block_day7 = {
+		tip = {
+			{
+				info = "这一次的战斗结束后，2B穿过门扉来到了一个放满补给品的房间。房间中还有一扇敞开的门，门外的惊涛巨浪清晰可见。"
+			},
+			{
+				info = "//:区域识别：NODE-B-2\n//:阶段识别：7-7\n//:通行密码：▇▇▇▇\n//:通行密码更新：EXIT\n<b>2B</b>：出口……或许是陷阱，但还是优先离开这里。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_spoperation_level_2509_1 = {
+		tip = "开放条件：岛屿开发等级Lv.1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.LeMarsReSkinPage_reward_title = {
+		tip = "目标消耗石油"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_btn_pay = {
+		tip = "解锁特许巡游奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_no_resource = {
+		tip = "资源不够啦"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_title_en = {
+		tip = "EVENT"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equip_enhancement_lv = {
+		tip = "级"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.main_playerInfoLayer_error_changeNameNoGem = {
+		tip = "钻石不足"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.Supplement_pay4 = {
+		tip = "前往处理"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_production_speed_tip1 = {
+		tip = "工作速度 <color=#39bfff>+$1%</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_shop_price_title = {
+		tip = "合计："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battlepass_main_tip_2302 = {
+		tip = "2023.2.1-2023.3.31期间，完成巡游任务累计<icon name=pt w=0.5 h=0.5/>可获取<color=#854747>「谢菲尔德·META」</color>在内的丰富奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipment_skin_no_new_ship = {
+		tip = "不存在新船"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_replace_sure = {
+		tip = "确认替换"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_left_donate_cnt = {
+		tip = "今日可完成：$1次"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.help_vote = {
+		tip = {
+			{
+				info = "<color=#FFDD00>2021人气投票活动规则说明</color>\n\n活动说明：\n· 2021年10月14日起，至2021年12月23日，将举行2021人气投票活动\n· 本次人气投票活动，将显示服务器合计投票情况\n· 2017、2019年投票活动进入决胜阶段<color=#92fc63>前三名</color>的角色，本次将加入<color=#92fc63>荣耀殿堂</color>，不参与人气投票\n· 除6名殿堂角色外，其余<color=#92fc63>2021年10月14日前</color>加入游戏的角色将参与投票（方案舰角色参与投票；联动、μ兵装、META角色不参与投票）\n，\n\n获取投票方式：\n指挥官等级达到25级的玩家，可以通过以下方式获得<color=#92fc63>投票卷</color>\n· 活动期间，通过完成<color=#92fc63>投票活动任务</color>，获得<color=#92fc63>投票券</color>\n· 活动期间，通过出击获得<color=#92fc63>应援资格</color>，通过应援资格获取<color=#92fc63>应援棒</color>。累积<color=#92fc63>应援棒</color>数量，可在活动页面领取<color=#92fc63>投票券</color>\n\n<color=#92fc63>应援资格</color>获得后，在<color=#92fc63>有效时间</color>内未完成将会消失\n\n※在<color=#92fc63>主线普通关卡</color>及<color=#92fc63>限时活动关卡</color>中可获得<color=#92fc63>应援资格</color>\n各关卡获得的<color=#92fc63>应援资格</color>产出的<color=#92fc63>应援棒</color>数量不同\n　第3章……120\n　第4章……150\n　第5章……180\n　第6章……220\n　第7章……270\n　第8章……350\n　第9章……450\n　第10章……550\n　第11章……700\n　第12章……850\n　第13章……1000\n　第14章……1150\n\n每日前两次<color=#92fc63>应援资格</color>在完成关卡时必定获得，<color=#92fc63>应援资格</color>过期不会计入次数，作战档案及主线困难关卡不可获取<color=#92fc63>应援资格</color>\n· 每轮投票结束时，剩余的<color=#92fc63>应援棒</color>、<color=#92fc63>投票卷</color>、<color=#92fc63>应援棒累积进度</color>将<color=#92fc63>重置清空</color>\n\n赛程安排：\n本次投票分为以下9个阶段\n<color=#92fc63>预选赛</color>：2021年10月14日维护后-2021年10月25日23：59\n<color=#92fc63>预选复活赛</color>：2021年10月28日00：00-11月01日23：59\n<color=#92fc63>小组赛A组</color>：2021年11月04日00：00-11月08日23：59\n<color=#92fc63>小组赛B组</color>：2021年11月11日00：00-11月15日23：59\n<color=#92fc63>小组赛C组</color>：2021年11月18日00：00-11月22日23：59\n<color=#92fc63>小组赛D组</color>：2021年11月25日00：00-11月29日23：59\n<color=#92fc63>小组赛E组</color>：2021年12月02日00：00-12月06日23：59\n<color=#92fc63>决胜复活赛</color>：2021年12月09日00：00-12月12日23：59\n<color=#92fc63>决赛</color>：2021年12月17日00：00-12月23日23：59\n\n每轮投票结束的次日中午12点，将展示该轮投票的统计\n结果\n\n各阶段规则：\n<color=#92fc63>预选赛</color>\n<color=#92fc63>预选赛</color>该轮投票结果仅展示角色得票排名，不展示得票数量\n<color=#92fc63>预选赛</color>由除殿堂角色、联动角色、μ兵装角色、META角色外，其他角色参加\n<color=#92fc63>预选赛</color>获得票数排名前200名的角色，将根据排名，自动\n分成5组，每组40名角色，进入<color=#92fc63>小组赛</color>\n（排名个位数为1或0为A组，2或9为B组，3或8为C组，4或7为D组，5或6为E组）\n\n<color=#92fc63>预选复活赛</color>\n<color=#92fc63>预选复活赛</color>由<color=#92fc63>预选赛</color>未进入<color=#92fc63>小组赛</color>的角色参加，最终得票数排名前15的角色，进入<color=#92fc63>决胜复活赛</color>其余角色将被淘汰\n\n<color=#92fc63>小组赛</color>\n<color=#92fc63>小组赛</color>由<color=#92fc63>预选赛</color>前200名的角色自动分组组成，共5个小\n组，每组40名角色\n每个小组内获得前4名的角色，将直接进入<color=#92fc63>决赛</color>，第5至第12名的角色，将进入<color=#92fc63>决胜复活赛</color>\n其余角色将被淘汰\n\n<color=#92fc63>决胜复活赛</color>\n<color=#92fc63>决胜复活赛</color>由<color=#92fc63>预选复活赛</color>晋级，及<color=#92fc63>小组赛</color>每个小组第5名\n至第12名的角色参加\n<color=#92fc63>决胜复活赛</color>中的前12名角色，将进入<color=#92fc63>决赛</color>，其余角色将被淘汰\n\n<color=#92fc63>决赛</color>\n<color=#92fc63>决赛</color>由<color=#92fc63>小组赛</color>各小组的前4名，<color=#92fc63>决胜复活赛</color>的前12名，共32名角色参加\n\n同票规则：\n<color=#92fc63>预选赛</color>中若出现同票情况，按照达到票数的\n先后处理\n<color=#92fc63>预选复活赛</color>、<color=#92fc63>小组赛</color>、<color=#92fc63>决赛</color>中若出现同票情况，按照<color=#92fc63>预\n选赛</color>的排名先后处理\n"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.quick_equip_tip6 = {
+		tip = "是否<color=#FF2222>卸下</color><color=#22ff22> $1</color>的<color=#22ff22>$2</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tolovegame_awards = {
+		tip = "参与奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_cafe_minigame4 = {
+		tip = "再来一次"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_replace_tip = {
+		tip = "同一时间只能持有一张塔罗牌。获得新塔罗牌后，之前的塔罗牌将被替换。\n已获得的所有释义都将保留。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.towerclimbing_reward_tip = {
+		tip = "完成手册收集后可领取奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_replace_title = {
+		tip = "确认替换为新塔罗牌？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_rank_header_attr = {
+		tip = "通关时总属性"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.build_ship_quickly_buy_tool = {
+		tip = "是否使用<color=#92fc63><icon name=diamond w=0.7 h=0.7/>$1</color>钻石购买<color=$3>$2</color>个快速完成工具"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_rank_header_info = {
+		tip = "昵称"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.series_enemy_empty_commander_assistant = {
+		tip = "暂无参谋"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.doa_main = {
+		tip = {
+			{
+				info = "活动规则：\n<color=#92fc63>4.23-5.1 24时</color>期间开启限时活动「假日航线」\n1.通过特别作战获取「维纳斯点数」，在「累计奖励」和「补给商店」处兑换丰厚奖励\n2.完成「砰砰咚挑战赛」可获得露娜特殊兵装<color=#92fc63>「烤白薯」</color>、环特殊兵装<color=#92fc63>「马卡龙」</color>等奖励\n3.完成「排球练习赛」小游戏第七战可以获得限定装备<color=#92fc63>「觉醒宝珠」</color>\n注意：每日开放1场新的比赛，总计7场\n4.在活动中收集18个「角色喜好」道具后，可在「纪念章」处获取<color=#92fc63>「维纳斯假期纪念像」</color>等奖励详细获取条件可在「纪念章」界面查看\n5.点击「限时建造」可以前往建造界面\n6.点击「换装商店」可以前往换装商店界面\n7.<color=#92fc63>4.23-5.1 24时</color> 每日刷新一个活动特殊委托，该委托不占用可派出舰队上限，完成委托可获取活动奖励未进行的委托将于次日消失，进行中的委托可于次日领取奖励，领取奖励后可刷新次日的活动特殊委托"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.longxiang_total_count = {
+		tip = "当前式符-J："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.random_ship_custom_mode_main_empty = {
+		tip = "秘书舰列表中暂无角色"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_rank_refresh_tip = {
+		tip = "排行榜每半小时更新一次"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_kind = {
+		tip = "种类"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_rank_not_on = {
+		tip = "暂未上榜"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_rank_toggle_endless = {
+		tip = "长伴模式"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_get_item_tip = {
+		tip = "获得物品"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_instruction_submarine_10 = {
+		tip = "未配置tip"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shan_luan_task_help = {
+		tip = {
+			{
+				info = "活动时间：<color=#92fc63>11.23-12.7 维护 </color>\n1.活动期间，完成「秘传忍法书」活动任务，可获得<color=#92fc63>联动角色特殊兵装</color>在内的丰厚奖励。\n2.完成7名角色的特定任务，收集7个<color=#92fc63>「秘传玉」</color>，可获得纪念家具<color=#92fc63>「风云之卷」</color>。\n3.完成一定数量的「秘传忍法书」任务可提升秘传等级获得加成效果。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tec_target_catchup_selected = {
+		tip = "定向追赶"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.zengke_series_pt = {
+		tip = "累积PT"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ssssmedal_name1 = {
+		tip = "探索者武装:「漫游」"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_collect_talent = {
+		tip = "天赋"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.week_task_pt_name = {
+		tip = "活跃度"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.DAL_story_tip = {
+		tip = "阅读故事集获得活动限定外观奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.fightfail_noequip = {
+		tip = "当前没有装备任何装备，无法强化"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.settings_sound_title_cv = {
+		tip = " 角色配音"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_collect_tarot_progress = {
+		tip = "已收集的啾啾塔罗牌："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.random_ship_custom_mode_add_title = {
+		tip = "添加角色"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.activity_kill = {
+		tip = "累计击沉"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.yumia_pt_2 = {
+		tip = "全部领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_redeploy_warn = {
+		tip = "重新部署时，停留在港口的舰船将会返回港区船坞，是否继续？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_mood_stage5 = {
+		tip = "当前心情阶段：心花怒放"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_Ankeleiqi_entertainmentarea = {
+		tip = "娱乐区"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_unlock_attr2 = {
+		tip = "个性"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_mood_stage3 = {
+		tip = "当前心情阶段：心平气和"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_boss_item_count_noenough = {
+		tip = "情报解析数据不足"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.limit_skin_time_before_maintenance = {
+		tip = "$1月$2日维护前"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.main_notificationMediator_sendFriendRequest = {
+		tip = "好友请求已发送"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.multiple_sorties_cost2 = {
+		tip = "和<color=#92fc63>「<icon name=ticket w=0.7 h=0.7/>$1个特别挑战券」</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.coures_level_tip = {
+		tip = "<color=#E0E0E0>*使用「舰艇演习数据」可以快速获得经验 </color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.fighterplane_destroy_tip = {
+		tip = "击破敌机 x"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_click_to_close = {
+		tip = "点击空白关闭"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.confirm_unlock_lv = {
+		tip = "是否解锁<color=#ff5c5c>$1的$2</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_joint_boss_is_death = {
+		tip = "所选信标已消失，请尝试其他信标！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_mood_benefit = {
+		tip = "额外收益："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_benefit_result = {
+		tip = "获取量加成："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_help_commission = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/island_help_commission1",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/island_help_commission2",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/island_help_commission3",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/island_help_commission4",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.meta_skill_maxtip = {
+		tip = "$1的当前研习技能已达满级，是否前往切换研习技能？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.rect_ship_card_tpl_add = {
+		tip = "点击添加"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.zengke_series_task = {
+		tip = "活动任务"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_backyardScene_exitShipAfterAddEnergy = {
+		tip = "疲劳恢复完成，从后宅离开"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.card_puzzel_goal_ch = {
+		tip = "关卡目标"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_tarot_title = {
+		tip = "啾啾塔罗牌"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.fighterplane_J15_tip = {
+		tip = "歼15战斗机是我国自主研制的第一型重型舰载多用途战斗机。拥有较强的空空/空面作战能力,用于在航母编队的统一指挥引导下,遂行空中攻防作战,夺取局部海域的制空权、制海权等任务,标志着我国远洋海上攻防作战立体化取得重大突破。在2015年纪念中国人民抗日战争暨世界反法西斯战争胜利70周年阅兵活动中首次亮相。\n\n\n"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battlepass_main_tip_2404 = {
+		tip = "2024/4/1-2024/5/31期间，完成巡游任务累计<icon name=pt w=0.5 h=0.5/>可获取<color=#854747>「吸血鬼·META」</color>在内的丰富奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_no_time_to_auto_battle = {
+		tip = "当前信标剩余时间不足！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.activityboss_sp_display_reward = {
+		tip = "查看奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_all_entry_title = {
+		tip = "已解读释义："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipment_skin_no_equipment_tip = {
+		tip = "该角色未穿戴装备，无法使用外观"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shipmodechange_reject_inactivity = {
+		tip = "舰船在共斗/连战活动编成中，请调整编队阵容后重试"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_tarot_tag_current = {
+		tip = "当前塔罗牌 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_text_kongxiang_1 = {
+		tip = "战术模拟-主力舰队装填加速"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_extend_tip_3 = {
+		tip = "剩余扩展许可证："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tactics_lesson_full = {
+		tip = "学院课程已满"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_automode_start_tip4 = {
+		tip = "当前海域无法离开"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.doa_liliang = {
+		tip = "力量"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_choose_giveup = {
+		tip = "放弃选择"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.holiday_tip_gametip = {
+		tip = {
+			{
+				info = "活动规则：\n<color=#92fc63>5.20-6.12维护</color>期间开启限时活动「夏日重建！海岛别墅度假计划！」\n◆夏日重建◆\n指挥官需要通过活动任务获得「码头运力」，消耗「码头运力」可以在「货物码头区」进行资源运输，并获得4种资源；\n消耗对应的资源可修复岛上的6个区域，并解锁对应区域的剧情。\n◆重建补给站◆\n参与活动可以获得「重建币」，消耗「重建币」可以在「重建补给站」中兑换限定装扮组、限定外观在内的丰富奖励。\n◆更多功能◆\n参与「合成\"大\"舰船」、「啾啾打捞团」小游戏可以获得丰富奖励；\n指挥官可以邀请角色前往「假日大浴场」，可以提高入浴角色的心情回复速度。\n「合成\"大\"舰船」、「啾啾打捞团」、「假日大浴场」会随着海岛修复进度解锁。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipcode_share_titleeng = {
+		tip = "EQUIPMENTS"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.yumia_stronghold_9 = {
+		tip = "获取更多"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_cancel = {
+		tip = "取 消"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_deputy_commander_cnt_is_full = {
+		tip = "<color=#C3C3C3>人数已满</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.settle_rewards_text = {
+		tip = "结算奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_tech_gold_desc = {
+		tip = "物资存储上限提升$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_new_akashi_recommend = {
+		tip = "明石精选"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["2025Valentine_minigame_a"] = {
+		tip = "啊，居然做得这么漂亮！果然有指挥官在就不一样呢~指挥官，快来尝尝看，这可是我们一起的成果哦！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.no_share_skin_gametip = {
+		tip = "*该换装为$1换装，无法与$2共享使用"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_show_detail_desc = {
+		tip = "显示详细描述"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.meta_energy_preview_title = {
+		tip = "最终默认本体属性如下"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.idolmaster_game_tip2 = {
+		tip = "是否退出游戏?"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveletter2018_ui_4 = {
+		tip = "确认将$1礼物切换$2礼物么？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_plan_type3 = {
+		tip = "社会活动"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blueprint_simulation_confirm_39905 = {
+		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n试作型彩云（舰攻型）\n试作舰载型天雷\n试作型彩云（舰攻型）\n</color></size>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.adventure_progress_title = {
+		tip = "距离下次升级："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_item_title = {
+		tip = "功能道具"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveletter2018_ui_3 = {
+		tip = "注意：切换次数仅一次，切换后不可更改"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battlepass_main_help_2502 = {
+		tip = {
+			{
+				info = "世界巡游(2025.2.1-2025.3.31)\n\n·<color=#92fc63>开放时间</color>\n 2025.2.1 0点 ~ 2025.3.31 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达100。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>「博尔扎诺·META」</color>、<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>高级定向蓝图·七期</color>等奖励；\n 当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>反击换装「武韵春华 </color>」、<color=#ff5c5c>钻石</color>等奖励；\n 购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n 注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>1500点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即3.31 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每周任务 \n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成大部分巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的完成券数量固定，与当前任务进度无关\n（4）「巡游任务快速完成券」不会随本期活动结束而消失\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_destoryShips_error = {
+		tip = "退役船失败:"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.attribute_damage = {
+		tip = "伤害"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.settings_battle_Btn_save = {
+		tip = "保 存"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dailyLevel_unopened = {
+		tip = "暂未开放"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.msgbox_text_buy = {
+		tip = "购 买"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.meta_repair_success = {
+		tip = "舰装强化成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.settings_battle_Btn_reset = {
+		tip = "重 置"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_talent_learned = {
+		tip = "习得天赋「$1」"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_gold = {
+		tip = "物资"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.winterwish_20251225_tip1 = {
+		tip = "送出贺卡次数"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.newserver_activity_tip = {
+		tip = {
+			{
+				info = "「新服开服庆典」活动说明：\n"
+			},
+			{
+				info = "<color=#92fc63>·活动时间</color>\n活动将于指挥官注册并第一次成功登陆游戏后第21天的次日23:59结束，请指挥官留意界面中活动剩余时间。\n"
+			},
+			{
+				info = "<color=#92fc63>·活动任务</color>\n活动任务分为「每日任务」与「历程任务」,「每日任务」于每天0点刷新，「历程任务」只能完成一次，不会刷新；\n完成活动任务可获取「新服庆典Pt」，完成通关系列任务还可额外获得角色「皇家方舟」、「{namecode:413}」、「天狼星」。\n"
+			},
+			{
+				info = "<color=#92fc63>·活动商店</color>\n消耗「新服庆典Pt」可于活动商店中兑换角色「鲨」、「新手建造单抽券」、「心智魔方」等大量奖励；\n活动商店分为3个阶段，阶段1商品于首次登录后解锁，阶段2商品于首次登录的7天后解锁，阶段3商品于首次登录的14天后解锁；\n活动商店在活动结束后会额外开放7天，期间仍然可消耗「新服庆典Pt」兑换商品。\n"
+			},
+			{
+				info = "<color=#92fc63>·庆典新手建造</color>\n庆典新手建造只能使用「新手单次建造券」，建造40次后，可于建造界面领取角色「企业」，领取角色后庆典新手建造将会关闭。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.series_enemy_unlock = {
+		tip = "请按照顺序依次推进关卡 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_drop_desc_default = {
+		tip = "获得一名角色"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.skin_page_sign = {
+		tip = "点击签到"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_buildShip_error_noTemplate = {
+		tip = "造船配置不存在: <color=#92fc63>$1</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_buildShip_error_notEnoughItem = {
+		tip = "材料不足，无法进行建造"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_can_not_be_upgrade = {
+		tip = "该指挥喵不能升级"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_send_gift = {
+		tip = "赠送"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_text_lumei_1 = {
+		tip = "「还愣着干嘛，跟紧我！」"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.spweapon_ui_levelmax2 = {
+		tip = "已到达强化上限"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_setmeal_title = {
+		tip = "套餐图鉴"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.LiquorFloor_update = {
+		tip = "升级"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.technology_uplevel_error_no_res = {
+		tip = "是否消耗<color=#92fc63>$1</color>物资解锁科技等级？\n所需时间：<color=#92fc63>$2</color>\n等级变化：<color=#92fc63>Lv.$3->Lv.$4</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.LiquorFloor_gold = {
+		tip = "每秒产量"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_text_bisimaiz_7 = {
+		tip = "革律翁成功完成净化，当前空间侵蚀等级变为<color=#92fc63>0</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.LiquorFloor_character_tip = {
+		tip = "角色入住，每隔一段时间可以获得额外的金币，同时入住角色出击获得的好感度提升"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.attrset_save_success = {
+		tip = "保存成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.msgbox_text_go = {
+		tip = "立即前往"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_renameShip_error_4 = {
+		tip = "时间未到"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.LiquorFloor_character_num = {
+		tip = "角色容量"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mail_getbox_title = {
+		tip = "领取邮件"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_registerFull = {
+		tip = "<color=#ff5c5c>爆满</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.LiquorFloor_story_go = {
+		tip = "前往"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commission_normal = {
+		tip = "军事委托:"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.nier_2b_text_block_day5 = {
+		tip = {
+			{
+				info = "2B走出房间后，看到的是一条通向下一个房间的走廊。而后，是更多的走廊和更多的房间。整条路如此漫长，仿佛永无尽头。"
+			},
+			{
+				info = "//:区域识别：NODE-B-5\n//:阶段识别：5-7\n//:通行密码：VITUALTOWER\n<b>2B</b>：……或许，这里是某个超巨型设施的内部。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.memory_filter_option_3 = {
+		tip = "全部"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.LiquorFloor_story_title_2 = {
+		tip = "檐下趣闻"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ryza_tip_control_buff_not_obtain_tip = {
+		tip = "前往炼金工房调合获得"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.roll_room16 = {
+		tip = "密室"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_can_not_select_same_group = {
+		tip = "不能选择同名指挥喵"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equip_share_label_1 = {
+		tip = "轻型护甲"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.LiquorFloor_story_title_1 = {
+		tip = "经营日记"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.doa3_activityPageUI_7 = {
+		tip = "友好度"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_draw_null = {
+		tip = "全部获取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.LiquorFloor_title_en = {
+		tip = "Springtide"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.LiquorFloor_title = {
+		tip = "春满客栈Online"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveletter2018_ui_5 = {
+		tip = "※切换次数仅一次,2018礼物已兑换勋章等级同时切换。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_resource_delete = {
+		tip = "资源删除成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.series_enemy_reward_tip2 = {
+		tip = "多队出击额外奖励 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_buy_polaroid_tip = {
+		tip = "一周目通关后可使用物资解锁瞬间"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_buy_memory_tip = {
+		tip = "一周目通关后可使用物资解锁记忆"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_plan_skip_event = {
+		tip = "跳过随机事件动画"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_quick_delegation_notenough_onduty = {
+		tip = "$1正在进行其他工作，无法委派"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_fleetName5 = {
+		tip = "潜 艇 舰 队"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tactics_skill_level_up = {
+		tip = "(技能等级提升:$1→$2）！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_build_level = {
+		tip = "据点等级"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_quick_delegation_notenough_encourage = {
+		tip = "$1体力不足，无法委派"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_task_autoaccept_1 = {
+		tip = "本次作战自动领取任务：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.common_no_oil = {
+		tip = "<color=#92fc63>石油</color>不够啦！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["2023spring_minigame_nenjuu_skill8"] = {
+		tip = "诡秘|年兽每10秒会进入诡秘状态，增加30%移动速度，持续5秒；诡秘期间年兽攻击退出诡秘状态"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_formationMediator_addShipError_overlimit = {
+		tip = "舰队中最多只能有<color=#92fc63>$1</color>艘<color=#92fc63>$2</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_material_noenough = {
+		tip = "材料不足"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_chara_gather_no_target = {
+		tip = "无剩余可采集目标"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_chara_gather_done = {
+		tip = "采集完成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.common_no_item = {
+		tip = "道具<color=#92fc63>[$1]</color>不足"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_report_get_all = {
+		tip = "全部领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.map_event_skip = {
+		tip = "跳过已阅读的关卡剧情"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.compensate_ui_title2 = {
+		tip = "compensate"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.meta_help = {
+		tip = {
+			{
+				info = "META研究室说明："
+			},
+			{
+				info = "·META研究室是进行META角色获取、养成的专用系统\n·META角色拥有<color=#92fc63>「能量激活」</color>、<color=#92fc63>「战术研习」</color>、<color=#92fc63>「舰装强化」</color>、<color=#92fc63>「资讯同步」</color>4个系统模块\n·重复获取的META角色将会自动转换为1个对应的角色结晶，可用于在<color=#92fc63>「能量激活」</color>中使用。\n"
+			},
+			{
+				info = "1.<color=#92fc63>资讯同步</color>\n·<color=#92fc63>2026.12.10-2027.3.11</color>期间限时开放「可怖·META」的「资讯同步」，通过「信标可怖·META」战斗获取其同步值，达到一定同步值可以获取<color=#92fc63>「可怖·META」角色</color>\n·获得META角色后可以通过角色的<color=#92fc63>「资讯同步」</color>模块在<color=#92fc63>上述时间</color>内继续获取包含养成材料在内的丰厚奖励\n·注意：<color=#ff5c5c>「可怖·META」的「资讯同步」将于时间结束后暂时关闭,已累计的同步值也会消失。</color>\n\n2.<color=#92fc63>能量激活</color>\n·META角色达到指定等级后可以使用对应的角色结晶进行激活。激活后可以提升角色星级\n·角色结晶可以通过「资讯同步」奖励获取\n"
+			},
+			{
+				info = "3.<color=#92fc63>战术研习</color>\n·完成战术研习任务获得META角色的技能升级经验，部分任务可以重复完成\n·一名角色只能同时进行一项技能的战术研习任务，多名角色之间彼此独立，同时进行\n·一名角色每日最多获取<color=#92fc63>30000</color>点技能升级经验，其中前<color=#92fc63>60%</color>的技能升级经验拥有双倍任务完成效率\n（剩余次数不满2次时不生效）\n·任务类型和可完成次数会随着技能等级升级而刷新\n"
+			},
+			{
+				info = "4.<color=#92fc63>舰装强化</color>\n·META角色可以通过消耗舰装强化材料对「炮击」「雷击」「航空」「装填」4个属性中的若干个进行强化\n·强化会提升相应属性值，当强化进度达到一定数值后还可获得额外属性提升。\n·舰装强化材料可通过「资讯同步」奖励及大型作战内港口商店购买获取"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_chara_gather_tag_2 = {
+		tip = "矿物及木材"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_input_header = {
+		tip = "已提交享梦心情："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_chara_gather_start = {
+		tip = "出发"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mail_all_price = {
+		tip = "总价："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.main_navalAcademyScene_quest_startClass = {
+		tip = "<color=#92fc63>上课啦，同学们请坐好，不要开小差~</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_post_btn_sign = {
+		tip = "日常补给"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_chara_gather_money = {
+		tip = "消耗资金"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.pre_combat_consume = {
+		tip = "消耗："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.yumia_pt_4 = {
+		tip = "已获取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_chara_gather_power = {
+		tip = "消耗体力"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.couplete_pair_3 = {
+		tip = "夜雨瞒人去润花"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dreamland_main_tip = {
+		tip = {
+			{
+				info = "活动规则：\n·<color=#92fc63>9.12-10.2</color>期间开启限时活动「梦幻乐园的梦幻假日」\n·随剧情解锁梦幻乐园的各个区域，获得<color=#92fc63>限定家具</color>、<color=#92fc63>外观装备箱</color>等奖励\n·梦幻乐园各区域地图上均有可交互的探索点。指挥官在享受梦幻假日的同时，可通过留意地图上的<color=#92fc63>「星星」</color>指引及<color=#92fc63>乐园手册</color>中的探索指引，进行梦幻乐园探索，获得<color=#92fc63>限定家具</color>、<color=#92fc63>外观装备箱</color>等奖励\n·部分探索仅在特殊时间内触发，在完成「梦幻乐园的梦幻假日」全部剧情后，可以通过<color=#92fc63>时间转换</color>调整梦幻乐园时间\n·邀请角色进入安眠梦境，加快心情回复。安眠梦境随梦幻乐园区域解锁扩展\n·9.18为止，每日可获得一次「啾啾蛋糕塔」游戏次数，参与游戏可获取「梦幻蛋糕券」\n·累计7张「梦幻蛋糕券」可获得限定道具<color=#92fc63>「庆典邀请函」</color>"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.grapihcs3d_setting_bloom = {
+		tip = "画面质感"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_gift_tip = {
+		tip = "继续赠送该礼物将会超出体力上限，是否继续赠送"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.disassemble_available = {
+		tip = "可获得"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.reverse_pacman_sold_out = {
+		tip = "已售罄"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.elite_fleet_confirm = {
+		tip = "$1<color=#ff5c5c>不满足</color>出击条件，无法进入战斗"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_nengdai_minigame_evaluate3 = {
+		tip = "热爱 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.help_chunjie_jiulou_2026 = {
+		tip = {
+			{
+				info = "活动说明：\n1.活动期间可以通过<color=#92fc63>「飞云大冒险」</color>、<color=#92fc63>「绘图日记」</color>、<color=#92fc63>「伏波的完美计划」</color>、<color=#92fc63>「新春烟花会」</color>获得红包，开启红包可以获得钻石及其他丰厚奖励\n2.红包分为bonus和普通红包，其中有<color=#92fc63>15</color>个bonus红包，其余为普通红包，开启红包时优先开启bonus红包，bonus红包开完后开启普通红包\n3.累计打开<color=#92fc63>15</color>个红包，可获得<color=#92fc63>「抚顺」限定换装</color>，累计打开<color=#92fc63>25</color>个红包，可获得<color=#92fc63>「长岛」限定换装</color>"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveactivity_ui_20 = {
+		tip = "累计幸福共鸣勋章等级奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.charge_trade_no_error = {
+		tip = "订单id异常，请重新尝试购买。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_editFleet = {
+		tip = "调整编队"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.unlock_tips = {
+		tip = "·  第$1日解锁  ·"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.roll_reward_word3 = {
+		tip = "第二幕"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cook_game_flandre = {
+		tip = "拥有一名女仆啾协助者"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_noshiro_table = {
+		tip = "餐厅"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.friend_offline = {
+		tip = "好友不在线"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_remould_warning_205124 = {
+		tip = "此次改造操作将消耗<color=#92fc63>战士的心得</color>\n是否确认继续操作？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveactivity_ui_16 = {
+		tip = "暂无奖励可领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.courtyard_label_decoration = {
+		tip = "管理"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.levelscene_airexpel_select_confirm_up = {
+		tip = "发布指令：将<color=#92fc63>$1</color>向<color=#92fc63>上</color>驱离一格，是否确认"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveactivity_ui_14 = {
+		tip = "$1幸福共鸣勋章"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_could_buy = {
+		tip = "消耗<icon name=gold w=0.4 h=0.4/>解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.switch_to_shop_tip_2 = {
+		tip = "$1不足，是否前往商店购买？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_msg_info = {
+		tip = "信息"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_cg_buy = {
+		tip = "确认消耗$1物资<icon name=gold w=0.4 h=0.4/>购买：$2？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveactivity_ui_13 = {
+		tip = "新的情人节信件已解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mail_manage_button = {
+		tip = "邮件管理"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.levelscene_mapselect_advanced = {
+		tip = "进阶"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.autofight_change_tip = {
+		tip = "由于舰队发生变化，舰队职能变为<color=#92fc63>全部战斗</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveactivity_ui_12 = {
+		tip = "※只有邀约对象可获得关卡及签到产出的甜蜜回忆（切换次数$1/$2）"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.feast_res_window_go_label = {
+		tip = "前往"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ninja_buff_name9 = {
+		tip = "强化重橹"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dont_add_self = {
+		tip = "不能添加自己"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_appellation_cd = {
+		tip = "$1后可以再次修改专属称呼"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_buff_name = {
+		tip = "状态"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.formationScene_use_oil_limit_flagship = {
+		tip = "旗舰"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveactivity_ui_9 = {
+		tip = "$1年情人节礼物"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveactivity_ui_8 = {
+		tip = "回忆 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.hand_account_tip = {
+		tip = "完成周边收集后解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.yumia_stronghold_2 = {
+		tip = "完成据点建造，获得限定奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveactivity_ui_7 = {
+		tip = "※用于回忆的情人节礼物不会被消耗"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.npc_propse_tip = {
+		tip = "临时加入的角色不可进行誓约"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.report_type_2_1 = {
+		tip = "脏话、语言攻击"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.doa_pt_complete = {
+		tip = "强化已完成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveactivity_ui_5 = {
+		tip = "珍藏回忆 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_appellation_waring2 = {
+		tip = "当前称呼过长"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.winter__battlepass_rewards = {
+		tip = "奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_remould_warning_206134 = {
+		tip = "此次改造操作后<color=#92fc63>【所有战斗机+1】</color>，\n<color=#92fc63>【支援空母】</color>技能\n将升级为<color=#92fc63>【独角兽的应援】</color>是否确认继续操作？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.resource_max_tip_collect = {
+		tip = "无法领取收藏奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveactivity_ui_4_2 = {
+		tip = "是否给予<color=#3DC6FFFF>$1</color>额外<color=#3DC6FFFF>800</color>甜蜜回忆？\n 给予后<color=#FF5C5CFF>无法更改</color>，注意选定邀约角色哦。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_lock_setting_title = {
+		tip = "喵箱训练完成并同时满足以下条件时询问是否锁定"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_nailing_game_tip = {
+		tip = "点击“敲！”按钮，，把黑色钉子砸入木板吧！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ryza_task_get_all = {
+		tip = "全部领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.box_equipment_del_click = {
+		tip = "点击输入"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_status_inEventFinished = {
+		tip = "已完成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_shipNation_ririsa = {
+		tip = "2.5次元的诱惑"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.vote_rank_refresh_time = {
+		tip = "*排名每半小时刷新一次"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.grapihcs3d_setting_common_title = {
+		tip = "岛屿通用功能"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.drawdiary_ui_2026 = {
+		tip = "绘图日记"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.qiuqiu_total_count = {
+		tip = "累计pt："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_shipUpgradeLayer2_noMaterail = {
+		tip = "素材不足"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.activity_event_building = {
+		tip = {
+			{
+				info = "活动时间：2021.9.16-10.14\n活动规则：\n1.<color=#92fc63>9月22日</color>为止每天零点解锁1个任务，完成活动任务可以获得「乐园建材」及奖励，活动任务可累积\n2.消耗「乐园建材」可以在啾啾水上乐园中升级建筑，每种建筑会提供不同的BUFF加成\n3.每种建筑分为三个等级，随着等级的提升，提供的BUFF加成也会增加\n4.可升级建筑有四种：\n啾啾冲浪\n啾啾跳水\n滑滑世界\n啾啾瀑布\n5.活动期间每日可获得一次可用次数，可用次数最多可以叠加7次\n6.在有可用次数的情况下参与啾啾打捞团会消耗掉可用次数并获得签到次数，集齐7次签到次数可以获得<color=#92fc63>「庆典邀请函」</color>\n7.可用次数可以在啾啾水上乐园页面右侧看到，签到进度可以通过点击啾啾水上乐园页面「邀请函」按钮查看\n8.在没有可用次数的情况下进行啾啾打捞团不会获得签到次数"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.act_remaster_open_tip = {
+		tip = "是否开启<color=#39bfff>$1</color>的轻量化复刻\n每个活动仅有一次开启机会，开启活动后，活动关卡、兑换商店等内容将同步开启，开启后活动将于<color=#39bfff>$2</color>日维护结束"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.caibulin_tip1 = {
+		tip = "从作战中搜寻线索，目标1-2Burin！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.elite_disable_no_fleet = {
+		tip = "没有可用舰队，无法出击"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.fate_phase_word = {
+		tip = "阶段达成率"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_in_one_week = {
+		tip = "一周内"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_chara_skill_tip = {
+		tip = "技能解锁："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tech_shadow_limit_text = {
+		tip = "$1级后开启"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.index_shipType_weiXiu = {
+		tip = "维修"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blueprint_simulation_confirm_19901 = {
+		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n试作型三联装152mm高平两用炮Mk17\n试作型三联装152mm高平两用炮Mk17\n四联40mm博福斯对空机炮\n</color></size>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.event_start_success = {
+		tip = "开始委托成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auto_chapter_unlock_tip = {
+		tip = "完成一次未中断且全程自律的连续作战后开启"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.launchball_minigame_un_select = {
+		tip = "再次点击相同角色以取消选中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_furniture = {
+		tip = "家具"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_trade_invite_success = {
+		tip = "邀请成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_trade_msg_pop = {
+		tip = "$1邀请你前往他的岛屿，该岛屿今日珍珠售价$3"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.spweapon_ui_index_shipType_weiXiu = {
+		tip = "维修"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_trade_help_2 = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/island_trade_help1",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/island_trade_help2",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/island_trade_help3",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_tech_non_admin = {
+		tip = "操作权限不足，需要副司令以上职位方可进行舰队科技研发操作"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_prefab_rename_time = {
+		tip = "$1秒后可以继续改名"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.indexsort_type = {
+		tip = "类型"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_modShip_error_notEnoughGold = {
+		tip = "<color=#92fc63>物资不足</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_trade_help_1 = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/island_trade_help4",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_is_auto_time = {
+		tip = "随时间自动切换昼夜装扮"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shipchange_alert_infleet = {
+		tip = "舰船在已有舰队编成中，是否移出编队？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipment_skin_unload = {
+		tip = "装备外观已卸载至仓库中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blueprint_stop_erro = {
+		tip = "中止研究失败"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.help_build_2 = {
+		tip = "\t\t\t\t\t   <size=25>$1建造概率分布</size>\n\n\t\t\t\t\t\t\t<color=#ffde38>超稀有舰船</color>：$2%\n\t\t\t\t\t\t\t <color=#d797ff>精锐舰船</color>：$3%\n\t\t\t\t\t\t\t <color=#3dc6ff>稀有舰船</color>：$4%\n\t\t\t\t\t\t\t 普通舰船：$5%"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipment_destroyEquipments_error_noEquip = {
+		tip = "装备不存在"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_trade_reset_label = {
+		tip = "今日价格已重置"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_soundfiles_download = {
+		tip = "开始下载"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.indexsort_labeleng = {
+		tip = "LABEL"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_stamina_resetwarning = {
+		tip = "注意：大型作战即将<color=#ff5c5c>重置</color>，重置后多于$1的行动力<color=#ff5c5c>不会被保留</color>，指挥官请合理制定舰队作战策略！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.littleRenown_npc = {
+		tip = {
+			{
+				info = "「小骑士de训练日」说明："
+			},
+			{
+				info = "1.活动期间，玩家可获得临时npc角色「小声望」，临时角色不可誓约、不可退役、不可被选为强化突破材料。"
+			},
+			{
+				info = "2.活动期间，击破普通难度主线第三章及之后章节或活动地图旗舰，可增加临时npc角色「小声望」的友好度。（不包括大型作战）"
+			},
+			{
+				info = "3.上阵「小声望」参与战斗，且未被击沉，可增加双倍友好度。"
+			},
+			{
+				info = "4.在活动结束前累计获得1000点好友度，可领取奖励并将临时角色「小声望」转化为永久角色。"
+			},
+			{
+				info = "5.在活动结束后，未完成转化的临时角色「小声望」将离开港区，不返还已经消耗的强化、突破等培养材料。"
+			},
+			{
+				info = "6.npc角色无法参与大型作战"
+			},
+			{
+				info = "7.npc角色无法参与大舰队作战中的事件派遣、攻坚队和首领战"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.vote_help_2023 = {
+		tip = {
+			{
+				info = "<color=#FFDD00>AZURLANE人气投票2023活动规则说明</color>\n\n活动说明：\n· 活动时间：<color=#92fc63>2023年12月7日 – 2024年2月5日24时</color>\n· 本次人气投票活动，将显示服务器合计投票情况。\n· 2021年投票活动进入决胜阶段<color=#92fc63>前三名</color>的角色，本次将加入<color=#92fc63>荣耀殿堂</color>。包括2017、2019年往届荣耀殿堂角色在内，共9名角色，不参与本次投票。\n· 除9名殿堂角色外，其余<color=#92fc63>2023年11月23日前</color>加入游戏的角色将参与常规投票（方案舰角色参与常规投票；联动、META、小船角色不参与常规投票；II型、Zwei型、μ型、IF型视为与本体同一角色，不参与本次人气投票）。\n\n投票券获取方式：\n指挥官等级达到25级的玩家，可以通过以下方式获得<color=#92fc63>投票券</color>。\n除趣味投票外的其他投票阶段：\n· 活动期间，通过完成<color=#92fc63>每日任务</color>，可获得<color=#92fc63>投票券</color>。每个每日任务可获得<color=#92fc63>投票券x2</color>，每日可获得上限为20张。\n· 活动期间，通过完成<color=#92fc63>期间任务</color>，可获得<color=#92fc63>投票券</color>。每个投票阶段可通过期间任务获得的投票券数量有上限。\n\t期间任务可获取投票券上限：\n\t\t预选赛：480\n\t\t小组赛A：200\n\t\t小组赛B：200\n\t\t小组赛C：200\n\t\t小组赛D：200\n\t\t决胜复活赛：160\n\t\t决赛：280\n· 每轮投票结束时，剩余的<color=#92fc63>投票券</color>、<color=#92fc63>期间任务进度</color>将<color=#92fc63>重置清空</color>。\n趣味投票阶段：\n活动期间，每日登陆可获得<color=#92fc63>投票券</color>。\n\n赛程安排：\n本次投票分为以下10个阶段：\n<color=#92fc63>预选赛</color>：\t2023年12月7日维护后-2023年12月18日24时\n<color=#92fc63>小组赛A</color>：\t2023年12月21日0时-2023年12月25日24时\n<color=#92fc63>趣味投票一</color>：2023年12月26日0时-2023年12月28日24时\n<color=#92fc63>小组赛B</color>：\t2023年12月30日0时-2024年1月3日24时\n<color=#92fc63>趣味投票二</color>：2024年1月4日0时-2024年1月6日24时\n<color=#92fc63>小组赛C</color>：\t2024年1月8日0时-2024年1月12日24时\n<color=#92fc63>趣味投票三</color>：2024年1月13日0时-2024年1月15日24时\n<color=#92fc63>小组赛D</color>：\t2024年1月17日0时-2024年1月21日24时\n<color=#92fc63>决胜复活赛</color>：2024年1月23日0时-2024年1月26日24时\n<color=#92fc63>决赛</color>：\t2024年1月30日12时-2024年2月5日24时\n\n每轮投票结束后，将在<color=#92fc63>赛程信息</color>中展示该轮投票的统计结果。\n\n各阶段规则：\n<color=#92fc63>预选赛</color>\n<color=#92fc63>预选赛</color>投票结果仅展示角色得票排名，不展示得票数量。\n<color=#92fc63>预选赛</color>由除9名殿堂角色、联动角色、META角色、小船角色外，其他角色参加。II型、Zwei型、μ型、IF型视为与本体同一角色，不参与本次人气投票。\n<color=#92fc63>预选赛</color>获得票数排名前240名的角色，将根据排名，自动\n分成4组，每组60名角色，进入<color=#92fc63>小组赛</color>。\n\n<color=#92fc63>小组赛</color>\n<color=#92fc63>小组赛</color>由<color=#92fc63>预选赛</color>前240名的角色自动分组组成，共4个小\n组，每组60名角色。\n每个小组内获得前5名的角色，将直接进入<color=#92fc63>决赛</color>，第6至第15名的角色，将进入<color=#92fc63>决胜复活赛</color>。其余角色将被淘汰。\n\n<color=#92fc63>趣味投票</color>\n<color=#92fc63>趣味投票</color>共分为3场：塞壬、META、小船。趣味投票角色不参与常规投票。\n\n<color=#92fc63>决胜复活赛</color>\n<color=#92fc63>决胜复活赛</color>由<color=#92fc63>小组赛</color>每个小组第6名至第15名的角色参加。\n<color=#92fc63>决胜复活赛</color>中的前15名角色，将进入<color=#92fc63>决赛</color>，其余角色将被淘汰。\n\n<color=#92fc63>决赛</color>\n<color=#92fc63>决赛</color>由<color=#92fc63>小组赛</color>各小组的前5名，<color=#92fc63>决胜复活赛</color>的前15名，共35名角色参加。\n\n同票规则：\n<color=#92fc63>预选赛</color>中若出现同票情况，按照达到票数的先后处理。\n<color=#92fc63>小组赛</color>、<color=#92fc63>决胜复活赛</color>、<color=#92fc63>决赛</color>中若出现同票情况，按照<color=#92fc63>预\n选赛</color>的排名先后处理。\n"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_trade_sell_failed_label2 = {
+		tip = "本日该岛珍珠可售卖数量已达上限"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_index_potency = {
+		tip = "能力未满"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mail_mail_page = {
+		tip = "邮件"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.same_player_name_tip = {
+		tip = "不能与当前指挥官昵称相同"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_trade_purchase_failed_label = {
+		tip = "本周珍珠采购数量已达上限"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_trade_sell_tip_label = {
+		tip = "今日可在该岛售卖数量$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mail_storeroom_resourcetaken = {
+		tip = "取出资源"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_trade_send_msg_label = {
+		tip = "<material=underline c=#006400 ><color=#006400>今日珍珠售价$2</color></material>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_trade_limit_label = {
+		tip = "本周可采购数量$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_trade_tip_label2 = {
+		tip = "每日03：00刷新售卖价格"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_op_only_administrator = {
+		tip = "大舰队司令或者副司令才能进行此操作"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tolovegame_rank_tip = {
+		tip = "仅显示好友与大舰队成员 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_use_batch = {
+		tip = "使用$1个"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_trade_invite_label = {
+		tip = "邀请玩家"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mail_takeAttachment_error_equipment_overlimit = {
+		tip = "以下奖励因超出持有上限，领取后会转换为$1，是否继续领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_trade_rank_level_label = {
+		tip = "岛屿等级"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_trade_rank_price_label = {
+		tip = "今日价格"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_equipment_small_cannon = {
+		tip = "小型舰炮"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_trade_rank_info_label = {
+		tip = "岛屿信息"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_trade_rank_num_label = {
+		tip = "开发排名"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.list_empty_tip_storehouseui_item = {
+		tip = "暂未获得任何材料"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.challenge_count_unlimit = {
+		tip = "<size=28>无限制</size>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_like_title = {
+		tip = "常用访问码"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.main_mailMediator_notingToTake = {
+		tip = "并没有什么可领的"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.level_ammo_enough = {
+		tip = "舰队弹药充足，无需补给"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_dafeng_chair = {
+		tip = "客厅"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_study = {
+		tip = "学习"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_should_input = {
+		tip = "尚未输入关键字"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.notice_label_send = {
+		tip = "发送消息"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.login_newPlayerScene_name_tooShort = {
+		tip = "名字太短"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_trade_rank_label = {
+		tip = "好友排名"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.settings_pwd_label_close = {
+		tip = "关闭"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_shipState_guild_event = {
+		tip = "角色正在参与大舰队作战，无法退役"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_boss_archives_are_clear = {
+		tip = "全部META解析完成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_trade_purchase_label = {
+		tip = "珍珠采购"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_matching_waiting2 = {
+		tip = "匹配中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_trade_sell_label = {
+		tip = "珍珠售卖"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.main_notificationLayer_quest_request = {
+		tip = "请求加您为好友，是否接受？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["card_battle_card details_switchto_deck"] = {
+		tip = "查看待抽取指令 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.activity_victory = {
+		tip = "舰队出征，累计获得胜利"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipment_upgrade_coin_consume = {
+		tip = "消耗物资"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.idol3rd_houshan = {
+		tip = {
+			{
+				info = "<color=#92fc63>4.25-5.9</color>期间开启限时活动「共鸣的Passion」"
+			},
+			{
+				info = "1.通过特别作战获取「共鸣徽章」，在「累计奖励」和\n「补给商店」处兑换丰厚奖励"
+			},
+			{
+				info = "2.在「演唱歌房」完成音乐小游戏，获取B评价以上时\n可以收集「演唱音符」，收集<color=#92fc63>7</color>次「演唱音符」可以获\n得限定装备「μ兵装三期LIVE纪念票」\n<color=#92fc63>注意：</color>每日可获得一次机会，可累计7次，未达到B评价\n以上时不会消耗次数，次数用尽后仍然可以进行音乐小\n游戏"
+			},
+			{
+				info = "3.在活动中收集全部<color=#92fc63>12</color>个「周边」道具后，可在「纪念\n章」处获取「共鸣舞台微缩模型」\n详细获取条件可在「纪念章」界面查看\n4.点击「限时建造」可以前往建造界面\n5.点击「换装商店」可以前往换装商店界面"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.new_version_tip = {
+		tip = "指挥官，当前客户端的游戏版本不是最新的，推荐您重新打开游戏进行更新"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_post_event_addition_label = {
+		tip = "下列餐品获得加成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.levelScene_chapter_win = {
+		tip = "BOSS击破，关卡攻略完成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.intimacy_desc_2_buff = {
+		tip = "当前补正：无加成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_post_event_close_label = {
+		tip = "关闭"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_word_place = {
+		tip = "布置"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_helpbtn_order = {
+		tip = "<color=#E58A00>岛屿订单</color>：通过交付对应数量的<color=#39bfff>资材</color>即可完成岛屿订单，获得岛屿<color=#39bfff>开发资金</color>和<color=#39bfff>开发经验</color>的奖励。\n<color=#E58A00>加急订单</color>：在<color=#39bfff>岛屿科技</color>中开启加急订单后，在岛屿中<color=#39bfff>游玩一定时长</color>、<color=#39bfff>交付普通订单</color>和<color=#39bfff>装载货运委托</color>均有概率刷出加急订单。\n<color=#E58A00>订单上限</color>：普通订单与加急订单均有上限，普通订单为<color=#39bfff>每日上限</color>，加急订单为<color=#39bfff>每周上限</color>。\n<color=#E58A00>订单倾向</color>：可在订单倾向中选择订单的整体交付难度，改变后的倾向将在<color=#39bfff>下次出现订单时</color>生效。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.voting_page_reward = {
+		tip = "点击领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_putFurniture_ok = {
+		tip = "保存成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.avatarframe_got = {
+		tip = "已领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.SpringFestival2026CoreActivity_subtitle_7 = {
+		tip = "港区时尚特刊"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.SpringFestival2026CoreActivity_subtitle_6 = {
+		tip = "飞云大冒险"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.SuperBulin2_tip4 = {
+		tip = "从后宅中寻找密码burin！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.SpringFestival2026CoreActivity_subtitle_5 = {
+		tip = "新春烟花会"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_time_choose = {
+		tip = "选择时间"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_status_time1 = {
+		tip = "$1回合"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.SpringFestival2026CoreActivity_subtitle_3 = {
+		tip = "啾啾大酒楼"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.sure_resume_volume = {
+		tip = "确定要恢复默认音量大小设置？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.show_design_demand_count = {
+		tip = "切换至<color=#92fc63>科研等级30</color>所需数量"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_shipState_tactics = {
+		tip = "该角色正在认真上课哟~"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.SpringFestival2026CoreActivity_subtitle_2 = {
+		tip = "伏波的完美计划"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.grapihcs3d_setting_bloom_intensity_0 = {
+		tip = "关"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.SpringFestival2026CoreActivity_subtitle_1 = {
+		tip = "春宴怀玉香满庭 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_boss_archives_stop_auto_battle = {
+		tip = "结束作战"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.fate_unlock_icon_desc = {
+		tip = "※方案舰已拥有天运拟合"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_download_complete = {
+		tip = "资源下载成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.main_mailLayer_quest_clear = {
+		tip = "确定要删除所有已读邮件吗？<color=#238c40>（未领取附件的邮件将会保留）</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mini_game_continue = {
+		tip = "继续"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.pac_game_gaming_score = {
+		tip = "得分："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_upgradeStar_maxLevel = {
+		tip = "角色突破达到最高等级，无法突破"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.index_meta_tactics = {
+		tip = "可战术研修"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.main_navalAcademyScene_quest_stopClass = {
+		tip = "同学们努力学习中，确认让她们一起逃课？\n<color=#92fc63>（逃课将不获得属性值加成）</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.pac_game_gaming_time_desc = {
+		tip = "用时："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.pac_game_rule_btn = {
+		tip = "游戏规则"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.pac_game_high_score_tip = {
+		tip = "最佳成绩：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.SardiniaSPCoreActivityUI_help = {
+		tip = {
+			{
+				info = "<b>活动时间：</b>\n·<color=#92fc63>1.22-2.5维护；</color>\n·活动期间开启限时活动「光影风尚——拍摄进行时！」。\n\n<b>活动说明：</b>\n·本次作战分为<color=#92fc63>【作战模式】</color>和<color=#92fc63>【剧情模式】</color>。\n·在【作战模式】中，指挥官可上阵多只队伍按照顺序分别挑战各个关卡，完成关卡内全部挑战后视为关卡通关并获得奖励。\n·同时，部分关卡可切换<color=#92fc63>「单队连战」</color>、<color=#92fc63>「多队出击」</color>两种模式：\n--「单队连战」为单只队伍挑战各个关卡。选择「单队连战」模式时，每个关卡开始前角色耐久值及各类状态均将重置。\n--「多队出击」为不同队伍挑战各个关卡。选择「多队出击」模式时，可获得额外奖励。\n\n·指挥官可以通过作战模式获取「摄影底片」，累计收集「摄影底片」可获得角色<color=#92fc63>「乌戈里诺·维瓦尔迪」</color>、装备<color=#92fc63>「试作型三联装406mm主炮Model1940」</color>在内的大量奖励。\n\n·完成【剧情模式】的全部内容后，可获得限定纪念外观<color=#92fc63>「爱之甜心炮弹」</color>。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.SardiniaSPCoreActivityUI_unlock = {
+		tip = "可解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.technology_refresh_sucess = {
+		tip = "刷新研发列表成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.SardiniaSPCoreActivityUI_story_reward_count = {
+		tip = "点击角色，消耗<icon name=65812 w=0.4 h=0.4/><color=#10a7a9>(剩余数量$1)</color>进入拍摄剧情\n完成全部剧情后可获得纪念外观<color=#10a7a9>($2/8)</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_msg_title_tip = {
+		tip = "提示"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_setduty_erro = {
+		tip = "设置职务失败"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.main_notificationMediator_beFriend = {
+		tip = "您与<color=#92fc63>「$1」</color>成为好友"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_automode_start_tip2 = {
+		tip = "行动力不足"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["common_already owned"] = {
+		tip = "已拥有"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_3Dshop_buy = {
+		tip = "购买"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.SardiniaSPCoreActivityUI_title = {
+		tip = "活动汇总"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_task_maplock = {
+		tip = "当前海域存在尚未完成的任务，目前无法离开。\n请在<color=#ff5c5c>情报</color>中进行确认。\n是否继续？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.printblue_build_success = {
+		tip = "开始研究"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_matching = {
+		tip = "匹配中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battlepass_main_help_1211 = {
+		tip = {
+			{
+				info = "世界巡游 冬日赠礼(2025.12.11-2025.12.31)\n\n·<color=#92fc63>开放时间</color>\n 2025.12.11 0点 ~ 2025.12.31 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「冬日巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「冬日巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达15。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>换装折扣券（世界巡游 冬日赠礼）</color>、<color=#ff5c5c>高级定向蓝图·八期</color>等奖励；\n 当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>战斗UI：冬日促销 </color>、<color=#ff5c5c>钻石</color>等奖励；\n 购买「冬日特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n 注：购买「冬日特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「冬日特许巡游凭证」说明</color>\n（1）「冬日特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>200点</color>「冬日巡游点数」同时解锁特许巡游奖励。\n（2）「冬日特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即12.31 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每日任务 \n 巡游任务中共有12组每日任务。自活动开始后解锁第一日任务，之后每日的0点解锁下一天任务\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.vote_vote_group = {
+		tip = "$1组"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ANTTFFCoreActivityPtpage_title = {
+		tip = "响彻于天穹之音·F"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_endless_sure_tip = {
+		tip = "在长伴模式中，指挥官可以与艾普洛在虚拟小镇中继续生活。\n\n长伴模式的<color=#ff5c5c>考核频率和难度将增加</color>，如果艾普洛<color=#ff5c5c>没能通过考核</color>则长伴模式将<color=#ff5c5c>终止</color>，并根据已伴随的最高回合数计入排行。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.quota_shop_title = {
+		tip = "「核心兑换·限定」"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blueprint_simulation_confirm_49908 = {
+		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n试作型双联装TbtsKC42T式150mm主炮\n四联装533mm磁性鱼雷\n试作型55mm Gerät 58防空炮\n</color></size>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.msgbox_text_upgrade = {
+		tip = "升 级"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mail_boxroom_page = {
+		tip = "收藏室"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ANTTFFCoreActivity_title = {
+		tip = "响彻于天穹之音·F"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ANTTFFCoreActivity_subtitle_1 = {
+		tip = "响彻于天穹之音·F"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_shop_gift_not_owned = {
+		tip = "当前未拥有该礼物 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_survey_ui_award = {
+		tip = "作为感谢，完成问卷后可获得："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.touch_cake_minigame_help = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/touchcake_help1",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/touchcake_help2",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_instruction_supply_1 = {
+		tip = "是否消耗$1行动力申请一份基础补给？(当前行动力：$2)(未使用)"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_noshiro_bed = {
+		tip = "卧室"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.technology_queue_complete = {
+		tip = "研究完成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_survey_ui_1 = {
+		tip = "为了更好地收集指挥官的意见与建议,司令部在此为您准备了一份问卷。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_battleMediator_quest_exist_submarine_support = {
+		tip = "现在退出将按照BOSS当前剩余耐久进行战斗结算，您确定要退出吗？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.destroy_equip_rarity_tip = {
+		tip = "请输入<color=#92fc63>$1</color>进行确认"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.caibulin_tip3 = {
+		tip = "从作战中搜寻线索，目标2-2Burin！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_3Dshop_buy_have = {
+		tip = "持有"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_task_help_2602 = {
+		tip = {
+			{
+				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n 2026.2.1 0点 ~ 2026.3.30 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.lanternRiddles_wait_for_reanswer = {
+		tip = "请等待重答时间重新作答"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.help_shipinfo_upgrate = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/strength",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/equip",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/bullet",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/energy",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/maxlevel",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/levelup",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/fanqian",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/break",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 8,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.attribute_air = {
+		tip = "航空"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battlepass_main_help_2602 = {
+		tip = {
+			{
+				info = "世界巡游(2026.2.1-2026.3.31)\n\n·<color=#92fc63>开放时间</color>\n 2026.2.1 0点 ~ 2026.3.31 23:59:59\n\n·<color=#92fc63>巡游进度说明</color>\n（1）活动期间，指挥官通过完成巡游任务，可获取「巡游点数」。\n（2）巡游任务随时间开放解锁。\n（3）每获取100点「巡游点数」即可增加1巡游进度\n（4）巡游进度提升后可以获取相应等级的奖励，巡游进度最高可达100。\n\n·<color=#92fc63>奖励规则</color>\n巡游进度奖励分为两种：\n（1）基础巡游奖励：包含<color=#ff5c5c>「龙骑兵·META」</color>、<color=#ff5c5c>心智魔方</color>、<color=#ff5c5c>高级定向蓝图·八期</color>等奖励；\n 当巡游达到指定进度时，指挥官可以直接领取相应的基础巡游奖励。\n（2）特许巡游奖励：包含<color=#ff5c5c>希娜换装「击球手★全垒打 </color>」、<color=#ff5c5c>钻石</color>等奖励；\n 购买「特许巡游凭证」，且巡游达到指定进度时，可以领取特许巡游奖励。\n 注：购买「特许巡游凭证」后，不会影响基础巡游奖励的领取。\n\n·<color=#92fc63>「特许巡游凭证」说明</color>\n（1）「特许巡游凭证」可于「商店」-「优惠礼包」中购买，购买后可立刻获得<color=#ff5c5c>1500点</color>「巡游点数」同时解锁特许巡游奖励。\n（2）「特许巡游凭证」将于<color=#ff5c5c>活动结束前一小时</color>停止售卖(即3.31 22:59:59停止)，请指挥官注意购买时间。\n\n·<color=#92fc63>任务说明</color>\n巡游任务分为两种：\n（1）每周任务 \n 巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务\n（2）S.P.任务\n S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励。\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成大部分巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的完成券数量固定，与当前任务进度无关\n（4）「巡游任务快速完成券」不会随本期活动结束而消失\n\n·<color=#ff5c5c>特别提示</color>\n（1）在本期世界巡游活动结束后，所有巡游任务将会无法继续完成，所有巡游奖励将会无法继续领取，请各位指挥官务必注意活动结束时间，提前领取奖励。\n（2）巡游进度、[特许巡游凭证]仅对本期世界巡游活动生效"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_text_luodeni_3 = {
+		tip = "尚有「罗德尼」留存，无法释放<color=#ffc038>「我们」的终结</color>。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.winterwish_20251225_tip2 = {
+		tip = "收获心愿有效次数"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_3Dshop_lack_res = {
+		tip = "岛屿资源不足"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.liner_log_schedule_title = {
+		tip = "·航行日程表"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.LiquorFloor_tip = {
+		tip = {
+			{
+				info = "活动简介：\n「春满客栈Online」：经营客栈，获得活动限定奖励\n1.酒楼、水榭楼台、花园、池塘提供金币产出，升级这四个建筑可以提高金币产出效率，每个建筑产出的金币最多留存6小时\n2.神秘仓库可以用来存放金币，升级建筑可以提升金币容量上限\n3.旅舍可以被用来邀请角色入住，角色入住期间每隔一段时间就会提供额外的金币产出，同时携带这些角色出击也将获得好感度提升。升级建筑后，可以邀请更多角色入住\n4.建筑达到一定等级时，继续升级需要消耗元宝。元宝可以通过完成经营要务中的通关活动关卡来获得\n5.客栈等级的提升，需要累积获得一定数量的金币\n6.客栈故事将在客栈等级或指定建筑升级至对应等级后解锁\n7.完成经营要务可以获得头像框、限定家具等活动奖励"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.touch_body = {
+		tip = "触摸"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_battleMediator_goOnFight = {
+		tip = "继续战斗"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.vote_final_title1 = {
+		tip = "决胜投票"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_fleet_is_legal = {
+		tip = "编队未满足要求，至少需要1位先锋和1位主力"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipment_select_device_destroy_tip = {
+		tip = "请选择要分解的装备:"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.winterwish_20251225 = {
+		tip = "冬日贺卡与心愿"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.setting_resdownload_title_sound = {
+		tip = "语音包资源更新"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_log_duty_change = {
+		tip = "<color=#92fc63><material=underline event=clickPlayer args=1>$1</material></color> 职务变更为 $2"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.OutPostCoreActivityUI_subtitle_4 = {
+		tip = "红树林的守护精灵"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_spoperation_item_2602_1 = {
+		tip = "春笋"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.Valentine_minigame_label1 = {
+		tip = "最终得分："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_choice_talent_4 = {
+		tip = "*使用天赋点可能获得天赋的成长"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_aijier_chair = {
+		tip = "客厅"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.attrset_save = {
+		tip = "保存修改"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tactics_class_cancel = {
+		tip = "取消"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_word_award = {
+		tip = "奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_profile_voice_locked_intimacy = {
+		tip = "好感度达到$1后解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.emoji_type_4 = {
+		tip = "小表情"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.main_mailMediator_mailmove = {
+		tip = "邮件已转移"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.auction_main_public_event = {
+		tip = "公共事件"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.not_exist_guild_use_item = {
+		tip = "未加入大舰队，无法使用该道具"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_instruction_submarine_3 = {
+		tip = "当前地图已部署有潜艇舰队"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.match_ui_room_out = {
+		tip = "您已被房主踢出房间"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_resource_fill = {
+		tip = "战备物资兑换券已达到收集上限。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_tech_livness_no_enough = {
+		tip = "还需要<color=#ff5c5c>$1</color>活跃度可学习，继续提升所需消耗为公共舰队科技提升消耗，是否继续升级？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.skinstory_20251218 = {
+		tip = "专属心动时刻(上)"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.resolve_amount_prefix = {
+		tip = "分解数量："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_item_allocate_panel_fleet_info_text = {
+		tip = "未配置tip"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.spweapon_tip_upgrade = {
+		tip = "强化点数已经达到上限"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tolovegame_buff_name_7 = {
+		tip = "全能upup！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.player_change_chat_room_erro = {
+		tip = "切换聊天室失败"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.login_gate_not_ready = {
+		tip = "服务器尚未开放"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blueprint_lab_exchange_fate_unlock = {
+		tip = "当前方案舰暂未拥有天运拟合，是否继续兑换"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blueprint_lab_fate_unlock = {
+		tip = "<color=#92fc63>已拥有</color>天运拟合"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cook_game_noshiro = {
+		tip = "上错甜品也会加1分"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.quick_equip_tip1 = {
+		tip = "装备中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_chara_list_level = {
+		tip = "生活等级"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.words_information = {
+		tip = "信息"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blueprint_lab_fate_lock = {
+		tip = "<color=#ff5c5c>未拥有</color>天运拟合"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blueprint_exchange_fate_unlock = {
+		tip = "当前方案舰暂未拥有天运拟合，是否继续兑换"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipskin_typewrong = {
+		tip = "— 该外观与装备类型不符 —"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveactivity_ui_4_3 = {
+		tip = "是否给予<color=#3DC6FFFF>$1</color>额外<color=#3DC6FFFF>1500</color>甜蜜回忆？\n 给予后<color=#FF5C5CFF>无法更改</color>，注意选定邀约角色哦。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_backyardShipInfoMediator_shipState_collect = {
+		tip = "该角色在很远的地方进行委托任务哟~"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_serverLoadFull = {
+		tip = "<color=#ff5c5c>已满</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equip_info_30 = {
+		tip = "属性效率"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_setting_mapauto = {
+		tip = "安全海域默认开启自律"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.winter_cruise_pay_reward = {
+		tip = "升级奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_card_no_achv_self = {
+		tip = "暂无成就展示"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_log_title = {
+		tip = "舰队日志"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_manage_sale_ratio = {
+		tip = "售出概率"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_joint_call_support_failed = {
+		tip = "请求支援失败！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.amusementpark_shop_carousel3 = {
+		tip = "请慢慢挑，我会用唱歌打发时间的~"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.build_ticket_expire_warning = {
+		tip = "x$1 即将过期"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_battle_is_end = {
+		tip = "大舰队作战已结束"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equip_info_33 = {
+		tip = "迎击标准射速"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ninja_buff_name8 = {
+		tip = "阵列协同"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_privatechat_visit_time_now = {
+		tip = "今天"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_privatechat_telephone_noviewed = {
+		tip = "未查看"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.words_display_ship_get_effect = {
+		tip = "重复角色获得提示"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.winter_battlepass_mission = {
+		tip = "任务"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.elite_disable_unusable = {
+		tip = "该地图的困难模式尚未开放"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dailyLevel_quickfinish = {
+		tip = "是否进行快速挑战？\n快速挑战可以直接获得每日挑战关卡中应得的全部掉落奖励。\n<color=#92fc63>不消耗</color>石油，不会获得任何指挥官经验、舰船经验，也不会影响舰船的心情与好感度。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_trade_activity_desc_2 = {
+		tip = "　珍珠可从开发季管理员佩芮处采购，每日采购和售卖的价格会出现波动。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.winter_battlepass_pay_acquire = {
+		tip = "购买后立即获得："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.common_hardmode = {
+		tip = "困难"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_word_exchange = {
+		tip = "兑 换"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.BackYard_collection_be_delete_tip = {
+		tip = "部分主题因他人删除已从收藏列表中移除"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.settings_battle_title = {
+		tip = "键位设置"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.winter_cruise_task_day = {
+		tip = "第$1日"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.couplete_stay = {
+		tip = "指挥官~~~需要帮忙吗！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.winter_cruise_task_unlock = {
+		tip = "该日任务将于$1天$2时后解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.winter_cruise_task_tips = {
+		tip = "已完成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.common_play = {
+		tip = "逗喵"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.chapter_tip_change_special_on = {
+		tip = "切换特殊阵型：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.clue_lock_tip1 = {
+		tip = "解锁相关角色线索"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_catsearch_stop = {
+		tip = "是否中断搜寻作业，并召回指挥喵？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.roll_reward_word8 = {
+		tip = "终幕"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.world_automode_treasure_1 = {
 		tip = "购买隐秘海域信息记录仪后解锁"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_chara_list_attribute = {
-		tip = "综合能力"
+	_G.pg.base.gametip.island_chara_attribute6 = {
+		tip = "制造"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tech_package_tip = {
+		tip = "只能购买一种礼包，礼包将发送到邮箱请注意查收\n购买标准版礼包后仍可花费差价升级为高级版"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.exchange_op1 = {
+		tip = "<color=#92fc63>全额抵扣</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.HelenaCoreActivity_subtitle_5 = {
+		tip = "帷幕补给站"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.HelenaCoreActivity_subtitle_4 = {
+		tip = "响彻于天穹之音"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_title_1211 = {
+		tip = "世界巡游·冬日赠礼"
 	}
 end)()
 
@@ -17329,8 +17478,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.activityboss_sp_score_update = {
-		tip = "最高积分更新"
+	_G.pg.base.gametip.HelenaCoreActivity_subtitle_3 = {
+		tip = "致美好世界"
 	}
 end)()
 
@@ -17353,8 +17502,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.HelenaCoreActivity_subtitle_5 = {
-		tip = "帷幕补给站"
+	_G.pg.base.gametip.HelenaCoreActivity_subtitle_2 = {
+		tip = "作战准备"
 	}
 end)()
 
@@ -17365,8 +17514,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.HelenaCoreActivity_subtitle_4 = {
-		tip = "响彻于天穹之音"
+	_G.pg.base.gametip.backyard_extendArea_tip = {
+		tip = "扩展需要消耗 ||$1|| 个扩建许可证||剩余扩建许可证：||$2||个"
 	}
 end)()
 
@@ -17401,8 +17550,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.cruise_title_1211 = {
-		tip = "世界巡游·冬日赠礼"
+	_G.pg.base.gametip.HelenaPTPage_title2 = {
+		tip = "Memories in Echo"
 	}
 end)()
 
@@ -17413,8 +17562,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.HelenaCoreActivity_subtitle_3 = {
-		tip = "致美好世界"
+	_G.pg.base.gametip.HelenaCoreActivity_title = {
+		tip = "活动汇总"
 	}
 end)()
 
@@ -17425,8 +17574,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.HelenaCoreActivity_subtitle_2 = {
-		tip = "作战准备"
+	_G.pg.base.gametip.world_battle_pause = {
+		tip = "OPERATION"
 	}
 end)()
 
@@ -17467,8 +17616,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.backyard_extendArea_tip = {
-		tip = "扩展需要消耗 ||$1|| 个扩建许可证||剩余扩建许可证：||$2||个"
+	_G.pg.base.gametip.scenario_unlock = {
+		tip = "点击解锁后续剧情"
 	}
 end)()
 
@@ -17491,14 +17640,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.HelenaPTPage_title2 = {
-		tip = "Memories in Echo"
+	_G.pg.base.gametip.scenario_unlock_pt_require = {
+		tip = "PT达到$1点后解锁"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.HelenaCoreActivity_title = {
-		tip = "活动汇总"
+	_G.pg.base.gametip.dal_chapter_tip2 = {
+		tip = "完成活动任务可获得奖励"
 	}
 end)()
 
@@ -17527,14 +17676,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.world_battle_pause = {
-		tip = "OPERATION"
+	_G.pg.base.gametip.dal_chapter_tip = {
+		tip = "<color=#92fc63><DATE A LANE>作战</color>\n1. 作战分为AREA-1~AREA-6：6个异常海域，每一次成功通关都可获得「战役贡献」\n2. 活动期间，根据本服所有玩家通关获得的「战役贡献」，减少对应「异常海域」的待压制进度，并逐步解锁剧情\n3. 在成功通关并完全压制AREA-1后，将解锁AREA-2~AREA-5；\n    在成功通关并完全压制AREA-2~AREA-5后，将解锁AREA-6；\n*4. 若在完全压制前未成功通关过对应异常海域，则需要再通关一次方可解锁对应剧情与后续关卡\n当每个「异常海域」完全压制后，成功通关过海域的指挥官将获得压制奖励，并记录当前港区的达成时间；\n5. 奖励将通过邮件发放，当前邮箱中邮件达到100封后将无法收到其他邮件，为保证奖励邮件正常领取，还请指挥官留意邮箱空间；\n6. 若指挥官在完全压制各异常海域前，未成功通关过对应异常海域，则在对应异常海域完全压制后将自动获得对应任务，完成任务后可获得对应异常海域压制奖励；\n7. 「活动关卡」多队作战时，「时崎狂三」需被编入最后一个编队。若作战通关且未被重创，可获取双倍「梦魇音符」\n<color=#92fc63><飞船升级></color>\n1. 通过活动任务获得「佛拉克西纳斯AL升级数据」，使用数据进行飞船升级可以获得阵营科技模块加成\n2. 加成效果对作战中的所有异常海域生效"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.scenario_unlock = {
-		tip = "点击解锁后续剧情"
+	_G.pg.base.gametip.DAL_upgrade_not_enough = {
+		tip = "佛拉克西纳斯AL升级数据数量不足，完成活动任务获取更多"
 	}
 end)()
 
@@ -17545,14 +17694,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.scenario_unlock_pt_require = {
-		tip = "PT达到$1点后解锁"
+	_G.pg.base.gametip.series_enemy_reward_tip4 = {
+		tip = "历史最高得分 "
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dal_chapter_tip2 = {
-		tip = "完成活动任务可获得奖励"
+	_G.pg.base.gametip.island_season_window_end = {
+		tip = "岛屿开发季即将结束！"
 	}
 end)()
 
@@ -17587,8 +17736,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.DAL_upgrade_not_enough = {
-		tip = "佛拉克西纳斯AL升级数据数量不足，完成活动任务获取更多"
+	_G.pg.base.gametip.dal_story_tip3 = {
+		tip = "已完成"
 	}
 end)()
 
@@ -17617,14 +17766,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.series_enemy_reward_tip4 = {
-		tip = "历史最高得分 "
+	_G.pg.base.gametip.dal_story_tip2 = {
+		tip = "阅读剧情后获取"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_season_window_award = {
-		tip = "排名奖励"
+	_G.pg.base.gametip.child_unlock_tip = {
+		tip = "解锁"
 	}
 end)()
 
@@ -17635,8 +17784,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dal_AwardPage_name_1 = {
-		tip = "Gear"
+	_G.pg.base.gametip.dal_story_tip_name_en_6 = {
+		tip = "AREA-6"
 	}
 end)()
 
@@ -17665,14 +17814,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dal_story_tip3 = {
-		tip = "已完成"
+	_G.pg.base.gametip.vote_label_rank = {
+		tip = "名次"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dal_story_tip2 = {
-		tip = "阅读剧情后获取"
+	_G.pg.base.gametip.dal_story_tip_name_en_3 = {
+		tip = "AREA-3"
 	}
 end)()
 
@@ -17689,14 +17838,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.charge_items_title = {
-		tip = "获得以下道具"
+	_G.pg.base.gametip.dal_story_tip_name_en_2 = {
+		tip = "AREA-2"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dal_story_tip_name_en_6 = {
-		tip = "AREA-6"
+	_G.pg.base.gametip.dal_story_tip_name_en_1 = {
+		tip = "AREA-1"
 	}
 end)()
 
@@ -17713,8 +17862,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.commander_skill_ui_confirm = {
-		tip = "确定"
+	_G.pg.base.gametip.DAL_upgrade_program = {
+		tip = "飞船升级"
 	}
 end)()
 
@@ -17749,8 +17898,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dal_story_tip_name_en_2 = {
-		tip = "AREA-2"
+	_G.pg.base.gametip.dal_main_sheet5_en = {
+		tip = "Reward List"
 	}
 end)()
 
@@ -17761,8 +17910,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dal_story_tip_name_en_1 = {
-		tip = "AREA-1"
+	_G.pg.base.gametip.series_enemy_mood_error = {
+		tip = "单队连战模式下，队伍中有舰船心情<=30无法出战 "
 	}
 end)()
 
@@ -17791,8 +17940,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.DAL_upgrade_program = {
-		tip = "飞船升级"
+	_G.pg.base.gametip.mail_input_erro = {
+		tip = "请输入正确的确认文本后进行领取"
 	}
 end)()
 
@@ -17803,14 +17952,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.DAL_story_tip = {
-		tip = "阅读故事集获得活动限定外观奖励"
+	_G.pg.base.gametip.dal_main_sheet2_en = {
+		tip = "Milestone"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dal_main_sheet5_en = {
-		tip = "Reward List"
+	_G.pg.base.gametip.DAL_upgrade_active = {
+		tip = "已生效"
 	}
 end)()
 
@@ -17827,8 +17976,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.series_enemy_mood_error = {
-		tip = "单队连战模式下，队伍中有舰船心情<=30无法出战 "
+	_G.pg.base.gametip.DAL_upgrade_ship = {
+		tip = "飞船升级"
 	}
 end)()
 
@@ -17869,8 +18018,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.DAL_upgrade_active = {
-		tip = "已生效"
+	_G.pg.base.gametip.liner_event_get_tip = {
+		tip = "已获得$1"
 	}
 end)()
 
@@ -17881,8 +18030,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.DAL_upgrade_ship = {
-		tip = "飞船升级"
+	_G.pg.base.gametip.dal_main_sheet1 = {
+		tip = "主题页"
 	}
 end)()
 
@@ -17893,8 +18042,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.common_feed = {
-		tip = "喂食"
+	_G.pg.base.gametip.activity_remain_time = {
+		tip = "活动剩余时间"
 	}
 end)()
 
@@ -17917,8 +18066,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dal_main_sheet3 = {
-		tip = "梦魇狂想曲"
+	_G.pg.base.gametip.sculpture_gratitude_tip = {
+		tip = "*拖动礼物赠送给舰船"
 	}
 end)()
 
@@ -17960,8 +18109,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.chargetip_crusing = {
-		tip = "特许巡游凭证已解锁"
+	_G.pg.base.gametip.child_plan_perform_title = {
+		tip = "行程安排"
 	}
 end)()
 
@@ -17978,38 +18127,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dal_main_sheet1 = {
-		tip = "主题页"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.activity_remain_time = {
-		tip = "活动剩余时间"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.sculpture_gratitude_tip = {
-		tip = "*拖动礼物赠送给舰船"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.resource_repairing = {
-		tip = "正在修复资源组：$1 （$2）：$3%"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.DAL_stage_label_analysis_2 = {
 		tip = "分析完成"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_Ankeleiqi_entertainmentarea = {
-		tip = "娱乐区"
+	_G.pg.base.gametip.backyard_theme_shop_title = {
+		tip = "发现主题"
 	}
 end)()
 
@@ -18020,14 +18145,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.battle_result_continue_battle = {
-		tip = "继 续 战 斗"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.yumia_award_4 = {
-		tip = "特殊兵装"
+	_G.pg.base.gametip.resource_repairing = {
+		tip = "正在修复资源组：$1 （$2）：$3%"
 	}
 end)()
 
@@ -18042,8 +18161,42 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_word_go = {
-		tip = "前往"
+	_G.pg.base.gametip.island_manage_word_cnt = {
+		tip = "销量"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battlepass_main_tip_2512 = {
+		tip = "2025/12/1-2026/1/31期间，完成巡游任务累计<icon name=pt w=0.5 h=0.5/>可获取<color=#854747>「树城·META 」</color>在内的丰富奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_result_continue_battle = {
+		tip = "继 续 战 斗"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.black5_bundle_help = {
+		tip = {
+			{
+				info = "若已购买部分皮肤，可通过补差价方式获取剩余礼包内容。\n本礼包购买时不支持使用换装抵扣券，如需使用，可在皮肤商店单独购买皮肤时使用。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_equipment_intensify = {
+		tip = "强化"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.skinshop_on_sale_tip_2 = {
+		tip = "福袋在售"
 	}
 end)()
 
@@ -18120,8 +18273,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.battlepass_main_tip_2512 = {
-		tip = "2025/12/1-2026/1/31期间，完成巡游任务累计<icon name=pt w=0.5 h=0.5/>可获取<color=#854747>「树城·META 」</color>在内的丰富奖励"
+	_G.pg.base.gametip.skinshop_on_sale_tip = {
+		tip = "礼包在售"
 	}
 end)()
 
@@ -18138,12 +18291,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.black5_bundle_help = {
-		tip = {
-			{
-				info = "若已购买部分皮肤，可通过补差价方式获取剩余礼包内容。\n本礼包购买时不支持使用换装抵扣券，如需使用，可在皮肤商店单独购买皮肤时使用。"
-			}
-		}
+	_G.pg.base.gametip.black5_bundle_button = {
+		tip = "特别礼包"
 	}
 end)()
 
@@ -18264,14 +18413,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.skinshop_on_sale_tip = {
-		tip = "礼包在售"
+	_G.pg.base.gametip.list_empty_tip_equipmentdesignui = {
+		tip = "暂未获得任何设计图"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.black5_bundle_button = {
-		tip = "特别礼包"
+	_G.pg.base.gametip.black5_bundle_tip = {
+		tip = "购买全部即获得"
 	}
 end)()
 
@@ -18288,8 +18437,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.black5_bundle_popup = {
-		tip = "是否消耗<color=#92fc63>$1</color>钻石购买<color=#92fc63>$2</color>"
+	_G.pg.base.gametip.err_resloveequip_nochoice = {
+		tip = "未选择拆除的装备"
 	}
 end)()
 
@@ -18306,8 +18455,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.list_empty_tip_equipmentdesignui = {
-		tip = "暂未获得任何设计图"
+	_G.pg.base.gametip.island_rename_input_tip = {
+		tip = "点击输入名称"
 	}
 end)()
 
@@ -18318,8 +18467,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.black5_bundle_tip = {
-		tip = "购买全部即获得"
+	_G.pg.base.gametip.general_activity_side_bar2 = {
+		tip = "冬日特别巡游"
 	}
 end)()
 
@@ -18334,8 +18483,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.file_down_mgr_progress = {
-		tip = "$1/$2"
+	_G.pg.base.gametip.general_activity_side_bar1 = {
+		tip = "冬日换装返场"
 	}
 end)()
 
@@ -18364,8 +18513,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_upgrade_res = {
-		tip = "需求资材"
+	_G.pg.base.gametip.island_order_ship_exchange_tip_1 = {
+		tip = "该委托已装载资材，更换将消耗一次运输次数且已装载资材无法取回，是否确认更换新的货运委托？"
 	}
 end)()
 
@@ -18388,8 +18537,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.general_activity_side_bar2 = {
-		tip = "冬日特别巡游"
+	_G.pg.base.gametip.island_manage_saleroom = {
+		tip = "销售额"
 	}
 end)()
 
@@ -18412,8 +18561,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.general_activity_side_bar1 = {
-		tip = "冬日换装返场"
+	_G.pg.base.gametip.island_order_ship_exchange_tip_2 = {
+		tip = "无可运输次数"
 	}
 end)()
 
@@ -18424,8 +18573,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_order_ship_exchange_tip_1 = {
-		tip = "该委托已装载资材，更换将消耗一次运输次数且已装载资材无法取回，是否确认更换新的货运委托？"
+	_G.pg.base.gametip.island_fishing_exit = {
+		tip = "是否停止钓鱼？"
 	}
 end)()
 
@@ -18448,8 +18597,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_manage_cnt = {
-		tip = "数量："
+	_G.pg.base.gametip.danmachi_main_sheet2 = {
+		tip = "圣火不灭"
 	}
 end)()
 
@@ -18460,8 +18609,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_order_ship_exchange_tip_2 = {
-		tip = "无可运输次数"
+	_G.pg.base.gametip.island_fishing_tip_hooked = {
+		tip = "鱼儿咬钩了"
 	}
 end)()
 
@@ -18494,20 +18643,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_fishing_exit = {
-		tip = "是否停止钓鱼？"
+	_G.pg.base.gametip.island_order_ship_exchange_tip = {
+		tip = "是否确认更换新的货运委托？"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.danmachi_main_time = {
-		tip = "剩余$1小时"
+	_G.pg.base.gametip.launchball_spilt_series = {
+		tip = "连击消除：达成连续消除可以获得更高的分数。"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_fishing_tip_hooked = {
-		tip = "鱼儿咬钩了"
+	_G.pg.base.gametip.island_order_ship_finish_cnt_not_enough = {
+		tip = "停止装载"
 	}
 end)()
 
@@ -18540,8 +18689,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_order_ship_exchange_tip = {
-		tip = "是否确认更换新的货运委托？"
+	_G.pg.base.gametip.backyard_theme_upload_success = {
+		tip = "分享成功"
 	}
 end)()
 
@@ -18558,14 +18707,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.launchball_spilt_series = {
-		tip = "连击消除：达成连续消除可以获得更高的分数。"
+	_G.pg.base.gametip.island_ship_order_delegate_auto_refresh_label = {
+		tip = "当前无可运输的货运委托"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_order_ship_finish_cnt_not_enough = {
-		tip = "停止装载"
+	_G.pg.base.gametip.island_ship_order_toggle_label_request = {
+		tip = "查看需求"
 	}
 end)()
 
@@ -18588,8 +18737,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_order_ship_sel_delegate_label = {
-		tip = "- 点击选择货运委托 -"
+	_G.pg.base.gametip.ship_formationUI_fleetName_sp_ss = {
+		tip = "进阶挑战潜艇舰队"
 	}
 end)()
 
@@ -18600,14 +18749,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.backayrd_theme_delete_erro = {
-		tip = "主题删除失败"
+	_G.pg.base.gametip.street_shop_titleen = {
+		tip = "StreetShop"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_ship_order_delegate_auto_refresh_label = {
-		tip = "当前无可运输的货运委托"
+	_G.pg.base.gametip.dorm3d_furniture_used = {
+		tip = "<color=#00a3ef>[已摆放]</color>"
 	}
 end)()
 
@@ -18618,20 +18767,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_ship_order_toggle_label_request = {
-		tip = "查看需求"
+	_G.pg.base.gametip.ship_gift = {
+		tip = "礼物赠送"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.ship_formationUI_fleetName_sp_ss = {
-		tip = "进阶挑战潜艇舰队"
+	_G.pg.base.gametip.equip_enhancement_required = {
+		tip = "需要素材："
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.beat_game_rank = {
-		tip = "排行榜"
+	_G.pg.base.gametip.equip_enhancement_title = {
+		tip = "强化"
 	}
 end)()
 
@@ -18678,8 +18827,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_furniture_unfit = {
-		tip = "不可使用"
+	_G.pg.base.gametip.equip_enhancement_finish = {
+		tip = "强化完成"
 	}
 end)()
 
@@ -18708,14 +18857,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.equip_enhancement_required = {
-		tip = "需要素材："
+	_G.pg.base.gametip.equip_enhancement_lv1 = {
+		tip = "强化至下一级"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.equip_enhancement_title = {
-		tip = "强化"
+	_G.pg.base.gametip.backyard_theme_template_list_is_empty = {
+		tip = "没有可以布置的家具"
 	}
 end)()
 
@@ -18726,8 +18875,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.equip_enhancement_finish = {
-		tip = "强化完成"
+	_G.pg.base.gametip.meta_reproduce_btn = {
+		tip = "是否进入当前信标META的档案重现战斗？\n战斗强度：Lv15\n*该战斗不消耗石油，不会获得任何奖励"
 	}
 end)()
 
@@ -18750,8 +18899,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.commander_subtile_talent = {
-		tip = "天赋加成"
+	_G.pg.base.gametip.island_dress_exit = {
+		tip = "是否保存当前装扮？"
 	}
 end)()
 
@@ -18774,20 +18923,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.equip_enhancement_lv1 = {
-		tip = "强化至下一级"
+	_G.pg.base.gametip.friend_not_add = {
+		tip = "该玩家不是您的好友"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.backyard_theme_template_list_is_empty = {
-		tip = "没有可以布置的家具"
+	_G.pg.base.gametip.world_sametask_tip = {
+		tip = "领取任务失败，相同的任务最多只能领取一个"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.meta_reproduce_btn = {
-		tip = "是否进入当前信标META的档案重现战斗？\n战斗强度：Lv15\n*该战斗不消耗石油，不会获得任何奖励"
+	_G.pg.base.gametip.island_quickselect_tip = {
+		tip = "*长按图标可快速增加选择数量"
 	}
 end)()
 
@@ -18816,32 +18965,32 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_dress_save2 = {
-		tip = "保存成功，未拥有装扮已自动卸下"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.autofight_discovery = {
-		tip = "本次作战完成海域探索目标：$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_sametask_tip = {
-		tip = "领取任务失败，相同的任务最多只能领取一个"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_quickselect_tip = {
-		tip = "*长按图标可快速增加选择数量"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.island_selectall = {
 		tip = "全选"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tec_notice = {
+		tip = "完成科研$1研发加速所有任务后解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_chara_attr_help = {
+		tip = "1.角色<color=#39bfff>能力值</color>越高，对应的<color=#39bfff>能力评级</color>越高\n2.<color=#39bfff>能力评级</color>越高，进行<color=#39bfff>对应能力的工作</color>时<color=#39bfff>效率</color>越高\n3.<color=#39bfff>能力评级</color>对应<color=#39bfff>能力值</color>范围：\n\t<color=#E79CC6>S</color>  能力值>=200\n\t<color=#FFDC1C>A</color>  120<=能力值<200\n\t<color=#B7A4FF>B</color>  80<=能力值<120\n\t<color=#97CFF6>C</color>  50<=能力值<80\n\t<color=#757577>D</color>  25<=能力值<50\n\t<color=#757577>E</color>  0<=能力值<25"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_shop_tag8 = {
+		tip = "解锁丝袜互动"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.spweapon_tip_create_sussess = {
+		tip = "获得特殊兵装:<color=#92fc63>$1 X1</color>"
 	}
 end)()
 
@@ -18874,8 +19023,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.tec_notice = {
-		tip = "完成科研$1研发加速所有任务后解锁"
+	_G.pg.base.gametip.island_shiporder_refresh_preparing = {
+		tip = "货运委托准备中"
 	}
 end)()
 
@@ -18904,8 +19053,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_chara_attr_help = {
-		tip = "1.角色<color=#39bfff>能力值</color>越高，对应的<color=#39bfff>能力评级</color>越高\n2.<color=#39bfff>能力评级</color>越高，进行<color=#39bfff>对应能力的工作</color>时<color=#39bfff>效率</color>越高\n3.<color=#39bfff>能力评级</color>对应<color=#39bfff>能力值</color>范围：\n\t<color=#E79CC6>S</color>  能力值>=200\n\t<color=#FFDC1C>A</color>  120<=能力值<200\n\t<color=#B7A4FF>B</color>  80<=能力值<120\n\t<color=#97CFF6>C</color>  50<=能力值<80\n\t<color=#757577>D</color>  25<=能力值<50\n\t<color=#757577>E</color>  0<=能力值<25"
+	_G.pg.base.gametip.island_shiporder_refresh_tip2 = {
+		tip = "是否更换货运委托"
 	}
 end)()
 
@@ -18916,8 +19065,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_shop_tag8 = {
-		tip = "解锁丝袜互动"
+	_G.pg.base.gametip.dreamland_area_lock_tip = {
+		tip = "- 该区域尚未解锁 请继续阅读剧情 -"
 	}
 end)()
 
@@ -18964,8 +19113,12 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.vote_book_is_over = {
-		tip = "本轮投票已结束，无法再获取应援资格"
+	_G.pg.base.gametip.island_helpbtn_card = {
+		tip = {
+			{
+				info = "名片中可查看指挥官的各类信息，指挥官可以通过<color=#39bfff>聊天</color>或<color=#39bfff>拜访</color>功能查看他人的名片。\n<color=#E58A00>成就展示</color>：点击后可以选择已获得的<color=#39bfff>成就</color>在名片中进行展示。\n<color=#E58A00>修改名称</color>：点击<color=#39bfff>修改名称</color>可对岛屿名称进行修改。\n<color=#E58A00>修改签名</color>：点击<color=#39bfff>修改签名</color>可对名片中的签名进行修改。\n<color=#E58A00>评价标签</color>：点击查看已获得的所有评价标签。\n<color=#E58A00>岛屿形象</color>：点击切换按钮可重新选择岛屿形象。"
+			}
+		}
 	}
 end)()
 
@@ -18976,8 +19129,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_shiporder_refresh_preparing = {
-		tip = "货运委托准备中"
+	_G.pg.base.gametip.island_helpbtn_speedup = {
+		tip = "使用加速券可缩短<color=#39bfff>角色委派</color>、<color=#39bfff>更换订单</color>的等待时间。\n\n加速券有不同的<color=#39bfff>加速时长</color>，使用后超出部分时长<color=#FD5650>不会返还</color>，请合理规划使用对应时长的加速券。\n\n加速券有对应的<color=#39bfff>到期时间</color>，超过时间后对应的加速券将会<color=#FD5650>失效</color>。"
 	}
 end)()
 
@@ -18988,8 +19141,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_shiporder_refresh_tip2 = {
-		tip = "是否更换货运委托"
+	_G.pg.base.gametip.island_helpbtn_commission = {
+		tip = "在集成管理界面中可对已解锁的<color=#39bfff>生产</color>、<color=#39bfff>经营</color>以及<color=#39bfff>日常补给</color>等内容进行操作和确认。\n<color=#E58A00>生产</color>：点击<color=#39bfff>对应岗位</color>可进行角色委派和领取产物，点击<color=#39bfff>切换按钮</color>可查看委派角色与产物。\n<color=#E58A00>经营</color>：点击<color=#39bfff>经营准备</color>可进行店员、餐品选择，点击<color=#39bfff>营业结算</color>可收取营业收益。\n<color=#E58A00>补给</color>：点击<color=#39bfff>“补给”按钮</color>可快速传送至集会岛日常补给装置处。"
 	}
 end)()
 
@@ -19024,18 +19177,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_helpbtn_card = {
-		tip = {
-			{
-				info = "名片中可查看指挥官的各类信息，指挥官可以通过<color=#39bfff>聊天</color>或<color=#39bfff>拜访</color>功能查看他人的名片。\n<color=#E58A00>成就展示</color>：点击后可以选择已获得的<color=#39bfff>成就</color>在名片中进行展示。\n<color=#E58A00>修改名称</color>：点击<color=#39bfff>修改名称</color>可对岛屿名称进行修改。\n<color=#E58A00>修改签名</color>：点击<color=#39bfff>修改签名</color>可对名片中的签名进行修改。\n<color=#E58A00>评价标签</color>：点击查看已获得的所有评价标签。\n<color=#E58A00>岛屿形象</color>：点击切换按钮可重新选择岛屿形象。"
-			}
-		}
+	_G.pg.base.gametip.racing_rank_half_h = {
+		tip = "*每半个小时更新"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_helpbtn_speedup = {
-		tip = "使用加速券可缩短<color=#39bfff>角色委派</color>、<color=#39bfff>更换订单</color>的等待时间。\n\n加速券有不同的<color=#39bfff>加速时长</color>，使用后超出部分时长<color=#FD5650>不会返还</color>，请合理规划使用对应时长的加速券。\n\n加速券有对应的<color=#39bfff>到期时间</color>，超过时间后对应的加速券将会<color=#FD5650>失效</color>。"
+	_G.pg.base.gametip.danmachi_award_unget = {
+		tip = "未获得"
 	}
 end)()
 
@@ -19065,14 +19214,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_helpbtn_commission = {
-		tip = "在集成管理界面中可对已解锁的<color=#39bfff>生产</color>、<color=#39bfff>经营</color>以及<color=#39bfff>日常补给</color>等内容进行操作和确认。\n<color=#E58A00>生产</color>：点击<color=#39bfff>对应岗位</color>可进行角色委派和领取产物，点击<color=#39bfff>切换按钮</color>可查看委派角色与产物。\n<color=#E58A00>经营</color>：点击<color=#39bfff>经营准备</color>可进行店员、餐品选择，点击<color=#39bfff>营业结算</color>可收取营业收益。\n<color=#E58A00>补给</color>：点击<color=#39bfff>“补给”按钮</color>可快速传送至集会岛日常补给装置处。"
+	_G.pg.base.gametip.danmachi_award_name2 = {
+		tip = "琉·璃昂"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_helpbtn_order = {
-		tip = "<color=#E58A00>岛屿订单</color>：通过交付对应数量的<color=#39bfff>资材</color>即可完成岛屿订单，获得岛屿<color=#39bfff>开发资金</color>和<color=#39bfff>开发经验</color>的奖励。\n<color=#E58A00>加急订单</color>：在<color=#39bfff>岛屿科技</color>中开启加急订单后，在岛屿中<color=#39bfff>游玩一定时长</color>、<color=#39bfff>交付普通订单</color>和<color=#39bfff>装载货运委托</color>均有概率刷出加急订单。\n<color=#E58A00>订单上限</color>：普通订单与加急订单均有上限，普通订单为<color=#39bfff>每日上限</color>，加急订单为<color=#39bfff>每周上限</color>。\n<color=#E58A00>订单倾向</color>：可在订单倾向中选择订单的整体交付难度，改变后的倾向将在<color=#39bfff>下次出现订单时</color>生效。"
+	_G.pg.base.gametip.danmachi_award_name1 = {
+		tip = "赫斯缇雅"
 	}
 end)()
 
@@ -19089,14 +19238,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_photo_no_role = {
-		tip = "未邀约角色"
+	_G.pg.base.gametip.danmachi_award_4 = {
+		tip = "特殊兵装"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.danmachi_award_unget = {
-		tip = "未获得"
+	_G.pg.base.gametip.danmachi_award_1 = {
+		tip = "舰船"
 	}
 end)()
 
@@ -19107,20 +19256,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.danmachi_award_name1 = {
-		tip = "赫斯缇雅"
+	_G.pg.base.gametip.danmachi_main_sheet5 = {
+		tip = "奖励汇总"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.danmachi_award_4 = {
-		tip = "特殊兵装"
+	_G.pg.base.gametip.danmachi_main_sheet4 = {
+		tip = "邂逅之旅"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.danmachi_award_1 = {
-		tip = "舰船"
+	_G.pg.base.gametip.danmachi_main_sheet3 = {
+		tip = "疾风不息"
 	}
 end)()
 
@@ -19155,8 +19304,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.danmachi_main_sheet5 = {
-		tip = "奖励汇总"
+	_G.pg.base.gametip.backyard_backyardScene_comforChatContent2 = {
+		tip = "各类家具的n值受后宅扩建次数影响，当前扩建次数： <color=#72bc42>$1</color>"
 	}
 end)()
 
@@ -19167,8 +19316,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.danmachi_main_sheet4 = {
-		tip = "邂逅之旅"
+	_G.pg.base.gametip.island_dresscolorunlock = {
+		tip = "解锁"
 	}
 end)()
 
@@ -19197,8 +19346,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.danmachi_main_sheet2 = {
-		tip = "圣火不灭"
+	_G.pg.base.gametip.island_shipselect_confirm = {
+		tip = "确认"
 	}
 end)()
 
@@ -19225,8 +19374,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_dresscolorunlock = {
-		tip = "解锁"
+	_G.pg.base.gametip.world_inventory_tip = {
+		tip = "重置后可转换的兑换券"
 	}
 end)()
 
@@ -19267,8 +19416,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_shipselect_confirm = {
-		tip = "确认"
+	_G.pg.base.gametip.technology_uplevel_error_studying = {
+		tip = "<color=#92fc63>$1</color>正在升级中，需要升级完成后才能继续"
 	}
 end)()
 
@@ -19301,8 +19450,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_setmeal_title = {
-		tip = "套餐图鉴"
+	_G.pg.base.gametip.island_agora_no_interact_point = {
+		tip = "此处已被占用，暂时无法交互 "
 	}
 end)()
 
@@ -19319,8 +19468,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.world_inventory_tip = {
-		tip = "重置后可转换的兑换券"
+	_G.pg.base.gametip.island_combo_produced = {
+		tip = "制作"
 	}
 end)()
 
@@ -19331,20 +19480,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_commontips_close = {
-		tip = "点击空白处关闭"
+	_G.pg.base.gametip.island_manage_item_select = {
+		tip = "已选择食材"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.technology_uplevel_error_studying = {
-		tip = "<color=#92fc63>$1</color>正在升级中，需要升级完成后才能继续"
+	_G.pg.base.gametip.commander_rename_coldtime_tip = {
+		tip = "还需要$1后才能再次更名"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_agora_no_interact_point = {
-		tip = "此处已被占用，暂时无法交互 "
+	_G.pg.base.gametip.island_additional_production_tip2 = {
+		tip = "当前生产已结束，无法进行追加"
 	}
 end)()
 
@@ -19355,8 +19504,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_combo_produced = {
-		tip = "制作"
+	_G.pg.base.gametip.island_agora_no_size = {
+		tip = "剩余空间不足"
 	}
 end)()
 
@@ -19373,8 +19522,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_manage_item_select = {
-		tip = "已选择食材"
+	_G.pg.base.gametip.dorm3d_nengdai_minigame_day6 = {
+		tip = "周六"
 	}
 end)()
 
@@ -19437,14 +19586,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_input_theme_name = {
-		tip = "请输入主题名称"
+	_G.pg.base.gametip.island_dress_initial_makesure = {
+		tip = "确认"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_additional_production_tip2 = {
-		tip = "当前生产已结束，无法进行追加"
+	_G.pg.base.gametip.dorm3d_dafeng_bed = {
+		tip = "卧室"
 	}
 end)()
 
@@ -19507,8 +19656,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_nengdai_minigame_choose = {
-		tip = "请选择角色今日的行程： "
+	_G.pg.base.gametip.dorm3d_publicroom_unlock = {
+		tip = "请先解锁公共房间 "
 	}
 end)()
 
@@ -19525,8 +19674,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_dress_initial_makesure = {
-		tip = "确认"
+	_G.pg.base.gametip.battle_text_bisimaiz_5 = {
+		tip = "当前空间侵蚀等级为<color=#ffc038>4</color>"
 	}
 end)()
 
@@ -19570,8 +19719,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_dafeng_chair = {
-		tip = "客厅"
+	_G.pg.base.gametip.shop_title = {
+		tip = "商店"
 	}
 end)()
 
@@ -19588,14 +19737,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_bag_upgrade_capacity = {
-		tip = "资材仓库容量"
+	_G.pg.base.gametip.commander_logistics_ability = {
+		tip = "后勤能力"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_card_no_label_tip = {
-		tip = "暂未获得岛屿评价标签"
+	_G.pg.base.gametip.island_guide_do_active = {
+		tip = "解锁"
 	}
 end)()
 
@@ -19616,14 +19765,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_skin_en = {
-		tip = "NewClothes"
+	_G.pg.base.gametip.ninja_game_ptcount = {
+		tip = "经济余额："
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.Settings_title_resManage_Main = {
-		tip = "主体资源管理"
+	_G.pg.base.gametip.ninja_game_update_failed = {
+		tip = "材料不足，请完成任务或者前往戍卫防线拾取材料"
 	}
 end)()
 
@@ -19634,14 +19783,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.win_condition_display_tuoli = {
-		tip = "任意舰队到达脱离点"
+	_G.pg.base.gametip.mail_getMailList_error_noNewMail = {
+		tip = "没有新邮件"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_3Dshop_chara_choose = {
-		tip = "选择角色"
+	_G.pg.base.gametip.words_settings_create_inherit = {
+		tip = "生成继承码"
 	}
 end)()
 
@@ -19670,8 +19819,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.ninja_game_ptcount = {
-		tip = "经济余额："
+	_G.pg.base.gametip.ninja_game_buffcost = {
+		tip = "到下级所需"
 	}
 end)()
 
@@ -19688,14 +19837,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.ninja_game_update_failed = {
-		tip = "材料不足，请完成任务或者前往戍卫防线拾取材料"
+	_G.pg.base.gametip.ninja_game_buffeffect = {
+		tip = "当前效果"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.mail_getMailList_error_noNewMail = {
-		tip = "没有新邮件"
+	_G.pg.base.gametip.ninja_game_income = {
+		tip = "经济收益："
 	}
 end)()
 
@@ -19706,20 +19855,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.words_settings_create_inherit = {
-		tip = "生成继承码"
+	_G.pg.base.gametip.ninja_game_dps = {
+		tip = "每秒伤害："
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.ninja_game_buffcost = {
-		tip = "到下级所需"
+	_G.pg.base.gametip.ninja_game_allydmg = {
+		tip = "援军伤害："
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.ninja_game_buffeffect = {
-		tip = "当前效果"
+	_G.pg.base.gametip.ninja_game_citydmg = {
+		tip = "城防伤害："
 	}
 end)()
 
@@ -19754,14 +19903,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.ninja_game_income = {
-		tip = "经济收益："
+	_G.pg.base.gametip.ninja_game_allycost = {
+		tip = "招募需消耗"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.ninja_game_dps = {
-		tip = "每秒伤害："
+	_G.pg.base.gametip.island_freight_btn_idle = {
+		tip = "待运输"
 	}
 end)()
 
@@ -19778,68 +19927,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.ninja_game_allydmg = {
-		tip = "援军伤害："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.level_fleet_sub_desc = {
-		tip = "潜艇舰队数："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ninja_game_citydmg = {
-		tip = "城防伤害："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_dockyardScene_capacity = {
-		tip = "船坞容量:"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shipyard_introduce = {
-		tip = "10月30日为止，每天零点解锁2个任务\n完成七日活动任务，可获得限定装备<color=#ff9892>「飓风旗」 </color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blueprint_simulation_confirm_39906 = {
-		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n试作型三联装150mm五式高平两用炮\n四联装610mm鱼雷\n100mm连装高炮\n</color></size>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cat_home_unlock = {
-		tip = "请提升喵窝等级以解锁更多喵窝"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ninja_game_allycost = {
-		tip = "招募需消耗"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_confirm = {
-		tip = "确定"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.ninja_game_citylevel = {
 		tip = "城市修复阶段"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.backyard_apply_theme_template_erro = {
-		tip = "布置失败"
+	_G.pg.base.gametip.level_fleet_sub_desc = {
+		tip = "潜艇舰队数："
 	}
 end)()
 
@@ -19869,6 +19964,88 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.ship_dockyardScene_capacity = {
+		tip = "船坞容量:"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shipyard_introduce = {
+		tip = "10月30日为止，每天零点解锁2个任务\n完成七日活动任务，可获得限定装备<color=#ff9892>「飓风旗」 </color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blueprint_simulation_confirm_39906 = {
+		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n试作型三联装150mm五式高平两用炮\n四联装610mm鱼雷\n100mm连装高炮\n</color></size>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cat_home_unlock = {
+		tip = "请提升喵窝等级以解锁更多喵窝"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.eighth_spring_not_enough = {
+		tip = "温泉手牌不足~"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.eighth_spring_cost = {
+		tip = "是否消耗1个温泉手牌<icon name=eighthwenquanshoupai w=0.7 h=0.7/>扩建温泉?"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_collect_favor_plus = {
+		tip = "奖励：契合度+"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_apply_theme_template_erro = {
+		tip = "布置失败"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_help_ranch = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/island_help_ranch1",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/island_help_ranch2",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.common_no_gold = {
 		tip = "<color=#92fc63>物资</color>不够啦！"
 	}
@@ -19881,8 +20058,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.eighth_spring_not_enough = {
-		tip = "温泉手牌不足~"
+	_G.pg.base.gametip.formation_switch_tip = {
+		tip = "当前选中舰队无法成型，将自动切换到<color=#92fc63>$1</color>"
 	}
 end)()
 
@@ -19893,26 +20070,26 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.eighth_spring_cost = {
-		tip = "是否消耗1个温泉手牌<icon name=eighthwenquanshoupai w=0.7 h=0.7/>扩建温泉?"
+	_G.pg.base.gametip.activity_return_reward_pt = {
+		tip = "集结积分："
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_sirius_chair = {
-		tip = "客厅"
+	_G.pg.base.gametip.ship_exchange_erro = {
+		tip = "兑换失败：<color=#92fc63>$1</color>"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_log_visit = {
-		tip = " 拜访了你的岛屿"
+	_G.pg.base.gametip["2023Valentine_minigame_label3"] = {
+		tip = "当前完成："
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.ship_formationUI_fleetName_3 = {
-		tip = "T3 后勤中心(正午)"
+	_G.pg.base.gametip.world_automode_setting_new_1_3 = {
+		tip = "5"
 	}
 end)()
 
@@ -19929,14 +20106,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.activity_return_reward_pt = {
-		tip = "集结积分："
+	_G.pg.base.gametip.activity_ninjia_main_sheet1 = {
+		tip = "激战！忍者之城！"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.firework_2025_level = {
-		tip = "$1级"
+	_G.pg.base.gametip.activity_ninjia_main_title_en = {
+		tip = "ACTIVITY"
 	}
 end)()
 
@@ -19989,20 +20166,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.loveletter_recover_tip4 = {
-		tip = "该角色不在该年份情人节邮件列表内"
+	_G.pg.base.gametip.ship_remould_warning_310044 = {
+		tip = "此次改造操作将导致<color=#92fc63>$1</color>舰艇类型变化\n<color=#92fc63>【副炮】</color>变更为<color=#92fc63>【水侦】</color>栏位<color=#92fc63><material=underline c=#92fc63 event=clickDetail>查看详情</material></color>\n<color=#92fc63>【副炮】</color>栏的装备将被卸下\n是否确认继续操作？"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.activity_ninjia_main_sheet1 = {
-		tip = "激战！忍者之城！"
+	_G.pg.base.gametip.ninja_buff_effect9 = {
+		tip = "战备建筑\n伤害+$1%"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.activity_ninjia_main_title_en = {
-		tip = "ACTIVITY"
+	_G.pg.base.gametip.friend_max_count = {
+		tip = "好友<color=#92fc63>已达上限</color>添加失败"
 	}
 end)()
 
@@ -20037,14 +20214,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.ship_remould_warning_310044 = {
-		tip = "此次改造操作将导致<color=#92fc63>$1</color>舰艇类型变化\n<color=#92fc63>【副炮】</color>变更为<color=#92fc63>【水侦】</color>栏位<color=#92fc63><material=underline c=#92fc63 event=clickDetail>查看详情</material></color>\n<color=#92fc63>【副炮】</color>栏的装备将被卸下\n是否确认继续操作？"
+	_G.pg.base.gametip.ninja_buff_effect6 = {
+		tip = "升级所需忍者金币\n消耗-$1%"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.ninja_buff_effect9 = {
-		tip = "战备建筑\n伤害+$1%"
+	_G.pg.base.gametip.commander_play_erro = {
+		tip = "陪玩失败$1"
 	}
 end)()
 
@@ -20073,8 +20250,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.friend_max_count = {
-		tip = "好友<color=#92fc63>已达上限</color>添加失败"
+	_G.pg.base.gametip.ninja_buff_effect4 = {
+		tip = "忍者金币\n收益+$1%"
 	}
 end)()
 
@@ -20091,8 +20268,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.ninja_buff_effect7 = {
-		tip = "战备建筑\n造成伤害+$1"
+	_G.pg.base.gametip.ninja_buff_effect3 = {
+		tip = "敌方\n血量-$1%"
 	}
 end)()
 
@@ -20127,8 +20304,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.ninja_buff_effect6 = {
-		tip = "升级所需忍者金币\n消耗-$1%"
+	_G.pg.base.gametip.ninja_buff_effect2 = {
+		tip = "上阵角色\n伤害+$1"
 	}
 end)()
 
@@ -20157,8 +20334,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.child2_not_start = {
-		tip = "尚未进行"
+	_G.pg.base.gametip.ninja_buff_effect1 = {
+		tip = "上阵角色\n伤害+$1%"
 	}
 end)()
 
@@ -20211,8 +20388,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.ninja_buff_effect4 = {
-		tip = "忍者金币\n收益+$1%"
+	_G.pg.base.gametip.ninja_buff_name10 = {
+		tip = "构筑城防"
 	}
 end)()
 
@@ -20253,8 +20430,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.ninja_buff_effect2 = {
-		tip = "上阵角色\n伤害+$1"
+	_G.pg.base.gametip.ship_vo_mainFleet_must_hasShip = {
+		tip = "主力舰队必须存在一艘角色"
 	}
 end)()
 
@@ -20275,44 +20452,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.ninja_buff_effect1 = {
-		tip = "上阵角色\n伤害+$1%"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ninja_buff_name10 = {
-		tip = "构筑城防"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ninja_buff_name9 = {
-		tip = "强化重橹"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_shipType_weiXiu = {
-		tip = "维修"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_vo_mainFleet_must_hasShip = {
-		tip = "主力舰队必须存在一艘角色"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.elite_warp_to_latest_map = {
-		tip = "已自动跳转至最新章节"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_start_tech_group_tip = {
-		tip = "即将开始【$1】的研发，是否确定？"
+	_G.pg.base.gametip.dorm3d_invite_confirm_discount = {
+		tip = "是否消耗$1<color=#39bfff>$2</color>(原价$3)解锁<color=#39bfff>$4</color>的$5邀约"
 	}
 end)()
 
@@ -20323,8 +20464,44 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.equip_share_label_2 = {
-		tip = "中型护甲"
+	_G.pg.base.gametip.courtyard_label_go = {
+		tip = "前往"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_shipType_weiXiu = {
+		tip = "维修"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ninja_buff_name2 = {
+		tip = "天下布武"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ninja_buff_name1 = {
+		tip = "极限突破"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_start_tech_group_tip = {
+		tip = "即将开始【$1】的研发，是否确定？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.outpost_20250904_Title2 = {
+		tip = "ACTIVITY"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.outpost_20250904_Title1 = {
+		tip = "限时活动"
 	}
 end)()
 
@@ -20347,8 +20524,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.ninja_buff_name2 = {
-		tip = "天下布武"
+	_G.pg.base.gametip.island_3Dshop_res_have = {
+		tip = "该资源最大持有数："
 	}
 end)()
 
@@ -20365,50 +20542,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.ninja_buff_name1 = {
-		tip = "极限突破"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.activity_0815_town_memory = {
-		tip = "道具数量不足，完成活动任务可获取「拓荒的回忆」"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.outpost_20250904_Title1 = {
-		tip = "限时活动"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.list_empty_tip_taskscene = {
-		tip = "没有进行中的任务"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_attr_name2 = {
-		tip = "能力"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.main_5 = {
-		tip = "主界\n面 5"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.amercian_notice_3 = {
 		tip = "奖励获取时间：2019.1.24~2.20"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.challenge_share_progress = {
-		tip = "本次限界挑战进度："
 	}
 end)()
 
@@ -20419,20 +20554,62 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.battle_preCombatLayer_time_hold = {
-		tip = "坚持$1秒战斗结束"
+	_G.pg.base.gametip.task_go = {
+		tip = "前往"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.cruise_shop_title_equip_skin = {
-		tip = "外观"
+	_G.pg.base.gametip.list_empty_tip_taskscene = {
+		tip = "没有进行中的任务"
 	}
 end)()
 
 (function()
 	_G.pg.base.gametip.Outpost_20250904_Title1 = {
 		tip = "作战准备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.main_5 = {
+		tip = "主界\n面 5"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_guide_collectionpoint = {
+		tip = "领取收集点"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.challenge_share_progress = {
+		tip = "本次限界挑战进度："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.Outpost_20250904_Sidebar4 = {
+		tip = "作战准备"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_preCombatLayer_time_hold = {
+		tip = "坚持$1秒战斗结束"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_formationUI_fleetName5 = {
+		tip = "第五舰队"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.elite_condition_antisub = {
+		tip = "反潜总值"
 	}
 end)()
 
@@ -20455,8 +20632,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.Outpost_20250904_Sidebar4 = {
-		tip = "作战准备"
+	_G.pg.base.gametip.grapihcs3d_setting_global_illumination_optionname3 = {
+		tip = "极高"
 	}
 end)()
 
@@ -20497,14 +20674,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.ship_formationUI_fleetName5 = {
-		tip = "第五舰队"
+	_G.pg.base.gametip.island_freight_btn_locked = {
+		tip = "未解锁"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.elite_condition_antisub = {
-		tip = "反潜总值"
+	_G.pg.base.gametip.grapihcs3d_setting_global_illumination_optionname1 = {
+		tip = "中"
 	}
 end)()
 
@@ -20521,44 +20698,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_global_illumination_optionname3 = {
-		tip = "极高"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.index_not_obtained = {
-		tip = "未获取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_ticket_auto_select = {
-		tip = "自动选择"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.grapihcs3d_setting_global_illumination_optionname1 = {
-		tip = "中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.grapihcs3d_setting_global_illumination_optionname0 = {
-		tip = "低"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.grapihcs3d_setting_global_illumination = {
 		tip = "全局画质"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.child_shop_tip1 = {
-		tip = "※此商店商品每$1周刷新"
+	_G.pg.base.gametip.index_not_obtained = {
+		tip = "未获取"
 	}
 end)()
 
@@ -20575,14 +20722,44 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip["3ddorm_beach_slide_tip6"] = {
+		tip = "当前邀请人数"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["3ddorm_beach_slide_tip5"] = {
+		tip = "滑梯邀请"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_shop_tip1 = {
+		tip = "※此商店商品每$1周刷新"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["3ddorm_beach_slide_tip4"] = {
+		tip = "游玩选择"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["3ddorm_beach_slide_tip3"] = {
+		tip = "滑梯"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.cryptolalia_label_downloading = {
 		tip = "下载中loading....."
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip["3ddorm_beach_slide_tip6"] = {
-		tip = "当前邀请人数"
+	_G.pg.base.gametip["3ddorm_beach_slide_tip2"] = {
+		tip = "游玩中角色"
 	}
 end)()
 
@@ -20636,14 +20813,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip["3ddorm_beach_slide_tip3"] = {
-		tip = "滑梯"
+	_G.pg.base.gametip.dorm3d_furniture_unfit = {
+		tip = "不可使用"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip["3ddorm_beach_slide_tip2"] = {
-		tip = "游玩中角色"
+	_G.pg.base.gametip.island_spoperation_btn_2509_3 = {
+		tip = "活动管理员"
 	}
 end)()
 
@@ -20654,8 +20831,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip["3ddorm_beach_slide_tip1"] = {
-		tip = "游玩滑梯"
+	_G.pg.base.gametip.mingshi_task_tip_5 = {
+		tip = "被发现了喵？\n暗号是……<<color=#92fc63>H</color>>\n下一个目标是……<<color=#92fc63>布阵之处</color>>"
 	}
 end)()
 
@@ -20666,8 +20843,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.openGLerror_warning = {
-		tip = "当前机型不支持OpenGL渲染，请前往设置开启兼容渲染模式，切换模式后需要重新进入游戏"
+	_G.pg.base.gametip.island_exchange_own_count = {
+		tip = "持有数量"
 	}
 end)()
 
@@ -20678,8 +20855,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.loading_tip_MsgboxMgr = {
-		tip = "正在载入对话框..."
+	_G.pg.base.gametip.grapihcs3d_setting_quality_option_high = {
+		tip = "高画质"
 	}
 end)()
 
@@ -20708,8 +20885,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_item_2509_4 = {
-		tip = "松茸"
+	_G.pg.base.gametip.island_exchange_title = {
+		tip = "加工"
 	}
 end)()
 
@@ -20738,14 +20915,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.mingshi_task_tip_5 = {
-		tip = "被发现了喵？\n暗号是……<<color=#92fc63>H</color>>\n下一个目标是……<<color=#92fc63>布阵之处</color>>"
+	_G.pg.base.gametip.commander_build_rate_tip = {
+		tip = "获得概率：喵箱SSR 5%、喵箱SR 35%、喵箱R 60%"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_exchange_own_count = {
-		tip = "持有数量"
+	_G.pg.base.gametip.island_3Dshop_lack_gem = {
+		tip = "钻石不足"
 	}
 end)()
 
@@ -20762,8 +20939,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_shop_tag1 = {
-		tip = "解锁专属互动动作"
+	_G.pg.base.gametip.world_boss_pt_recove_desc = {
+		tip = "每天0点回复$1点挑战次数"
 	}
 end)()
 
@@ -20774,8 +20951,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_exchange_title = {
-		tip = "加工"
+	_G.pg.base.gametip.island_3Dshop_bag_max = {
+		tip = "岛屿仓库已满"
 	}
 end)()
 
@@ -20802,14 +20979,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_3Dshop_lack_gem = {
-		tip = "钻石不足"
+	_G.pg.base.gametip.child2_personal_change = {
+		tip = "性格改变"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.world_boss_pt_recove_desc = {
-		tip = "每天0点回复$1点挑战次数"
+	_G.pg.base.gametip.island_manage_predict_saleroom = {
+		tip = "预计收益"
 	}
 end)()
 
@@ -20832,8 +21009,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_3Dshop_bag_max = {
-		tip = "岛屿仓库已满"
+	_G.pg.base.gametip.island_3Dshop_buy_tip0 = {
+		tip = "获得"
 	}
 end)()
 
@@ -20857,20 +21034,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.child2_endings_toggle_on = {
-		tip = "查看职业图鉴"
+	_G.pg.base.gametip.words_autoFight_battery_savemode = {
+		tip = "自律寻敌暗屏模式"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_manage_auto_work = {
-		tip = "自动选择"
+	_G.pg.base.gametip.dorm3d_accompany_not_download = {
+		tip = "请先下载$1相关资源"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_3Dshop_buy_tip0 = {
-		tip = "获得"
+	_G.pg.base.gametip.island_3Dshop_no_have = {
+		tip = "拥有数量($1)"
 	}
 end)()
 
@@ -20881,8 +21058,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_3Dshop_buy = {
-		tip = "购买"
+	_G.pg.base.gametip.island_3Dshop_close = {
+		tip = "点击空白处关闭"
 	}
 end)()
 
@@ -20899,20 +21076,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.words_autoFight_battery_savemode = {
-		tip = "自律寻敌暗屏模式"
+	_G.pg.base.gametip.word_shipNation_huangJia = {
+		tip = "皇家"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_nengdai_minigame_day6 = {
-		tip = "周六"
+	_G.pg.base.gametip.island_3Dshop_time_unlock = {
+		tip = "剩余$1解锁"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_3Dshop_no_have = {
-		tip = "拥有数量($1)"
+	_G.pg.base.gametip.child_attr_name1 = {
+		tip = "属性"
 	}
 end)()
 
@@ -20923,14 +21100,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_3Dshop_close = {
-		tip = "点击空白处关闭"
+	_G.pg.base.gametip.workbench_tips2 = {
+		tip = "材料不足"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.guardian_select_title = {
-		tip = "守护神选择"
+	_G.pg.base.gametip.dorm3d_collect_unlock = {
+		tip = "- 待解锁 -"
 	}
 end)()
 
@@ -20959,8 +21136,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_3Dshop_time_unlock = {
-		tip = "剩余$1解锁"
+	_G.pg.base.gametip.island_3Dshop_time_close = {
+		tip = "商店剩余$1关闭"
 	}
 end)()
 
@@ -20995,8 +21172,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.workbench_tips2 = {
-		tip = "材料不足"
+	_G.pg.base.gametip.island_3Dshop_chara_choose = {
+		tip = "选择角色"
 	}
 end)()
 
@@ -21013,8 +21190,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.player_expResource_mail_overflow = {
-		tip = "$1已经达到上限，继续会导致部分资源无法领取，是否继续？"
+	_G.pg.base.gametip.island_sign_text = {
+		tip = "- 岛屿开发之星 -"
 	}
 end)()
 
@@ -21031,8 +21208,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_3Dshop_time_close = {
-		tip = "商店剩余$1关闭"
+	_G.pg.base.gametip.player_name_change_time_lv_tip = {
+		tip = "指挥官等级达到<color=#92fc63>$1</color>后开放更名功能"
 	}
 end)()
 
@@ -21055,8 +21232,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_3Dshop_res_have = {
-		tip = "该资源最大持有数："
+	_G.pg.base.gametip.island_guide_lock_desc = {
+		tip = "未解锁"
 	}
 end)()
 
@@ -21085,8 +21262,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_sign_text = {
-		tip = "- 岛屿开发之星 -"
+	_G.pg.base.gametip.island_book_award_title = {
+		tip = "奖励详情"
 	}
 end)()
 
@@ -21115,8 +21292,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.player_name_change_time_lv_tip = {
-		tip = "指挥官等级达到<color=#92fc63>$1</color>后开放更名功能"
+	_G.pg.base.gametip.island_book_collection_award_title = {
+		tip = "收藏等级奖励-Lv$1"
 	}
 end)()
 
@@ -21127,8 +21304,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_guide_lock_desc = {
-		tip = "未解锁"
+	_G.pg.base.gametip.island_get_collect_point_success = {
+		tip = "获得$1收集点"
 	}
 end)()
 
@@ -21139,14 +21316,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_guide_do_active = {
-		tip = "解锁"
+	_G.pg.base.gametip.island_guide_fish_max_weight = {
+		tip = "最大重量"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_book_award_title = {
-		tip = "奖励详情"
+	_G.pg.base.gametip.shop_item_unlock = {
+		tip = "礼包内容"
 	}
 end)()
 
@@ -21175,8 +21352,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_get_collect_point_success = {
-		tip = "获得$1收集点"
+	_G.pg.base.gametip.island_guide_item = {
+		tip = "资材"
 	}
 end)()
 
@@ -21187,8 +21364,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.beat_game_current_score = {
-		tip = "本局得分"
+	_G.pg.base.gametip.island_guide_npc = {
+		tip = "岛屿开发团队"
 	}
 end)()
 
@@ -21211,8 +21388,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_guide_item = {
-		tip = "资材"
+	_G.pg.base.gametip.paint_hide_other_obj_tip = {
+		tip = "隐藏背景物件"
 	}
 end)()
 
@@ -21223,14 +21400,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_guide_npc = {
-		tip = "岛屿开发团队"
+	_G.pg.base.gametip.island_guide_help_item = {
+		tip = "积累收集点可以提升收藏等级，并解锁对应的收藏奖励。\n达成以下条件可以领取资材收集点：\n\n1.<color=#39bfff>获取</color>资材：每种资材解锁后可领取<color=#39bfff>20</color>收集点\n2.<color=#39bfff>累计获取某种资材达到一定数量</color>：获取某种资材的数量达到奖励阶段的目标数量后可领取收集点，每种资材都有各自的奖励阶段及其对应的目标数量，可在图鉴中查看"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_guide_character_en = {
-		tip = "CHARACTER"
+	_G.pg.base.gametip.island_guide_help = {
+		tip = "积累收集点可以提升收藏等级，并解锁对应的收藏奖励。\n达成以下条件可以领取角色收集点：\n\n1.<color=#39bfff>获取</color>角色：每名角色解锁后可领取<color=#39bfff>20</color>收集点\n2.<color=#39bfff>提升星级</color>：每名角色提升星级可领取<color=#39bfff>30</color>收集点，提升至5星时可额外获得<color=#39bfff>10</color>收集点\n3.角色<color=#39bfff>生活等级</color>：每名角色生活等级达到<color=#39bfff>50级</color>后可领取<color=#39bfff>50</color>收集点"
 	}
 end)()
 
@@ -21353,26 +21530,26 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_guide_character_help = {
-		tip = "信息"
+	_G.pg.base.gametip.island_activity_pt_got_all = {
+		tip = "已获取全部奖励"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_guide_help_item = {
-		tip = "积累收集点可以提升收藏等级，并解锁对应的收藏奖励。\n达成以下条件可以领取资材收集点：\n\n1.<color=#39bfff>获取</color>资材：每种资材解锁后可领取<color=#39bfff>20</color>收集点\n2.<color=#39bfff>累计获取某种资材达到一定数量</color>：获取某种资材的数量达到奖励阶段的目标数量后可领取收集点，每种资材都有各自的奖励阶段及其对应的目标数量，可在图鉴中查看"
+	_G.pg.base.gametip.island_activity_pt_task_reward_tip_4 = {
+		tip = "达到推演大师即可获取"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_guide_help = {
-		tip = "积累收集点可以提升收藏等级，并解锁对应的收藏奖励。\n达成以下条件可以领取角色收集点：\n\n1.<color=#39bfff>获取</color>角色：每名角色解锁后可领取<color=#39bfff>20</color>收集点\n2.<color=#39bfff>提升星级</color>：每名角色提升星级可领取<color=#39bfff>30</color>收集点，提升至5星时可额外获得<color=#39bfff>10</color>收集点\n3.角色<color=#39bfff>生活等级</color>：每名角色生活等级达到<color=#39bfff>50级</color>后可领取<color=#39bfff>50</color>收集点"
+	_G.pg.base.gametip.island_activity_pt_task_reward_tip_3 = {
+		tip = "达到推演专精IV即可获取"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_guide = {
-		tip = "图鉴"
+	_G.pg.base.gametip.island_activity_pt_task_reward_tip_2 = {
+		tip = "达到推演进阶IV即可获取"
 	}
 end)()
 
@@ -21383,8 +21560,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_activity_pt_got_all = {
-		tip = "已获取全部奖励"
+	_G.pg.base.gametip.island_activity_pt_task_reward_tip_1 = {
+		tip = "达到推演入门III即可获取"
 	}
 end)()
 
@@ -21426,8 +21603,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_activity_pt_task_reward_tip_4 = {
-		tip = "达到推演大师即可获取"
+	_G.pg.base.gametip.island_activity_pt_jump_1 = {
+		tip = "前往"
 	}
 end)()
 
@@ -21450,26 +21627,26 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_activity_pt_task_reward_tip_3 = {
-		tip = "达到推演专精IV即可获取"
+	_G.pg.base.gametip.shop_recommend = {
+		tip = "推荐"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_activity_pt_task_reward_tip_2 = {
-		tip = "达到推演进阶IV即可获取"
+	_G.pg.base.gametip.island_activity_pt_point = {
+		tip = "已获得积分"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_activity_pt_task_reward_tip_1 = {
-		tip = "达到推演入门III即可获取"
+	_G.pg.base.gametip.island_activity_expired = {
+		tip = "活动已结束"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_activity_pt_jump_1 = {
-		tip = "前往"
+	_G.pg.base.gametip.island_dress_replace_tip = {
+		tip = "装扮已被其他角色穿戴，是否确定继续穿戴？"
 	}
 end)()
 
@@ -21498,8 +21675,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_activity_pt_point = {
-		tip = "已获得积分"
+	_G.pg.base.gametip.brs_expedition_tip = {
+		tip = "活动期间完成挑战关，可获得限定奖励"
 	}
 end)()
 
@@ -21522,8 +21699,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_activity_expired = {
-		tip = "活动已结束"
+	_G.pg.base.gametip.island_use_ticket_success = {
+		tip = "加速成功"
 	}
 end)()
 
@@ -21534,8 +21711,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_dress_replace_tip = {
-		tip = "装扮已被其他角色穿戴，是否确定继续穿戴？"
+	_G.pg.base.gametip.island_ticket_expired = {
+		tip = "已过期"
 	}
 end)()
 
@@ -21546,8 +21723,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_ticket_expired_day = {
-		tip = "到期时间：$1天"
+	_G.pg.base.gametip.island_ticket_finished = {
+		tip = "已结束"
 	}
 end)()
 
@@ -21558,20 +21735,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_collection_cafe = {
-		tip = "咖啡馆"
+	_G.pg.base.gametip.island_ticket_expiration_tip2 = {
+		tip = "以下加速券已过期"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_use_ticket_success = {
-		tip = "加速成功"
+	_G.pg.base.gametip.secretary_special_name = {
+		tip = "领航员-TB"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_ticket_expired = {
-		tip = "已过期"
+	_G.pg.base.gametip.island_ticket_nearing_expiration = {
+		tip = "即将到期：$1张"
 	}
 end)()
 
@@ -21582,8 +21759,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_ticket_finished = {
-		tip = "已结束"
+	_G.pg.base.gametip.island_ticket_completed_quantity = {
+		tip = "加速生产$1份"
 	}
 end)()
 
@@ -21612,8 +21789,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_ticket_expiration_tip2 = {
-		tip = "以下加速券已过期"
+	_G.pg.base.gametip.island_ticket_sort_speedup = {
+		tip = "加速时间"
 	}
 end)()
 
@@ -21630,8 +21807,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.child2_ending_stage = {
-		tip = "结局阶段"
+	_G.pg.base.gametip.island_ticket_sort_valid = {
+		tip = "到期时间"
 	}
 end)()
 
@@ -21648,14 +21825,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_ticket_nearing_expiration = {
-		tip = "即将到期：$1张"
+	_G.pg.base.gametip.island_chara_list_workspeed = {
+		tip = "工作速度"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_ticket_completed_quantity = {
-		tip = "加速生产$1份"
+	_G.pg.base.gametip.item_type13_tip1 = {
+		tip = "兑换列表"
 	}
 end)()
 
@@ -21672,14 +21849,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_ticket_sort_speedup = {
-		tip = "加速时间"
+	_G.pg.base.gametip.island_ticket_auto_select = {
+		tip = "自动选择"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_ticket_sort_valid = {
-		tip = "到期时间"
+	_G.pg.base.gametip.word_equipDestory = {
+		tip = "拆解"
 	}
 end)()
 
@@ -21696,8 +21873,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.item_type13_tip1 = {
-		tip = "兑换列表"
+	_G.pg.base.gametip.dorm3d_dance_button = {
+		tip = "舞蹈 "
 	}
 end)()
 
@@ -21736,14 +21913,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.word_equipDestory = {
-		tip = "拆解"
+	_G.pg.base.gametip.island_draw_tip4 = {
+		tip = "钻石不足，是否前往购买"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_freight_btn_idle = {
-		tip = "待运输"
+	_G.pg.base.gametip.shop_item_title_en = {
+		tip = "Item"
 	}
 end)()
 
@@ -21796,32 +21973,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.zengke_series_rank_small = {
-		tip = "RANKING"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_freight_btn_locked = {
-		tip = "未解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_draw_tip4 = {
-		tip = "钻石不足，是否前往购买"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_new_during_hour = {
-		tip = "剩余$1小时"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_instruction_all_1 = {
-		tip = "该功能未开启"
+	_G.pg.base.gametip.roll_room4 = {
+		tip = "中庭"
 	}
 end)()
 
@@ -21832,14 +21985,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_btn_2611_2 = {
-		tip = "特产制作"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.level_chapter_state_risk = {
-		tip = "<color=#ffde38>【危险海域】</color>"
+	_G.pg.base.gametip.island_spoperation_item_2605_2 = {
+		tip = "向日葵"
 	}
 end)()
 
@@ -21856,26 +22003,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.pt_count = {
-		tip = "$1："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blueprint_researching = {
-		tip = "研究进行中..."
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.grapihcs3d_setting_bloom_optionname0 = {
-		tip = "强"
+	_G.pg.base.gametip.battleui_display2 = {
+		tip = "丰富特效"
 	}
 end)()
 
 (function()
 	_G.pg.base.gametip.island_draw_A = {
 		tip = "A奖"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.level_chapter_state_risk = {
+		tip = "<color=#ffde38>【危险海域】</color>"
 	}
 end)()
 
@@ -21892,6 +22033,42 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.pt_count = {
+		tip = "$1："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blueprint_researching = {
+		tip = "研究进行中..."
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_draw_S_order_title = {
+		tip = "S奖顺序"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_draw_time_1 = {
+		tip = "维护"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.levelscene_mapselect_part2 = {
+		tip = "下篇"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.clue_unselect_tip = {
+		tip = "前往探索笔记选定调查目标"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.spweapon_ui_index_shipType_quZhu = {
 		tip = "驱逐"
 	}
@@ -21904,14 +22081,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_draw_time_1 = {
-		tip = "维护"
+	_G.pg.base.gametip.island_draw_lottery = {
+		tip = "抽取"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_visitor_kickall = {
-		tip = "全部请离"
+	_G.pg.base.gametip.island_draw_tab = {
+		tip = "星彩奖"
 	}
 end)()
 
@@ -21934,8 +22111,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.coloring_erase_all_warning = {
-		tip = "全部清除会清除填色板中的所有颜色，是否继续？"
+	_G.pg.base.gametip.island_follow_btn_State_disable = {
+		tip = "占用中"
 	}
 end)()
 
@@ -21946,8 +22123,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_draw_pick = {
-		tip = "奖励自选"
+	_G.pg.base.gametip.warning_mail_max_4 = {
+		tip = "邮件已达邮箱上限(<color=#FF5C5C>$1</color>/100)，若不清理邮箱，将无法收到新邮件，是否确认退出？"
 	}
 end)()
 
@@ -21964,20 +22141,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_draw_lottery = {
-		tip = "抽取"
+	_G.pg.base.gametip.island_follower_state_no_normal = {
+		tip = "该船处于其他状态"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_draw_tab = {
-		tip = "星彩奖"
+	_G.pg.base.gametip.island_cancel_follow_tip = {
+		tip = "所选角色正在跟随中，是否取消跟随？"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_follow_btn_State_disable = {
-		tip = "占用中"
+	_G.pg.base.gametip.island_follower_cnt_max = {
+		tip = "跟随数量已达上限"
 	}
 end)()
 
@@ -21988,8 +22165,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.warning_mail_max_4 = {
-		tip = "邮件已达邮箱上限(<color=#FF5C5C>$1</color>/100)，若不清理邮箱，将无法收到新邮件，是否确认退出？"
+	_G.pg.base.gametip.island_cancel_follow_success = {
+		tip = "取消跟随"
 	}
 end)()
 
@@ -22012,8 +22189,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_cancel_follow_tip = {
-		tip = "所选角色正在跟随中，是否取消跟随？"
+	_G.pg.base.gametip.island_agora_label_capacity = {
+		tip = "容量"
 	}
 end)()
 
@@ -22046,8 +22223,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_cancel_follow_success = {
-		tip = "取消跟随"
+	_G.pg.base.gametip.island_spoperation_item_2611_1 = {
+		tip = "梅花"
 	}
 end)()
 
@@ -22058,14 +22235,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_tip_2611_2 = {
-		tip = "活动期间，岛屿特定区域中每天都会生长出新的活动采集物，快去寻找吧！"
+	_G.pg.base.gametip.island_spoperation_tip_2611_3 = {
+		tip = "活动期间，在【坠香果园】【有鱼餐馆】【啾啾简餐】【手工制作设备】中可生产对应特产\t"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_agora_signIn_tip = {
-		tip = "新的一天，又有新的补给啦！"
+	_G.pg.base.gametip.island_spoperation_btn_2611_3 = {
+		tip = "活动管理员"
 	}
 end)()
 
@@ -22112,8 +22289,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_item_2611_3 = {
-		tip = "冬菇"
+	_G.pg.base.gametip.island_spoperation_btn_2611_2 = {
+		tip = "特产制作"
 	}
 end)()
 
@@ -22136,8 +22313,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_item_2611_1 = {
-		tip = "梅花"
+	_G.pg.base.gametip.island_spoperation_btn_2611_1 = {
+		tip = "特产采集"
 	}
 end)()
 
@@ -22154,8 +22331,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_tip_2611_3 = {
-		tip = "活动期间，在【坠香果园】【有鱼餐馆】【啾啾简餐】【手工制作设备】中可生产对应特产\t"
+	_G.pg.base.gametip.monoply_drop_ship_step = {
+		tip = "在经过$1圈，可获得角色换装【东煌之风】"
 	}
 end)()
 
@@ -22220,14 +22397,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_btn_2611_1 = {
-		tip = "特产采集"
+	_G.pg.base.gametip.island_spoperation_item_2605_1 = {
+		tip = "茉莉花"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.monoply_drop_ship_step = {
-		tip = "在经过$1圈，可获得角色换装【东煌之风】"
+	_G.pg.base.gametip.island_spoperation_btn_2605_3 = {
+		tip = "活动管理员"
 	}
 end)()
 
@@ -22244,14 +22421,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_item_2605_3 = {
-		tip = "西瓜"
+	_G.pg.base.gametip.island_spoperation_btn_2605_2 = {
+		tip = "特产制作"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_item_2605_2 = {
-		tip = "向日葵"
+	_G.pg.base.gametip.island_spoperation_btn_2605_1 = {
+		tip = "特产采集"
 	}
 end)()
 
@@ -22292,14 +22469,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_item_2605_1 = {
-		tip = "茉莉花"
+	_G.pg.base.gametip.island_spoperation_tip_2605_3 = {
+		tip = "活动期间，在【青芽苗圃】【有鱼餐馆】【手工制作设备】【白熊饮品】中可生产对应特产"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_btn_2605_3 = {
-		tip = "活动管理员"
+	_G.pg.base.gametip.island_spoperation_tip_2605_2 = {
+		tip = "活动期间，岛屿特定区域中每天都会生长出新的活动采集物，快去寻找吧！"
 	}
 end)()
 
@@ -22316,8 +22493,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_btn_2605_2 = {
-		tip = "特产制作"
+	_G.pg.base.gametip.island_spoperation_tip_2605_1 = {
+		tip = "活动期间，佩芮会连续发布特产订单，完成特产订单可获得开发季PT等奖励。\n*特产订单不占用岛屿订单完成上限、也不提升好评等级"
 	}
 end)()
 
@@ -22328,8 +22505,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_btn_2605_1 = {
-		tip = "特产采集"
+	_G.pg.base.gametip.island_spoperation_item_2602_3 = {
+		tip = "迎春花"
 	}
 end)()
 
@@ -22364,8 +22541,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_tip_2605_3 = {
-		tip = "活动期间，在【青芽苗圃】【有鱼餐馆】【手工制作设备】【白熊饮品】中可生产对应特产"
+	_G.pg.base.gametip.spweapon_tip_transform_attrmax = {
+		tip = "随机属性已达到最大值"
 	}
 end)()
 
@@ -22452,8 +22629,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_tip_2605_2 = {
-		tip = "活动期间，岛屿特定区域中每天都会生长出新的活动采集物，快去寻找吧！"
+	_G.pg.base.gametip.island_spoperation_btn_2602_3 = {
+		tip = "活动管理员"
 	}
 end)()
 
@@ -22470,8 +22647,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_tip_2605_1 = {
-		tip = "活动期间，佩芮会连续发布特产订单，完成特产订单可获得开发季PT等奖励。\n*特产订单不占用岛屿订单完成上限、也不提升好评等级"
+	_G.pg.base.gametip.island_spoperation_btn_2602_2 = {
+		tip = "特产制作"
 	}
 end)()
 
@@ -22482,8 +22659,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_item_2602_3 = {
-		tip = "迎春花"
+	_G.pg.base.gametip.island_spoperation_btn_2602_1 = {
+		tip = "特产采集"
 	}
 end)()
 
@@ -22504,8 +22681,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.spweapon_tip_transform_attrmax = {
-		tip = "随机属性已达到最大值"
+	_G.pg.base.gametip.island_spoperation_tip_2602_3 = {
+		tip = "活动期间，在【青芽苗圃】【白熊饮品】【有鱼餐馆】【手工制作设备】中可生产对应特产"
 	}
 end)()
 
@@ -22516,8 +22693,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_btn_2602_3 = {
-		tip = "活动管理员"
+	_G.pg.base.gametip.island_spoperation_tip_2602_2 = {
+		tip = "活动期间，岛屿特定区域中每天都会生长出新的活动采集物，快去寻找吧！"
 	}
 end)()
 
@@ -22589,26 +22766,26 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_btn_2602_2 = {
-		tip = "特产制作"
+	_G.pg.base.gametip.ryza_task_detail = {
+		tip = "查看"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_btn_2602_1 = {
-		tip = "特产采集"
+	_G.pg.base.gametip.island_spoperation_item_2509_4 = {
+		tip = "松茸"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_tip_2602_3 = {
-		tip = "活动期间，在【青芽苗圃】【白熊饮品】【有鱼餐馆】【手工制作设备】中可生产对应特产"
+	_G.pg.base.gametip.tolovegame_buff_desc_1 = {
+		tip = "游戏开始时携带1层护盾，每层护盾可抵挡一次爆炸。"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_tip_2602_2 = {
-		tip = "活动期间，岛屿特定区域中每天都会生长出新的活动采集物，快去寻找吧！"
+	_G.pg.base.gametip.island_spoperation_item_2509_2 = {
+		tip = "芦苇花"
 	}
 end)()
 
@@ -22655,8 +22832,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.ryza_task_detail = {
-		tip = "查看"
+	_G.pg.base.gametip.technology_stop_tip = {
+		tip = "确定终止研发吗？将不返还材料"
 	}
 end)()
 
@@ -22697,8 +22874,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.backyard_backyardScene_error_noPosPutFurniture = {
-		tip = "没有可以放置的位置"
+	_G.pg.base.gametip.island_spoperation_btn_2509_2 = {
+		tip = "特产采集"
 	}
 end)()
 
@@ -22733,8 +22910,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_item_2509_2 = {
-		tip = "芦苇花"
+	_G.pg.base.gametip.island_spoperation_btn_2509_1 = {
+		tip = "特产制作"
 	}
 end)()
 
@@ -22745,20 +22922,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.technology_stop_tip = {
-		tip = "确定终止研发吗？将不返还材料"
+	_G.pg.base.gametip.island_spoperation_tip_2509_3 = {
+		tip = "活动期间，在【坠香果园】【有鱼餐馆】【白熊饮品】【手工制作设备】中可生产对应特产"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_btn_2509_3 = {
-		tip = "活动管理员"
+	_G.pg.base.gametip.island_spoperation_tip_2509_2 = {
+		tip = "活动期间，岛屿特定区域中每天都会生长出新的活动采集物，快去寻找吧！"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_btn_2509_2 = {
-		tip = "特产采集"
+	_G.pg.base.gametip.blueprint_select_overflow_tip = {
+		tip = "兑换的<color=#22ff22>$1</color>超出所需数量<color=#ff5c5c> $2张</color>"
 	}
 end)()
 
@@ -22781,8 +22958,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_btn_2509_1 = {
-		tip = "特产制作"
+	_G.pg.base.gametip.island_no_activity = {
+		tip = "暂无活动"
 	}
 end)()
 
@@ -22815,8 +22992,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_tip_2509_3 = {
-		tip = "活动期间，在【坠香果园】【有鱼餐馆】【白熊饮品】【手工制作设备】中可生产对应特产"
+	_G.pg.base.gametip.island_activity_decorative_word = {
+		tip = "SPECIAL EVENT"
 	}
 end)()
 
@@ -22881,8 +23058,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_spoperation_tip_2509_2 = {
-		tip = "活动期间，岛屿特定区域中每天都会生长出新的活动采集物，快去寻找吧！"
+	_G.pg.base.gametip.shipyard_favorability_max = {
+		tip = "好感度已达当前上限。"
 	}
 end)()
 
@@ -22893,32 +23070,32 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.blueprint_select_overflow_tip = {
-		tip = "兑换的<color=#22ff22>$1</color>超出所需数量<color=#ff5c5c> $2张</color>"
+	_G.pg.base.gametip.shop_skin_permanent = {
+		tip = "热门换装"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_no_activity = {
-		tip = "暂无活动"
+	_G.pg.base.gametip.shipyard_favorability_exceed = {
+		tip = "好感度将溢出，确认继续吗？"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_activity_decorative_word = {
-		tip = "SPECIAL EVENT"
+	_G.pg.base.gametip.shipyard_gift_non_existent = {
+		tip = "没有可赠送的礼物。"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.shipyard_favorability_max = {
-		tip = "好感度已达当前上限。"
+	_G.pg.base.gametip.shipyard_gift_exceed = {
+		tip = "礼物兑换券时超过持有上限，无法获得。"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_agora_no_pos_place = {
-		tip = "没有可以保存的位置"
+	_G.pg.base.gametip.ship_gift2 = {
+		tip = "赠送"
 	}
 end)()
 
@@ -22947,26 +23124,26 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.shipyard_gift_non_existent = {
-		tip = "没有可赠送的礼物。"
+	_G.pg.base.gametip.island_card_no_label = {
+		tip = "暂无标签"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.shipyard_gift_exceed = {
-		tip = "礼物兑换券时超过持有上限，无法获得。"
+	_G.pg.base.gametip.island_repeat_blacklist = {
+		tip = "该玩家已在黑名单中"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.ship_gift2 = {
-		tip = "赠送"
+	_G.pg.base.gametip.word_get_emoji = {
+		tip = "「$1」"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.ship_gift = {
-		tip = "礼物赠送"
+	_G.pg.base.gametip.island_leave = {
+		tip = "离开"
 	}
 end)()
 
@@ -22983,8 +23160,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_card_no_label = {
-		tip = "暂无标签"
+	_G.pg.base.gametip.dorm3d_gift_story_unlock = {
+		tip = "已解锁专属剧情"
 	}
 end)()
 
@@ -22995,20 +23172,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.skin_shop_buy_confirm = {
-		tip = "是否使用<color=$1>$2钻石</color>购买<color=#92fc63FF>$3</color>"
+	_G.pg.base.gametip.island_card_label_done = {
+		tip = "本周已评价~"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_leave = {
-		tip = "离开"
+	_G.pg.base.gametip.island_card_like_done = {
+		tip = "今日已点赞~"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_gift_maximum = {
-		tip = "已达到最大数量限制"
+	_G.pg.base.gametip.island_card_choose_label = {
+		tip = "已选择：$1/$2"
 	}
 end)()
 
@@ -23037,8 +23214,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_card_no_achv_self = {
-		tip = "暂无成就展示"
+	_G.pg.base.gametip.island_card_choose_achievement = {
+		tip = "已选择：$1/4"
 	}
 end)()
 
@@ -23049,8 +23226,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_card_label_done = {
-		tip = "本周已评价~"
+	_G.pg.base.gametip.island_card_label_list = {
+		tip = "岛屿评价标签"
 	}
 end)()
 
@@ -23079,14 +23256,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_card_like_done = {
-		tip = "今日已点赞~"
+	_G.pg.base.gametip.MonopolyCar2024Game_sel_label = {
+		tip = "选择"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_card_choose_label = {
-		tip = "已选择：$1/$2"
+	_G.pg.base.gametip.island_card_choose_photo = {
+		tip = "岛屿形象选择"
 	}
 end)()
 
@@ -23097,20 +23274,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_card_label_list = {
-		tip = "岛屿评价标签"
+	_G.pg.base.gametip.island_card_default_word = {
+		tip = "欢迎来到岛屿开发区~"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.MonopolyCar2024Game_total_num_tip = {
-		tip = "当前剩余加速次数:$1"
+	_G.pg.base.gametip.island_card_edit_word = {
+		tip = "修改签名"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_card_choose_photo = {
-		tip = "岛屿形象选择"
+	_G.pg.base.gametip.island_achv_finish_tip = {
+		tip = "成就：【$1】已达成"
 	}
 end)()
 
@@ -23127,8 +23304,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_card_close = {
-		tip = "点击屏幕任意空白处关闭"
+	_G.pg.base.gametip.file_down_mgr_title = {
+		tip = "资源下载中"
 	}
 end)()
 
@@ -23145,8 +23322,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_card_default_word = {
-		tip = "欢迎来到岛屿开发区~"
+	_G.pg.base.gametip.island_achievement_title = {
+		tip = "岛屿成就"
 	}
 end)()
 
@@ -23193,8 +23370,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_card_edit_word = {
-		tip = "修改签名"
+	_G.pg.base.gametip["2023spring_minigame_bless_speed"] = {
+		tip = "速度|提高基础移动速度"
 	}
 end)()
 
@@ -23205,32 +23382,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_achv_finish_tip = {
-		tip = "成就：【$1】已达成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.file_down_mgr_title = {
-		tip = "资源下载中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_achievement_title = {
-		tip = "岛屿成就"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["2023spring_minigame_bless_speed"] = {
-		tip = "速度|提高基础移动速度"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.courtyard_label_save_theme = {
-		tip = "保存主题"
+	_G.pg.base.gametip.courtyard_label_clear = {
+		tip = "清空"
 	}
 end)()
 
@@ -23265,6 +23418,30 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.island_production_harvestable = {
+		tip = "可收获"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_production_manually_cancel = {
+		tip = "当前已在种植中，是否确认移除作物并进行委派种植？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_production_being_planted = {
+		tip = "作物正在生长中，现在还无法收获哦"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_production_plantable = {
+		tip = "可种植"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.skinshop_live2d_fliter_failed = {
 		tip = "当前没有匹配换装可筛选"
 	}
@@ -23289,14 +23466,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_production_manually_cancel = {
-		tip = "当前已在种植中，是否确认移除作物并进行委派种植？"
+	_G.pg.base.gametip.resource_max_tip_battle = {
+		tip = "出击将无法正常获得物资，是否继续出击？"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_production_being_planted = {
-		tip = "作物正在生长中，现在还无法收获哦"
+	_G.pg.base.gametip.island_production_selected_tip2 = {
+		tip = "请选择角色"
 	}
 end)()
 
@@ -23307,14 +23484,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_production_plantable = {
-		tip = "可种植"
+	_G.pg.base.gametip.island_production_selected_tip1 = {
+		tip = "暂无符合条件的角色"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_production_log_recover = {
-		tip = "采集次数已耗尽，恢复时间：$1"
+	_G.pg.base.gametip.island_production_character_info = {
+		tip = "角色详情"
 	}
 end)()
 
@@ -23331,8 +23508,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_word_convert = {
-		tip = "转化"
+	_G.pg.base.gametip.word_equipment_aircraft = {
+		tip = "舰载机"
 	}
 end)()
 
@@ -23343,8 +23520,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_production_selected_tip2 = {
-		tip = "请选择角色"
+	_G.pg.base.gametip.tolovegame_buff_switch_2 = {
+		tip = "停止修正"
 	}
 end)()
 
@@ -23367,14 +23544,42 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_production_character_info = {
-		tip = "角色详情"
+	_G.pg.base.gametip.island_help_renovation = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/island_help_renovation1",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/island_help_renovation2",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.word_equipment_aircraft = {
-		tip = "舰载机"
+	_G.pg.base.gametip.word_maingroup_checkfailure = {
+		tip = "检查失败，点击重试"
 	}
 end)()
 
@@ -23403,8 +23608,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_production_finish = {
-		tip = "本轮委派已完成"
+	_G.pg.base.gametip.yumia_base_name_2 = {
+		tip = "工房休息区"
 	}
 end)()
 
@@ -23415,20 +23620,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.empty_tip_mailboxui_en = {
-		tip = "C O M M A N D E R ， N O   M A I L   H A S   B E E N   A C Q U I R E D   Y E T "
+	_G.pg.base.gametip.island_post_operate = {
+		tip = "经营"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.word_maingroup_checkfailure = {
-		tip = "检查失败，点击重试"
+	_G.pg.base.gametip.world_instruction_all_1 = {
+		tip = "该功能未开启"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_guide_beach_tip = {
-		tip = "请先下载相应角色资源 "
+	_G.pg.base.gametip.intimacy_desc_1_detail = {
+		tip = "$1对你感到很失望\n<color=#ffde38><size=18>(无加成)</size></color>"
 	}
 end)()
 
@@ -23439,8 +23644,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_stronghold_6 = {
-		tip = "已获取"
+	_G.pg.base.gametip.island_request = {
+		tip = "申请"
 	}
 end)()
 
@@ -23469,8 +23674,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_post_operate = {
-		tip = "经营"
+	_G.pg.base.gametip.firework_2025_level = {
+		tip = "$1级"
 	}
 end)()
 
@@ -23499,42 +23704,6 @@ end)()
 (function()
 	_G.pg.base.gametip.world_automode_setting_all_1 = {
 		tip = "是否因神秘商人暂停"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.roll_room13 = {
-		tip = "大厅"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.grapihcs3d_setting_character_quality_optionname2 = {
-		tip = "高"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.intimacy_desc_1_detail = {
-		tip = "$1对你感到很失望\n<color=#ffde38><size=18>(无加成)</size></color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.class_attr_store = {
-		tip = "库存上限"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_request = {
-		tip = "申请"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.liner_log_event_group_title3 = {
-		tip = "记录·三"
 	}
 end)()
 
@@ -23605,6 +23774,42 @@ end)()
 				y = 1024
 			}
 		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.grapihcs3d_setting_character_quality_optionname2 = {
+		tip = "高"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_friend_add = {
+		tip = "添加"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.class_attr_store = {
+		tip = "库存上限"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_submit_order_cd_tip = {
+		tip = "$1后可以交付"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.jp6th_lihoushan_order = {
+		tip = "完成前一幕后解锁~"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_photo_paramaters = {
+		tip = "参数"
 	}
 end)()
 
@@ -23717,44 +23922,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_friend_add = {
-		tip = "添加"
+	_G.pg.base.gametip.island_tech_unlock_tip3 = {
+		tip = "研发完成：$1"
 	}
 end)()
 
 (function()
 	_G.pg.base.gametip.random_ship_off_0 = {
 		tip = "当前可随机角色数量不足，已自动关闭随机秘书组功能"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_submit_order_cd_tip = {
-		tip = "$1后可以交付"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.jp6th_lihoushan_order = {
-		tip = "完成前一幕后解锁~"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.exit_backyard_exp_display = {
-		tip = "$1通过训练获得了$2经验"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.grapihcs3d_setting_shadow_quality_optionname0 = {
-		tip = "关"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_tech_unlock_tip3 = {
-		tip = "研发完成：$1"
 	}
 end)()
 
@@ -23771,6 +23946,36 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.exit_backyard_exp_display = {
+		tip = "$1通过训练获得了$2经验"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_tech_unlock_tip0 = {
+		tip = "岛屿开发等级：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_tech_unlock_tip = {
+		tip = "未满足所需等级&道具条件"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_visit_on = {
+		tip = "开启"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_visit_off = {
+		tip = "关闭"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.ryza_task_tag_daily = {
 		tip = "每日"
 	}
@@ -23783,8 +23988,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_tech_unlock_tip0 = {
-		tip = "岛屿开发等级：$1"
+	_G.pg.base.gametip.island_tech_can_get = {
+		tip = "可领取"
 	}
 end)()
 
@@ -23835,44 +24040,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_tech_nodev = {
-		tip = "无研发"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.pass_times = {
-		tip = "通关次数"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_tech_detail_unlocktitle = {
-		tip = "解锁条件"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_tech_detail_desctitle = {
-		tip = "科技成果"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_tech_dev_cost = {
-		tip = "科研消耗"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.word_equipskin_tarpedo = {
 		tip = "鱼雷"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.workbench_tips1 = {
-		tip = "制作次数已用完"
+	_G.pg.base.gametip.pass_times = {
+		tip = "通关次数"
 	}
 end)()
 
@@ -23885,6 +24060,36 @@ end)()
 (function()
 	_G.pg.base.gametip.island_tech_dev_success = {
 		tip = "研发完成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_equipment_special = {
+		tip = "其他"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_tech_dev_start = {
+		tip = "开始研发"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.workbench_tips1 = {
+		tip = "制作次数已用完"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_tech_unlock_dev = {
+		tip = "解锁研发"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_tech_unlock_need = {
+		tip = "科技研发条件"
 	}
 end)()
 
@@ -23907,8 +24112,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.word_equipment_special = {
-		tip = "其他"
+	_G.pg.base.gametip.island_tech_noauthority = {
+		tip = "权限未解锁"
 	}
 end)()
 
@@ -23919,8 +24124,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_tech_dev_start = {
-		tip = "开始研发"
+	_G.pg.base.gametip.island_technology_title = {
+		tip = "岛屿科技"
 	}
 end)()
 
@@ -23937,14 +24142,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_tech_unlock_dev = {
-		tip = "解锁研发"
+	_G.pg.base.gametip.island_invite_title = {
+		tip = "岛屿权限认证装置"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_tech_unlock_need = {
-		tip = "科技研发条件"
+	_G.pg.base.gametip.island_dev_level_tip = {
+		tip = "提升岛屿开发等级将会同步提高中枢权限等级，解锁更多岛屿科技的研发许可。"
 	}
 end)()
 
@@ -23965,20 +24170,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_tech_noauthority = {
-		tip = "权限未解锁"
+	_G.pg.base.gametip.CarRacingGame_Settlement_This_Text = {
+		tip = "当前记录"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_technology_title = {
-		tip = "岛屿科技"
+	_G.pg.base.gametip.island_season_review_achi = {
+		tip = "成就"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_invite_title = {
-		tip = "岛屿权限认证装置"
+	_G.pg.base.gametip.island_task_tracking = {
+		tip = "追踪"
 	}
 end)()
 
@@ -24001,8 +24206,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_dev_level_tip = {
-		tip = "提升岛屿开发等级将会同步提高中枢权限等级，解锁更多岛屿科技的研发许可。"
+	_G.pg.base.gametip.commandercat_label_display_name = {
+		tip = "自定义名称"
 	}
 end)()
 
@@ -24013,8 +24218,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.child_plan_event = {
-		tip = "重要活动"
+	_G.pg.base.gametip.map_event_stop_battle_tip = {
+		tip = "消灭周围所有<color=#ff5c5c>敌人</color>可解除禁止通行状态"
 	}
 end)()
 
@@ -24085,20 +24290,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_season_window_end = {
-		tip = "岛屿开发季即将结束！"
+	_G.pg.base.gametip.commander_material_is_rarity = {
+		tip = "列表中有SSR以上的的指挥喵，是否确定？"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_task_tracking = {
-		tip = "追踪"
+	_G.pg.base.gametip.island_word_ship_rank = {
+		tip = "当前星级"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.word_click_to_close = {
-		tip = "点击空白关闭"
+	_G.pg.base.gametip.island_word_ship_level_upgrade_1 = {
+		tip = "每级提升时"
 	}
 end)()
 
@@ -24161,8 +24366,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.map_event_stop_battle_tip = {
-		tip = "消灭周围所有<color=#ff5c5c>敌人</color>可解除禁止通行状态"
+	_G.pg.base.gametip.juuschat_filter_tip2 = {
+		tip = "已回复"
 	}
 end)()
 
@@ -24191,14 +24396,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_word_ship_rank = {
-		tip = "当前星级"
+	_G.pg.base.gametip.island_select_ship_gift = {
+		tip = "请选择想要赠送的礼物"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_word_ship_level_upgrade_1 = {
-		tip = "每级提升时"
+	_G.pg.base.gametip.island_need_ship_level = {
+		tip = "需要角色等级达到$1"
 	}
 end)()
 
@@ -24209,14 +24414,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.multiple_sorties_title_eng = {
-		tip = "MULTIPLE SORTIES"
+	_G.pg.base.gametip.island_word_ship_desc = {
+		tip = "角色详情"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_word_ship_enengy_recover = {
-		tip = "体力恢复"
+	_G.pg.base.gametip.ship_remould_warning_310014 = {
+		tip = "此次改造操作将导致<color=#92fc63>$1</color>舰艇类型变化\n<color=#92fc63>【副炮】</color>变更为<color=#92fc63>【水侦】</color>栏位<color=#92fc63><material=underline c=#92fc63 event=clickDetail>查看详情</material></color>\n<color=#92fc63>【副炮】</color>栏的装备将被卸下\n是否确认继续操作？"
 	}
 end)()
 
@@ -24239,14 +24444,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_need_ship_level = {
-		tip = "需要角色等级达到$1"
+	_G.pg.base.gametip.island_dressup_tip = {
+		tip = "是否确认选择当前形象?后续可在岛屿中进行调整"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_word_ship_desc = {
-		tip = "角色详情"
+	_G.pg.base.gametip.island_unlock_ship_skill_color = {
+		tip = "是否解锁装扮颜色"
 	}
 end)()
 
@@ -24257,8 +24462,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.ship_remould_warning_310014 = {
-		tip = "此次改造操作将导致<color=#92fc63>$1</color>舰艇类型变化\n<color=#92fc63>【副炮】</color>变更为<color=#92fc63>【水侦】</color>栏位<color=#92fc63><material=underline c=#92fc63 event=clickDetail>查看详情</material></color>\n<color=#92fc63>【副炮】</color>栏的装备将被卸下\n是否确认继续操作？"
+	_G.pg.base.gametip.re_battle = {
+		tip = "再次挑战"
 	}
 end)()
 
@@ -24281,8 +24486,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_dressup_tip = {
-		tip = "是否确认选择当前形象?后续可在岛屿中进行调整"
+	_G.pg.base.gametip.shop_new_daily = {
+		tip = "每日"
 	}
 end)()
 
@@ -24293,14 +24498,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_unlock_ship_skill_color = {
-		tip = "是否解锁装扮颜色"
+	_G.pg.base.gametip.island_ship_breakout = {
+		tip = "突破"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.re_battle = {
-		tip = "再次挑战"
+	_G.pg.base.gametip.island_ship_lock_attr_tip = {
+		tip = "点击选择需要提升的能力"
 	}
 end)()
 
@@ -24351,14 +24556,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_ship_newskill_unlock = {
-		tip = "技能解锁："
+	_G.pg.base.gametip.yumia_buff_desc_3 = {
+		tip = "此核心效果生效于：TS3采集地：腐蚀层 \n 提交以下素材升级能源核心"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_role_manage = {
-		tip = "宿舍管理"
+	_G.pg.base.gametip.autofight_discovery = {
+		tip = "本次作战完成海域探索目标：$1"
 	}
 end)()
 
@@ -24369,20 +24574,24 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_ship_breakout = {
-		tip = "突破"
+	_G.pg.base.gametip.island_ship_title1 = {
+		tip = "能力养成"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_ship_lock_attr_tip = {
-		tip = "点击选择需要提升的能力"
+	_G.pg.base.gametip.island_word_own = {
+		tip = "持有：$1"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_buff_2 = {
-		tip = "升级"
+	_G.pg.base.gametip.ore_minigame_help = {
+		tip = {
+			{
+				info = "活动简介：\n1.指挥官需要帮助茗把矿石搬运到指定地点，搬运途中需要注意躲避受到惊扰的动物；\n2.搬运的矿石越多茗的移动速度会越慢，且每次搬运的矿石重量有上限，超过上限将无法拾取矿石；\n3.游戏时间归零或点击游戏内退出按钮均视为游戏完成，因为其他原因中途退出游戏则视为未完成；\n4.持有「探险许可证」的情况下游玩「啾啾搬运工」会获取探险币奖励；"
+			}
+		}
 	}
 end)()
 
@@ -24417,14 +24626,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_ship_title1 = {
-		tip = "能力养成"
+	_G.pg.base.gametip.island_cancel_queue = {
+		tip = "取消拜访"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_word_own = {
-		tip = "持有：$1"
+	_G.pg.base.gametip.island_order_ship_page_award = {
+		tip = "查看委托奖励"
 	}
 end)()
 
@@ -24441,8 +24650,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_chara_consum = {
-		tip = "消耗"
+	_G.pg.base.gametip.island_order_ship_page_req = {
+		tip = "查看委托需求"
 	}
 end)()
 
@@ -24471,8 +24680,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.friend_not_add = {
-		tip = "该玩家不是您的好友"
+	_G.pg.base.gametip.word_shop = {
+		tip = "商店"
 	}
 end)()
 
@@ -24493,14 +24702,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_cancel_queue = {
-		tip = "取消拜访"
+	_G.pg.base.gametip.valentinesday__shop_tip = {
+		tip = "是否前往换装商店界面？"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_order_ship_page_award = {
-		tip = "查看委托奖励"
+	_G.pg.base.gametip.spweapon_tip_view = {
+		tip = "<material=underline event=displayDetail>点击查看</material>"
 	}
 end)()
 
@@ -24511,8 +24720,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_order_ship_page_req = {
-		tip = "查看委托需求"
+	_G.pg.base.gametip.island_order_ship_worktime = {
+		tip = "待开始     运输时间 $1"
 	}
 end)()
 
@@ -24535,14 +24744,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.word_shop = {
-		tip = "商店"
+	_G.pg.base.gametip.island_order_ship_end_work = {
+		tip = "已完成..."
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.valentinesday__shop_tip = {
-		tip = "是否前往换装商店界面？"
+	_G.pg.base.gametip.child_task_system_type2 = {
+		tip = "成长"
 	}
 end)()
 
@@ -24553,14 +24762,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.spweapon_tip_view = {
-		tip = "<material=underline event=displayDetail>点击查看</material>"
+	_G.pg.base.gametip.island_order_get_label = {
+		tip = "领取奖励"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_order_ship_worktime = {
-		tip = "待开始     运输时间 $1"
+	_G.pg.base.gametip.island_order_leftCnt_tip = {
+		tip = "今日剩余订单："
 	}
 end)()
 
@@ -24571,8 +24780,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_order_ship_end_work = {
-		tip = "已完成..."
+	_G.pg.base.gametip.island_order_difficulty = {
+		tip = "订单倾向"
 	}
 end)()
 
@@ -24613,20 +24822,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.child_plan_perform_title = {
-		tip = "行程安排"
+	_G.pg.base.gametip.island_order_title = {
+		tip = "订单中心"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_order_get_label = {
-		tip = "领取奖励"
+	_G.pg.base.gametip.jiujiu_expedition_reward_tip = {
+		tip = "完成手册收集后可领取奖励"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_order_leftCnt_tip = {
-		tip = "今日剩余订单："
+	_G.pg.base.gametip.chapter_tip_aovid_succeed = {
+		tip = "规避成功"
 	}
 end)()
 
@@ -24665,8 +24874,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_order_difficulty = {
-		tip = "订单倾向"
+	_G.pg.base.gametip.island_skill_desc = {
+		tip = "技能详情"
 	}
 end)()
 
@@ -24683,8 +24892,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_order_title = {
-		tip = "订单中心"
+	_G.pg.base.gametip.island_custom_theme_name_tip = {
+		tip = "是否要将当前布置保存为模板"
 	}
 end)()
 
@@ -24701,14 +24910,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.ship_remould_warning_201534 = {
-		tip = "此次改造操作后<color=#92fc63>【主炮底座+1】</color>\n是否确认继续操作？"
+	_G.pg.base.gametip.island_custom_theme_name = {
+		tip = "自定义主题$1"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.chapter_tip_aovid_succeed = {
-		tip = "规避成功"
+	_G.pg.base.gametip.island_input_theme_name = {
+		tip = "请输入主题名称"
 	}
 end)()
 
@@ -24719,8 +24928,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_skill_desc = {
-		tip = "技能详情"
+	_G.pg.base.gametip.island_no_remind_today = {
+		tip = "今日不再提醒"
 	}
 end)()
 
@@ -24731,8 +24940,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_custom_theme_name_tip = {
-		tip = "是否要将当前布置保存为模板"
+	_G.pg.base.gametip.island_word_convert = {
+		tip = "转化"
 	}
 end)()
 
@@ -24749,8 +24958,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_custom_theme_name = {
-		tip = "自定义主题$1"
+	_G.pg.base.gametip.island_own_cnt = {
+		tip = "已拥有:"
 	}
 end)()
 
@@ -24797,14 +25006,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_own_cnt = {
-		tip = "已拥有:"
+	_G.pg.base.gametip.dorm3d_photo_focusstrength = {
+		tip = "虚化强度"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.commander_rename_coldtime_tip = {
-		tip = "还需要$1后才能再次更名"
+	_G.pg.base.gametip.multiple_sorties_title = {
+		tip = "连续作战"
 	}
 end)()
 
@@ -24833,14 +25042,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_msg_info = {
-		tip = "信息"
+	_G.pg.base.gametip.attribute_intimacy = {
+		tip = "好感度"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.resource_max_tip_battle = {
-		tip = "出击将无法正常获得物资，是否继续出击？"
+	_G.pg.base.gametip.island_label_furniture_exit = {
+		tip = "直接退出"
 	}
 end)()
 
@@ -24863,8 +25072,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.multiple_sorties_title = {
-		tip = "连续作战"
+	_G.pg.base.gametip.guild_search_sucess = {
+		tip = "搜索完成"
 	}
 end)()
 
@@ -24875,26 +25084,26 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.attribute_intimacy = {
-		tip = "好感度"
+	_G.pg.base.gametip.UrExchange_Pt_charges = {
+		tip = "（剩余$1次）"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_label_furniture_exit = {
-		tip = "直接退出"
+	_G.pg.base.gametip.island_label_furniture_cnt = {
+		tip = "数量"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.equipment_destroyEquipments_error_noEquip = {
-		tip = "装备不存在"
+	_G.pg.base.gametip.island_label_furniture = {
+		tip = "家具"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.guild_search_sucess = {
-		tip = "搜索完成"
+	_G.pg.base.gametip.island_map_title = {
+		tip = "岛屿地图"
 	}
 end)()
 
@@ -24911,8 +25120,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.settings_enter_standby_mode_time = {
-		tip = "进入待机模式所需时间"
+	_G.pg.base.gametip.island_word_go = {
+		tip = "前往"
 	}
 end)()
 
@@ -24923,8 +25132,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_label_furniture_cnt = {
-		tip = "数量"
+	_G.pg.base.gametip.island_manage_buff_tip = {
+		tip = "*经营开始后，角色能力与增益效果变化均不影响经营结果"
 	}
 end)()
 
@@ -24941,8 +25150,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_label_furniture = {
-		tip = "家具"
+	_G.pg.base.gametip.island_manage_help_tip = {
+		tip = "餐品的吸引力会影响餐品的销售情况，吸引力越高，餐品售出概率越大。\n每种餐品的吸引力会受到角色两种能力的加成，分主加成能力和次加成能力。\n主加成能力：能够显著提升餐品的吸引力。\n次加成能力：能够小幅提升餐品的吸引力。"
 	}
 end)()
 
@@ -24977,8 +25186,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_map_title = {
-		tip = "岛屿地图"
+	_G.pg.base.gametip.island_manage_shop_exp = {
+		tip = "店铺经验"
 	}
 end)()
 
@@ -25057,8 +25266,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_manage_buff_tip = {
-		tip = "*经营开始后，角色能力与增益效果变化均不影响经营结果"
+	_G.pg.base.gametip.island_manage_result_3 = {
+		tip = "销售情况"
 	}
 end)()
 
@@ -25069,14 +25278,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_manage_help_tip = {
-		tip = "餐品的吸引力会影响餐品的销售情况，吸引力越高，餐品售出概率越大。\n每种餐品的吸引力会受到角色两种能力的加成，分主加成能力和次加成能力。\n主加成能力：能够显著提升餐品的吸引力。\n次加成能力：能够小幅提升餐品的吸引力。"
+	_G.pg.base.gametip.island_manage_result_1 = {
+		tip = "剩余餐品"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_manage_shop_exp = {
-		tip = "店铺经验"
+	_G.pg.base.gametip.island_manage_real_price = {
+		tip = "显示售价"
 	}
 end)()
 
@@ -25087,8 +25296,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_manage_word_cnt = {
-		tip = "销量"
+	_G.pg.base.gametip.backyard_backyardGranaryLayer_buy_max_count = {
+		tip = "存粮条<color=#92fc63>已达上限</color>"
 	}
 end)()
 
@@ -25115,14 +25324,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_manage_result_3 = {
-		tip = "销售情况"
+	_G.pg.base.gametip.idolmaster_voice_name_feeling4 = {
+		tip = "协作"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_manage_result_1 = {
-		tip = "剩余餐品"
+	_G.pg.base.gametip.island_manage_worker_cnt = {
+		tip = "店员数量"
 	}
 end)()
 
@@ -25133,8 +25342,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.backyard_backyardGranaryLayer_buy_max_count = {
-		tip = "存粮条<color=#92fc63>已达上限</color>"
+	_G.pg.base.gametip.island_manage_slot = {
+		tip = "餐品格数量"
 	}
 end)()
 
@@ -25157,14 +25366,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.idolmaster_voice_name_feeling4 = {
-		tip = "协作"
+	_G.pg.base.gametip.backyard_is_loading = {
+		tip = "后宅准备中，请稍等～"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_manage_worker_cnt = {
-		tip = "店员数量"
+	_G.pg.base.gametip.activityboss_sp_score_bonus = {
+		tip = "分数加成"
 	}
 end)()
 
@@ -25193,8 +25402,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_manage_food_cnt = {
-		tip = "餐品数量"
+	_G.pg.base.gametip.tolovegame_lock_2 = {
+		tip = "$1小时后解锁 "
 	}
 end)()
 
@@ -25211,8 +25420,12 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_manage_slot = {
-		tip = "餐品格数量"
+	_G.pg.base.gametip.cruise_task_help_2110 = {
+		tip = {
+			{
+				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n    2021.10.1 0点 ~ 2021.11.30 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
+			}
+		}
 	}
 end)()
 
@@ -25235,8 +25448,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.backyard_is_loading = {
-		tip = "后宅准备中，请稍等～"
+	_G.pg.base.gametip.island_manage_start_work = {
+		tip = "开始经营"
 	}
 end)()
 
@@ -25253,48 +25466,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_help_fish = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/island_help_fish1",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/island_help_fish2",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/island_help_fish3",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
+	_G.pg.base.gametip.island_manage_auto_work = {
+		tip = "自动选择"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.tolovegame_proceed = {
-		tip = "前往"
+	_G.pg.base.gametip.world_ship_repair_2 = {
+		tip = "彻底维修$1需要：\n<icon name=world_money w=0.7 h=0.7/>*$2"
 	}
 end)()
 
@@ -25305,12 +25484,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.cruise_task_help_2110 = {
-		tip = {
-			{
-				info = "巡游任务说明\n\n·<color=#92fc63>开放时间</color>\n    2021.10.1 0点 ~ 2021.11.30 23:59:59\n\n·<color=#92fc63>巡游任务分为两种</color>\n（1）每周任务\n    巡游任务中共有8组每周任务。自活动开始后解锁第一周任务，之后每周一的0点解锁下一组每周任务。\n（2）S.P.任务\n    S.P.任务为一组特殊任务，在活动开始后会直接处于全部解锁状态。\n（3）巡游任务在解锁后将自动接取，满足任务完成条件时，会自动完成并获取对应奖励\n\n·<color=#92fc63>「巡游任务快速完成券」说明</color>\n（1）「巡游任务快速完成券」可以在巡游任务界面使用，花费一定数量的「巡游任务快速完成券」可以直接完成每周巡游任务\n（2）在「巡游任务快速完成券」数量不足时，指挥官可花费钻石进行补齐\n（3）每个巡游任务需要消耗的「巡游任务快速完成券」数量和其提供的「巡游点数」相关，与当前任务进度无关\n（4）「巡游任务快速完成券」<color=#92fc63>不会随本期活动结束而消失</color>"
-			}
-		}
+	_G.pg.base.gametip.island_manage_addition = {
+		tip = "角色加成汇总"
 	}
 end)()
 
@@ -25321,8 +25496,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_manage_start_work = {
-		tip = "开始经营"
+	_G.pg.base.gametip.island_manage_cnt = {
+		tip = "数量："
 	}
 end)()
 
@@ -25345,8 +25520,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.world_ship_repair_2 = {
-		tip = "彻底维修$1需要：\n<icon name=world_money w=0.7 h=0.7/>*$2"
+	_G.pg.base.gametip.MonopolyCar2024Game_pick_tip = {
+		tip = "到达终点时可更换协助人员，初次选择每个协助人员时可获得奖励。"
 	}
 end)()
 
@@ -25379,14 +25554,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_manage_predict_saleroom = {
-		tip = "预计收益"
+	_G.pg.base.gametip.island_manage_upgrade_worker_level = {
+		tip = "需提升至金牌店铺"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.MonopolyCar2024Game_open_auto_tip = {
-		tip = "自动加速模式已开启，经过终点时将自动更换随机协助者"
+	_G.pg.base.gametip.pocky_jiujiu_desc = {
+		tip = "无情的打卡机器传来了“请打卡”的声音"
 	}
 end)()
 
@@ -25421,8 +25596,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_main_tip_1 = {
-		tip = "限时建造"
+	_G.pg.base.gametip.autofight_function = {
+		tip = "职能"
 	}
 end)()
 
@@ -25433,8 +25608,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_manage_saleroom = {
-		tip = "销售额"
+	_G.pg.base.gametip.island_manage_result = {
+		tip = "营业结算"
 	}
 end)()
 
@@ -25457,36 +25632,6 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.pocky_jiujiu_desc = {
-		tip = "无情的打卡机器传来了“请打卡”的声音"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.autofight_function = {
-		tip = "职能"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_manage_result = {
-		tip = "营业结算"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_manage_view = {
-		tip = "经营情况"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_order_desc_2 = {
-		tip = "能够轻松完成的订单，但报酬也会减少一些"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.island_manage_no_work = {
 		tip = "未营业"
 	}
@@ -25499,14 +25644,69 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.island_prosperity_value_display = {
+		tip = "繁荣度达到：$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_word_get = {
+		tip = "领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_order_desc_2 = {
+		tip = "能够轻松完成的订单，但报酬也会减少一些"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_supply_help_tip = {
+		tip = {
+			{
+				info = "指挥部派发的补给包，必定可获得以下道具"
+			},
+			{
+				info = "<color=#D797FFFF>舰队币*30</color>"
+			},
+			{
+				info = "有概率额外获得以下道具(所有概率单独计算)"
+			},
+			{
+				info = "<color=#d797ff>舰队币*10 40.00%</color>"
+			},
+			{
+				info = "<color=#d797ff>舰队币*10 10.00%</color>"
+			},
+			{
+				info = "<color=#ffde38>设计原型*10 5.00%</color>"
+			},
+			{
+				info = "<color=#ffde38>少量钻石 0.20%</color>"
+			},
+			{
+				info = "<color=#ffde38>试作型突破部件 0.10%</color>"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_upgrade_res = {
+		tip = "需求资材"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.battle_resourceSiteLayer_startError_not5Ship = {
 		tip = "角色不足<color=#92fc63> 5 人</color>"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_prosperity_value_display = {
-		tip = "繁荣度达到：$1"
+	_G.pg.base.gametip.island_upgrade_exp = {
+		tip = "岛屿开发经验"
 	}
 end)()
 
@@ -25571,33 +25771,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.guild_supply_help_tip = {
-		tip = {
-			{
-				info = "指挥部派发的补给包，必定可获得以下道具"
-			},
-			{
-				info = "<color=#D797FFFF>舰队币*30</color>"
-			},
-			{
-				info = "有概率额外获得以下道具(所有概率单独计算)"
-			},
-			{
-				info = "<color=#d797ff>舰队币*10 40.00%</color>"
-			},
-			{
-				info = "<color=#d797ff>舰队币*10 10.00%</color>"
-			},
-			{
-				info = "<color=#ffde38>设计原型*10 5.00%</color>"
-			},
-			{
-				info = "<color=#ffde38>少量钻石 0.20%</color>"
-			},
-			{
-				info = "<color=#ffde38>试作型突破部件 0.10%</color>"
-			}
-		}
+	_G.pg.base.gametip.island_rename_consutme_tip = {
+		tip = "名称最长为9个汉字"
 	}
 end)()
 
@@ -25608,8 +25783,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_upgrade_exp = {
-		tip = "岛屿开发经验"
+	_G.pg.base.gametip.dorm3d_privatechat_ins = {
+		tip = "好友圈"
 	}
 end)()
 
@@ -25620,8 +25795,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_rename_consutme_tip = {
-		tip = "名称最长为9个汉字"
+	_G.pg.base.gametip.island_bag_upgrade_req = {
+		tip = "升级需求"
 	}
 end)()
 
@@ -25650,8 +25825,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_privatechat_room_beach = {
-		tip = "沙滩、泳装、排球，尽情在海风中玩耍吧~ "
+	_G.pg.base.gametip.island_open_ship_tip = {
+		tip = "将跳转至研发中枢 确定跳转？"
 	}
 end)()
 
@@ -25662,8 +25837,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_bag_upgrade_req = {
-		tip = "升级需求"
+	_G.pg.base.gametip.island_word_temp = {
+		tip = "临时"
 	}
 end)()
 
@@ -25686,8 +25861,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.levelscene_deploy_submarine = {
-		tip = "确认部署"
+	_G.pg.base.gametip.island_total_price = {
+		tip = "合计价格:"
 	}
 end)()
 
@@ -25698,14 +25873,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.battle_text_bisimaiz_5 = {
-		tip = "当前空间侵蚀等级为<color=#ffc038>4</color>"
+	_G.pg.base.gametip.island_bag_title = {
+		tip = "仓库"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_word_temp = {
-		tip = "临时"
+	_G.pg.base.gametip.island_word_reset = {
+		tip = "重置"
 	}
 end)()
 
@@ -25716,8 +25891,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_total_price = {
-		tip = "合计价格:"
+	_G.pg.base.gametip.island_word_sort = {
+		tip = "排序"
 	}
 end)()
 
@@ -25740,20 +25915,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_batch_covert = {
-		tip = "批量转化"
+	_G.pg.base.gametip.island_open_settings_tip2 = {
+		tip = "岛屿不对任何人开放"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_bag_title = {
-		tip = "仓库"
+	_G.pg.base.gametip.island_open_settings_tip1 = {
+		tip = "请选择来访许可开放范围"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_word_reset = {
-		tip = "重置"
+	_G.pg.base.gametip.island_open_settings = {
+		tip = "岛屿来访许可"
 	}
 end)()
 
@@ -25776,8 +25951,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_word_sort = {
-		tip = "排序"
+	_G.pg.base.gametip.island_input_my_id = {
+		tip = "点击输入ID"
 	}
 end)()
 
@@ -25806,8 +25981,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_open_settings_tip1 = {
-		tip = "请选择来访许可开放范围"
+	_G.pg.base.gametip.island_code_exist = {
+		tip = "该访问码已设为常用"
 	}
 end)()
 
@@ -25818,8 +25993,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_open_settings = {
-		tip = "岛屿来访许可"
+	_G.pg.base.gametip.island_input_code_erro = {
+		tip = "请输入访问码"
 	}
 end)()
 
@@ -25840,26 +26015,26 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_input_my_id = {
-		tip = "点击输入ID"
+	_G.pg.base.gametip.island_log_visit = {
+		tip = " 拜访了你的岛屿"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_agora_label_capacity = {
-		tip = "容量"
+	_G.pg.base.gametip.world_item_recycle_2 = {
+		tip = "重置后道具将会消失"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_code_exist = {
-		tip = "该访问码已设为常用"
+	_G.pg.base.gametip.island_white_list_tip = {
+		tip = "名单成员将在来访许可开启时被自动允许入内"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_input_code_erro = {
-		tip = "请输入访问码"
+	_G.pg.base.gametip.island_black_list_tip = {
+		tip = "名单成员将在来访许可开启时被自动禁止入内"
 	}
 end)()
 
@@ -25882,8 +26057,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.world_item_recycle_2 = {
-		tip = "重置后道具将会消失"
+	_G.pg.base.gametip.island_btn_label_kick = {
+		tip = "请离"
 	}
 end)()
 
@@ -25894,8 +26069,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_white_list_tip = {
-		tip = "名单成员将在来访许可开启时被自动允许入内"
+	_G.pg.base.gametip.island_btn_label_online = {
+		tip = "在线"
 	}
 end)()
 
@@ -25918,8 +26093,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_black_list_tip = {
-		tip = "名单成员将在来访许可开启时被自动禁止入内"
+	_G.pg.base.gametip.island_btn_label_invitation_already = {
+		tip = "已邀请"
 	}
 end)()
 
@@ -25958,20 +26133,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.guild_cancel_assult_ship_recommend = {
-		tip = "推荐状态更新成功，推荐攻坚队角色取消成功"
+	_G.pg.base.gametip.words_rare_ship_vibrate = {
+		tip = "获得角色震动"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_btn_label_kick = {
-		tip = "请离"
+	_G.pg.base.gametip.island_btn_label_more = {
+		tip = "更多"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_btn_label_online = {
-		tip = "在线"
+	_G.pg.base.gametip.list_empty_tip_friendui_black = {
+		tip = "暂无黑名单成员"
 	}
 end)()
 
@@ -26086,8 +26261,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_btn_label_invitation_already = {
-		tip = "已邀请"
+	_G.pg.base.gametip.ship_getShip_error_full = {
+		tip = "<color=#92fc63>船坞已满</color>, 无法获得角色"
 	}
 end)()
 
@@ -26098,8 +26273,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.words_rare_ship_vibrate = {
-		tip = "获得角色震动"
+	_G.pg.base.gametip.query_role_fail_and_retry = {
+		tip = "存在服务器查询失败，请重试..."
 	}
 end)()
 
@@ -26110,8 +26285,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_btn_label_more = {
-		tip = "更多"
+	_G.pg.base.gametip.island_close_access_state = {
+		tip = "当前已是关闭状态"
 	}
 end)()
 
@@ -26122,26 +26297,26 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.list_empty_tip_friendui_black = {
-		tip = "暂无黑名单成员"
+	_G.pg.base.gametip.equipcode_level_unmatched = {
+		tip = "等级不符"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.ship_getShip_error_full = {
-		tip = "<color=#92fc63>船坞已满</color>, 无法获得角色"
+	_G.pg.base.gametip.island_close_visit = {
+		tip = "关闭拜访"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.query_role_fail_and_retry = {
-		tip = "存在服务器查询失败，请重试..."
+	_G.pg.base.gametip.item_type16_tip2 = {
+		tip = "装备列表"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_close_access_state = {
-		tip = "当前已是关闭状态"
+	_G.pg.base.gametip.island_visitor_log = {
+		tip = "访客记录"
 	}
 end)()
 
@@ -26164,14 +26339,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_purchase_confirm_original = {
-		tip = "是否消耗$1<color=#169fff>$2</color>购买<color=#169fff>$3</color>"
+	_G.pg.base.gametip.island_curr_visitor = {
+		tip = "当前访客"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_close_visit = {
-		tip = "关闭拜访"
+	_G.pg.base.gametip.sham_team_limit = {
+		tip = "请确保阵容中至少有一个先锋和一个主力"
 	}
 end)()
 
@@ -26182,20 +26357,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.item_type16_tip2 = {
-		tip = "装备列表"
+	_G.pg.base.gametip.tec_catchup_4 = {
+		tip = "四期"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_visitor_log = {
-		tip = "访客记录"
+	_G.pg.base.gametip.island_public_invitation = {
+		tip = "公开邀请"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_curr_visitor = {
-		tip = "当前访客"
+	_G.pg.base.gametip.island_btn_label_visit = {
+		tip = "拜访"
 	}
 end)()
 
@@ -26218,8 +26393,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.tec_catchup_4 = {
-		tip = "四期"
+	_G.pg.base.gametip.island_settings = {
+		tip = "设置"
 	}
 end)()
 
@@ -26260,14 +26435,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_public_invitation = {
-		tip = "公开邀请"
+	_G.pg.base.gametip.island_blackList = {
+		tip = "黑名单"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_btn_label_visit = {
-		tip = "拜访"
+	_G.pg.base.gametip.island_whiteList = {
+		tip = "白名单"
 	}
 end)()
 
@@ -26284,26 +26459,26 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_main_tip_9 = {
-		tip = "奖励一览"
+	_G.pg.base.gametip.island_code = {
+		tip = "访问码"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_settings = {
-		tip = "设置"
+	_G.pg.base.gametip.island_guild = {
+		tip = "大舰队"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_blackList = {
-		tip = "黑名单"
+	_G.pg.base.gametip.island_friend = {
+		tip = "好友"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_whiteList = {
-		tip = "白名单"
+	_G.pg.base.gametip.guild_member_full = {
+		tip = "目标大舰队人数已满"
 	}
 end)()
 
@@ -26360,14 +26535,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_guild = {
-		tip = "大舰队"
+	_G.pg.base.gametip.island_select_ship_label_1 = {
+		tip = "已选择："
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_friend = {
-		tip = "好友"
+	_G.pg.base.gametip.island_select_ship = {
+		tip = "选择角色"
 	}
 end)()
 
@@ -26378,14 +26553,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.spweapon_ui_autoselect = {
-		tip = "自动选择"
+	_G.pg.base.gametip.island_sub_product_cnt = {
+		tip = "副产物 × $1"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_select_ship_overview = {
-		tip = "角色加成汇总"
+	_G.pg.base.gametip.island_select_product = {
+		tip = "产物选择"
 	}
 end)()
 
@@ -26478,44 +26653,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_select_ship_label_1 = {
-		tip = "已选择："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_select_ship = {
-		tip = "选择角色"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_sub_product_cnt = {
-		tip = "副产物 × $1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_select_product = {
-		tip = "产物选择"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.juuschat_chattip2 = {
-		tip = "[红包]"
+	_G.pg.base.gametip.juuschat_filter_tip4 = {
+		tip = "私人聊天"
 	}
 end)()
 
 (function()
 	_G.pg.base.gametip.battle_end_title = {
 		tip = "战斗统计"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guardian_sure_limit_tip = {
-		tip = "守护神装备数量已达上限"
 	}
 end)()
 
@@ -26532,14 +26677,44 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.island_building_title_info = {
+		tip = "建筑信息"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_unlock_skill = {
+		tip = "<color=#39bfff>[ 技能解锁 ]</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guardian_sure_limit_tip = {
+		tip = "守护神装备数量已达上限"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.level_risk_level_mitigation_rate = {
+		tip = "<size=36>当前海域危险等级为<color=#92fc63>【$1】</color>\n出击舰队受到伤害减少<color=#92fc63>$2%</color></size>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_ship_no_energy = {
+		tip = "疲惫"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.airforce_title_3 = {
 		tip = "涡轮发动机"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_building_title_info = {
-		tip = "建筑信息"
+	_G.pg.base.gametip.blueprint_simulation_confirm_39908 = {
+		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n试作型三联装150mm五式高平两用炮\n试作型四联装610mm鱼雷（巡洋用）\n100mm连装高炮\n</color></size>"
 	}
 end)()
 
@@ -26562,8 +26737,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_unlock_skill = {
-		tip = "<color=#39bfff>[ 技能解锁 ]</color>"
+	_G.pg.base.gametip.island_item_overflow = {
+		tip = "超出x$1"
 	}
 end)()
 
@@ -26620,8 +26795,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.level_risk_level_mitigation_rate = {
-		tip = "<size=36>当前海域危险等级为<color=#92fc63>【$1】</color>\n出击舰队受到伤害减少<color=#92fc63>$2%</color></size>"
+	_G.pg.base.gametip.mail_delet_button = {
+		tip = "删除"
 	}
 end)()
 
@@ -26650,20 +26825,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_ship_no_energy = {
-		tip = "疲惫"
+	_G.pg.base.gametip.island_lock_map_tip = {
+		tip = "地图尚未解锁"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.blueprint_simulation_confirm_39908 = {
-		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n试作型三联装150mm五式高平两用炮\n试作型四联装610mm鱼雷（巡洋用）\n100mm连装高炮\n</color></size>"
+	_G.pg.base.gametip.island_toast_ship = {
+		tip = "$2正式加入$1"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_item_overflow = {
-		tip = "超出x$1"
+	_G.pg.base.gametip.island_toast_level = {
+		tip = "$2提升至等级$1"
 	}
 end)()
 
@@ -26704,14 +26879,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_lock_map_tip = {
-		tip = "地图尚未解锁"
+	_G.pg.base.gametip.island_prosperity_level = {
+		tip = "繁荣度"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_toast_ship = {
-		tip = "$2正式加入$1"
+	_G.pg.base.gametip.island_set_manifesto_success = {
+		tip = "修改成功"
 	}
 end)()
 
@@ -26722,8 +26897,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.guild_left_donate_cnt = {
-		tip = "今日可完成：$1次"
+	_G.pg.base.gametip.meta_sys_lock_tip = {
+		tip = "META研究室将在开放大型作战的信标·META功能后开启(未使用)"
 	}
 end)()
 
@@ -26740,8 +26915,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_prosperity_level = {
-		tip = "繁荣度"
+	_G.pg.base.gametip.couplete_pair_7 = {
+		tip = "日暖神州万木荣"
 	}
 end)()
 
@@ -26758,56 +26933,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_task_lefttime = {
-		tip = "$1天$2小时"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.meta_sys_lock_tip = {
-		tip = "META研究室将在开放大型作战的信标·META功能后开启(未使用)"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.couplete_pair_7 = {
-		tip = "日暖神州万木荣"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_order_difficulty_2 = {
-		tip = "轻松"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.main_notificationLayer_noFriend = {
-		tip = "当前没有好友"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.report_type_3 = {
-		tip = "仇恨言论"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equipment_updateGrade_tip = {
-		tip = "只要找来这些材料就可以帮您升级装备哟噗噗噗"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.island_order_difficulty_1 = {
 		tip = "标准"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_new_retro = {
-		tip = "返场"
 	}
 end)()
 
@@ -26837,6 +26964,54 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.cathome_style_unlock = {
+		tip = "请提升喵窝等级以解锁更多样式"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.main_notificationLayer_noFriend = {
+		tip = "当前没有好友"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.report_type_3 = {
+		tip = "仇恨言论"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipment_updateGrade_tip = {
+		tip = "只要找来这些材料就可以帮您升级装备哟噗噗噗"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.doa_character_select_confirm = {
+		tip = "将消耗<color=#92fc63>「假日航线」角色自选道具</color>兑换角色<color=#92fc63> $1 </color>\n是否确定兑换？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_new_retro = {
+		tip = "返场"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_not_exist = {
+		tip = "不存在该指挥喵"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_task_type_5 = {
+		tip = "每周计划"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.cook_game_constellation_skill_name = {
 		tip = "<color=#FFE555>「希望占卜状态」</color>"
 	}
@@ -26855,50 +27030,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.cathome_style_unlock = {
-		tip = "请提升喵窝等级以解锁更多样式"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.doa_character_select_confirm = {
-		tip = "将消耗<color=#92fc63>「假日航线」角色自选道具</color>兑换角色<color=#92fc63> $1 </color>\n是否确定兑换？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equip_info_18 = {
-		tip = "散布角度"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_not_exist = {
-		tip = "不存在该指挥喵"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_task_type_5 = {
-		tip = "每周计划"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.military_forbid_when_in_chapter = {
-		tip = "舰队出击中，当前无法参与演习"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_schedule_sure_tip2 = {
-		tip = "存在未消耗的行动力，是否确认进入下一回合？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_tech_is_max_level = {
-		tip = "舰队科技等级已达到上限"
+	_G.pg.base.gametip.class_attr_costproficiency = {
+		tip = "熟练度消耗"
 	}
 end)()
 
@@ -26909,14 +27042,56 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.oil_buy_limit_tip = {
-		tip = "<size=22>(今日购买次数剩余<color=#ff5c5c>$1</color>/$2次)</size>"
+	_G.pg.base.gametip.equip_info_18 = {
+		tip = "散布角度"
 	}
 end)()
 
 (function()
 	_G.pg.base.gametip.island_task_type_2 = {
 		tip = "岛屿开发"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cryptolalia_use_ticket_title = {
+		tip = "使 用 奖 券 兑 换"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.military_forbid_when_in_chapter = {
+		tip = "舰队出击中，当前无法参与演习"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_task_title_en = {
+		tip = "MISSIONS"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_tech_is_max_level = {
+		tip = "舰队科技等级已达到上限"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_season_review_guidenum = {
+		tip = "总收集点"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.oil_buy_limit_tip = {
+		tip = "<size=22>(今日购买次数剩余<color=#ff5c5c>$1</color>/$2次)</size>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_ship_attrName_4 = {
+		tip = "烹饪"
 	}
 end)()
 
@@ -26933,8 +27108,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.cryptolalia_use_ticket_title = {
-		tip = "使 用 奖 券 兑 换"
+	_G.pg.base.gametip.island_ship_attrName_3 = {
+		tip = "养护"
 	}
 end)()
 
@@ -26945,14 +27120,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_task_title_en = {
-		tip = "MISSIONS"
+	_G.pg.base.gametip.island_ship_attrName_2 = {
+		tip = "采集"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_new_coupon_tip1 = {
-		tip = "\n包含的换装   如下：\n"
+	_G.pg.base.gametip.island_ship_attrName_1 = {
+		tip = "种植"
 	}
 end)()
 
@@ -26967,20 +27142,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_ship_attrName_4 = {
-		tip = "烹饪"
+	_G.pg.base.gametip.island_item_type_spe = {
+		tip = "特殊"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_ship_attrName_3 = {
-		tip = "养护"
+	_G.pg.base.gametip.island_item_type_consume = {
+		tip = "消耗品"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_ship_attrName_2 = {
-		tip = "采集"
+	_G.pg.base.gametip.island_item_type_res = {
+		tip = "资材"
 	}
 end)()
 
@@ -26997,36 +27172,6 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_ship_attrName_1 = {
-		tip = "种植"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_item_type_spe = {
-		tip = "特殊"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_set_like = {
-		tip = "设为常用"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.acl_oil_count = {
-		tip = "目标石油："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_item_type_res = {
-		tip = "资材"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.island_log_trade = {
 		tip = " 邀请你交易珍珠"
 	}
@@ -27039,14 +27184,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.anniversary_eight_main_page_desc = {
-		tip = "·史无前例的大地震破坏了桃源之城的守护结界，窥伺宝物的忍者伺机而动！\n·请尽快重建忍者之城、招募援军并巩固防线，让桃源之城重归和平——"
+	_G.pg.base.gametip.island_set_like = {
+		tip = "设为常用"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.area_yaosai = {
-		tip = "塞壬要塞"
+	_G.pg.base.gametip.acl_oil_count = {
+		tip = "目标石油："
 	}
 end)()
 
@@ -27069,42 +27214,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.guild_apply_sucess = {
-		tip = "申请成功"
+	_G.pg.base.gametip.anniversary_eight_main_page_desc = {
+		tip = "·史无前例的大地震破坏了桃源之城的守护结界，窥伺宝物的忍者伺机而动！\n·请尽快重建忍者之城、招募援军并巩固防线，让桃源之城重归和平——"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.ship_book = {
-		tip = "<color=#92fc63>教材</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_help_photo = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/island_help_photo1",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
+	_G.pg.base.gametip.area_yaosai = {
+		tip = "塞壬要塞"
 	}
 end)()
 
@@ -27117,6 +27234,42 @@ end)()
 (function()
 	_G.pg.base.gametip.island_invitation_gift_success = {
 		tip = "已经成功发送领取补给邀请"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.words_bg_fit_mode = {
+		tip = "过场图适应屏幕最小边"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_apply_sucess = {
+		tip = "申请成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_book = {
+		tip = "<color=#92fc63>教材</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_inviteCode_refresh = {
+		tip = "今日已刷新"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_black_list_full = {
+		tip = "黑名单已满"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.vote_book_is_over = {
+		tip = "本轮投票已结束，无法再获取应援资格"
 	}
 end)()
 
@@ -27151,14 +27304,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.words_bg_fit_mode = {
-		tip = "过场图适应屏幕最小边"
+	_G.pg.base.gametip.island_agora_save_success = {
+		tip = "保存成功"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_inviteCode_refresh = {
-		tip = "今日已刷新"
+	_G.pg.base.gametip.island_bag_uprade_success = {
+		tip = "升级成功"
 	}
 end)()
 
@@ -27175,8 +27328,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_black_list_full = {
-		tip = "黑名单已满"
+	_G.pg.base.gametip.island_bag_max_level = {
+		tip = "已是最大等级"
 	}
 end)()
 
@@ -27217,8 +27370,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_bag_uprade_success = {
-		tip = "升级成功"
+	_G.pg.base.gametip.island_agora_pave_tip = {
+		tip = "请以拖拽地砖的方式将它布置在地面上"
 	}
 end)()
 
@@ -27229,8 +27382,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.spweapon_tip_create_sussess = {
-		tip = "获得特殊兵装:<color=#92fc63>$1 X1</color>"
+	_G.pg.base.gametip.island_agora_exit_and_unsave = {
+		tip = "放弃修改"
 	}
 end)()
 
@@ -27241,14 +27394,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_order_cant_replace = {
-		tip = "当前不可替换"
+	_G.pg.base.gametip.AR_plane_summon_success = {
+		tip = "呼出角色成功"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_agora_pave_tip = {
-		tip = "请以拖拽地砖的方式将它布置在地面上"
+	_G.pg.base.gametip.island_agora_revert_tip = {
+		tip = "确定要还原所有改动吗？"
 	}
 end)()
 
@@ -27277,14 +27430,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_agora_exit_and_unsave = {
-		tip = "放弃修改"
+	_G.pg.base.gametip.island_agora_label_empty_tip = {
+		tip = "暂无该分类家具"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_resource_delete = {
-		tip = "资源删除成功"
+	_G.pg.base.gametip.blueprint_combatperformance = {
+		tip = "作战性能"
 	}
 end)()
 
@@ -27301,14 +27454,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_agora_revert_tip = {
-		tip = "确定要还原所有改动吗？"
+	_G.pg.base.gametip.island_agora_label_search = {
+		tip = "点击搜索"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_package_sort_0 = {
-		tip = "全部"
+	_G.pg.base.gametip.island_agora_title = {
+		tip = "集会岛"
 	}
 end)()
 
@@ -27325,14 +27478,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_agora_label_empty_tip = {
-		tip = "暂无该分类家具"
+	_G.pg.base.gametip.one_click_retire_subtitle = {
+		tip = "一键退役设置"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.blueprint_combatperformance = {
-		tip = "作战性能"
+	_G.pg.base.gametip.island_agora_btn_label_revert = {
+		tip = "还原"
 	}
 end)()
 
@@ -27421,8 +27574,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_agora_title = {
-		tip = "集会岛"
+	_G.pg.base.gametip.island_agora_signIn_tip = {
+		tip = "新的一天，又有新的补给啦！"
 	}
 end)()
 
@@ -27457,8 +27610,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_agora_btn_label_revert = {
-		tip = "还原"
+	_G.pg.base.gametip.grapihcs3d_setting_enable_dof = {
+		tip = "景深"
 	}
 end)()
 
@@ -27469,8 +27622,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.word_attr_luck = {
-		tip = "消耗"
+	_G.pg.base.gametip.island_agora_capacity = {
+		tip = "占据容量"
 	}
 end)()
 
@@ -27487,20 +27640,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.backyard_theme_shop_title = {
-		tip = "发现主题"
+	_G.pg.base.gametip.island_agora_label_gettime = {
+		tip = "获取时间"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_card_tag = {
-		tip = "岛屿评价标签展示"
+	_G.pg.base.gametip.island_agora_label_rarity = {
+		tip = "稀有度"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_agora_capacity = {
-		tip = "占据容量"
+	_G.pg.base.gametip.island_agora_label_default = {
+		tip = "默认排序"
 	}
 end)()
 
@@ -27535,8 +27688,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_agora_label_gettime = {
-		tip = "获取时间"
+	_G.pg.base.gametip.island_agora_label_dec = {
+		tip = "装饰"
 	}
 end)()
 
@@ -27559,8 +27712,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_agora_label_rarity = {
-		tip = "稀有度"
+	_G.pg.base.gametip.island_agora_label_furniture = {
+		tip = "庭具"
 	}
 end)()
 
@@ -27571,8 +27724,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_agora_label_default = {
-		tip = "默认排序"
+	_G.pg.base.gametip.island_agora_label_building = {
+		tip = "活动区"
 	}
 end)()
 
@@ -27583,8 +27736,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_spweapon_success = {
-		tip = "特殊兵装栏位扩展成功"
+	_G.pg.base.gametip.island_agora_label_base = {
+		tip = "主宅"
 	}
 end)()
 
@@ -27595,8 +27748,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_agora_label_dec = {
-		tip = "装饰"
+	_G.pg.base.gametip.storyline_memorysearch1 = {
+		tip = "搜索剧情名"
 	}
 end)()
 
@@ -27607,20 +27760,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_agora_label_furniture = {
-		tip = "庭具"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_agora_label_building = {
-		tip = "活动区"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guide_world_tips = {
-		tip = "可获得魔方、图纸及多种养成资源"
+	_G.pg.base.gametip.island_agora_pos_unavailability = {
+		tip = "该位置已被占用"
 	}
 end)()
 
@@ -27631,8 +27772,76 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_agora_pos_unavailability = {
-		tip = "该位置已被占用"
+	_G.pg.base.gametip.guide_world_tips = {
+		tip = "可获得魔方、图纸及多种养成资源"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_help_fish = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/island_help_fish1",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/island_help_fish2",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/island_help_fish3",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_help_photo = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/island_help_photo1",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
 	}
 end)()
 
@@ -27649,8 +27858,54 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.msgbox_text_consume = {
-		tip = "消耗"
+	_G.pg.base.gametip.island_help_season = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/island_help_season1",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/island_help_season2",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/island_help_season3",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/island_help_season4",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/island_help_season5",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
 	}
 end)()
 
@@ -27709,172 +27964,6 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_help_ranch = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/island_help_ranch1",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/island_help_ranch2",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_help_signin = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/island_help_signin1",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/island_help_signin2",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_endings_toggle_off = {
-		tip = "查看解锁条件"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.meta_class_t_level_4 = {
-		tip = "摇曳之火"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_help_commission = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/island_help_commission1",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/island_help_commission2",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/island_help_commission3",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/island_help_commission4",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.common_error = {
-		tip = "系统错误:"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_help_farm = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/island_help_farm",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.skin_shop_tag_2 = {
-		tip = "新品"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.island_help_ship_order = {
 		tip = {
 			{
@@ -27927,6 +28016,58 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.maid_task_tips1 = {
+		tip = {
+			{
+				info = "活动期间每日可解锁2个任务，1月4日可解锁全部任务\n1.完成「碳酸与红茶」活动全部任务可获得限定家具「皇家午茶」&「莱茵咖啡馆」\n2.<color=#ff5c5c>完成第1至6日的活动任务时可获得建筑升级道具</color>，使用建筑升级道具可于新年祝福页面升级皇家午茶和莱茵咖啡馆建筑，升级建筑可提升从中获得的加成效果\n3.<color=#92fc63>第7日也许还会有隐藏任务出现？</color>"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_endings_toggle_off = {
+		tip = "查看解锁条件"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.meta_class_t_level_4 = {
+		tip = "摇曳之火"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_season_review_miss = {
+		tip = "尚未参与该开发季"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.common_error = {
+		tip = "系统错误:"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_season_window_out = {
+		tip = "未上榜"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.skin_shop_tag_2 = {
+		tip = "新品"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_season_window_award = {
+		tip = "排名奖励"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.exercise_shop_refresh_tip = {
 		tip = "是否花费<color=#92fc63>$1</color>钻石刷新商品列表"
 	}
@@ -27973,18 +28114,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.maid_task_tips1 = {
-		tip = {
-			{
-				info = "活动期间每日可解锁2个任务，1月4日可解锁全部任务\n1.完成「碳酸与红茶」活动全部任务可获得限定家具「皇家午茶」&「莱茵咖啡馆」\n2.<color=#ff5c5c>完成第1至6日的活动任务时可获得建筑升级道具</color>，使用建筑升级道具可于新年祝福页面升级皇家午茶和莱茵咖啡馆建筑，升级建筑可提升从中获得的加成效果\n3.<color=#92fc63>第7日也许还会有隐藏任务出现？</color>"
-			}
-		}
+	_G.pg.base.gametip.island_season_window_ranking = {
+		tip = "最终排名"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_season_review_miss = {
-		tip = "尚未参与该开发季"
+	_G.pg.base.gametip.battle_result_base_score = {
+		tip = "通关基础分："
 	}
 end)()
 
@@ -27995,8 +28132,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_season_window_out = {
-		tip = "未上榜"
+	_G.pg.base.gametip.dorm3d_guide_beach_tip = {
+		tip = "请先下载相应角色资源 "
 	}
 end)()
 
@@ -28043,8 +28180,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_Ankeleiqi_bed = {
-		tip = "卧室"
+	_G.pg.base.gametip.island_season_review_achinum = {
+		tip = "成就数量"
 	}
 end)()
 
@@ -28067,8 +28204,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_season_review_guidenum = {
-		tip = "总收集点"
+	_G.pg.base.gametip.island_season_review_fishnum = {
+		tip = "成就数量"
 	}
 end)()
 
@@ -28115,38 +28252,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_season_review_achi = {
-		tip = "成就"
+	_G.pg.base.gametip.player_name_change_failed = {
+		tip = "指挥官昵称修改失败"
 	}
 end)()
 
 (function()
 	_G.pg.base.gametip["2023spring_minigame_nenjuu_skill1"] = {
 		tip = "传送|当年兽四周被封闭或距离角色较远时，会传送到角色附近"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_season_review_gamenum = {
-		tip = "总收集点"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_season_review_fishnum = {
-		tip = "成就数量"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.story_recrewed = {
-		tip = "已招募"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.player_name_change_failed = {
-		tip = "指挥官昵称修改失败"
 	}
 end)()
 
@@ -28163,6 +28276,30 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.story_recrewed = {
+		tip = "已招募"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_season_review_lv = {
+		tip = "岛屿开发等级"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_season_charts_out = {
+		tip = "暂未上榜"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.words_desc_unlock = {
+		tip = "进行敏感操作需要输入密码确认"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.login_createNewPlayer_full = {
 		tip = "服务器注册人数已满"
 	}
@@ -28175,8 +28312,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_season_review_charnum = {
-		tip = "角色数量"
+	_G.pg.base.gametip.win_condition_display_shangchuan = {
+		tip = "商船抵达指定位置"
 	}
 end)()
 
@@ -28199,8 +28336,30 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_season_review_lv = {
-		tip = "岛屿开发等级"
+	_G.pg.base.gametip.liner_help = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/2024liner",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
 	}
 end)()
 
@@ -28260,26 +28419,26 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.words_desc_unlock = {
-		tip = "进行敏感操作需要输入密码确认"
+	_G.pg.base.gametip.player_expResource_mail_overflow = {
+		tip = "$1已经达到上限，继续会导致部分资源无法领取，是否继续？"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_now_time = {
-		tip = "当前时间"
+	_G.pg.base.gametip.meta_class_t_level_3 = {
+		tip = "逐光之焰"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.activity_shop_title = {
-		tip = "活动"
+	_G.pg.base.gametip.mail_manage_2 = {
+		tip = "附件中仅包含以下道具的邮件"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_season_shop_stage2 = {
-		tip = "阶段二"
+	_G.pg.base.gametip.island_season_charts = {
+		tip = "开发排行榜"
 	}
 end)()
 
@@ -28296,8 +28455,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.unique_ship_retire_protect = {
-		tip = "唯一舰船退役保护"
+	_G.pg.base.gametip.island_season_task = {
+		tip = "开发计划"
 	}
 end)()
 
@@ -28314,8 +28473,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.mail_manage_2 = {
-		tip = "附件中仅包含以下道具的邮件"
+	_G.pg.base.gametip.world_instruction_submarine_4 = {
+		tip = "尚未部署潜艇舰队，无法呼叫支援"
 	}
 end)()
 
@@ -28348,8 +28507,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_role_choose = {
-		tip = "选择宿舍"
+	_G.pg.base.gametip.yumia_main_tip_1 = {
+		tip = "限时建造"
 	}
 end)()
 
@@ -28360,8 +28519,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_season_task = {
-		tip = "开发计划"
+	_G.pg.base.gametip.package_view_3 = {
+		tip = "特许巡游凭证已解锁"
 	}
 end)()
 
@@ -28393,8 +28552,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.world_instruction_submarine_4 = {
-		tip = "尚未部署潜艇舰队，无法呼叫支援"
+	_G.pg.base.gametip.island_season_help = {
+		tip = "1.新的岛屿开发季开启时，岛屿开发PT将会<color=#FD5650>自动重置</color>\n2.开发季持续时间内，可通过<color=#39bfff>资材转化</color>、<color=#39bfff>生产指定资材</color>、<color=#39bfff>参与岛屿活动</color>以及<color=#39bfff>在开发季商店购买商品</color>获得岛屿开发PT\n3.岛屿开发季结束后，临时仓库中的物品将直接清空，资材仓库中的资材将<color=#FD5650>自动转化</color>为岛屿开发PT并计入当前开发排行\n4.岛屿开发季结束后，正在进行的<color=#39bfff>岛屿订单、货运委托、角色委派、手动种植、店铺经营</color>等将清理重置\n5.岛屿开发季结束后，当前开发季未领取的开发计划奖励和累积PT奖励将<color=#FD5650>不再可领取</color>"
 	}
 end)()
 
@@ -28411,14 +28570,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_main_tip_6 = {
-		tip = "据点建装"
+	_G.pg.base.gametip.island_visit_tip6 = {
+		tip = "操作成功"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.package_view_3 = {
-		tip = "特许巡游凭证已解锁"
+	_G.pg.base.gametip.island_game_limit_help = {
+		tip = "每日0点后进入无人岛可获得$1张许可证"
 	}
 end)()
 
@@ -28435,38 +28594,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_season_help = {
-		tip = "1.新的岛屿开发季开启时，岛屿开发PT将会<color=#FD5650>自动重置</color>\n2.开发季持续时间内，可通过<color=#39bfff>资材转化</color>、<color=#39bfff>生产指定资材</color>、<color=#39bfff>参与岛屿活动</color>以及<color=#39bfff>在开发季商店购买商品</color>获得岛屿开发PT\n3.岛屿开发季结束后，临时仓库中的物品将直接清空，资材仓库中的资材将<color=#FD5650>自动转化</color>为岛屿开发PT并计入当前开发排行\n4.岛屿开发季结束后，正在进行的<color=#39bfff>岛屿订单、货运委托、角色委派、手动种植、店铺经营</color>等将清理重置\n5.岛屿开发季结束后，当前开发季未领取的开发计划奖励和累积PT奖励将<color=#FD5650>不再可领取</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_visit_tip7 = {
-		tip = "常用访问码已满"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_visit_tip6 = {
-		tip = "操作成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_game_limit_help = {
-		tip = "每日0点后进入无人岛可获得$1张许可证"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.word_attr_cannon = {
 		tip = "炮击"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.elite_disable_unsatisfied = {
-		tip = "需达成该章节关卡全满星通关"
 	}
 end)()
 
@@ -28483,60 +28612,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.littleSpee_npc = {
-		tip = {
-			{
-				info = "「“围剿”{namecode:459}」复刻活动说明："
-			},
-			{
-				info = "1.活动期间，玩家可获得临时npc角色「{namecode:459}」，临时角色不可誓约、不可退役、不可被选为强化突破材料。"
-			},
-			{
-				info = "2.活动期间，击破普通难度主线第三章及之后章节旗舰，可获得「情报点」奖励，解析「情报点」可累积临时npc角色「{namecode:459}」的友好度。"
-			},
-			{
-				info = "3.上阵「{namecode:459}」参与战斗，且未被击沉，可获得双倍「情报点」。"
-			},
-			{
-				info = "4.5月15日为止，每日解锁1个可达成的友好度阶段。"
-			},
-			{
-				info = "5.在活动结束前累计获得1000点友好度，可领取奖励并将临时角色「{namecode:459}」转化为永久角色。"
-			},
-			{
-				info = "6.活动结束后，未完成转化的临时角色「{namecode:459}」将离开港区，不返还已经消耗的强化、突破等培养材料。"
-			},
-			{
-				info = "7.npc角色无法参与大型作战。"
-			},
-			{
-				info = "8.npc角色无法参与大舰队作战中的事件派遣、攻坚队和首领战。"
-			}
-		}
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.island_lineup_button = {
 		tip = "取消拜访"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.islandshop_tips4 = {
-		tip = "$1不足"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_tired = {
-		tip = "<color=#FCD400>疲惫</color>"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.island_lineup_tip = {
 		tip = "当前目标岛屿访客已达上限，进入等候队列中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.elite_disable_unsatisfied = {
+		tip = "需达成该章节关卡全满星通关"
 	}
 end)()
 
@@ -28578,8 +28667,42 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_draw_time = {
-		tip = "开启时间："
+	_G.pg.base.gametip.island_visitor_kickall = {
+		tip = "全部请离"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.littleSpee_npc = {
+		tip = {
+			{
+				info = "「“围剿”{namecode:459}」复刻活动说明："
+			},
+			{
+				info = "1.活动期间，玩家可获得临时npc角色「{namecode:459}」，临时角色不可誓约、不可退役、不可被选为强化突破材料。"
+			},
+			{
+				info = "2.活动期间，击破普通难度主线第三章及之后章节旗舰，可获得「情报点」奖励，解析「情报点」可累积临时npc角色「{namecode:459}」的友好度。"
+			},
+			{
+				info = "3.上阵「{namecode:459}」参与战斗，且未被击沉，可获得双倍「情报点」。"
+			},
+			{
+				info = "4.5月15日为止，每日解锁1个可达成的友好度阶段。"
+			},
+			{
+				info = "5.在活动结束前累计获得1000点友好度，可领取奖励并将临时角色「{namecode:459}」转化为永久角色。"
+			},
+			{
+				info = "6.活动结束后，未完成转化的临时角色「{namecode:459}」将离开港区，不返还已经消耗的强化、突破等培养材料。"
+			},
+			{
+				info = "7.npc角色无法参与大型作战。"
+			},
+			{
+				info = "8.npc角色无法参与大舰队作战中的事件派遣、攻坚队和首领战。"
+			}
+		}
 	}
 end)()
 
@@ -28590,8 +28713,44 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.islandshop_tips4 = {
+		tip = "$1不足"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_tired = {
+		tip = "<color=#FCD400>疲惫</color>"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.island_visitor_num = {
 		tip = "当前人数："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_visitor_record = {
+		tip = "访客记录"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_draw_time = {
+		tip = "开启时间："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_visitor_button = {
+		tip = "访客"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_mind_processing_title = {
+		tip = "进行中"
 	}
 end)()
 
@@ -28602,8 +28761,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_visitor_record = {
-		tip = "访客记录"
+	_G.pg.base.gametip.island_visit_set_refresh = {
+		tip = "刷新"
 	}
 end)()
 
@@ -28626,8 +28785,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.levelscene_mapselect_ex = {
-		tip = "EX"
+	_G.pg.base.gametip.island_visit_set_tip = {
+		tip = "请选择来访许可开放范围"
 	}
 end)()
 
@@ -28644,14 +28803,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_visitor_button = {
-		tip = "访客"
+	_G.pg.base.gametip.island_visit_set_title = {
+		tip = "岛屿来访许可"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dreamland_main_desc = {
-		tip = "9.12~10.2，活动期间完成<color=#85E7FF>梦幻乐园探索</color>与<color=#85E7FF>啾啾蛋糕塔</color>获得丰厚奖励"
+	_G.pg.base.gametip.island_visit_balcklist_tip = {
+		tip = "名单成员将在来访许可开启时被自动禁止入内"
 	}
 end)()
 
@@ -28662,8 +28821,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_visit_set_refresh = {
-		tip = "刷新"
+	_G.pg.base.gametip.skin_shop_tag_4 = {
+		tip = "活动"
 	}
 end)()
 
@@ -28680,8 +28839,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_visit_set_tip = {
-		tip = "请选择来访许可开放范围"
+	_G.pg.base.gametip.map_event_save_nekone = {
+		tip = "成功救出<color=#92fc63>猫音</color>"
 	}
 end)()
 
@@ -28692,26 +28851,26 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_visit_set_title = {
-		tip = "岛屿来访许可"
+	_G.pg.base.gametip.island_visit_search_mineid = {
+		tip = "我的ID"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_visit_balcklist_tip = {
-		tip = "名单成员将在来访许可开启时被自动禁止入内"
+	_G.pg.base.gametip.island_visit_code_copy = {
+		tip = "复制"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_new_daily = {
-		tip = "每日"
+	_G.pg.base.gametip.island_visit_code_remove = {
+		tip = "移除"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.map_event_save_nekone = {
-		tip = "成功救出<color=#92fc63>猫音</color>"
+	_G.pg.base.gametip.island_visit_code_likelist = {
+		tip = "常用访问码"
 	}
 end)()
 
@@ -28816,8 +28975,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_visit_code_copy = {
-		tip = "复制"
+	_G.pg.base.gametip.island_visit_delete = {
+		tip = "删除"
 	}
 end)()
 
@@ -28876,8 +29035,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_visit_code_remove = {
-		tip = "移除"
+	_G.pg.base.gametip.yumia_pt_1 = {
+		tip = "活动期间，累计Pt可获取活动限定奖励。※领取时间延长至8月13日 24时"
 	}
 end)()
 
@@ -28894,8 +29053,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_visit_code_likelist = {
-		tip = "常用访问码"
+	_G.pg.base.gametip.island_visit_balcklist = {
+		tip = "黑名单"
 	}
 end)()
 
@@ -28946,8 +29105,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_visit_more = {
-		tip = "更多"
+	_G.pg.base.gametip.island_visit_teammate = {
+		tip = "大舰队"
 	}
 end)()
 
@@ -28974,20 +29133,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_visit_delete = {
-		tip = "删除"
+	_G.pg.base.gametip.island_visit_friend = {
+		tip = "好友"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_buff_name_1 = {
-		tip = "核心：起始区段"
+	_G.pg.base.gametip.levelscene_mapselect_tp = {
+		tip = "TP"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_visit_balcklist = {
-		tip = "黑名单"
+	_G.pg.base.gametip.island_chara_gift_power = {
+		tip = "体力回复：$1"
 	}
 end)()
 
@@ -29028,8 +29187,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_visit_friend = {
-		tip = "好友"
+	_G.pg.base.gametip.island_chara_buff_better = {
+		tip = "当前拥有品质更高的增益效果，是否覆盖？"
 	}
 end)()
 
@@ -29040,14 +29199,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.levelscene_mapselect_material = {
-		tip = "素材"
+	_G.pg.base.gametip.island_chara_choose_gift = {
+		tip = "点击选择赠送的礼物"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_chara_gift_power = {
-		tip = "体力回复：$1"
+	_G.pg.base.gametip.island_chara_ceiling_unlock = {
+		tip = "是否消耗1*职责之星突破能力上限"
 	}
 end)()
 
@@ -29076,8 +29235,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_chara_buff_better = {
-		tip = "当前拥有品质更高的增益效果，是否覆盖？"
+	_G.pg.base.gametip.index_fleetrear = {
+		tip = "后排主力"
 	}
 end)()
 
@@ -29098,8 +29257,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_chara_choose_gift = {
-		tip = "点击选择赠送的礼物"
+	_G.pg.base.gametip.island_chara_skill_unlock = {
+		tip = "技能解锁"
 	}
 end)()
 
@@ -29128,8 +29287,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_chara_ceiling_unlock = {
-		tip = "是否消耗1*职责之星突破能力上限"
+	_G.pg.base.gametip.vote_lable_not_start = {
+		tip = "未开启"
 	}
 end)()
 
@@ -29140,14 +29299,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.paint_hide_other_obj_tip = {
-		tip = "隐藏背景物件"
+	_G.pg.base.gametip.island_chara_power_limit = {
+		tip = "体力上限"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.index_fleetrear = {
-		tip = "后排主力"
+	_G.pg.base.gametip.bulin_tip_other2 = {
+		tip = "解锁提示冷却中"
 	}
 end)()
 
@@ -29158,14 +29317,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_chara_skill_unlock = {
-		tip = "技能解锁"
+	_G.pg.base.gametip.guild_sort_time = {
+		tip = "时间"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.vote_lable_curr_title_1 = {
-		tip = "本轮投票"
+	_G.pg.base.gametip.island_chara_breakout_button = {
+		tip = "突破"
 	}
 end)()
 
@@ -29182,8 +29341,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.bulin_tip_other2 = {
-		tip = "解锁提示冷却中"
+	_G.pg.base.gametip.island_chara_breakout = {
+		tip = "突破"
 	}
 end)()
 
@@ -29240,8 +29399,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.guild_sort_time = {
-		tip = "时间"
+	_G.pg.base.gametip.island_chara_now_rank = {
+		tip = "当前星级"
 	}
 end)()
 
@@ -29280,14 +29439,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_chara_breakout = {
-		tip = "突破"
+	_G.pg.base.gametip.island_cancel = {
+		tip = "取消"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_chara_now_rank = {
-		tip = "当前星级"
+	_G.pg.base.gametip.island_confirm = {
+		tip = "确定"
 	}
 end)()
 
@@ -29304,8 +29463,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_chara_up_button = {
-		tip = "升级"
+	_G.pg.base.gametip.island_index_skill = {
+		tip = "技能可升级"
 	}
 end)()
 
@@ -29322,18 +29481,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.ore_minigame_help = {
-		tip = {
-			{
-				info = "活动简介：\n1.指挥官需要帮助茗把矿石搬运到指定地点，搬运途中需要注意躲避受到惊扰的动物；\n2.搬运的矿石越多茗的移动速度会越慢，且每次搬运的矿石重量有上限，超过上限将无法拾取矿石；\n3.游戏时间归零或点击游戏内退出按钮均视为游戏完成，因为其他原因中途退出游戏则视为未完成；\n4.持有「探险许可证」的情况下游玩「啾啾搬运工」会获取探险币奖励；"
-			}
-		}
+	_G.pg.base.gametip.island_index_extra_all = {
+		tip = "无限制"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_cancel = {
-		tip = "取消"
+	_G.pg.base.gametip.island_index_name = {
+		tip = "剩余体力"
 	}
 end)()
 
@@ -29368,8 +29523,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_index_skill = {
-		tip = "技能可升级"
+	_G.pg.base.gametip.island_chara_list_attribute = {
+		tip = "综合能力"
 	}
 end)()
 
@@ -29392,20 +29547,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_index_extra_all = {
-		tip = "无限制"
+	_G.pg.base.gametip.island_chara_list_filter = {
+		tip = "筛选"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_index_name = {
-		tip = "剩余体力"
+	_G.pg.base.gametip.island_chara_list = {
+		tip = "角色列表"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_chara_list_workspeed = {
-		tip = "工作速度"
+	_G.pg.base.gametip["2025Valentine_minigame_b"] = {
+		tip = "总算是完成了呢！虽然和想象中的有点差距……但是指挥官帮了我这么多，应该不会太糟糕吧？欸嘿☆"
 	}
 end)()
 
@@ -29440,8 +29595,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_chara_list_filter = {
-		tip = "筛选"
+	_G.pg.base.gametip.island_chara_attribute5 = {
+		tip = "经营"
 	}
 end)()
 
@@ -29470,24 +29625,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.SkinDiscountHelp_Winter = {
-		tip = {
-			{
-				info = "1.活动期间，以<color=#92fc63>原价</color>（不使用换装折扣券）购买冬日返场换装、甄选换装礼盒、惊喜换装礼盒或奇遇换装礼盒时，可领取一张<color=#92fc63>换装折扣券（冬日）</color>\n2.<color=#92fc63>换装折扣券（冬日）</color>可用于购买冬日返场任意换装时抵扣300钻石（购买礼盒不可抵扣）\n3.未使用的<color=#92fc63>换装折扣券（冬日）</color>将会在活动结束后（2026年12月17日24时）消失"
-			}
-		}
+	_G.pg.base.gametip.island_chara_attribute2 = {
+		tip = "采集"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_chara_attribute6 = {
-		tip = "制造"
+	_G.pg.base.gametip.island_chara_attribute1 = {
+		tip = "种植"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_chara_attribute5 = {
-		tip = "经营"
+	_G.pg.base.gametip.skin_exchange_confirm = {
+		tip = "是否使用 <color=#92fc63>$1 *1</color> 兑换 <color=#92fc63>$2</color>"
 	}
 end)()
 
@@ -29510,32 +29661,32 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_role_check_in = {
-		tip = "是否让<color=#39bfff>$1</color>入住该房间"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_chara_attribute2 = {
-		tip = "采集"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_chara_attribute1 = {
-		tip = "种植"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.skin_discount_desc = {
-		tip = "是否消耗$1*1 购买折后价 $2 的 $3"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.island_chara_totalname = {
 		tip = "角色详情"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_tactical_ability = {
+		tip = "战术能力"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_filter_retro = {
+		tip = "返场"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_filter_trial = {
+		tip = "体验"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.beat_game_my_record = {
+		tip = "我的排名"
 	}
 end)()
 
@@ -29546,8 +29697,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.commander_get_commander_coptyright = {
-		tip = "指挥喵管理中心——"
+	_G.pg.base.gametip.batch_destroy = {
+		tip = "批量分解"
 	}
 end)()
 
@@ -29558,8 +29709,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_filter_retro = {
-		tip = "返场"
+	_G.pg.base.gametip.fragment_shop_titleen = {
+		tip = "FragmentShop"
 	}
 end)()
 
@@ -29582,20 +29733,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_filter_trial = {
-		tip = "体验"
+	_G.pg.base.gametip.medal_shop_titleen = {
+		tip = "MedalShop"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.beat_game_my_record = {
-		tip = "我的排名"
+	_G.pg.base.gametip.activity_shop_title = {
+		tip = "活动"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.batch_destroy = {
-		tip = "批量分解"
+	_G.pg.base.gametip.quota_shop_title1en = {
+		tip = "QuotaShop"
 	}
 end)()
 
@@ -29618,30 +29769,6 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.fragment_shop_titleen = {
-		tip = "FragmentShop"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.medal_shop_titleen = {
-		tip = "MedalShop"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_rank_toggle_attr = {
-		tip = "常规模式"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.quota_shop_title1en = {
-		tip = "QuotaShop"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.shop_countdown = {
 		tip = "$1天$2小时$3分后下架"
 	}
@@ -29654,8 +29781,32 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.zengke_story_reward_count = {
-		tip = "通关全部剧情后可以获得限定纪念外观：$1/9"
+	_G.pg.base.gametip.child2_rank_toggle_attr = {
+		tip = "常规模式"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_new_get_now = {
+		tip = "立即获得$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_new_wear = {
+		tip = "穿戴"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blueprint_simulation_confirm_19903 = {
+		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n三联装203mm主炮Mk15\n四联装533mm鱼雷Mk17\n四联装28mm“芝加哥钢琴”\n</color></size>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_new_unable_to_use = {
+		tip = "无法使用"
 	}
 end)()
 
@@ -29672,8 +29823,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_new_get_now = {
-		tip = "立即获得$1"
+	_G.pg.base.gametip.shop_new_skin_permanent = {
+		tip = "热门换装"
 	}
 end)()
 
@@ -29696,8 +29847,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_new_wear = {
-		tip = "穿戴"
+	_G.pg.base.gametip.dorm3d_role_choose = {
+		tip = "选择宿舍"
 	}
 end)()
 
@@ -29778,14 +29929,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.blueprint_simulation_confirm_19903 = {
-		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n三联装203mm主炮Mk15\n四联装533mm鱼雷Mk17\n四联装28mm“芝加哥钢琴”\n</color></size>"
+	_G.pg.base.gametip.shop_new_props = {
+		tip = "功能道具"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_new_unable_to_use = {
-		tip = "无法使用"
+	_G.pg.base.gametip.shop_new_packs = {
+		tip = "优惠礼包"
 	}
 end)()
 
@@ -29808,44 +29959,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_new_skin_permanent = {
-		tip = "热门换装"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_ship_breakout_consume = {
-		tip = "消耗"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_new_props = {
-		tip = "功能道具"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_new_packs = {
-		tip = "优惠礼包"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.shop_new_skin_shop = {
 		tip = "换装商店"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_visit_whitelist_tip = {
-		tip = "名单成员将在来访许可开启时被自动允许入内"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_dress_exit2 = {
-		tip = "未拥有装扮已自动卸下"
+	_G.pg.base.gametip.island_ship_breakout_consume = {
+		tip = "消耗"
 	}
 end)()
 
@@ -29862,32 +29983,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.backyard_extendCapacity_ok = {
-		tip = "存粮上限扩展成功！仓库容量提升<color=#92fc63>$1</color>"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.skin_shop_tag_6 = {
 		tip = "返场"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.series_enemy_SP_error = {
-		tip = "今日SP挑战次数不足"
+	_G.pg.base.gametip.island_visit_whitelist_tip = {
+		tip = "名单成员将在来访许可开启时被自动允许入内"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.friend_request_page_tip = {
-		tip = "最多保存<color=#92fc63>$1条</color>申请"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.skin_shop_tag_4 = {
-		tip = "活动"
+	_G.pg.base.gametip.island_dress_exit2 = {
+		tip = "未拥有装扮已自动卸下"
 	}
 end)()
 
@@ -29904,20 +30013,26 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.world_instruction_redeploy_3 = {
-		tip = "舰队正在运送特殊物件，无法进行部署，请先将特殊物件归位。"
+	_G.pg.base.gametip.backyard_extendCapacity_ok = {
+		tip = "存粮上限扩展成功！仓库容量提升<color=#92fc63>$1</color>"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_terrain_layer_quality_optionname0 = {
-		tip = "低"
+	_G.pg.base.gametip.equip_share_label_2 = {
+		tip = "中型护甲"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_atelier_tip11 = {
-		tip = "当前配方已获得素材"
+	_G.pg.base.gametip.series_enemy_SP_error = {
+		tip = "今日SP挑战次数不足"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.friend_request_page_tip = {
+		tip = "最多保存<color=#92fc63>$1条</color>申请"
 	}
 end)()
 
@@ -29934,26 +30049,26 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.upgrade_to_next_maxlevel_tip = {
-		tip = "消耗以下材料完成认知觉醒\n※完成后等级上限："
+	_G.pg.base.gametip.shop_new_category = {
+		tip = "舰种"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.ActivityRemasterCore_re6_6 = {
-		tip = "UR兑换"
+	_G.pg.base.gametip.world_instruction_redeploy_3 = {
+		tip = "舰队正在运送特殊物件，无法进行部署，请先将特殊物件归位。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.grapihcs3d_setting_terrain_layer_quality_optionname0 = {
+		tip = "低"
 	}
 end)()
 
 (function()
 	_G.pg.base.gametip.shop_new_nation = {
 		tip = "阵营"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.playervtae_setting_btn_label = {
-		tip = "前往设置"
 	}
 end)()
 
@@ -29970,20 +30085,32 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.common_clean = {
-		tip = "清扫"
+	_G.pg.base.gametip.upgrade_to_next_maxlevel_tip = {
+		tip = "消耗以下材料完成认知觉醒\n※完成后等级上限："
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_shop_gift_owned = {
-		tip = "购买次数已达上限"
+	_G.pg.base.gametip.ActivityRemasterCore_re6_6 = {
+		tip = "UR兑换"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.shadow_unlock_tip = {
-		tip = "请完成投影制作任务解锁该栏位"
+	_G.pg.base.gametip.roll_room13 = {
+		tip = "大厅"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.playervtae_setting_btn_label = {
+		tip = "前往设置"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.holiday_villa_locked = {
+		tip = "完成<color=#92fc63>假日别墅筹备中</color>活动后解锁"
 	}
 end)()
 
@@ -29994,14 +30121,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.old_class_is_close = {
-		tip = "大讲堂正在维护，请等待后续版本开放"
+	_G.pg.base.gametip.shop_new_havent_own = {
+		tip = "未拥有"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_new_havent_own = {
-		tip = "未拥有"
+	_G.pg.base.gametip.shop_new_try = {
+		tip = "体验"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_new_all = {
+		tip = "全部"
 	}
 end)()
 
@@ -30012,14 +30145,32 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.old_class_is_close = {
+		tip = "大讲堂正在维护，请等待后续版本开放"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_new_coupon_tip3 = {
+		tip = "获得该折扣券后，需优先使用该折扣券购买皮肤，请谨慎领取。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_new_coupon_tip1 = {
+		tip = "\n包含的换装   如下：\n"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.spweapon_ui_storage = {
 		tip = "仓库"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_new_all = {
-		tip = "全部"
+	_G.pg.base.gametip.zengke_story_reward_count = {
+		tip = "通关全部剧情后可以获得限定纪念外观：$1/9"
 	}
 end)()
 
@@ -30053,8 +30204,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_new_coupon_tip3 = {
-		tip = "获得该折扣券后，需优先使用该折扣券购买皮肤，请谨慎领取。"
+	_G.pg.base.gametip.shop_new_discount = {
+		tip = "优惠购买"
 	}
 end)()
 
@@ -30065,20 +30216,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.zengke_series_ex_confirm = {
-		tip = "返回"
+	_G.pg.base.gametip.newplayer_notice_7 = {
+		tip = "完成上阶段挑战任务后开启"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_new_try = {
-		tip = "体验"
+	_G.pg.base.gametip.shop_new_purchase = {
+		tip = "购买"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_new_discount = {
-		tip = "优惠购买"
+	_G.pg.base.gametip.shop_new_purchased = {
+		tip = "已购买"
 	}
 end)()
 
@@ -30095,8 +30246,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.battle_result_base_score = {
-		tip = "通关基础分："
+	_G.pg.base.gametip.dorm3d_reload_favor = {
+		tip = "契合度剧情"
 	}
 end)()
 
@@ -30119,20 +30270,66 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_new_purchased = {
-		tip = "已购买"
+	_G.pg.base.gametip.guild_request_msg_title = {
+		tip = "输入申请留言"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_own_favor = {
-		tip = "拥有该角色，增加100点契合度"
+	_G.pg.base.gametip.spweapon_ui_empty = {
+		tip = "无装备"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_new_sort = {
-		tip = "筛选"
+	_G.pg.base.gametip.child2_select_help = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/educate_tb_help1",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/educate_tb_help2",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/educate_tb_help3",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/educate_tb_help4",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/educate_tb_help5",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
 	}
 end)()
 
@@ -30179,14 +30376,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.guild_request_msg_title = {
-		tip = "输入申请留言"
+	_G.pg.base.gametip.backyard_theme_template_collection_cnt = {
+		tip = "已收藏主题："
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.spweapon_ui_empty = {
-		tip = "无装备"
+	_G.pg.base.gametip.shop_diamond_title_en = {
+		tip = "Diamond"
 	}
 end)()
 
@@ -30227,14 +30424,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_item_title_en = {
-		tip = "Item"
+	_G.pg.base.gametip.main_mailMediator_mailread = {
+		tip = "邮件已阅读"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.backyard_theme_template_collection_cnt = {
-		tip = "已收藏主题："
+	_G.pg.base.gametip.beat_game_exit_desc = {
+		tip = "将以当前分数计入排行"
 	}
 end)()
 
@@ -30245,14 +30442,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_diamond_title_en = {
-		tip = "Diamond"
+	_G.pg.base.gametip.beat_game_current_score = {
+		tip = "本局得分"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.class_attr_costproficiency = {
-		tip = "熟练度消耗"
+	_G.pg.base.gametip.beat_game_high_score = {
+		tip = "最高分数"
 	}
 end)()
 
@@ -30263,14 +30460,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.main_mailMediator_mailread = {
-		tip = "邮件已阅读"
+	_G.pg.base.gametip.beat_game_rank = {
+		tip = "排行榜"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.beat_game_exit_desc = {
-		tip = "将以当前分数计入排行"
+	_G.pg.base.gametip.shop_item_unobtained = {
+		tip = "未获取"
 	}
 end)()
 
@@ -30401,8 +30598,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.beat_game_high_score = {
-		tip = "最高分数"
+	_G.pg.base.gametip.grapihcs3d_setting_resolution_optionname0 = {
+		tip = "720P"
 	}
 end)()
 
@@ -30425,20 +30622,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_item_unobtained = {
-		tip = "未获取"
+	_G.pg.base.gametip.shop_refresh_time = {
+		tip = "$1后刷新"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_item_unlock = {
-		tip = "礼包内容"
+	_G.pg.base.gametip.shop_goods_left_minute = {
+		tip = "剩余$1分"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_rendering_quality_optionname1 = {
-		tip = "高"
+	_G.pg.base.gametip.playerinfo_mask_word = {
+		tip = "存在屏蔽字"
 	}
 end)()
 
@@ -30501,14 +30698,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_refresh_time = {
-		tip = "$1后刷新"
+	_G.pg.base.gametip.shop_package_sort_en_3 = {
+		tip = "ResearchPack"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_goods_left_minute = {
-		tip = "剩余$1分"
+	_G.pg.base.gametip.shop_package_sort_3 = {
+		tip = "研发礼包"
 	}
 end)()
 
@@ -30541,32 +30738,32 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.playerinfo_mask_word = {
-		tip = "存在屏蔽字"
+	_G.pg.base.gametip.dorm3d_Ankeleiqi_bed = {
+		tip = "卧室"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_goods_left_day = {
-		tip = "剩余$1天"
+	_G.pg.base.gametip.compensate_ui_expiration_hour = {
+		tip = "$1时后过期"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_package_sort_en_3 = {
-		tip = "ResearchPack"
+	_G.pg.base.gametip.shop_package_sort_0 = {
+		tip = "全部"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_package_sort_3 = {
-		tip = "研发礼包"
+	_G.pg.base.gametip.shop_activity = {
+		tip = "活动商店"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_gift_favor_max = {
-		tip = "契合度已经到达上限，送礼将不会获得契合度，是否确认赠送？"
+	_G.pg.base.gametip.Announcements_Donotshow = {
+		tip = "今日不再显示"
 	}
 end)()
 
@@ -30701,14 +30898,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_activity = {
-		tip = "活动商店"
+	_G.pg.base.gametip.shop_skin_new = {
+		tip = "精选换装"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.liner_sign_unlock_tip = {
-		tip = "5.21维护后解锁"
+	_G.pg.base.gametip.shop_supply_prop = {
+		tip = "补给道具"
 	}
 end)()
 
@@ -30719,20 +30916,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_month = {
-		tip = "月度商店"
+	_G.pg.base.gametip.shop_skin_en = {
+		tip = "NewClothes"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_skin_permanent = {
-		tip = "热门换装"
+	_G.pg.base.gametip.shop_skin = {
+		tip = "换装商店"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_skin_new = {
-		tip = "精选换装"
+	_G.pg.base.gametip.SuperBulin2_tip1 = {
+		tip = "从仓库中寻找密码burin！"
 	}
 end)()
 
@@ -30761,38 +30958,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.shop_skin = {
-		tip = "换装商店"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_skin_equip = {
-		tip = "是否立即给$1装备$2"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_recommend = {
-		tip = "推荐"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_title = {
-		tip = "商店"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.friend_send_msg_null_tip = {
 		tip = "无法发送空消息"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.resource_clear_3disland = {
-		tip = "是否清理所有岛屿计划资源？\n资源大小：$1\n（清理完成后进入岛屿计划需要重新下载资源）"
 	}
 end)()
 
@@ -30803,14 +30970,44 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.masaina_main_sheet4 = {
+		tip = "律动储物间"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.masaina_main_sheet3 = {
+		tip = "港区时尚特刊"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.masaina_main_sheet2 = {
+		tip = "奇渊补给站"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.resource_clear_3disland = {
+		tip = "是否清理所有岛屿计划资源？\n资源大小：$1\n（清理完成后进入岛屿计划需要重新下载资源）"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.masaina_main_sheet1 = {
+		tip = "奇渊之下"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.challenge_current_score = {
 		tip = "累计分数：$1"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.masaina_main_sheet4 = {
-		tip = "律动储物间"
+	_G.pg.base.gametip.masaina_main_title_en = {
+		tip = "Secrets of the Abyss"
 	}
 end)()
 
@@ -30827,8 +31024,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.masaina_main_sheet2 = {
-		tip = "奇渊补给站"
+	_G.pg.base.gametip.yumia_pt_tip = {
+		tip = "已获得"
 	}
 end)()
 
@@ -30839,8 +31036,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.masaina_main_sheet1 = {
-		tip = "奇渊之下"
+	_G.pg.base.gametip.yumia_storymode_tip2 = {
+		tip = "炼金工房调合获得"
 	}
 end)()
 
@@ -30885,14 +31082,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.masaina_main_title_en = {
-		tip = "Secrets of the Abyss"
+	_G.pg.base.gametip.yumia_storymode_tip1 = {
+		tip = "获得$1后解锁"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.battlepass_main_tip_2310 = {
-		tip = "10/1-11/30期间，完成巡游任务累计<icon name=pt w=0.5 h=0.5/>可获取<color=#854747>「普林斯顿·META」</color>在内的丰富奖励"
+	_G.pg.base.gametip.ship_dockyardMediator_destroy = {
+		tip = "退役完成"
 	}
 end)()
 
@@ -30903,8 +31100,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_pt_tip = {
-		tip = "已获得"
+	_G.pg.base.gametip.clue_title_4 = {
+		tip = "秘密档案"
 	}
 end)()
 
@@ -30915,8 +31112,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_storymode_tip1 = {
-		tip = "获得$1后解锁"
+	_G.pg.base.gametip.yumia_atelier_tip20 = {
+		tip = "是否确认调合 $1 * $2？"
 	}
 end)()
 
@@ -30939,8 +31136,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.clue_close_tip = {
-		tip = "点击空白处关闭"
+	_G.pg.base.gametip.yumia_atelier_tip17 = {
+		tip = "点击材料槽放入对应素材"
 	}
 end)()
 
@@ -30963,8 +31160,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_atelier_tip21 = {
-		tip = "当前已达到最大可调合数量"
+	_G.pg.base.gametip.yumia_atelier_tip16 = {
+		tip = "仓库"
 	}
 end)()
 
@@ -30981,44 +31178,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_atelier_tip20 = {
-		tip = "是否确认调合 $1 * $2？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.yumia_atelier_tip19 = {
-		tip = "是否确认调合 $1？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.yumia_atelier_tip17 = {
-		tip = "点击材料槽放入对应素材"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.yumia_atelier_tip16 = {
-		tip = "仓库"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.yumia_atelier_tip15 = {
 		tip = "制作个数：$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.draw_medium_luck_2 = {
-		tip = "趁着这股运势加油努力喵～"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.sail_boat_equip_tip_1 = {
-		tip = "<color=#E3CEAF>威力较小装填速度较快的火炮</color>\n<color=#F1B969>装备后舰艇航速降低</color>"
 	}
 end)()
 
@@ -31037,6 +31198,42 @@ end)()
 (function()
 	_G.pg.base.gametip.yumia_atelier_tip12 = {
 		tip = "当前配方未获得素材"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.yumia_atelier_tip11 = {
+		tip = "当前配方已获得素材"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.draw_medium_luck_2 = {
+		tip = "趁着这股运势加油努力喵～"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.sail_boat_equip_tip_1 = {
+		tip = "<color=#E3CEAF>威力较小装填速度较快的火炮</color>\n<color=#F1B969>装备后舰艇航速降低</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.yumia_atelier_tip10 = {
+		tip = "可用素材列表"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.yumia_atelier_tip9 = {
+		tip = "返回配方列表"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.yumia_atelier_tip8 = {
+		tip = "剩余可调合数量"
 	}
 end)()
 
@@ -31071,8 +31268,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_atelier_tip10 = {
-		tip = "可用素材列表"
+	_G.pg.base.gametip.yumia_atelier_tip5 = {
+		tip = "点击左侧配方列表选择配方"
 	}
 end)()
 
@@ -31095,8 +31292,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_atelier_tip9 = {
-		tip = "返回配方列表"
+	_G.pg.base.gametip.word_soundfiles_checkend_title = {
+		tip = "语音包校验完毕"
 	}
 end)()
 
@@ -31153,8 +31350,12 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_atelier_tip8 = {
-		tip = "剩余可调合数量"
+	_G.pg.base.gametip.help_newyear_feast = {
+		tip = {
+			{
+				info = "活动期间每日可获得一次可用次数，可用次数最多可以叠\n加7次\n<color=#ff5c5c>1.在有可用次数的情况下参与新年对决小游戏（上吧！新\n年对决）会消耗掉可用次数并获得奖励，打卡次数及祈福\n次数，集齐7次打卡次数可以获得猤限定换装</color>\n2.可用次数可以在右侧看到，打卡进度可以通过点击打卡\n按钮查看\n3.通过可用次数进行游戏还会增加2次神社的祈福次数，\n<color=#ff5c5c>最多可获得14次祈福有效次数</color>，在神社中花费物资消耗祈\n福次数可以获得不同效果\nTIPS：\n1.在没有可用次数的情况下进行新年对决小游戏（上吧！\n新年对决）不会获得奖励、打卡次数及祈福次数\n2.因为其他原因中途退出小游戏不会消耗可用次数，同时\n也不会获得任何奖励"
+			}
+		}
 	}
 end)()
 
@@ -31171,14 +31372,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_atelier_tip5 = {
-		tip = "点击左侧配方列表选择配方"
+	_G.pg.base.gametip.yumia_buff_4 = {
+		tip = "核心等级<color=#7bd2ceff>LV.$1</color>解锁"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.word_soundfiles_checkend_title = {
-		tip = "语音包校验完毕"
+	_G.pg.base.gametip.dorm3d_role_locked = {
+		tip = "请先解锁角色房间"
 	}
 end)()
 
@@ -31195,12 +31396,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.help_newyear_feast = {
-		tip = {
-			{
-				info = "活动期间每日可获得一次可用次数，可用次数最多可以叠\n加7次\n<color=#ff5c5c>1.在有可用次数的情况下参与新年对决小游戏（上吧！新\n年对决）会消耗掉可用次数并获得奖励，打卡次数及祈福\n次数，集齐7次打卡次数可以获得猤限定换装</color>\n2.可用次数可以在右侧看到，打卡进度可以通过点击打卡\n按钮查看\n3.通过可用次数进行游戏还会增加2次神社的祈福次数，\n<color=#ff5c5c>最多可获得14次祈福有效次数</color>，在神社中花费物资消耗祈\n福次数可以获得不同效果\nTIPS：\n1.在没有可用次数的情况下进行新年对决小游戏（上吧！\n新年对决）不会获得奖励、打卡次数及祈福次数\n2.因为其他原因中途退出小游戏不会消耗可用次数，同时\n也不会获得任何奖励"
-			}
-		}
+	_G.pg.base.gametip.yumia_buff_2 = {
+		tip = "升级"
 	}
 end)()
 
@@ -31229,8 +31426,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.building_tip = {
-		tip = "升级所需材料不足，请前往<color=#92fc63>任务界面</color>完成<color=#92fc63>活动任务</color>获取"
+	_G.pg.base.gametip.yumia_buff_1 = {
+		tip = "所需素材"
 	}
 end)()
 
@@ -31259,8 +31456,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_furniture_replace_tip = {
-		tip = "请更换对应家具"
+	_G.pg.base.gametip.dorm3d_nengdai_minigame_behavior6 = {
+		tip = "跑步 "
 	}
 end)()
 
@@ -31271,26 +31468,26 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_buff_1 = {
-		tip = "所需素材"
+	_G.pg.base.gametip.yumia_buff_desc_2 = {
+		tip = "此核心效果生效于：TS2采集地：丰饶层 \n 提交以下素材升级能源核心"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_buff_desc_5 = {
-		tip = "此核心效果生效于：TS5采集地：天际层 \n 提交以下素材升级能源核心"
+	_G.pg.base.gametip.yumia_buff_desc_1 = {
+		tip = "此核心效果生效于：TS1采集地：起始层 \n 提交以下素材升级能源核心"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_nengdai_minigame_behavior11 = {
-		tip = "散步 "
+	_G.pg.base.gametip.yumia_buff_name_5 = {
+		tip = "核心：塔尖区段"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_buff_desc_3 = {
-		tip = "此核心效果生效于：TS3采集地：腐蚀层 \n 提交以下素材升级能源核心"
+	_G.pg.base.gametip.grapihcs3d_setting_rendering_quality_optionname1 = {
+		tip = "高"
 	}
 end)()
 
@@ -31301,8 +31498,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_buff_desc_2 = {
-		tip = "此核心效果生效于：TS2采集地：丰饶层 \n 提交以下素材升级能源核心"
+	_G.pg.base.gametip.yumia_buff_name_3 = {
+		tip = "核心：L2区段"
 	}
 end)()
 
@@ -31371,8 +31568,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_buff_desc_1 = {
-		tip = "此核心效果生效于：TS1采集地：起始层 \n 提交以下素材升级能源核心"
+	_G.pg.base.gametip.yumia_buff_name_1 = {
+		tip = "核心：起始区段"
 	}
 end)()
 
@@ -31383,8 +31580,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_buff_name_5 = {
-		tip = "核心：塔尖区段"
+	_G.pg.base.gametip.AR_plane_summon_fail_by_near = {
+		tip = "距离过近呼出角色失败"
 	}
 end)()
 
@@ -31437,8 +31634,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_download_complete = {
-		tip = "资源下载成功"
+	_G.pg.base.gametip.yumia_award_4 = {
+		tip = "特殊兵装"
 	}
 end)()
 
@@ -31455,8 +31652,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_pt_2 = {
-		tip = "全部领取"
+	_G.pg.base.gametip.yumia_award_1 = {
+		tip = "装备"
 	}
 end)()
 
@@ -31497,8 +31694,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.backyard_theme_upload_success = {
-		tip = "分享成功"
+	_G.pg.base.gametip.yumia_stronghold_6 = {
+		tip = "已获取"
 	}
 end)()
 
@@ -31509,14 +31706,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_award_1 = {
-		tip = "装备"
+	_G.pg.base.gametip.yumia_stronghold_5 = {
+		tip = "舒适度奖励"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_stronghold_9 = {
-		tip = "获取更多"
+	_G.pg.base.gametip.yumia_stronghold_4 = {
+		tip = "收集度"
 	}
 end)()
 
@@ -31527,8 +31724,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_stronghold_7 = {
-		tip = "制作完成"
+	_G.pg.base.gametip.yumia_base_name_3 = {
+		tip = "工房庭院"
 	}
 end)()
 
@@ -31569,8 +31766,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_stronghold_5 = {
-		tip = "舒适度奖励"
+	_G.pg.base.gametip.yumia_base_name_1 = {
+		tip = "炼金工作区"
 	}
 end)()
 
@@ -31593,8 +31790,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_stronghold_4 = {
-		tip = "收集度"
+	_G.pg.base.gametip.yumia_main_tip_9 = {
+		tip = "奖励一览"
 	}
 end)()
 
@@ -31621,14 +31818,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_base_name_3 = {
-		tip = "工房庭院"
+	_G.pg.base.gametip.yumia_main_tip_8 = {
+		tip = "累计PT"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_base_name_2 = {
-		tip = "工房休息区"
+	_G.pg.base.gametip.yumia_main_tip_6 = {
+		tip = "据点建装"
 	}
 end)()
 
@@ -31639,8 +31836,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_base_name_1 = {
-		tip = "炼金工作区"
+	_G.pg.base.gametip.yumia_main_tip_4 = {
+		tip = "剩余$1天,于8.13 24时结束"
 	}
 end)()
 
@@ -31651,8 +31848,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_main_tip_8 = {
-		tip = "累计PT"
+	_G.pg.base.gametip.yumia_main_tip_2 = {
+		tip = "活动关卡"
 	}
 end)()
 
@@ -31669,8 +31866,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_main_tip_4 = {
-		tip = "剩余$1天,于8.13 24时结束"
+	_G.pg.base.gametip.tolovegame_buff_desc_5 = {
+		tip = "游戏结算时最终得分*1.2倍。在游戏中每经过5轮分数倍率额外增加+0.01。"
 	}
 end)()
 
@@ -31705,8 +31902,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_main_tip_2 = {
-		tip = "活动关卡"
+	_G.pg.base.gametip.grapihcs3d_setting_bloom_optionname0 = {
+		tip = "强"
 	}
 end)()
 
@@ -31735,14 +31932,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.tolovegame_score = {
-		tip = "得分"
+	_G.pg.base.gametip.special_animal3 = {
+		tip = "[朴的可爱<怪奇>生物图鉴No.3]\n浮游海豹球：吸入大量空气之后可以漂浮到空中的球球海豹"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_bloom_optionname1 = {
-		tip = "弱"
+	_G.pg.base.gametip.battleui_display3 = {
+		tip = "暂停栏"
 	}
 end)()
 
@@ -31753,8 +31950,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_bloom = {
-		tip = "画面质感"
+	_G.pg.base.gametip.zengke_series_ex_confirm = {
+		tip = "返回"
 	}
 end)()
 
@@ -31799,8 +31996,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.special_animal3 = {
-		tip = "[朴的可爱<怪奇>生物图鉴No.3]\n浮游海豹球：吸入大量空气之后可以漂浮到空中的球球海豹"
+	_G.pg.base.gametip.battle_text_common_2 = {
+		tip = "警告：侦测到<color=#ffc038>战斗数据异常</color>，我方<color=#f1f102>特定装备与技能效果失效！</color>"
 	}
 end)()
 
@@ -31811,8 +32008,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.battleui_display3 = {
-		tip = "暂停栏"
+	_G.pg.base.gametip.word_equipskin_cannon = {
+		tip = "舰炮"
 	}
 end)()
 
@@ -31829,8 +32026,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.battleui_display2 = {
-		tip = "丰富特效"
+	_G.pg.base.gametip.loveletter_recover_tip6 = {
+		tip = "检查完毕，可以进行$1年的情人节邮件恢复"
 	}
 end)()
 
@@ -31871,8 +32068,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.word_equipskin_cannon = {
-		tip = "舰炮"
+	_G.pg.base.gametip.zengke_series_task_small = {
+		tip = "TASK"
 	}
 end)()
 
@@ -31893,8 +32090,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.loveletter_recover_tip6 = {
-		tip = "检查完毕，可以进行$1年的情人节邮件恢复"
+	_G.pg.base.gametip.zengke_series_rank_small = {
+		tip = "RANKING"
 	}
 end)()
 
@@ -31911,8 +32108,12 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.zengke_series_confirm = {
-		tip = "立即前往"
+	_G.pg.base.gametip.zengke_series_help = {
+		tip = {
+			{
+				info = "<b>活动时间：</b>\n·<color=#92fc63>6.26-7.10维护；</color>\n·活动期间开启限时活动「迷彩都市的寻踪者」。\n\n<b>活动说明：</b>\n·本次作战分为<color=#92fc63>【作战模式】</color>和<color=#92fc63>【剧情模式】</color>。\n·在【作战模式】中，指挥官可上阵多只队伍按照顺序分别挑战各个关卡，完成关卡内全部挑战后视为关卡通关并获得奖励。\n·同时，部分关卡可切换<color=#92fc63>「单队连战」</color>、<color=#92fc63>「多队出击」</color>两种模式：\n--「单队连战」为单只队伍挑战各个关卡。选择「单队连战」模式时，每个关卡开始前角色耐久值及各类状态均将重置。\n--「多队出击」为不同队伍挑战各个关卡。选择「多队出击」模式时，可获得额外奖励。\n\n·指挥官可以通过作战模式获取「都市电影票」，累计收集「都市电影票」可获得角色<color=#92fc63>「{namecode:498}」</color>、装备<color=#92fc63>「试作型三联装305mmSKC39主炮」</color>在内的大量奖励。\n\n·完成【剧情模式】的全部内容后，可获得限定纪念外观<color=#92fc63>「都市探照头罩」</color>。"
+			}
+		}
 	}
 end)()
 
@@ -31929,8 +32130,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.zengke_series_task_small = {
-		tip = "TASK"
+	_G.pg.base.gametip.dorm3d_collection_cafe = {
+		tip = "咖啡馆"
 	}
 end)()
 
@@ -31953,8 +32154,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.zengke_series_pt = {
-		tip = "累积PT"
+	_G.pg.base.gametip.brs_reward_tip_1 = {
+		tip = "获取途径"
 	}
 end)()
 
@@ -31965,78 +32166,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.zengke_series_help = {
-		tip = {
-			{
-				info = "<b>活动时间：</b>\n·<color=#92fc63>6.26-7.10维护；</color>\n·活动期间开启限时活动「迷彩都市的寻踪者」。\n\n<b>活动说明：</b>\n·本次作战分为<color=#92fc63>【作战模式】</color>和<color=#92fc63>【剧情模式】</color>。\n·在【作战模式】中，指挥官可上阵多只队伍按照顺序分别挑战各个关卡，完成关卡内全部挑战后视为关卡通关并获得奖励。\n·同时，部分关卡可切换<color=#92fc63>「单队连战」</color>、<color=#92fc63>「多队出击」</color>两种模式：\n--「单队连战」为单只队伍挑战各个关卡。选择「单队连战」模式时，每个关卡开始前角色耐久值及各类状态均将重置。\n--「多队出击」为不同队伍挑战各个关卡。选择「多队出击」模式时，可获得额外奖励。\n\n·指挥官可以通过作战模式获取「都市电影票」，累计收集「都市电影票」可获得角色<color=#92fc63>「{namecode:498}」</color>、装备<color=#92fc63>「试作型三联装305mmSKC39主炮」</color>在内的大量奖励。\n\n·完成【剧情模式】的全部内容后，可获得限定纪念外观<color=#92fc63>「都市探照头罩」</color>。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_sure_ticket_overflow = {
-		tip = "所选加速券加速时间超过生产所需时间，是否确认使用？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_dance_button = {
-		tip = "舞蹈 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.brs_reward_tip_1 = {
-		tip = "获取途径"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.report_cannot_comment_level_1 = {
-		tip = "指挥官等级达到$1级后，才可以发送评论哦。 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.printblue_build_erro = {
-		tip = "研究结束"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_omamori = {
-		tip = "樱之御守"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.brs_dmact_tip = {
 		tip = "累计击沉敌人"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.brs_expedition_tip = {
-		tip = "活动期间完成挑战关，可获得限定奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.friend_searchFriend_noPlayer = {
-		tip = "查无此玩家"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_result_share_battle = {
-		tip = "分 享 战 绩"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_instruction_submarine_11 = {
-		tip = "潜艇自动召唤设置保存成功"
+	_G.pg.base.gametip.island_sure_ticket_overflow = {
+		tip = "所选加速券加速时间超过生产所需时间，是否确认使用？"
 	}
 end)()
 
@@ -32072,12 +32209,6 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.ship_formationUI_fleetName3 = {
-		tip = "第三舰队"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.projection_help = {
 		tip = {
 			{
@@ -32105,8 +32236,74 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.report_cannot_comment_level_1 = {
+		tip = "指挥官等级达到$1级后，才可以发送评论哦。 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.printblue_build_erro = {
+		tip = "研究结束"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_omamori = {
+		tip = "樱之御守"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.refresh_shopStreet_ok = {
 		tip = "手动刷新成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.choose_secretary_change_title = {
+		tip = "秘书组"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.friend_searchFriend_noPlayer = {
+		tip = "查无此玩家"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_result_share_battle = {
+		tip = "分 享 战 绩"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.world_instruction_submarine_11 = {
+		tip = "潜艇自动召唤设置保存成功"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.random_ship_custom_mode_remove_shadow_complete = {
+		tip = "已从随机秘书组移除"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_formationUI_fleetName3 = {
+		tip = "第三舰队"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.beach_guard_m_atk = {
+		tip = "能够使用烟花进行攻击！"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.add_skin_random_secretary_ship_list = {
+		tip = "加入随机秘书舰列表"
 	}
 end)()
 
@@ -32135,8 +32332,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.choose_secretary_change_title = {
-		tip = "秘书组"
+	_G.pg.base.gametip.add_skin_secretary_ship = {
+		tip = "更换同时加入秘书组"
 	}
 end)()
 
@@ -32153,20 +32350,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.child_plan_skip = {
-		tip = "跳过行程动画"
+	_G.pg.base.gametip.shadow_unlock_tip = {
+		tip = "请完成投影制作任务解锁该栏位"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.add_skin_random_secretary_ship_list = {
-		tip = "加入随机秘书舰列表"
+	_G.pg.base.gametip.shadow_scene_name = {
+		tip = "换装投影"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.add_skin_secretary_ship = {
-		tip = "更换同时加入秘书组"
+	_G.pg.base.gametip.tech_shadow_commit_tip = {
+		tip = "需要提交<color=#92fc63>$1</color>，是否确认提交？"
 	}
 end)()
 
@@ -32177,8 +32374,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.shadow_skin_change_success = {
-		tip = "投影换装更换成功！"
+	_G.pg.base.gametip.world_automode_start_tip1 = {
+		tip = "不存在符合条件的海域"
 	}
 end)()
 
@@ -32207,14 +32404,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.shadow_scene_name = {
-		tip = "换装投影"
+	_G.pg.base.gametip.storyline_goto = {
+		tip = "查看回忆"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.tech_shadow_commit_tip = {
-		tip = "需要提交<color=#92fc63>$1</color>，是否确认提交？"
+	_G.pg.base.gametip.child2_personal_id1_tag2 = {
+		tip = "叛逆"
 	}
 end)()
 
@@ -32225,14 +32422,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.world_automode_start_tip1 = {
-		tip = "不存在符合条件的海域"
+	_G.pg.base.gametip.firework_2025_get = {
+		tip = "可领取"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.holiday_villa_locked = {
-		tip = "完成<color=#92fc63>假日别墅筹备中</color>活动后解锁"
+	_G.pg.base.gametip.collection_book_tag_2 = {
+		tip = "度假\n时光"
 	}
 end)()
 
@@ -32249,8 +32446,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.child2_plan_upgrade_condition = {
-		tip = "[升级条件]"
+	_G.pg.base.gametip.empty_tip_mailboxui_en = {
+		tip = "C O M M A N D E R ， N O   M A I L   H A S   B E E N   A C Q U I R E D   Y E T "
 	}
 end)()
 
@@ -32297,36 +32494,6 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.roll_room17 = {
-		tip = "后花园"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.collection_book_tag_2 = {
-		tip = "度假\n时光"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.collection_book_tag_1 = {
-		tip = "区域\n记录"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_agora_deco_empty = {
-		tip = "当前摆放为空"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.without_selected_ship = {
-		tip = "没找到符合条件的舰船"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.watermelon_minigame_help = {
 		tip = {
 			{
@@ -32355,12 +32522,6 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.text_rest_HP = {
-		tip = "剩余血量"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.tec_catchup_0 = {
 		tip = "一期"
 	}
@@ -32373,8 +32534,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_agora_max_capacity = {
-		tip = "已达最大容量"
+	_G.pg.base.gametip.island_agora_deco_empty = {
+		tip = "当前摆放为空"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.without_selected_ship = {
+		tip = "没找到符合条件的舰船"
 	}
 end)()
 
@@ -32385,14 +32552,44 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.text_rest_HP = {
+		tip = "剩余血量"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.tolovegame_puzzle_task_need = {
+		tip = "所需素材："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.storyline_memorysearch2 = {
+		tip = "搜索..."
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_agora_max_capacity = {
+		tip = "已达最大容量"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.feast_task_pt_got = {
+		tip = "已领取"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.desc_base_hp = {
 		tip = "港区耐久：$1/$2"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.random_ship_custom_mode_add_tip1 = {
-		tip = "选择角色添加至秘书舰列表"
+	_G.pg.base.gametip.storyline_chapter3 = {
+		tip = "第三章"
 	}
 end)()
 
@@ -32403,8 +32600,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.storyline_memorysearch2 = {
-		tip = "搜索..."
+	_G.pg.base.gametip.storyline_chapter1 = {
+		tip = "第一章"
 	}
 end)()
 
@@ -32421,8 +32618,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.storyline_memorysearch1 = {
-		tip = "搜索剧情名"
+	_G.pg.base.gametip.storyline_chapter0 = {
+		tip = "序章"
 	}
 end)()
 
@@ -32439,8 +32636,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.feast_task_pt_got = {
-		tip = "已领取"
+	_G.pg.base.gametip.holiday_tip_trans_tip = {
+		tip = "运输码头"
 	}
 end)()
 
@@ -32463,8 +32660,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.storyline_chapter1 = {
-		tip = "第一章"
+	_G.pg.base.gametip.holiday_tip_trans_not = {
+		tip = "运力不足，前往重建任务获取"
 	}
 end)()
 
@@ -32505,8 +32702,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.holiday_tip_trans_tip = {
-		tip = "运输码头"
+	_G.pg.base.gametip.holiday_tip_finish = {
+		tip = "海岛别墅的重建工作已<color=#5f984d>全部完工</color>，将多余重建物资<color=#5f984d>转换为重建币</color>吧。"
 	}
 end)()
 
@@ -32517,8 +32714,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.settings_battle_Btn_reset = {
-		tip = "重 置"
+	_G.pg.base.gametip.holiday_tip_task_now = {
+		tip = "当前目标"
 	}
 end)()
 
@@ -32545,20 +32742,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.holiday_tip_trans_not = {
-		tip = "运力不足，前往重建任务获取"
+	_G.pg.base.gametip.holiday_tip_trans = {
+		tip = "运输码头"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.holiday_tip_trans_get = {
-		tip = "完成重建任务可以获得更多运力"
+	_G.pg.base.gametip.holiday_tip_bath = {
+		tip = "假日大浴场"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.holiday_tip_finish = {
-		tip = "海岛别墅的重建工作已<color=#5f984d>全部完工</color>，将多余重建物资<color=#5f984d>转换为重建币</color>吧。"
+	_G.pg.base.gametip.holiday_tip_minigame2 = {
+		tip = "啾啾打捞团"
 	}
 end)()
 
@@ -32575,8 +32772,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.holiday_tip_task_now = {
-		tip = "当前目标"
+	_G.pg.base.gametip.grapihcs3d_setting_enable_additional_lights = {
+		tip = "多光源"
 	}
 end)()
 
@@ -32607,42 +32804,6 @@ end)()
 (function()
 	_G.pg.base.gametip.draw_little_luck_1 = {
 		tip = "接下来的运气会越来越好的喵～"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.holiday_tip_bath = {
-		tip = "假日大浴场"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.holiday_tip_minigame2 = {
-		tip = "啾啾打捞团"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.simulation_enhanced = {
-		tip = "敌军已启用特别战术"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.grapihcs3d_setting_enable_dof = {
-		tip = "景深"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.NewMusic_6 = {
-		tip = "专辑列表"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.meta_break = {
-		tip = "*激活之后将提升角色星级"
 	}
 end)()
 
@@ -32681,14 +32842,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.common_no_open = {
-		tip = "尚未开发"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.avatar_upgrad_2 = {
-		tip = "二阶突破的"
+	_G.pg.base.gametip.simulation_enhanced = {
+		tip = "敌军已启用特别战术"
 	}
 end)()
 
@@ -32699,8 +32854,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.levelScene_tracking_error_pre_2 = {
-		tip = "通关$1或$2后开启 "
+	_G.pg.base.gametip.MonopolyCar2024Game_total_num_tip = {
+		tip = "当前剩余加速次数:$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.meta_break = {
+		tip = "*激活之后将提升角色星级"
 	}
 end)()
 
@@ -32711,26 +32872,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.ship_remould_need_star = {
-		tip = "需要星级:$1"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.handbook_research_final_task_desc_locked = {
 		tip = "完成$1所有科研任务后可解锁本阶段考核任务"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.equipment_skin_count_noenough = {
-		tip = "外观数量不足"
+	_G.pg.base.gametip.common_no_open = {
+		tip = "尚未开发"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_reload_unlock_name = {
-		tip = "?????"
+	_G.pg.base.gametip.avatar_upgrad_2 = {
+		tip = "二阶突破的"
 	}
 end)()
 
@@ -32757,6 +32912,48 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.handbook_finished = {
+		tip = "已完成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.handbook_claim = {
+		tip = "领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_remould_need_star = {
+		tip = "需要星级:$1"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.handbook_process = {
+		tip = "未完成"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipment_skin_count_noenough = {
+		tip = "外观数量不足"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_reload_unlock_name = {
+		tip = "?????"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_collect_not_owned = {
+		tip = "暂未收集到该物品"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.ranking_word_3 = {
 		tip = "誓约数"
 	}
@@ -32775,36 +32972,52 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.handbook_finished = {
-		tip = "已完成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.handbook_claim = {
-		tip = "领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.handbook_process = {
-		tip = "未完成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_shipNation_weixi = {
-		tip = "维希教廷"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.help_equipment_skin = {
 		tip = {
 			{
 				info = "· 外观装备只提供弹幕外观，不提供数值加成\n外观不改变原武器的任何数据\n（弹幕样式，子弹速度，碰撞体积等等）\n\n· 装备外观只能给对应类型的装备使用一件外观仅能装备在一个角色的一个外观栏位上\n\n· 外观装备不会占用装备仓库位置"
 			}
 		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_shipNation_yujinwangguo = {
+		tip = "郁金王国"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.pocky_help = {
+		tip = {
+			{
+				info = "活动说明："
+			},
+			{
+				info = "1.活动期间，参与完成全部打卡任务，委托任务，生产任 \n务后可获得贝尔法斯特限定换装「女仆长的购物日」"
+			},
+			{
+				info = "2.每日解锁一批任务，完成当天的打卡任务解锁当天委托\n任务，完成当前任务方可解锁下一批任务。前一天未完成\n的任务可以积累到后续完成。"
+			},
+			{
+				info = "3.累计消耗石油以完成生产任务，可提前消耗石油进行累\n计。"
+			},
+			{
+				info = "4.达成指定目标完成女仆长的委托任务，登录完成打卡任\n务。\n5.领取时间截止12月15日23点59分"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.handbook_new_player_task_locked_by_section = {
+		tip = "完成上一阶段所有任务后解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_dress_send_tip_success = {
+		tip = "已将$1赠送给$1"
 	}
 end)()
 
@@ -32821,8 +33034,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.word_shipNation_yujinwangguo = {
-		tip = "郁金王国"
+	_G.pg.base.gametip.island_dress_send_tip = {
+		tip = "是否要将$1赠送给$1并穿戴"
 	}
 end)()
 
@@ -32879,24 +33092,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.pocky_help = {
-		tip = {
-			{
-				info = "活动说明："
-			},
-			{
-				info = "1.活动期间，参与完成全部打卡任务，委托任务，生产任 \n务后可获得贝尔法斯特限定换装「女仆长的购物日」"
-			},
-			{
-				info = "2.每日解锁一批任务，完成当天的打卡任务解锁当天委托\n任务，完成当前任务方可解锁下一批任务。前一天未完成\n的任务可以积累到后续完成。"
-			},
-			{
-				info = "3.累计消耗石油以完成生产任务，可提前消耗石油进行累\n计。"
-			},
-			{
-				info = "4.达成指定目标完成女仆长的委托任务，登录完成打卡任\n务。\n5.领取时间截止12月15日23点59分"
-			}
-		}
+	_G.pg.base.gametip.island_dress_mutually_exclusive1 = {
+		tip = "$1与当前服装不可同时穿戴"
 	}
 end)()
 
@@ -32931,8 +33128,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_dress_send_tip_success = {
-		tip = "已将$1赠送给$1"
+	_G.pg.base.gametip.liner_room_get_tip = {
+		tip = "已探索区域：$1"
 	}
 end)()
 
@@ -32949,14 +33146,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_dress_send_tip = {
-		tip = "是否要将$1赠送给$1并穿戴"
+	_G.pg.base.gametip.apply_permission_record_audio_tip1 = {
+		tip = "为了ar录像的使用，需要有权限访问相机、录音和媒体权限"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_dress_mutually_exclusive1 = {
-		tip = "$1与当前服装不可同时穿戴"
+	_G.pg.base.gametip.word_rankScore = {
+		tip = "积分"
 	}
 end)()
 
@@ -32985,8 +33182,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.vote_final_rule2 = {
-		tip = "一期投票文案废弃废弃废弃 看到这个需要检查   将根据决赛排名优先制作角色的誓约换装（如果获得冠军的角色已有誓约换装，原则上誓约制作权顺延一位）"
+	_G.pg.base.gametip.common_feed = {
+		tip = "喂食"
 	}
 end)()
 
@@ -33001,8 +33198,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.apply_permission_record_audio_tip1 = {
-		tip = "为了ar录像的使用，需要有权限访问相机、录音和媒体权限"
+	_G.pg.base.gametip.grapihcs3d_setting_shadow_update_mode = {
+		tip = "阴影更新频率"
 	}
 end)()
 
@@ -33019,14 +33216,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_dress_exit = {
-		tip = "是否保存当前装扮？"
+	_G.pg.base.gametip.grapihcs3d_setting_common_use = {
+		tip = "使用"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip["2025Valentine_minigame_c"] = {
-		tip = "欸……这个味道真的可以吗？作为皇家女仆做成这样，实在是太失态了……指挥官，让我重新做一份吧！"
+	_G.pg.base.gametip.grapihcs3d_setting_card_socialdata = {
+		tip = "岛屿社交数据展示"
 	}
 end)()
 
@@ -33037,8 +33234,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_terrain_layer_quality = {
-		tip = "地形精度"
+	_G.pg.base.gametip.grapihcs3d_setting_card_tag = {
+		tip = "岛屿评价标签展示"
 	}
 end)()
 
@@ -33073,8 +33270,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.ship_exchange_erro = {
-		tip = "兑换失败：<color=#92fc63>$1</color>"
+	_G.pg.base.gametip.grapihcs3d_setting_general = {
+		tip = "岛屿设置"
 	}
 end)()
 
@@ -33089,8 +33286,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_common_use = {
-		tip = "使用"
+	_G.pg.base.gametip.upgrade_to_next_maxlevel_succeed = {
+		tip = "认知觉醒完成\n等级上限提升为<color=#92fc63FF>$1</color>"
 	}
 end)()
 
@@ -33101,8 +33298,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_card_socialdata = {
-		tip = "岛屿社交数据展示"
+	_G.pg.base.gametip.grapihcs3d_setting_3Dquality = {
+		tip = "岛屿画面"
 	}
 end)()
 
@@ -33113,8 +33310,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_general = {
-		tip = "岛屿设置"
+	_G.pg.base.gametip.racing_cost = {
+		tip = "累计\n消耗"
 	}
 end)()
 
@@ -33125,8 +33322,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_3Dquality = {
-		tip = "岛屿画面"
+	_G.pg.base.gametip.grapihcs3d_setting_character_quality = {
+		tip = "角色精度"
 	}
 end)()
 
@@ -33143,32 +33340,32 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.racing_cost = {
-		tip = "累计\n消耗"
+	_G.pg.base.gametip.roll_reward_tip = {
+		tip = "已完成$1/$2"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_enable_post_process = {
-		tip = "后处理"
+	_G.pg.base.gametip.grapihcs3d_setting_terrain_layer_quality_optionname1 = {
+		tip = "中"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_character_quality = {
-		tip = "角色精度"
+	_G.pg.base.gametip.grapihcs3d_setting_terrain_layer_quality = {
+		tip = "地形精度"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_enable_additional_lights = {
-		tip = "多光源"
+	_G.pg.base.gametip.grapihcs3d_setting_shadow_update_mode_optionname3 = {
+		tip = "每帧更新"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.roll_noname = {
-		tip = "姓名不能为空"
+	_G.pg.base.gametip.grapihcs3d_setting_shadow_update_mode_optionname1 = {
+		tip = "中更新频率"
 	}
 end)()
 
@@ -33263,8 +33460,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_terrain_layer_quality_optionname1 = {
-		tip = "中"
+	_G.pg.base.gametip.grapihcs3d_setting_shadow_update_mode_optionname0 = {
+		tip = "低更新频率"
 	}
 end)()
 
@@ -33285,14 +33482,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_shadow_update_mode_optionname3 = {
-		tip = "每帧更新"
+	_G.pg.base.gametip.grapihcs3d_setting_shadow_quality_optionname2 = {
+		tip = "中"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_shadow_update_mode_optionname1 = {
-		tip = "中更新频率"
+	_G.pg.base.gametip.battle_result_total_score = {
+		tip = "累计得分："
 	}
 end)()
 
@@ -33303,14 +33500,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_shadow_update_mode_optionname0 = {
-		tip = "低更新频率"
+	_G.pg.base.gametip.grapihcs3d_setting_shadow_quality_optionname0 = {
+		tip = "关"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_shadow_update_mode = {
-		tip = "阴影更新频率"
+	_G.pg.base.gametip.grapihcs3d_setting_shadow_quality = {
+		tip = "阴影精度"
 	}
 end)()
 
@@ -33390,8 +33587,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_shadow_quality_optionname2 = {
-		tip = "中"
+	_G.pg.base.gametip.grapihcs3d_setting_shader_quality_optionname1 = {
+		tip = "高"
 	}
 end)()
 
@@ -33408,8 +33605,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.battle_result_total_score = {
-		tip = "累计得分："
+	_G.pg.base.gametip.guild_join_event_exist_finished_mission_tip = {
+		tip = "该作战正在进行中，现在参加作战无法获得该作战已经完成事件的奖励，是否确认继续参加？"
 	}
 end)()
 
@@ -33486,8 +33683,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_shadow_quality = {
-		tip = "阴影精度"
+	_G.pg.base.gametip.grapihcs3d_setting_rendering_quality_optionname0 = {
+		tip = "低"
 	}
 end)()
 
@@ -33504,8 +33701,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.guild_join_event_exist_finished_mission_tip = {
-		tip = "该作战正在进行中，现在参加作战无法获得该作战已经完成事件的奖励，是否确认继续参加？"
+	_G.pg.base.gametip.grapihcs3d_setting_resolution_optionname2 = {
+		tip = "2K"
 	}
 end)()
 
@@ -33516,14 +33713,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_rendering_quality_optionname0 = {
-		tip = "低"
+	_G.pg.base.gametip.grapihcs3d_setting_enable_gup_driver = {
+		tip = "允许GPGPU"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_rendering_quality = {
-		tip = "渲染精度"
+	_G.pg.base.gametip.island_name_exist_special_word = {
+		tip = "岛屿名称不可含特殊字符，请重新输入"
 	}
 end)()
 
@@ -33534,8 +33731,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_resolution_optionname2 = {
-		tip = "2K"
+	_G.pg.base.gametip.island_name_too_long_or_too_short = {
+		tip = "岛屿名称为1-9个字，请重新输入"
 	}
 end)()
 
@@ -33546,8 +33743,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_resolution_optionname0 = {
-		tip = "720P"
+	_G.pg.base.gametip.tactics_lesson_cancel = {
+		tip = "取消训练将返还部分经验并<color=#92fc63>消耗教材</color>，是否确认？"
 	}
 end)()
 
@@ -33558,8 +33755,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_enable_gup_driver = {
-		tip = "允许GPGPU"
+	_G.pg.base.gametip.dorm3d_cafe_minigame5 = {
+		tip = "离开舞台"
 	}
 end)()
 
@@ -33576,8 +33773,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_name_exist_special_word = {
-		tip = "岛屿名称不可含特殊字符，请重新输入"
+	_G.pg.base.gametip.dorm3d_cafe_minigame3 = {
+		tip = "拍摄完成"
 	}
 end)()
 
@@ -33594,8 +33791,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_name_too_long_or_too_short = {
-		tip = "岛屿名称为1-9个字，请重新输入"
+	_G.pg.base.gametip.dorm3d_cafe_minigame1 = {
+		tip = "$1的即兴舞蹈"
 	}
 end)()
 
@@ -33646,36 +33843,6 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.tactics_lesson_cancel = {
-		tip = "取消训练将返还部分经验并<color=#92fc63>消耗教材</color>，是否确认？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_cafe_minigame5 = {
-		tip = "离开舞台"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_accept_erro = {
-		tip = "通过申请失败"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_cafe_minigame3 = {
-		tip = "拍摄完成"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_cafe_minigame1 = {
-		tip = "$1的即兴舞蹈"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.medal_notice_2 = {
 		tip = "已选择"
 	}
@@ -33688,14 +33855,48 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.word_propose_changename_tip2 = {
-		tip = "*30天后可再次更名"
+	_G.pg.base.gametip.guild_accept_erro = {
+		tip = "通过申请失败"
 	}
 end)()
 
 (function()
 	_G.pg.base.gametip.dorm3d_shop_gift1 = {
 		tip = "礼物"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_shop_sold_out = {
+		tip = "已售罄"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.notice_label_tip = {
+		tip = "聊天人数达到上限,则不能进入该房间"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.SuperBulin2_lock_tip = {
+		tip = "线索收集完成即可解锁特别关卡~"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_propose_changename_tip2 = {
+		tip = "*30天后可再次更名"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.SuperBulin2_help = {
+		tip = {
+			{
+				info = "活动说明：\n1.活动期间，在特定界面或关卡中可收集相应的密码\n2.当收集密码遇到困难时，可以点击密码格解锁提示\n注意：10分钟内只能解锁一个提示哦\n3.密码收集完成可以开启特别关卡，挑战特别关卡并取\n得胜利可以获得特殊奖励"
+			}
+		}
 	}
 end)()
 
@@ -33724,54 +33925,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.notice_label_tip = {
-		tip = "聊天人数达到上限,则不能进入该房间"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.SuperBulin2_lock_tip = {
-		tip = "线索收集完成即可解锁特别关卡~"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.SuperBulin2_help = {
-		tip = {
-			{
-				info = "活动说明：\n1.活动期间，在特定界面或关卡中可收集相应的密码\n2.当收集密码遇到困难时，可以点击密码格解锁提示\n注意：10分钟内只能解锁一个提示哦\n3.密码收集完成可以开启特别关卡，挑战特别关卡并取\n得胜利可以获得特殊奖励"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.feast_label_make_ticket_failed_tip = {
-		tip = "要不要再检查一下制作顺序呢~"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tactics_no_recent_ships = {
-		tip = "没有最近学习角色"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.shop_recommend_en = {
-		tip = "Recommend"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.mall_staff_position_full_tip = {
-		tip = "分配失败，已达到店员数量上限"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_tip_operation_time_is_not_ample = {
-		tip = "该作战剩余时间已不足7天，可能会因时间不足以完成作战而导致参战次数损失，是否确认参与作战？"
+	_G.pg.base.gametip.backyard_theme_delete_themplate_tip = {
+		tip = "确认要删除主题么？删除主题后点赞数与收藏数将不再保留"
 	}
 end)()
 
@@ -33858,14 +34013,56 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.SuperBulin2_tip1 = {
-		tip = "从仓库中寻找密码burin！"
+	_G.pg.base.gametip.feast_label_make_ticket_failed_tip = {
+		tip = "要不要再检查一下制作顺序呢~"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.clue_buff_ticket_tips = {
-		tip = "勾选使用道具，通关后可以获得一份额外掉落"
+	_G.pg.base.gametip.tactics_no_recent_ships = {
+		tip = "没有最近学习角色"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shop_recommend_en = {
+		tip = "Recommend"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.mall_staff_position_full_tip = {
+		tip = "分配失败，已达到店员数量上限"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_tip_operation_time_is_not_ample = {
+		tip = "该作战剩余时间已不足7天，可能会因时间不足以完成作战而导致参战次数损失，是否确认参与作战？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_formationUI_fleetName_12 = {
+		tip = "T4 研究中心(夜晚)"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_formationUI_fleetName_11 = {
+		tip = "T3 后勤中心(夜晚)"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_formationUI_fleetName_10 = {
+		tip = "T2 疗养中心(夜晚)"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_formationUI_fleetName_9 = {
+		tip = "T1 住院大楼(夜晚)"
 	}
 end)()
 
@@ -33888,36 +34085,6 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.ship_formationUI_fleetName_12 = {
-		tip = "T4 研究中心(夜晚)"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_formationUI_fleetName_11 = {
-		tip = "T3 后勤中心(夜晚)"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_movelimit_event_text = {
-		tip = "当前海域存在尚未完成的事件，目前无法离开。\n是否继续？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_formationUI_fleetName_10 = {
-		tip = "T2 疗养中心(夜晚)"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.act_remaster_tip_2 = {
-		tip = "$1 维护"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.ship_formationUI_fleetName_8 = {
 		tip = "T4 研究中心(黄昏)"
 	}
@@ -33930,14 +34097,44 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.world_movelimit_event_text = {
+		tip = "当前海域存在尚未完成的事件，目前无法离开。\n是否继续？"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.islandnode_tips2 = {
 		tip = "提示"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.ship_formationUI_fleetName_4 = {
-		tip = "T4 研究中心(正午)"
+	_G.pg.base.gametip.act_remaster_tip_2 = {
+		tip = "$1 维护"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_formationUI_fleetName_3 = {
+		tip = "T3 后勤中心(正午)"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.exchangecode_use_error_20 = {
+		tip = "兑换码不存在"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.spweapon_ui_autoselect = {
+		tip = "自动选择"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.map_event_stop_story_tip = {
+		tip = "触发附近<color=#92fc63>剧情点</color>可解除禁止通行状态"
 	}
 end)()
 
@@ -33954,8 +34151,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.exchangecode_use_error_20 = {
-		tip = "兑换码不存在"
+	_G.pg.base.gametip.coloring_erase_all_warning = {
+		tip = "全部清除会清除填色板中的所有颜色，是否继续？"
 	}
 end)()
 
@@ -33990,8 +34187,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.map_event_stop_story_tip = {
-		tip = "触发附近<color=#92fc63>剧情点</color>可解除禁止通行状态"
+	_G.pg.base.gametip.clue_pt_tip = {
+		tip = "累计 x"
 	}
 end)()
 
@@ -34002,8 +34199,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.formation_switch_tip = {
-		tip = "当前选中舰队无法成型，将自动切换到<color=#92fc63>$1</color>"
+	_G.pg.base.gametip.clue_close_tip = {
+		tip = "点击空白处关闭"
 	}
 end)()
 
@@ -34038,8 +34235,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.guild_member_full = {
-		tip = "目标大舰队人数已满"
+	_G.pg.base.gametip.clue_lock_tip2 = {
+		tip = "解锁$1"
 	}
 end)()
 
@@ -34050,8 +34247,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.clue_pt_tip = {
-		tip = "累计 x"
+	_G.pg.base.gametip.clue_task_goto = {
+		tip = "前往调查"
 	}
 end)()
 
@@ -34062,8 +34259,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.clue_unselect_tip = {
-		tip = "前往探索笔记选定调查目标"
+	_G.pg.base.gametip.clue_title_3 = {
+		tip = "破局记录"
 	}
 end)()
 
@@ -34074,8 +34271,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.clue_lock_tip2 = {
-		tip = "解锁$1"
+	_G.pg.base.gametip.random_ship_custom_mode_add_tip1 = {
+		tip = "选择角色添加至秘书舰列表"
 	}
 end)()
 
@@ -34086,32 +34283,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.clue_title_4 = {
-		tip = "秘密档案"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.clue_title_3 = {
-		tip = "破局记录"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tolovegame_puzzle_pop_next = {
-		tip = "下 一 步"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_assess_target = {
-		tip = "总属性：$1/$2"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.nier_award_sp_equip = {
-		tip = "特殊兵装"
+	_G.pg.base.gametip.SkinDiscount_Owned_Tips = {
+		tip = "当前已拥有活动返场换装（$1/$2）。若已拥有全部活动返场换装，则该活动掉落的换装抵扣券无法使用。\n是否确认购买该礼包？"
 	}
 end)()
 
@@ -34124,6 +34297,34 @@ end)()
 (function()
 	_G.pg.base.gametip.SkinDiscount_Hint = {
 		tip = "当前有未领取的换装折扣券，是否前往领取？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.SkinDiscountHelp_Winter = {
+		tip = {
+			{
+				info = "1.活动期间，以<color=#92fc63>原价</color>（不使用换装折扣券）购买冬日返场换装、甄选换装礼盒、惊喜换装礼盒或奇遇换装礼盒时，可领取一张<color=#92fc63>换装折扣券（冬日）</color>\n2.<color=#92fc63>换装折扣券（冬日）</color>可用于购买冬日返场任意换装时抵扣300钻石（购买礼盒不可抵扣）\n3.未使用的<color=#92fc63>换装折扣券（冬日）</color>将会在活动结束后（2026年12月17日24时）消失"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.nier_award_sp_equip = {
+		tip = "特殊兵装"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.rps_game_take_card = {
+		tip = "确认出牌"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["2025Valentine_minigame_c"] = {
+		tip = "欸……这个味道真的可以吗？作为皇家女仆做成这样，实在是太失态了……指挥官，让我重新做一份吧！"
 	}
 end)()
 
@@ -34158,8 +34359,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.rps_game_take_card = {
-		tip = "确认出牌"
+	_G.pg.base.gametip.child2_shop_point_sure = {
+		tip = "购买后行动力将超出上限，是否继续购买"
 	}
 end)()
 
@@ -34170,14 +34371,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip["2025Valentine_minigame_b"] = {
-		tip = "总算是完成了呢！虽然和想象中的有点差距……但是指挥官帮了我这么多，应该不会太糟糕吧？欸嘿☆"
+	_G.pg.base.gametip.child2_mood_desc3 = {
+		tip = "当前心情阶段：心平气和  没有额外效果"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.unlock_tips = {
-		tip = "·  第$1日解锁  ·"
+	_G.pg.base.gametip.child2_mood_desc2 = {
+		tip = "当前心情阶段：心情不佳  <color=#ff6767>收益减少20%%</color>"
 	}
 end)()
 
@@ -34188,8 +34389,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.child2_shop_point_sure = {
-		tip = "购买后行动力将超出上限，是否继续购买"
+	_G.pg.base.gametip.child2_mood_desc1 = {
+		tip = "当前心情阶段：郁郁寡欢  <color=#ee4a4a>收益减少40%%</color>"
 	}
 end)()
 
@@ -34212,8 +34413,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.child2_mood_desc3 = {
-		tip = "当前心情阶段：心平气和  没有额外效果"
+	_G.pg.base.gametip.roll_room14 = {
+		tip = "主卧"
 	}
 end)()
 
@@ -34224,8 +34425,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.child2_mood_desc2 = {
-		tip = "当前心情阶段：心情不佳  <color=#ff6767>收益减少20%%</color>"
+	_G.pg.base.gametip.firework_2025_tip2 = {
+		tip = "当前心情恢复速度:"
 	}
 end)()
 
@@ -34258,14 +34459,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.child2_mood_desc1 = {
-		tip = "当前心情阶段：郁郁寡欢  <color=#ee4a4a>收益减少40%%</color>"
+	_G.pg.base.gametip.intimacy_desc_5_detail = {
+		tip = "$1看向你的眼神充满了爱意\n<color=#92fc63><size=18>所有基础属性（除航速）提高6%</size></color>"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.secretary_special_character_buy_unlock = {
-		tip = "尚未获得此角色，参与此角色的<color=#39bfff>「养成计划」</color>后即可解锁"
+	_G.pg.base.gametip.firework_2025_got = {
+		tip = "已领取"
 	}
 end)()
 
@@ -34282,8 +34483,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.firework_2025_tip2 = {
-		tip = "当前心情恢复速度:"
+	_G.pg.base.gametip.firework_2025_pt = {
+		tip = "氛围值："
 	}
 end)()
 
@@ -34300,14 +34501,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.firework_2025_got = {
-		tip = "已领取"
+	_G.pg.base.gametip.child2_replay_continue = {
+		tip = "继续"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.firework_2025_get = {
-		tip = "可领取"
+	_G.pg.base.gametip.child2_replay_clear = {
+		tip = "取消"
 	}
 end)()
 
@@ -34318,8 +34519,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.firework_2025_pt = {
-		tip = "氛围值："
+	_G.pg.base.gametip.child2_replay_tip = {
+		tip = "检测到游戏中断，请确认是否继续？（如果出现卡死情况可选择取消）"
 	}
 end)()
 
@@ -34346,20 +34547,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.child2_replay_continue = {
-		tip = "继续"
+	_G.pg.base.gametip.please_input_1_99 = {
+		tip = "请输入1~99"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.child2_replay_clear = {
-		tip = "取消"
+	_G.pg.base.gametip.dorm3d_room_floor_2 = {
+		tip = "汐语小筑"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.child2_replay_tip = {
-		tip = "检测到游戏中断，请确认是否继续？（如果出现卡死情况可选择取消）"
+	_G.pg.base.gametip.dorm3d_privatechat_screen_floor_3 = {
+		tip = "聆风之隅 "
 	}
 end)()
 
@@ -34380,8 +34581,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.word_rankScore = {
-		tip = "积分"
+	_G.pg.base.gametip.dorm3d_skin_equip = {
+		tip = "是否立即给$1装备$2"
 	}
 end)()
 
@@ -34392,8 +34593,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.please_input_1_99 = {
-		tip = "请输入1~99"
+	_G.pg.base.gametip.dorm3d_skin_already = {
+		tip = "已装备"
 	}
 end)()
 
@@ -34420,8 +34621,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_room_floor_2 = {
-		tip = "汐语小筑"
+	_G.pg.base.gametip.dorm3d_skin_confirm = {
+		tip = "确认更换"
 	}
 end)()
 
@@ -34432,8 +34633,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_privatechat_video_call = {
-		tip = "视频通话"
+	_G.pg.base.gametip.words_autoFIght_down_frame_des = {
+		tip = "开启后，会在自律寻敌暗屏模式中降低游戏帧数，节省能耗"
 	}
 end)()
 
@@ -34462,14 +34663,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_skin_confirm = {
-		tip = "确认更换"
+	_G.pg.base.gametip.dorm3d_privatechat_telephone = {
+		tip = "暂未开放，敬请期待"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.words_autoFIght_down_frame_des = {
-		tip = "开启后，会在自律寻敌暗屏模式中降低游戏帧数，节省能耗"
+	_G.pg.base.gametip.dorm3d_privatechat_room_guide = {
+		tip = "请先前往沙滩"
 	}
 end)()
 
@@ -34514,14 +34715,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_privatechat_telephone_noviewed = {
-		tip = "未查看"
+	_G.pg.base.gametip.dorm3d_privatechat_screen_floor_2 = {
+		tip = "汐语小筑"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_privatechat_telephone = {
-		tip = "暂未开放，敬请期待"
+	_G.pg.base.gametip.world_target_goto = {
+		tip = "前往海域"
 	}
 end)()
 
@@ -34538,8 +34739,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_privatechat_room_guide = {
-		tip = "请先前往沙滩"
+	_G.pg.base.gametip.mini_game_shop_ticked_not_enough = {
+		tip = "游戏奖券数量不足，是否前往游戏屋获取？"
 	}
 end)()
 
@@ -34550,26 +34751,30 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_privatechat_screen_floor_2 = {
-		tip = "汐语小筑"
+	_G.pg.base.gametip.charge_error_count_limit = {
+		tip = "已达今日购买次数上限，请尝试其他充值档位"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.world_target_goto = {
-		tip = "前往海域"
+	_G.pg.base.gametip.dorm3d_privatechat_room_beach = {
+		tip = "沙滩、泳装、排球，尽情在海风中玩耍吧~ "
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.mini_game_shop_ticked_not_enough = {
-		tip = "游戏奖券数量不足，是否前往游戏屋获取？"
+	_G.pg.base.gametip.dorm3d_privatechat_nonew_topics = {
+		tip = "暂无新好友圈状态"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.blueprint_simulation_confirm_49911 = {
-		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n试作舰载型La-9\n试作舰载型Ta 152C-1/R14\n试作舰载型La-9\n</color></size>"
+	_G.pg.base.gametip.UrExchange_Pt_NPC_help = {
+		tip = {
+			{
+				info = "该页面兑换规则与活动商店完全相同，兑换同时生效。\n在活动中至多可兑换2次，第一次兑换可使用200点「灵感」将空想（NPC）转换为正式角色，第二次兑换可使用300点「灵感」获得角色空想。"
+			}
+		}
 	}
 end)()
 
@@ -34586,8 +34791,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.charge_error_count_limit = {
-		tip = "已达今日购买次数上限，请尝试其他充值档位"
+	_G.pg.base.gametip.dorm3d_privatechat_new_topics = {
+		tip = "$1更新了好友圈状态 "
 	}
 end)()
 
@@ -34616,14 +34821,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_privatechat_new_topics = {
-		tip = "$1更新了好友圈状态 "
+	_G.pg.base.gametip.dorm3d_privatechat_new_calls = {
+		tip = "有新的通话"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_privatechat_ins = {
-		tip = "好友圈"
+	_G.pg.base.gametip.dorm3d_privatechat_phone = {
+		tip = "通信"
 	}
 end)()
 
@@ -34634,8 +34839,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_privatechat_topics = {
-		tip = "好友圈"
+	_G.pg.base.gametip.dorm3d_privatechat_nonew_messages = {
+		tip = "有新的消息"
 	}
 end)()
 
@@ -34646,14 +34851,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_privatechat_new_calls = {
-		tip = "有新的通话"
+	_G.pg.base.gametip.word_skill_desc_learn = {
+		tip = "($1)"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_privatechat_phone = {
-		tip = "通信"
+	_G.pg.base.gametip.word_week_day7 = {
+		tip = "星期天"
 	}
 end)()
 
@@ -34676,8 +34881,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_privatechat_nonew_messages = {
-		tip = "有新的消息"
+	_G.pg.base.gametip.dorm3d_privatechat_no_visit_time = {
+		tip = "未入住"
 	}
 end)()
 
@@ -34706,20 +34911,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.word_get_emoji = {
-		tip = "「$1」"
+	_G.pg.base.gametip.world_fleet_in_vortex = {
+		tip = "舰队进入水流湍急的漩涡之中，移动能力受限。"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_privatechat_no_visit_time = {
-		tip = "未入住"
+	_G.pg.base.gametip.dorm3d_VIDEO_TELEPHONE_LABEL = {
+		tip = "$1的语音邀请"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.one_click_retire_subtitle = {
-		tip = "一键退役设置"
+	_G.pg.base.gametip.dorm3d_VIDEO_CHAT_LABEL = {
+		tip = "$1的视频邀请"
 	}
 end)()
 
@@ -34782,14 +34987,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_VIDEO_TELEPHONE_LABEL = {
-		tip = "$1的语音邀请"
+	_G.pg.base.gametip.dorm3d_xinzexi_bed = {
+		tip = "卧室"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_VIDEO_CHAT_LABEL = {
-		tip = "$1的视频邀请"
+	_G.pg.base.gametip.dorm3d_xinzexi_table = {
+		tip = "餐厅"
 	}
 end)()
 
@@ -34824,8 +35029,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_xinzexi_bed = {
-		tip = "卧室"
+	_G.pg.base.gametip.dorm3d_Ankeleiqi_chair = {
+		tip = "客厅"
 	}
 end)()
 
@@ -34878,14 +35083,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_noshiro_bed = {
-		tip = "卧室"
+	_G.pg.base.gametip.tolovemainpage_skin_countdown = {
+		tip = "剩余$1小时"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.sculpture_drawline_exit = {
-		tip = "中途退出进度不保存，是否退出？\n退出后再次进入不消耗额外材料"
+	_G.pg.base.gametip.dorm3d_guide_tip = {
+		tip = "先去天狼星的房间看看吧"
 	}
 end)()
 
@@ -34908,8 +35113,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_noshiro_table = {
-		tip = "餐厅"
+	_G.pg.base.gametip.dorm3d_delete_finish = {
+		tip = "删除成功"
 	}
 end)()
 
@@ -34948,42 +35153,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.tolovegame_puzzle_task_need = {
-		tip = "所需素材："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_guide_tip = {
-		tip = "先去天狼星的房间看看吧"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_delete_finish = {
-		tip = "删除成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.quota_shop_good_limit = {
-		tip = "已达上限"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.dorm3d_now_is_downloading = {
 		tip = "资源下载中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.help_summer_shooting = {
-		tip = {
-			{
-				info = "<size=31><color=#92fc63>TIPS：\n没有游戏券也可以进行游戏但是不会获得印花与奖励</color></size>\n1.点击开始游戏，会在18个位置中的12个生成有塞壬头像的标靶，通过移动按钮和开火按钮在倒计时结束前击中不同的标靶获得不同的积分\n2.不同标靶对应的积分标注在右侧\n3.当十字准心中心在头像区域内时开火即判定命中，每次开火后需要等待一秒才能再次开火\n4.每次击倒标靶后，该标靶消失，其余标靶都会刷新重新排列位置\n5.游戏倒计时12秒，当倒计时用尽时游戏结束并结算，游戏结算时会消耗游戏券获得印花，并根据获得的积分获得不同的奖励：\n大于等于35分：一等奖\n大于等于25分小于35分：二等奖\n大于等于10分小于25分：三等奖\n小于10分：四等奖"
-			}
-		}
 	}
 end)()
 
@@ -35000,8 +35171,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.loveletter_recover_tip1 = {
-		tip = "需要检查邮箱/收藏室内是否存在对应邮件后使用恢复功能"
+	_G.pg.base.gametip.quota_shop_good_limit = {
+		tip = "已达上限"
 	}
 end)()
 
@@ -35012,14 +35183,55 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.activity_shop_lable = {
-		tip = "*兑换开放时间:<color=#539b2c>$1</color>"
+	_G.pg.base.gametip.help_summer_shooting = {
+		tip = {
+			{
+				info = "<size=31><color=#92fc63>TIPS：\n没有游戏券也可以进行游戏但是不会获得印花与奖励</color></size>\n1.点击开始游戏，会在18个位置中的12个生成有塞壬头像的标靶，通过移动按钮和开火按钮在倒计时结束前击中不同的标靶获得不同的积分\n2.不同标靶对应的积分标注在右侧\n3.当十字准心中心在头像区域内时开火即判定命中，每次开火后需要等待一秒才能再次开火\n4.每次击倒标靶后，该标靶消失，其余标靶都会刷新重新排列位置\n5.游戏倒计时12秒，当倒计时用尽时游戏结束并结算，游戏结算时会消耗游戏券获得印花，并根据获得的积分获得不同的奖励：\n大于等于35分：一等奖\n大于等于25分小于35分：二等奖\n大于等于10分小于25分：三等奖\n小于10分：四等奖"
+			}
+		}
 	}
 end)()
 
 (function()
 	_G.pg.base.gametip.word_got_pt = {
 		tip = "已获得"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_show_expire_content = {
+		tip = "查看已无法获取的内容"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveletter_recover_tip1 = {
+		tip = "需要检查邮箱/收藏室内是否存在对应邮件后使用恢复功能"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.vote_final_rule1 = {
+		tip = "一期投票文案废弃废弃废弃 看到这个需要检查   预选赛中诞生的12名角色，将进行为期10天的决赛投票，预选赛中累积的投票数量清零。决赛中普通票可以投给重复角色\n根据决赛排名优先制作角色誓约换装。若冠军角色已有誓约换装，原则上誓约制作权顺延一位"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.activity_shop_lable = {
+		tip = "*兑换开放时间:<color=#539b2c>$1</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.help_starLightAlbum = {
+		tip = {
+			{
+				info = "纪念手册："
+			},
+			{
+				info = "1. 回忆页面内新增「纪念手册」系统入口。\n2. 活动期间，指挥官可通过完成活动任务收集对应<color=#92fc63>「纪念贴纸」</color>兑换获得活动勋章。\n ※ 活动进行时，指挥官可在<color=#92fc63>活动页面或回忆界面</color>通过指定入口进入「纪念贴纸」收集页面；\n ※ 活动结束后指挥官将只能通过<color=#92fc63>回忆界面</color>指定入口进入「纪念贴纸」收集页面；\n ※ 「纪念贴纸」可以通过完成对应活动任务获取；\n ※ 奖励领取界面将延长至$1；"
+			}
+		}
 	}
 end)()
 
@@ -35036,8 +35248,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.word_show_expire_content = {
-		tip = "查看已无法获取的内容"
+	_G.pg.base.gametip.skin_discount_item_recycle_tip = {
+		tip = "抵扣券可转化为钻石，\n是否消耗<color=#92fc63>$1*1</color>兑换为<color=#92fc63>钻石*$2</color>"
 	}
 end)()
 
@@ -35084,39 +35296,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.vote_final_rule1 = {
-		tip = "一期投票文案废弃废弃废弃 看到这个需要检查   预选赛中诞生的12名角色，将进行为期10天的决赛投票，预选赛中累积的投票数量清零。决赛中普通票可以投给重复角色\n根据决赛排名优先制作角色誓约换装。若冠军角色已有誓约换装，原则上誓约制作权顺延一位"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.help_starLightAlbum = {
-		tip = {
-			{
-				info = "纪念手册："
-			},
-			{
-				info = "1. 回忆页面内新增「纪念手册」系统入口。\n2. 活动期间，指挥官可通过完成活动任务收集对应<color=#92fc63>「纪念贴纸」</color>兑换获得活动勋章。\n ※ 活动进行时，指挥官可在<color=#92fc63>活动页面或回忆界面</color>通过指定入口进入「纪念贴纸」收集页面；\n ※ 活动结束后指挥官将只能通过<color=#92fc63>回忆界面</color>指定入口进入「纪念贴纸」收集页面；\n ※ 「纪念贴纸」可以通过完成对应活动任务获取；\n ※ 奖励领取界面将延长至$1；"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.skin_discount_item_recycle_tip = {
-		tip = "抵扣券可转化为钻石，\n是否消耗<color=#92fc63>$1*1</color>兑换为<color=#92fc63>钻石*$2</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip["2023Valentine_minigame_s"] = {
-		tip = "哇哦…一份品质绝佳的巧克力制作完成！指挥官，请品尝一下吧！情人节快乐！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_skill_desc_learn = {
-		tip = "($1)"
+	_G.pg.base.gametip.dorm3d_purchase_outtime = {
+		tip = "该家具已下架"
 	}
 end)()
 
@@ -35133,8 +35314,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.ryza_tip_no_item = {
-		tip = "-暂未获得任何素材-"
+	_G.pg.base.gametip["2023Valentine_minigame_s"] = {
+		tip = "哇哦…一份品质绝佳的巧克力制作完成！指挥官，请品尝一下吧！情人节快乐！"
 	}
 end)()
 
@@ -35145,20 +35326,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.level_remaster_tip2 = {
-		tip = "出击"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.word_expAdd = {
 		tip = "EXP+$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_buildBatchShip = {
-		tip = "确认消耗<color=#92fc63>$1钻石</color>，获得<color=#92fc63>10艘高性能舰船</color>？"
 	}
 end)()
 
@@ -35169,8 +35338,20 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.ryza_tip_no_item = {
+		tip = "-暂未获得任何素材-"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.skin_discount_item_repeat_remind_label = {
 		tip = "今日不再提示"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.level_remaster_tip2 = {
+		tip = "出击"
 	}
 end)()
 
@@ -35181,14 +35362,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.blackfriday_ptshop = {
-		tip = "PT商店"
+	_G.pg.base.gametip.ship_buildBatchShip = {
+		tip = "确认消耗<color=#92fc63>$1钻石</color>，获得<color=#92fc63>10艘高性能舰船</color>？"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.beach_guard_e7 = {
-		tip = "净化者"
+	_G.pg.base.gametip.blackfriday_ptshop = {
+		tip = "PT商店"
 	}
 end)()
 
@@ -35211,8 +35392,32 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.beach_guard_e7 = {
+		tip = "净化者"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.blackfriday_shop = {
 		tip = "特设商店"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.levelscene_airexpel_select_confirm_down = {
+		tip = "发布指令：将<color=#92fc63>$1</color>向<color=#92fc63>下</color>驱离一格，是否确认"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.task_get = {
+		tip = "领取"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.maintenance_message_stop_text = {
+		tip = "服务器正在关闭中"
 	}
 end)()
 
@@ -35229,8 +35434,60 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.shipyard_phase_2 = {
-		tip = "废弃"
+	_G.pg.base.gametip.roll_attr_list = {
+		tip = {
+			"交涉",
+			"急救",
+			"META研究",
+			"塞壬研究",
+			"情报分析",
+			"机械维修",
+			"药理学",
+			"民俗研究",
+			"心理学",
+			"地质学",
+			"开锁",
+			"观察力",
+			"潜行",
+			"奔跑",
+			"潜水",
+			"机甲驾驶",
+			"战术研究",
+			"格斗",
+			"射击",
+			"荒野求生",
+			"魔方研究",
+			"危机感应",
+			"魅惑术",
+			"钓鱼",
+			"法律学",
+			"量产型驾驶",
+			"舰装维修",
+			"陷阱制作",
+			"炮术",
+			"天文学",
+			"密码学",
+			"法律研究",
+			"烹饪",
+			"石油勘探",
+			"快速阅读",
+			"导航学",
+			"骑术",
+			"催眠术",
+			"追踪术",
+			"语言学",
+			"攀爬",
+			"物品整理",
+			"时间规划",
+			"文件处理",
+			"舰队集结",
+			"后勤调度",
+			"外交学",
+			"养生术",
+			"农学",
+			"土木工程学",
+			"战场指挥"
+		}
 	}
 end)()
 
@@ -35241,20 +35498,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.maintenance_message_stop_text = {
-		tip = "服务器正在关闭中"
+	_G.pg.base.gametip.tolovegame_puzzle_lock = {
+		tip = "神秘订单"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.roll_reward_word1 = {
-		tip = "序幕"
+	_G.pg.base.gametip.tolovegame_puzzle_pop_save = {
+		tip = "发明进度已记录"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.word_shipType_qinXun = {
-		tip = "轻巡"
+	_G.pg.base.gametip["not yet completed"] = {
+		tip = "尚未完成"
 	}
 end)()
 
@@ -35265,8 +35522,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.tolovegame_puzzle_lock = {
-		tip = "神秘订单"
+	_G.pg.base.gametip.tolovegame_puzzle_pop_next = {
+		tip = "下 一 步"
 	}
 end)()
 
@@ -35277,8 +35534,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.tolovegame_puzzle_pop_save = {
-		tip = "发明进度已记录"
+	_G.pg.base.gametip.mail = {
+		tip = "邮件\n提醒"
 	}
 end)()
 
@@ -35319,8 +35576,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.playerinfo_ship_is_already_flagship = {
-		tip = "该船已经是秘书舰"
+	_G.pg.base.gametip.tolovegame_puzzle_detail_collect = {
+		tip = "前往收集"
 	}
 end)()
 
@@ -35341,8 +35598,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.guild_not_exist_activation_tech = {
-		tip = "当前没有正在进行研发的舰队科技"
+	_G.pg.base.gametip.tolovegame_puzzle_ship_need = {
+		tip = "$1的需求"
 	}
 end)()
 
@@ -35353,8 +35610,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.tolovegame_puzzle_detail_collect = {
-		tip = "前往收集"
+	_G.pg.base.gametip.tolovegame_puzzle_title = {
+		tip = "订单需求确认"
 	}
 end)()
 
@@ -35371,8 +35628,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.tolovegame_puzzle_ship_need = {
-		tip = "$1的需求"
+	_G.pg.base.gametip.tolovegame_collected = {
+		tip = "已领取"
 	}
 end)()
 
@@ -35383,14 +35640,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.tolovegame_puzzle_title = {
-		tip = "订单需求确认"
+	_G.pg.base.gametip.tolovegame_collect = {
+		tip = "领取"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.tolovemainpage_skin_countdown = {
-		tip = "剩余$1小时"
+	_G.pg.base.gametip.tolovegame_proceed = {
+		tip = "前往"
 	}
 end)()
 
@@ -35401,8 +35658,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.tolovegame_collect = {
-		tip = "领取"
+	_G.pg.base.gametip.option_desc9 = {
+		tip = "功能开启后，我拜访好友的后宅后，会在好友的后宅显示我的秘书舰"
 	}
 end)()
 
@@ -35443,8 +35700,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.option_desc9 = {
-		tip = "功能开启后，我拜访好友的后宅后，会在好友的后宅显示我的秘书舰"
+	_G.pg.base.gametip.tolovegame_score = {
+		tip = "得分"
 	}
 end)()
 
@@ -35461,14 +35718,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.tolovegame_lock_2 = {
-		tip = "$1小时后解锁 "
+	_G.pg.base.gametip.tolovegame_buff_desc_7 = {
+		tip = "游戏开始时携带1层护盾，游戏计时延长10秒，结算时最终得分*1.2倍。"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.tolovegame_lock_1 = {
-		tip = "$1天$2小时后解锁 "
+	_G.pg.base.gametip.friend_send_msg_erro_tip = {
+		tip = "好友不在线，无法发送消息"
 	}
 end)()
 
@@ -35491,8 +35748,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.tolovegame_buff_desc_7 = {
-		tip = "游戏开始时携带1层护盾，游戏计时延长10秒，结算时最终得分*1.2倍。"
+	_G.pg.base.gametip.backyard_backyardScene_error_noPosPutFurniture = {
+		tip = "没有可以放置的位置"
 	}
 end)()
 
@@ -35515,8 +35772,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.friend_send_msg_erro_tip = {
-		tip = "好友不在线，无法发送消息"
+	_G.pg.base.gametip.tolovegame_buff_desc_3 = {
+		tip = "游戏开始时计时延长10秒。"
 	}
 end)()
 
@@ -35527,8 +35784,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.tolovegame_buff_desc_5 = {
-		tip = "游戏结算时最终得分*1.2倍。在游戏中每经过5轮分数倍率额外增加+0.01。"
+	_G.pg.base.gametip.tolovegame_buff_desc_2 = {
+		tip = "游戏结算时最终得分*1.2倍。"
 	}
 end)()
 
@@ -35563,36 +35820,6 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.tolovegame_buff_desc_2 = {
-		tip = "游戏结算时最终得分*1.2倍。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tolovegame_buff_desc_1 = {
-		tip = "游戏开始时携带1层护盾，每层护盾可抵挡一次爆炸。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_wind_move = {
-		tip = "无法前往目标区域，请首先转移已位于目标区域中的舰队"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tolovegame_buff_name_6 = {
-		tip = "时限超级upup！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_gift_owner_num = {
-		tip = "数量："
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.res_pic_new_tip = {
 		tip = "本次更新新增了$1张插画"
 	}
@@ -35605,14 +35832,20 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.world_wind_move = {
+		tip = "无法前往目标区域，请首先转移已位于目标区域中的舰队"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.blackfriday_shop_tip = {
 		tip = "$1日$2时解锁"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.autofight_rewards = {
-		tip = "合计获得奖励"
+	_G.pg.base.gametip.dorm3d_gift_owner_num = {
+		tip = "数量："
 	}
 end)()
 
@@ -35627,14 +35860,38 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.child_polaroid_get_tip = {
+		tip = "已收录，可于「瞬间」中查看"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.drom3d_memory_limit_tip = {
+		tip = "当前机型内存小于推荐配置，可能存在闪退风险。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.autofight_rewards = {
+		tip = "合计获得奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.fighterplane_J20_tip = {
+		tip = "歼20由航空工业集团研制，是一款具备高隐身性、高态势感知、高机动性等能力的战斗机。 歼20于1997年正式立项，经过工程技术人员的奋发努力和国家的大力支持，首架技术工程验证机于2009年制造成功，并于2011年1月11日在成都实现首飞。歼20采用了单座、双发、全动双垂尾、DSI进气道、上反鸭翼带尖拱边条的鸭式气动布局。头部、机身呈菱形，垂直尾翼向外倾斜。"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.event_recommend_fail = {
 		tip = "远征条件无法满足"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.child_polaroid_get_tip = {
-		tip = "已收录，可于「瞬间」中查看"
+	_G.pg.base.gametip.airforce_desc_5 = {
+		tip = "歼-20机身表面使用了一种低观测反射的涂料材质，表面采用了类似微型山峰的设计，能够反弹并散射掉雷达信号，使得敌方雷达难以发现并锁定目标。"
 	}
 end)()
 
@@ -35679,8 +35936,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.drom3d_memory_limit_tip = {
-		tip = "当前机型内存小于推荐配置，可能存在闪退风险。"
+	_G.pg.base.gametip.airforce_desc_3 = {
+		tip = "涡扇15“峨眉” 涡扇发动机，是为我国第五代战斗机研制的小涵道比推力矢量涡扇发动机"
 	}
 end)()
 
@@ -35691,8 +35948,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.airforce_desc_5 = {
-		tip = "歼-20机身表面使用了一种低观测反射的涂料材质，表面采用了类似微型山峰的设计，能够反弹并散射掉雷达信号，使得敌方雷达难以发现并锁定目标。"
+	_G.pg.base.gametip.AR_plane_check = {
+		tip = "请检测一个平面"
 	}
 end)()
 
@@ -35733,30 +35990,6 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.airforce_desc_3 = {
-		tip = "涡扇15“峨眉” 涡扇发动机，是为我国第五代战斗机研制的小涵道比推力矢量涡扇发动机"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.blueprint_simulation_confirm_19906 = {
-		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n试作型三联装406mm/45主炮Mk7\n双联装127mm高平两用炮Mk12\n四联40mm博福斯对空机炮\n</color></size>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.purchase_backyard_theme_desc_for_onekey = {
-		tip = "购买后将获得每件家具各1件。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.AR_plane_summon_success = {
-		tip = "呼出角色成功"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.airforce_title_4 = {
 		tip = "无附面层隔板进气道"
 	}
@@ -35769,20 +36002,14 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.purchase_backyard_theme_desc_for_onekey = {
+		tip = "购买后将获得每件家具各1件。"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.airforce_title_1 = {
 		tip = "航电系统"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_shipModLayer_modSuccess = {
-		tip = "强化成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.charge_limit_daily = {
-		tip = "本日可购买次数：$1"
 	}
 end)()
 
@@ -35793,26 +36020,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.battle_battleMediator_quest_exist = {
-		tip = "现在退出将失去作战中获得的\n<color=#92fc63>资源、道具和角色。</color>您确定要退出吗？"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_text_bisimaiz_6 = {
-		tip = "当前空间侵蚀等级为<color=#ff5c5c>5</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_medal = {
-		tip = "纪念章"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equipment_design_sub_title = {
-		tip = "该道具可以由以下方式获取："
+	_G.pg.base.gametip.award_max_warning_minigame = {
+		tip = "游戏奖励因超出上限而<color=#ff5c5c>无法获得</color>，是否仍要开始游戏？"
 	}
 end)()
 
@@ -35845,20 +36054,44 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.doa3_activityPageUI_3 = {
-		tip = "前往解锁"
+	_G.pg.base.gametip.ship_shipModLayer_modSuccess = {
+		tip = "强化成功"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.hotspring_shop_touch2 = {
-		tip = "再、再怎么请求，奖品也不能白送的喵！"
+	_G.pg.base.gametip.charge_limit_daily = {
+		tip = "本日可购买次数：$1"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip["2023spring_minigame_tip7"] = {
-		tip = "$1升级成功~"
+	_G.pg.base.gametip.dorm3d_nengdai_minigame_evaluate4 = {
+		tip = "痴迷 "
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_battleMediator_quest_exist = {
+		tip = "现在退出将失去作战中获得的\n<color=#92fc63>资源、道具和角色。</color>您确定要退出吗？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_text_bisimaiz_6 = {
+		tip = "当前空间侵蚀等级为<color=#ff5c5c>5</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_medal = {
+		tip = "纪念章"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equipment_design_sub_title = {
+		tip = "该道具可以由以下方式获取："
 	}
 end)()
 
@@ -35869,14 +36102,38 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.yumia_buff_desc_4 = {
-		tip = "此核心效果生效于：TS4采集地：墟骸层 \n 提交以下素材升级能源核心"
+	_G.pg.base.gametip.doa3_activityPageUI_3 = {
+		tip = "前往解锁"
 	}
 end)()
 
 (function()
 	_G.pg.base.gametip.dorm3d_nengdai_minigame_behavior8 = {
 		tip = "做饭"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip["2023spring_minigame_tip7"] = {
+		tip = "$1升级成功~"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_nengdai_minigame_behavior7 = {
+		tip = "打扫"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.yumia_buff_desc_4 = {
+		tip = "此核心效果生效于：TS4采集地：墟骸层 \n 提交以下素材升级能源核心"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_nengdai_minigame_choose = {
+		tip = "请选择角色今日的行程： "
 	}
 end)()
 
@@ -35899,14 +36156,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_nengdai_minigame_behavior7 = {
-		tip = "打扫"
+	_G.pg.base.gametip.dorm3d_nengdai_minigame_remember = {
+		tip = "请记住角色今日的行程 "
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_nengdai_minigame_behavior6 = {
-		tip = "跑步 "
+	_G.pg.base.gametip.secretary_unlock4 = {
+		tip = "完成关卡9-4后解锁"
 	}
 end)()
 
@@ -35923,14 +36180,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_nengdai_minigame_remember = {
-		tip = "请记住角色今日的行程 "
+	_G.pg.base.gametip.dorm3d_nengdai_minigame_day3 = {
+		tip = "周三"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.secretary_unlock4 = {
-		tip = "完成关卡9-4后解锁"
+	_G.pg.base.gametip.dorm3d_nengdai_minigame_day1 = {
+		tip = "周一"
 	}
 end)()
 
@@ -35953,8 +36210,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_nengdai_minigame_day1 = {
-		tip = "周一"
+	_G.pg.base.gametip.dorm3d_appellation_waring3 = {
+		tip = "当前称呼过短"
 	}
 end)()
 
@@ -35965,8 +36222,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_accompany_not_download = {
-		tip = "请先下载$1相关资源"
+	_G.pg.base.gametip.juuschat_filter_empty = {
+		tip = "筛选结果为空"
 	}
 end)()
 
@@ -36001,38 +36258,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_appellation_waring3 = {
-		tip = "当前称呼过短"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.juuschat_filter_empty = {
-		tip = "筛选结果为空"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.levelScene_chapter_level_limit = {
-		tip = "指挥官等级到达<color=#92fc63>$1级</color>时解锁该关卡"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.levelscene_airexpel_select_confirm_up = {
-		tip = "发布指令：将<color=#92fc63>$1</color>向<color=#92fc63>上</color>驱离一格，是否确认"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.juuschat_filter_subtitle1 = {
 		tip = "查看"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_formationUI_fleetName_sp = {
-		tip = "进阶挑战舰队"
 	}
 end)()
 
@@ -36043,8 +36270,38 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.levelScene_chapter_level_limit = {
+		tip = "指挥官等级到达<color=#92fc63>$1级</color>时解锁该关卡"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.ryza_task_detail_award = {
 		tip = "报酬"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.juuschat_chattip2 = {
+		tip = "[红包]"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_formationUI_fleetName_sp = {
+		tip = "进阶挑战舰队"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.juuschat_label2 = {
+		tip = "查看中"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.multiple_sorties_title_eng = {
+		tip = "MULTIPLE SORTIES"
 	}
 end)()
 
@@ -36061,8 +36318,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.juuschat_label2 = {
-		tip = "查看中"
+	_G.pg.base.gametip.juuschat_filter_tip3 = {
+		tip = "未回复"
 	}
 end)()
 
@@ -36079,20 +36336,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.juuschat_filter_tip4 = {
-		tip = "私人聊天"
+	_G.pg.base.gametip.juuschat_filter_title = {
+		tip = "筛选"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.juuschat_filter_tip3 = {
-		tip = "未回复"
+	_G.pg.base.gametip.other_world_temple_award_desc = {
+		tip = "※活动期间向啾啾三神像献上贡品，可以获得丰富奖励与守护神的加护。"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.juuschat_filter_tip2 = {
-		tip = "已回复"
+	_G.pg.base.gametip.levelscene_mapselect_material = {
+		tip = "素材"
 	}
 end)()
 
@@ -36103,8 +36360,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.juuschat_filter_title = {
-		tip = "筛选"
+	_G.pg.base.gametip.levelscene_mapselect_normal = {
+		tip = "常规"
 	}
 end)()
 
@@ -36151,8 +36408,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.levelscene_mapselect_normal = {
-		tip = "常规"
+	_G.pg.base.gametip.backyard_ship_on_furnitrue = {
+		tip = "该家具上有角色是否继续移除？"
 	}
 end)()
 
@@ -36187,8 +36444,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.levelscene_mapselect_tp = {
-		tip = "TP"
+	_G.pg.base.gametip.levelscene_mapselect_part1 = {
+		tip = "上篇"
 	}
 end)()
 
@@ -36199,20 +36456,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.levelscene_mapselect_part2 = {
-		tip = "下篇"
+	_G.pg.base.gametip.child2_shop_benefit_sure2 = {
+		tip = "目前已持有此状态，继续购买不会产生效果，是否继续？"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.levelscene_mapselect_part1 = {
-		tip = "上篇"
+	_G.pg.base.gametip.dorm3d_furniture_lack = {
+		tip = "[未拥有]"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.world_file_tip = {
-		tip = "※上下滑动查看，点击空白处关闭"
+	_G.pg.base.gametip.child2_site_again = {
+		tip = "再来一次"
 	}
 end)()
 
@@ -36223,8 +36480,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_waiting = {
-		tip = "等待入住"
+	_G.pg.base.gametip.guild_supply_log = {
+		tip = "[$1] $2 消耗大舰队资金$3 开启大舰队补给$4天"
 	}
 end)()
 
@@ -36235,8 +36492,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.reselect_music_game = {
-		tip = "返回选歌将失去已经获得的分数，是否确认？"
+	_G.pg.base.gametip.ship_formationMediator_request_replace_support = {
+		tip = "舰船在支援舰队编成中，是否移出编队？"
 	}
 end)()
 
@@ -36247,8 +36504,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.guild_supply_log = {
-		tip = "[$1] $2 消耗大舰队资金$3 开启大舰队补给$4天"
+	_G.pg.base.gametip.child2_not_start = {
+		tip = "尚未进行"
 	}
 end)()
 
@@ -36271,8 +36528,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.courtyard_label_capacity = {
-		tip = "食量"
+	_G.pg.base.gametip.child2_enter = {
+		tip = "进入养成计划"
 	}
 end)()
 
@@ -36289,54 +36546,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.child2_select_help = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/educate_tb_help1",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/educate_tb_help2",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/educate_tb_help3",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/educate_tb_help4",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/educate_tb_help5",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
+	_G.pg.base.gametip.child2_endings_toggle_on = {
+		tip = "查看职业图鉴"
 	}
 end)()
 
@@ -36347,8 +36558,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.child2_enter = {
-		tip = "进入养成计划"
+	_G.pg.base.gametip.child2_plan_upgrade_condition = {
+		tip = "[升级条件]"
 	}
 end)()
 
@@ -36387,26 +36598,26 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.child2_ship_upgrade_favor = {
-		tip = "与$1的熟稔度提升到$2级了"
+	_G.pg.base.gametip.guild_reject_erro = {
+		tip = "拒绝申请失败"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.child2_personal_change = {
-		tip = "性格改变"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_personal_id1_tag2 = {
+	_G.pg.base.gametip.child2_personal_tag2 = {
 		tip = "叛逆"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.guild_reject_erro = {
-		tip = "拒绝申请失败"
+	_G.pg.base.gametip.couplete_pair_1 = {
+		tip = "万紫千红总是春"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_site_drop_add = {
+		tip = "$1提高 $2 ▶ $3  增加了$4"
 	}
 end)()
 
@@ -36417,8 +36628,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.child2_personal_tag2 = {
-		tip = "叛逆"
+	_G.pg.base.gametip.child2_unlock_site_round = {
+		tip = "距离解锁下一等级还剩$1回合"
 	}
 end)()
 
@@ -36435,8 +36646,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.couplete_pair_1 = {
-		tip = "万紫千红总是春"
+	_G.pg.base.gametip.child2_assess_tip = {
+		tip = "$1回合后<color=#393a3c>开始考核</color>"
 	}
 end)()
 
@@ -36447,32 +36658,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.child2_site_drop_add = {
-		tip = "$1提高 $2 ▶ $3  增加了$4"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_unlock_site_round = {
-		tip = "距离解锁下一等级还剩$1回合"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child2_assess_tip = {
-		tip = "$1回合后<color=#393a3c>开始考核</color>"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.child2_status_time2 = {
 		tip = "永久"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_word_picked = {
-		tip = "精英"
 	}
 end)()
 
@@ -36485,6 +36672,30 @@ end)()
 (function()
 	_G.pg.base.gametip.child2_status_title = {
 		tip = "状态"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_log_quit = {
+		tip = "<color=#92fc63><material=underline event=clickPlayer args=1>$1</material></color>离开大舰队"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_word_picked = {
+		tip = "精英"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.loveletter_recover_tip4 = {
+		tip = "该角色不在该年份情人节邮件列表内"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.exercise_count_recover_tip = {
+		tip = "( <color=#92fc63>$1</color> 后恢复)"
 	}
 end)()
 
@@ -36503,76 +36714,6 @@ end)()
 (function()
 	_G.pg.base.gametip.battle_text_tianchengCV_1 = {
 		tip = "「<color=#ff8800>苍红之风</color>，<color=#5cccff>青蓝之花</color>，一同降临于此岸吧！」"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.guild_log_quit = {
-		tip = "<color=#92fc63><material=underline event=clickPlayer args=1>$1</material></color>离开大舰队"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.doa_pt_up = {
-		tip = "是否对$1进行强化?"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.activity_ninjia_main_sheet2 = {
-		tip = "特别纪念签到"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.exercise_count_recover_tip = {
-		tip = "( <color=#92fc63>$1</color> 后恢复)"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.newserver_shop_timelimit = {
-		tip = "该商品将于$1后解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.award_overflow_tip = {
-		tip = "部分的奖励将超出资源上限，请手动领取。"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.ship_buildShipImmediately_error_noItem = {
-		tip = "没有加速道具"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_purchase_confirm_free = {
-		tip = "$1<color=#fc4670><size=34>免费</size></color>(原价$2)购买<color=#169fff>$3</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.meta_skill_learn = {
-		tip = "※点击技能可进行学习或切换"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.sofmap_attention = {
-		tip = {
-			{
-				info = "通关下列指定关卡会获得不同数量<color=#92fc63>「茗的礼品券」</color>\n    1.三章及以后的普通主线海域\n    2.活动关卡SP1、SP2、SP3"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_shipNation_meta_index = {
-		tip = "META"
 	}
 end)()
 
@@ -36635,8 +36776,78 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.world_automode_setting_new_1_3 = {
-		tip = "5"
+	_G.pg.base.gametip.doa_pt_up = {
+		tip = "是否对$1进行强化?"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.activity_ninjia_main_sheet2 = {
+		tip = "特别纪念签到"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_ending_stage = {
+		tip = "结局阶段"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.newserver_shop_timelimit = {
+		tip = "该商品将于$1后解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.award_overflow_tip = {
+		tip = "部分的奖励将超出资源上限，请手动领取。"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.ship_buildShipImmediately_error_noItem = {
+		tip = "没有加速道具"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_purchase_confirm_free = {
+		tip = "$1<color=#fc4670><size=34>免费</size></color>(原价$2)购买<color=#169fff>$3</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.meta_skill_learn = {
+		tip = "※点击技能可进行学习或切换"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.sofmap_attention = {
+		tip = {
+			{
+				info = "通关下列指定关卡会获得不同数量<color=#92fc63>「茗的礼品券」</color>\n    1.三章及以后的普通主线海域\n    2.活动关卡SP1、SP2、SP3"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_shipNation_meta_index = {
+		tip = "META"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child2_assess_target = {
+		tip = "总属性：$1/$2"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_purchase_weekly_limit = {
+		tip = "（本周购买$1/$2）"
 	}
 end)()
 
@@ -36665,8 +36876,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.ship_profile_voice_locked_propose = {
-		tip = "誓约后解锁"
+	_G.pg.base.gametip.dorm3d_day_night_switching2 = {
+		tip = "当前已经为夜晚"
 	}
 end)()
 
@@ -36707,8 +36918,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_day_night_switching2 = {
-		tip = "当前已经为夜晚"
+	_G.pg.base.gametip.AR_plane_distance_near = {
+		tip = "距离过近角色将会隐藏"
 	}
 end)()
 
@@ -36737,8 +36948,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.AR_plane_summon_fail_by_near = {
-		tip = "距离过近呼出角色失败"
+	_G.pg.base.gametip.buleprint_need_level_tip = {
+		tip = "需角色到达$1级"
 	}
 end)()
 
@@ -36761,14 +36972,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.AR_plane_check = {
-		tip = "请检测一个平面"
+	_G.pg.base.gametip.dorm3d_recall_locked = {
+		tip = "待解锁？？？？？？"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.buleprint_need_level_tip = {
-		tip = "需角色到达$1级"
+	_G.pg.base.gametip.dorm3d_furniture_replace_tip = {
+		tip = "请更换对应家具"
 	}
 end)()
 
@@ -36809,8 +37020,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_recall_locked = {
-		tip = "待解锁？？？？？？"
+	_G.pg.base.gametip.dorm3d_volleyball_button = {
+		tip = "沙滩排球"
 	}
 end)()
 
@@ -36821,20 +37032,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_gift_story_unlock = {
-		tip = "已解锁专属剧情"
+	_G.pg.base.gametip.dorm3d_accompany_locked = {
+		tip = "未开放"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_volleyball_button = {
-		tip = "沙滩排球"
+	_G.pg.base.gametip.dorm3d_furniture_locked = {
+		tip = "未解锁该家具"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_role_locked = {
-		tip = "请先解锁角色房间"
+	_G.pg.base.gametip.dorm3d_photo_no_role = {
+		tip = "未邀约角色"
 	}
 end)()
 
@@ -36857,8 +37068,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_accompany_locked = {
-		tip = "未开放"
+	_G.pg.base.gametip.dorm3d_skin_locked = {
+		tip = "未解锁换装"
 	}
 end)()
 
@@ -36905,24 +37116,6 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_skin_locked = {
-		tip = "未解锁换装"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_story_unlock_tip = {
-		tip = "已解锁剧情"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.racing_rank_half_h = {
-		tip = "*每半个小时更新"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.haidaojudian_building_tip = {
 		tip = "建筑升级所需材料不足"
 	}
@@ -36937,6 +37130,24 @@ end)()
 (function()
 	_G.pg.base.gametip.secretary_unlock5 = {
 		tip = "完成关卡12-4后解锁"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.file_down_msgbox = {
+		tip = "检测到客户端存在关键资源缺失的情况，\n需要下载<color=#92fc63>$1</color>的资源才能继续进行游戏，\n是否开始下载？"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_tip_base = {
+		tip = "-基础巡游奖励-"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_tip_skin = {
+		tip = "前往世界巡游"
 	}
 end)()
 
@@ -36971,8 +37182,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.cruise_tip_skin = {
-		tip = "前往世界巡游"
+	_G.pg.base.gametip.guild_cancel_only_once_pre_day = {
+		tip = "舰队科技研发每天只能取消一次"
 	}
 end)()
 
@@ -37001,8 +37212,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.cruise_shop_lock_tip = {
-		tip = "当期世界巡游等级达到50"
+	_G.pg.base.gametip.task_got = {
+		tip = "已完成"
 	}
 end)()
 
@@ -37043,32 +37254,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.task_got = {
-		tip = "已完成"
+	_G.pg.base.gametip.intensify = {
+		tip = "强化"
 	}
 end)()
 
 (function()
 	_G.pg.base.gametip.word_count = {
 		tip = "数量"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.task_go = {
-		tip = "前往"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.cruise_btn_all = {
-		tip = "全部领取"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_collect_block_by_furniture = {
-		tip = "该物品被家具”$1“替换，暂时无法收集"
 	}
 end)()
 
@@ -37081,6 +37274,24 @@ end)()
 (function()
 	_G.pg.base.gametip.battlepass_main_time_title = {
 		tip = "本期剩余时间："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.battle_text_yingxiv4_1 = {
+		tip = "战争骑士似乎在向<color=#f1f102>左前方</color>向蓄势"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_title_2506 = {
+		tip = "世界巡游·二十三期"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.cruise_title_2504 = {
+		tip = "世界巡游·二十二期"
 	}
 end)()
 
@@ -37109,14 +37320,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.battle_text_yingxiv4_1 = {
-		tip = "战争骑士似乎在向<color=#f1f102>左前方</color>向蓄势"
+	_G.pg.base.gametip.cruise_title_2502 = {
+		tip = "世界巡游·二十一期"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.cruise_title_2506 = {
-		tip = "世界巡游·二十三期"
+	_G.pg.base.gametip.cruise_title_2412 = {
+		tip = "世界巡游·二十期"
 	}
 end)()
 
@@ -37133,14 +37344,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.cruise_title_2502 = {
-		tip = "世界巡游·二十一期"
+	_G.pg.base.gametip.cruise_phase_title = {
+		tip = "阶段"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.cruise_title_2412 = {
-		tip = "世界巡游·二十期"
+	_G.pg.base.gametip.dorm3d_collect_block_by_furniture = {
+		tip = "该物品被家具”$1“替换，暂时无法收集"
 	}
 end)()
 
@@ -37169,8 +37380,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.cruise_phase_title = {
-		tip = "阶段"
+	_G.pg.base.gametip.elite_warp_to_latest_map = {
+		tip = "已自动跳转至最新章节"
 	}
 end)()
 
@@ -37199,8 +37410,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_purchase_outtime = {
-		tip = "该家具已下架"
+	_G.pg.base.gametip.dorm3d_purchase_confirm_original = {
+		tip = "是否消耗$1<color=#169fff>$2</color>购买<color=#169fff>$3</color>"
 	}
 end)()
 
@@ -37223,8 +37434,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.intensify = {
-		tip = "强化"
+	_G.pg.base.gametip.dorm3d_invite_confirm_original = {
+		tip = "是否消耗$1<color=#39bfff>$2</color>解锁<color=#39bfff>$3</color>的$4邀约"
 	}
 end)()
 
@@ -37247,14 +37458,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_invite_confirm_original = {
-		tip = "是否消耗$1<color=#39bfff>$2</color>解锁<color=#39bfff>$3</color>的$4邀约"
+	_G.pg.base.gametip.dorm3d_shop_tag5 = {
+		tip = "解锁额外对话内容"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.word_shipNation_baiYing = {
-		tip = "白鹰"
+	_G.pg.base.gametip.dorm3d_shop_tag4 = {
+		tip = "解锁专属剧情"
 	}
 end)()
 
@@ -37277,8 +37488,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_beach_switch = {
-		tip = "沙滩维护中……"
+	_G.pg.base.gametip.liner_log_event_group_title3 = {
+		tip = "记录·三"
 	}
 end)()
 
@@ -37289,8 +37500,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_shop_tag5 = {
-		tip = "解锁额外对话内容"
+	_G.pg.base.gametip.dorm3d_shop_tag2 = {
+		tip = "解锁特殊拍照姿势"
 	}
 end)()
 
@@ -37307,32 +37518,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_shop_tag4 = {
-		tip = "解锁专属剧情"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.liner_event_award_tip2 = {
-		tip = "线索已全部收集 "
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_instruction_supply_2 = {
-		tip = "$1后可再次进行舰队维护"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_shop_tag2 = {
-		tip = "解锁特殊拍照姿势"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.island_exchange_title_en = {
-		tip = "Processing"
+	_G.pg.base.gametip.dorm3d_shop_tag1 = {
+		tip = "解锁专属互动动作"
 	}
 end)()
 
@@ -37343,14 +37530,38 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.destroy_ur_rarity_tip = {
-		tip = "包含<color=#92fc63>海上传奇舰船</color>，请输入<color=#92fc63>$1</color>进行确认"
+	_G.pg.base.gametip.world_instruction_supply_2 = {
+		tip = "$1后可再次进行舰队维护"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_quality_option_high = {
-		tip = "高画质"
+	_G.pg.base.gametip.adventure_award_title = {
+		tip = "冒险等级奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_exchange_title_en = {
+		tip = "Processing"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.backyard_backyardShipInfoMediator_error_fleetOnlyOneShip = {
+		tip = "操作失败，当前编队中只剩下该角色"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.grapihcs3d_setting_quality_option_low = {
+		tip = "低画质"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.attire_combatui_confirm = {
+		tip = "装扮"
 	}
 end)()
 
@@ -37361,8 +37572,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.grapihcs3d_setting_quality_option_low = {
-		tip = "低画质"
+	_G.pg.base.gametip.compensate_ui_title1 = {
+		tip = "补偿"
 	}
 end)()
 
@@ -37385,8 +37596,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.compensate_ui_nothing2 = {
-		tip = "No compensation received yet"
+	_G.pg.base.gametip.battle_ui_unlock = {
+		tip = "装扮解锁"
 	}
 end)()
 
@@ -37397,8 +37608,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.compensate_ui_title1 = {
-		tip = "补偿"
+	_G.pg.base.gametip.hotspring_buff = {
+		tip = "假日大浴场|入浴舰船心情回复速度加快"
 	}
 end)()
 
@@ -37421,38 +37632,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.compensate_ui_expiration_hour = {
-		tip = "$1时后过期"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_ui_unlock = {
-		tip = "装扮解锁"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.hotspring_buff = {
-		tip = "假日大浴场|入浴舰船心情回复速度加快"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.activity_puzzle_get14 = {
-		tip = "<color=#92fc63FF>获得方式\n拼图任务5</color>"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.ui_pack_tip2 = {
 		tip = "基础版"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.list_empty_tip_friendui = {
-		tip = "暂无好友"
 	}
 end)()
 
@@ -37469,8 +37650,42 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.activity_puzzle_get14 = {
+		tip = "<color=#92fc63FF>获得方式\n拼图任务5</color>"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.no_share_skin_tianchengzhanlie = {
 		tip = "{namecode:161}(战列)"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.list_empty_tip_friendui = {
+		tip = "暂无好友"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.no_share_skin_tianchenghangmu = {
+		tip = "{namecode:161}(航母)"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dreamland_main_desc = {
+		tip = "9.12~10.2，活动期间完成<color=#85E7FF>梦幻乐园探索</color>与<color=#85E7FF>啾啾蛋糕塔</color>获得丰厚奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dream_land_tip = {
+		tip = {
+			{
+				info = "活动规则：\n·<color=#92fc63>9.12-10.2</color>期间开启限时活动「梦幻乐园的梦幻假日」\n·随剧情解锁梦幻乐园的各个区域，获得<color=#92fc63>限定家具</color>、<color=#92fc63>外观装备箱</color>等奖励\n·梦幻乐园各区域地图上均有可交互的探索点。指挥官在享受梦幻假日的同时，可通过留意地图上的<color=#92fc63>「星星」</color>指引及<color=#92fc63>乐园手册</color>中的探索指引，进行梦幻乐园探索，获得<color=#92fc63>限定家具</color>、<color=#92fc63>外观装备箱</color>等奖励\n·部分探索仅在特殊时间内触发，在完成「梦幻乐园的梦幻假日」全部剧情后，可以通过<color=#92fc63>时间转换</color>调整梦幻乐园时间\n·邀请角色进入安眠梦境，加快心情回复。安眠梦境随梦幻乐园区域解锁扩展"
+			}
+		}
 	}
 end)()
 
@@ -37487,8 +37702,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.no_share_skin_tianchenghangmu = {
-		tip = "{namecode:161}(航母)"
+	_G.pg.base.gametip.dreamland_spring_tip = {
+		tip = "邀请角色入梦恢复心情 $1/h"
 	}
 end)()
 
@@ -37523,24 +37738,6 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dreamland_spring_tip = {
-		tip = "邀请角色入梦恢复心情 $1/h"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_mind_processing_title = {
-		tip = "进行中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dreamland_area_lock_tip = {
-		tip = "- 该区域尚未解锁 请继续阅读剧情 -"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.dreamland_label_explore_award_tip = {
 		tip = "完成该区域探索奖励"
 	}
@@ -37553,14 +37750,32 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.dreamland_label_area = {
+		tip = "区域"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.word_shipNation_weixi = {
+		tip = "维希教廷"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_exp_limit = {
+		tip = "该指挥喵已达最大等级，无法添加指挥喵"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.elite_condition_torpedo = {
 		tip = "雷击总值"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dreamland_label_area = {
-		tip = "区域"
+	_G.pg.base.gametip.siren_chase_warning = {
+		tip = "危险区域扩展中"
 	}
 end)()
 
@@ -37593,14 +37808,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.commander_exp_limit = {
-		tip = "该指挥喵已达最大等级，无法添加指挥喵"
+	_G.pg.base.gametip.autofight_entrust = {
+		tip = "本次作战出现紧急委托：$1"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.siren_chase_warning = {
-		tip = "危险区域扩展中"
+	_G.pg.base.gametip.dorm3d_minigame_close = {
+		tip = "关闭"
 	}
 end)()
 
@@ -37643,24 +37858,6 @@ end)()
 (function()
 	_G.pg.base.gametip.mail_manage_tip_1 = {
 		tip = "※一键删除仅会删除已领取附件的邮件"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.autofight_entrust = {
-		tip = "本次作战出现紧急委托：$1"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_minigame_close = {
-		tip = "关闭"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_shop_gift_not_owned = {
-		tip = "当前未拥有该礼物 "
 	}
 end)()
 
@@ -37723,18 +37920,6 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.equip_part_sub_title = {
-		tip = "适用(副炮)"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.courtyard_label_year = {
-		tip = "一年内"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.dorm3d_role_assets_download = {
 		tip = "是否让<color=#39bfff>$1</color>入住该房间\n<color=#848484>需要下载$2的资源</color>"
 	}
@@ -37753,6 +37938,36 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.equip_part_sub_title = {
+		tip = "适用(副炮)"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.courtyard_label_year = {
+		tip = "一年内"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_role_manage = {
+		tip = "宿舍管理"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_role_check_in = {
+		tip = "是否让<color=#39bfff>$1</color>入住该房间"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_beach_role = {
+		tip = "解锁后可以与<color=#39bfff>$1</color>进行互动"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.shop_new_skin_new = {
 		tip = "精选换装"
 	}
@@ -37765,8 +37980,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_beach_role = {
-		tip = "解锁后可以与<color=#39bfff>$1</color>进行互动"
+	_G.pg.base.gametip.ship_unequipFromShip_error_noEquip = {
+		tip = "该位置并没有装备"
 	}
 end)()
 
@@ -37795,26 +38010,26 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.ship_unequipFromShip_error_noEquip = {
-		tip = "该位置并没有装备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_collect_unlock = {
-		tip = "- 待解锁 -"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_reload_favor = {
-		tip = "契合度剧情"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.dorm3d_reload_unlock = {
 		tip = "- 待解锁 -"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.blueprint_simulation_confirm_49904 = {
+		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n试作型三联装305mmSKC39主炮\n四联装533mm磁性鱼雷\n双联105mmSKC高炮\n</color></size>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_sirius_bed = {
+		tip = "卧室"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.dorm3d_sirius_chair = {
+		tip = "客厅"
 	}
 end)()
 
@@ -37855,8 +38070,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_sirius_bed = {
-		tip = "卧室"
+	_G.pg.base.gametip.dorm3d_collect_locked = {
+		tip = "契合度$1级解锁"
 	}
 end)()
 
@@ -37871,14 +38086,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_collect_not_found = {
-		tip = "前往$1获取"
+	_G.pg.base.gametip.word_lock = {
+		tip = "未解锁"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_collect_locked = {
-		tip = "契合度$1级解锁"
+	_G.pg.base.gametip.word_unlock = {
+		tip = "已解锁"
 	}
 end)()
 
@@ -37889,8 +38104,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.word_lock = {
-		tip = "未解锁"
+	_G.pg.base.gametip.tec_target_catchup_none_x = {
+		tip = "定向追赶:$1期/未选"
 	}
 end)()
 
@@ -37923,8 +38138,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.word_unlock = {
-		tip = "已解锁"
+	_G.pg.base.gametip.dorm3d_photo_animspeed = {
+		tip = "动作$1x"
 	}
 end)()
 
@@ -37947,8 +38162,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.mingshi_task_tip_7 = {
-		tip = "被发现了喵？\n暗号是……<<color=#92fc63>K</color>>\n下一个目标是……<<color=#92fc63>鉴赏收藏之所</color>>"
+	_G.pg.base.gametip.backayrd_theme_delete_erro = {
+		tip = "主题删除失败"
 	}
 end)()
 
@@ -37971,8 +38186,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_photo_animspeed = {
-		tip = "动作$1x"
+	_G.pg.base.gametip.lesson_startToLearn_error = {
+		tip = "开课失败:"
 	}
 end)()
 
@@ -38001,8 +38216,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_photo_focusstrength = {
-		tip = "虚化强度"
+	_G.pg.base.gametip.technology_task_none_tip = {
+		tip = "-无-"
 	}
 end)()
 
@@ -38013,8 +38228,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.roll_room1 = {
-		tip = "佣人休息室"
+	_G.pg.base.gametip.activity_0815_town_memory = {
+		tip = "道具数量不足，完成活动任务可获取「拓荒的回忆」"
 	}
 end)()
 
@@ -38025,14 +38240,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.award_max_warning_minigame = {
-		tip = "游戏奖励因超出上限而<color=#ff5c5c>无法获得</color>，是否仍要开始游戏？"
+	_G.pg.base.gametip.word_shipState_collect = {
+		tip = "该角色在很远的地方进行委托任务哟~"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.technology_task_none_tip = {
-		tip = "-无-"
+	_G.pg.base.gametip.town_unlcok_level = {
+		tip = "等级上限提升"
 	}
 end)()
 
@@ -38049,8 +38264,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.outpost_20250904_Title2 = {
-		tip = "ACTIVITY"
+	_G.pg.base.gametip.flagship_display_mode_cg_1 = {
+		tip = "不显示映像"
 	}
 end)()
 
@@ -38061,8 +38276,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.word_shipState_collect = {
-		tip = "该角色在很远的地方进行委托任务哟~"
+	_G.pg.base.gametip.equipcode_share_ruletips = {
+		tip = "请选择两个标签，确定后将配装方案分享至服务器"
 	}
 end)()
 
@@ -38073,8 +38288,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.ryza_task_level_desc = {
-		tip = "港区声望"
+	_G.pg.base.gametip.town_lock_level = {
+		tip = "小镇等级达到$1"
 	}
 end)()
 
@@ -38085,8 +38300,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.town_lock_level = {
-		tip = "小镇等级达到$1"
+	_G.pg.base.gametip.sitelasibao_expup_name = {
+		tip = "经验加成"
 	}
 end)()
 
@@ -38109,8 +38324,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.sitelasibao_expup_name = {
-		tip = "经验加成"
+	_G.pg.base.gametip.MonopolyCar2024Game_open_auto_tip = {
+		tip = "自动加速模式已开启，经过终点时将自动更换随机协助者"
 	}
 end)()
 
@@ -38145,18 +38360,6 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.MonopolyCar2024Game_sel_label = {
-		tip = "选择"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.MonopolyCar2024Game_pick_tip = {
-		tip = "到达终点时可更换协助人员，初次选择每个协助人员时可获得奖励。"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip["202406_main_help"] = {
 		tip = {
 			{
@@ -38169,6 +38372,18 @@ end)()
 (function()
 	_G.pg.base.gametip["202406_wenquan_unlock_tip2"] = {
 		tip = "资源不足，无法解锁~"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.settings_enter_standby_mode_time = {
+		tip = "进入待机模式所需时间"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.settings_flagship_interaction = {
+		tip = "秘书舰主动互动"
 	}
 end)()
 
@@ -38213,8 +38428,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.settings_enable_standby_mode = {
-		tip = "启用待机模式"
+	_G.pg.base.gametip.blueprint_simulation_confirm_49905 = {
+		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n试作型三联装305mmSKC39主炮（超巡用）\n四联装533mm磁性鱼雷\n双联105mmSKC高炮\n</color></size>"
 	}
 end)()
 
@@ -38241,14 +38456,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.guild_member_max_cnt_desc = {
-		tip = "大舰队席位上限增加$1"
+	_G.pg.base.gametip.unique_ship_retire_before_tip = {
+		tip = "是否确认"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.blueprint_simulation_confirm_49905 = {
-		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n试作型三联装305mmSKC39主炮（超巡用）\n四联装533mm磁性鱼雷\n双联105mmSKC高炮\n</color></size>"
+	_G.pg.base.gametip.sculpture_drawline_exit = {
+		tip = "中途退出进度不保存，是否退出？\n退出后再次进入不消耗额外材料"
 	}
 end)()
 
@@ -38265,8 +38480,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.unique_ship_retire_before_tip = {
-		tip = "是否确认"
+	_G.pg.base.gametip.unique_ship_retire_protect = {
+		tip = "唯一舰船退役保护"
 	}
 end)()
 
@@ -38329,8 +38544,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.fighterplane_destroy_tip = {
-		tip = "击破敌机 x"
+	_G.pg.base.gametip.UrExchange_Pt_NotEnough = {
+		tip = "Pt不足，无法进行兑换"
 	}
 end)()
 
@@ -38341,8 +38556,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.UrExchange_Pt_NotEnough = {
-		tip = "Pt不足，无法进行兑换"
+	_G.pg.base.gametip.liner_activity_lock = {
+		tip = "完成「于启航之前」后可解锁航海日志功能"
 	}
 end)()
 
@@ -38395,30 +38610,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.liner_help = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/2024liner",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
+	_G.pg.base.gametip.chargetip_crusing = {
+		tip = "特许巡游凭证已解锁"
 	}
 end)()
 
@@ -38429,8 +38622,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.liner_event_title3 = {
-		tip = "线索三"
+	_G.pg.base.gametip.ryza_task_level_desc = {
+		tip = "港区声望"
 	}
 end)()
 
@@ -38477,14 +38670,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.liner_event_get_tip = {
-		tip = "已获得$1"
+	_G.pg.base.gametip.liner_event_award_tip2 = {
+		tip = "线索已全部收集 "
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.liner_room_get_tip = {
-		tip = "已探索区域：$1"
+	_G.pg.base.gametip.courtyard_label_cancel_share = {
+		tip = "取消分享"
 	}
 end)()
 
@@ -38529,8 +38722,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.liner_log_event_group_title1 = {
-		tip = "记录·一"
+	_G.pg.base.gametip.liner_log_event_title = {
+		tip = "·神秘事件调查"
 	}
 end)()
 
@@ -38547,26 +38740,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.intimacy_desc_5_detail = {
-		tip = "$1看向你的眼神充满了爱意\n<color=#92fc63><size=18>所有基础属性（除航速）提高6%</size></color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.liner_log_event_title = {
-		tip = "·神秘事件调查"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.naval_academy_res_desc_cateen = {
 		tip = "少女们进食的地方，升级设施可以提高每日<color=#92fc63>燃油的产量</color>和<color=#92fc63>库存上限</color>"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.military_shop_no_open_tip = {
-		tip = "<color=#92fc63>军需商店</color>将在指挥官等级达到<color=#92fc63>15级</color>后开放"
 	}
 end)()
 
@@ -38577,14 +38752,32 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.liner_target_type1 = {
+		tip = "度假时光"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.military_shop_no_open_tip = {
+		tip = "<color=#92fc63>军需商店</color>将在指挥官等级达到<color=#92fc63>15级</color>后开放"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.liner_sign_unlock_tip = {
+		tip = "5.21维护后解锁"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.battlepass_main_tip_2506 = {
 		tip = "2025/6/1-2025/7/31期间，完成巡游任务累计<icon name=pt w=0.5 h=0.5/>可获取<color=#854747>「格伦维尔·META 」</color>在内的丰富奖励"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.liner_target_type1 = {
-		tip = "度假时光"
+	_G.pg.base.gametip.commission_label_unlock_auto_tip = {
+		tip = "通关主线1-3后开放"
 	}
 end)()
 
@@ -38607,78 +38800,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.commission_label_unlock_auto_tip = {
-		tip = "通关主线1-3后开放"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.otherworld_backhill_help = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/otherworld_help1",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/otherworld_help2",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/otherworld_help3",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/otherworld_help4",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/otherworld_help5",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_shipNation_brs = {
-		tip = "BLACK★ROCK SHOOTER"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.commission_label_unlock_event_tip = {
 		tip = "指挥官等级达到Lv.12后开放"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.battle_battleMediator_clear_warning = {
-		tip = "是否要退出挑战模式？\n退出后将<color=#92fc63>重置挑战</color>，\n积分结算统计至本关开始前"
 	}
 end)()
 
@@ -38689,8 +38812,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.word_level_upperLimit = {
-		tip = "等级上限"
+	_G.pg.base.gametip.word_shipNation_brs = {
+		tip = "BLACK★ROCK SHOOTER"
 	}
 end)()
 
@@ -38701,18 +38824,20 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.battle_battleMediator_clear_warning = {
+		tip = "是否要退出挑战模式？\n退出后将<color=#92fc63>重置挑战</color>，\n积分结算统计至本关开始前"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.main_silent_tip_7 = {
 		tip = "作战委托已完成"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.amusementpark_shop_help = {
-		tip = {
-			{
-				info = "活动时间：2021.5.27-6.17\n活动规则：\n1.6月2日为止每天零点解锁1个任务，完成活动任务可以获得「乐园建材」、「啾啾兑换券」及奖励，活动任务可累积\n2.使用不同数量的啾啾兑换券可以兑换不同的奖励，完成全部活动任务获得的「啾啾兑换券」可完全兑换所有奖励\n3.兑换3次奖励可获得4周年纪念聊天气泡，兑换6次奖励可获得4周年纪念头像框，兑换9次奖励可获得4周年纪念币"
-			}
-		}
+	_G.pg.base.gametip.word_level_upperLimit = {
+		tip = "等级上限"
 	}
 end)()
 
@@ -38729,6 +38854,28 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.amusementpark_shop_help = {
+		tip = {
+			{
+				info = "活动时间：2021.5.27-6.17\n活动规则：\n1.6月2日为止每天零点解锁1个任务，完成活动任务可以获得「乐园建材」、「啾啾兑换券」及奖励，活动任务可累积\n2.使用不同数量的啾啾兑换券可以兑换不同的奖励，完成全部活动任务获得的「啾啾兑换券」可完全兑换所有奖励\n3.兑换3次奖励可获得4周年纪念聊天气泡，兑换6次奖励可获得4周年纪念头像框，兑换9次奖励可获得4周年纪念币"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_fleet_not_exist = {
+		tip = "不存在该舰队"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.main_silent_tip_2 = {
+		tip = "艘新船建造完毕 "
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.resource_clear_manga = {
 		tip = "是否清理所有漫画资源？\n资源大小：$1\n（清理完成后查看漫画需要重新下载资源）"
 	}
@@ -38741,8 +38888,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.blueprint_simulation_confirm_119901 = {
-		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n试作型三联装283mm/54.5主炮\n双联100mm98式高射炮改\n双联装57mm/L60博福斯对空机炮Mle1951\n</color></size>"
+	_G.pg.base.gametip.dorm3d_unlock_tips = {
+		tip = "契合度达到$1级解锁"
 	}
 end)()
 
@@ -38765,8 +38912,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_unlock_tips = {
-		tip = "契合度达到$1级解锁"
+	_G.pg.base.gametip.dorm3d_now_clothing = {
+		tip = "当前"
 	}
 end)()
 
@@ -38777,31 +38924,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.help_battle_auto = {
-		tip = {
-			{
-				line = true,
-				info = "                        注意，自律战斗时可能出现以下情况",
-				icon = {
-					path = "",
-					atlas = "helpbg/zilv",
-					posY = -55,
-					scale = 1.5,
-					posX = -18
-				}
-			},
-			disableScroll = true,
-			helpbg = true,
-			windowSize = {
-				y = 720
-			},
-			helpSize = {
-				y = 400
-			},
-			helpPos = {
-				y = 50
-			}
-		}
+	_G.pg.base.gametip.dorm3d_now_time = {
+		tip = "当前时间"
 	}
 end)()
 
@@ -38824,14 +38948,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_time_choose = {
-		tip = "选择时间"
+	_G.pg.base.gametip.loading_tip_MsgboxMgr = {
+		tip = "正在载入对话框..."
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.win_condition_display_shangchuan = {
-		tip = "商船抵达指定位置"
+	_G.pg.base.gametip.dorm3d_waiting = {
+		tip = "等待入住"
 	}
 end)()
 
@@ -38866,26 +38990,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.dorm3d_furniture_lack = {
-		tip = "[未拥有]"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_furniture_used = {
-		tip = "<color=#00a3ef>[已摆放]</color>"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.dorm3d_furniture_count = {
 		tip = "数量：$1"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.island_trade_title = {
-		tip = "珍珠采购点"
+	_G.pg.base.gametip.dorm3d_furniture_window_acesses = {
+		tip = "获取途径"
 	}
 end)()
 
@@ -38900,21 +39012,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.idol3rd_houshan = {
-		tip = {
-			{
-				info = "<color=#92fc63>4.25-5.9</color>期间开启限时活动「共鸣的Passion」"
-			},
-			{
-				info = "1.通过特别作战获取「共鸣徽章」，在「累计奖励」和\n「补给商店」处兑换丰厚奖励"
-			},
-			{
-				info = "2.在「演唱歌房」完成音乐小游戏，获取B评价以上时\n可以收集「演唱音符」，收集<color=#92fc63>7</color>次「演唱音符」可以获\n得限定装备「μ兵装三期LIVE纪念票」\n<color=#92fc63>注意：</color>每日可获得一次机会，可累计7次，未达到B评价\n以上时不会消耗次数，次数用尽后仍然可以进行音乐小\n游戏"
-			},
-			{
-				info = "3.在活动中收集全部<color=#92fc63>12</color>个「周边」道具后，可在「纪念\n章」处获取「共鸣舞台微缩模型」\n详细获取条件可在「纪念章」界面查看\n4.点击「限时建造」可以前往建造界面\n5.点击「换装商店」可以前往换装商店界面"
-			}
-		}
+	_G.pg.base.gametip.island_trade_title = {
+		tip = "珍珠采购点"
 	}
 end)()
 
@@ -38989,14 +39088,54 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.commission_label_unlock_tech_tip = {
-		tip = "指挥官等级达到Lv.30后开放"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.apply_permission_camera_tip3 = {
-		tip = "您拒绝授权相机权限，这导致您无法使用ar相机"
+	_G.pg.base.gametip.otherworld_backhill_help = {
+		tip = {
+			{
+				icon = {
+					atlas = "helpbg/otherworld_help1",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/otherworld_help2",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/otherworld_help3",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/otherworld_help4",
+					path = ""
+				}
+			},
+			{
+				icon = {
+					atlas = "helpbg/otherworld_help5",
+					path = ""
+				}
+			},
+			disableScroll = true,
+			pageMode = true,
+			ImageMode = true,
+			defaultpage = 1,
+			windowSize = {
+				x = 1263,
+				y = 873
+			},
+			windowPos = {
+				y = -70
+			},
+			helpSize = {
+				x = 1176,
+				y = 1024
+			}
+		}
 	}
 end)()
 
@@ -39007,20 +39146,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.Announcements_Donotshow = {
-		tip = "今日不再显示"
+	_G.pg.base.gametip.commission_label_unlock_tech_tip = {
+		tip = "指挥官等级达到Lv.30后开放"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.word_frame = {
-		tip = "帧"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_news_import_title = {
-		tip = "重要活动"
+	_G.pg.base.gametip.apply_permission_camera_tip3 = {
+		tip = "您拒绝授权相机权限，这导致您无法使用ar相机"
 	}
 end)()
 
@@ -39037,8 +39170,32 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.word_frame = {
+		tip = "帧"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.child_news_import_title = {
+		tip = "重要活动"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.level_chapter_state_safety = {
 		tip = "<color=#92fc63>【安全海域】</color>"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guardian_select_title = {
+		tip = "守护神选择"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.guild_should_input_keyword = {
+		tip = "尚未输入关键字"
 	}
 end)()
 
@@ -39127,8 +39284,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.doa_pt_complete = {
-		tip = "强化已完成"
+	_G.pg.base.gametip.terminal_adventure_title = {
+		tip = "冒险数据"
 	}
 end)()
 
@@ -39139,8 +39296,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.personal_info_title = {
-		tip = "基础信息"
+	_G.pg.base.gametip.terminal_personal_title = {
+		tip = "个人信息"
 	}
 end)()
 
@@ -39151,8 +39308,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.terminal_adventure_title = {
-		tip = "冒险数据"
+	_G.pg.base.gametip.other_world_task_tag_all = {
+		tip = "全部"
 	}
 end)()
 
@@ -39165,24 +39322,6 @@ end)()
 (function()
 	_G.pg.base.gametip.mall_point_name_type4 = {
 		tip = "倾心旅伴"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.other_world_task_tag_all = {
-		tip = "全部"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.other_world_task_tag_daily = {
-		tip = "每日"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.friend_info_page_tip = {
-		tip = "点击好友能进行拜访切磋"
 	}
 end)()
 
@@ -39218,6 +39357,24 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.friend_info_page_tip = {
+		tip = "点击好友能进行拜访切磋"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.desc_defense_reward = {
+		tip = "依据通关时港口剩余血量获得奖励"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.other_world_task_type_daily = {
+		tip = "每日任务"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.world_stamina_text = {
 		tip = "花费<color=#92fc63>$1</color>石油购买行动力<color=#92fc63>$2</color>点，本周剩余<color=#92fc63>$3/$4</color>次"
 	}
@@ -39242,8 +39399,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.desc_defense_reward = {
-		tip = "依据通关时港口剩余血量获得奖励"
+	_G.pg.base.gametip.temple_consume_not_enough = {
+		tip = "资源不足"
 	}
 end)()
 
@@ -39260,8 +39417,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.temple_consume_not_enough = {
-		tip = "资源不足"
+	_G.pg.base.gametip.other_world_temple_lottery_all = {
+		tip = "已获得所有奖励"
 	}
 end)()
 
@@ -39278,8 +39435,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.other_world_temple_lottery_all = {
-		tip = "已获得所有奖励"
+	_G.pg.base.gametip.commander_select_matiral_erro = {
+		tip = "目标指挥喵已满级，只能选择同名指挥喵强化技能"
 	}
 end)()
 
@@ -39290,8 +39447,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.random_ship_custom_mode_main_empty = {
-		tip = "秘书舰列表中暂无角色"
+	_G.pg.base.gametip.other_world_temple_award_last = {
+		tip = "剩余$1/$2"
 	}
 end)()
 
@@ -39302,8 +39459,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.commander_select_matiral_erro = {
-		tip = "目标指挥喵已满级，只能选择同名指挥喵强化技能"
+	_G.pg.base.gametip.other_world_temple_char_title = {
+		tip = "守护神总览"
 	}
 end)()
 
@@ -39332,8 +39489,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.other_world_temple_award_last = {
-		tip = "剩余$1/$2"
+	_G.pg.base.gametip.other_world_temple_char = {
+		tip = "守护神总览"
 	}
 end)()
 
@@ -39356,8 +39513,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.other_world_temple_char = {
-		tip = "守护神总览"
+	_G.pg.base.gametip.other_world_temple_toggle_1 = {
+		tip = "力量神像"
 	}
 end)()
 
@@ -39368,8 +39525,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.other_world_temple_toggle_2 = {
-		tip = "丰饶神像"
+	_G.pg.base.gametip.skin_shop_buy_confirm = {
+		tip = "是否使用<color=$1>$2钻石</color>购买<color=#92fc63FF>$3</color>"
 	}
 end)()
 
@@ -39392,8 +39549,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.word_show_extra_reward_at_fudai_dialog = {
-		tip = "（<color=#92fc63>赠送$1</color> ）"
+	_G.pg.base.gametip.formationScene_use_oil_limit_submarine = {
+		tip = "潜艇"
 	}
 end)()
 
@@ -39404,14 +39561,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.formationScene_use_oil_limit_submarine = {
-		tip = "潜艇"
+	_G.pg.base.gametip.word_week_day6 = {
+		tip = "星期六"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.word_week_day7 = {
-		tip = "星期天"
+	_G.pg.base.gametip.blueprint_simulation_confirm_119901 = {
+		tip = "<size=28>\n是否开始战术模拟？(模拟中我方舰船将受到某些特殊加成影响，\n<color=#ff5c5c>实际性能以获得舰船为准</color>）\n使用装备：<color=#92fc63>\n试作型三联装283mm/54.5主炮\n双联100mm98式高射炮改\n双联装57mm/L60博福斯对空机炮Mle1951\n</color></size>"
 	}
 end)()
 
@@ -39440,8 +39597,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.word_week_day6 = {
-		tip = "星期六"
+	_G.pg.base.gametip.login_loginMediator_serverLoginErro = {
+		tip = "服务器连接失败"
 	}
 end)()
 
@@ -39452,38 +39609,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.login_loginMediator_serverLoginErro = {
-		tip = "服务器连接失败"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.newserver_build_tip = {
-		tip = "本建造只能使用新手单次建造券哦！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_fleet_not_exist = {
-		tip = "不存在该舰队"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.child_unlock_new_secretary = {
 		tip = "领航员-TB新外形模块已解锁，现可于特殊秘书舰界面进行更换"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.word_normal_2 = {
-		tip = "一般"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.change_player_name_illegal = {
-		tip = "您的名字因违规，已被修改为<color=#FFDE38FF>$1</color>\n请重新输入名字"
+	_G.pg.base.gametip.newserver_build_tip = {
+		tip = "本建造只能使用新手单次建造券哦！"
 	}
 end)()
 
@@ -39528,6 +39661,18 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.word_normal_2 = {
+		tip = "一般"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.change_player_name_illegal = {
+		tip = "您的名字因违规，已被修改为<color=#FFDE38FF>$1</color>\n请重新输入名字"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.child_random_ops_drop = {
 		tip = "随机奖励"
 	}
@@ -39550,6 +39695,18 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.valentinesday__txt4_tip = {
+		tip = "巧克力，做好了…指挥官，别忘了奖励……"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.spweapon_ui_index_shipType_hangMu = {
+		tip = "航母"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.dockyard_data_loss_detected = {
 		tip = "检测到船坞数据丢失是否重新加载？"
 	}
@@ -39562,38 +39719,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.valentinesday__txt4_tip = {
-		tip = "巧克力，做好了…指挥官，别忘了奖励……"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.words_auto_battle_label = {
-		tip = "自律战斗结束时震动提醒"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.spweapon_ui_index_shipType_hangMu = {
-		tip = "航母"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.live2d_reset_desc = {
 		tip = "Live2D状态已重置"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.world_automode_setting_all_2 = {
-		tip = "信标数据点数提示"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.words_show_ship_name_label = {
-		tip = "显示自定义角色名称"
+	_G.pg.base.gametip.words_auto_battle_label = {
+		tip = "自律战斗结束时震动提醒"
 	}
 end)()
 
@@ -39610,12 +39743,36 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.world_automode_setting_all_2 = {
+		tip = "信标数据点数提示"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.words_show_ship_name_label = {
+		tip = "显示自定义角色名称"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.newyear2024_backhill_help = {
 		tip = {
 			{
 				info = "活动时间：<color=#92fc63>2023.12.21-2024.1.4维护</color>\n活动简介：\n「甜品大作战II」：参与小游戏获取限定家具「炫彩聚光灯」、「喧嚣惊喜灯」等奖励\n「绘马祈愿」：参与绘马祈愿获取奖励「年贺状」\n「换装商店」：购买限时换装\n「限时建造」：建造限时角色"
 			}
 		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_skill_ui_confirm = {
+		tip = "确定"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.onebutton_max_tip = {
+		tip = "一键MAX"
 	}
 end)()
 
@@ -39632,24 +39789,6 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.onebutton_max_tip = {
-		tip = "一键MAX"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.vote_label_rank = {
-		tip = "名次"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.coupon_repeat_tip = {
-		tip = "已获得<color=#92fc63>「$1」</color>，无法重复获得"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.vote_lable_ship_votes = {
 		tip = "$1票"
 	}
@@ -39662,8 +39801,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.word_equipment_equip = {
-		tip = "设备"
+	_G.pg.base.gametip.coupon_repeat_tip = {
+		tip = "已获得<color=#92fc63>「$1」</color>，无法重复获得"
 	}
 end)()
 
@@ -39680,8 +39819,98 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.word_equipment_equip = {
+		tip = "设备"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.vote_lable_daily_task_title = {
 		tip = "每日任务"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.help_monopoly = {
+		tip = {
+			{
+				info = "活动说明："
+			},
+			{
+				info = "1.活动期间，玩家首日可获得4个骰子，此后每日24点可获得4个骰子；"
+			},
+			{
+				info = "2.玩家每投掷8次骰子，即可获得一个红包；"
+			},
+			{
+				info = "3.玩家获得的前7个红包为特殊红包（奖励丰厚），第8个及之后为普通红包；"
+			},
+			{
+				info = "4.活动期间，玩家还可以通过抚顺大冒险、鞍山绘图教室与厌战的特别训练活动中获得额外的骰子；"
+			},
+			{
+				info = "5.活动期间，玩家完成10圈大富翁游戏（第11次经过起点）即可获得金伯利换装【东煌之风】；"
+			},
+			{
+				info = "6.游戏中，根据玩家停留的格子可获得不同奖励，每次经过起点可获得200物资；"
+			},
+			{
+				info = "    ：获得一定数量物资；",
+				icon = {
+					path = "jinbi",
+					atlas = "attricon",
+					posY = 0,
+					scale = 0.19,
+					posX = 0
+				}
+			},
+			{
+				info = "    ：获得一定数量石油；",
+				icon = {
+					path = "shiyou",
+					atlas = "attricon",
+					posY = 0,
+					scale = 0.19,
+					posX = 0
+				}
+			},
+			{
+				info = "    ：触发随机事件；",
+				icon = {
+					path = "minyun",
+					atlas = "attricon",
+					posY = 0,
+					scale = 0.19,
+					posX = 0
+				}
+			},
+			{
+				info = "    ：触发随机奖励；",
+				icon = {
+					path = "daoju",
+					atlas = "attricon",
+					posY = 0,
+					scale = 0.19,
+					posX = 0
+				}
+			},
+			{
+				info = "    ：触发随机移动事件；",
+				icon = {
+					path = "teshu",
+					atlas = "attricon",
+					posY = 0,
+					scale = 0.19,
+					posX = 0
+				}
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.vote_lable_window_title = {
+		tip = "奖励一览"
 	}
 end)()
 
@@ -39716,14 +39945,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.vote_lable_window_title = {
-		tip = "奖励一览"
+	_G.pg.base.gametip.vote_lable_curr_title_1 = {
+		tip = "本轮投票"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.dont_remind_session = {
-		tip = "本次登录不再提示"
+	_G.pg.base.gametip.vote_lable_acc_title_1 = {
+		tip = "累计投票"
 	}
 end)()
 
@@ -39764,14 +39993,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.vote_lable_acc_title_1 = {
-		tip = "累计投票"
+	_G.pg.base.gametip.dorm3d_furnitrue_type_table = {
+		tip = "桌子"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.vote_lable_not_start = {
-		tip = "未开启"
+	_G.pg.base.gametip.dorm3d_furnitrue_type_couch = {
+		tip = "沙发"
 	}
 end)()
 
@@ -39784,18 +40013,6 @@ end)()
 (function()
 	_G.pg.base.gametip.propose_intimacy_tip = {
 		tip = "好感度达到100(当前$1)"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_furnitrue_type_table = {
-		tip = "桌子"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.dorm3d_furnitrue_type_couch = {
-		tip = "沙发"
 	}
 end)()
 
@@ -39833,12 +40050,6 @@ end)()
 				"下一次…也会努力的……"
 			}
 		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.tactics_recent_ship_label = {
-		tip = "最近学习"
 	}
 end)()
 
@@ -39897,6 +40108,12 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.tactics_recent_ship_label = {
+		tip = "最近学习"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.senran_pt_words_yan = {
 		tip = {
 			{
@@ -39918,6 +40135,43 @@ end)()
 			{
 				"1100003/pt5",
 				"辛苦了。能切实感受到变强，都多亏了指挥官啊。"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.senran_pt_words_feiniao = {
+		tip = {
+			{
+				"1100001/pt1",
+				"指挥官，你可算来了！"
+			},
+			{
+				"1100001/pt2",
+				"感觉有点紧张呢。"
+			},
+			{
+				"1100001/pt3",
+				"有好好出成果吗？"
+			},
+			{
+				"1100001/pt4",
+				"我还能继续努力！"
+			},
+			{
+				"1100001/pt5",
+				"今后也请你继续给予我指导和鞭策!"
+			}
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.senran_pt_help = {
+		tip = {
+			{
+				info = "活动时间：<color=#92fc63>11.23-12.7 维护 </color>\n1.活动期间，参与「忍者任务板」和「秘传忍法书」活动可获得<color=#92fc63>「忍指南」</color>。\n2.消耗「忍指南」提升各项属性，可获取联动角色<color=#92fc63>「焰」</color>及其他丰厚奖励。\n3.领取时间截止至<color=#92fc63>12月13日24时</color>。"
 			}
 		}
 	}
@@ -39954,24 +40208,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.senran_pt_help = {
-		tip = {
-			{
-				info = "活动时间：<color=#92fc63>11.23-12.7 维护 </color>\n1.活动期间，参与「忍者任务板」和「秘传忍法书」活动可获得<color=#92fc63>「忍指南」</color>。\n2.消耗「忍指南」提升各项属性，可获取联动角色<color=#92fc63>「焰」</color>及其他丰厚奖励。\n3.领取时间截止至<color=#92fc63>12月13日24时</color>。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.senran_pt_not_enough = {
-		tip = "<color=#92fc63>忍指南</color>不足"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.match_ui_room_type3 = {
-		tip = "已满员"
+	_G.pg.base.gametip.shan_luan_task_buff_default = {
+		tip = "？？？"
 	}
 end)()
 
@@ -39982,14 +40220,26 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.match_ui_room_type3 = {
+		tip = "已满员"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.skin_discount_desc = {
+		tip = "是否消耗$1*1 购买折后价 $2 的 $3"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.word_upgrade = {
 		tip = "突破"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.skin_exchange_timelimit = {
-		tip = "以下道具的可兑换列表将于$1维护后变更，请及时前往仓库使用 "
+	_G.pg.base.gametip.skin_exchange_title = {
+		tip = "可兑换换装"
 	}
 end)()
 
@@ -40012,60 +40262,20 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.skin_exchange_title = {
-		tip = "可兑换换装"
+	_G.pg.base.gametip.charge_scene_buy_confirm_backyard = {
+		tip = "是否使用<color=#72bc42>$1钻石</color>购买<color=#72bc42>$2</color>"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.skin_exchange_confirm = {
-		tip = "是否使用 <color=#92fc63>$1 *1</color> 兑换 <color=#92fc63>$2</color>"
+	_G.pg.base.gametip.commander_get_commander_coptyright = {
+		tip = "指挥喵管理中心——"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.guild_tech_tip = {
-		tip = {
-			{
-				info = "科技说明："
-			},
-			{
-				info = "1.大舰队科技可对指挥官港区提供一定的加成。"
-			},
-			{
-				info = "2.大舰队科技有<color=#92fc63>研发模式</color>和<color=#92fc63>通常模式</color>两个界面，通过页面右上角按钮切换。"
-			},
-			{
-				info = "3.研发模式下，舰队司令和副司令可以更换研发的大舰队科技，每天只能更换<color=#92fc63>1</color>次研发项目。"
-			},
-			{
-				info = "4.创建大舰队&系统更新后，研发项目默认选择为<color=#92fc63>大舰队成员席位扩充</color>，指挥官可自行更换。"
-			},
-			{
-				info = "5.大舰队科技的研发需要执行<color=#92fc63>军需筹备</color>，通过在<color=#92fc63>后勤处</color>完成<color=#92fc63>军需筹备</color>可以累计<color=#92fc63>项目筹备进度</color>，筹备完成后，对应大舰队科技等级提升。"
-			},
-			{
-				info = "6.研发模式下，所有成员均可查看项目筹备进度。"
-			},
-			{
-				info = "7.大舰队同时只能进行<color=#92fc63>1</color>项科技的研发项目筹备。"
-			},
-			{
-				info = "8.通常模式下，所有成员均可花费<color=#92fc63>舰队币</color>和<color=#92fc63>物资</color>学习大舰队已经研发的科技。"
-			},
-			{
-				info = "9.成员的大舰队科技等级只能提升到科技等级上限，科技等级上限由<color=#92fc63>当前大舰队</color>科技等级上限与公共舰队科技等级上限较高者决定。"
-			},
-			{
-				info = "10.<color=#92fc63>当前大舰队</color>科技需要达到对应的<color=#92fc63>活跃度</color>才可学习。不满足<color=#92fc63>当前大舰队</color>科技等级提升条件但未达到公共科技等级上限可以继续学习，但所需资源消耗为公共舰队科技消耗。"
-			},
-			{
-				info = "11.如果指挥官退出大舰队，已经习得的大舰队科技<color=#92fc63>等级保留</color>，加入新的大舰队后，对应科技将会<color=#92fc63>重新生效</color>，但不会超过所属舰队的科技等级上限。"
-			},
-			{
-				info = "12.如果指挥官不在任何一个大舰队内，则大舰队科技最多保留至公共舰队科技等级上限。"
-			}
-		}
+	_G.pg.base.gametip.win_condition_display_tuoli = {
+		tip = "任意舰队到达脱离点"
 	}
 end)()
 
@@ -40112,8 +40322,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.commander_tactical_ability = {
-		tip = "战术能力"
+	_G.pg.base.gametip.commander_command_ability = {
+		tip = "指挥能力"
 	}
 end)()
 
@@ -40130,20 +40340,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.commander_logistics_ability = {
-		tip = "后勤能力"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.commander_command_ability = {
-		tip = "指挥能力"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.auto_battle_end_status = {
-		tip = "计划作战<color=#92fc63>$1</color>次，实际完成作战<color=#92fc63>$2</color>次。"
+	_G.pg.base.gametip.commander_use_box_queue = {
+		tip = "培育队列"
 	}
 end)()
 
@@ -40154,20 +40352,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.equipment_equipmentScene_selectError_more = {
-		tip = "最多选择 <color=#92fc63>$1</color> 个装备"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.qiuqiu_count = {
-		tip = "目标pt："
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equip_info_12 = {
-		tip = "散布范围"
+	_G.pg.base.gametip.auto_battle_end_status = {
+		tip = "计划作战<color=#92fc63>$1</color>次，实际完成作战<color=#92fc63>$2</color>次。"
 	}
 end)()
 
@@ -40184,6 +40370,18 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.qiuqiu_count = {
+		tip = "目标pt："
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.equip_info_12 = {
+		tip = "散布范围"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.commander_choice_talent_2 = {
 		tip = "可选择天赋"
 	}
@@ -40192,6 +40390,18 @@ end)()
 (function()
 	_G.pg.base.gametip.commander_choice_talent_1 = {
 		tip = "选择要提升或者习得的天赋"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_skill_effect = {
+		tip = "技能效果"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.island_history_desc = {
+		tip = "*探索完当前区域所有节点可解锁隐藏宝藏的线索！"
 	}
 end)()
 
@@ -40275,8 +40485,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.island_history_desc = {
-		tip = "*探索完当前区域所有节点可解锁隐藏宝藏的线索！"
+	_G.pg.base.gametip.commander_subtile_talent = {
+		tip = "天赋加成"
 	}
 end)()
 
@@ -40337,8 +40547,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.commander_subtile_ablity = {
-		tip = "能力加成"
+	_G.pg.base.gametip.word_talent = {
+		tip = "天赋"
 	}
 end)()
 
@@ -40361,14 +40571,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.word_talent = {
-		tip = "天赋"
+	_G.pg.base.gametip.commandercat_label_custom_name = {
+		tip = "自定义名称"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.commandercat_label_display_name = {
-		tip = "自定义名称"
+	_G.pg.base.gametip.commandercat_label_raw_name = {
+		tip = "原始名称"
 	}
 end)()
 
@@ -40391,8 +40601,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.commandercat_label_raw_name = {
-		tip = "原始名称"
+	_G.pg.base.gametip.roll_ending_tip1 = {
+		tip = "终幕已然显现，请前往古堡1F与2F中完成调查"
 	}
 end)()
 
@@ -40409,8 +40619,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.guild_shop_flash_success = {
-		tip = "刷新成功"
+	_G.pg.base.gametip.roll_reward_got = {
+		tip = "已领取"
 	}
 end)()
 
@@ -40421,8 +40631,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.roll_ending_tip1 = {
-		tip = "终幕已然显现，请前往古堡1F与2F中完成调查"
+	_G.pg.base.gametip.roll_card_info = {
+		tip = "基本信息"
 	}
 end)()
 
@@ -40439,8 +40649,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.roll_reward_got = {
-		tip = "已领取"
+	_G.pg.base.gametip.roll_noname = {
+		tip = "姓名不能为空"
 	}
 end)()
 
@@ -40457,8 +40667,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.roll_card_info = {
-		tip = "基本信息"
+	_G.pg.base.gametip.roll_unlock = {
+		tip = "— 调查古堡解锁全部剧情后，可以解锁随机生成角色卡功能 —"
 	}
 end)()
 
@@ -40475,8 +40685,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.roll_unlock = {
-		tip = "— 调查古堡解锁全部剧情后，可以解锁随机生成角色卡功能 —"
+	_G.pg.base.gametip.roll_reward_word2 = {
+		tip = "第一幕"
 	}
 end)()
 
@@ -40487,14 +40697,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.roll_reward_tip = {
-		tip = "已完成$1/$2"
+	_G.pg.base.gametip.roll_reward_word1 = {
+		tip = "序幕"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.roll_reward_word2 = {
-		tip = "第一幕"
+	_G.pg.base.gametip.roll_notimes = {
+		tip = "骰子数量不足，前往活动获取"
 	}
 end)()
 
@@ -40511,8 +40721,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.roll_notimes = {
-		tip = "骰子数量不足，前往活动获取"
+	_G.pg.base.gametip.roll_room17 = {
+		tip = "后花园"
 	}
 end)()
 
@@ -40590,8 +40800,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.roll_room9 = {
-		tip = "宴会厅"
+	_G.pg.base.gametip.roll_room7 = {
+		tip = "餐厅"
 	}
 end)()
 
@@ -40608,14 +40818,54 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.roll_room7 = {
-		tip = "餐厅"
+	_G.pg.base.gametip.guild_tech_tip = {
+		tip = {
+			{
+				info = "科技说明："
+			},
+			{
+				info = "1.大舰队科技可对指挥官港区提供一定的加成。"
+			},
+			{
+				info = "2.大舰队科技有<color=#92fc63>研发模式</color>和<color=#92fc63>通常模式</color>两个界面，通过页面右上角按钮切换。"
+			},
+			{
+				info = "3.研发模式下，舰队司令和副司令可以更换研发的大舰队科技，每天只能更换<color=#92fc63>1</color>次研发项目。"
+			},
+			{
+				info = "4.创建大舰队&系统更新后，研发项目默认选择为<color=#92fc63>大舰队成员席位扩充</color>，指挥官可自行更换。"
+			},
+			{
+				info = "5.大舰队科技的研发需要执行<color=#92fc63>军需筹备</color>，通过在<color=#92fc63>后勤处</color>完成<color=#92fc63>军需筹备</color>可以累计<color=#92fc63>项目筹备进度</color>，筹备完成后，对应大舰队科技等级提升。"
+			},
+			{
+				info = "6.研发模式下，所有成员均可查看项目筹备进度。"
+			},
+			{
+				info = "7.大舰队同时只能进行<color=#92fc63>1</color>项科技的研发项目筹备。"
+			},
+			{
+				info = "8.通常模式下，所有成员均可花费<color=#92fc63>舰队币</color>和<color=#92fc63>物资</color>学习大舰队已经研发的科技。"
+			},
+			{
+				info = "9.成员的大舰队科技等级只能提升到科技等级上限，科技等级上限由<color=#92fc63>当前大舰队</color>科技等级上限与公共舰队科技等级上限较高者决定。"
+			},
+			{
+				info = "10.<color=#92fc63>当前大舰队</color>科技需要达到对应的<color=#92fc63>活跃度</color>才可学习。不满足<color=#92fc63>当前大舰队</color>科技等级提升条件但未达到公共科技等级上限可以继续学习，但所需资源消耗为公共舰队科技消耗。"
+			},
+			{
+				info = "11.如果指挥官退出大舰队，已经习得的大舰队科技<color=#92fc63>等级保留</color>，加入新的大舰队后，对应科技将会<color=#92fc63>重新生效</color>，但不会超过所属舰队的科技等级上限。"
+			},
+			{
+				info = "12.如果指挥官不在任何一个大舰队内，则大舰队科技最多保留至公共舰队科技等级上限。"
+			}
+		}
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.roll_room4 = {
-		tip = "中庭"
+	_G.pg.base.gametip.roll_room1 = {
+		tip = "佣人休息室"
 	}
 end)()
 
@@ -40638,8 +40888,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.charge_scene_buy_confirm_backyard = {
-		tip = "是否使用<color=#72bc42>$1钻石</color>购买<color=#72bc42>$2</color>"
+	_G.pg.base.gametip.ship_formationUI_changeFormationError_flag = {
+		tip = "尝试切换阵型出错，请检查阵型枚举！"
 	}
 end)()
 
@@ -40668,8 +40918,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.word_status_inPVP = {
-		tip = "演习中"
+	_G.pg.base.gametip.vote_final_rule2 = {
+		tip = "一期投票文案废弃废弃废弃 看到这个需要检查   将根据决赛排名优先制作角色的誓约换装（如果获得冠军的角色已有誓约换装，原则上誓约制作权顺延一位）"
 	}
 end)()
 
@@ -40680,8 +40930,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.ship_formationUI_changeFormationError_flag = {
-		tip = "尝试切换阵型出错，请检查阵型枚举！"
+	_G.pg.base.gametip.sail_boat_equip_tip_2 = {
+		tip = "<color=#E3CEAF>威力中等装填速度中等的火炮</color>\n<color=#F1B969>装备后舰艇航速降低</color>"
 	}
 end)()
 
@@ -40710,8 +40960,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.sail_boat_equip_tip_2 = {
-		tip = "<color=#E3CEAF>威力中等装填速度中等的火炮</color>\n<color=#F1B969>装备后舰艇航速降低</color>"
+	_G.pg.base.gametip.equipcode_share_errorcode7 = {
+		tip = "今天已经分享过该船的配装方案了"
 	}
 end)()
 
@@ -40728,8 +40978,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.equipcode_share_ruletips = {
-		tip = "请选择两个标签，确定后将配装方案分享至服务器"
+	_G.pg.base.gametip.equipcode_export_success = {
+		tip = "成功复制装备码"
 	}
 end)()
 
@@ -40740,8 +40990,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.equipcode_export_success = {
-		tip = "成功复制装备码"
+	_G.pg.base.gametip.win_condition_display_qijian = {
+		tip = "击破敌方旗舰"
 	}
 end)()
 
@@ -40770,14 +41020,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.equipcode_level_unmatched = {
-		tip = "等级不符"
+	_G.pg.base.gametip.equipcode_dislike_success = {
+		tip = "举报成功"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.equipcode_report_warning = {
-		tip = "短期内大量异常举报可能导致该功能被禁用 "
+	_G.pg.base.gametip.equipcode_like_success = {
+		tip = "点赞成功"
 	}
 end)()
 
@@ -40790,18 +41040,6 @@ end)()
 (function()
 	_G.pg.base.gametip.world_automode_start_tip5 = {
 		tip = "当前海域中无法启用，请先前往安全海域"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equipcode_dislike_success = {
-		tip = "举报成功"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.equipcode_like_success = {
-		tip = "点赞成功"
 	}
 end)()
 
@@ -40836,6 +41074,18 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.equip_share_label_7 = {
+		tip = "主线攻略"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.courtyard_label_rest = {
+		tip = "休息"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.sp_no_quota = {
 		tip = "SP关卡每日挑战次数已达上限"
 	}
@@ -40854,8 +41104,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.equip_share_label_7 = {
-		tip = "主线攻略"
+	_G.pg.base.gametip.level_scene_title_word_3 = {
+		tip = "制空值:"
 	}
 end)()
 
@@ -40894,8 +41144,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.level_scene_title_word_3 = {
-		tip = "制空值:"
+	_G.pg.base.gametip.backyard_backyardShipInfoMediator_error_noFood = {
+		tip = "没有足够的食物"
 	}
 end)()
 
@@ -40918,8 +41168,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.courtyard_label_go = {
-		tip = "前往"
+	_G.pg.base.gametip.mail_toggle_off = {
+		tip = "OFF"
 	}
 end)()
 
@@ -40930,14 +41180,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.mail_toggle_off = {
-		tip = "OFF"
+	_G.pg.base.gametip.ship_remould_warning_201534 = {
+		tip = "此次改造操作后<color=#92fc63>【主炮底座+1】</color>\n是否确认继续操作？"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.courtyard_label_cancel_share = {
-		tip = "取消分享"
+	_G.pg.base.gametip.courtyard_label_detail = {
+		tip = "详情"
 	}
 end)()
 
@@ -40960,8 +41210,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.courtyard_label_detail = {
-		tip = "详情"
+	_G.pg.base.gametip.courtyard_label_system_theme = {
+		tip = "系统主题"
 	}
 end)()
 
@@ -40996,14 +41246,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.jiujiu_expedition_reward_tip = {
-		tip = "完成手册收集后可领取奖励"
+	_G.pg.base.gametip.courtyard_label_custom_theme = {
+		tip = "自定义主题"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.courtyard_label_system_theme = {
-		tip = "系统主题"
+	_G.pg.base.gametip.words_desc_change_settings = {
+		tip = "更改二级密码限制范围需要输入密码确认"
 	}
 end)()
 
@@ -41038,18 +41288,6 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.courtyard_label_custom_theme = {
-		tip = "自定义主题"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.words_desc_change_settings = {
-		tip = "更改二级密码限制范围需要输入密码确认"
-	}
-end)()
-
-(function()
 	_G.pg.base.gametip.courtyard_label_time = {
 		tip = "时间"
 	}
@@ -41058,6 +41296,18 @@ end)()
 (function()
 	_G.pg.base.gametip.courtyard_label_filter = {
 		tip = "筛选"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.courtyard_label_save_theme = {
+		tip = "保存主题"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.courtyard_label_save = {
+		tip = "保存"
 	}
 end)()
 
@@ -41074,8 +41324,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.courtyard_label_save = {
-		tip = "保存"
+	_G.pg.base.gametip.courtyard_label_placed_furniture = {
+		tip = "已放入家具"
 	}
 end)()
 
@@ -41092,14 +41342,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.courtyard_label_clear = {
-		tip = "清空"
+	_G.pg.base.gametip.courtyard_label_exp_addition = {
+		tip = "经验加成 "
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.courtyard_label_placed_furniture = {
-		tip = "已放入家具"
+	_G.pg.base.gametip.playerinfo_ship_is_already_flagship = {
+		tip = "该船已经是秘书舰"
 	}
 end)()
 
@@ -41110,8 +41360,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.courtyard_label_exp_addition = {
-		tip = "经验加成 "
+	_G.pg.base.gametip.courtyard_label_capacity = {
+		tip = "食量"
 	}
 end)()
 
@@ -41134,8 +41384,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.courtyard_label_rest = {
-		tip = "休息"
+	_G.pg.base.gametip.word_status_inSupportFleet = {
+		tip = "支援舰队中"
 	}
 end)()
 
@@ -41148,56 +41398,6 @@ end)()
 (function()
 	_G.pg.base.gametip.AnniversaryNineCoreActivity_subtitle_1 = {
 		tip = "奢华！享梦！浮金湾！"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.word_status_inSupportFleet = {
-		tip = "支援舰队中"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.world_boss_help_meta = {
-		tip = {
-			{
-				info = "信标·META功能说明\n\n1. <color=#92fc63>2026.12.10-2027.3.11</color>期间限时开放「可怖·META」的挑战，在此期间指挥官可挑战「可怖·META」累计其同步值获取<color=#92fc63>「可怖·META」角色</color>及其他丰厚奖励\n<color=#ff5c5c>注意：同步值将于时间结束后消失</color>\n\n2.「信标数据」获取与解析\n·指挥官可通过在大型作战中获取「信标数据」，达到指定数据量后进行解析并发现特定信标\n·每日最多可获取 <color=#92fc63>200</color>点，每日0点刷新可获取点数，尚未使用的「信标数据」将会保留。\n·每次解析「信标数据」所需量为<color=#92fc63>100</color>点\n\n3.挑战自己解析的信标\n·第一次挑战自己解析的信标不会消耗石油，从第二次开始，随着挑战次数的增加，每次挑战消耗的石油会从<color=#92fc63>40</color>点逐渐减少至<color=#92fc63>0</color>点。(不会消耗挑战次数)\n·当信标HP归零后视为战斗胜利，指挥官可以领取大量角色同步值奖励。\n·每个被解析的信标只会存在<color=#92fc63>24小时</color>，过期后将会消失，记得向其他指挥官请求支援哦。\n·每次挑战成功后，信标的强度将会提升1阶段，总计15阶段。随着阶段提升，战斗奖励也会提升。\n\n4.挑战其他信标\n·在信标列表界面可以挑战其他指挥官发起求助的信标，参与其他指挥官发布的信标战斗结束后，将会根据造成的伤害程度<color=#92fc63>立刻获得角色同步值奖励</color>。\n·每次挑战需要消耗1点挑战次数，不需要消耗石油\n·每日拥有总计<color=#92fc63>3</color>点挑战次数，每日0点重置\n·同一个信标最多能允许累计30位指挥官进行挑战\n\n5.战斗说明\n·挑战信标可怖·META暂不可使用指挥喵与潜艇\n·战斗结算时不会获得经验值，不会影响舰船心情值\n·战斗中不可中途退出，如果出现网络波动导致掉线的情况：\n①挑战自己解析的信标时将会消耗40点石油(非第一次挑战)，且不会计算已造成的伤害\n②挑战信标列表中的信标时将会消耗挑战次数且无法获得任何奖励\n <color=#92fc63>请在参与作战时保持网络环境畅通</color>\n\n6.火力支援\n随着信标可怖·META挑战的进行，从第31天开始，即2027.1.10~2027.3.11期间，舰队挑战「可怖·META」时将会获得一次额外火力支援。火力支援会对敌人造成伤害，并为敌人施加一个持续伤害的特殊状态（不受任何加成效果影响）。随着本期信标可怖·META开放的日期增加，火力支援提供的伤害也会增加。\n※此支援只会在指挥官自己发现的信标可怖·META战斗中出现，每次挑战均会触发。"
-			}
-		}
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.help_supportfleet_16 = {
-		tip = {
-			{
-				icon = {
-					atlas = "helpbg/supportfleet_help1",
-					path = ""
-				}
-			},
-			{
-				icon = {
-					atlas = "helpbg/supportfleet_help_16",
-					path = ""
-				}
-			},
-			disableScroll = true,
-			pageMode = true,
-			ImageMode = true,
-			defaultpage = 1,
-			windowSize = {
-				x = 1263,
-				y = 873
-			},
-			windowPos = {
-				y = -70
-			},
-			helpSize = {
-				x = 1176,
-				y = 1024
-			}
-		}
 	}
 end)()
 
@@ -41236,8 +41436,30 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.world_boss_help_meta = {
+		tip = {
+			{
+				info = "信标·META功能说明\n\n1. <color=#92fc63>2026.12.10-2027.3.11</color>期间限时开放「可怖·META」的挑战，在此期间指挥官可挑战「可怖·META」累计其同步值获取<color=#92fc63>「可怖·META」角色</color>及其他丰厚奖励\n<color=#ff5c5c>注意：同步值将于时间结束后消失</color>\n\n2.「信标数据」获取与解析\n·指挥官可通过在大型作战中获取「信标数据」，达到指定数据量后进行解析并发现特定信标\n·每日最多可获取 <color=#92fc63>200</color>点，每日0点刷新可获取点数，尚未使用的「信标数据」将会保留。\n·每次解析「信标数据」所需量为<color=#92fc63>100</color>点\n\n3.挑战自己解析的信标\n·第一次挑战自己解析的信标不会消耗石油，从第二次开始，随着挑战次数的增加，每次挑战消耗的石油会从<color=#92fc63>40</color>点逐渐减少至<color=#92fc63>0</color>点。(不会消耗挑战次数)\n·当信标HP归零后视为战斗胜利，指挥官可以领取大量角色同步值奖励。\n·每个被解析的信标只会存在<color=#92fc63>24小时</color>，过期后将会消失，记得向其他指挥官请求支援哦。\n·每次挑战成功后，信标的强度将会提升1阶段，总计15阶段。随着阶段提升，战斗奖励也会提升。\n\n4.挑战其他信标\n·在信标列表界面可以挑战其他指挥官发起求助的信标，参与其他指挥官发布的信标战斗结束后，将会根据造成的伤害程度<color=#92fc63>立刻获得角色同步值奖励</color>。\n·每次挑战需要消耗1点挑战次数，不需要消耗石油\n·每日拥有总计<color=#92fc63>3</color>点挑战次数，每日0点重置\n·同一个信标最多能允许累计30位指挥官进行挑战\n\n5.战斗说明\n·挑战信标可怖·META暂不可使用指挥喵与潜艇\n·战斗结算时不会获得经验值，不会影响舰船心情值\n·战斗中不可中途退出，如果出现网络波动导致掉线的情况：\n①挑战自己解析的信标时将会消耗40点石油(非第一次挑战)，且不会计算已造成的伤害\n②挑战信标列表中的信标时将会消耗挑战次数且无法获得任何奖励\n <color=#92fc63>请在参与作战时保持网络环境畅通</color>\n\n6.火力支援\n随着信标可怖·META挑战的进行，从第31天开始，即2027.1.10~2027.3.11期间，舰队挑战「可怖·META」时将会获得一次额外火力支援。火力支援会对敌人造成伤害，并为敌人施加一个持续伤害的特殊状态（不受任何加成效果影响）。随着本期信标可怖·META开放的日期增加，火力支援提供的伤害也会增加。\n※此支援只会在指挥官自己发现的信标可怖·META战斗中出现，每次挑战均会触发。"
+			}
+		}
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.shipyard_button_1 = {
 		tip = "敬请期待"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.shipyard_phase_2 = {
+		tip = "废弃"
+	}
+end)()
+
+(function()
+	_G.pg.base.gametip.commander_main_pos = {
+		tip = "司令位"
 	}
 end)()
 
@@ -41254,8 +41476,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.levelscene_airexpel_select_confirm_down = {
-		tip = "发布指令：将<color=#92fc63>$1</color>向<color=#92fc63>下</color>驱离一格，是否确认"
+	_G.pg.base.gametip.levelscene_airexpel_select_confirm_left = {
+		tip = "发布指令：将<color=#92fc63>$1</color>向<color=#92fc63>左</color>驱离一格，是否确认"
 	}
 end)()
 
@@ -41266,14 +41488,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.levelscene_airexpel_select_confirm_left = {
-		tip = "发布指令：将<color=#92fc63>$1</color>向<color=#92fc63>左</color>驱离一格，是否确认"
+	_G.pg.base.gametip.levelscene_airexpel_select_enemy = {
+		tip = "只能选择敌方舰队作为目标"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.levelscene_airexpel_outrange = {
-		tip = "目标点不在驱离范围内"
+	_G.pg.base.gametip.levelscene_airexpel_cancel = {
+		tip = "取消驱逐"
 	}
 end)()
 
@@ -41284,8 +41506,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.levelscene_airexpel_select_enemy = {
-		tip = "只能选择敌方舰队作为目标"
+	_G.pg.base.gametip.guild_exist_activation_tech = {
+		tip = "同时只能研发一个舰队科技"
 	}
 end)()
 
@@ -41302,8 +41524,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.levelscene_airexpel_cancel = {
-		tip = "取消驱逐"
+	_G.pg.base.gametip.levelscene_deploy_submarine = {
+		tip = "确认部署"
 	}
 end)()
 
@@ -41326,8 +41548,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.guild_exist_activation_tech = {
-		tip = "同时只能研发一个舰队科技"
+	_G.pg.base.gametip.equipskin_typewrong_en = {
+		tip = "GEAR SKIN UNAVAILABLE"
 	}
 end)()
 
@@ -41354,8 +41576,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.equipskin_typewrong_en = {
-		tip = "GEAR SKIN UNAVAILABLE"
+	_G.pg.base.gametip.flagship_display_mode_cg_3 = {
+		tip = "均显示"
 	}
 end)()
 
@@ -41366,14 +41588,14 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.child_unlock_bag = {
-		tip = "背包"
+	_G.pg.base.gametip.child_unlock_attr3 = {
+		tip = "能力"
 	}
 end)()
 
 (function()
-	_G.pg.base.gametip.child_unlock_attr3 = {
-		tip = "能力"
+	_G.pg.base.gametip.child_unlock_ending = {
+		tip = "结局"
 	}
 end)()
 
@@ -41390,8 +41612,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.child_unlock_ending = {
-		tip = "结局"
+	_G.pg.base.gametip.charge_items_title = {
+		tip = "获得以下道具"
 	}
 end)()
 
@@ -41404,12 +41626,6 @@ end)()
 (function()
 	_G.pg.base.gametip.dal_story_tip1 = {
 		tip = "解锁剧情并阅读后\n可获取奖励"
-	}
-end)()
-
-(function()
-	_G.pg.base.gametip.child_unlock_tip = {
-		tip = "解锁"
 	}
 end)()
 
@@ -41438,6 +41654,12 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.gametip.child_date_text4 = {
+		tip = "数据准备"
+	}
+end)()
+
+(function()
 	_G.pg.base.gametip.activity_hit_monster_erro = {
 		tip = "攻击失败"
 	}
@@ -41450,8 +41672,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.child_date_text4 = {
-		tip = "数据准备"
+	_G.pg.base.gametip.sort_intimacy = {
+		tip = "好感"
 	}
 end)()
 
@@ -41462,8 +41684,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.sort_intimacy = {
-		tip = "好感"
+	_G.pg.base.gametip.child_date_text1 = {
+		tip = "居家阶段"
 	}
 end)()
 
@@ -41498,8 +41720,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.child_task_system_type2 = {
-		tip = "成长"
+	_G.pg.base.gametip.child_attr_name2 = {
+		tip = "能力"
 	}
 end)()
 
@@ -41510,8 +41732,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.child_attr_name1 = {
-		tip = "属性"
+	_G.pg.base.gametip.child_plan_skip = {
+		tip = "跳过行程动画"
 	}
 end)()
 
@@ -41522,8 +41744,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.beach_guard_m_atk = {
-		tip = "能够使用烟花进行攻击！"
+	_G.pg.base.gametip.item_type13_tip2 = {
+		tip = "兑换列表"
 	}
 end)()
 
@@ -42594,8 +42816,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.guild_shop_title = {
-		tip = "舰队"
+	_G.pg.base.gametip.CarRacingGame_Pause_Text = {
+		tip = "继续游戏"
 	}
 end)()
 
@@ -50696,8 +50918,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.blueprint_stop_success = {
-		tip = "中止研发成功"
+	_G.pg.base.gametip.cg_skin_title = {
+		tip = "映像"
 	}
 end)()
 
@@ -52836,12 +53058,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.decodegame_gametip = {
-		tip = {
-			{
-				info = "活动简介：\n 1.活动期间，完成七日活动任务，可以获得情报点，最多可获得60点 \n 2.每次点击情报页的单元格进行破译，需要消耗1点情报点\n 3.完成一定次数的情报破译即可获得如下奖励：\n 完成10次：物资*1000\n 完成20次：T3通用改造部件*5\n 完成30次：物资*1000\n 完成40次：T3攻击教材*2\n 完成50次：T3随机改造图纸*2\n 完成60次：T3支援教材*2 \n 4.3张情报页全部破译后，会出现密码页按钮，点击密码页按钮可进入解密模式，解密模式下再次点击情报页可进行比对，比对后每张情报页可以获取三个密码，点击密码所在单元格可进行输入，<color=#92fc63>9位密码全部输入正确后可获取最终奖励</color>\n5.9位密码每3个为一组，每组密码都属于同一张情报页\n6.当密码输入错误时，左侧红灯会亮起，当密码输入正确时，右侧绿灯会亮起，同时将密码保存在密码框中"
-			}
-		}
+	_G.pg.base.gametip.carracing_minigame_ranktext = {
+		tip = "当前排名"
 	}
 end)()
 
@@ -54800,8 +55018,8 @@ end)()
 end)()
 
 (function()
-	_G.pg.base.gametip.world_automode_setting_all_2_2 = {
-		tip = "满100点提示"
+	_G.pg.base.gametip.chapter_tip_change_special_off = {
+		tip = "当前不满足特殊阵型条件，已自动切换至$1"
 	}
 end)()
 

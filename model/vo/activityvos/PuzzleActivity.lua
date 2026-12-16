@@ -22,4 +22,15 @@ function var_0_0.GetPicturePuzzleIds(arg_1_0)
 	return var_1_2
 end
 
+function var_0_0.readyToAchieve(arg_2_0)
+	local var_2_0 = arg_2_0.id
+	local var_2_1 = pg.activity_event_picturepuzzle[var_2_0]
+
+	if arg_2_0:getConfig("config_id") == PuzzleActivity.CONFIG_ID_TYPE.EASTER_EGG then
+		return arg_2_0.data1 == 0 and #arg_2_0.data2_list >= #var_2_1.pickup_picturepuzzle
+	end
+
+	return var_0_0.super.readyToAchieve(arg_2_0)
+end
+
 return var_0_0

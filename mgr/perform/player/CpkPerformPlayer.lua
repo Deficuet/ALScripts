@@ -44,8 +44,8 @@ function var_0_0.Play(arg_3_0, arg_3_1, arg_3_2, arg_3_3)
 	local var_3_1 = arg_3_1.param[2] or 3
 
 	if checkABExist("educateanim/" .. var_3_0) then
-		LoadAnyAsync("educateanim/" .. var_3_0, "", nil, function(arg_4_0)
-			setParent(arg_4_0, arg_3_0.root)
+		LoadAnyAsync("educateanim/" .. var_3_0, "", typeof(GameObject), function(arg_4_0)
+			setParent(arg_4_0, arg_3_0.cpkParentTF)
 			setActive(arg_3_0.bgTF, true)
 
 			arg_3_0.player = arg_4_0.transform:Find("usm"):GetComponent(typeof(CriManaCpkUI))

@@ -268,7 +268,7 @@ function var_0_0.GetDockYardShipAndNotInRandom(arg_22_0)
 		local var_22_2 = getProxy(BayProxy):getRawData()
 
 		for iter_22_2, iter_22_3 in pairs(var_22_2) do
-			if not var_22_1[iter_22_3.id] and not iter_22_3:isActivityNpc() then
+			if not var_22_1[iter_22_3.id] then
 				table.insert(arg_22_0.dockyardShips, iter_22_3)
 			end
 		end

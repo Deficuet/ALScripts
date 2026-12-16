@@ -124,10 +124,6 @@ end
 function var_0_0.RefreshPainting(arg_17_0)
 	arg_17_0.paintingDefaultAngle = arg_17_0.uiPaintingTf.localEulerAngles
 
-	if arg_17_0.shipVO then
-		retPaintingPrefab(arg_17_0.uiPaintingTf, arg_17_0.shipVO:getPainting())
-	end
-
 	local var_17_0 = arg_17_0.selectedID
 	local var_17_1 = pg.activity_chasing_character[var_17_0]
 	local var_17_2 = ShipGroup.getDefaultShipConfig(pg.ship_skin_template[var_17_1.skin_id].ship_group).id
@@ -137,12 +133,17 @@ function var_0_0.RefreshPainting(arg_17_0)
 		skin_id = var_17_1.skin_id
 	})
 
-	setPaintingPrefabAsync(arg_17_0.uiPaintingTf, var_17_3:getPainting(), "chuanwu", function()
+	arg_17_0._loader:GetPaintingPrefab({
+		arg_17_0.uiPaintingTf,
+		var_17_3:getPainting(),
+		"chuanwu",
+		[6] = {
+			skinID = var_17_3:getSkinId(),
+			rotateZ = arg_17_0.paintingDefaultAngle.z
+		}
+	}, true, function()
 		arg_17_0:RefreshPaintingColor()
-	end, {
-		skinID = var_17_3:getSkinId(),
-		rotateZ = arg_17_0.paintingDefaultAngle.z
-	})
+	end)
 end
 
 function var_0_0.RefreshPaintingColor(arg_19_0)
@@ -278,9 +279,7 @@ function var_0_0.HideHireProcess(arg_32_0, arg_32_1)
 end
 
 function var_0_0.willExit(arg_33_0)
-	if arg_33_0.shipVO then
-		retPaintingPrefab(arg_33_0.uiPaintingTf, arg_33_0.shipVO:getPainting())
-	end
+	arg_33_0._loader:RemoveInst(arg_33_0.uiPaintingTf)
 
 	for iter_33_0, iter_33_1 in ipairs(arg_33_0.eventIDList) do
 		arg_33_0:disconnect(iter_33_1)

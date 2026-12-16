@@ -37,7 +37,7 @@ end
 function var_0_0.IsUsingVulkan()
 	local var_6_0 = var_0_0.GetCurGraphApi()
 
-	return string.find(string.lower(var_6_0), "vulkan")
+	return string.find(string.lower(var_6_0), "vulkan", 1, true) ~= nil
 end
 
 function var_0_0.IsUsingOpenGL()

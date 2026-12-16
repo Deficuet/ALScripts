@@ -140,49 +140,46 @@ function var_0_0.flush(arg_7_0)
 		end
 
 		flushShipCard(arg_7_0.tr, var_7_0)
-
-		local var_7_2 = var_7_0:isActivityNpc()
-
-		setActive(arg_7_0.npc, var_7_2)
+		UpdateNpcTag(arg_7_0.npc, var_7_0)
 
 		if arg_7_0.lock then
 			arg_7_0.lock.gameObject:SetActive(var_7_0:GetLockState() == Ship.LOCK_STATE_LOCK)
 		end
 
-		local var_7_3 = var_7_0.energy <= Ship.ENERGY_MID
+		local var_7_2 = var_7_0.energy <= Ship.ENERGY_MID
 
-		if var_7_3 then
-			local var_7_4 = LoadSprite("energy", var_7_0:getEnergyPrint())
+		if var_7_2 then
+			local var_7_3 = LoadSprite("energy", var_7_0:getEnergyPrint())
 
-			if not var_7_4 then
+			if not var_7_3 then
 				warning("找不到疲劳")
 			end
 
-			setImageSprite(arg_7_0.energyTF, var_7_4)
+			setImageSprite(arg_7_0.energyTF, var_7_3)
 		end
 
-		setActive(arg_7_0.energyTF, var_7_3)
+		setActive(arg_7_0.energyTF, var_7_2)
 		setText(arg_7_0.nameTF, var_7_0:GetColorName(shortenString(var_7_0:getName(), PLATFORM_CODE == PLATFORM_US and 6 or 7)))
 
-		local var_7_5
+		local var_7_4
 
 		if var_7_0.user then
-			local var_7_6 = Clone(var_7_0)
+			local var_7_5 = Clone(var_7_0)
 
-			var_7_6.id = GuildAssaultFleet.GetRealId(var_7_6.id)
-			var_7_5 = ShipStatus.ShipStatusToTag(var_7_6, arg_7_0.hideTagFlags)
+			var_7_5.id = GuildAssaultFleet.GetRealId(var_7_5.id)
+			var_7_4 = ShipStatus.ShipStatusToTag(var_7_5, arg_7_0.hideTagFlags)
 		else
-			var_7_5 = ShipStatus.ShipStatusToTag(var_7_0, arg_7_0.hideTagFlags)
+			var_7_4 = ShipStatus.ShipStatusToTag(var_7_0, arg_7_0.hideTagFlags)
 		end
 
-		if var_7_5 then
-			arg_7_0.iconStatusTxt.text = var_7_5[3]
+		if var_7_4 then
+			arg_7_0.iconStatusTxt.text = var_7_4[3]
 
-			LoadSpriteAsync(var_7_5[1], var_7_5[2], function(arg_8_0)
+			LoadSpriteAsync(var_7_4[1], var_7_4[2], function(arg_8_0)
 				setImageSprite(arg_7_0.iconStatus, arg_8_0, true)
 				setActive(arg_7_0.iconStatus, true)
 
-				if var_7_5[1] == "shipstatus" then
+				if var_7_4[1] == "shipstatus" then
 					arg_7_0.iconStatus.sizeDelta = Vector2(195, 36)
 					arg_7_0.iconStatusTxt.fontSize = 30
 				end

@@ -5317,6 +5317,43 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.shop_template[31915] = {
+		collaboration_skin_time = "",
+		package_sort_id = 0,
+		group = 0,
+		type = 2,
+		second_text = "",
+		first_text = "",
+		first_icon = "",
+		desc = "7000物资兑换1个浪漫心意外观箱",
+		group_limit = 0,
+		time_second = 0,
+		resource_type = 1,
+		group_buy_count = 0,
+		tag = 0,
+		limit_args2 = "",
+		type_order = 0,
+		order = 0,
+		genre = "shopping_street",
+		akashi_pick = 0,
+		time = "always",
+		package_tag = "",
+		num = 1,
+		discount = 0,
+		group_type = 0,
+		id = 31915,
+		resource_num = 7000,
+		package_tag_open = 0,
+		discount_time = {},
+		limit_args = {},
+		effect_args = {
+			30391
+		},
+		time_new = {}
+	}
+end)()
+
+(function()
 	_G.pg.base.shop_template[31916] = {
 		collaboration_skin_time = "",
 		package_sort_id = 0,
@@ -41832,6 +41869,487 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.shop_template[60906] = {
+		collaboration_skin_time = "",
+		package_sort_id = 0,
+		group = 0,
+		type = 2,
+		second_text = "",
+		first_text = "",
+		first_icon = "",
+		desc = "300钻石购买换装抵扣礼包（20261216，空想）",
+		group_limit = 0,
+		time_second = 0,
+		resource_type = 14,
+		group_buy_count = 0,
+		tag = 2,
+		limit_args2 = "",
+		type_order = 0,
+		order = 0,
+		genre = "gift_package",
+		akashi_pick = 0,
+		package_tag = "",
+		num = 1,
+		discount = 0,
+		group_type = 0,
+		id = 60906,
+		resource_num = 300,
+		package_tag_open = 0,
+		discount_time = {},
+		limit_args = {
+			{
+				"level",
+				80
+			},
+			{
+				"time",
+				1
+			}
+		},
+		effect_args = {
+			68412
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					16
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2026,
+					12,
+					23
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		time_new = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.shop_template[60907] = {
+		collaboration_skin_time = "",
+		package_sort_id = 0,
+		group = 0,
+		type = 2,
+		second_text = "",
+		first_text = "",
+		first_icon = "",
+		desc = "300钻石购买换装抵扣礼包（20261216，阿尔比恩）",
+		group_limit = 0,
+		time_second = 0,
+		resource_type = 14,
+		group_buy_count = 0,
+		tag = 2,
+		limit_args2 = "",
+		type_order = 0,
+		order = 0,
+		genre = "gift_package",
+		akashi_pick = 0,
+		package_tag = "",
+		num = 1,
+		discount = 0,
+		group_type = 0,
+		id = 60907,
+		resource_num = 300,
+		package_tag_open = 0,
+		discount_time = {},
+		limit_args = {
+			{
+				"level",
+				80
+			},
+			{
+				"time",
+				1
+			}
+		},
+		effect_args = {
+			68413
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					16
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2026,
+					12,
+					23
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		time_new = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.shop_template[60908] = {
+		collaboration_skin_time = "",
+		package_sort_id = 0,
+		group = 0,
+		type = 2,
+		second_text = "",
+		first_text = "",
+		first_icon = "",
+		desc = "300钻石购买换装抵扣礼包（20261216，诺曼底）",
+		group_limit = 0,
+		time_second = 0,
+		resource_type = 14,
+		group_buy_count = 0,
+		tag = 2,
+		limit_args2 = "",
+		type_order = 0,
+		order = 0,
+		genre = "gift_package",
+		akashi_pick = 0,
+		package_tag = "",
+		num = 1,
+		discount = 0,
+		group_type = 0,
+		id = 60908,
+		resource_num = 300,
+		package_tag_open = 0,
+		discount_time = {},
+		limit_args = {
+			{
+				"level",
+				80
+			},
+			{
+				"time",
+				1
+			}
+		},
+		effect_args = {
+			68414
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					16
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2026,
+					12,
+					23
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		time_new = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.shop_template[60909] = {
+		collaboration_skin_time = "",
+		package_sort_id = 0,
+		group = 0,
+		type = 2,
+		second_text = "",
+		first_text = "",
+		first_icon = "",
+		desc = "880钻石购买限时建造补给(20261216版本)",
+		group_limit = 0,
+		time_second = 0,
+		resource_type = 14,
+		group_buy_count = 0,
+		tag = 2,
+		limit_args2 = "",
+		type_order = 0,
+		order = 0,
+		genre = "gift_package",
+		akashi_pick = 0,
+		package_tag = "",
+		num = 1,
+		discount = 0,
+		group_type = 0,
+		id = 60909,
+		resource_num = 880,
+		package_tag_open = 0,
+		discount_time = {},
+		limit_args = {
+			{
+				"time",
+				1
+			}
+		},
+		effect_args = {
+			40138
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					16
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2027,
+					1,
+					6
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		time_new = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.shop_template[60910] = {
+		collaboration_skin_time = "",
+		package_sort_id = 0,
+		group = 0,
+		type = 2,
+		second_text = "",
+		first_text = "",
+		first_icon = "",
+		desc = "120钻石购买限时攻略补给(20261216版本)",
+		group_limit = 0,
+		time_second = 0,
+		resource_type = 14,
+		group_buy_count = 0,
+		tag = 2,
+		limit_args2 = "",
+		type_order = 0,
+		order = 0,
+		genre = "gift_package",
+		akashi_pick = 0,
+		package_tag = "",
+		num = 1,
+		discount = 0,
+		group_type = 0,
+		id = 60910,
+		resource_num = 120,
+		package_tag_open = 0,
+		discount_time = {},
+		limit_args = {
+			{
+				"time",
+				5
+			}
+		},
+		effect_args = {
+			40117
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					16
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2027,
+					1,
+					6
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		time_new = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.shop_template[60911] = {
+		collaboration_skin_time = "",
+		package_sort_id = 0,
+		group = 0,
+		type = 2,
+		second_text = "",
+		first_text = "",
+		first_icon = "",
+		desc = "500钻石购买家具币礼包(20261216版本)",
+		group_limit = 0,
+		time_second = 0,
+		resource_type = 14,
+		group_buy_count = 0,
+		tag = 2,
+		limit_args2 = "",
+		type_order = 0,
+		order = 0,
+		genre = "gift_package",
+		akashi_pick = 0,
+		package_tag = "",
+		num = 1,
+		discount = 0,
+		group_type = 0,
+		id = 60911,
+		resource_num = 500,
+		package_tag_open = 0,
+		discount_time = {},
+		limit_args = {
+			{
+				"time",
+				2
+			}
+		},
+		effect_args = {
+			40106
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					16
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2027,
+					1,
+					6
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		time_new = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.shop_template[60912] = {
+		collaboration_skin_time = "",
+		package_sort_id = 0,
+		group = 0,
+		type = 2,
+		second_text = "",
+		first_text = "",
+		first_icon = "",
+		desc = "300钻石购买心智单元礼包(20261216版本)",
+		group_limit = 0,
+		time_second = 0,
+		resource_type = 14,
+		group_buy_count = 0,
+		tag = 2,
+		limit_args2 = "",
+		type_order = 0,
+		order = 0,
+		genre = "gift_package",
+		akashi_pick = 0,
+		package_tag = "",
+		num = 1,
+		discount = 0,
+		group_type = 0,
+		id = 60912,
+		resource_num = 300,
+		package_tag_open = 0,
+		discount_time = {},
+		limit_args = {
+			{
+				"time",
+				2
+			}
+		},
+		effect_args = {
+			40119
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					16
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2027,
+					1,
+					6
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		time_new = {}
+	}
+end)()
+
+(function()
 	_G.pg.base.shop_template[60878] = {
 		collaboration_skin_time = "",
 		package_sort_id = 0,
@@ -71805,7 +72323,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -71867,7 +72385,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -71929,7 +72447,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -71991,7 +72509,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -72053,7 +72571,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -72115,7 +72633,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -72301,7 +72819,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -72487,7 +73005,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -72859,7 +73377,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -72983,7 +73501,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -73119,7 +73637,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -73181,7 +73699,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -73243,7 +73761,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -73305,7 +73823,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -73367,7 +73885,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -73491,7 +74009,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -73553,7 +74071,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -73615,7 +74133,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -73776,7 +74294,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -73986,7 +74504,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -74159,7 +74677,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -74221,7 +74739,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -74283,7 +74801,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -74345,7 +74863,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -74407,7 +74925,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -74469,7 +74987,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -74754,7 +75272,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -74816,7 +75334,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -75064,7 +75582,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -75126,7 +75644,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -75250,7 +75768,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -75312,7 +75830,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -75374,7 +75892,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -75436,7 +75954,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -75498,7 +76016,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -77057,7 +77575,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -77119,7 +77637,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -77181,7 +77699,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -77305,7 +77823,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -77491,7 +78009,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -77553,7 +78071,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -77615,7 +78133,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -77677,7 +78195,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -77801,7 +78319,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -77863,7 +78381,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -77987,7 +78505,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -78049,7 +78567,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -78173,7 +78691,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -78421,7 +78939,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -78545,7 +79063,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -78780,7 +79298,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -78904,7 +79422,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -78966,7 +79484,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -79028,7 +79546,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -79598,7 +80116,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -79784,7 +80302,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -79846,7 +80364,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -79970,7 +80488,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -80094,7 +80612,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -80156,7 +80674,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -80404,7 +80922,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -80590,7 +81108,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -80714,7 +81232,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -80776,7 +81294,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -80900,7 +81418,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -81110,7 +81628,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -81320,7 +81838,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -81382,7 +81900,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -81481,7 +81999,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -81543,7 +82061,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 20,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -81827,7 +82345,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -81889,7 +82407,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -81951,7 +82469,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -82013,7 +82531,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -82075,7 +82593,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -82199,7 +82717,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -82261,7 +82779,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -82644,7 +83162,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -82706,7 +83224,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -82830,7 +83348,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -82892,7 +83410,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -82954,7 +83472,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -83251,7 +83769,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -83313,7 +83831,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -83375,7 +83893,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -83437,7 +83955,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -83784,7 +84302,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -83846,7 +84364,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -83908,7 +84426,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -83970,7 +84488,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -84131,7 +84649,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -84255,7 +84773,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -84379,7 +84897,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -84441,7 +84959,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -84689,7 +85207,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -84751,7 +85269,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -84875,7 +85393,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -84999,7 +85517,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -85247,7 +85765,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -85309,7 +85827,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -85557,7 +86075,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -85966,7 +86484,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -86090,7 +86608,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -86857,7 +87375,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -86919,7 +87437,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -87043,7 +87561,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -87105,7 +87623,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -87167,7 +87685,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -87229,7 +87747,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -87291,7 +87809,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -87353,7 +87871,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -87477,7 +87995,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -87849,7 +88367,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -88159,7 +88677,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -88283,7 +88801,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -88407,7 +88925,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -88841,7 +89359,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 19,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -89027,7 +89545,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -89089,7 +89607,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -89151,7 +89669,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -89275,7 +89793,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -89399,7 +89917,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -89461,7 +89979,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -89585,7 +90103,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -89647,7 +90165,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -89771,7 +90289,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -89833,7 +90351,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -89957,7 +90475,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -90019,7 +90537,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -90081,7 +90599,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -90143,7 +90661,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -90205,7 +90723,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -90267,7 +90785,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -90329,7 +90847,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -90515,7 +91033,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -90639,7 +91157,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -90701,7 +91219,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -90763,7 +91281,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -91073,7 +91591,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -91445,7 +91963,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -91507,7 +92025,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -91569,7 +92087,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -91631,7 +92149,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -91693,7 +92211,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -91755,7 +92273,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -91817,7 +92335,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -91941,7 +92459,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -92189,7 +92707,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -92251,7 +92769,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -92313,7 +92831,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -92375,7 +92893,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -92437,7 +92955,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -92499,7 +93017,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -92561,7 +93079,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -92747,7 +93265,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -92871,7 +93389,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -92933,7 +93451,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -93367,7 +93885,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -93762,7 +94280,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -93824,7 +94342,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -93886,7 +94404,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -93948,7 +94466,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -94072,7 +94590,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -94357,7 +94875,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -94543,7 +95061,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -94605,7 +95123,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -94766,7 +95284,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -94890,7 +95408,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -95076,7 +95594,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -95671,7 +96189,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -96128,7 +96646,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -96190,7 +96708,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -96252,7 +96770,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -96314,7 +96832,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -96376,7 +96894,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -96438,7 +96956,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 18,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -96624,7 +97142,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -96686,7 +97204,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -96872,7 +97390,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -97182,7 +97700,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -97244,7 +97762,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -97306,7 +97824,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -97492,7 +98010,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -97554,7 +98072,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -97864,7 +98382,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -97988,7 +98506,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -98050,7 +98568,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -98112,7 +98630,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -98174,7 +98692,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -98236,7 +98754,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -98360,7 +98878,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -98422,7 +98940,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -98484,7 +99002,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -98856,7 +99374,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -99042,7 +99560,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -99104,7 +99622,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -99166,7 +99684,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -99352,7 +99870,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -99538,7 +100056,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -99600,7 +100118,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -99662,7 +100180,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -99786,7 +100304,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -99848,7 +100366,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -99910,7 +100428,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -100282,7 +100800,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -100344,7 +100862,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -100406,7 +100924,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -100468,7 +100986,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -100654,7 +101172,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -101398,7 +101916,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -103072,7 +103590,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -103565,10 +104083,10 @@ end)()
 		time_second = 0,
 		resource_type = 14,
 		group_buy_count = 0,
-		tag = 6,
+		tag = 1,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 12,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -103588,7 +104106,7 @@ end)()
 				{
 					2026,
 					12,
-					10
+					16
 				},
 				{
 					0,
@@ -103600,7 +104118,7 @@ end)()
 				{
 					2026,
 					12,
-					17
+					23
 				},
 				{
 					23,
@@ -103627,10 +104145,10 @@ end)()
 		time_second = 0,
 		resource_type = 14,
 		group_buy_count = 0,
-		tag = 6,
+		tag = 1,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 12,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -103650,7 +104168,7 @@ end)()
 				{
 					2026,
 					12,
-					10
+					16
 				},
 				{
 					0,
@@ -103662,7 +104180,7 @@ end)()
 				{
 					2026,
 					12,
-					17
+					23
 				},
 				{
 					23,
@@ -103689,10 +104207,10 @@ end)()
 		time_second = 0,
 		resource_type = 14,
 		group_buy_count = 0,
-		tag = 6,
+		tag = 1,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 11,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -103712,7 +104230,7 @@ end)()
 				{
 					2026,
 					12,
-					10
+					16
 				},
 				{
 					0,
@@ -103724,7 +104242,7 @@ end)()
 				{
 					2026,
 					12,
-					17
+					23
 				},
 				{
 					23,
@@ -103751,10 +104269,10 @@ end)()
 		time_second = 0,
 		resource_type = 14,
 		group_buy_count = 0,
-		tag = 6,
+		tag = 1,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 12,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -103774,7 +104292,7 @@ end)()
 				{
 					2026,
 					12,
-					10
+					16
 				},
 				{
 					0,
@@ -103786,7 +104304,7 @@ end)()
 				{
 					2026,
 					12,
-					17
+					23
 				},
 				{
 					23,
@@ -103813,10 +104331,10 @@ end)()
 		time_second = 0,
 		resource_type = 14,
 		group_buy_count = 0,
-		tag = 6,
+		tag = 1,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 12,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -103836,7 +104354,7 @@ end)()
 				{
 					2026,
 					12,
-					10
+					16
 				},
 				{
 					0,
@@ -103848,7 +104366,7 @@ end)()
 				{
 					2026,
 					12,
-					17
+					23
 				},
 				{
 					23,
@@ -103875,10 +104393,10 @@ end)()
 		time_second = 0,
 		resource_type = 14,
 		group_buy_count = 0,
-		tag = 6,
+		tag = 1,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 12,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -103898,7 +104416,7 @@ end)()
 				{
 					2026,
 					12,
-					10
+					16
 				},
 				{
 					0,
@@ -103910,7 +104428,7 @@ end)()
 				{
 					2026,
 					12,
-					17
+					23
 				},
 				{
 					23,
@@ -103940,7 +104458,7 @@ end)()
 		tag = 1,
 		limit_args2 = "",
 		type_order = 0,
-		order = 10,
+		order = 12,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -103959,8 +104477,8 @@ end)()
 			{
 				{
 					2026,
-					5,
-					20
+					12,
+					16
 				},
 				{
 					0,
@@ -103971,8 +104489,8 @@ end)()
 			{
 				{
 					2026,
-					5,
-					27
+					12,
+					23
 				},
 				{
 					23,
@@ -103999,10 +104517,10 @@ end)()
 		time_second = 0,
 		resource_type = 14,
 		group_buy_count = 0,
-		tag = 6,
+		tag = 1,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 12,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -104022,7 +104540,7 @@ end)()
 				{
 					2026,
 					12,
-					10
+					16
 				},
 				{
 					0,
@@ -104034,7 +104552,7 @@ end)()
 				{
 					2026,
 					12,
-					17
+					23
 				},
 				{
 					23,
@@ -104064,7 +104582,7 @@ end)()
 		tag = 1,
 		limit_args2 = "",
 		type_order = 0,
-		order = 10,
+		order = 12,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -104083,8 +104601,8 @@ end)()
 			{
 				{
 					2026,
-					5,
-					20
+					12,
+					16
 				},
 				{
 					0,
@@ -104095,8 +104613,8 @@ end)()
 			{
 				{
 					2026,
-					5,
-					27
+					12,
+					23
 				},
 				{
 					23,
@@ -104126,7 +104644,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -104188,7 +104706,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -104250,7 +104768,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -104312,7 +104830,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -104374,7 +104892,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -104498,7 +105016,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -104560,7 +105078,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 17,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -104684,7 +105202,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -104746,7 +105264,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -104870,7 +105388,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -104932,7 +105450,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -104994,7 +105512,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -105056,7 +105574,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -105180,7 +105698,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -105428,7 +105946,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -105490,7 +106008,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -105552,7 +106070,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -105614,7 +106132,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -105676,7 +106194,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -105738,7 +106256,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -105800,7 +106318,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -105862,7 +106380,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -105924,7 +106442,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -105986,7 +106504,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -106048,7 +106566,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -106234,7 +106752,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -106296,7 +106814,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -106544,7 +107062,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -106792,7 +107310,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -106854,7 +107372,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -106916,7 +107434,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -106978,7 +107496,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -107226,7 +107744,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -107412,7 +107930,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -107474,7 +107992,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -107598,7 +108116,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -107660,7 +108178,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -107846,7 +108364,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -107908,7 +108426,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -108094,7 +108612,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -108280,7 +108798,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -108590,7 +109108,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -109396,7 +109914,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -109458,7 +109976,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -109520,7 +110038,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -109582,7 +110100,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -109644,7 +110162,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -109706,7 +110224,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -109768,7 +110286,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -109892,7 +110410,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 13,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -109954,7 +110472,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -113054,7 +113572,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -113116,7 +113634,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -113178,7 +113696,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 16,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -113693,8 +114211,8 @@ end)()
 			{
 				{
 					2026,
-					5,
-					20
+					12,
+					16
 				},
 				{
 					0,
@@ -113705,8 +114223,8 @@ end)()
 			{
 				{
 					2026,
-					5,
-					27
+					12,
+					23
 				},
 				{
 					23,
@@ -113755,8 +114273,8 @@ end)()
 			{
 				{
 					2026,
-					5,
-					20
+					12,
+					16
 				},
 				{
 					0,
@@ -113767,8 +114285,8 @@ end)()
 			{
 				{
 					2026,
-					5,
-					27
+					12,
+					23
 				},
 				{
 					23,
@@ -113817,8 +114335,8 @@ end)()
 			{
 				{
 					2026,
-					5,
-					20
+					12,
+					16
 				},
 				{
 					0,
@@ -113829,8 +114347,8 @@ end)()
 			{
 				{
 					2026,
-					5,
-					27
+					12,
+					23
 				},
 				{
 					23,
@@ -113879,8 +114397,8 @@ end)()
 			{
 				{
 					2026,
-					5,
-					20
+					12,
+					16
 				},
 				{
 					0,
@@ -113891,8 +114409,8 @@ end)()
 			{
 				{
 					2026,
-					5,
-					27
+					12,
+					23
 				},
 				{
 					23,
@@ -113941,8 +114459,8 @@ end)()
 			{
 				{
 					2026,
-					5,
-					20
+					12,
+					16
 				},
 				{
 					0,
@@ -113953,8 +114471,8 @@ end)()
 			{
 				{
 					2026,
-					5,
-					27
+					12,
+					23
 				},
 				{
 					23,
@@ -114003,8 +114521,8 @@ end)()
 			{
 				{
 					2026,
-					5,
-					20
+					12,
+					16
 				},
 				{
 					0,
@@ -114015,8 +114533,8 @@ end)()
 			{
 				{
 					2026,
-					5,
-					27
+					12,
+					23
 				},
 				{
 					23,
@@ -116151,10 +116669,10 @@ end)()
 		time_second = 0,
 		resource_type = 14,
 		group_buy_count = 0,
-		tag = 2,
+		tag = 1,
 		limit_args2 = "",
 		type_order = 0,
-		order = 5,
+		order = 10,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -116173,8 +116691,8 @@ end)()
 			{
 				{
 					2026,
-					2,
-					12
+					12,
+					16
 				},
 				{
 					0,
@@ -116185,8 +116703,8 @@ end)()
 			{
 				{
 					2026,
-					2,
-					15
+					12,
+					23
 				},
 				{
 					23,
@@ -116216,7 +116734,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 14,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -119936,7 +120454,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 14,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -121424,7 +121942,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 14,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -121796,7 +122314,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 14,
+		order = 12,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -121920,7 +122438,7 @@ end)()
 		tag = 6,
 		limit_args2 = "",
 		type_order = 0,
-		order = 15,
+		order = 14,
 		genre = "skin_shop",
 		akashi_pick = 0,
 		package_tag = "",
@@ -124681,6 +125199,440 @@ end)()
 					2026,
 					11,
 					29
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		time_new = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.shop_template[71431] = {
+		collaboration_skin_time = "",
+		package_sort_id = 0,
+		group = 0,
+		type = 6,
+		second_text = "",
+		first_text = "",
+		first_icon = "",
+		desc = "购买皮肤:261216空想双面",
+		group_limit = 0,
+		time_second = 0,
+		resource_type = 14,
+		group_buy_count = 0,
+		tag = 2,
+		limit_args2 = "",
+		type_order = 0,
+		order = 6,
+		genre = "skin_shop",
+		akashi_pick = 0,
+		package_tag = "",
+		num = 1,
+		discount = 0,
+		group_type = 0,
+		id = 71431,
+		resource_num = 1680,
+		package_tag_open = 0,
+		discount_time = {},
+		limit_args = {},
+		effect_args = {
+			801102
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					16
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2026,
+					12,
+					23
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		time_new = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.shop_template[71432] = {
+		collaboration_skin_time = "",
+		package_sort_id = 0,
+		group = 0,
+		type = 6,
+		second_text = "",
+		first_text = "",
+		first_icon = "",
+		desc = "购买皮肤:261216诺曼底L2D+",
+		group_limit = 0,
+		time_second = 0,
+		resource_type = 14,
+		group_buy_count = 0,
+		tag = 2,
+		limit_args2 = "",
+		type_order = 0,
+		order = 6,
+		genre = "skin_shop",
+		akashi_pick = 0,
+		package_tag = "",
+		num = 1,
+		discount = 0,
+		group_type = 0,
+		id = 71432,
+		resource_num = 1260,
+		package_tag_open = 0,
+		discount_time = {},
+		limit_args = {},
+		effect_args = {
+			805041
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					16
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2026,
+					12,
+					23
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		time_new = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.shop_template[71433] = {
+		collaboration_skin_time = "",
+		package_sort_id = 0,
+		group = 0,
+		type = 6,
+		second_text = "",
+		first_text = "",
+		first_icon = "",
+		desc = "购买皮肤:261216阿尔比恩L2D+",
+		group_limit = 0,
+		time_second = 0,
+		resource_type = 14,
+		group_buy_count = 0,
+		tag = 2,
+		limit_args2 = "",
+		type_order = 0,
+		order = 6,
+		genre = "skin_shop",
+		akashi_pick = 0,
+		package_tag = "",
+		num = 1,
+		discount = 0,
+		group_type = 0,
+		id = 71433,
+		resource_num = 1260,
+		package_tag_open = 0,
+		discount_time = {},
+		limit_args = {},
+		effect_args = {
+			206074
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					16
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2026,
+					12,
+					23
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		time_new = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.shop_template[71434] = {
+		collaboration_skin_time = "",
+		package_sort_id = 0,
+		group = 0,
+		type = 6,
+		second_text = "",
+		first_text = "",
+		first_icon = "",
+		desc = "购买皮肤:261216乔治莱格SPINE",
+		group_limit = 0,
+		time_second = 0,
+		resource_type = 14,
+		group_buy_count = 0,
+		tag = 2,
+		limit_args2 = "",
+		type_order = 0,
+		order = 6,
+		genre = "skin_shop",
+		akashi_pick = 0,
+		package_tag = "",
+		num = 1,
+		discount = 0,
+		group_type = 0,
+		id = 71434,
+		resource_num = 980,
+		package_tag_open = 0,
+		discount_time = {},
+		limit_args = {},
+		effect_args = {
+			802051
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					16
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2026,
+					12,
+					23
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		time_new = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.shop_template[71435] = {
+		collaboration_skin_time = "",
+		package_sort_id = 0,
+		group = 0,
+		type = 6,
+		second_text = "",
+		first_text = "",
+		first_icon = "",
+		desc = "购买皮肤:261216圣女贞德特殊SPINE",
+		group_limit = 0,
+		time_second = 0,
+		resource_type = 14,
+		group_buy_count = 0,
+		tag = 2,
+		limit_args2 = "",
+		type_order = 0,
+		order = 6,
+		genre = "skin_shop",
+		akashi_pick = 0,
+		package_tag = "",
+		num = 1,
+		discount = 0,
+		group_type = 0,
+		id = 71435,
+		resource_num = 1030,
+		package_tag_open = 0,
+		discount_time = {},
+		limit_args = {},
+		effect_args = {
+			802023
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					16
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2026,
+					12,
+					23
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		time_new = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.shop_template[71436] = {
+		collaboration_skin_time = "",
+		package_sort_id = 0,
+		group = 0,
+		type = 6,
+		second_text = "",
+		first_text = "",
+		first_icon = "",
+		desc = "购买皮肤:261216卡萨尔",
+		group_limit = 0,
+		time_second = 0,
+		resource_type = 14,
+		group_buy_count = 0,
+		tag = 2,
+		limit_args2 = "",
+		type_order = 0,
+		order = 6,
+		genre = "skin_shop",
+		akashi_pick = 0,
+		package_tag = "",
+		num = 1,
+		discount = 0,
+		group_type = 0,
+		id = 71436,
+		resource_num = 780,
+		package_tag_open = 0,
+		discount_time = {},
+		limit_args = {},
+		effect_args = {
+			901151
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					16
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2026,
+					12,
+					23
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		time_new = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.shop_template[71437] = {
+		collaboration_skin_time = "",
+		package_sort_id = 0,
+		group = 0,
+		type = 6,
+		second_text = "",
+		first_text = "",
+		first_icon = "",
+		desc = "购买皮肤:261216骑士保罗",
+		group_limit = 0,
+		time_second = 0,
+		resource_type = 14,
+		group_buy_count = 0,
+		tag = 2,
+		limit_args2 = "",
+		type_order = 0,
+		order = 6,
+		genre = "skin_shop",
+		akashi_pick = 0,
+		package_tag = "",
+		num = 1,
+		discount = 0,
+		group_type = 0,
+		id = 71437,
+		resource_num = 780,
+		package_tag_open = 0,
+		discount_time = {},
+		limit_args = {},
+		effect_args = {
+			901161
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					16
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2026,
+					12,
+					23
 				},
 				{
 					23,
@@ -144811,6 +145763,192 @@ end)()
 					2026,
 					12,
 					9
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		time_new = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.shop_template[90570] = {
+		collaboration_skin_time = "",
+		package_sort_id = 0,
+		group = 0,
+		type = 6,
+		second_text = "",
+		first_text = "",
+		first_icon = "",
+		desc = "20261216限时皮肤体验：空想（国服）",
+		group_limit = 0,
+		time_second = 172800,
+		resource_type = 795,
+		group_buy_count = 0,
+		tag = 0,
+		limit_args2 = "",
+		type_order = 0,
+		order = 1,
+		genre = "skin_shop_timelimit",
+		akashi_pick = 0,
+		package_tag = "",
+		num = 1,
+		discount = 0,
+		group_type = 0,
+		id = 90570,
+		resource_num = 1,
+		package_tag_open = 0,
+		discount_time = {},
+		limit_args = {},
+		effect_args = {
+			801102
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					16
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2026,
+					12,
+					23
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		time_new = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.shop_template[90571] = {
+		collaboration_skin_time = "",
+		package_sort_id = 0,
+		group = 0,
+		type = 6,
+		second_text = "",
+		first_text = "",
+		first_icon = "",
+		desc = "20261216限时皮肤体验：阿尔比恩（国服）",
+		group_limit = 0,
+		time_second = 172800,
+		resource_type = 792,
+		group_buy_count = 0,
+		tag = 0,
+		limit_args2 = "",
+		type_order = 0,
+		order = 2,
+		genre = "skin_shop_timelimit",
+		akashi_pick = 0,
+		package_tag = "",
+		num = 1,
+		discount = 0,
+		group_type = 0,
+		id = 90571,
+		resource_num = 1,
+		package_tag_open = 0,
+		discount_time = {},
+		limit_args = {},
+		effect_args = {
+			206074
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					16
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2026,
+					12,
+					23
+				},
+				{
+					23,
+					59,
+					59
+				}
+			}
+		},
+		time_new = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.shop_template[90572] = {
+		collaboration_skin_time = "",
+		package_sort_id = 0,
+		group = 0,
+		type = 6,
+		second_text = "",
+		first_text = "",
+		first_icon = "",
+		desc = "20261216限时皮肤体验：诺曼底（国服）",
+		group_limit = 0,
+		time_second = 172800,
+		resource_type = 793,
+		group_buy_count = 0,
+		tag = 0,
+		limit_args2 = "",
+		type_order = 0,
+		order = 3,
+		genre = "skin_shop_timelimit",
+		akashi_pick = 0,
+		package_tag = "",
+		num = 1,
+		discount = 0,
+		group_type = 0,
+		id = 90572,
+		resource_num = 1,
+		package_tag_open = 0,
+		discount_time = {},
+		limit_args = {},
+		effect_args = {
+			805041
+		},
+		time = {
+			{
+				{
+					2026,
+					12,
+					16
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2026,
+					12,
+					23
 				},
 				{
 					23,

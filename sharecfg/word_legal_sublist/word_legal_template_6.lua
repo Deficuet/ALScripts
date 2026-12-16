@@ -103,6 +103,11 @@ function temp()
 				}
 			}
 		},
+		曼 = {
+			底 = {
+				this = true
+			}
+		},
 		瓦 = {
 			露 = {
 				this = true
@@ -538,7 +543,18 @@ function temp()
 			}
 		},
 		怖 = {
-			this = true
+			this = true,
+			· = {
+				M = {
+					E = {
+						T = {
+							A = {
+								this = true
+							}
+						}
+					}
+				}
+			}
 		}
 	}
 end

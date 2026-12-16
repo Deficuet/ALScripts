@@ -2476,6 +2476,73 @@ var_0_0.ship_drag_datas = {
 				}
 			}
 		}
+	},
+	kongxiang_3 = {
+		multiple_face = {},
+		hit_area = {
+			"touch_body"
+		},
+		action_enable = {
+			{
+				name = "normal",
+				ignore = {}
+			},
+			{
+				name = "change_in",
+				ignore = {
+					"touch_body",
+					"touch_head",
+					"touch_special"
+				}
+			},
+			{
+				name = "change_out",
+				ignore = {
+					"touch_body",
+					"touch_head",
+					"touch_special"
+				}
+			}
+		},
+		drag_data = {
+			type = var_0_0.drag_type_normal,
+			config_client = {
+				{
+					change_idle = "normal",
+					click = true,
+					idle = "normal",
+					action = "touch_body",
+					event = "TouchBody",
+					is_default = true,
+					hit = "touch_body"
+				}
+			}
+		}
+	},
+	shengnvzhende_4 = {
+		multiple_face = {},
+		hit_area = {
+			"drag"
+		},
+		drag_data = {
+			type = var_0_0.drag_type_normal,
+			config_client = {
+				{
+					change_idle = "ex",
+					click = false,
+					action = "drag",
+					idle = "normal",
+					is_default = true
+				},
+				{
+					change_idle = "normal",
+					click = false,
+					action = "drag_ex",
+					idle = "ex",
+					is_default = false
+				}
+			}
+		}
 	}
 }
 var_0_0.ship_effect_action_able = {

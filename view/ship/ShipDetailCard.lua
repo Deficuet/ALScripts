@@ -67,7 +67,7 @@ function var_0_0.flush(arg_4_0)
 
 		local var_4_2 = var_4_0:isActivityNpc()
 
-		setActive(arg_4_0.npc, var_4_2)
+		UpdateNpcTag(arg_4_0.npc, var_4_0)
 
 		if arg_4_0.lock then
 			arg_4_0.lock.gameObject:SetActive(var_4_0:GetLockState() == Ship.LOCK_STATE_LOCK)

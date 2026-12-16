@@ -120,8 +120,13 @@ function var_0_0.GetConfigSettingsActivate(arg_7_0)
 			return nil
 		end
 	}))
+	local var_7_5 = defaultValue(var_7_4, var_7_0.default)
 
-	return (defaultValue(var_7_4, var_7_0.default))
+	if type(var_7_5) == "number" then
+		return var_7_5 > 0
+	end
+
+	return var_7_5 == true
 end
 
 function var_0_0.SetConfigSettingsActivate(arg_16_0, arg_16_1)

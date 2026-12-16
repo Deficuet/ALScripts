@@ -46,6 +46,16 @@ function var_0_0.execute(arg_1_0, arg_1_1)
 
 			return true
 		end
+
+		if var_1_0.type == ChapterConst.OpStrategy and var_1_0.arg1 then
+			local var_2_4 = pg.strategy_data_template[var_1_0.arg1]
+
+			if var_2_4 and var_2_4.type == ChapterConst.StgTypeSpecialForm and not (var_2_3:getFleetById(var_1_0.id) or var_2_3.fleet):canActivateSpecialForm(var_2_4.id) then
+				pg.TipsMgr.GetInstance():ShowTips(i18n("chapter_tip_change_special_ban"))
+
+				return true
+			end
+		end
 	end)() then
 		return
 	end

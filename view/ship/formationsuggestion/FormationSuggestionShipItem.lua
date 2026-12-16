@@ -25,10 +25,6 @@ end
 function var_0_0.SetData(arg_4_0, arg_4_1, arg_4_2, arg_4_3)
 	arg_4_0.id = arg_4_1
 
-	if arg_4_0.shipVO then
-		retPaintingPrefab(arg_4_0.uiPaintingTf, arg_4_0.shipVO:getPainting())
-	end
-
 	local var_4_0 = pg.chapter_suggestion_char[arg_4_0.id]
 	local var_4_1 = Ship.New({
 		id = arg_4_0.id,
@@ -54,10 +50,15 @@ function var_0_0.SetData(arg_4_0, arg_4_1, arg_4_2, arg_4_3)
 		end
 	end)
 	arg_4_0.UIlist:align(var_4_2)
-	setPaintingPrefabAsync(arg_4_0.uiPaintingTf, var_4_1:getPainting(), "biandui", nil, {
-		skinID = var_4_1:getSkinId(),
-		rotateZ = arg_4_0.paintingDefaultAngle.z
-	})
+	arg_4_0:GetLoader():GetPaintingPrefab({
+		arg_4_0.uiPaintingTf,
+		var_4_1:getPainting(),
+		"biandui",
+		[6] = {
+			skinID = var_4_1:getSkinId(),
+			rotateZ = arg_4_0.paintingDefaultAngle.z
+		}
+	}, true)
 
 	local var_4_4 = var_4_1:rarity2bgPrint()
 
@@ -72,9 +73,6 @@ function var_0_0.SetData(arg_4_0, arg_4_1, arg_4_2, arg_4_3)
 	local var_4_7 = var_4_1:getShipType()
 
 	setImageSprite(arg_4_0.uiTypeImage, LoadSprite("shiptype", shipType2print(var_4_7)))
-
-	arg_4_0.shipVO = var_4_1
-
 	setActive(arg_4_0.uiFlagGo, arg_4_2)
 
 	if arg_4_2 then
@@ -96,13 +94,8 @@ function var_0_0.SetData(arg_4_0, arg_4_1, arg_4_2, arg_4_3)
 end
 
 function var_0_0.willExit(arg_6_0)
+	arg_6_0:GetLoader():RemoveInst(arg_6_0.uiPaintingTf)
 	arg_6_0:detach()
-
-	local var_6_0 = arg_6_0.shipVO
-
-	if var_6_0 then
-		retPaintingPrefab(arg_6_0.uiPaintingTf, var_6_0:getPainting())
-	end
 end
 
 return var_0_0

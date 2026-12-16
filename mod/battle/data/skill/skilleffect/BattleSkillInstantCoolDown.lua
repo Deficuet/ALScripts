@@ -28,7 +28,13 @@ function var_0_1._GetWeapon(arg_4_0, arg_4_1)
 	local var_4_0
 
 	if arg_4_0._weaponType == "AirAssist" then
-		var_4_0 = arg_4_1:GetAirAssistQueue():GetQueueHead()
+		local var_4_1 = arg_4_1:GetAirAssistQueue()
+
+		var_4_0 = var_4_1 and var_4_1:GetQueueHead()
+	elseif arg_4_0._weaponType == "ChargeWeapon" then
+		local var_4_2 = arg_4_1:GetChargeQueue()
+
+		var_4_0 = var_4_2 and var_4_2:GetQueueHead()
 	end
 
 	return var_4_0

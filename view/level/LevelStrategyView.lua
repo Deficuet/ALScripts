@@ -65,7 +65,12 @@ end
 function var_0_0.setAfterDownload(arg_10_0, arg_10_1, arg_10_2)
 	GetImageSpriteFromAtlasAsync("strategyicon/" .. arg_10_2.icon, "", arg_10_0.icon)
 
-	if arg_10_2.type == 1 then
+	if arg_10_2.type == ChapterConst.StgTypeForm then
+		setText(arg_10_0.count, "")
+		setActive(arg_10_0.tips, true)
+		setActive(arg_10_0.txSwitch, true)
+		setActive(arg_10_0.txUse, false)
+	elseif arg_10_2.type == ChapterConst.StgTypeSpecialForm then
 		setText(arg_10_0.count, "")
 		setActive(arg_10_0.tips, true)
 		setActive(arg_10_0.txSwitch, true)

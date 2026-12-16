@@ -438,7 +438,6 @@ function var_0_0.GetOffset(arg_45_0)
 end
 
 function var_0_0.OnResume(arg_46_0)
-	checkCullResume(arg_46_0._paintingGO)
 	arg_46_0:Breath()
 	arg_46_0:emit(NewMainScene.PAINTING_LOAD_COMPLETE)
 end

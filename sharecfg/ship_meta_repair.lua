@@ -3424,7 +3424,57 @@ pg.ship_meta_repair.all = {
 	68417,
 	68418,
 	68419,
-	68420
+	68420,
+	69101,
+	69102,
+	69103,
+	69104,
+	69105,
+	69106,
+	69107,
+	69108,
+	69109,
+	69110,
+	69111,
+	69112,
+	69113,
+	69114,
+	69115,
+	69116,
+	69117,
+	69118,
+	69119,
+	69120,
+	69121,
+	69122,
+	69123,
+	69124,
+	69125,
+	69126,
+	69127,
+	69128,
+	69129,
+	69130,
+	69401,
+	69402,
+	69403,
+	69404,
+	69405,
+	69406,
+	69407,
+	69408,
+	69409,
+	69410,
+	69411,
+	69412,
+	69413,
+	69414,
+	69415,
+	69416,
+	69417,
+	69418,
+	69419,
+	69420
 }
 pg.base = pg.base or {}
 pg.base.ship_meta_repair = {}
@@ -37710,6 +37760,506 @@ end)()
 	}
 	pg.base.ship_meta_repair[68420] = {
 		id = 68420,
+		repair_exp = 100,
+		item_id = 21121,
+		item_num = 20,
+		effect_attr = {
+			"reload",
+			4
+		}
+	}
+	pg.base.ship_meta_repair[69101] = {
+		id = 69101,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 4,
+		effect_attr = {
+			"cannon",
+			1
+		}
+	}
+	pg.base.ship_meta_repair[69102] = {
+		id = 69102,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 4,
+		effect_attr = {
+			"cannon",
+			1
+		}
+	}
+	pg.base.ship_meta_repair[69103] = {
+		id = 69103,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 4,
+		effect_attr = {
+			"cannon",
+			1
+		}
+	}
+	pg.base.ship_meta_repair[69104] = {
+		id = 69104,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 4,
+		effect_attr = {
+			"cannon",
+			2
+		}
+	}
+	pg.base.ship_meta_repair[69105] = {
+		id = 69105,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 8,
+		effect_attr = {
+			"cannon",
+			2
+		}
+	}
+	pg.base.ship_meta_repair[69106] = {
+		id = 69106,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 8,
+		effect_attr = {
+			"cannon",
+			2
+		}
+	}
+	pg.base.ship_meta_repair[69107] = {
+		id = 69107,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 8,
+		effect_attr = {
+			"cannon",
+			2
+		}
+	}
+	pg.base.ship_meta_repair[69108] = {
+		id = 69108,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 8,
+		effect_attr = {
+			"cannon",
+			2
+		}
+	}
+	pg.base.ship_meta_repair[69109] = {
+		id = 69109,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 8,
+		effect_attr = {
+			"cannon",
+			2
+		}
+	}
+	pg.base.ship_meta_repair[69110] = {
+		id = 69110,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 12,
+		effect_attr = {
+			"cannon",
+			2
+		}
+	}
+	pg.base.ship_meta_repair[69111] = {
+		id = 69111,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 12,
+		effect_attr = {
+			"cannon",
+			2
+		}
+	}
+	pg.base.ship_meta_repair[69112] = {
+		id = 69112,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 12,
+		effect_attr = {
+			"cannon",
+			3
+		}
+	}
+	pg.base.ship_meta_repair[69113] = {
+		id = 69113,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 12,
+		effect_attr = {
+			"cannon",
+			3
+		}
+	}
+	pg.base.ship_meta_repair[69114] = {
+		id = 69114,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 12,
+		effect_attr = {
+			"cannon",
+			3
+		}
+	}
+	pg.base.ship_meta_repair[69115] = {
+		id = 69115,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 16,
+		effect_attr = {
+			"cannon",
+			3
+		}
+	}
+	pg.base.ship_meta_repair[69116] = {
+		id = 69116,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 16,
+		effect_attr = {
+			"cannon",
+			3
+		}
+	}
+	pg.base.ship_meta_repair[69117] = {
+		id = 69117,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 16,
+		effect_attr = {
+			"cannon",
+			3
+		}
+	}
+	pg.base.ship_meta_repair[69118] = {
+		id = 69118,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 16,
+		effect_attr = {
+			"cannon",
+			3
+		}
+	}
+	pg.base.ship_meta_repair[69119] = {
+		id = 69119,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 16,
+		effect_attr = {
+			"cannon",
+			4
+		}
+	}
+	pg.base.ship_meta_repair[69120] = {
+		id = 69120,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 20,
+		effect_attr = {
+			"cannon",
+			4
+		}
+	}
+	pg.base.ship_meta_repair[69121] = {
+		id = 69121,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 20,
+		effect_attr = {
+			"cannon",
+			4
+		}
+	}
+	pg.base.ship_meta_repair[69122] = {
+		id = 69122,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 20,
+		effect_attr = {
+			"cannon",
+			4
+		}
+	}
+	pg.base.ship_meta_repair[69123] = {
+		id = 69123,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 20,
+		effect_attr = {
+			"cannon",
+			4
+		}
+	}
+	pg.base.ship_meta_repair[69124] = {
+		id = 69124,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 20,
+		effect_attr = {
+			"cannon",
+			4
+		}
+	}
+	pg.base.ship_meta_repair[69125] = {
+		id = 69125,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 24,
+		effect_attr = {
+			"cannon",
+			4
+		}
+	}
+	pg.base.ship_meta_repair[69126] = {
+		id = 69126,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 24,
+		effect_attr = {
+			"cannon",
+			4
+		}
+	}
+	pg.base.ship_meta_repair[69127] = {
+		id = 69127,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 24,
+		effect_attr = {
+			"cannon",
+			4
+		}
+	}
+	pg.base.ship_meta_repair[69128] = {
+		id = 69128,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 24,
+		effect_attr = {
+			"cannon",
+			4
+		}
+	}
+	pg.base.ship_meta_repair[69129] = {
+		id = 69129,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 24,
+		effect_attr = {
+			"cannon",
+			4
+		}
+	}
+	pg.base.ship_meta_repair[69130] = {
+		id = 69130,
+		repair_exp = 100,
+		item_id = 21101,
+		item_num = 28,
+		effect_attr = {
+			"cannon",
+			4
+		}
+	}
+	pg.base.ship_meta_repair[69401] = {
+		id = 69401,
+		repair_exp = 100,
+		item_id = 21121,
+		item_num = 4,
+		effect_attr = {
+			"reload",
+			1
+		}
+	}
+	pg.base.ship_meta_repair[69402] = {
+		id = 69402,
+		repair_exp = 100,
+		item_id = 21121,
+		item_num = 4,
+		effect_attr = {
+			"reload",
+			1
+		}
+	}
+	pg.base.ship_meta_repair[69403] = {
+		id = 69403,
+		repair_exp = 100,
+		item_id = 21121,
+		item_num = 4,
+		effect_attr = {
+			"reload",
+			1
+		}
+	}
+	pg.base.ship_meta_repair[69404] = {
+		id = 69404,
+		repair_exp = 100,
+		item_id = 21121,
+		item_num = 4,
+		effect_attr = {
+			"reload",
+			1
+		}
+	}
+	pg.base.ship_meta_repair[69405] = {
+		id = 69405,
+		repair_exp = 100,
+		item_id = 21121,
+		item_num = 8,
+		effect_attr = {
+			"reload",
+			1
+		}
+	}
+	pg.base.ship_meta_repair[69406] = {
+		id = 69406,
+		repair_exp = 100,
+		item_id = 21121,
+		item_num = 8,
+		effect_attr = {
+			"reload",
+			1
+		}
+	}
+	pg.base.ship_meta_repair[69407] = {
+		id = 69407,
+		repair_exp = 100,
+		item_id = 21121,
+		item_num = 8,
+		effect_attr = {
+			"reload",
+			2
+		}
+	}
+	pg.base.ship_meta_repair[69408] = {
+		id = 69408,
+		repair_exp = 100,
+		item_id = 21121,
+		item_num = 8,
+		effect_attr = {
+			"reload",
+			2
+		}
+	}
+	pg.base.ship_meta_repair[69409] = {
+		id = 69409,
+		repair_exp = 100,
+		item_id = 21121,
+		item_num = 8,
+		effect_attr = {
+			"reload",
+			2
+		}
+	}
+	pg.base.ship_meta_repair[69410] = {
+		id = 69410,
+		repair_exp = 100,
+		item_id = 21121,
+		item_num = 12,
+		effect_attr = {
+			"reload",
+			2
+		}
+	}
+	pg.base.ship_meta_repair[69411] = {
+		id = 69411,
+		repair_exp = 100,
+		item_id = 21121,
+		item_num = 12,
+		effect_attr = {
+			"reload",
+			2
+		}
+	}
+	pg.base.ship_meta_repair[69412] = {
+		id = 69412,
+		repair_exp = 100,
+		item_id = 21121,
+		item_num = 12,
+		effect_attr = {
+			"reload",
+			3
+		}
+	}
+	pg.base.ship_meta_repair[69413] = {
+		id = 69413,
+		repair_exp = 100,
+		item_id = 21121,
+		item_num = 12,
+		effect_attr = {
+			"reload",
+			3
+		}
+	}
+	pg.base.ship_meta_repair[69414] = {
+		id = 69414,
+		repair_exp = 100,
+		item_id = 21121,
+		item_num = 12,
+		effect_attr = {
+			"reload",
+			3
+		}
+	}
+	pg.base.ship_meta_repair[69415] = {
+		id = 69415,
+		repair_exp = 100,
+		item_id = 21121,
+		item_num = 16,
+		effect_attr = {
+			"reload",
+			3
+		}
+	}
+	pg.base.ship_meta_repair[69416] = {
+		id = 69416,
+		repair_exp = 100,
+		item_id = 21121,
+		item_num = 16,
+		effect_attr = {
+			"reload",
+			4
+		}
+	}
+	pg.base.ship_meta_repair[69417] = {
+		id = 69417,
+		repair_exp = 100,
+		item_id = 21121,
+		item_num = 16,
+		effect_attr = {
+			"reload",
+			4
+		}
+	}
+	pg.base.ship_meta_repair[69418] = {
+		id = 69418,
+		repair_exp = 100,
+		item_id = 21121,
+		item_num = 16,
+		effect_attr = {
+			"reload",
+			4
+		}
+	}
+	pg.base.ship_meta_repair[69419] = {
+		id = 69419,
+		repair_exp = 100,
+		item_id = 21121,
+		item_num = 16,
+		effect_attr = {
+			"reload",
+			4
+		}
+	}
+	pg.base.ship_meta_repair[69420] = {
+		id = 69420,
 		repair_exp = 100,
 		item_id = 21121,
 		item_num = 20,

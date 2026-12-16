@@ -581,7 +581,17 @@ function var_0_0.didEnter(arg_31_0)
 		var_31_2 = arg_31_0.contextData.shop1
 	end
 
-	triggerToggle(arg_31_0.buttonList:Find("shop1List/" .. var_31_2 .. "/shop1Tg"), true)
+	local var_31_3 = "shop1List/" .. var_31_2 .. "/shop1Tg"
+
+	if arg_31_0.contextData.warp == ChargeScene.TYPE_CG and #CgSkin.GetCgShopList() > 0 then
+		arg_31_0.shop2 = arg_31_0:GetDefaultSkinShop()
+		arg_31_0.shop1 = "skinShop"
+
+		triggerToggle(arg_31_0.buttonList:Find("shop1List/skinShop/cgList"), true)
+		arg_31_0:ShowChargeWarp(false)
+	end
+
+	triggerToggle(arg_31_0.buttonList:Find(var_31_3), true)
 
 	if var_31_2 == "skinShop" then
 		-- block empty
@@ -1243,26 +1253,54 @@ function var_0_0.InitSkinToggleList(arg_92_0)
 	local var_92_0 = getProxy(ShipSkinProxy):GetInTimeSkins()
 
 	setActive(arg_92_0.buttonList:Find("shop1List/skinShop/shop1Tg/timeLimit"), #var_92_0 > 0)
+	setActive(arg_92_0.buttonList:Find("shop1List/skinShop/cgList"), false)
 
 	arg_92_0.skinShopList = arg_92_0:GetSkinShopList()
 	arg_92_0.skinShopItemList = {}
 
-	onToggle(arg_92_0, arg_92_0.buttonList:Find("shop1List/skinShop/shop1Tg"), function(arg_93_0)
-		setActive(arg_92_0.buttonList:Find("shop1List/skinShop/shop2List"), arg_93_0)
+	local var_92_1 = CgSkin.GetCgShopList()
+
+	setText(arg_92_0.buttonList:Find("shop1List/skinShop/cgList/skinToggleItem/name"), i18n("cg_skin_toggle_item"))
+	setText(arg_92_0.buttonList:Find("shop1List/skinShop/cgList/skinToggleItem/selected/name"), i18n("cg_skin_toggle_item"))
+	onToggle(arg_92_0, arg_92_0.buttonList:Find("shop1List/skinShop/cgList"), function(arg_93_0)
+		if arg_93_0 then
+			setActive(arg_92_0.buttonList:Find("shop1List/skinShop/shop2List"), arg_93_0)
+
+			if #var_92_1 > 0 then
+				setActive(arg_92_0.buttonList:Find("shop1List/skinShop/cgList"), arg_93_0)
+			end
+		end
+
+		arg_92_0.contextData.shop2 = nil
+		arg_92_0.shop2 = nil
 
 		if arg_93_0 then
+			pg.m02:sendNotification(var_0_0.CLOSE_ALL_LAYER)
+			arg_92_0:emit(NewShopMainMediator.OPEN_LAYER, CgSkinShopLayer, CgSkinShopMediator, {})
+		end
+	end)
+	onToggle(arg_92_0, arg_92_0.buttonList:Find("shop1List/skinShop/shop1Tg"), function(arg_94_0)
+		setActive(arg_92_0.buttonList:Find("shop1List/skinShop/shop2List"), arg_94_0)
+
+		if #var_92_1 > 0 then
+			setActive(arg_92_0.buttonList:Find("shop1List/skinShop/cgList"), arg_94_0)
+		end
+
+		if arg_94_0 then
 			if arg_92_0.shop1 == "skinShop" then
 				return
 			end
 
 			arg_92_0.shop1 = "skinShop"
 
-			local var_93_0 = arg_92_0.skinShopItemList[table.keyof(arg_92_0.skinShopList, arg_92_0:GetDefaultSkinShop())]
+			local var_94_0 = arg_92_0.skinShopItemList[table.keyof(arg_92_0.skinShopList, arg_92_0:GetDefaultSkinShop())]
 
-			var_93_0 = arg_92_0.contextData.shop1 and arg_92_0.contextData.shop2 and arg_92_0.skinShopItemList[table.keyof(arg_92_0.skinShopList, arg_92_0.contextData.shop2)] or var_93_0
+			var_94_0 = arg_92_0.contextData.shop1 and arg_92_0.contextData.shop2 and arg_92_0.skinShopItemList[table.keyof(arg_92_0.skinShopList, arg_92_0.contextData.shop2)] or var_94_0
 			arg_92_0.contextData.shop1 = "skinShop"
 
-			var_93_0:TriggerToggle()
+			if arg_92_0.contextData.warp ~= ChargeScene.TYPE_CG then
+				var_94_0:TriggerToggle()
+			end
 		end
 	end, SFX_PANEL)
 
@@ -1273,80 +1311,80 @@ function var_0_0.InitSkinToggleList(arg_92_0)
 	end
 end
 
-function var_0_0.OnClickSkinShop(arg_94_0, arg_94_1, arg_94_2)
-	arg_94_0.contextData.shop2 = arg_94_2
+function var_0_0.OnClickSkinShop(arg_95_0, arg_95_1, arg_95_2)
+	arg_95_0.contextData.shop2 = arg_95_2
 
-	if arg_94_0.shop2 == arg_94_2 then
+	if arg_95_0.shop2 == arg_95_2 then
 		return
 	end
 
-	arg_94_0.shop2 = arg_94_2
+	arg_95_0.shop2 = arg_95_2
 
-	arg_94_0:ShowChargeWarp(false)
+	arg_95_0:ShowChargeWarp(false)
 	pg.m02:sendNotification(var_0_0.CLOSE_ALL_LAYER)
-	arg_94_0:emit(NewShopMainMediator.OPEN_LAYER, LatestSkinShopLayer, LatestSkinShopMediator, {
-		type = arg_94_2,
-		mode = arg_94_0.contextData.mode
+	arg_95_0:emit(NewShopMainMediator.OPEN_LAYER, LatestSkinShopLayer, LatestSkinShopMediator, {
+		type = arg_95_2,
+		mode = arg_95_0.contextData.mode
 	})
 end
 
-function var_0_0.DisposeSkinToggleList(arg_95_0)
-	for iter_95_0, iter_95_1 in ipairs(arg_95_0.skinShopItemList) do
-		iter_95_1:willExit()
+function var_0_0.DisposeSkinToggleList(arg_96_0)
+	for iter_96_0, iter_96_1 in ipairs(arg_96_0.skinShopItemList) do
+		iter_96_1:willExit()
 	end
 
-	arg_95_0.skinShopItemList = nil
+	arg_96_0.skinShopItemList = nil
 end
 
-function var_0_0.GetSkinShopList(arg_96_0)
-	local var_96_0 = Clone(pg.shop_skin_subsheet.get_id_list_by_type[0])
+function var_0_0.GetSkinShopList(arg_97_0)
+	local var_97_0 = Clone(pg.shop_skin_subsheet.get_id_list_by_type[0])
 
-	for iter_96_0 = #var_96_0, 1, -1 do
-		local var_96_1 = var_96_0[iter_96_0]
-		local var_96_2 = {}
+	for iter_97_0 = #var_97_0, 1, -1 do
+		local var_97_1 = var_97_0[iter_97_0]
+		local var_97_2 = {}
 
-		if var_96_1 == ShopConst.NEW_SKIN_SHOP_ID then
-			var_96_2 = getProxy(ShipSkinProxy):GetInTimeSkins()
-		elseif var_96_1 == ShopConst.PERMANANT_SKIN_SHOP_ID then
-			var_96_2 = getProxy(ShipSkinProxy):GetPermanentSkins()
+		if var_97_1 == ShopConst.NEW_SKIN_SHOP_ID then
+			var_97_2 = getProxy(ShipSkinProxy):GetInTimeSkins()
+		elseif var_97_1 == ShopConst.PERMANANT_SKIN_SHOP_ID then
+			var_97_2 = getProxy(ShipSkinProxy):GetPermanentSkins()
 		end
 
 		if LOCK_SKIN_US then
-			local var_96_3 = pg.gameset.levellimit_skintype.key_value
-			local var_96_4 = pg.gameset.levellimit_skintype.description
+			local var_97_3 = pg.gameset.levellimit_skintype.key_value
+			local var_97_4 = pg.gameset.levellimit_skintype.description
 
-			if var_96_3 >= getProxy(PlayerProxy):getData().level then
-				var_96_2 = _.filter(var_96_2, function(arg_97_0)
-					local var_97_0 = pg.ship_skin_template[arg_97_0:getSkinId()].shop_type_id
+			if var_97_3 >= getProxy(PlayerProxy):getData().level then
+				var_97_2 = _.filter(var_97_2, function(arg_98_0)
+					local var_98_0 = pg.ship_skin_template[arg_98_0:getSkinId()].shop_type_id
 
-					return table.contains(var_96_4, var_97_0)
+					return table.contains(var_97_4, var_98_0)
 				end)
 			end
 		end
 
-		if arg_96_0.contextData.mode == nil or arg_96_0.contextData.mode == LatestSkinShopLayer.MODE_OVERVIEW then
-			for iter_96_1 = #var_96_2, 1, -1 do
-				if var_96_2[iter_96_1]:getConfig("genre") == ShopArgs.SkinShopTimeLimit then
-					table.remove(var_96_2, iter_96_1)
+		if arg_97_0.contextData.mode == nil or arg_97_0.contextData.mode == LatestSkinShopLayer.MODE_OVERVIEW then
+			for iter_97_1 = #var_97_2, 1, -1 do
+				if var_97_2[iter_97_1]:getConfig("genre") == ShopArgs.SkinShopTimeLimit then
+					table.remove(var_97_2, iter_97_1)
 				end
 			end
 		end
 
-		if #var_96_2 <= 0 then
-			table.remove(var_96_0, 1)
+		if #var_97_2 <= 0 then
+			table.remove(var_97_0, 1)
 		end
 	end
 
-	local var_96_5 = pg.TimeMgr.GetInstance()
-	local var_96_6 = getProxy(ShipSkinProxy):GetAllSkins()
+	local var_97_5 = pg.TimeMgr.GetInstance()
+	local var_97_6 = getProxy(ShipSkinProxy):GetAllSkins()
 
-	for iter_96_2, iter_96_3 in ipairs(pg.shop_skin_subsheet.get_id_list_by_type[1] or {}) do
-		local var_96_7 = pg.shop_skin_subsheet[iter_96_3]
+	for iter_97_2, iter_97_3 in ipairs(pg.shop_skin_subsheet.get_id_list_by_type[1] or {}) do
+		local var_97_7 = pg.shop_skin_subsheet[iter_97_3]
 
-		if var_96_5:inTime(var_96_7.time) then
-			for iter_96_4, iter_96_5 in ipairs(var_96_6) do
-				if table.keyof(var_96_7.param, iter_96_5.id) then
-					table.insert(var_96_0, iter_96_3)
+		if var_97_5:inTime(var_97_7.time) then
+			for iter_97_4, iter_97_5 in ipairs(var_97_6) do
+				if table.keyof(var_97_7.param, iter_97_5.id) then
+					table.insert(var_97_0, iter_97_3)
 
 					break
 				end
@@ -1354,31 +1392,31 @@ function var_0_0.GetSkinShopList(arg_96_0)
 		end
 	end
 
-	table.sort(var_96_0, function(arg_98_0, arg_98_1)
-		local var_98_0 = pg.shop_skin_subsheet[arg_98_0]
-		local var_98_1 = pg.shop_skin_subsheet[arg_98_1]
+	table.sort(var_97_0, function(arg_99_0, arg_99_1)
+		local var_99_0 = pg.shop_skin_subsheet[arg_99_0]
+		local var_99_1 = pg.shop_skin_subsheet[arg_99_1]
 
-		return var_98_0.sort == var_98_0.sort and arg_98_0 < arg_98_1 or var_98_0.sort < var_98_1.sort
+		return var_99_0.sort == var_99_0.sort and arg_99_0 < arg_99_1 or var_99_0.sort < var_99_1.sort
 	end)
 
-	return var_96_0
+	return var_97_0
 end
 
-function var_0_0.GetDefaultSkinShop(arg_99_0)
-	local var_99_0 = Clone(arg_99_0.skinShopList)
+function var_0_0.GetDefaultSkinShop(arg_100_0)
+	local var_100_0 = Clone(arg_100_0.skinShopList)
 
-	table.sort(var_99_0, function(arg_100_0, arg_100_1)
-		local var_100_0 = pg.shop_skin_subsheet[arg_100_0]
-		local var_100_1 = pg.shop_skin_subsheet[arg_100_1]
+	table.sort(var_100_0, function(arg_101_0, arg_101_1)
+		local var_101_0 = pg.shop_skin_subsheet[arg_101_0]
+		local var_101_1 = pg.shop_skin_subsheet[arg_101_1]
 
-		if var_100_0.shop_skin_subsheet == var_100_1.shop_skin_subsheet then
-			return var_100_0.sort == var_100_1.sort and arg_100_0 < arg_100_1 or var_100_0.sort < var_100_1.sort
+		if var_101_0.shop_skin_subsheet == var_101_1.shop_skin_subsheet then
+			return var_101_0.sort == var_101_1.sort and arg_101_0 < arg_101_1 or var_101_0.sort < var_101_1.sort
 		else
-			return var_100_0.shop_skin_subsheet < var_100_1.shop_skin_subsheet
+			return var_101_0.shop_skin_subsheet < var_101_1.shop_skin_subsheet
 		end
 	end)
 
-	return var_99_0[1]
+	return var_100_0[1]
 end
 
 return var_0_0

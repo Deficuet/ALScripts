@@ -36,10 +36,15 @@ end
 
 function var_0_0.RequesetLive2dRes(arg_6_0)
 	local var_6_0 = arg_6_0.ship
-	local var_6_1 = "live2d/" .. string.lower(var_6_0:getPainting())
-	local var_6_2 = HXSet.autoHxShiftPath(var_6_1, nil, true)
 
-	arg_6_0:StartCheckUpdate(var_6_2)
+	if var_6_0 and not isa(var_6_0, VirtualCgCharShip) then
+		local var_6_1 = "live2d/" .. string.lower(var_6_0:getPainting())
+		local var_6_2 = HXSet.autoHxShiftPath(var_6_1, nil, true)
+
+		arg_6_0:StartCheckUpdate(var_6_2)
+	else
+		arg_6_0:ShowOrHide(false)
+	end
 end
 
 function var_0_0.StartCheckUpdate(arg_7_0, arg_7_1)

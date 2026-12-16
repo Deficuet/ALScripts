@@ -187,7 +187,7 @@ pg.base.activity_link_button = {}
 		order = 1,
 		time = {
 			"default",
-			51601
+			51211
 		}
 	}
 	pg.base.activity_link_button[11] = {
@@ -597,7 +597,7 @@ pg.base.activity_link_button = {}
 		text_pic = "text_event_map",
 		id = 121,
 		group_id = 2,
-		pic = "event_map",
+		pic = "event_map2",
 		order = 2,
 		time = {
 			"default",
@@ -605,23 +605,23 @@ pg.base.activity_link_button = {}
 		}
 	}
 	pg.base.activity_link_button[122] = {
-		param = "ShadowCityCoreActivityUI",
+		param = "BlackSunCoreActivityUI",
 		name = "event_core",
 		type = 16,
 		text_pic = "text_event_core3",
 		id = 122,
-		group_id = 1,
+		group_id = 2,
 		pic = "event_core3",
 		order = 1,
 		time = {
 			"default",
-			51130
+			51213
 		}
 	}
 	pg.base.activity_link_button[123] = {
-		param = "PopularityVoteAwardCorePage",
+		param = "51166",
 		name = "event_core",
-		type = 16,
+		type = 3,
 		text_pic = "text_event_core3",
 		id = 123,
 		group_id = 1,

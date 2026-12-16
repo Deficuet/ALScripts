@@ -84,7 +84,7 @@ function var_0_0.UpdateIconDesc(arg_4_0, arg_4_1, arg_4_2)
 			setParent(arg_5_0, arg_4_0.frame, false)
 		end)
 
-		local var_4_4 = arg_4_2:GetFlagShip()
+		local var_4_4 = arg_4_2:GetSecretaryShip()
 
 		LoadSpriteAsync("qicon/" .. var_4_4:getPrefab(), "", function(arg_6_0)
 			arg_4_0.icon:GetComponent(typeof(Image)).sprite = arg_6_0

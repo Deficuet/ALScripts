@@ -49,12 +49,15 @@ function var_0_1.onBulletHitFunc(arg_3_0, arg_3_1, arg_3_2)
 					end
 
 					local var_4_2 = var_3_7.force or 0.1
-					local var_4_3 = pg.Tool.FilterY(var_3_6 - var_4_0:GetPosition())
 
-					if var_4_2 > var_4_3.magnitude then
-						var_4_0:SetUncontrollableSpeed(var_4_3, 0.001, 1e-06)
-					else
-						var_4_0:SetUncontrollableSpeed(var_4_3, var_4_2, 1e-07)
+					if var_4_2 ~= 0 then
+						local var_4_3 = pg.Tool.FilterY(var_3_6 - var_4_0:GetPosition())
+
+						if var_4_2 > var_4_3.magnitude then
+							var_4_0:SetUncontrollableSpeed(var_4_3, 0.001, 1e-06)
+						else
+							var_4_0:SetUncontrollableSpeed(var_4_3, var_4_2, 1e-07)
+						end
 					end
 				end
 			end

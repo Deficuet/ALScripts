@@ -49023,6 +49023,79 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.ship_data_breakout[801101] = {
+		use_gold = 1500,
+		breakout_id = 801102,
+		use_char_num = 1,
+		use_char = 80110,
+		breakout_view = "获得专属弹幕I/主炮效率提高5%",
+		level = 10,
+		id = 801101,
+		icon = "10001",
+		pre_id = 0,
+		use_item = {},
+		weapon_ids = {
+			171231,
+			171233
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.ship_data_breakout[801102] = {
+		use_gold = 4500,
+		breakout_id = 801103,
+		use_char_num = 1,
+		use_char = 80110,
+		breakout_view = "鱼雷底座+1/鱼雷预装填+1/主炮效率提高10%",
+		level = 30,
+		id = 801102,
+		icon = "10001",
+		pre_id = 801101,
+		use_item = {},
+		weapon_ids = {
+			106,
+			106
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.ship_data_breakout[801103] = {
+		use_gold = 20000,
+		breakout_id = 801104,
+		use_char_num = 2,
+		use_char = 80110,
+		breakout_view = "专属弹幕升级/全武器效率提高5%",
+		level = 70,
+		id = 801103,
+		icon = "10001",
+		pre_id = 801102,
+		use_item = {},
+		weapon_ids = {
+			171232,
+			171234
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.ship_data_breakout[801104] = {
+		use_gold = 0,
+		breakout_id = 0,
+		use_char_num = 0,
+		use_char = 80110,
+		breakout_view = "无",
+		level = 0,
+		id = 801104,
+		icon = "10001",
+		pre_id = 801103,
+		use_item = {},
+		weapon_ids = {}
+	}
+end)()
+
+(function()
 	_G.pg.base.ship_data_breakout[802011] = {
 		use_gold = 500,
 		breakout_id = 802012,
@@ -49301,6 +49374,77 @@ end)()
 		id = 802044,
 		icon = "10001",
 		pre_id = 802043,
+		use_item = {},
+		weapon_ids = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.ship_data_breakout[802051] = {
+		use_gold = 1000,
+		breakout_id = 802052,
+		use_char_num = 1,
+		use_char = 80205,
+		breakout_view = "获得专属弹幕I/全武器效率提高2%",
+		level = 10,
+		id = 802051,
+		icon = "10001",
+		pre_id = 0,
+		use_item = {},
+		weapon_ids = {
+			80731
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.ship_data_breakout[802052] = {
+		use_gold = 3000,
+		breakout_id = 802053,
+		use_char_num = 1,
+		use_char = 80205,
+		breakout_view = "鱼雷底座+1/鱼雷预装填+1/全武器效率提高3%",
+		level = 30,
+		id = 802052,
+		icon = "10001",
+		pre_id = 802051,
+		use_item = {},
+		weapon_ids = {
+			106,
+			106
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.ship_data_breakout[802053] = {
+		use_gold = 10000,
+		breakout_id = 802054,
+		use_char_num = 2,
+		use_char = 80205,
+		breakout_view = "专属弹幕升级/全武器效率提高5%",
+		level = 70,
+		id = 802053,
+		icon = "10001",
+		pre_id = 802052,
+		use_item = {},
+		weapon_ids = {
+			80732
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.ship_data_breakout[802054] = {
+		use_gold = 0,
+		breakout_id = 0,
+		use_char_num = 0,
+		use_char = 80205,
+		breakout_view = "无",
+		level = 0,
+		id = 802054,
+		icon = "10001",
+		pre_id = 802053,
 		use_item = {},
 		weapon_ids = {}
 	}
@@ -49810,6 +49954,81 @@ end)()
 		id = 805034,
 		icon = "10001",
 		pre_id = 805033,
+		use_item = {},
+		weapon_ids = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.ship_data_breakout[805041] = {
+		use_gold = 1500,
+		breakout_id = 805042,
+		use_char_num = 1,
+		use_char = 80504,
+		breakout_view = "主炮预装填+1/主炮底座+1/主炮效率提高5%",
+		level = 10,
+		id = 805041,
+		icon = "10001",
+		pre_id = 0,
+		use_item = {},
+		weapon_ids = {
+			90400,
+			90400
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.ship_data_breakout[805042] = {
+		use_gold = 4500,
+		breakout_id = 805043,
+		use_char_num = 1,
+		use_char = 80504,
+		breakout_view = "副炮底座+2/主炮效率提高10%",
+		level = 30,
+		id = 805042,
+		icon = "10001",
+		pre_id = 805041,
+		use_item = {},
+		weapon_ids = {
+			101,
+			101,
+			101
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.ship_data_breakout[805043] = {
+		use_gold = 20000,
+		breakout_id = 805044,
+		use_char_num = 2,
+		use_char = 80504,
+		breakout_view = "主炮底座+1/主炮效率提高15%",
+		level = 70,
+		id = 805043,
+		icon = "10001",
+		pre_id = 805042,
+		use_item = {},
+		weapon_ids = {
+			90400,
+			90400,
+			90400
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.ship_data_breakout[805044] = {
+		use_gold = 0,
+		breakout_id = 0,
+		use_char_num = 0,
+		use_char = 80504,
+		breakout_view = "无",
+		level = 0,
+		id = 805044,
+		icon = "10001",
+		pre_id = 805043,
 		use_item = {},
 		weapon_ids = {}
 	}
@@ -50481,6 +50700,77 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.ship_data_breakout[901151] = {
+		use_gold = 500,
+		breakout_id = 901152,
+		use_char_num = 1,
+		use_char = 90115,
+		breakout_view = "获得全弹发射I/主炮效率提高5%",
+		level = 10,
+		id = 901151,
+		icon = "10001",
+		pre_id = 0,
+		use_item = {},
+		weapon_ids = {
+			78031
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.ship_data_breakout[901152] = {
+		use_gold = 1500,
+		breakout_id = 901153,
+		use_char_num = 1,
+		use_char = 90115,
+		breakout_view = "鱼雷底座+1/鱼雷预装填+1/主炮效率提高10%",
+		level = 30,
+		id = 901152,
+		icon = "10001",
+		pre_id = 901151,
+		use_item = {},
+		weapon_ids = {
+			106,
+			106
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.ship_data_breakout[901153] = {
+		use_gold = 2500,
+		breakout_id = 901154,
+		use_char_num = 2,
+		use_char = 90115,
+		breakout_view = "全弹发射弹幕升级/全武器效率提高5%",
+		level = 70,
+		id = 901153,
+		icon = "10001",
+		pre_id = 901152,
+		use_item = {},
+		weapon_ids = {
+			78032
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.ship_data_breakout[901154] = {
+		use_gold = 0,
+		breakout_id = 0,
+		use_char_num = 0,
+		use_char = 90115,
+		breakout_view = "无",
+		level = 0,
+		id = 901154,
+		icon = "10001",
+		pre_id = 901153,
+		use_item = {},
+		weapon_ids = {}
+	}
+end)()
+
+(function()
 	_G.pg.base.ship_data_breakout[901041] = {
 		use_gold = 500,
 		breakout_id = 901042,
@@ -51043,6 +51333,77 @@ end)()
 		id = 901144,
 		icon = "10001",
 		pre_id = 901143,
+		use_item = {},
+		weapon_ids = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.ship_data_breakout[901161] = {
+		use_gold = 500,
+		breakout_id = 901162,
+		use_char_num = 1,
+		use_char = 90116,
+		breakout_view = "获得全弹发射I/主炮效率提高5%",
+		level = 10,
+		id = 901161,
+		icon = "10001",
+		pre_id = 0,
+		use_item = {},
+		weapon_ids = {
+			78031
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.ship_data_breakout[901162] = {
+		use_gold = 1500,
+		breakout_id = 901163,
+		use_char_num = 1,
+		use_char = 90116,
+		breakout_view = "鱼雷底座+1/鱼雷预装填+1/主炮效率提高10%",
+		level = 30,
+		id = 901162,
+		icon = "10001",
+		pre_id = 901161,
+		use_item = {},
+		weapon_ids = {
+			106,
+			106
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.ship_data_breakout[901163] = {
+		use_gold = 2500,
+		breakout_id = 901164,
+		use_char_num = 2,
+		use_char = 90116,
+		breakout_view = "全弹发射弹幕升级/全武器效率提高5%",
+		level = 70,
+		id = 901163,
+		icon = "10001",
+		pre_id = 901162,
+		use_item = {},
+		weapon_ids = {
+			78032
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.ship_data_breakout[901164] = {
+		use_gold = 0,
+		breakout_id = 0,
+		use_char_num = 0,
+		use_char = 90116,
+		breakout_view = "无",
+		level = 0,
+		id = 901164,
+		icon = "10001",
+		pre_id = 901163,
 		use_item = {},
 		weapon_ids = {}
 	}

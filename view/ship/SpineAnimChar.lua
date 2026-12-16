@@ -213,6 +213,10 @@ function var_0_0.Dispose(arg_30_0)
 		arg_30_0:SetActionCallBack(nil)
 	end
 
+	if arg_30_0._model then
+		arg_30_0:SetLocalScale(Vector3.one)
+	end
+
 	if arg_30_0.requestChar then
 		arg_30_0:GetLoader():CancelRequest(arg_30_0.requestChar)
 

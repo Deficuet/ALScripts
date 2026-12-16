@@ -52,6 +52,8 @@ function var_0_0.Set(arg_3_0, arg_3_1)
 		arg_4_0:SetLocalScale(arg_3_0.SDScale)
 		arg_3_0:PlayAction(arg_3_0.AnimIndex)
 	end)
+
+	arg_3_0:GetLoader():RegisterInst(arg_3_0.tf, var_3_0)
 end
 
 function var_0_0.SetRoutine(arg_5_0, arg_5_1)
@@ -115,6 +117,14 @@ end
 function var_0_0.Clear(arg_9_0)
 	arg_9_0:ClearTimer()
 
+	if arg_9_0.requestDic.SD then
+		arg_9_0:GetLoader():CancelRequest(arg_9_0.requestDic.SD)
+
+		arg_9_0.requestDic.SD = nil
+	end
+
+	arg_9_0.spineChar = nil
+	arg_9_0.model = nil
 	arg_9_0.name = nil
 
 	var_0_0.super.Clear(arg_9_0)

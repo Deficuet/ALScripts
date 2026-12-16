@@ -14,9 +14,9 @@ function var_0_0.Update(arg_2_0)
 
 			tf(arg_3_0).anchoredPosition3D = Vector3(0, 30, 0)
 
-			arg_2_0:GetLoader():GetPrefab("boxprefab/gangkou", "gangkou", true, function(arg_4_0)
+			arg_2_0:GetLoader():RegisterInst(arg_2_0.tf, arg_2_0:GetLoader():GetPrefab("boxprefab/gangkou", "gangkou", true, function(arg_4_0)
 				tf(arg_4_0):SetParent(tf(arg_3_0):Find("icon"), false)
-			end)
+			end))
 
 			arg_2_0.box = arg_3_0
 

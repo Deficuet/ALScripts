@@ -766,6 +766,24 @@ function var_0_0.GetInteractableStrategies(arg_56_0)
 		id = var_56_2
 	})
 
+	local var_56_3 = arg_56_0.fleet:getOwnedSpecialForms()
+
+	if #var_56_3 > 0 then
+		local var_56_4 = arg_56_0.fleet:getStoredSpecialFormStg()
+		local var_56_5
+
+		if var_56_4 ~= 0 and arg_56_0.fleet:ownsSpecialFormTrigger(var_56_4) then
+			var_56_5 = var_56_4
+		else
+			var_56_5 = arg_56_0.fleet:getUsableSpecialForms()[1] or var_56_3[1]
+		end
+
+		table.insert(var_56_1, {
+			isSpecialFormSlot = true,
+			id = var_56_5
+		})
+	end
+
 	if arg_56_0:GetSubmarineFleet() then
 		table.insert(var_56_1, 3, {
 			id = ChapterConst.StrategyHuntingRange
@@ -778,10 +796,10 @@ function var_0_0.GetInteractableStrategies(arg_56_0)
 		})
 	end
 
-	local var_56_3 = arg_56_0:getChapterSupportFleet()
+	local var_56_6 = arg_56_0:getChapterSupportFleet()
 
-	if var_56_3 then
-		table.insertto(var_56_1, _.filter(var_56_3:getStrategies(), function(arg_58_0)
+	if var_56_6 then
+		table.insertto(var_56_1, _.filter(var_56_6:getStrategies(), function(arg_58_0)
 			local var_58_0 = pg.strategy_data_template[arg_58_0.id]
 
 			return var_58_0 and var_58_0.type == ChapterConst.StgTypeBindSupportConsume
@@ -819,12 +837,23 @@ function var_0_0.getFleetStates(arg_59_0, arg_59_1)
 	table.insertto(var_59_0, underscore.map(var_59_3, function(arg_61_0)
 		return arg_61_0.id
 	end))
-	table.insertto(var_59_0, arg_59_1.stgIds)
 
-	local var_59_4 = arg_59_0:getConfig("chapter_strategy")
+	local var_59_4 = arg_59_1:getActiveFormationStg()
 
-	for iter_59_0, iter_59_1 in ipairs(var_59_4) do
-		table.insert(var_59_0, iter_59_1)
+	for iter_59_0, iter_59_1 in ipairs(arg_59_1.stgIds) do
+		local var_59_5 = pg.strategy_data_template[iter_59_1]
+
+		if var_59_5 and var_59_5.type == ChapterConst.StgTypeForm then
+			table.insert(var_59_0, var_59_4)
+		else
+			table.insert(var_59_0, iter_59_1)
+		end
+	end
+
+	local var_59_6 = arg_59_0:getConfig("chapter_strategy")
+
+	for iter_59_2, iter_59_3 in ipairs(var_59_6) do
+		table.insert(var_59_0, iter_59_3)
 	end
 
 	if arg_59_0:IsFogStage() then
@@ -835,14 +864,14 @@ function var_0_0.getFleetStates(arg_59_0, arg_59_1)
 		table.insert(var_59_0, arg_59_0:getAirDominanceStg())
 	end
 
-	for iter_59_2, iter_59_3 in ipairs(arg_59_0:getExtraFlags()) do
-		table.insert(var_59_0, ChapterConst.Status2Stg[iter_59_3])
+	for iter_59_4, iter_59_5 in ipairs(arg_59_0:getExtraFlags()) do
+		table.insert(var_59_0, ChapterConst.Status2Stg[iter_59_5])
 	end
 
-	local var_59_5 = arg_59_0:getOperationBuffDescStg()
+	local var_59_7 = arg_59_0:getOperationBuffDescStg()
 
-	if var_59_5 then
-		table.insert(var_59_0, var_59_5)
+	if var_59_7 then
+		table.insert(var_59_0, var_59_7)
 	end
 
 	underscore.each(arg_59_0.buff_list, function(arg_62_0)
@@ -851,28 +880,28 @@ function var_0_0.getFleetStates(arg_59_0, arg_59_1)
 		end
 	end)
 
-	local var_59_6 = getProxy(ActivityProxy):getActivityById(ActivityConst.YUMIA_EXPEDITION_BUFF_ACT_ID)
+	local var_59_8 = getProxy(ActivityProxy):getActivityById(ActivityConst.YUMIA_EXPEDITION_BUFF_ACT_ID)
 
-	if var_59_6 and not var_59_6:isEnd() then
-		local var_59_7, var_59_8 = unpack(getGameset("yumia_buff_mapping")[2])
-		local var_59_9 = {}
+	if var_59_8 and not var_59_8:isEnd() then
+		local var_59_9, var_59_10 = unpack(getGameset("yumia_buff_mapping")[2])
+		local var_59_11 = {}
 
-		for iter_59_4 = 1, #var_59_7 do
-			var_59_9[var_59_7[iter_59_4]] = var_59_8[iter_59_4]
+		for iter_59_6 = 1, #var_59_9 do
+			var_59_11[var_59_9[iter_59_6]] = var_59_10[iter_59_6]
 		end
 
-		local var_59_10 = underscore.filter(var_59_6:GetBuffList(), function(arg_63_0)
+		local var_59_12 = underscore.filter(var_59_8:GetBuffList(), function(arg_63_0)
 			return arg_63_0:isActivate() and arg_63_0:checkChaper(arg_59_0.id)
 		end)
 
-		table.sort(var_59_10, CompareFuncs({
+		table.sort(var_59_12, CompareFuncs({
 			function(arg_64_0)
 				return arg_64_0.id
 			end
 		}))
-		underscore.each(var_59_10, function(arg_65_0)
-			if var_59_9[arg_65_0.id] then
-				table.insert(var_59_0, var_59_9[arg_65_0.id])
+		underscore.each(var_59_12, function(arg_65_0)
+			if var_59_11[arg_65_0.id] then
+				table.insert(var_59_0, var_59_11[arg_65_0.id])
 			end
 		end)
 	end
@@ -1945,86 +1974,103 @@ function var_0_0.writeBack(arg_141_0, arg_141_1, arg_141_2)
 
 	var_141_0:ResortShips()
 
+	local var_141_2 = var_141_0:getStoredSpecialFormStg()
+
+	if var_141_2 ~= 0 and not var_141_0:getSpecialFormFrozen() and var_141_0:ownsSpecialFormTrigger(var_141_2) and not var_141_0:canActivateSpecialForm(var_141_2) then
+		var_141_0:setSpecialFormFrozen(true)
+
+		local var_141_3 = pg.strategy_data_template[var_141_0:getFormationStg()]
+
+		var_141_0.pendingSpecialFormOffTipName = var_141_3 and var_141_3.name or ""
+
+		local var_141_4 = getProxy(ChapterProxy)
+		local var_141_5 = var_141_4 and var_141_4:getActiveChapter()
+
+		if var_141_5 then
+			var_141_4:updateChapter(var_141_5, ChapterConst.DirtyStrategy)
+		end
+	end
+
 	if not arg_141_2.skipAmmo then
 		var_141_0.restAmmo = math.max(var_141_0.restAmmo - 1, 0)
 	end
 
-	local var_141_2 = _.filter(var_141_0:getStrategies(), function(arg_143_0)
+	local var_141_6 = _.filter(var_141_0:getStrategies(), function(arg_143_0)
 		local var_143_0 = pg.strategy_data_template[arg_143_0.id]
 
 		return var_143_0 and var_143_0.type == ChapterConst.StgTypeBindFleetPassive and arg_143_0.count > 0
 	end)
 
-	_.each(var_141_2, function(arg_144_0)
+	_.each(var_141_6, function(arg_144_0)
 		var_141_0:consumeOneStrategy(arg_144_0.id)
 	end)
 
 	if arg_141_2.statistics.submarineAid then
-		local var_141_3 = arg_141_0:GetSubmarineFleet()
+		local var_141_7 = arg_141_0:GetSubmarineFleet()
 
-		if var_141_3 and not var_141_3:inHuntingRange(var_141_0.line.row, var_141_0.line.column) then
-			var_141_3:consumeOneStrategy(ChapterConst.StrategyCallSubOutofRange)
+		if var_141_7 and not var_141_7:inHuntingRange(var_141_0.line.row, var_141_0.line.column) then
+			var_141_7:consumeOneStrategy(ChapterConst.StrategyCallSubOutofRange)
 		end
 
-		if var_141_3 then
-			for iter_141_2, iter_141_3 in pairs(var_141_3.ships) do
+		if var_141_7 then
+			for iter_141_2, iter_141_3 in pairs(var_141_7.ships) do
 				var_141_1(iter_141_3)
 			end
 
-			var_141_3.restAmmo = math.max(var_141_3.restAmmo - 1, 0)
+			var_141_7.restAmmo = math.max(var_141_7.restAmmo - 1, 0)
 		end
 	end
 
 	arg_141_0:UpdateComboHistory(arg_141_2.statistics._battleScore)
 
 	if arg_141_1 then
-		local var_141_4
-		local var_141_5
-		local var_141_6 = arg_141_0:getChampion(var_141_0.line.row, var_141_0.line.column)
+		local var_141_8
+		local var_141_9
+		local var_141_10 = arg_141_0:getChampion(var_141_0.line.row, var_141_0.line.column)
 
-		if var_141_6 then
-			var_141_6:Iter()
+		if var_141_10 then
+			var_141_10:Iter()
 
-			var_141_4 = var_141_6.attachment
-			var_141_5 = var_141_6.attachmentId
+			var_141_8 = var_141_10.attachment
+			var_141_9 = var_141_10.attachmentId
 
-			if var_141_6.flag == ChapterConst.CellFlagDisabled then
-				arg_141_0:RemoveChampion(var_141_6)
+			if var_141_10.flag == ChapterConst.CellFlagDisabled then
+				arg_141_0:RemoveChampion(var_141_10)
 			end
 		else
-			local var_141_7 = arg_141_0:getChapterCell(var_141_0.line.row, var_141_0.line.column)
+			local var_141_11 = arg_141_0:getChapterCell(var_141_0.line.row, var_141_0.line.column)
 
-			var_141_4 = var_141_7.attachment
-			var_141_5 = var_141_7.attachmentId
+			var_141_8 = var_141_11.attachment
+			var_141_9 = var_141_11.attachmentId
 
-			if var_141_4 == ChapterConst.AttachEnemy or var_141_4 == ChapterConst.AttachBoss then
-				var_141_7.flag = ChapterConst.CellFlagDisabled
+			if var_141_8 == ChapterConst.AttachEnemy or var_141_8 == ChapterConst.AttachBoss then
+				var_141_11.flag = ChapterConst.CellFlagDisabled
 
-				arg_141_0:updateChapterCell(var_141_7)
+				arg_141_0:updateChapterCell(var_141_11)
 			else
-				arg_141_0:clearChapterCell(var_141_7.row, var_141_7.column)
+				arg_141_0:clearChapterCell(var_141_11.row, var_141_11.column)
 			end
 		end
 
-		assert(var_141_4, "attachment can not be nil.")
+		assert(var_141_8, "attachment can not be nil.")
 
-		if var_141_4 == ChapterConst.AttachEnemy or var_141_4 == ChapterConst.AttachElite or var_141_4 == ChapterConst.AttachChampion then
-			if not var_141_6 or var_141_6.flag == ChapterConst.CellFlagDisabled then
-				local var_141_8 = _.detect(arg_141_0.achieves, function(arg_145_0)
+		if var_141_8 == ChapterConst.AttachEnemy or var_141_8 == ChapterConst.AttachElite or var_141_8 == ChapterConst.AttachChampion then
+			if not var_141_10 or var_141_10.flag == ChapterConst.CellFlagDisabled then
+				local var_141_12 = _.detect(arg_141_0.achieves, function(arg_145_0)
 					return arg_145_0.type == ChapterConst.AchieveType2
 				end)
 
-				if var_141_8 then
-					var_141_8.count = var_141_8.count + 1
+				if var_141_12 then
+					var_141_12.count = var_141_12.count + 1
 				end
 			end
-		elseif var_141_4 == ChapterConst.AttachBoss then
-			local var_141_9 = _.detect(arg_141_0.achieves, function(arg_146_0)
+		elseif var_141_8 == ChapterConst.AttachBoss then
+			local var_141_13 = _.detect(arg_141_0.achieves, function(arg_146_0)
 				return arg_146_0.type == ChapterConst.AchieveType1
 			end)
 
-			if var_141_9 then
-				var_141_9.count = var_141_9.count + 1
+			if var_141_13 then
+				var_141_13.count = var_141_13.count + 1
 			end
 		end
 
@@ -2032,18 +2078,18 @@ function var_0_0.writeBack(arg_141_0, arg_141_1, arg_141_2)
 			pg.TrackerMgr.GetInstance():Tracking(TRACKING_KILL_BOSS)
 		end
 
-		local var_141_10 = false
-
-		if var_141_6 then
-			var_141_10 = var_141_6.flag == ChapterConst.CellFlagDisabled
-		else
-			var_141_10 = (arg_141_2.system ~= SYSTEM_SCENARIO_SUB_STRIKE or false) and var_141_4 ~= ChapterConst.AttachBox
-		end
+		local var_141_14 = false
 
 		if var_141_10 then
+			var_141_14 = var_141_10.flag == ChapterConst.CellFlagDisabled
+		else
+			var_141_14 = (arg_141_2.system ~= SYSTEM_SCENARIO_SUB_STRIKE or false) and var_141_8 ~= ChapterConst.AttachBox
+		end
+
+		if var_141_14 then
 			var_141_0.defeatEnemies = var_141_0.defeatEnemies + 1
 
-			if var_141_4 ~= ChapterConst.AttachAmbush and arg_141_0:IsFogStage() then
+			if var_141_8 ~= ChapterConst.AttachAmbush and arg_141_0:IsFogStage() then
 				var_141_0.visibleLevel = var_141_0.visibleLevel + 1
 
 				var_141_0:UpdateVisible()
@@ -2051,25 +2097,25 @@ function var_0_0.writeBack(arg_141_0, arg_141_1, arg_141_2)
 
 			arg_141_0.defeatEnemies = arg_141_0.defeatEnemies + 1
 
-			local var_141_11 = pg.expedition_data_template[var_141_5]
+			local var_141_15 = pg.expedition_data_template[var_141_9]
 
-			if not arg_141_0:isLoop() and var_141_11 and var_141_11.type == ChapterConst.ExpeditionTypeMulBoss then
-				local var_141_12 = pg.chapter_model_multistageboss[arg_141_0.id].guild_buff
-				local var_141_13 = var_141_0:GetStatusStrategy()
+			if not arg_141_0:isLoop() and var_141_15 and var_141_15.type == ChapterConst.ExpeditionTypeMulBoss then
+				local var_141_16 = pg.chapter_model_multistageboss[arg_141_0.id].guild_buff
+				local var_141_17 = var_141_0:GetStatusStrategy()
 
-				_.each(var_141_12, function(arg_147_0)
-					if not table.contains(var_141_13, arg_147_0) then
-						table.insert(var_141_13, arg_147_0)
+				_.each(var_141_16, function(arg_147_0)
+					if not table.contains(var_141_17, arg_147_0) then
+						table.insert(var_141_17, arg_147_0)
 					end
 				end)
 
-				local var_141_14 = arg_141_0:getNextValidIndex()
+				local var_141_18 = arg_141_0:getNextValidIndex()
 
-				if var_141_14 > 0 then
-					var_141_13 = arg_141_0.fleets[var_141_14]:GetStatusStrategy()
+				if var_141_18 > 0 then
+					var_141_17 = arg_141_0.fleets[var_141_18]:GetStatusStrategy()
 
-					_.each(var_141_12, function(arg_148_0)
-						table.removebyvalue(var_141_13, arg_148_0)
+					_.each(var_141_16, function(arg_148_0)
+						table.removebyvalue(var_141_17, arg_148_0)
 					end)
 				end
 			end
@@ -2080,8 +2126,8 @@ function var_0_0.writeBack(arg_141_0, arg_141_1, arg_141_2)
 					row = var_141_0.line.row,
 					column = var_141_0.line.column
 				},
-				attachment = var_141_4,
-				attachmentId = var_141_5
+				attachment = var_141_8,
+				attachmentId = var_141_9
 			})
 		end
 	end

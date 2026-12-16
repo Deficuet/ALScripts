@@ -10,6 +10,7 @@ function var_0_0.Ctor(arg_1_0, arg_1_1)
 	arg_1_0.name = findTF(arg_1_0._tf, "name/Text"):GetComponent(typeof(Text))
 	arg_1_0.enName = findTF(arg_1_0._tf, "name/en"):GetComponent(typeof(Text))
 	arg_1_0.tags = findTF(arg_1_0._tf, "tags")
+	arg_1_0.npcFlag = findTF(arg_1_0._tf, "npc")
 	arg_1_0.changeSkinUI = findTF(arg_1_0._tf, "changeSkin")
 	arg_1_0.changeSkinToggle = nil
 
@@ -75,6 +76,7 @@ function var_0_0.Update(arg_2_0, arg_2_1, arg_2_2, arg_2_3)
 	end
 
 	arg_2_0:FlushTags(arg_2_1:getConfig("tag"))
+	setActive(arg_2_0.npcFlag, arg_2_1:AvailableForNpc())
 end
 
 function var_0_0.changeSkinNext(arg_3_0)

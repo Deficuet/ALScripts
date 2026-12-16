@@ -1,5 +1,7 @@
 local var_0_0 = class("CowboyTownBackHillScene", import("..TemplateMV.BackHillTemplate"))
 
+var_0_0.STORY_ACT_ID = 5535
+
 function var_0_0.getUIName(arg_1_0)
 	return "CowboyTownBackHillUI"
 end
@@ -47,7 +49,11 @@ function var_0_0.IsShowMainTip(arg_12_0)
 end
 
 function var_0_0.UpdateStoryView(arg_13_0)
-	setActive(arg_13_0._tf:Find("btn/btn_story/tip"), var_0_0.StoryTips())
+	local var_13_0 = arg_13_0._tf:Find("btn/btn_story")
+	local var_13_1 = getProxy(ActivityProxy):IsActivityLevelLimited(var_0_0.STORY_ACT_ID)
+
+	setActive(var_13_0, not var_13_1)
+	setActive(var_13_0:Find("tip"), not var_13_1 and var_0_0.StoryTips())
 end
 
 function var_0_0.UpdateActivity(arg_14_0, arg_14_1)
@@ -67,7 +73,9 @@ function var_0_0.UpdateTaskTips(arg_17_0)
 end
 
 function var_0_0.StoryTips()
-	if getProxy(ActivityProxy):getActivityById(5535).data1 > 0 then
+	local var_18_0 = getProxy(ActivityProxy):getActivityById(var_0_0.STORY_ACT_ID)
+
+	if var_18_0 and var_18_0.data1 > 0 and not var_18_0:isLevelLimited() then
 		return true
 	end
 

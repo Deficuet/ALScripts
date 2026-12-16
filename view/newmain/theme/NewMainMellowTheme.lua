@@ -185,161 +185,165 @@ function var_0_0.GetAsmrChatView(arg_29_0)
 	return MainAsmrChatView.New(arg_29_0._tf:Find("frame/bottom/asmr_chat"), arg_29_0.event)
 end
 
-function var_0_0.OnAsmrTurnning(arg_30_0, arg_30_1)
-	var_0_0.super.OnAsmrTurnning(arg_30_0, arg_30_1)
-	setActive(findTF(arg_30_0._tf, "s"), not arg_30_1)
+function var_0_0.GetNpcFlag(arg_30_0)
+	return arg_30_0._tf:Find("frame/top/npc")
 end
 
-function var_0_0.RegisterRedDots(arg_31_0)
-	local var_31_0 = pg.EasyRedDotMgr.GetInstance()
-	local var_31_1 = {}
+function var_0_0.OnAsmrTurnning(arg_31_0, arg_31_1)
+	var_0_0.super.OnAsmrTurnning(arg_31_0, arg_31_1)
+	setActive(findTF(arg_31_0._tf, "s"), not arg_31_1)
+end
 
-	local function var_31_2(arg_32_0, arg_32_1, arg_32_2)
-		var_31_0:RegisterRedDot(arg_32_0, arg_32_1, arg_32_2)
-		table.insert(var_31_1, arg_32_0)
+function var_0_0.RegisterRedDots(arg_32_0)
+	local var_32_0 = pg.EasyRedDotMgr.GetInstance()
+	local var_32_1 = {}
+
+	local function var_32_2(arg_33_0, arg_33_1, arg_33_2)
+		var_32_0:RegisterRedDot(arg_33_0, arg_33_1, arg_33_2)
+		table.insert(var_32_1, arg_33_0)
 	end
 
-	var_31_2(arg_31_0._tf:Find("frame/bottom/frame/task/tip"), {
+	var_32_2(arg_32_0._tf:Find("frame/bottom/frame/task/tip"), {
 		"TASK"
-	}, function(arg_33_0)
-		setActive(arg_33_0, getProxy(TaskProxy):getCanReceiveCount() > 0 or getProxy(AvatarFrameProxy):getCanReceiveCount() > 0)
+	}, function(arg_34_0)
+		setActive(arg_34_0, getProxy(TaskProxy):getCanReceiveCount() > 0 or getProxy(AvatarFrameProxy):getCanReceiveCount() > 0)
 	end)
 
-	local var_31_3 = arg_31_0._tf:Find("frame/top/btns/mail")
-	local var_31_4 = findTF(var_31_3, "tip")
-	local var_31_5 = findTF(var_31_3, "Text"):GetComponent(typeof(Text))
-	local var_31_6 = getProxy(MailProxy)
+	local var_32_3 = arg_32_0._tf:Find("frame/top/btns/mail")
+	local var_32_4 = findTF(var_32_3, "tip")
+	local var_32_5 = findTF(var_32_3, "Text"):GetComponent(typeof(Text))
+	local var_32_6 = getProxy(MailProxy)
 
-	if var_31_6.total >= MAIL_COUNT_LIMIT then
+	if var_32_6.total >= MAIL_COUNT_LIMIT then
 		pg.TipsMgr.GetInstance():ShowTips(i18n("warning_mail_max_2"))
-	elseif var_31_6.total > MAIL_COUNT_LIMIT * 0.9 then
-		pg.TipsMgr.GetInstance():ShowTips(i18n("warning_mail_max_1", var_31_6.total, MAIL_COUNT_LIMIT))
+	elseif var_32_6.total > MAIL_COUNT_LIMIT * 0.9 then
+		pg.TipsMgr.GetInstance():ShowTips(i18n("warning_mail_max_1", var_32_6.total, MAIL_COUNT_LIMIT))
 	end
 
-	var_31_2(var_31_3, {
+	var_32_2(var_32_3, {
 		"MAIL"
-	}, function(arg_34_0)
-		local var_34_0 = getProxy(MailProxy):GetUnreadCount()
-		local var_34_1 = 99
+	}, function(arg_35_0)
+		local var_35_0 = getProxy(MailProxy):GetUnreadCount()
+		local var_35_1 = 99
 
-		if var_34_0 > 0 then
-			SetActive(var_31_4, true)
+		if var_35_0 > 0 then
+			SetActive(var_32_4, true)
 
-			var_31_5.text = var_34_1 < var_34_0 and var_34_1 .. "+" or tostring(var_34_0)
+			var_32_5.text = var_35_1 < var_35_0 and var_35_1 .. "+" or tostring(var_35_0)
 		else
-			SetActive(var_31_4, false)
+			SetActive(var_32_4, false)
 
-			var_31_5.text = ""
+			var_32_5.text = ""
 		end
 	end)
-	var_31_2(arg_31_0._tf:Find("frame/bottom/frame/build/tip"), {
+	var_32_2(arg_32_0._tf:Find("frame/bottom/frame/build/tip"), {
 		"BUILD"
-	}, function(arg_35_0)
-		setActive(arg_35_0, getProxy(BuildShipProxy):getFinishCount() > 0 or tobool(getProxy(ActivityProxy):IsShowFreeBuildMark(true)))
-	end)
-	var_31_2(arg_31_0._tf:Find("frame/bottom/frame/guild/tip"), {
-		"GUILD"
 	}, function(arg_36_0)
-		setActive(arg_36_0, getProxy(GuildProxy):ShouldShowTip())
+		setActive(arg_36_0, getProxy(BuildShipProxy):getFinishCount() > 0 or tobool(getProxy(ActivityProxy):IsShowFreeBuildMark(true)))
 	end)
-	var_31_2(arg_31_0._tf:Find("frame/top/icon_front/tip"), {
-		"ATTIRE"
+	var_32_2(arg_32_0._tf:Find("frame/bottom/frame/guild/tip"), {
+		"GUILD"
 	}, function(arg_37_0)
-		setActive(arg_37_0, getProxy(AttireProxy):IsShowRedDot() or getProxy(SettingsProxy):ShouldEducateCharTip() or getProxy(ActivityProxy):IsTipLoveLetterMail())
+		setActive(arg_37_0, getProxy(GuildProxy):ShouldShowTip())
 	end)
-	var_31_2(arg_31_0._tf:Find("frame/right/2/menor/root/tip"), {
-		"MEMORY_REVIEW"
+	var_32_2(arg_32_0._tf:Find("frame/top/icon_front/tip"), {
+		"ATTIRE"
 	}, function(arg_38_0)
-		local var_38_0 = getProxy(PlayerProxy):getRawData()
-		local var_38_1 = var_38_0 and _.any(pg.memory_group.all, function(arg_39_0)
-			return PlayerPrefs.GetInt("MEMORY_GROUP_NOTIFICATION" .. var_38_0.id .. " " .. arg_39_0, 0) == 1
+		setActive(arg_38_0, getProxy(AttireProxy):IsShowRedDot() or getProxy(SettingsProxy):ShouldEducateCharTip() or getProxy(ActivityProxy):IsTipLoveLetterMail())
+	end)
+	var_32_2(arg_32_0._tf:Find("frame/right/2/menor/root/tip"), {
+		"MEMORY_REVIEW"
+	}, function(arg_39_0)
+		local var_39_0 = getProxy(PlayerProxy):getRawData()
+		local var_39_1 = var_39_0 and _.any(pg.memory_group.all, function(arg_40_0)
+			return PlayerPrefs.GetInt("MEMORY_GROUP_NOTIFICATION" .. var_39_0.id .. " " .. arg_40_0, 0) == 1
 		end)
 
-		if not var_38_1 and getProxy(LoveLetterProxy):getRawData() and getProxy(LoveLetterProxy):IsTipUnlockLetter() then
-			var_38_1 = true
+		if not var_39_1 and getProxy(LoveLetterProxy):getRawData() and getProxy(LoveLetterProxy):IsTipUnlockLetter() then
+			var_39_1 = true
 		end
 
-		setActive(arg_38_0, tobool(var_38_1))
+		setActive(arg_39_0, tobool(var_39_1))
 	end)
-	var_31_2(arg_31_0._tf:Find("frame/right/2/collection/root/tip"), {
+	var_32_2(arg_32_0._tf:Find("frame/right/2/collection/root/tip"), {
 		"COLLECTION"
-	}, function(arg_40_0)
-		setActive(arg_40_0, getProxy(CollectionProxy):hasFinish() or getProxy(AppreciateProxy):isGalleryHaveNewRes() or getProxy(AppreciateProxy):isMusicHaveNewRes() or getProxy(AppreciateProxy):isMangaHaveNewRes())
-	end)
-	var_31_2(arg_31_0._tf:Find("frame/right/2/friend/root/tip"), {
-		"FRIEND"
 	}, function(arg_41_0)
-		setActive(arg_41_0, getProxy(NotificationProxy):getRequestCount() > 0 or getProxy(FriendProxy):getNewMsgCount() > 0)
+		setActive(arg_41_0, getProxy(CollectionProxy):hasFinish() or getProxy(AppreciateProxy):isGalleryHaveNewRes() or getProxy(AppreciateProxy):isMusicHaveNewRes() or getProxy(AppreciateProxy):isMangaHaveNewRes())
 	end)
-	var_31_2(arg_31_0._tf:Find("frame/left/extend/tip"), {
-		"COMMISSION"
+	var_32_2(arg_32_0._tf:Find("frame/right/2/friend/root/tip"), {
+		"FRIEND"
 	}, function(arg_42_0)
-		setActive(arg_42_0, getProxy(PlayerProxy):IsShowCommssionTip())
+		setActive(arg_42_0, getProxy(NotificationProxy):getRequestCount() > 0 or getProxy(FriendProxy):getNewMsgCount() > 0)
 	end)
-	var_31_2(arg_31_0._tf:Find("frame/top/btns/settings/tip"), {
-		"SETTING"
+	var_32_2(arg_32_0._tf:Find("frame/left/extend/tip"), {
+		"COMMISSION"
 	}, function(arg_43_0)
-		setActive(arg_43_0, PlayerPrefs.GetInt("firstIntoOtherPanel", 0) == 0)
+		setActive(arg_43_0, getProxy(PlayerProxy):IsShowCommssionTip())
 	end)
-	var_31_2(arg_31_0._tf:Find("frame/top/btns/noti/tip"), {
-		"SERVER"
+	var_32_2(arg_32_0._tf:Find("frame/top/btns/settings/tip"), {
+		"SETTING"
 	}, function(arg_44_0)
-		local var_44_0 = getProxy(ServerNoticeProxy):getServerNotices(false)
-
-		setActive(arg_44_0, #var_44_0 > 0 and getProxy(ServerNoticeProxy):hasNewNotice())
+		setActive(arg_44_0, PlayerPrefs.GetInt("firstIntoOtherPanel", 0) == 0)
 	end)
-	var_31_2(arg_31_0._tf:Find("frame/bottom/frame/tech/tip"), {
-		"BLUEPRINT"
+	var_32_2(arg_32_0._tf:Find("frame/top/btns/noti/tip"), {
+		"SERVER"
 	}, function(arg_45_0)
-		setActive(arg_45_0, getProxy(TechnologyProxy):IsShowTip())
-	end)
-	var_31_2(arg_31_0._tf:Find("frame/right/1/battle/root/tip"), {
-		"EVENT"
-	}, function(arg_46_0)
-		local var_46_0 = getProxy(EventProxy):hasFinishState() or LimitChallengeConst.IsShowRedPoint() or getProxy(ChapterAutoProxy):IsAllCommissionFinish(ChapterAutoProxy.TYPE.WORLD) or getProxy(ChapterAutoProxy):IsShowTipInBattleUI()
+		local var_45_0 = getProxy(ServerNoticeProxy):getServerNotices(false)
 
-		setActive(arg_46_0, var_46_0)
+		setActive(arg_45_0, #var_45_0 > 0 and getProxy(ServerNoticeProxy):hasNewNotice())
 	end)
-	var_31_2(arg_31_0._tf:Find("frame/bottom/frame/live/tip"), {
+	var_32_2(arg_32_0._tf:Find("frame/bottom/frame/tech/tip"), {
+		"BLUEPRINT"
+	}, function(arg_46_0)
+		setActive(arg_46_0, getProxy(TechnologyProxy):IsShowTip())
+	end)
+	var_32_2(arg_32_0._tf:Find("frame/right/1/battle/root/tip"), {
+		"EVENT"
+	}, function(arg_47_0)
+		local var_47_0 = getProxy(EventProxy):hasFinishState() or LimitChallengeConst.IsShowRedPoint() or getProxy(ChapterAutoProxy):IsAllCommissionFinish(ChapterAutoProxy.TYPE.WORLD) or getProxy(ChapterAutoProxy):IsShowTipInBattleUI()
+
+		setActive(arg_47_0, var_47_0)
+	end)
+	var_32_2(arg_32_0._tf:Find("frame/bottom/frame/live/tip"), {
 		"COURTYARD",
 		"SCHOOL",
 		"COMMANDER",
 		"DORM3D_SHOP_TIMELIMIT",
 		"EDUCATE_NEW_CHILD",
 		"ISLAND_3D"
-	}, function(arg_47_0)
-		local var_47_0 = getProxy(PlayerProxy):getRawData()
-		local var_47_1 = false
+	}, function(arg_48_0)
+		local var_48_0 = getProxy(PlayerProxy):getRawData()
+		local var_48_1 = false
 
-		if var_47_0.level >= 40 then
-			local var_47_2 = getProxy(CommanderProxy):IsFinishAllBox()
+		if var_48_0.level >= 40 then
+			local var_48_2 = getProxy(CommanderProxy):IsFinishAllBox()
 
 			if not LOCK_CATTERY then
-				var_47_1 = var_47_2 or getProxy(CommanderProxy):AnyCatteryExistOP() or getProxy(CommanderProxy):AnyCatteryCanUse()
+				var_48_1 = var_48_2 or getProxy(CommanderProxy):AnyCatteryExistOP() or getProxy(CommanderProxy):AnyCatteryCanUse()
 			else
-				var_47_1 = var_47_2
+				var_48_1 = var_48_2
 			end
 		end
 
-		local var_47_3 = pg.SystemOpenMgr.GetInstance():isOpenSystem(var_47_0.level, "SelectDorm3DMediator")
+		local var_48_3 = pg.SystemOpenMgr.GetInstance():isOpenSystem(var_48_0.level, "SelectDorm3DMediator")
 
-		setActive(arg_47_0, getProxy(DormProxy):IsShowRedDot() or getProxy(NavalAcademyProxy):IsShowTip() or var_47_1 or var_47_3 and Dorm3dShopUI.ShouldShowAllTip() or NewEducateHelper.IsShowNewChildTip() or getProxy(SystemTipProxy):IsIslandRedDotTip())
+		setActive(arg_48_0, getProxy(DormProxy):IsShowRedDot() or getProxy(NavalAcademyProxy):IsShowTip() or var_48_1 or var_48_3 and Dorm3dShopUI.ShouldShowAllTip() or NewEducateHelper.IsShowNewChildTip() or getProxy(SystemTipProxy):IsIslandRedDotTip())
 	end)
 
-	local var_31_7 = arg_31_0._tf:Find("frame/right/switch")
-	local var_31_8 = var_31_7:GetComponent(typeof(Toggle))
-	local var_31_9 = var_31_7:Find("on")
+	local var_32_7 = arg_32_0._tf:Find("frame/right/switch")
+	local var_32_8 = var_32_7:GetComponent(typeof(Toggle))
+	local var_32_9 = var_32_7:Find("on")
 
-	var_31_2(var_31_9, {
+	var_32_2(var_32_9, {
 		"COLLECTION",
 		"FRIEND",
 		"MEMORY_REVIEW"
-	}, function(arg_48_0)
-		local var_48_0 = getProxy(CollectionProxy):hasFinish() or getProxy(AppreciateProxy):isGalleryHaveNewRes() or getProxy(AppreciateProxy):isMusicHaveNewRes() or getProxy(AppreciateProxy):isMangaHaveNewRes() or getProxy(NotificationProxy):getRequestCount() > 0 or getProxy(FriendProxy):getNewMsgCount() > 0 or (function()
-			local var_49_0 = getProxy(PlayerProxy):getRawData()
+	}, function(arg_49_0)
+		local var_49_0 = getProxy(CollectionProxy):hasFinish() or getProxy(AppreciateProxy):isGalleryHaveNewRes() or getProxy(AppreciateProxy):isMusicHaveNewRes() or getProxy(AppreciateProxy):isMangaHaveNewRes() or getProxy(NotificationProxy):getRequestCount() > 0 or getProxy(FriendProxy):getNewMsgCount() > 0 or (function()
+			local var_50_0 = getProxy(PlayerProxy):getRawData()
 
-			if var_49_0 and _.any(pg.memory_group.all, function(arg_50_0)
-				return PlayerPrefs.GetInt("MEMORY_GROUP_NOTIFICATION" .. var_49_0.id .. " " .. arg_50_0, 0) == 1
+			if var_50_0 and _.any(pg.memory_group.all, function(arg_51_0)
+				return PlayerPrefs.GetInt("MEMORY_GROUP_NOTIFICATION" .. var_50_0.id .. " " .. arg_51_0, 0) == 1
 			end) then
 				return true
 			end
@@ -347,23 +351,23 @@ function var_0_0.RegisterRedDots(arg_31_0)
 			return tobool(getProxy(LoveLetterProxy):getRawData() and getProxy(LoveLetterProxy):IsTipUnlockLetter())
 		end)()
 
-		setActive(arg_48_0, var_48_0 and not var_31_8.isOn)
+		setActive(arg_49_0, var_49_0 and not var_32_8.isOn)
 	end)
 
-	local var_31_10 = var_31_7:Find("off")
+	local var_32_10 = var_32_7:Find("off")
 
-	var_31_2(var_31_10, {
+	var_32_2(var_32_10, {
 		"EVENT"
-	}, function(arg_51_0)
-		setActive(arg_51_0, (getProxy(EventProxy):hasFinishState() or LimitChallengeConst.IsShowRedPoint()) and var_31_8.isOn)
+	}, function(arg_52_0)
+		setActive(arg_52_0, (getProxy(EventProxy):hasFinishState() or LimitChallengeConst.IsShowRedPoint()) and var_32_8.isOn)
 	end)
 
-	return var_31_1
+	return var_32_1
 end
 
-function var_0_0.ShowOrHideBtnEffect(arg_52_0, arg_52_1)
-	for iter_52_0, iter_52_1 in ipairs(arg_52_0.panels) do
-		iter_52_1:ShowOrHideBtnEffect(arg_52_1)
+function var_0_0.ShowOrHideBtnEffect(arg_53_0, arg_53_1)
+	for iter_53_0, iter_53_1 in ipairs(arg_53_0.panels) do
+		iter_53_1:ShowOrHideBtnEffect(arg_53_1)
 	end
 end
 

@@ -154745,6 +154745,63 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.equip_data_statistics[80731] = {
+		type = 1,
+		name = "专属弹幕-乔治·莱格1",
+		speciality = "<[NA]>",
+		tech = 1,
+		rarity = 1,
+		ammo = 10,
+		nationality = 0,
+		descrip = "技能弹幕",
+		id = 80731,
+		value_3 = 0,
+		value_2 = 0,
+		icon = "1",
+		value_1 = "0",
+		torpedo_ammo = 0,
+		property_rate = {},
+		ammo_icon = {},
+		ammo_info = {},
+		equip_info = {},
+		weapon_id = {
+			61881
+		},
+		skill_id = {},
+		hidden_skill_id = {},
+		part_main = {
+			1,
+			19,
+			20,
+			21
+		},
+		part_sub = {
+			2,
+			3,
+			4,
+			5,
+			8,
+			13,
+			18
+		},
+		equip_parameters = {},
+		label = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.equip_data_statistics[80732] = {
+		id = 80732,
+		name = "专属弹幕-乔治·莱格2",
+		base = 80731,
+		weapon_id = {
+			61882
+		},
+		hidden_skill_id = {}
+	}
+end)()
+
+(function()
 	_G.pg.base.equip_data_statistics[80751] = {
 		type = 2,
 		name = "专属弹幕-可怖META I",
@@ -180216,6 +180273,167 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.equip_data_statistics[91420] = {
+		type = 10,
+		name = "守护之心",
+		speciality = "<[NA]>",
+		tech = 0,
+		value_2 = 0,
+		ammo = 10,
+		descrip = "我的主角，我将永远爱你~！ ",
+		nationality = 8,
+		rarity = 5,
+		id = 91420,
+		value_3 = 0,
+		attribute_1 = "durability",
+		icon = "91420",
+		value_1 = "250",
+		torpedo_ammo = 0,
+		property_rate = {},
+		ammo_icon = {},
+		ammo_info = {},
+		equip_info = {
+			6
+		},
+		weapon_id = {},
+		skill_id = {
+			{
+				61190,
+				1
+			}
+		},
+		hidden_skill_id = {},
+		part_main = {},
+		part_sub = {},
+		equip_parameters = {},
+		label = {
+			"FFNF",
+			"DEV"
+		}
+	}
+end)()
+
+(function()
+	_G.pg.base.equip_data_statistics[91421] = {
+		id = 91421,
+		value_1 = "280",
+		base = 91420,
+		hidden_skill_id = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.equip_data_statistics[91422] = {
+		id = 91422,
+		value_1 = "310",
+		base = 91420,
+		hidden_skill_id = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.equip_data_statistics[91423] = {
+		id = 91423,
+		value_1 = "340",
+		base = 91420,
+		hidden_skill_id = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.equip_data_statistics[91424] = {
+		id = 91424,
+		value_1 = "370",
+		base = 91420,
+		hidden_skill_id = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.equip_data_statistics[91425] = {
+		id = 91425,
+		value_1 = "400",
+		base = 91420,
+		hidden_skill_id = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.equip_data_statistics[91426] = {
+		id = 91426,
+		value_1 = "430",
+		base = 91420,
+		hidden_skill_id = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.equip_data_statistics[91427] = {
+		id = 91427,
+		value_1 = "460",
+		base = 91420,
+		hidden_skill_id = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.equip_data_statistics[91428] = {
+		id = 91428,
+		value_1 = "490",
+		base = 91420,
+		hidden_skill_id = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.equip_data_statistics[91429] = {
+		id = 91429,
+		value_1 = "520",
+		base = 91420,
+		hidden_skill_id = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.equip_data_statistics[91430] = {
+		id = 91430,
+		value_1 = "550",
+		base = 91420,
+		hidden_skill_id = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.equip_data_statistics[91431] = {
+		id = 91431,
+		anti_siren = 100,
+		value_1 = "580",
+		base = 91420,
+		hidden_skill_id = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.equip_data_statistics[91432] = {
+		id = 91432,
+		anti_siren = 200,
+		value_1 = "610",
+		base = 91420,
+		hidden_skill_id = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.equip_data_statistics[91433] = {
+		id = 91433,
+		anti_siren = 300,
+		value_1 = "640",
+		base = 91420,
+		hidden_skill_id = {}
+	}
+end)()
+
+(function()
 	_G.pg.base.equip_data_statistics[95000] = {
 		tech = 1,
 		name = "三联装381mm主炮Model1934",
@@ -201741,6 +201959,120 @@ end)()
 end)()
 
 (function()
+	_G.pg.base.equip_data_statistics[171231] = {
+		type = 1,
+		name = "专属弹幕-空想I",
+		speciality = "<[NA]>",
+		tech = 1,
+		rarity = 1,
+		ammo = 10,
+		nationality = 0,
+		descrip = "技能弹幕",
+		id = 171231,
+		value_3 = 0,
+		value_2 = 0,
+		icon = "1",
+		value_1 = "0",
+		torpedo_ammo = 0,
+		property_rate = {},
+		ammo_icon = {},
+		ammo_info = {},
+		equip_info = {},
+		weapon_id = {
+			171231
+		},
+		skill_id = {},
+		hidden_skill_id = {},
+		part_main = {
+			1,
+			19,
+			20,
+			21
+		},
+		part_sub = {
+			2,
+			3,
+			4,
+			5,
+			8,
+			13,
+			18
+		},
+		equip_parameters = {},
+		label = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.equip_data_statistics[171232] = {
+		id = 171232,
+		name = "专属弹幕-空想II",
+		base = 171231,
+		weapon_id = {
+			171232
+		},
+		hidden_skill_id = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.equip_data_statistics[171233] = {
+		type = 1,
+		name = "专属弹幕-空想鱼雷I",
+		speciality = "<[NA]>",
+		tech = 1,
+		rarity = 1,
+		ammo = 10,
+		nationality = 0,
+		descrip = "技能弹幕",
+		id = 171233,
+		value_3 = 0,
+		value_2 = 0,
+		icon = "1",
+		value_1 = "0",
+		torpedo_ammo = 0,
+		property_rate = {},
+		ammo_icon = {},
+		ammo_info = {},
+		equip_info = {},
+		weapon_id = {
+			171233
+		},
+		skill_id = {},
+		hidden_skill_id = {},
+		part_main = {
+			1,
+			19,
+			20,
+			21
+		},
+		part_sub = {
+			2,
+			3,
+			4,
+			5,
+			8,
+			13,
+			18
+		},
+		equip_parameters = {},
+		label = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.equip_data_statistics[171234] = {
+		id = 171234,
+		name = "专属弹幕-空想鱼雷II",
+		base = 171233,
+		weapon_id = {
+			171234
+		},
+		hidden_skill_id = {}
+	}
+end)()
+
+(function()
 	_G.pg.base.equip_data_statistics[180000] = {
 		type = 3,
 		name = "弗里茨副炮",
@@ -204870,6 +205202,48 @@ end)()
 		id = 3317601,
 		weapon_id = {
 			3317601
+		},
+		hidden_skill_id = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.equip_data_statistics[3465203] = {
+		name = "【2026诺曼底活动 剧情战】诺曼底外观主炮",
+		anti_siren = 300,
+		damage = "107 x 4",
+		base = 44320,
+		id = 3465203,
+		weapon_id = {
+			3465203
+		},
+		hidden_skill_id = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.equip_data_statistics[3465204] = {
+		name = "【2026诺曼底活动 剧情战】空想外观主炮",
+		anti_siren = 300,
+		damage = "16 x 6",
+		base = 31320,
+		id = 3465204,
+		weapon_id = {
+			3465204
+		},
+		hidden_skill_id = {}
+	}
+end)()
+
+(function()
+	_G.pg.base.equip_data_statistics[3465205] = {
+		name = "【2026诺曼底活动 剧情战】空想外观鱼雷",
+		anti_siren = 300,
+		damage = "182 x 3",
+		base = 5680,
+		id = 3465205,
+		weapon_id = {
+			3465205
 		},
 		hidden_skill_id = {}
 	}

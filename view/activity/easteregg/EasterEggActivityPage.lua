@@ -63,6 +63,7 @@ function var_0_0.RefreshBtnState(arg_7_0)
 	setActive(arg_7_0.uiComplateImage, var_7_4)
 	setGray(arg_7_0.uiRewardIcon, not var_7_4)
 	setButtonEnabled(arg_7_0.uiRewardBtn, var_7_4)
+	setActive(arg_7_0.uiBtnTipGo, var_7_0.data1 == 0 and var_7_4)
 	setText(arg_7_0.uiCntText, string.format("<color=#ce659f>%s</color>/%s", #var_7_0.data2_list, arg_7_0:GetMaxBtnCnt()))
 end
 

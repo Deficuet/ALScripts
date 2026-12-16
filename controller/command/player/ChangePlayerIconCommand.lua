@@ -85,6 +85,8 @@ function var_0_0.UpdayePlayerCharas(arg_5_0, arg_5_1)
 
 	arg_5_0.icon = var_5_0.configId
 	arg_5_0.skinId = var_5_0:getSkinId()
+
+	getProxy(SettingsProxy):SetNpcFlagShipRecord(arg_5_0.characters)
 end
 
 return var_0_0

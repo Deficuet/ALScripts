@@ -64,6 +64,7 @@ function var_0_1.onBulletHitFunc(arg_3_0, arg_3_1, arg_3_2)
 	end
 
 	var_3_6:SetDiveFilter(var_3_5)
+	var_3_6:SetIndiscriminate(var_3_3.extra_param.indiscriminate)
 
 	local var_3_8, var_3_9 = var_0_1.GetFXPool():GetFX(arg_3_0:GetFXID())
 	local var_3_10 = arg_3_0:GetTf().localPosition

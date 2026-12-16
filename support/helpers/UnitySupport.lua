@@ -69,7 +69,18 @@ function setText(arg_12_0, arg_12_1)
 		return
 	end
 
-	arg_12_0:GetComponent(typeof(Text)).text = tostring(arg_12_1)
+	local var_12_0 = arg_12_0:GetComponent(typeof(Text))
+	local var_12_1 = tostring(arg_12_1)
+
+	var_12_0.text = var_12_1
+
+	if type(arg_12_1) == "number" or not string.find(var_12_1, "[�-�]") then
+		return
+	end
+
+	if pg.FontMgr.CheckTextFontHaveHan(var_12_0.font, var_12_1) then
+		warning("出现了非思源字体使用中文的情况！！！报错配置:", var_12_1)
+	end
 end
 
 function setTextInNewStyleBox(arg_13_0, arg_13_1)

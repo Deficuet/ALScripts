@@ -275,7 +275,26 @@ function var_0_0.doStrategy(arg_20_0)
 		end
 
 		PlayerPrefs.SetInt("team_formation_" .. var_20_4.id, var_20_3.id)
+
+		if var_20_4:getStoredSpecialFormStg() ~= 0 then
+			var_20_4:setStoredSpecialFormStg(0)
+		end
+
+		if var_20_4:getSpecialFormFrozen() then
+			var_20_4:setSpecialFormFrozen(false)
+		end
+
 		pg.TipsMgr.GetInstance():ShowTips(i18n("chapter_tip_change", var_20_3.name))
+	elseif var_20_3.type == ChapterConst.StgTypeSpecialForm then
+		local var_20_5 = var_20_2:getFleetById(var_20_1.id) or var_20_2.fleet
+
+		if var_20_5:canActivateSpecialForm(var_20_3.id) then
+			var_20_5:setStoredSpecialFormStg(var_20_3.id)
+			var_20_5:setSpecialFormFrozen(false)
+			pg.TipsMgr.GetInstance():ShowTips(i18n("chapter_tip_change_special_on", var_20_3.name))
+		else
+			pg.TipsMgr.GetInstance():ShowTips(i18n("chapter_tip_change_special_ban"))
+		end
 	elseif var_20_3.type == ChapterConst.StgTypeConsume then
 		var_20_2.fleet:consumeOneStrategy(var_20_3.id)
 
@@ -284,10 +303,10 @@ function var_0_0.doStrategy(arg_20_0)
 		end
 
 		if var_20_3.id == ChapterConst.StrategyExchange then
-			local var_20_5 = var_20_2:getFleetById(var_20_1.id)
-			local var_20_6 = var_20_2:getFleetById(var_20_1.arg2)
+			local var_20_6 = var_20_2:getFleetById(var_20_1.id)
+			local var_20_7 = var_20_2:getFleetById(var_20_1.arg2)
 
-			var_20_5.line, var_20_6.line = var_20_6.line, var_20_5.line
+			var_20_6.line, var_20_7.line = var_20_7.line, var_20_6.line
 			var_20_0 = bit.bor(var_20_0, ChapterConst.DirtyFleet)
 		end
 	elseif var_20_3.type == ChapterConst.StgTypeBindSupportConsume then

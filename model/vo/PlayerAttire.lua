@@ -50,4 +50,12 @@ function var_0_0.getPainting(arg_5_0)
 	return pg.ship_skin_template[arg_5_0.skinId].painting
 end
 
+function var_0_0.GetCharacters(arg_6_0)
+	return arg_6_0.characters
+end
+
+function var_0_0.UpdateCharacters(arg_7_0, arg_7_1)
+	arg_7_0.characters = arg_7_1
+end
+
 return var_0_0

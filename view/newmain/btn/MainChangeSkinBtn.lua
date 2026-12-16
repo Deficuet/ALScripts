@@ -26,13 +26,18 @@ function var_0_0.UpdateChangeSkinBtn(arg_3_0)
 	end
 
 	local var_3_1 = getProxy(SettingsProxy):GetFlagShipDisplayMode()
-	local var_3_2 = var_3_1 == FlAG_SHIP_DISPLAY_ONLY_EDUCATECHAR and 0 or #var_3_0
+	local var_3_2 = getProxy(SettingsProxy):GetFlagCgShipDisplayMode()
+	local var_3_3 = (var_3_1 == FlAG_SHIP_DISPLAY_ONLY_EDUCATECHAR or var_3_2 == FlAG_SHIP_DISPLAY_ONLY_CG) and 0 or #var_3_0
 
-	if getProxy(PlayerProxy):getRawData():ExistEducateChar() and var_3_1 ~= FlAG_SHIP_DISPLAY_ONLY_SHIP then
-		var_3_2 = var_3_2 + 1
+	if getProxy(PlayerProxy):getRawData():ExistEducateChar() and var_3_1 ~= FlAG_SHIP_DISPLAY_NO_EDUCATECHAR then
+		var_3_3 = var_3_3 + 1
 	end
 
-	setActive(arg_3_0._tf, var_3_2 > 1)
+	if getProxy(PlayerProxy):getRawData():ExistCgChar() and var_3_2 ~= FlAG_SHIP_DISPLAY_NO_CG then
+		var_3_3 = var_3_3 + 1
+	end
+
+	setActive(arg_3_0._tf, var_3_3 > 1)
 end
 
 return var_0_0

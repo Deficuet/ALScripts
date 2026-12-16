@@ -35,7 +35,8 @@ pg.island_interact_point.all = {
 	30,
 	31,
 	32,
-	33
+	33,
+	34
 }
 pg.base = pg.base or {}
 pg.base.island_interact_point = {}
@@ -689,6 +690,25 @@ pg.base.island_interact_point = {}
 		allow_ship_interact = 1,
 		timeline = {
 			38
+		},
+		param = {
+			{}
+		},
+		offset = {
+			0,
+			0,
+			0
+		}
+	}
+	pg.base.island_interact_point[34] = {
+		slot_cnt = 1,
+		player_parent_path = "",
+		attach = "pre_item_05_50385(Clone)",
+		bt = "island/nodecanvas/agora/agora_common",
+		id = 34,
+		allow_ship_interact = 1,
+		timeline = {
+			39
 		},
 		param = {
 			{}

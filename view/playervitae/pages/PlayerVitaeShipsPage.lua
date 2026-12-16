@@ -7,6 +7,7 @@ local var_0_5 = 2
 
 var_0_0.RANDOM_FLAG_SHIP_PAGE = var_0_5
 var_0_0.EDUCATE_CHAR_SLOT_ID = 6
+var_0_0.CG_CHAR_SLOT_ID = 7
 var_0_0.ON_BEGIN_DRAG_CARD = "PlayerVitaeShipsPage:ON_BEGIN_DRAG_CARD"
 var_0_0.ON_DRAGING_CARD = "PlayerVitaeShipsPage:ON_DRAGING_CARD"
 var_0_0.ON_DRAG_END_CARD = "PlayerVitaeShipsPage:ON_DRAG_END_CARD"
@@ -23,13 +24,17 @@ function var_0_0.GetSlotIndexList()
 		table.insert(var_1_2, var_0_0.EDUCATE_CHAR_SLOT_ID)
 	end
 
+	if NewEducateHelper.GetCGCharSlotMaxCnt() > 0 then
+		table.insert(var_1_2, var_0_0.CG_CHAR_SLOT_ID)
+	end
+
 	return var_1_2
 end
 
 function var_0_0.GetAllUnlockSlotCnt()
 	local var_2_0, var_2_1 = var_0_0.GetSlotMaxCnt()
 
-	return var_2_1 + NewEducateHelper.GetEducateCharSlotMaxCnt()
+	return var_2_1 + NewEducateHelper.GetEducateCharSlotMaxCnt() + NewEducateHelper.GetCGCharSlotMaxCnt()
 end
 
 function var_0_0.GetSlotMaxCnt()
@@ -162,9 +167,20 @@ function var_0_0.OnLoaded(arg_13_0)
 	arg_13_0.nativeBtnOff = arg_13_0.nativeBtn:Find("off")
 	arg_13_0.getMailBtn = arg_13_0._tf:Find("get_mail")
 	arg_13_0.educateCharTr = arg_13_0._tf:Find("educate_char")
+
+	setActive(arg_13_0._tf:Find("educate_char/shipCard/settings/panel"), false)
+
 	arg_13_0.educateCharSettingList = UIItemList.New(arg_13_0._tf:Find("educate_char/shipCard/settings/panel"), arg_13_0._tf:Find("educate_char/shipCard/settings/panel/tpl"))
 	arg_13_0.educateCharSettingBtn = arg_13_0._tf:Find("educate_char/shipCard/settings/tpl")
 	arg_13_0.educateCharTrTip = arg_13_0.educateCharTr:Find("tip")
+	arg_13_0.cgCharTr = arg_13_0._tf:Find("cg_char")
+
+	setActive(arg_13_0._tf:Find("cg_char/shipCard/settings/panel"), false)
+
+	arg_13_0.cgCharSettingList = UIItemList.New(arg_13_0._tf:Find("cg_char/shipCard/settings/panel"), arg_13_0._tf:Find("cg_char/shipCard/settings/panel/tpl"))
+	arg_13_0.cgCharSettingBtn = arg_13_0._tf:Find("cg_char/shipCard/settings/tpl")
+
+	setText(findTF(arg_13_0.cgCharTr, "addCard/desc/Text"), i18n("cg_skin_title"))
 
 	if LOCK_EDUCATE_SYSTEM then
 		setActive(arg_13_0.educateCharTr, false)
@@ -186,6 +202,10 @@ function var_0_0.OnLoaded(arg_13_0)
 		[var_0_1] = PlayerVitaeEducateShipCard.New(arg_13_0._tf:Find("educate_char/shipCard"), arg_13_0.event),
 		[var_0_2] = PlayerVitaeEducateAddCard.New(arg_13_0._tf:Find("educate_char/addCard"), arg_13_0.event),
 		[var_0_3] = PlayerVitaeEducateLockCard.New(arg_13_0._tf:Find("educate_char/lockCard"), arg_13_0.event)
+	}
+	arg_13_0.cgCharCards = {
+		[var_0_1] = PlayerVitaeCgShipCard.New(arg_13_0._tf:Find("cg_char/shipCard"), arg_13_0.event),
+		[var_0_2] = PlayerVitaeCgAddCard.New(arg_13_0._tf:Find("cg_char/addCard"), arg_13_0.event)
 	}
 	arg_13_0.tip = arg_13_0._tf:Find("tip"):GetComponent(typeof(Text))
 	arg_13_0.flagShipMark = arg_13_0._tf:Find("flagship")
@@ -430,6 +450,11 @@ function var_0_0.OnInit(arg_24_0)
 
 		setActive(arg_24_0.educateCharSettingList.container, not var_34_0)
 	end, SFX_PANEL)
+	onButton(arg_24_0, arg_24_0.cgCharSettingBtn, function()
+		local var_35_0 = isActive(arg_24_0.cgCharSettingList.container)
+
+		setActive(arg_24_0.cgCharSettingList.container, not var_35_0)
+	end, SFX_PANEL)
 	onButton(arg_24_0, arg_24_0.settingSeceneBtn, function()
 		arg_24_0.contextData.showSelectCharacters = true
 
@@ -450,36 +475,42 @@ function var_0_0.OnInit(arg_24_0)
 	table.insert(arg_24_0.cards[var_0_3], PlayerVitaeLockCard.New(arg_24_0.lockTpl, arg_24_0.event))
 end
 
-function var_0_0.UpdateGetMailBtn(arg_36_0)
-	local var_36_0 = getProxy(ActivityProxy):getActivityByType(ActivityConst.ACTIVITY_TYPE_LOVE_LETTER_MAIL)
+function var_0_0.UpdateGetMailBtn(arg_37_0)
+	local var_37_0 = getProxy(ActivityProxy):getActivityByType(ActivityConst.ACTIVITY_TYPE_LOVE_LETTER_MAIL)
 
-	setActive(arg_36_0.getMailBtn, var_36_0 and not var_36_0:isEnd() and var_36_0:readyToAchieve())
+	setActive(arg_37_0.getMailBtn, var_37_0 and not var_37_0:isEnd() and var_37_0:readyToAchieve())
 end
 
-function var_0_0.Update(arg_37_0)
-	local var_37_0 = getProxy(SettingsProxy)
-	local var_37_1
+function var_0_0.Update(arg_38_0)
+	local var_38_0 = getProxy(SettingsProxy)
+	local var_38_1
 
-	if arg_37_0.randomFlag and arg_37_0.nativeFlag then
-		var_37_1 = var_0_4
+	if arg_38_0.randomFlag and arg_38_0.nativeFlag then
+		var_38_1 = var_0_4
 	else
-		var_37_1 = var_37_0:IsOpenRandomFlagShip() and var_0_5 or var_0_4
+		var_38_1 = var_38_0:IsOpenRandomFlagShip() and var_0_5 or var_0_4
 	end
 
-	arg_37_0:SwitchToPage(var_37_1)
-	arg_37_0:UpdateEducateChar()
-	arg_37_0:UpdateGetMailBtn()
-	arg_37_0:Show()
+	arg_38_0:SwitchToPage(var_38_1)
+	arg_38_0:UpdateEducateChar()
+	arg_38_0:UpdateCgChar()
+	arg_38_0:UpdateGetMailBtn()
+	arg_38_0:Show()
 end
 
-function var_0_0.UpdateEducateChar(arg_38_0)
-	arg_38_0:UpdateEducateCharSettings()
-	arg_38_0:UpdateEducateSlot()
-	arg_38_0:UpdateEducateCharTrTip()
+function var_0_0.UpdateEducateChar(arg_39_0)
+	arg_39_0:UpdateEducateCharSettings()
+	arg_39_0:UpdateEducateSlot()
+	arg_39_0:UpdateEducateCharTrTip()
 end
 
-function var_0_0.UpdateEducateCharTrTip(arg_39_0)
-	setActive(arg_39_0.educateCharTrTip, getProxy(SettingsProxy):ShouldEducateCharTip())
+function var_0_0.UpdateCgChar(arg_40_0)
+	arg_40_0:UpdateCgCharSettings()
+	arg_40_0:UpdateCgSlot()
+end
+
+function var_0_0.UpdateEducateCharTrTip(arg_41_0)
+	setActive(arg_41_0.educateCharTrTip, getProxy(SettingsProxy):ShouldEducateCharTip())
 end
 
 local function var_0_6()
@@ -494,245 +525,297 @@ local function var_0_6()
 	return var_0_2
 end
 
-function var_0_0.UpdateEducateSlot(arg_41_0)
-	local var_41_0 = var_0_6()
-	local var_41_1
+local function var_0_7()
+	if getProxy(PlayerProxy):getRawData():ExistCgChar() then
+		return var_0_1
+	end
 
-	for iter_41_0, iter_41_1 in pairs(arg_41_0.educateCharCards) do
-		local var_41_2 = iter_41_0 == var_41_0
+	return var_0_2
+end
 
-		iter_41_1:ShowOrHide(var_41_2)
+function var_0_0.UpdateEducateSlot(arg_44_0)
+	local var_44_0 = var_0_6()
+	local var_44_1
 
-		if var_41_2 then
-			var_41_1 = iter_41_1
+	for iter_44_0, iter_44_1 in pairs(arg_44_0.educateCharCards) do
+		local var_44_2 = iter_44_0 == var_44_0
+
+		iter_44_1:ShowOrHide(var_44_2)
+
+		if var_44_2 then
+			var_44_1 = iter_44_1
 		end
 	end
 
-	var_41_1:Flush()
+	var_44_1:Flush()
 end
 
-function var_0_0.UpdateEducateCharSettings(arg_42_0)
-	local var_42_0 = getProxy(SettingsProxy)
+function var_0_0.UpdateCgSlot(arg_45_0)
+	local var_45_0 = var_0_7()
+	local var_45_1
 
-	local function var_42_1()
-		local var_43_0 = var_42_0:GetFlagShipDisplayMode()
+	for iter_45_0, iter_45_1 in pairs(arg_45_0.cgCharCards) do
+		local var_45_2 = iter_45_0 == var_45_0
 
-		setText(arg_42_0.educateCharSettingBtn:Find("Text"), i18n("flagship_display_mode_" .. var_43_0))
+		iter_45_1:ShowOrHide(var_45_2)
+
+		if var_45_2 then
+			var_45_1 = iter_45_1
+		end
 	end
 
-	local var_42_2 = {
-		FlAG_SHIP_DISPLAY_ONLY_SHIP,
+	var_45_1:Flush()
+end
+
+function var_0_0.UpdateEducateCharSettings(arg_46_0)
+	local var_46_0 = getProxy(SettingsProxy)
+	local var_46_1 = {
+		FlAG_SHIP_DISPLAY_NO_EDUCATECHAR,
 		FlAG_SHIP_DISPLAY_ONLY_EDUCATECHAR,
 		FlAG_SHIP_DISPLAY_ALL
 	}
 
-	arg_42_0.educateCharSettingList:make(function(arg_44_0, arg_44_1, arg_44_2)
-		if arg_44_0 == UIItemList.EventUpdate then
-			local var_44_0 = var_42_2[arg_44_1 + 1]
+	arg_46_0.educateCharSettingList:make(function(arg_47_0, arg_47_1, arg_47_2)
+		if arg_47_0 == UIItemList.EventUpdate then
+			local var_47_0 = var_46_1[arg_47_1 + 1]
 
-			setText(arg_44_2:Find("Text"), i18n("flagship_display_mode_" .. var_44_0))
-			onButton(arg_42_0, arg_44_2, function()
-				var_42_0:SetFlagShipDisplayMode(var_44_0)
-				var_42_1()
-				setActive(arg_42_0.educateCharSettingList.container, false)
+			setText(arg_47_2:Find("Text"), i18n("flagship_display_mode_" .. var_47_0))
+			onButton(arg_46_0, arg_47_2, function()
+				var_46_0:SetFlagShipDisplayMode(var_47_0)
+				arg_46_0:UpdateDisplayBtn()
+				setActive(arg_46_0.educateCharSettingList.container, false)
 			end, SFX_PANEL)
-			setActive(arg_44_2:Find("line"), arg_44_1 + 1 ~= #var_42_2)
+			setActive(arg_47_2:Find("line"), arg_47_1 + 1 ~= #var_46_1)
 		end
 	end)
-	arg_42_0.educateCharSettingList:align(#var_42_2)
-	var_42_1()
+	arg_46_0.educateCharSettingList:align(#var_46_1)
+	arg_46_0:UpdateDisplayBtn()
 end
 
-function var_0_0.SwitchToPage(arg_46_0, arg_46_1)
-	local var_46_0
+function var_0_0.UpdateDisplayBtn(arg_49_0)
+	local var_49_0 = getProxy(SettingsProxy)
+	local var_49_1 = var_49_0:GetFlagShipDisplayMode()
+	local var_49_2 = var_49_0:GetFlagCgShipDisplayMode()
 
-	if arg_46_1 == var_0_5 then
-		var_46_0 = _.select(getProxy(SettingsProxy):GetRandomFlagShipList(), function(arg_47_0)
-			return getProxy(BayProxy):GetShipPhantom(arg_47_0) ~= nil
+	setText(arg_49_0.educateCharSettingBtn:Find("Text"), i18n("flagship_display_mode_" .. var_49_1))
+	setText(arg_49_0.cgCharSettingBtn:Find("Text"), i18n("flagship_display_mode_cg_" .. var_49_2))
+end
+
+function var_0_0.UpdateCgCharSettings(arg_50_0)
+	local var_50_0 = getProxy(SettingsProxy)
+	local var_50_1 = {
+		FlAG_SHIP_DISPLAY_NO_CG,
+		FlAG_SHIP_DISPLAY_ONLY_CG,
+		FlAG_SHIP_DISPLAY_ALL_CG
+	}
+
+	arg_50_0.cgCharSettingList:make(function(arg_51_0, arg_51_1, arg_51_2)
+		if arg_51_0 == UIItemList.EventUpdate then
+			local var_51_0 = var_50_1[arg_51_1 + 1]
+
+			setText(arg_51_2:Find("Text"), i18n("flagship_display_mode_cg_" .. var_51_0))
+			onButton(arg_50_0, arg_51_2, function()
+				var_50_0:SetFlagCgShipDisplayMode(var_51_0)
+				arg_50_0:UpdateDisplayBtn()
+				setActive(arg_50_0.cgCharSettingList.container, false)
+			end, SFX_PANEL)
+			setActive(arg_51_2:Find("line"), arg_51_1 + 1 ~= #var_50_1)
+		end
+	end)
+	arg_50_0.cgCharSettingList:align(#var_50_1)
+	arg_50_0:UpdateDisplayBtn()
+end
+
+function var_0_0.SwitchToPage(arg_53_0, arg_53_1)
+	local var_53_0
+
+	if arg_53_1 == var_0_5 then
+		var_53_0 = _.select(getProxy(SettingsProxy):GetRandomFlagShipList(), function(arg_54_0)
+			return getProxy(BayProxy):GetShipPhantom(arg_54_0) ~= nil
 		end)
-		arg_46_0.tip.text = i18n("random_ship_tips1")
+		arg_53_0.tip.text = i18n("random_ship_tips1")
 
-		arg_46_0:emit(PlayerVitaeScene.ON_PAGE_SWTICH, PlayerVitaeScene.PAGE_RANDOM_SHIPS)
-	elseif arg_46_1 == var_0_4 then
-		var_46_0 = getProxy(PlayerProxy):getRawData():GetShipPhantomMarks()
-		arg_46_0.tip.text = i18n("random_ship_tips2")
+		arg_53_0:emit(PlayerVitaeScene.ON_PAGE_SWTICH, PlayerVitaeScene.PAGE_RANDOM_SHIPS)
+	elseif arg_53_1 == var_0_4 then
+		var_53_0 = getProxy(PlayerProxy):getRawData():GetShipPhantomMarks()
+		arg_53_0.tip.text = i18n("random_ship_tips2")
 
-		arg_46_0:emit(PlayerVitaeScene.ON_PAGE_SWTICH, PlayerVitaeScene.PAGE_NATIVE_SHIPS)
+		arg_53_0:emit(PlayerVitaeScene.ON_PAGE_SWTICH, PlayerVitaeScene.PAGE_NATIVE_SHIPS)
 	end
 
-	arg_46_0:Flush(var_46_0, arg_46_1)
-	setActive(arg_46_0.tip.gameObject, arg_46_0.randomFlag)
+	arg_53_0:Flush(var_53_0, arg_53_1)
+	setActive(arg_53_0.tip.gameObject, arg_53_0.randomFlag)
 end
 
-function var_0_0.Flush(arg_48_0, arg_48_1, arg_48_2)
-	local var_48_0, var_48_1 = var_0_0.GetSlotMaxCnt()
+function var_0_0.Flush(arg_55_0, arg_55_1, arg_55_2)
+	local var_55_0, var_55_1 = var_0_0.GetSlotMaxCnt()
 
-	arg_48_0.max = var_48_0
-	arg_48_0.unlockCnt = var_48_1
+	arg_55_0.max = var_55_0
+	arg_55_0.unlockCnt = var_55_1
 
-	local var_48_2 = arg_48_0:GetUnlockShipCnt(arg_48_1)
+	local var_55_2 = arg_55_0:GetUnlockShipCnt(arg_55_1)
 
-	arg_48_0:UpdateCards(arg_48_2, arg_48_1, var_48_2)
+	arg_55_0:UpdateCards(arg_55_2, arg_55_1, var_55_2)
 end
 
-function var_0_0.UpdateCards(arg_49_0, arg_49_1, arg_49_2, arg_49_3)
-	local var_49_0 = {
+function var_0_0.UpdateCards(arg_56_0, arg_56_1, arg_56_2, arg_56_3)
+	local var_56_0 = {
 		0
 	}
-	local var_49_1 = {}
+	local var_56_1 = {}
 
-	for iter_49_0, iter_49_1 in ipairs(arg_49_3) do
-		table.insert(var_49_1, function(arg_50_0)
-			arg_49_0:UpdateTypeCards(arg_49_1, arg_49_2, iter_49_0, iter_49_1, var_49_0, arg_50_0)
+	for iter_56_0, iter_56_1 in ipairs(arg_56_3) do
+		table.insert(var_56_1, function(arg_57_0)
+			arg_56_0:UpdateTypeCards(arg_56_1, arg_56_2, iter_56_0, iter_56_1, var_56_0, arg_57_0)
 		end)
 	end
 
-	seriesAsync(var_49_1)
+	seriesAsync(var_56_1)
 end
 
-function var_0_0.UpdateTypeCards(arg_51_0, arg_51_1, arg_51_2, arg_51_3, arg_51_4, arg_51_5, arg_51_6)
-	local var_51_0 = {}
-	local var_51_1 = arg_51_0.cards[arg_51_3]
+function var_0_0.UpdateTypeCards(arg_58_0, arg_58_1, arg_58_2, arg_58_3, arg_58_4, arg_58_5, arg_58_6)
+	local var_58_0 = {}
+	local var_58_1 = arg_58_0.cards[arg_58_3]
 
-	local function var_51_2(arg_52_0)
-		local var_52_0 = var_51_1[arg_52_0]
+	local function var_58_2(arg_59_0)
+		local var_59_0 = var_58_1[arg_59_0]
 
-		if not var_52_0 then
-			var_52_0 = var_51_1[1]:Clone()
-			var_51_1[arg_52_0] = var_52_0
+		if not var_59_0 then
+			var_59_0 = var_58_1[1]:Clone()
+			var_58_1[arg_59_0] = var_59_0
 		end
 
-		arg_51_5[1] = arg_51_5[1] + 1
+		arg_58_5[1] = arg_58_5[1] + 1
 
-		var_52_0:Enable()
-		var_52_0:Update(arg_51_5[1], arg_52_0, arg_51_2, arg_51_1, arg_51_0.nativeFlag)
+		var_59_0:Enable()
+		var_59_0:Update(arg_58_5[1], arg_59_0, arg_58_2, arg_58_1, arg_58_0.nativeFlag)
 	end
 
-	for iter_51_0 = 1, arg_51_4 do
-		table.insert(var_51_0, function(arg_53_0)
-			if arg_51_0.exited then
+	for iter_58_0 = 1, arg_58_4 do
+		table.insert(var_58_0, function(arg_60_0)
+			if arg_58_0.exited then
 				return
 			end
 
-			var_51_2(iter_51_0)
-			onNextTick(arg_53_0)
+			var_58_2(iter_58_0)
+			onNextTick(arg_60_0)
 		end)
 	end
 
-	for iter_51_1 = #var_51_1, arg_51_4 + 1, -1 do
-		var_51_1[iter_51_1]:Disable()
+	for iter_58_1 = #var_58_1, arg_58_4 + 1, -1 do
+		var_58_1[iter_58_1]:Disable()
 	end
 
-	seriesAsync(var_51_0, arg_51_6)
+	seriesAsync(var_58_0, arg_58_6)
 end
 
-function var_0_0.GetUnlockShipCnt(arg_54_0, arg_54_1)
-	local var_54_0 = 0
-	local var_54_1 = 0
-	local var_54_2 = 0
-	local var_54_3 = #arg_54_1
-	local var_54_4 = arg_54_0.unlockCnt - var_54_3
-	local var_54_5 = arg_54_0.max - arg_54_0.unlockCnt
+function var_0_0.GetUnlockShipCnt(arg_61_0, arg_61_1)
+	local var_61_0 = 0
+	local var_61_1 = 0
+	local var_61_2 = 0
+	local var_61_3 = #arg_61_1
+	local var_61_4 = arg_61_0.unlockCnt - var_61_3
+	local var_61_5 = arg_61_0.max - arg_61_0.unlockCnt
 
 	return {
-		var_54_3,
-		var_54_4,
-		var_54_5
+		var_61_3,
+		var_61_4,
+		var_61_5
 	}
 end
 
-function var_0_0.EditCards(arg_55_0, arg_55_1)
-	local var_55_0 = {
+function var_0_0.EditCards(arg_62_0, arg_62_1)
+	local var_62_0 = {
 		var_0_1,
 		var_0_2
 	}
 
-	for iter_55_0, iter_55_1 in ipairs(var_55_0) do
-		local var_55_1 = arg_55_0.cards[iter_55_1]
+	for iter_62_0, iter_62_1 in ipairs(var_62_0) do
+		local var_62_1 = arg_62_0.cards[iter_62_1]
 
-		for iter_55_2, iter_55_3 in ipairs(var_55_1) do
-			if isActive(iter_55_3._tf) then
-				iter_55_3:EditCard(arg_55_1)
+		for iter_62_2, iter_62_3 in ipairs(var_62_1) do
+			if isActive(iter_62_3._tf) then
+				iter_62_3:EditCard(arg_62_1)
 			end
 		end
 	end
 
-	arg_55_0.IsOpenEdit = arg_55_1
+	arg_62_0.IsOpenEdit = arg_62_1
 end
 
-function var_0_0.EditCardsForRandom(arg_56_0, arg_56_1)
-	local var_56_0 = {}
-	local var_56_1 = arg_56_0.cards[var_0_1]
+function var_0_0.EditCardsForRandom(arg_63_0, arg_63_1)
+	local var_63_0 = {}
+	local var_63_1 = arg_63_0.cards[var_0_1]
 
-	for iter_56_0, iter_56_1 in ipairs(var_56_1) do
-		if isActive(iter_56_1._tf) then
-			if not arg_56_1 then
-				var_56_0[iter_56_1.slotIndex] = iter_56_1:GetRandomFlagValue()
+	for iter_63_0, iter_63_1 in ipairs(var_63_1) do
+		if isActive(iter_63_1._tf) then
+			if not arg_63_1 then
+				var_63_0[iter_63_1.slotIndex] = iter_63_1:GetRandomFlagValue()
 			end
 
-			iter_56_1:EditCardForRandom(arg_56_1)
+			iter_63_1:EditCardForRandom(arg_63_1)
 		end
 	end
 
-	arg_56_0.IsOpenEditForRandom = arg_56_1
+	arg_63_0.IsOpenEditForRandom = arg_63_1
 
-	if #var_56_0 > 0 then
-		arg_56_0:SaveRandomSettings(var_56_0)
+	if #var_63_0 > 0 then
+		arg_63_0:SaveRandomSettings(var_63_0)
 	end
 
-	local var_56_2 = arg_56_0.cards[var_0_2]
+	local var_63_2 = arg_63_0.cards[var_0_2]
 
-	for iter_56_2, iter_56_3 in ipairs(var_56_2) do
-		if isActive(iter_56_3._tf) then
-			iter_56_3:EditCard(arg_56_1)
+	for iter_63_2, iter_63_3 in ipairs(var_63_2) do
+		if isActive(iter_63_3._tf) then
+			iter_63_3:EditCard(arg_63_1)
 		end
 	end
 end
 
-function var_0_0.SaveRandomSettings(arg_57_0, arg_57_1)
-	local var_57_0 = getProxy(PlayerProxy):getRawData()
+function var_0_0.SaveRandomSettings(arg_64_0, arg_64_1)
+	local var_64_0 = getProxy(PlayerProxy):getRawData()
 
-	for iter_57_0 = 1, arg_57_0.max do
-		if not arg_57_1[iter_57_0] then
-			arg_57_1[iter_57_0] = var_57_0:RawGetRandomShipAndSkinValueInpos(iter_57_0)
+	for iter_64_0 = 1, arg_64_0.max do
+		if not arg_64_1[iter_64_0] then
+			arg_64_1[iter_64_0] = var_64_0:RawGetRandomShipAndSkinValueInpos(iter_64_0)
 		end
 	end
 
-	arg_57_0:emit(PlayerVitaeMediator.CHANGE_RANDOM_SETTING, arg_57_1)
+	arg_64_0:emit(PlayerVitaeMediator.CHANGE_RANDOM_SETTING, arg_64_1)
 end
 
-function var_0_0.Show(arg_58_0)
-	var_0_0.super.Show(arg_58_0)
+function var_0_0.Show(arg_65_0)
+	var_0_0.super.Show(arg_65_0)
 
 	Input.multiTouchEnabled = false
 end
 
-function var_0_0.Hide(arg_59_0)
-	var_0_0.super.Hide(arg_59_0)
+function var_0_0.Hide(arg_66_0)
+	var_0_0.super.Hide(arg_66_0)
 
-	if arg_59_0.IsOpenEdit then
-		triggerButton(arg_59_0.settingBtn)
+	if arg_66_0.IsOpenEdit then
+		triggerButton(arg_66_0.settingBtn)
 	end
 
-	if arg_59_0.IsOpenEditForRandom then
-		triggerButton(arg_59_0.randomBtn)
+	if arg_66_0.IsOpenEditForRandom then
+		triggerButton(arg_66_0.randomBtn)
 	end
 
 	Input.multiTouchEnabled = true
 
-	arg_59_0:emit(PlayerVitaeScene.ON_PAGE_SWTICH, PlayerVitaeScene.PAGE_DEFAULT)
+	arg_66_0:emit(PlayerVitaeScene.ON_PAGE_SWTICH, PlayerVitaeScene.PAGE_DEFAULT)
 end
 
-function var_0_0.OnDestroy(arg_60_0)
-	arg_60_0:Hide()
+function var_0_0.OnDestroy(arg_67_0)
+	arg_67_0:Hide()
 
-	for iter_60_0, iter_60_1 in pairs(arg_60_0.cards) do
-		for iter_60_2, iter_60_3 in pairs(iter_60_1) do
-			iter_60_3:Dispose()
+	for iter_67_0, iter_67_1 in pairs(arg_67_0.cards) do
+		for iter_67_2, iter_67_3 in pairs(iter_67_1) do
+			iter_67_3:Dispose()
 		end
 	end
 
-	arg_60_0.exited = true
+	arg_67_0.exited = true
 end
 
 return var_0_0

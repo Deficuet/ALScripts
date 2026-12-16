@@ -676,6 +676,11 @@ pg.activity_ins_template.all = {
 	681,
 	682,
 	683,
+	684,
+	685,
+	686,
+	687,
+	688,
 	20001,
 	20002,
 	20003,
@@ -693,7 +698,8 @@ pg.activity_ins_template.all = {
 	20015,
 	20016,
 	20017,
-	20018
+	20018,
+	20019
 }
 pg.base = pg.base or {}
 pg.base.activity_ins_template = {}
@@ -28844,12 +28850,12 @@ end)()
 		name = "Mercury",
 		oalist_pic_persist = "",
 		type = 1,
-		picture_persist = "",
+		picture_persist = "https://line3-patch-blhx.bilibiligame.net/pic/261022_shuixinghaoMLeBJgacmh5yF6dN.png",
 		title = "",
 		sculpture = "shuixinghao",
-		is_active = 1,
+		is_active = 0,
 		official_type = 0,
-		message_persist = "",
+		message_persist = "ins_674",
 		id = 674,
 		group_id = 674,
 		time = {
@@ -28864,20 +28870,35 @@ end)()
 				0
 			}
 		},
-		time_persist = {},
-		npc_discuss_persist = {}
+		time_persist = {
+			{
+				2026,
+				10,
+				22
+			},
+			{
+				16,
+				0,
+				0
+			}
+		},
+		npc_discuss_persist = {
+			7529,
+			7534,
+			7537
+		}
 	}
 	pg.base.activity_ins_template[675] = {
 		ship_group = 960018,
 		name = "Jernbarden",
 		oalist_pic_persist = "",
 		type = 1,
-		picture_persist = "",
+		picture_persist = "https://line3-patch-blhx.bilibiligame.net/pic/261022_tiejiaohao4favZuPj76KqbRuX.png",
 		title = "",
 		sculpture = "tiejiaohao",
-		is_active = 1,
+		is_active = 0,
 		official_type = 0,
-		message_persist = "",
+		message_persist = "ins_675",
 		id = 675,
 		group_id = 675,
 		time = {
@@ -28892,20 +28913,35 @@ end)()
 				0
 			}
 		},
-		time_persist = {},
-		npc_discuss_persist = {}
+		time_persist = {
+			{
+				2026,
+				10,
+				22
+			},
+			{
+				10,
+				55,
+				0
+			}
+		},
+		npc_discuss_persist = {
+			7545,
+			7549,
+			7552
+		}
 	}
 	pg.base.activity_ins_template[676] = {
 		ship_group = 960019,
 		name = "Selimiye",
 		oalist_pic_persist = "",
 		type = 1,
-		picture_persist = "",
+		picture_persist = "https://line3-patch-blhx.bilibiligame.net/pic/261022_sailimiyezNtv9tg4kvE2SFyT.png",
 		title = "",
 		sculpture = "sailimiye",
-		is_active = 1,
+		is_active = 0,
 		official_type = 0,
-		message_persist = "",
+		message_persist = "ins_676",
 		id = 676,
 		group_id = 676,
 		time = {
@@ -28920,20 +28956,35 @@ end)()
 				0
 			}
 		},
-		time_persist = {},
-		npc_discuss_persist = {}
+		time_persist = {
+			{
+				2026,
+				10,
+				23
+			},
+			{
+				15,
+				30,
+				0
+			}
+		},
+		npc_discuss_persist = {
+			7563,
+			7569,
+			7572
+		}
 	}
 	pg.base.activity_ins_template[677] = {
 		ship_group = 960020,
 		name = "Ormen Lange",
 		oalist_pic_persist = "",
 		type = 1,
-		picture_persist = "",
+		picture_persist = "https://line3-patch-blhx.bilibiligame.net/pic/261022_changshehaodw4dMiaYQ4yDwEfU.png",
 		title = "",
 		sculpture = "changshehao",
-		is_active = 1,
+		is_active = 0,
 		official_type = 0,
-		message_persist = "",
+		message_persist = "ins_677",
 		id = 677,
 		group_id = 677,
 		time = {
@@ -28948,20 +28999,34 @@ end)()
 				0
 			}
 		},
-		time_persist = {},
-		npc_discuss_persist = {}
+		time_persist = {
+			{
+				2026,
+				10,
+				24
+			},
+			{
+				12,
+				50,
+				0
+			}
+		},
+		npc_discuss_persist = {
+			7581,
+			7585
+		}
 	}
 	pg.base.activity_ins_template[678] = {
 		ship_group = 960021,
 		name = "Real bey",
 		oalist_pic_persist = "",
 		type = 1,
-		picture_persist = "",
+		picture_persist = "https://line3-patch-blhx.bilibiligame.net/pic/261022_leiyierbeilEvWGdYGBmStzKR1.png",
 		title = "",
 		sculpture = "leiyierbei",
-		is_active = 1,
+		is_active = 0,
 		official_type = 0,
-		message_persist = "",
+		message_persist = "ins_678",
 		id = 678,
 		group_id = 678,
 		time = {
@@ -28976,20 +29041,35 @@ end)()
 				0
 			}
 		},
-		time_persist = {},
-		npc_discuss_persist = {}
+		time_persist = {
+			{
+				2026,
+				10,
+				25
+			},
+			{
+				19,
+				36,
+				0
+			}
+		},
+		npc_discuss_persist = {
+			7594,
+			7597,
+			7601
+		}
 	}
 	pg.base.activity_ins_template[679] = {
 		ship_group = 118001,
 		name = "Liliel Angel Paratroopers",
 		oalist_pic_persist = "",
 		type = 1,
-		picture_persist = "",
+		picture_persist = "https://line3-patch-blhx.bilibiligame.net/pic/261112_lilishaY8nwVoCkBZPmjhpr.png",
 		title = "",
 		sculpture = "lilisha",
-		is_active = 1,
+		is_active = 0,
 		official_type = 0,
-		message_persist = "",
+		message_persist = "ins_679",
 		id = 679,
 		group_id = 679,
 		time = {
@@ -29004,20 +29084,35 @@ end)()
 				0
 			}
 		},
-		time_persist = {},
-		npc_discuss_persist = {}
+		time_persist = {
+			{
+				2026,
+				11,
+				12
+			},
+			{
+				12,
+				50,
+				0
+			}
+		},
+		npc_discuss_persist = {
+			7610,
+			7614,
+			7616
+		}
 	}
 	pg.base.activity_ins_template[680] = {
 		ship_group = 118002,
 		name = "Miriella Angel Paratroopers",
 		oalist_pic_persist = "",
 		type = 1,
-		picture_persist = "",
+		picture_persist = "https://line3-patch-blhx.bilibiligame.net/pic/261112_meilihuaQPXcSnJrrgnICOZ7.png",
 		title = "",
 		sculpture = "jumeihuali",
-		is_active = 1,
+		is_active = 0,
 		official_type = 0,
-		message_persist = "",
+		message_persist = "ins_680",
 		id = 680,
 		group_id = 680,
 		time = {
@@ -29032,20 +29127,36 @@ end)()
 				0
 			}
 		},
-		time_persist = {},
-		npc_discuss_persist = {}
+		time_persist = {
+			{
+				2026,
+				11,
+				13
+			},
+			{
+				19,
+				36,
+				0
+			}
+		},
+		npc_discuss_persist = {
+			7625,
+			7627,
+			7629,
+			7633
+		}
 	}
 	pg.base.activity_ins_template[681] = {
 		ship_group = 70511,
 		name = "Imperatritsa Mariya",
 		oalist_pic_persist = "",
 		type = 1,
-		picture_persist = "",
+		picture_persist = "https://line3-patch-blhx.bilibiligame.net/pic/20261124_maliyaOf7naq7lsjrsE3Yp.png",
 		title = "",
 		sculpture = "maliyahuanghou",
-		is_active = 1,
+		is_active = 0,
 		official_type = 0,
-		message_persist = "",
+		message_persist = "ins_681",
 		id = 681,
 		group_id = 681,
 		time = {
@@ -29060,20 +29171,34 @@ end)()
 				0
 			}
 		},
-		time_persist = {},
-		npc_discuss_persist = {}
+		time_persist = {
+			{
+				2026,
+				11,
+				24
+			},
+			{
+				16,
+				0,
+				0
+			}
+		},
+		npc_discuss_persist = {
+			7641,
+			7648
+		}
 	}
 	pg.base.activity_ins_template[682] = {
 		ship_group = 70510,
 		name = "Sinop",
 		oalist_pic_persist = "",
 		type = 1,
-		picture_persist = "",
+		picture_persist = "https://line3-patch-blhx.bilibiligame.net/pic/20261124_shinuopuWG4mamRHn1nu04Jd.png",
 		title = "",
 		sculpture = "xinuopu",
-		is_active = 1,
+		is_active = 0,
 		official_type = 0,
-		message_persist = "",
+		message_persist = "ins_682",
 		id = 682,
 		group_id = 682,
 		time = {
@@ -29088,20 +29213,35 @@ end)()
 				0
 			}
 		},
-		time_persist = {},
-		npc_discuss_persist = {}
+		time_persist = {
+			{
+				2026,
+				11,
+				25
+			},
+			{
+				10,
+				20,
+				0
+			}
+		},
+		npc_discuss_persist = {
+			7656,
+			7658,
+			7660
+		}
 	}
 	pg.base.activity_ins_template[683] = {
 		ship_group = 70213,
 		name = "Molotov",
 		oalist_pic_persist = "",
 		type = 1,
-		picture_persist = "",
+		picture_persist = "https://line3-patch-blhx.bilibiligame.net/pic/20261124_moluotuofux2dXgXPZHcDhcND6.png",
 		title = "",
 		sculpture = "moluotuofu",
-		is_active = 1,
+		is_active = 0,
 		official_type = 0,
-		message_persist = "",
+		message_persist = "ins_683",
 		id = 683,
 		group_id = 683,
 		time = {
@@ -29113,6 +29253,160 @@ end)()
 			{
 				21,
 				30,
+				0
+			}
+		},
+		time_persist = {
+			{
+				2026,
+				11,
+				26
+			},
+			{
+				21,
+				30,
+				0
+			}
+		},
+		npc_discuss_persist = {
+			7669,
+			7673
+		}
+	}
+	pg.base.activity_ins_template[684] = {
+		ship_group = 80110,
+		name = "Le Fantasque",
+		oalist_pic_persist = "",
+		type = 1,
+		picture_persist = "",
+		title = "",
+		sculpture = "kongxiang",
+		is_active = 1,
+		official_type = 0,
+		message_persist = "",
+		id = 684,
+		group_id = 684,
+		time = {
+			{
+				2026,
+				12,
+				16
+			},
+			{
+				11,
+				30,
+				0
+			}
+		},
+		time_persist = {},
+		npc_discuss_persist = {}
+	}
+	pg.base.activity_ins_template[685] = {
+		ship_group = 80205,
+		name = "Georges Leygues",
+		oalist_pic_persist = "",
+		type = 1,
+		picture_persist = "",
+		title = "",
+		sculpture = "qiaozhilaige",
+		is_active = 1,
+		official_type = 0,
+		message_persist = "",
+		id = 685,
+		group_id = 685,
+		time = {
+			{
+				2026,
+				12,
+				17
+			},
+			{
+				15,
+				0,
+				0
+			}
+		},
+		time_persist = {},
+		npc_discuss_persist = {}
+	}
+	pg.base.activity_ins_template[686] = {
+		ship_group = 80504,
+		name = "Normandie",
+		oalist_pic_persist = "",
+		type = 1,
+		picture_persist = "",
+		title = "",
+		sculpture = "nuomandi",
+		is_active = 1,
+		official_type = 0,
+		message_persist = "",
+		id = 686,
+		group_id = 686,
+		time = {
+			{
+				2026,
+				12,
+				16
+			},
+			{
+				19,
+				36,
+				0
+			}
+		},
+		time_persist = {},
+		npc_discuss_persist = {}
+	}
+	pg.base.activity_ins_template[687] = {
+		ship_group = 90115,
+		name = "Cassard",
+		oalist_pic_persist = "",
+		type = 1,
+		picture_persist = "",
+		title = "",
+		sculpture = "kasaer",
+		is_active = 1,
+		official_type = 0,
+		message_persist = "",
+		id = 687,
+		group_id = 687,
+		time = {
+			{
+				2026,
+				12,
+				18
+			},
+			{
+				17,
+				42,
+				0
+			}
+		},
+		time_persist = {},
+		npc_discuss_persist = {}
+	}
+	pg.base.activity_ins_template[688] = {
+		ship_group = 90116,
+		name = "Chevalier Paul",
+		oalist_pic_persist = "",
+		type = 1,
+		picture_persist = "",
+		title = "",
+		sculpture = "qishibaoluo",
+		is_active = 1,
+		official_type = 0,
+		message_persist = "",
+		id = 688,
+		group_id = 688,
+		time = {
+			{
+				2026,
+				12,
+				19
+			},
+			{
+				19,
+				50,
 				0
 			}
 		},
@@ -29613,6 +29907,34 @@ end)()
 				2026,
 				11,
 				24
+			},
+			{
+				14,
+				0,
+				0
+			}
+		},
+		time_persist = {},
+		npc_discuss_persist = {}
+	}
+	pg.base.activity_ins_template[20019] = {
+		ship_group = 0,
+		name = "",
+		oalist_pic_persist = "",
+		type = 2,
+		picture_persist = "",
+		title = "【港区访谈】读者来信大公开！",
+		sculpture = "",
+		is_active = 1,
+		official_type = 0,
+		message_persist = "",
+		id = 20019,
+		group_id = 20019,
+		time = {
+			{
+				2026,
+				12,
+				16
 			},
 			{
 				14,

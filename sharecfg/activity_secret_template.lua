@@ -59,7 +59,7 @@ pg.base.activity_secret_template = {}
 		},
 		resource = "caidantexiao",
 		effect = "maozhuatexiao",
-		page = "",
+		page = "出击界面",
 		id = 68771,
 		story = ""
 	}
@@ -110,7 +110,7 @@ pg.base.activity_secret_template = {}
 		},
 		resource = "caidantexiao",
 		effect = "",
-		page = "",
+		page = "仓库界面",
 		id = 68772,
 		story = "CAIDAN1"
 	}
@@ -161,7 +161,7 @@ pg.base.activity_secret_template = {}
 		},
 		resource = "caidantexiao",
 		effect = "",
-		page = "",
+		page = "JUUs界面",
 		id = 68773,
 		story = ""
 	}
@@ -212,7 +212,7 @@ pg.base.activity_secret_template = {}
 		},
 		resource = "caidantexiao",
 		effect = "",
-		page = "",
+		page = "回忆界面",
 		id = 68774,
 		story = ""
 	}

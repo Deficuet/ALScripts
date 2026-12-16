@@ -49,6 +49,7 @@ function var_0_0.init(arg_4_0, arg_4_1)
 	arg_4_0.tagView:Init()
 	arg_4_0.changeView:Init(arg_4_1)
 	arg_4_0.asmrChatView:Init(arg_4_1)
+	arg_4_0:UpdateNpcFlag(arg_4_1)
 	arg_4_0:OverlayPanel(arg_4_0._tf, {
 		stopTop = true,
 		pbList = arg_4_0:GetPbList()
@@ -114,6 +115,8 @@ function var_0_0.OnSwitchToNextShip(arg_10_0, arg_10_1)
 	for iter_10_0, iter_10_1 in ipairs(arg_10_0.panels) do
 		iter_10_1:Refresh()
 	end
+
+	arg_10_0:UpdateNpcFlag(arg_10_1)
 end
 
 function var_0_0.OnPlayerUpdated(arg_11_0)
@@ -124,125 +127,138 @@ function var_0_0.OnPlayerUpdated(arg_11_0)
 	end
 end
 
-function var_0_0.Refresh(arg_12_0, arg_12_1)
-	for iter_12_0, iter_12_1 in ipairs(arg_12_0.panels) do
-		iter_12_1:Refresh()
-	end
-
-	arg_12_0.iconView:Refresh(arg_12_1)
-	arg_12_0.chatRoomView:Refresh()
-	arg_12_0.buffView:Refresh()
+function var_0_0.RefreshActivityEntrance(arg_12_0)
 	arg_12_0.actBtnView:Refresh()
-	arg_12_0.bannerView:Refresh()
-	arg_12_0.tagView:Refresh()
-	arg_12_0.changeView:Refresh(arg_12_1)
-	setActiveViaLayer(arg_12_0._tf, true)
+
+	if arg_12_0.bannerView.banners then
+		arg_12_0.bannerView:Refresh()
+	end
 end
 
-function var_0_0.Disable(arg_13_0)
+function var_0_0.Refresh(arg_13_0, arg_13_1)
 	for iter_13_0, iter_13_1 in ipairs(arg_13_0.panels) do
-		iter_13_1:Disable()
+		iter_13_1:Refresh()
 	end
 
-	arg_13_0.iconView:Disable()
-	arg_13_0.chatRoomView:Disable()
-	arg_13_0.buffView:Disable()
-	arg_13_0.actBtnView:Disable()
-	arg_13_0.bannerView:Disable()
-	arg_13_0.wordView:Disable()
-	arg_13_0.changeView:Disable()
-	setActiveViaLayer(arg_13_0._tf, false)
+	arg_13_0.iconView:Refresh(arg_13_1)
+	arg_13_0.chatRoomView:Refresh()
+	arg_13_0.buffView:Refresh()
+	arg_13_0.actBtnView:Refresh()
+	arg_13_0.bannerView:Refresh()
+	arg_13_0.tagView:Refresh()
+	arg_13_0.changeView:Refresh(arg_13_1)
+	arg_13_0:UpdateNpcFlag(arg_13_1)
+	setActiveViaLayer(arg_13_0._tf, true)
 end
 
-function var_0_0.ShowOrHideBtnEffect(arg_14_0, arg_14_1)
+function var_0_0.UpdateNpcFlag(arg_14_0, arg_14_1)
+	UpdateNpcTag(arg_14_0:GetNpcFlag(), arg_14_1)
+end
+
+function var_0_0.Disable(arg_15_0)
+	for iter_15_0, iter_15_1 in ipairs(arg_15_0.panels) do
+		iter_15_1:Disable()
+	end
+
+	arg_15_0.iconView:Disable()
+	arg_15_0.chatRoomView:Disable()
+	arg_15_0.buffView:Disable()
+	arg_15_0.actBtnView:Disable()
+	arg_15_0.bannerView:Disable()
+	arg_15_0.wordView:Disable()
+	arg_15_0.changeView:Disable()
+	setActiveViaLayer(arg_15_0._tf, false)
+end
+
+function var_0_0.ShowOrHideBtnEffect(arg_16_0, arg_16_1)
 	return
 end
 
-function var_0_0.IsLoaded(arg_15_0)
-	return arg_15_0._loaded
+function var_0_0.IsLoaded(arg_17_0)
+	return arg_17_0._loaded
 end
 
-function var_0_0.OnDestroy(arg_16_0)
-	arg_16_0:UnOverlayPanel(arg_16_0._tf, arg_16_0._parentTf)
+function var_0_0.OnDestroy(arg_18_0)
+	arg_18_0:UnOverlayPanel(arg_18_0._tf, arg_18_0._parentTf)
 
-	for iter_16_0, iter_16_1 in ipairs(arg_16_0.panels or {}) do
-		iter_16_1:Dispose()
+	for iter_18_0, iter_18_1 in ipairs(arg_18_0.panels or {}) do
+		iter_18_1:Dispose()
 	end
 
-	arg_16_0.panels = nil
+	arg_18_0.panels = nil
 
-	if arg_16_0.iconView then
-		arg_16_0.iconView:Dispose()
+	if arg_18_0.iconView then
+		arg_18_0.iconView:Dispose()
 
-		arg_16_0.iconView = nil
+		arg_18_0.iconView = nil
 	end
 
-	if arg_16_0.chatRoomView then
-		arg_16_0.chatRoomView:Dispose()
+	if arg_18_0.chatRoomView then
+		arg_18_0.chatRoomView:Dispose()
 
-		arg_16_0.chatRoomView = nil
+		arg_18_0.chatRoomView = nil
 	end
 
-	if arg_16_0.bannerView then
-		arg_16_0.bannerView:Dispose()
+	if arg_18_0.bannerView then
+		arg_18_0.bannerView:Dispose()
 
-		arg_16_0.bannerView = nil
+		arg_18_0.bannerView = nil
 	end
 
-	if arg_16_0.actBtnView then
-		arg_16_0.actBtnView:Dispose()
+	if arg_18_0.actBtnView then
+		arg_18_0.actBtnView:Dispose()
 
-		arg_16_0.actBtnView = nil
+		arg_18_0.actBtnView = nil
 	end
 
-	if arg_16_0.buffView then
-		arg_16_0.buffView:Dispose()
+	if arg_18_0.buffView then
+		arg_18_0.buffView:Dispose()
 
-		arg_16_0.buffView = nil
+		arg_18_0.buffView = nil
 	end
 
-	if arg_16_0.tagView then
-		arg_16_0.tagView:Dispose()
+	if arg_18_0.tagView then
+		arg_18_0.tagView:Dispose()
 
-		arg_16_0.tagView = nil
+		arg_18_0.tagView = nil
 	end
 
-	if arg_16_0.wordView then
-		arg_16_0.wordView:Dispose()
+	if arg_18_0.wordView then
+		arg_18_0.wordView:Dispose()
 
-		arg_16_0.wordView = nil
+		arg_18_0.wordView = nil
 	end
 
-	if arg_16_0.changeView then
-		arg_16_0.changeView:Dispose()
+	if arg_18_0.changeView then
+		arg_18_0.changeView:Dispose()
 
-		arg_16_0.changeView = nil
+		arg_18_0.changeView = nil
 	end
 
-	if arg_16_0.asmrChatView then
-		arg_16_0.asmrChatView:Dispose()
+	if arg_18_0.asmrChatView then
+		arg_18_0.asmrChatView:Dispose()
 
-		arg_16_0.asmrChatView = nil
+		arg_18_0.asmrChatView = nil
 	end
 
-	local var_16_0 = pg.EasyRedDotMgr.GetInstance()
+	local var_18_0 = pg.EasyRedDotMgr.GetInstance()
 
-	for iter_16_2, iter_16_3 in ipairs(arg_16_0.redDotUIList or {}) do
-		var_16_0:UnRegisterRedDot(iter_16_3)
+	for iter_18_2, iter_18_3 in ipairs(arg_18_0.redDotUIList or {}) do
+		var_18_0:UnRegisterRedDot(iter_18_3)
 	end
 
-	arg_16_0.redDotUIList = nil
+	arg_18_0.redDotUIList = nil
 end
 
-function var_0_0.GetPbList(arg_17_0)
+function var_0_0.GetPbList(arg_19_0)
 	return {}
 end
 
-function var_0_0.GetCalibrationBG(arg_18_0)
+function var_0_0.GetCalibrationBG(arg_20_0)
 	assert(false)
 end
 
-function var_0_0.GetPaintingOffset(arg_19_0, arg_19_1)
+function var_0_0.GetPaintingOffset(arg_21_0, arg_21_1)
 	return MainPaintingShift.New({
 		0,
 		-10,
@@ -256,63 +272,67 @@ function var_0_0.GetPaintingOffset(arg_19_0, arg_19_1)
 	})
 end
 
-function var_0_0.ApplyDefaultResUI(arg_20_0)
+function var_0_0.ApplyDefaultResUI(arg_22_0)
 	return true
 end
 
-function var_0_0.GetWordView(arg_21_0)
+function var_0_0.GetWordView(arg_23_0)
 	assert(false)
 end
 
-function var_0_0.GetTagView(arg_22_0)
+function var_0_0.GetTagView(arg_24_0)
 	assert(false)
 end
 
-function var_0_0.GetTopPanel(arg_23_0)
+function var_0_0.GetTopPanel(arg_25_0)
 	assert(false)
 end
 
-function var_0_0.GetRightPanel(arg_24_0)
+function var_0_0.GetRightPanel(arg_26_0)
 	assert(false)
 end
 
-function var_0_0.GetLeftPanel(arg_25_0)
+function var_0_0.GetLeftPanel(arg_27_0)
 	assert(false)
 end
 
-function var_0_0.GetBottomPanel(arg_26_0)
+function var_0_0.GetBottomPanel(arg_28_0)
 	assert(false)
 end
 
-function var_0_0.GetIconView(arg_27_0)
+function var_0_0.GetIconView(arg_29_0)
 	assert(false)
 end
 
-function var_0_0.GetChatRoomView(arg_28_0)
+function var_0_0.GetChatRoomView(arg_30_0)
 	assert(false)
 end
 
-function var_0_0.GetBannerView(arg_29_0)
+function var_0_0.GetBannerView(arg_31_0)
 	assert(false)
 end
 
-function var_0_0.GetActBtnView(arg_30_0)
+function var_0_0.GetActBtnView(arg_32_0)
 	assert(false)
 end
 
-function var_0_0.GetBuffView(arg_31_0)
+function var_0_0.GetBuffView(arg_33_0)
 	assert(false)
 end
 
-function var_0_0.GetChangeSkinView(arg_32_0)
+function var_0_0.GetChangeSkinView(arg_34_0)
 	assert(false)
 end
 
-function var_0_0.GetAsmrChatView(arg_33_0)
+function var_0_0.GetAsmrChatView(arg_35_0)
 	assert(false)
 end
 
-function var_0_0.RegisterRedDots(arg_34_0)
+function var_0_0.GetNpcFlag(arg_36_0)
+	assert(false)
+end
+
+function var_0_0.RegisterRedDots(arg_37_0)
 	return {}
 end
 

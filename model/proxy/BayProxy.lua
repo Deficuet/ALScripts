@@ -3,6 +3,7 @@ local var_0_0 = class("BayProxy", import(".NetProxy"))
 var_0_0.SHIP_ADDED = "ship added"
 var_0_0.SHIP_REMOVED = "ship removed"
 var_0_0.SHIP_UPDATED = "ship updated"
+var_0_0.ACTIVITY_NPC_UPDATED = "BayProxy ACTIVITY_NPC_UPDATED"
 var_0_0.SHIP_EQUIPMENT_ADDED = "ship equipment added"
 var_0_0.SHIP_EQUIPMENT_REMOVED = "ship equipment removed"
 
@@ -252,6 +253,10 @@ function var_0_0.addShip(arg_16_0, arg_16_1, arg_16_2)
 
 	if getProxy(PlayerProxy):getInited() then
 		arg_16_0:sendNotification(var_0_0.SHIP_ADDED, arg_16_1:clone())
+
+		if arg_16_1:isActivityNpc() then
+			arg_16_0:NotifyActivityNpcUpdated(arg_16_1.activityNpc)
+		end
 	end
 end
 
@@ -399,208 +404,213 @@ function var_0_0.getConfigShipCount(arg_27_0, arg_27_1)
 	return var_27_0
 end
 
-function var_0_0.getShips(arg_28_0)
+function var_0_0.getConfigShips(arg_28_0, arg_28_1)
 	local var_28_0 = {}
 
 	for iter_28_0, iter_28_1 in pairs(arg_28_0.data) do
-		table.insert(var_28_0, iter_28_1)
+		if iter_28_1.configId == arg_28_1 then
+			table.insert(var_28_0, iter_28_1)
+		end
 	end
 
 	return var_28_0
 end
 
-function var_0_0.getShipList(arg_29_0, arg_29_1)
-	return underscore.map(arg_29_1, function(arg_30_0)
-		return arg_29_0.data[arg_30_0] or false
+function var_0_0.getShips(arg_29_0)
+	local var_29_0 = {}
+
+	for iter_29_0, iter_29_1 in pairs(arg_29_0.data) do
+		table.insert(var_29_0, iter_29_1)
+	end
+
+	return var_29_0
+end
+
+function var_0_0.getShipList(arg_30_0, arg_30_1)
+	return underscore.map(arg_30_1, function(arg_31_0)
+		return arg_30_0.data[arg_31_0] or false
 	end)
 end
 
-function var_0_0.getRawShipCount(arg_31_0)
-	local var_31_0 = 0
+function var_0_0.getRawShipCount(arg_32_0)
+	local var_32_0 = 0
 
-	for iter_31_0, iter_31_1 in pairs(arg_31_0.data) do
-		var_31_0 = var_31_0 + 1
+	for iter_32_0, iter_32_1 in pairs(arg_32_0.data) do
+		var_32_0 = var_32_0 + 1
 	end
 
-	return var_31_0
+	return var_32_0
 end
 
-function var_0_0.getShipCount(arg_32_0)
-	local var_32_0 = {}
+function var_0_0.getShipCount(arg_33_0)
+	local var_33_0 = {}
 
-	for iter_32_0, iter_32_1 in ipairs(getGameset("unoccupied_ship_nationality")[2]) do
-		var_32_0[iter_32_1] = true
+	for iter_33_0, iter_33_1 in ipairs(getGameset("unoccupied_ship_nationality")[2]) do
+		var_33_0[iter_33_1] = true
 	end
 
-	local var_32_1 = 0
-	local var_32_2 = 0
+	local var_33_1 = 0
+	local var_33_2 = 0
 
-	for iter_32_2, iter_32_3 in pairs(arg_32_0.data) do
-		if var_32_0[iter_32_3:getNation()] then
-			var_32_2 = var_32_2 + 1
+	for iter_33_2, iter_33_3 in pairs(arg_33_0.data) do
+		if var_33_0[iter_33_3:getNation()] then
+			var_33_2 = var_33_2 + 1
 		else
-			var_32_1 = var_32_1 + 1
+			var_33_1 = var_33_1 + 1
 		end
 	end
 
-	return var_32_1, var_32_2
+	return var_33_1, var_33_2
 end
 
-function var_0_0.getShipById(arg_33_0, arg_33_1)
-	if arg_33_0.data[arg_33_1] ~= nil then
-		return arg_33_0.data[arg_33_1]:clone()
+function var_0_0.getShipById(arg_34_0, arg_34_1)
+	if arg_34_0.data[arg_34_1] ~= nil then
+		return arg_34_0.data[arg_34_1]:clone()
 	end
 end
 
-function var_0_0.RawGetShipById(arg_34_0, arg_34_1)
-	return arg_34_0.data[arg_34_1]
+function var_0_0.RawGetShipById(arg_35_0, arg_35_1)
+	return arg_35_0.data[arg_35_1]
 end
 
-function var_0_0.getActivityNPCShipByActId(arg_35_0, arg_35_1)
-	for iter_35_0, iter_35_1 in ipairs(arg_35_0.activityNPCShipIds) do
-		if arg_35_0.data[iter_35_1].activityNpc == arg_35_1 then
-			return iter_35_1
-		end
-	end
+function var_0_0.NotifyActivityNpcUpdated(arg_36_0, arg_36_1)
+	arg_36_0:sendNotification(var_0_0.ACTIVITY_NPC_UPDATED, arg_36_1)
+	getProxy(ShopsProxy):RefreshNpcActivityShops(arg_36_1)
 end
 
-function var_0_0.getMetaShipByGroupId(arg_36_0, arg_36_1)
-	for iter_36_0, iter_36_1 in pairs(arg_36_0.data) do
-		if iter_36_1:isMetaShip() and iter_36_1.metaCharacter.id == arg_36_1 then
-			return iter_36_1
+function var_0_0.getActivityNPCShipByActId(arg_37_0, arg_37_1)
+	for iter_37_0, iter_37_1 in ipairs(arg_37_0.activityNPCShipIds) do
+		if arg_37_0.data[iter_37_1].activityNpc == arg_37_1 then
+			return iter_37_1
 		end
 	end
 end
 
-function var_0_0.getMetaShipIDList(arg_37_0)
-	return arg_37_0.metaShipIDList
+function var_0_0.getMetaShipByGroupId(arg_38_0, arg_38_1)
+	for iter_38_0, iter_38_1 in pairs(arg_38_0.data) do
+		if iter_38_1:isMetaShip() and iter_38_1.metaCharacter.id == arg_38_1 then
+			return iter_38_1
+		end
+	end
 end
 
-function var_0_0.updateShip(arg_38_0, arg_38_1)
-	if arg_38_1.isNpc then
+function var_0_0.getMetaShipIDList(arg_39_0)
+	return arg_39_0.metaShipIDList
+end
+
+function var_0_0.updateShip(arg_40_0, arg_40_1)
+	if arg_40_1.isNpc then
 		return
 	end
 
-	assert(isa(arg_38_1, Ship), "should be an instance of Ship")
-	assert(arg_38_0.data[arg_38_1.id] ~= nil, "ship should exist")
+	assert(isa(arg_40_1, Ship), "should be an instance of Ship")
+	assert(arg_40_0.data[arg_40_1.id] ~= nil, "ship should exist")
 
-	if arg_38_1.level > arg_38_0.shipHighestLevel then
-		arg_38_0.shipHighestLevel = arg_38_1.level
+	if arg_40_1.level > arg_40_0.shipHighestLevel then
+		arg_40_0.shipHighestLevel = arg_40_1.level
 
-		pg.TrackerMgr.GetInstance():Tracking(TRACKING_SHIP_HIGHEST_LEVEL, arg_38_0.shipHighestLevel)
+		pg.TrackerMgr.GetInstance():Tracking(TRACKING_SHIP_HIGHEST_LEVEL, arg_40_0.shipHighestLevel)
 	end
 
-	local var_38_0 = arg_38_0.data[arg_38_1.id]
+	local var_40_0 = arg_40_0.data[arg_40_1.id]
 
-	arg_38_0:UpdateShipEquipAndSkinCount(var_38_0, false)
+	arg_40_0:UpdateShipEquipAndSkinCount(var_40_0, false)
 
-	arg_38_0.data[arg_38_1.id] = arg_38_1
+	arg_40_0.data[arg_40_1.id] = arg_40_1
 
-	var_0_0.recordShipLevelVertify(arg_38_1)
-	arg_38_0:UpdateShipEquipAndSkinCount(arg_38_1, true)
+	var_0_0.recordShipLevelVertify(arg_40_1)
+	arg_40_0:UpdateShipEquipAndSkinCount(arg_40_1, true)
 
-	if var_38_0:isActivityNpc() and not arg_38_1:isActivityNpc() then
-		table.removebyvalue(arg_38_0.activityNPCShipIds, arg_38_1.id)
+	if var_40_0:isActivityNpc() and not arg_40_1:isActivityNpc() then
+		table.removebyvalue(arg_40_0.activityNPCShipIds, arg_40_1.id)
 		pg.ShipFlagMgr.GetInstance():UpdateFlagShips("isActivityNpc")
 	end
 
-	if var_38_0.level < arg_38_1.level then
-		pg.TrackerMgr.GetInstance():Tracking(TRACKING_SHIP_LEVEL_UP, arg_38_1.level - var_38_0.level)
+	if var_40_0.level < arg_40_1.level then
+		pg.TrackerMgr.GetInstance():Tracking(TRACKING_SHIP_LEVEL_UP, arg_40_1.level - var_40_0.level)
 	end
 
-	if var_38_0:getStar() < arg_38_1:getStar() or var_38_0.intimacy < arg_38_1.intimacy or var_38_0.level < arg_38_1.level or not var_38_0.propose and arg_38_1.propose then
-		local var_38_1 = getProxy(CollectionProxy)
+	if var_40_0:getStar() < arg_40_1:getStar() or var_40_0.intimacy < arg_40_1.intimacy or var_40_0.level < arg_40_1.level or not var_40_0.propose and arg_40_1.propose then
+		local var_40_1 = getProxy(CollectionProxy)
 
-		if var_38_1 and not arg_38_1:isActivityNpc() then
-			var_38_1:flushCollection(arg_38_1)
+		if var_40_1 and not arg_40_1:isActivityNpc() then
+			var_40_1:flushCollection(arg_40_1)
 		end
 	end
 
-	arg_38_0:sendNotification(var_0_0.SHIP_UPDATED, arg_38_1:clone())
+	arg_40_0:sendNotification(var_0_0.SHIP_UPDATED, arg_40_1:clone())
+
+	if var_40_0.activityNpc ~= arg_40_1.activityNpc then
+		if var_40_0:isActivityNpc() then
+			arg_40_0:NotifyActivityNpcUpdated(var_40_0.activityNpc)
+		end
+
+		if arg_40_1:isActivityNpc() then
+			arg_40_0:NotifyActivityNpcUpdated(arg_40_1.activityNpc)
+		end
+	end
 end
 
-function var_0_0.removeShip(arg_39_0, arg_39_1)
-	assert(isa(arg_39_1, Ship), "should be an instance of Ship")
-	arg_39_0:removeShipById(arg_39_1.id)
+function var_0_0.removeShip(arg_41_0, arg_41_1)
+	assert(isa(arg_41_1, Ship), "should be an instance of Ship")
+	arg_41_0:removeShipById(arg_41_1.id)
 end
 
-function var_0_0.getEquipment2ByflagShip(arg_40_0)
-	local var_40_0 = getProxy(PlayerProxy):getData()
-	local var_40_1 = arg_40_0:getShipById(var_40_0.character)
+function var_0_0.getEquipment2ByflagShip(arg_42_0)
+	local var_42_0 = getProxy(PlayerProxy):getData()
+	local var_42_1 = arg_42_0:getShipById(var_42_0.character)
 
-	assert(var_40_1, "ship is nil")
+	assert(var_42_1, "ship is nil")
 
-	return var_40_1:getEquip(2)
+	return var_42_1:getEquip(2)
 end
 
-function var_0_0.removeShipById(arg_41_0, arg_41_1)
-	local var_41_0 = arg_41_0.data[arg_41_1]
+function var_0_0.removeShipById(arg_43_0, arg_43_1)
+	local var_43_0 = arg_43_0.data[arg_43_1]
 
-	assert(var_41_0 ~= nil, "ship should exist")
+	assert(var_43_0 ~= nil, "ship should exist")
 
-	if var_41_0:isActivityNpc() then
-		table.removebyvalue(arg_41_0.activityNPCShipIds, var_41_0.id)
+	if var_43_0:isActivityNpc() then
+		table.removebyvalue(arg_43_0.activityNPCShipIds, var_43_0.id)
 		pg.ShipFlagMgr.GetInstance():UpdateFlagShips("isActivityNpc")
 	end
 
-	arg_41_0.data[var_41_0.id] = nil
+	arg_43_0.data[var_43_0.id] = nil
 
-	var_41_0:display("removed")
-	arg_41_0:UpdateShipEquipAndSkinCount(var_41_0, false)
-	arg_41_0:sendNotification(var_0_0.SHIP_REMOVED, var_41_0)
+	var_43_0:display("removed")
+	arg_43_0:UpdateShipEquipAndSkinCount(var_43_0, false)
+	arg_43_0:sendNotification(var_0_0.SHIP_REMOVED, var_43_0)
+
+	if var_43_0:isActivityNpc() then
+		arg_43_0:NotifyActivityNpcUpdated(var_43_0.activityNpc)
+	end
 end
 
-function var_0_0.findShipByGroup(arg_42_0, arg_42_1)
-	for iter_42_0, iter_42_1 in pairs(arg_42_0.data) do
-		if iter_42_1.groupId == arg_42_1 then
-			return iter_42_1
+function var_0_0.findShipByGroup(arg_44_0, arg_44_1)
+	for iter_44_0, iter_44_1 in pairs(arg_44_0.data) do
+		if iter_44_1.groupId == arg_44_1 then
+			return iter_44_1
 		end
 	end
 
 	return nil
 end
 
-function var_0_0.findShipsByGroup(arg_43_0, arg_43_1)
-	local var_43_0 = {}
-
-	for iter_43_0, iter_43_1 in pairs(arg_43_0.data) do
-		if iter_43_1.groupId == arg_43_1 then
-			table.insert(var_43_0, iter_43_1)
-		end
-	end
-
-	return var_43_0
-end
-
-function var_0_0.ExistGroupShip(arg_44_0, arg_44_1)
-	for iter_44_0, iter_44_1 in pairs(arg_44_0.data) do
-		if iter_44_1.groupId == arg_44_1 then
-			return true
-		end
-	end
-
-	return false
-end
-
-function var_0_0._ExistGroupShip(arg_45_0, arg_45_1, arg_45_2, arg_45_3)
-	local function var_45_0(arg_46_0)
-		if arg_45_2 then
-			return arg_46_0:isRemoulded()
-		else
-			return true
-		end
-	end
-
-	local function var_45_1(arg_47_0)
-		if arg_45_3 then
-			return arg_47_0.propose
-		else
-			return true
-		end
-	end
+function var_0_0.findShipsByGroup(arg_45_0, arg_45_1)
+	local var_45_0 = {}
 
 	for iter_45_0, iter_45_1 in pairs(arg_45_0.data) do
-		if iter_45_1.groupId == arg_45_1 and var_45_0(iter_45_1) and var_45_1(iter_45_1) then
+		if iter_45_1.groupId == arg_45_1 then
+			table.insert(var_45_0, iter_45_1)
+		end
+	end
+
+	return var_45_0
+end
+
+function var_0_0.ExistGroupShip(arg_46_0, arg_46_1)
+	for iter_46_0, iter_46_1 in pairs(arg_46_0.data) do
+		if iter_46_1.groupId == arg_46_1 then
 			return true
 		end
 	end
@@ -608,171 +618,169 @@ function var_0_0._ExistGroupShip(arg_45_0, arg_45_1, arg_45_2, arg_45_3)
 	return false
 end
 
-function var_0_0.getSameGroupShipCount(arg_48_0, arg_48_1)
-	local var_48_0 = 0
-
-	for iter_48_0, iter_48_1 in pairs(arg_48_0.data) do
-		if iter_48_1.groupId == arg_48_1 then
-			var_48_0 = var_48_0 + 1
+function var_0_0._ExistGroupShip(arg_47_0, arg_47_1, arg_47_2, arg_47_3)
+	local function var_47_0(arg_48_0)
+		if arg_47_2 then
+			return arg_48_0:isRemoulded()
+		else
+			return true
 		end
 	end
 
-	return var_48_0
-end
-
-function var_0_0.getUpgradeShips(arg_49_0, arg_49_1)
-	local var_49_0 = arg_49_1:getConfig("rarity")
-	local var_49_1 = arg_49_1.groupId
-	local var_49_2 = {}
-
-	for iter_49_0, iter_49_1 in pairs(arg_49_0.data) do
-		if iter_49_1.groupId == var_49_1 or iter_49_1:isTestShip() and iter_49_1:canUseTestShip(var_49_0) then
-			table.insert(var_49_2, iter_49_1)
+	local function var_47_1(arg_49_0)
+		if arg_47_3 then
+			return arg_49_0.propose
+		else
+			return true
 		end
 	end
 
-	return var_49_2
+	for iter_47_0, iter_47_1 in pairs(arg_47_0.data) do
+		if iter_47_1.groupId == arg_47_1 and var_47_0(iter_47_1) and var_47_1(iter_47_1) then
+			return true
+		end
+	end
+
+	return false
 end
 
-function var_0_0.getBayPower(arg_50_0)
-	local var_50_0 = {}
-	local var_50_1 = 0
+function var_0_0.getSameGroupShipCount(arg_50_0, arg_50_1)
+	local var_50_0 = 0
 
 	for iter_50_0, iter_50_1 in pairs(arg_50_0.data) do
-		local var_50_2 = iter_50_1.configId
-		local var_50_3 = iter_50_1:getShipCombatPower()
-
-		if ShipGroup.GetGroupConfig(iter_50_1:getGroupId()).handbook_type ~= 1 and (not var_50_0[var_50_2] or var_50_3 > var_50_0[var_50_2]) then
-			var_50_1 = var_50_1 - defaultValue(var_50_0[var_50_2], 0)
-			var_50_0[var_50_2] = var_50_3
-			var_50_1 = var_50_1 + var_50_3
+		if iter_50_1.groupId == arg_50_1 then
+			var_50_0 = var_50_0 + 1
 		end
 	end
 
-	return var_50_1
+	return var_50_0
 end
 
-function var_0_0.GetBayPowerRootedAsyn(arg_51_0, arg_51_1)
-	local var_51_0
+function var_0_0.getUpgradeShips(arg_51_0, arg_51_1)
+	local var_51_0 = arg_51_1:getConfig("rarity")
+	local var_51_1 = arg_51_1.groupId
+	local var_51_2 = {}
 
-	var_51_0 = coroutine.wrap(function()
-		local var_52_0 = {}
-		local var_52_1 = 0
-		local var_52_2 = 0
+	for iter_51_0, iter_51_1 in pairs(arg_51_0.data) do
+		if iter_51_1.groupId == var_51_1 or iter_51_1:isTestShip() and iter_51_1:canUseTestShip(var_51_0) then
+			table.insert(var_51_2, iter_51_1)
+		end
+	end
 
-		for iter_52_0, iter_52_1 in pairs(arg_51_0.data) do
-			local var_52_3 = iter_52_1.configId
-			local var_52_4 = iter_52_1:getShipCombatPower()
+	return var_51_2
+end
 
-			if ShipGroup.GetGroupConfig(iter_52_1:getGroupId()).handbook_type ~= 1 and (not var_52_0[var_52_3] or var_52_4 > var_52_0[var_52_3]) then
-				var_52_1 = var_52_1 - defaultValue(var_52_0[var_52_3], 0)
-				var_52_0[var_52_3] = var_52_4
-				var_52_1 = var_52_1 + var_52_4
+function var_0_0.getBayPower(arg_52_0)
+	local var_52_0 = {}
+	local var_52_1 = 0
+
+	for iter_52_0, iter_52_1 in pairs(arg_52_0.data) do
+		local var_52_2 = iter_52_1.configId
+		local var_52_3 = iter_52_1:getShipCombatPower()
+
+		if ShipGroup.GetGroupConfig(iter_52_1:getGroupId()).handbook_type ~= 1 and (not var_52_0[var_52_2] or var_52_3 > var_52_0[var_52_2]) then
+			var_52_1 = var_52_1 - defaultValue(var_52_0[var_52_2], 0)
+			var_52_0[var_52_2] = var_52_3
+			var_52_1 = var_52_1 + var_52_3
+		end
+	end
+
+	return var_52_1
+end
+
+function var_0_0.GetBayPowerRootedAsyn(arg_53_0, arg_53_1)
+	local var_53_0
+
+	var_53_0 = coroutine.wrap(function()
+		local var_54_0 = {}
+		local var_54_1 = 0
+		local var_54_2 = 0
+
+		for iter_54_0, iter_54_1 in pairs(arg_53_0.data) do
+			local var_54_3 = iter_54_1.configId
+			local var_54_4 = iter_54_1:getShipCombatPower()
+
+			if ShipGroup.GetGroupConfig(iter_54_1:getGroupId()).handbook_type ~= 1 and (not var_54_0[var_54_3] or var_54_4 > var_54_0[var_54_3]) then
+				var_54_1 = var_54_1 - defaultValue(var_54_0[var_54_3], 0)
+				var_54_0[var_54_3] = var_54_4
+				var_54_1 = var_54_1 + var_54_4
 			end
 
-			var_52_2 = var_52_2 + 1
+			var_54_2 = var_54_2 + 1
 
-			if var_52_2 == 1 or var_52_2 % 50 == 0 then
-				onNextTick(var_51_0)
+			if var_54_2 == 1 or var_54_2 % 50 == 0 then
+				onNextTick(var_53_0)
 				coroutine.yield()
 			end
 		end
 
-		arg_51_1(var_52_1^0.667)
+		arg_53_1(var_54_1^0.667)
 	end)
 
-	var_51_0()
+	var_53_0()
 end
 
-function var_0_0.getBayPowerRooted(arg_53_0)
-	return arg_53_0:getBayPower()^0.667
+function var_0_0.getBayPowerRooted(arg_55_0)
+	return arg_55_0:getBayPower()^0.667
 end
 
-function var_0_0.getEquipsInShips(arg_54_0, arg_54_1)
-	local var_54_0 = {}
+function var_0_0.getEquipsInShips(arg_56_0, arg_56_1)
+	local var_56_0 = {}
 
-	for iter_54_0, iter_54_1 in pairs(arg_54_0.data) do
-		for iter_54_2, iter_54_3 in pairs(iter_54_1.equipments) do
-			if iter_54_3 and (not arg_54_1 or arg_54_1(iter_54_3, iter_54_1.id)) then
-				table.insert(var_54_0, setmetatable({
-					shipId = iter_54_1.id,
-					shipPos = iter_54_2
+	for iter_56_0, iter_56_1 in pairs(arg_56_0.data) do
+		for iter_56_2, iter_56_3 in pairs(iter_56_1.equipments) do
+			if iter_56_3 and (not arg_56_1 or arg_56_1(iter_56_3, iter_56_1.id)) then
+				table.insert(var_56_0, setmetatable({
+					shipId = iter_56_1.id,
+					shipPos = iter_56_2
 				}, {
-					__index = iter_54_3
+					__index = iter_56_3
 				}))
 			end
 		end
 	end
 
-	return var_54_0
+	return var_56_0
 end
 
-function var_0_0.UpdateShipEquipAndSkinCount(arg_55_0, arg_55_1, arg_55_2)
-	if not arg_55_1 then
+function var_0_0.UpdateShipEquipAndSkinCount(arg_57_0, arg_57_1, arg_57_2)
+	if not arg_57_1 then
 		return
 	end
 
-	local var_55_0 = arg_55_2 and 1 or -1
+	local var_57_0 = arg_57_2 and 1 or -1
 
-	for iter_55_0, iter_55_1 in pairs(arg_55_1.equipments) do
-		if iter_55_1 then
-			arg_55_0.equipCountDic[iter_55_1.id] = defaultValue(arg_55_0.equipCountDic[iter_55_1.id], 0) + var_55_0
+	for iter_57_0, iter_57_1 in pairs(arg_57_1.equipments) do
+		if iter_57_1 then
+			arg_57_0.equipCountDic[iter_57_1.id] = defaultValue(arg_57_0.equipCountDic[iter_57_1.id], 0) + var_57_0
 
-			assert(arg_55_0.equipCountDic[iter_55_1.id] >= 0)
+			assert(arg_57_0.equipCountDic[iter_57_1.id] >= 0)
 		end
 	end
 
-	for iter_55_2, iter_55_3 in pairs(arg_55_1.equipmentSkins) do
-		if iter_55_3 > 0 then
-			arg_55_0.equipSkinCountDic[iter_55_3] = defaultValue(arg_55_0.equipSkinCountDic[iter_55_3], 0) + var_55_0
+	for iter_57_2, iter_57_3 in pairs(arg_57_1.equipmentSkins) do
+		if iter_57_3 > 0 then
+			arg_57_0.equipSkinCountDic[iter_57_3] = defaultValue(arg_57_0.equipSkinCountDic[iter_57_3], 0) + var_57_0
 
-			assert(arg_55_0.equipSkinCountDic[iter_55_3] >= 0)
+			assert(arg_57_0.equipSkinCountDic[iter_57_3] >= 0)
 		end
 	end
 end
 
-function var_0_0.GetEquipCountInShips(arg_56_0, arg_56_1)
-	return arg_56_0.equipCountDic[arg_56_1] or 0
+function var_0_0.GetEquipCountInShips(arg_58_0, arg_58_1)
+	return arg_58_0.equipCountDic[arg_58_1] or 0
 end
 
-function var_0_0.GetEquipSkinCountInShips(arg_57_0, arg_57_1)
-	return arg_57_0.equipSkinCountDic[arg_57_1] or 0
+function var_0_0.GetEquipSkinCountInShips(arg_59_0, arg_59_1)
+	return arg_59_0.equipSkinCountDic[arg_59_1] or 0
 end
 
-function var_0_0.GetEquipsInShipsRaw(arg_58_0)
-	local function var_58_0(arg_59_0, arg_59_1, arg_59_2)
-		local var_59_0 = CreateShell(arg_59_0)
+function var_0_0.GetEquipsInShipsRaw(arg_60_0)
+	local function var_60_0(arg_61_0, arg_61_1, arg_61_2)
+		local var_61_0 = CreateShell(arg_61_0)
 
-		var_59_0.shipId = arg_59_1
-		var_59_0.shipPos = arg_59_2
-
-		return var_59_0
-	end
-
-	local var_58_1 = {}
-
-	for iter_58_0, iter_58_1 in pairs(arg_58_0.data) do
-		for iter_58_2, iter_58_3 in pairs(iter_58_1.equipments) do
-			if iter_58_3 then
-				table.insert(var_58_1, var_58_0(iter_58_3, iter_58_1.id, iter_58_2))
-			end
-		end
-	end
-
-	return var_58_1
-end
-
-function var_0_0.getEquipmentSkinInShips(arg_60_0, arg_60_1, arg_60_2)
-	local function var_60_0(arg_61_0)
-		local var_61_0 = false
-
-		if arg_61_0 and arg_61_0 > 0 then
-			local var_61_1 = pg.equip_skin_template[arg_61_0]
-
-			var_61_0 = _.any(var_61_1.equip_type, function(arg_62_0)
-				return not arg_60_2 or table.contains(arg_60_2, arg_62_0)
-			end)
-		end
+		var_61_0.shipId = arg_61_1
+		var_61_0.shipPos = arg_61_2
 
 		return var_61_0
 	end
@@ -780,17 +788,9 @@ function var_0_0.getEquipmentSkinInShips(arg_60_0, arg_60_1, arg_60_2)
 	local var_60_1 = {}
 
 	for iter_60_0, iter_60_1 in pairs(arg_60_0.data) do
-		if not arg_60_1 or arg_60_1.id ~= iter_60_1.id then
-			for iter_60_2, iter_60_3 in pairs(iter_60_1:getEquipSkins()) do
-				local var_60_2 = var_60_0(iter_60_3)
-
-				if iter_60_3 and var_60_2 then
-					table.insert(var_60_1, {
-						id = iter_60_3,
-						shipId = iter_60_1.id,
-						shipPos = iter_60_2
-					})
-				end
+		for iter_60_2, iter_60_3 in pairs(iter_60_1.equipments) do
+			if iter_60_3 then
+				table.insert(var_60_1, var_60_0(iter_60_3, iter_60_1.id, iter_60_2))
 			end
 		end
 	end
@@ -798,502 +798,538 @@ function var_0_0.getEquipmentSkinInShips(arg_60_0, arg_60_1, arg_60_2)
 	return var_60_1
 end
 
-function var_0_0.GetSpWeaponsInShips(arg_63_0, arg_63_1)
-	local var_63_0 = {}
+function var_0_0.getEquipmentSkinInShips(arg_62_0, arg_62_1, arg_62_2)
+	local function var_62_0(arg_63_0)
+		local var_63_0 = false
 
-	for iter_63_0, iter_63_1 in pairs(arg_63_0.data) do
-		if not arg_63_1 or arg_63_1.id ~= iter_63_1.id then
-			local var_63_1 = iter_63_1:GetSpWeapon()
+		if arg_63_0 and arg_63_0 > 0 then
+			local var_63_1 = pg.equip_skin_template[arg_63_0]
 
-			if var_63_1 and (not arg_63_1 or not arg_63_1:IsSpWeaponForbidden(var_63_1)) then
-				table.insert(var_63_0, var_63_1)
+			var_63_0 = _.any(var_63_1.equip_type, function(arg_64_0)
+				return not arg_62_2 or table.contains(arg_62_2, arg_64_0)
+			end)
+		end
+
+		return var_63_0
+	end
+
+	local var_62_1 = {}
+
+	for iter_62_0, iter_62_1 in pairs(arg_62_0.data) do
+		if not arg_62_1 or arg_62_1.id ~= iter_62_1.id then
+			for iter_62_2, iter_62_3 in pairs(iter_62_1:getEquipSkins()) do
+				local var_62_2 = var_62_0(iter_62_3)
+
+				if iter_62_3 and var_62_2 then
+					table.insert(var_62_1, {
+						id = iter_62_3,
+						shipId = iter_62_1.id,
+						shipPos = iter_62_2
+					})
+				end
 			end
 		end
 	end
 
-	return var_63_0
+	return var_62_1
 end
 
-function var_0_0.getProposeGroupList(arg_64_0)
-	local var_64_0 = {}
+function var_0_0.GetSpWeaponsInShips(arg_65_0, arg_65_1)
+	local var_65_0 = {}
 
-	for iter_64_0, iter_64_1 in pairs(arg_64_0.data) do
-		if iter_64_1:ShowPropose() then
-			var_64_0[iter_64_1.groupId] = true
+	for iter_65_0, iter_65_1 in pairs(arg_65_0.data) do
+		if not arg_65_1 or arg_65_1.id ~= iter_65_1.id then
+			local var_65_1 = iter_65_1:GetSpWeapon()
+
+			if var_65_1 and (not arg_65_1 or not arg_65_1:IsSpWeaponForbidden(var_65_1)) then
+				table.insert(var_65_0, var_65_1)
+			end
 		end
 	end
 
-	return var_64_0
+	return var_65_0
 end
 
-function var_0_0.GetRecommendShip(arg_65_0, arg_65_1, arg_65_2, arg_65_3)
-	assert(arg_65_3)
+function var_0_0.getProposeGroupList(arg_66_0)
+	local var_66_0 = {}
 
-	local var_65_0 = arg_65_0:getShipsByTypes(arg_65_1)
-	local var_65_1 = {}
-
-	for iter_65_0, iter_65_1 in ipairs(var_65_0) do
-		var_65_1[iter_65_1] = iter_65_1:getShipCombatPower()
+	for iter_66_0, iter_66_1 in pairs(arg_66_0.data) do
+		if iter_66_1:ShowPropose() then
+			var_66_0[iter_66_1.groupId] = true
+		end
 	end
 
-	table.sort(var_65_0, function(arg_66_0, arg_66_1)
-		return var_65_1[arg_66_0] < var_65_1[arg_66_1]
+	return var_66_0
+end
+
+function var_0_0.GetRecommendShip(arg_67_0, arg_67_1, arg_67_2, arg_67_3)
+	assert(arg_67_3)
+
+	local var_67_0 = arg_67_0:getShipsByTypes(arg_67_1)
+	local var_67_1 = {}
+
+	for iter_67_0, iter_67_1 in ipairs(var_67_0) do
+		var_67_1[iter_67_1] = iter_67_1:getShipCombatPower()
+	end
+
+	table.sort(var_67_0, function(arg_68_0, arg_68_1)
+		return var_67_1[arg_68_0] < var_67_1[arg_68_1]
 	end)
 
 	if SettingsConst.GetConfigSettingsActivate(SettingsConst.FilterLowEnegyShipInFleet) then
-		var_65_0 = underscore.filter(var_65_0, function(arg_67_0)
-			return not arg_67_0:isLowEnergy()
+		var_67_0 = underscore.filter(var_67_0, function(arg_69_0)
+			return not arg_69_0:isLowEnergy()
 		end)
 	end
 
-	local var_65_2 = {}
+	local var_67_2 = {}
 
-	for iter_65_2, iter_65_3 in ipairs(arg_65_2) do
-		var_65_2[#var_65_2 + 1] = arg_65_0.data[iter_65_3]:getGroupId()
+	for iter_67_2, iter_67_3 in ipairs(arg_67_2) do
+		var_67_2[#var_67_2 + 1] = arg_67_0.data[iter_67_3]:getGroupId()
 	end
 
-	local var_65_3 = #var_65_0
-	local var_65_4
+	local var_67_3 = #var_67_0
+	local var_67_4
 
-	while var_65_3 > 0 do
-		local var_65_5 = var_65_0[var_65_3]
-		local var_65_6 = var_65_5.id
-		local var_65_7 = var_65_5:getGroupId()
+	while var_67_3 > 0 do
+		local var_67_5 = var_67_0[var_67_3]
+		local var_67_6 = var_67_5.id
+		local var_67_7 = var_67_5:getGroupId()
 
-		if not table.contains(arg_65_2, var_65_6) and not table.contains(var_65_2, var_65_7) and arg_65_3(var_65_5) then
-			var_65_4 = var_65_5
+		if not table.contains(arg_67_2, var_67_6) and not table.contains(var_67_2, var_67_7) and arg_67_3(var_67_5) then
+			var_67_4 = var_67_5
 
 			break
 		else
-			var_65_3 = var_65_3 - 1
+			var_67_3 = var_67_3 - 1
 		end
 	end
 
-	return var_65_4
+	return var_67_4
 end
 
-function var_0_0.getActivityRecommendShips(arg_68_0, arg_68_1, arg_68_2, arg_68_3, arg_68_4)
-	local var_68_0 = arg_68_0:getShipsByTypes(arg_68_1)
-	local var_68_1 = {}
+function var_0_0.getActivityRecommendShips(arg_70_0, arg_70_1, arg_70_2, arg_70_3, arg_70_4)
+	local var_70_0 = arg_70_0:getShipsByTypes(arg_70_1)
+	local var_70_1 = {}
 
-	for iter_68_0, iter_68_1 in ipairs(var_68_0) do
-		var_68_1[iter_68_1] = iter_68_1:getShipCombatPower()
+	for iter_70_0, iter_70_1 in ipairs(var_70_0) do
+		var_70_1[iter_70_1] = iter_70_1:getShipCombatPower()
 	end
 
-	table.sort(var_68_0, CompareFuncs({
-		function(arg_69_0)
-			return var_68_1[arg_69_0]
+	table.sort(var_70_0, CompareFuncs({
+		function(arg_71_0)
+			return var_70_1[arg_71_0]
 		end
 	}))
 
-	local var_68_2 = {}
+	local var_70_2 = {}
 
-	for iter_68_2, iter_68_3 in ipairs(arg_68_2) do
-		local var_68_3 = arg_68_0.data[iter_68_3]
+	for iter_70_2, iter_70_3 in ipairs(arg_70_2) do
+		local var_70_3 = arg_70_0.data[iter_70_3]
 
-		var_68_2[#var_68_2 + 1] = var_68_3:getGroupId()
+		var_70_2[#var_70_2 + 1] = var_70_3:getGroupId()
 	end
 
-	local var_68_4 = #var_68_0
-	local var_68_5 = {}
+	local var_70_4 = #var_70_0
+	local var_70_5 = {}
 
-	while var_68_4 > 0 and arg_68_3 > 0 do
-		local var_68_6 = var_68_0[var_68_4]
-		local var_68_7 = var_68_6.id
-		local var_68_8 = var_68_6:getGroupId()
+	while var_70_4 > 0 and arg_70_3 > 0 do
+		local var_70_6 = var_70_0[var_70_4]
+		local var_70_7 = var_70_6.id
+		local var_70_8 = var_70_6:getGroupId()
 
-		if not table.contains(arg_68_2, var_68_7) and not table.contains(var_68_2, var_68_8) and ShipStatus.ShipStatusCheck("inActivity", var_68_6, nil, {
-			inActivity = arg_68_4
+		if not table.contains(arg_70_2, var_70_7) and not table.contains(var_70_2, var_70_8) and ShipStatus.ShipStatusCheck("inActivity", var_70_6, nil, {
+			inActivity = arg_70_4
 		}) then
-			table.insert(var_68_5, var_68_6)
-			table.insert(var_68_2, var_68_8)
+			table.insert(var_70_5, var_70_6)
+			table.insert(var_70_2, var_70_8)
 
-			arg_68_3 = arg_68_3 - 1
+			arg_70_3 = arg_70_3 - 1
 		end
 
-		var_68_4 = var_68_4 - 1
+		var_70_4 = var_70_4 - 1
 	end
 
-	return var_68_5
+	return var_70_5
 end
 
-function var_0_0.getDelegationRecommendShips(arg_70_0, arg_70_1)
-	local var_70_0 = 6 - #arg_70_1.shipIds
-	local var_70_1 = arg_70_1.template.ship_type
-	local var_70_2 = arg_70_1.template.ship_lv
-	local var_70_3 = math.max(var_70_2, 2)
-	local var_70_4 = Clone(arg_70_1.shipIds)
-	local var_70_5 = arg_70_0:getShipsByTypes(var_70_1)
-
-	table.sort(var_70_5, function(arg_71_0, arg_71_1)
-		local var_71_0 = arg_71_0.maxLevel == arg_71_0.level
-
-		if var_71_0 ~= (arg_71_1.maxLevel == arg_71_1.level) then
-			return var_71_0
-		end
-
-		return arg_71_0.level > arg_71_1.level
-	end)
-
-	local var_70_6 = {}
-	local var_70_7 = false
-
-	for iter_70_0, iter_70_1 in ipairs(var_70_4) do
-		local var_70_8 = arg_70_0.data[iter_70_1]
-
-		if var_70_3 <= var_70_8.level then
-			var_70_7 = true
-		end
-
-		var_70_6[#var_70_6 + 1] = var_70_8:getGroupId()
-	end
-
-	if var_70_7 then
-		var_70_3 = 2
-	end
-
-	local var_70_9 = {}
-	local var_70_10 = #var_70_5
-
-	while var_70_10 > 0 do
-		if var_70_0 <= 0 then
-			break
-		end
-
-		local var_70_11 = var_70_5[var_70_10]
-		local var_70_12 = var_70_11.id
-		local var_70_13 = var_70_11:getGroupId()
-
-		if var_70_3 <= var_70_11.level and var_70_11.lockState ~= Ship.LOCK_STATE_UNLOCK and not table.contains(var_70_4, var_70_12) and not table.contains(var_70_6, var_70_13) and not table.contains(var_70_9, var_70_12) and not var_70_11:getFlag("inElite") and not var_70_11:getFlag("inActivity") and ShipStatus.ShipStatusCheck("inEvent", var_70_11) then
-			table.insert(var_70_6, var_70_13)
-			table.insert(var_70_9, var_70_12)
-
-			var_70_0 = var_70_0 - 1
-
-			if var_70_7 == false then
-				var_70_7 = true
-				var_70_3 = 2
-				var_70_10 = #var_70_5
-			end
-		else
-			var_70_10 = var_70_10 - 1
-		end
-	end
-
-	return var_70_9
-end
-
-function var_0_0.getDelegationRecommendShipsLV1(arg_72_0, arg_72_1)
+function var_0_0.getDelegationRecommendShips(arg_72_0, arg_72_1)
 	local var_72_0 = 6 - #arg_72_1.shipIds
 	local var_72_1 = arg_72_1.template.ship_type
-	local var_72_2 = Clone(arg_72_1.shipIds)
-	local var_72_3 = arg_72_0:getShipsByTypes(var_72_1)
-	local var_72_4 = _.select(var_72_3, function(arg_73_0)
-		return arg_73_0.level == 1
+	local var_72_2 = arg_72_1.template.ship_lv
+	local var_72_3 = math.max(var_72_2, 2)
+	local var_72_4 = Clone(arg_72_1.shipIds)
+	local var_72_5 = arg_72_0:getShipsByTypes(var_72_1)
+
+	table.sort(var_72_5, function(arg_73_0, arg_73_1)
+		local var_73_0 = arg_73_0.maxLevel == arg_73_0.level
+
+		if var_73_0 ~= (arg_73_1.maxLevel == arg_73_1.level) then
+			return var_73_0
+		end
+
+		return arg_73_0.level > arg_73_1.level
 	end)
 
-	table.sort(var_72_4, CompareFuncs({
-		function(arg_74_0)
-			return arg_74_0.lockState == arg_74_0.LOCK_STATE_UNLOCK and 0 or 1
+	local var_72_6 = {}
+	local var_72_7 = false
+
+	for iter_72_0, iter_72_1 in ipairs(var_72_4) do
+		local var_72_8 = arg_72_0.data[iter_72_1]
+
+		if var_72_3 <= var_72_8.level then
+			var_72_7 = true
 		end
-	}))
 
-	local var_72_5 = {}
-
-	for iter_72_0, iter_72_1 in ipairs(var_72_2) do
-		local var_72_6 = arg_72_0.data[iter_72_1]
-
-		var_72_5[#var_72_5 + 1] = var_72_6:getGroupId()
+		var_72_6[#var_72_6 + 1] = var_72_8:getGroupId()
 	end
 
-	local var_72_7 = {}
-	local var_72_8 = #var_72_4
+	if var_72_7 then
+		var_72_3 = 2
+	end
 
-	while var_72_8 > 0 do
+	local var_72_9 = {}
+	local var_72_10 = #var_72_5
+
+	while var_72_10 > 0 do
 		if var_72_0 <= 0 then
 			break
 		end
 
-		local var_72_9 = var_72_4[var_72_8]
-		local var_72_10 = var_72_9.id
-		local var_72_11 = var_72_9:getGroupId()
+		local var_72_11 = var_72_5[var_72_10]
+		local var_72_12 = var_72_11.id
+		local var_72_13 = var_72_11:getGroupId()
 
-		if not table.contains(var_72_2, var_72_10) and not table.contains(var_72_5, var_72_11) and not table.contains(var_72_7, var_72_10) and not var_72_9:getFlag("inElite") and not var_72_9:getFlag("inActivity") and ShipStatus.ShipStatusCheck("inEvent", var_72_9) then
-			table.insert(var_72_5, var_72_11)
-			table.insert(var_72_7, var_72_10)
+		if var_72_3 <= var_72_11.level and var_72_11.lockState ~= Ship.LOCK_STATE_UNLOCK and not table.contains(var_72_4, var_72_12) and not table.contains(var_72_6, var_72_13) and not table.contains(var_72_9, var_72_12) and not var_72_11:getFlag("inElite") and not var_72_11:getFlag("inActivity") and ShipStatus.ShipStatusCheck("inEvent", var_72_11) then
+			table.insert(var_72_6, var_72_13)
+			table.insert(var_72_9, var_72_12)
 
 			var_72_0 = var_72_0 - 1
+
+			if var_72_7 == false then
+				var_72_7 = true
+				var_72_3 = 2
+				var_72_10 = #var_72_5
+			end
 		else
-			var_72_8 = var_72_8 - 1
+			var_72_10 = var_72_10 - 1
 		end
 	end
 
-	return var_72_7
+	return var_72_9
 end
 
-function var_0_0.getWorldRecommendShip(arg_75_0, arg_75_1, arg_75_2)
-	local var_75_0 = arg_75_0:getShipsByTeamType(arg_75_1)
-	local var_75_1 = {}
-
-	for iter_75_0, iter_75_1 in ipairs(var_75_0) do
-		var_75_1[iter_75_1] = iter_75_1:getShipCombatPower()
-	end
-
-	table.sort(var_75_0, function(arg_76_0, arg_76_1)
-		return var_75_1[arg_76_0] < var_75_1[arg_76_1]
+function var_0_0.getDelegationRecommendShipsLV1(arg_74_0, arg_74_1)
+	local var_74_0 = 6 - #arg_74_1.shipIds
+	local var_74_1 = arg_74_1.template.ship_type
+	local var_74_2 = Clone(arg_74_1.shipIds)
+	local var_74_3 = arg_74_0:getShipsByTypes(var_74_1)
+	local var_74_4 = _.select(var_74_3, function(arg_75_0)
+		return arg_75_0.level == 1
 	end)
 
-	local var_75_2 = {}
+	table.sort(var_74_4, CompareFuncs({
+		function(arg_76_0)
+			return arg_76_0.lockState == arg_76_0.LOCK_STATE_UNLOCK and 0 or 1
+		end
+	}))
 
-	for iter_75_2, iter_75_3 in ipairs(arg_75_2) do
-		var_75_2[#var_75_2 + 1] = arg_75_0.data[iter_75_3]:getGroupId()
+	local var_74_5 = {}
+
+	for iter_74_0, iter_74_1 in ipairs(var_74_2) do
+		local var_74_6 = arg_74_0.data[iter_74_1]
+
+		var_74_5[#var_74_5 + 1] = var_74_6:getGroupId()
 	end
 
-	local var_75_3 = #var_75_0
-	local var_75_4
+	local var_74_7 = {}
+	local var_74_8 = #var_74_4
 
-	while var_75_3 > 0 do
-		local var_75_5 = var_75_0[var_75_3]
-		local var_75_6 = var_75_5.id
-		local var_75_7 = var_75_5:getGroupId()
+	while var_74_8 > 0 do
+		if var_74_0 <= 0 then
+			break
+		end
 
-		if not table.contains(arg_75_2, var_75_6) and not table.contains(var_75_2, var_75_7) and ShipStatus.ShipStatusCheck("inWorld", var_75_5) then
-			var_75_4 = var_75_5
+		local var_74_9 = var_74_4[var_74_8]
+		local var_74_10 = var_74_9.id
+		local var_74_11 = var_74_9:getGroupId()
+
+		if not table.contains(var_74_2, var_74_10) and not table.contains(var_74_5, var_74_11) and not table.contains(var_74_7, var_74_10) and not var_74_9:getFlag("inElite") and not var_74_9:getFlag("inActivity") and ShipStatus.ShipStatusCheck("inEvent", var_74_9) then
+			table.insert(var_74_5, var_74_11)
+			table.insert(var_74_7, var_74_10)
+
+			var_74_0 = var_74_0 - 1
+		else
+			var_74_8 = var_74_8 - 1
+		end
+	end
+
+	return var_74_7
+end
+
+function var_0_0.getWorldRecommendShip(arg_77_0, arg_77_1, arg_77_2)
+	local var_77_0 = arg_77_0:getShipsByTeamType(arg_77_1)
+	local var_77_1 = {}
+
+	for iter_77_0, iter_77_1 in ipairs(var_77_0) do
+		var_77_1[iter_77_1] = iter_77_1:getShipCombatPower()
+	end
+
+	table.sort(var_77_0, function(arg_78_0, arg_78_1)
+		return var_77_1[arg_78_0] < var_77_1[arg_78_1]
+	end)
+
+	local var_77_2 = {}
+
+	for iter_77_2, iter_77_3 in ipairs(arg_77_2) do
+		var_77_2[#var_77_2 + 1] = arg_77_0.data[iter_77_3]:getGroupId()
+	end
+
+	local var_77_3 = #var_77_0
+	local var_77_4
+
+	while var_77_3 > 0 do
+		local var_77_5 = var_77_0[var_77_3]
+		local var_77_6 = var_77_5.id
+		local var_77_7 = var_77_5:getGroupId()
+
+		if not table.contains(arg_77_2, var_77_6) and not table.contains(var_77_2, var_77_7) and ShipStatus.ShipStatusCheck("inWorld", var_77_5) then
+			var_77_4 = var_77_5
 
 			break
 		else
-			var_75_3 = var_75_3 - 1
+			var_77_3 = var_77_3 - 1
 		end
 	end
 
-	return var_75_4
+	return var_77_4
 end
 
-function var_0_0.getModRecommendShip(arg_77_0, arg_77_1, arg_77_2)
-	local var_77_0 = underscore.map(arg_77_2, function(arg_78_0)
-		return arg_77_0.data[arg_78_0]
+function var_0_0.getModRecommendShip(arg_79_0, arg_79_1, arg_79_2)
+	local var_79_0 = underscore.map(arg_79_2, function(arg_80_0)
+		return arg_79_0.data[arg_80_0]
 	end)
-	local var_77_1 = Clone(arg_77_1)
+	local var_79_1 = Clone(arg_79_1)
 
-	for iter_77_0, iter_77_1 in pairs(ShipModLayer.getModExpAdditions(var_77_1, var_77_0)) do
-		var_77_1:addModAttrExp(iter_77_0, iter_77_1)
+	for iter_79_0, iter_79_1 in pairs(ShipModLayer.getModExpAdditions(var_79_1, var_79_0)) do
+		var_79_1:addModAttrExp(iter_79_0, iter_79_1)
 	end
 
-	local var_77_2 = var_77_1:getNeedModExp()
-	local var_77_3 = 0
+	local var_79_2 = var_79_1:getNeedModExp()
+	local var_79_3 = 0
 
-	for iter_77_2, iter_77_3 in pairs(var_77_2) do
-		var_77_3 = var_77_3 + iter_77_3
+	for iter_79_2, iter_79_3 in pairs(var_79_2) do
+		var_79_3 = var_79_3 + iter_79_3
 	end
 
-	local var_77_4 = {}
+	local var_79_4 = {}
 
-	for iter_77_4, iter_77_5 in pairs(arg_77_0.data) do
-		if iter_77_5:isSameKind(arg_77_1) then
-			var_77_4.sameKind = var_77_4.sameKind or {}
+	for iter_79_4, iter_79_5 in pairs(arg_79_0.data) do
+		if iter_79_5:isSameKind(arg_79_1) then
+			var_79_4.sameKind = var_79_4.sameKind or {}
 
-			table.insert(var_77_4.sameKind, iter_77_5)
+			table.insert(var_79_4.sameKind, iter_79_5)
 		else
-			local var_77_5 = iter_77_5:getShipType()
+			local var_79_5 = iter_79_5:getShipType()
 
-			var_77_4[var_77_5] = var_77_4[var_77_5] or {}
+			var_79_4[var_79_5] = var_79_4[var_79_5] or {}
 
-			table.insert(var_77_4[var_77_5], iter_77_5)
+			table.insert(var_79_4[var_79_5], iter_79_5)
 		end
 	end
 
-	local var_77_6 = arg_77_1:getConfig("type")
+	local var_79_6 = arg_79_1:getConfig("type")
 
-	for iter_77_6, iter_77_7 in ipairs(table.mergeArray({
+	for iter_79_6, iter_79_7 in ipairs(table.mergeArray({
 		"sameKind"
-	}, pg.ship_data_by_type[var_77_6].strengthen_choose_type)) do
-		if #var_77_0 == 12 or var_77_3 == 0 then
+	}, pg.ship_data_by_type[var_79_6].strengthen_choose_type)) do
+		if #var_79_0 == 12 or var_79_3 == 0 then
 			break
 		end
 
-		local var_77_7 = var_77_4[iter_77_7] or {}
-		local var_77_8 = {}
+		local var_79_7 = var_79_4[iter_79_7] or {}
+		local var_79_8 = {}
 
-		for iter_77_8, iter_77_9 in ipairs(pg.ShipFlagMgr.GetInstance():FilterShips(ShipStatus.FILTER_SHIPS_FLAGS_2, underscore.map(var_77_7, function(arg_79_0)
-			return arg_79_0.id
+		for iter_79_8, iter_79_9 in ipairs(pg.ShipFlagMgr.GetInstance():FilterShips(ShipStatus.FILTER_SHIPS_FLAGS_2, underscore.map(var_79_7, function(arg_81_0)
+			return arg_81_0.id
 		end))) do
-			var_77_8[iter_77_9] = true
+			var_79_8[iter_79_9] = true
 		end
 
-		local var_77_9 = underscore.filter(var_77_7, function(arg_80_0)
-			return arg_80_0.level == 1 and arg_80_0:getRarity() <= ShipRarity.Gray and arg_80_0:GetLockState() ~= Ship.LOCK_STATE_LOCK and not table.contains(arg_77_2, arg_80_0.id) and arg_77_1.id ~= arg_80_0.id and not var_77_8[arg_80_0.id]
+		local var_79_9 = underscore.filter(var_79_7, function(arg_82_0)
+			return arg_82_0.level == 1 and arg_82_0:getRarity() <= ShipRarity.Gray and arg_82_0:GetLockState() ~= Ship.LOCK_STATE_LOCK and not table.contains(arg_79_2, arg_82_0.id) and arg_79_1.id ~= arg_82_0.id and not var_79_8[arg_82_0.id]
 		end)
 
-		for iter_77_10, iter_77_11 in ipairs(var_77_9) do
-			if #var_77_0 == 12 or var_77_3 == 0 then
+		for iter_79_10, iter_79_11 in ipairs(var_79_9) do
+			if #var_79_0 == 12 or var_79_3 == 0 then
 				break
 			end
 
-			local var_77_10 = ShipModLayer.getModExpAdditions(var_77_1, {
-				iter_77_11
+			local var_79_10 = ShipModLayer.getModExpAdditions(var_79_1, {
+				iter_79_11
 			})
-			local var_77_11 = false
+			local var_79_11 = false
 
-			for iter_77_12, iter_77_13 in pairs(var_77_10) do
-				if iter_77_13 > 0 and var_77_2[iter_77_12] > 0 then
-					var_77_11 = true
-					var_77_3 = var_77_3 - math.min(var_77_2[iter_77_12], iter_77_13)
-					var_77_2[iter_77_12] = math.max(var_77_2[iter_77_12] - iter_77_13, 0)
+			for iter_79_12, iter_79_13 in pairs(var_79_10) do
+				if iter_79_13 > 0 and var_79_2[iter_79_12] > 0 then
+					var_79_11 = true
+					var_79_3 = var_79_3 - math.min(var_79_2[iter_79_12], iter_79_13)
+					var_79_2[iter_79_12] = math.max(var_79_2[iter_79_12] - iter_79_13, 0)
 				end
 			end
 
-			if var_77_11 then
-				table.insert(var_77_0, iter_77_11)
+			if var_79_11 then
+				table.insert(var_79_0, iter_79_11)
 			end
 		end
 	end
 
-	return underscore.map(var_77_0, function(arg_81_0)
-		return arg_81_0.id
+	return underscore.map(var_79_0, function(arg_83_0)
+		return arg_83_0.id
 	end)
 end
 
-function var_0_0.getUpgradeRecommendShip(arg_82_0, arg_82_1, arg_82_2, arg_82_3)
-	local var_82_0 = arg_82_0:getUpgradeShips(arg_82_1)
-	local var_82_1 = pg.ShipFlagMgr.GetInstance():FilterShips(ShipStatus.FILTER_SHIPS_FLAGS_4, underscore.keys(arg_82_0.data))
+function var_0_0.getUpgradeRecommendShip(arg_84_0, arg_84_1, arg_84_2, arg_84_3)
+	local var_84_0 = arg_84_0:getUpgradeShips(arg_84_1)
+	local var_84_1 = pg.ShipFlagMgr.GetInstance():FilterShips(ShipStatus.FILTER_SHIPS_FLAGS_4, underscore.keys(arg_84_0.data))
 
-	local function var_82_2(arg_83_0)
-		return arg_83_0.level == 1 and arg_83_0:GetLockState() ~= Ship.LOCK_STATE_LOCK and not table.contains(arg_82_2, arg_83_0.id) and arg_82_1.id ~= arg_83_0.id and not table.contains(var_82_1, arg_83_0.id)
+	local function var_84_2(arg_85_0)
+		return arg_85_0.level == 1 and arg_85_0:GetLockState() ~= Ship.LOCK_STATE_LOCK and not table.contains(arg_84_2, arg_85_0.id) and arg_84_1.id ~= arg_85_0.id and not table.contains(var_84_1, arg_85_0.id)
 	end
 
-	local var_82_3 = {}
+	local var_84_3 = {}
 
-	for iter_82_0, iter_82_1 in ipairs(var_82_0) do
-		if var_82_2(iter_82_1) then
-			table.insert(var_82_3, iter_82_1)
+	for iter_84_0, iter_84_1 in ipairs(var_84_0) do
+		if var_84_2(iter_84_1) then
+			table.insert(var_84_3, iter_84_1)
 		end
 	end
 
-	local var_82_4 = {
-		function(arg_84_0)
-			return arg_84_0:isSameKind(arg_82_1) and 0 or 1
+	local var_84_4 = {
+		function(arg_86_0)
+			return arg_86_0:isSameKind(arg_84_1) and 0 or 1
 		end
 	}
 
-	table.sort(var_82_3, CompareFuncs(var_82_4))
+	table.sort(var_84_3, CompareFuncs(var_84_4))
 
-	local var_82_5 = {}
+	local var_84_5 = {}
 
-	for iter_82_2, iter_82_3 in pairs(arg_82_2) do
-		table.insert(var_82_5, arg_82_0.data[iter_82_3])
+	for iter_84_2, iter_84_3 in pairs(arg_84_2) do
+		table.insert(var_84_5, arg_84_0.data[iter_84_3])
 	end
 
-	for iter_82_4, iter_82_5 in ipairs(var_82_3) do
-		if #var_82_5 == arg_82_3 then
+	for iter_84_4, iter_84_5 in ipairs(var_84_3) do
+		if #var_84_5 == arg_84_3 then
 			break
 		end
 
-		table.insert(var_82_5, iter_82_5)
+		table.insert(var_84_5, iter_84_5)
 	end
 
-	return underscore.map(var_82_5, function(arg_85_0)
-		return arg_85_0.id
+	return underscore.map(var_84_5, function(arg_87_0)
+		return arg_87_0.id
 	end)
 end
 
-function var_0_0.getGroupPropose(arg_86_0, arg_86_1)
-	local var_86_0 = false
+function var_0_0.getGroupPropose(arg_88_0, arg_88_1)
+	local var_88_0 = false
 
-	if arg_86_0.data then
-		for iter_86_0, iter_86_1 in ipairs(arg_86_0.data) do
-			if pg.ship_data_template[iter_86_1.configId].group_type == arg_86_1 and iter_86_1.propose then
+	if arg_88_0.data then
+		for iter_88_0, iter_88_1 in ipairs(arg_88_0.data) do
+			if pg.ship_data_template[iter_88_1.configId].group_type == arg_88_1 and iter_88_1.propose then
 				return true
 			end
 		end
 	end
 
-	return var_86_0
-end
-
-function var_0_0.updateRandomFlagShips(arg_87_0, arg_87_1)
-	for iter_87_0, iter_87_1 in ipairs(arg_87_1) do
-		arg_87_0.data[iter_87_1.ship_id]:updateRandomFlag(iter_87_1.flag, iter_87_1.shadow)
-	end
-end
-
-function var_0_0.getRandomFlagShipPhantomMarks(arg_88_0)
-	local var_88_0 = {}
-
-	for iter_88_0, iter_88_1 in pairs(arg_88_0.data) do
-		table.insertto(var_88_0, iter_88_1:getRandomFlagShipPhantomMarks())
-	end
-
 	return var_88_0
 end
 
-function var_0_0.getAllShipPhantomMarks(arg_89_0)
-	local var_89_0 = {}
+function var_0_0.updateRandomFlagShips(arg_89_0, arg_89_1)
+	for iter_89_0, iter_89_1 in ipairs(arg_89_1) do
+		arg_89_0.data[iter_89_1.ship_id]:updateRandomFlag(iter_89_1.flag, iter_89_1.shadow)
+	end
+end
 
-	for iter_89_0, iter_89_1 in pairs(arg_89_0.data) do
-		table.insertto(var_89_0, iter_89_1:getAllShipPhantomMarks())
+function var_0_0.getRandomFlagShipPhantomMarks(arg_90_0)
+	local var_90_0 = {}
+
+	for iter_90_0, iter_90_1 in pairs(arg_90_0.data) do
+		table.insertto(var_90_0, iter_90_1:getRandomFlagShipPhantomMarks())
 	end
 
-	return var_89_0
+	return var_90_0
 end
 
-function var_0_0.GetShipPhantom(arg_90_0, arg_90_1)
-	local var_90_0, var_90_1 = ShipPhantom.UnpackMark(arg_90_1)
+function var_0_0.getAllShipPhantomMarks(arg_91_0)
+	local var_91_0 = {}
 
-	return arg_90_0.data[var_90_0] and ShipPhantom.Create(arg_90_0.data[var_90_0], var_90_1) or nil
+	for iter_91_0, iter_91_1 in pairs(arg_91_0.data) do
+		table.insertto(var_91_0, iter_91_1:getAllShipPhantomMarks())
+	end
+
+	return var_91_0
 end
 
-function var_0_0.getShipPhantomList(arg_91_0, arg_91_1)
-	return underscore.map(arg_91_1, function(arg_92_0)
-		return arg_91_0:GetShipPhantom(arg_92_0)
+function var_0_0.GetShipPhantom(arg_92_0, arg_92_1)
+	local var_92_0, var_92_1 = ShipPhantom.UnpackMark(arg_92_1)
+
+	return arg_92_0.data[var_92_0] and ShipPhantom.Create(arg_92_0.data[var_92_0], var_92_1) or nil
+end
+
+function var_0_0.getShipPhantomList(arg_93_0, arg_93_1)
+	return underscore.map(arg_93_1, function(arg_94_0)
+		return arg_93_0:GetShipPhantom(arg_94_0)
 	end)
 end
 
-function var_0_0.ClearChangeSkinAsmr(arg_93_0)
-	for iter_93_0, iter_93_1 in pairs(arg_93_0.data) do
-		iter_93_1:RevertAsmrSkin()
+function var_0_0.ClearChangeSkinAsmr(arg_95_0)
+	for iter_95_0, iter_95_1 in pairs(arg_95_0.data) do
+		iter_95_1:RevertAsmrSkin()
 	end
 end
 
-function var_0_0.updateShipSkin(arg_94_0, arg_94_1, arg_94_2, arg_94_3)
-	local var_94_0 = arg_94_0.data[arg_94_1]
+function var_0_0.updateShipSkin(arg_96_0, arg_96_1, arg_96_2, arg_96_3)
+	local var_96_0 = arg_96_0.data[arg_96_1]
 
-	assert(var_94_0)
-	var_94_0:updateSkinId(arg_94_3, arg_94_2)
-	arg_94_0:sendNotification(var_0_0.SHIP_UPDATED, var_94_0:clone())
+	assert(var_96_0)
+	var_96_0:updateSkinId(arg_96_3, arg_96_2)
+	arg_96_0:sendNotification(var_0_0.SHIP_UPDATED, var_96_0:clone())
 end
 
-function var_0_0.CanUseShareSkinPhantoms(arg_95_0, arg_95_1)
-	local var_95_0 = ShipSkin.New({
-		id = arg_95_1
+function var_0_0.CanUseShareSkinPhantoms(arg_97_0, arg_97_1)
+	local var_97_0 = ShipSkin.New({
+		id = arg_97_1
 	})
-	local var_95_1 = var_95_0:IsTransSkin()
-	local var_95_2 = var_95_0:IsProposeSkin()
-	local var_95_3, var_95_4 = var_95_0:GetShareGroupIds()
-	local var_95_5 = {}
+	local var_97_1 = var_97_0:IsTransSkin()
+	local var_97_2 = var_97_0:IsProposeSkin()
+	local var_97_3, var_97_4 = var_97_0:GetShareGroupIds()
+	local var_97_5 = {}
 
-	for iter_95_0, iter_95_1 in ipairs(var_95_4) do
-		var_95_5[iter_95_1] = true
+	for iter_97_0, iter_97_1 in ipairs(var_97_4) do
+		var_97_5[iter_97_1] = true
 	end
 
-	local var_95_6 = {}
+	local var_97_6 = {}
 
-	for iter_95_2, iter_95_3 in ipairs(underscore.filter(underscore.values(arg_95_0:getRawData()), function(arg_96_0)
-		if not arg_96_0 then
+	for iter_97_2, iter_97_3 in ipairs(underscore.filter(underscore.values(arg_97_0:getRawData()), function(arg_98_0)
+		if not arg_98_0 then
 			return false
 		end
 
-		if var_95_1 then
-			return arg_96_0.groupId == var_95_3 and arg_96_0:isRemoulded()
-		elseif arg_96_0.groupId == var_95_3 or var_95_5[arg_96_0.groupId] and math.floor(arg_96_0:getIntimacy() / 100) >= arg_96_0:GetNoProposeIntimacyMax() then
-			return not var_95_2 or tobool(arg_96_0.propose)
+		if var_97_1 then
+			return arg_98_0.groupId == var_97_3 and arg_98_0:isRemoulded()
+		elseif arg_98_0.groupId == var_97_3 or var_97_5[arg_98_0.groupId] and math.floor(arg_98_0:getIntimacy() / 100) >= arg_98_0:GetNoProposeIntimacyMax() then
+			return not var_97_2 or tobool(arg_98_0.propose)
 		else
 			return false
 		end
 	end)) do
-		table.insertto(var_95_6, iter_95_3:getAllShipPhantom())
+		table.insertto(var_97_6, iter_97_3:getAllShipPhantom())
 	end
 
-	return var_95_6
+	return var_97_6
 end
 
 return var_0_0

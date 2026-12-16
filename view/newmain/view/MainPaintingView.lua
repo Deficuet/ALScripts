@@ -5,7 +5,8 @@ var_0_0.STATE_L2D = 2
 var_0_0.STATE_SPINE_PAINTING = 3
 var_0_0.STATE_EDUCATE_CHAR = 4
 var_0_0.STATE_EDUCATE_SPINE = 5
-var_0_0.STATE_EDUCATE_L2D = 6
+var_0_0.STATE_CG = 6
+var_0_0.STATE_EDUCATE_L2D = 7
 var_0_0.MESH_POSITION_X_OFFSET = 145
 
 function var_0_0.Ctor(arg_1_0, arg_1_1, arg_1_2, arg_1_3)
@@ -23,7 +24,8 @@ function var_0_0.Ctor(arg_1_0, arg_1_1, arg_1_2, arg_1_3)
 		MainLive2dPainting.New(arg_1_0._tf, arg_1_0.event),
 		MainSpinePainting.New(arg_1_0._tf, arg_1_0.event, arg_1_0._bgGo),
 		MainEducateCharPainting.New(arg_1_0._tf, arg_1_0.event),
-		MainEducateSpinePainting.New(arg_1_0._tf, arg_1_0.event, arg_1_0._bgGo)
+		MainEducateSpinePainting.New(arg_1_0._tf, arg_1_0.event, arg_1_0._bgGo),
+		MainCGPainting.New(arg_1_0._tf, arg_1_0.event, arg_1_0._bgGo)
 	}
 
 	arg_1_0:Register()
@@ -436,12 +438,18 @@ function var_0_0.GetAssistantStatus(arg_42_0)
 	local var_42_5 = var_0_0.Live2dIsDownload(var_42_4) and checkABExist(var_42_4)
 	local var_42_6 = var_42_1:getCharacterSetting(arg_42_0.id, SHIP_FLAG_BG)
 
+	if isa(arg_42_0, VirtualCgCharShip) then
+		return var_0_0.STATE_CG, false
+	end
+
 	if var_42_1:getCharacterSetting(arg_42_0.id, SHIP_FLAG_L2D) and var_42_5 then
 		return isa(arg_42_0, VirtualEducateCharShip) and var_0_0.STATE_EDUCATE_L2D or var_0_0.STATE_L2D, var_42_6
 	elseif var_42_1:getCharacterSetting(arg_42_0.id, SHIP_FLAG_SP) and var_42_3 then
 		return isa(arg_42_0, VirtualEducateCharShip) and var_0_0.STATE_EDUCATE_SPINE or var_0_0.STATE_SPINE_PAINTING, var_42_6
+	elseif isa(arg_42_0, VirtualEducateCharShip) then
+		return var_0_0.STATE_EDUCATE_CHAR, var_42_6
 	else
-		return isa(arg_42_0, VirtualEducateCharShip) and var_0_0.STATE_EDUCATE_CHAR or var_0_0.STATE_PAINTING, var_42_6
+		return var_0_0.STATE_PAINTING, var_42_6
 	end
 end
 

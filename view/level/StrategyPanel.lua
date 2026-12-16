@@ -24,7 +24,12 @@ function var_0_0.set(arg_2_0, arg_2_1)
 
 	GetImageSpriteFromAtlasAsync("strategyicon/" .. var_2_0.icon, "", arg_2_0.icon)
 
-	if var_2_0.type == 1 then
+	if var_2_0.type == ChapterConst.StgTypeForm then
+		setText(arg_2_0.count, "")
+		setActive(arg_2_0.tips, true)
+		setActive(arg_2_0.txSwitch, true)
+		setActive(arg_2_0.txUse, false)
+	elseif var_2_0.type == ChapterConst.StgTypeSpecialForm then
 		setText(arg_2_0.count, "")
 		setActive(arg_2_0.tips, true)
 		setActive(arg_2_0.txSwitch, true)

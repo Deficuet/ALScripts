@@ -636,10 +636,12 @@ pg.fleet_tech_ship_template.all = {
 	80106,
 	80107,
 	80108,
+	80110,
 	80201,
 	80202,
 	80203,
 	80204,
+	80205,
 	89904,
 	89905,
 	80301,
@@ -649,6 +651,7 @@ pg.fleet_tech_ship_template.all = {
 	80501,
 	80502,
 	80503,
+	80504,
 	80601,
 	80602,
 	80701,
@@ -668,6 +671,8 @@ pg.fleet_tech_ship_template.all = {
 	90111,
 	90113,
 	90114,
+	90115,
+	90116,
 	90201,
 	90202,
 	90301,
@@ -755,6 +760,7 @@ pg.fleet_tech_ship_template.all = {
 	970508,
 	970509,
 	970510,
+	970511,
 	970601,
 	970602,
 	970603,
@@ -13900,6 +13906,28 @@ end)()
 			21
 		}
 	}
+	pg.base.fleet_tech_ship_template[80110] = {
+		max_star = 6,
+		id = 80110,
+		pt_get = 32,
+		pt_upgrage = 66,
+		add_get_attr = 9,
+		add_level_value = 1,
+		class = 80101,
+		pt_level = 50,
+		add_get_value = 1,
+		add_level_attr = 2,
+		add_get_shiptype = {
+			1,
+			20,
+			21
+		},
+		add_level_shiptype = {
+			1,
+			20,
+			21
+		}
+	}
 	pg.base.fleet_tech_ship_template[80201] = {
 		max_star = 5,
 		id = 80201,
@@ -13964,6 +13992,24 @@ end)()
 		class = 80205,
 		pt_level = 14,
 		add_get_value = 1,
+		add_level_attr = 2,
+		add_get_shiptype = {
+			2
+		},
+		add_level_shiptype = {
+			2
+		}
+	}
+	pg.base.fleet_tech_ship_template[80205] = {
+		max_star = 6,
+		id = 80205,
+		pt_get = 18,
+		pt_upgrage = 38,
+		add_get_attr = 1,
+		add_level_value = 1,
+		class = 80206,
+		pt_level = 28,
+		add_get_value = 2,
 		add_level_attr = 2,
 		add_get_shiptype = {
 			2
@@ -14145,6 +14191,28 @@ end)()
 	pg.base.fleet_tech_ship_template[80503] = {
 		max_star = 6,
 		id = 80503,
+		pt_get = 56,
+		pt_upgrage = 114,
+		add_get_attr = 1,
+		add_level_value = 1,
+		class = 80504,
+		pt_level = 86,
+		add_get_value = 2,
+		add_level_attr = 2,
+		add_get_shiptype = {
+			4,
+			5,
+			10
+		},
+		add_level_shiptype = {
+			4,
+			5,
+			10
+		}
+	}
+	pg.base.fleet_tech_ship_template[80504] = {
+		max_star = 6,
+		id = 80504,
 		pt_get = 56,
 		pt_upgrage = 114,
 		add_get_attr = 1,
@@ -14556,6 +14624,50 @@ end)()
 		add_level_value = 1,
 		class = 90101,
 		pt_level = 32,
+		add_get_value = 1,
+		add_level_attr = 2,
+		add_get_shiptype = {
+			1,
+			20,
+			21
+		},
+		add_level_shiptype = {
+			1,
+			20,
+			21
+		}
+	}
+	pg.base.fleet_tech_ship_template[90115] = {
+		max_star = 5,
+		id = 90115,
+		pt_get = 16,
+		pt_upgrage = 32,
+		add_get_attr = 1,
+		add_level_value = 1,
+		class = 90104,
+		pt_level = 24,
+		add_get_value = 1,
+		add_level_attr = 2,
+		add_get_shiptype = {
+			1,
+			20,
+			21
+		},
+		add_level_shiptype = {
+			1,
+			20,
+			21
+		}
+	}
+	pg.base.fleet_tech_ship_template[90116] = {
+		max_star = 5,
+		id = 90116,
+		pt_get = 16,
+		pt_upgrage = 32,
+		add_get_attr = 1,
+		add_level_value = 1,
+		class = 90104,
+		pt_level = 24,
 		add_get_value = 1,
 		add_level_attr = 2,
 		add_get_shiptype = {
@@ -15211,6 +15323,8 @@ end)()
 			24
 		}
 	}
+end)()
+;(function()
 	pg.base.fleet_tech_ship_template[960015] = {
 		max_star = 5,
 		id = 960015,
@@ -15321,8 +15435,6 @@ end)()
 			24
 		}
 	}
-end)()
-;(function()
 	pg.base.fleet_tech_ship_template[960020] = {
 		max_star = 5,
 		id = 960020,
@@ -16389,6 +16501,28 @@ end)()
 		add_get_attr = 1,
 		add_level_value = 1,
 		class = 970510,
+		pt_level = 36,
+		add_get_value = 1,
+		add_level_attr = 2,
+		add_get_shiptype = {
+			4,
+			5,
+			10
+		},
+		add_level_shiptype = {
+			4,
+			5,
+			10
+		}
+	}
+	pg.base.fleet_tech_ship_template[970511] = {
+		max_star = 6,
+		id = 970511,
+		pt_get = 24,
+		pt_upgrage = 48,
+		add_get_attr = 1,
+		add_level_value = 2,
+		class = 970511,
 		pt_level = 36,
 		add_get_value = 1,
 		add_level_attr = 2,

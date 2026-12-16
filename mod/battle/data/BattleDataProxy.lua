@@ -2621,92 +2621,99 @@ function var_0_9.DispatchGridmanSkill(arg_157_0, arg_157_1, arg_157_2)
 	}))
 end
 
-function var_0_9.SpawnFusionUnit(arg_158_0, arg_158_1, arg_158_2, arg_158_3, arg_158_4)
-	local var_158_0 = Clone(arg_158_1:GetPosition())
-	local var_158_1 = arg_158_1:GetIFF()
-	local var_158_2 = arg_158_0:generatePlayerUnit(arg_158_2, var_158_1, var_158_0, arg_158_0._commanderBuff)
+function var_0_9.DispatchSkillFloatSpecial(arg_158_0, arg_158_1, arg_158_2)
+	arg_158_0:DispatchEvent(var_0_0.Event.New(var_0_1.SKILL_FLOAT_SPECIAL, {
+		prefabName = arg_158_1,
+		IFF = arg_158_2
+	}))
+end
 
-	var_0_6.SetFusionAttrFromElement(var_158_2, arg_158_1, arg_158_3, arg_158_4)
-	var_158_2:SetCurrentHP(var_158_2:GetMaxHP())
-	arg_158_1:GetFleetVO():AppendPlayerUnit(var_158_2)
-	arg_158_0:setShipUnitBound(var_158_2)
-	var_0_5.AttachWeather(var_158_2, arg_158_0._weahter)
-	arg_158_0._cldSystem:InitShipCld(var_158_2)
+function var_0_9.SpawnFusionUnit(arg_159_0, arg_159_1, arg_159_2, arg_159_3, arg_159_4)
+	local var_159_0 = Clone(arg_159_1:GetPosition())
+	local var_159_1 = arg_159_1:GetIFF()
+	local var_159_2 = arg_159_0:generatePlayerUnit(arg_159_2, var_159_1, var_159_0, arg_159_0._commanderBuff)
 
-	local var_158_3 = {
+	var_0_6.SetFusionAttrFromElement(var_159_2, arg_159_1, arg_159_3, arg_159_4)
+	var_159_2:SetCurrentHP(var_159_2:GetMaxHP())
+	arg_159_1:GetFleetVO():AppendPlayerUnit(var_159_2)
+	arg_159_0:setShipUnitBound(var_159_2)
+	var_0_5.AttachWeather(var_159_2, arg_159_0._weahter)
+	arg_159_0._cldSystem:InitShipCld(var_159_2)
+
+	local var_159_3 = {
 		type = var_0_3.UnitType.PLAYER_UNIT,
-		unit = var_158_2
+		unit = var_159_2
 	}
 
-	arg_158_0:DispatchEvent(var_0_0.Event.New(var_0_1.ADD_UNIT, var_158_3))
+	arg_159_0:DispatchEvent(var_0_0.Event.New(var_0_1.ADD_UNIT, var_159_3))
 
-	return var_158_2
+	return var_159_2
 end
 
-function var_0_9.DefusionUnit(arg_159_0, arg_159_1)
-	local var_159_0 = arg_159_1:GetIFF()
-	local var_159_1 = arg_159_0:GetFleetByIFF(var_159_0)
+function var_0_9.DefusionUnit(arg_160_0, arg_160_1)
+	local var_160_0 = arg_160_1:GetIFF()
+	local var_160_1 = arg_160_0:GetFleetByIFF(var_160_0)
 
-	var_159_1:RemovePlayerUnit(arg_159_1)
+	var_160_1:RemovePlayerUnit(arg_160_1)
 
-	local var_159_2 = {}
+	local var_160_2 = {}
 
-	if var_159_1:GetFleetAntiAirWeapon():GetRange() == 0 then
-		var_159_2.isShow = false
+	if var_160_1:GetFleetAntiAirWeapon():GetRange() == 0 then
+		var_160_2.isShow = false
 	end
 
-	arg_159_0:DispatchEvent(var_0_0.Event.New(var_0_1.ANTI_AIR_AREA, var_159_2))
-	arg_159_1:SetDeathReason(var_0_3.UnitDeathReason.DEFUSION)
-	arg_159_0:KillUnit(arg_159_1:GetUniqueID())
+	arg_160_0:DispatchEvent(var_0_0.Event.New(var_0_1.ANTI_AIR_AREA, var_160_2))
+	arg_160_1:SetDeathReason(var_0_3.UnitDeathReason.DEFUSION)
+	arg_160_0:KillUnit(arg_160_1:GetUniqueID())
 end
 
-function var_0_9.FreezeUnit(arg_160_0, arg_160_1)
-	var_0_6.SetCurrent(arg_160_1, var_0_0.Battle.BattleBuffSetBattleUnitType.ATTR_KEY, var_0_4.FUSION_ELEMENT_UNIT_TYPE)
-	arg_160_1:UpdateBlindInvisibleBySpectre()
-	arg_160_0:SwitchSpectreUnit(arg_160_1)
+function var_0_9.FreezeUnit(arg_161_0, arg_161_1)
+	var_0_6.SetCurrent(arg_161_1, var_0_0.Battle.BattleBuffSetBattleUnitType.ATTR_KEY, var_0_4.FUSION_ELEMENT_UNIT_TYPE)
+	arg_161_1:UpdateBlindInvisibleBySpectre()
+	arg_161_0:SwitchSpectreUnit(arg_161_1)
 
-	if arg_160_1:GetAimBias() then
-		local var_160_0 = arg_160_1:GetAimBias()
+	if arg_161_1:GetAimBias() then
+		local var_161_0 = arg_161_1:GetAimBias()
 
-		var_160_0:RemoveCrew(arg_160_1)
+		var_161_0:RemoveCrew(arg_161_1)
 
-		if var_160_0:GetCurrentState() == var_160_0.STATE_EXPIRE then
-			arg_160_0:DispatchEvent(var_0_0.Event.New(var_0_1.REMOVE_AIM_BIAS, {
-				aimBias = arg_160_1:GetAimBias()
+		if var_161_0:GetCurrentState() == var_161_0.STATE_EXPIRE then
+			arg_161_0:DispatchEvent(var_0_0.Event.New(var_0_1.REMOVE_AIM_BIAS, {
+				aimBias = arg_161_1:GetAimBias()
 			}))
 		end
 	end
 
-	arg_160_1:Freeze()
+	arg_161_1:Freeze()
 
-	local var_160_1 = arg_160_1:GetFleetVO()
+	local var_161_1 = arg_161_1:GetFleetVO()
 
-	if var_160_1 then
-		var_160_1:FreezeUnit(arg_160_1)
+	if var_161_1 then
+		var_161_1:FreezeUnit(arg_161_1)
 	end
 end
 
-function var_0_9.ActiveFreezeUnit(arg_161_0, arg_161_1)
-	var_0_6.SetCurrent(arg_161_1, var_0_0.Battle.BattleBuffSetBattleUnitType.ATTR_KEY, var_0_4.PLAYER_DEFAULT)
-	arg_161_1:UpdateBlindInvisibleBySpectre()
-	arg_161_0:SwitchSpectreUnit(arg_161_1)
-	var_0_5.AttachWeather(arg_161_1, arg_161_0._weahter)
-	arg_161_1:ActiveFreeze()
+function var_0_9.ActiveFreezeUnit(arg_162_0, arg_162_1)
+	var_0_6.SetCurrent(arg_162_1, var_0_0.Battle.BattleBuffSetBattleUnitType.ATTR_KEY, var_0_4.PLAYER_DEFAULT)
+	arg_162_1:UpdateBlindInvisibleBySpectre()
+	arg_162_0:SwitchSpectreUnit(arg_162_1)
+	var_0_5.AttachWeather(arg_162_1, arg_162_0._weahter)
+	arg_162_1:ActiveFreeze()
 
-	local var_161_0 = arg_161_1:GetFleetVO()
+	local var_162_0 = arg_162_1:GetFleetVO()
 
-	if var_161_0 then
-		var_161_0:ActiveFreezeUnit(arg_161_1)
+	if var_162_0 then
+		var_162_0:ActiveFreezeUnit(arg_162_1)
 	end
 end
 
-function var_0_9.GetFleetLegal(arg_162_0, arg_162_1, arg_162_2)
-	if arg_162_2 == SYSTEM_DUEL or arg_162_2 == SYSTEM_PERFORM or arg_162_2 == SYSTEM_SUB_ROUTINE or arg_162_2 == SYSTEM_CARDPUZZLE or arg_162_2 == SYSTEM_PROLOGUE or arg_162_2 == SYSTEM_DODGEM or arg_162_2 == SYSTEM_SIMULATION or arg_162_2 == SYSTEM_SUBMARINE_RUN or arg_162_2 == SYSTEM_SCENARIO_SUB_STRIKE or arg_162_2 == SYSTEM_DEBUG or arg_162_2 == SYSTEM_AIRFIGHT then
+function var_0_9.GetFleetLegal(arg_163_0, arg_163_1, arg_163_2)
+	if arg_163_2 == SYSTEM_DUEL or arg_163_2 == SYSTEM_PERFORM or arg_163_2 == SYSTEM_SUB_ROUTINE or arg_163_2 == SYSTEM_CARDPUZZLE or arg_163_2 == SYSTEM_PROLOGUE or arg_163_2 == SYSTEM_DODGEM or arg_163_2 == SYSTEM_SIMULATION or arg_163_2 == SYSTEM_SUBMARINE_RUN or arg_163_2 == SYSTEM_SCENARIO_SUB_STRIKE or arg_163_2 == SYSTEM_DEBUG or arg_163_2 == SYSTEM_AIRFIGHT then
 		return true
 	else
-		local var_162_0 = arg_162_0:GetFleetByIFF(arg_162_1)
+		local var_163_0 = arg_163_0:GetFleetByIFF(arg_163_1)
 
-		if #var_162_0:GetScoutList() == 0 or not var_162_0:GetFlagShip():IsAlive() then
+		if #var_163_0:GetScoutList() == 0 or not var_163_0:GetFlagShip():IsAlive() then
 			return false
 		else
 			return true
@@ -2714,40 +2721,40 @@ function var_0_9.GetFleetLegal(arg_162_0, arg_162_1, arg_162_2)
 	end
 end
 
-function var_0_9.TriggerFinishBattle(arg_163_0)
-	for iter_163_0, iter_163_1 in pairs(arg_163_0._fleetList) do
-		local var_163_0 = iter_163_1:GetUnitList()
+function var_0_9.TriggerFinishBattle(arg_164_0)
+	for iter_164_0, iter_164_1 in pairs(arg_164_0._fleetList) do
+		local var_164_0 = iter_164_1:GetUnitList()
 
-		for iter_163_2, iter_163_3 in ipairs(var_163_0) do
-			iter_163_3:TriggerBuff(var_0_3.BuffEffectType.ON_FINISH_GAME)
+		for iter_164_2, iter_164_3 in ipairs(var_164_0) do
+			iter_164_3:TriggerBuff(var_0_3.BuffEffectType.ON_FINISH_GAME)
 		end
 	end
 
-	for iter_163_4, iter_163_5 in pairs(arg_163_0._minionShipList) do
-		iter_163_5:TriggerBuff(var_0_3.BuffEffectType.ON_FINISH_GAME)
+	for iter_164_4, iter_164_5 in pairs(arg_164_0._minionShipList) do
+		iter_164_5:TriggerBuff(var_0_3.BuffEffectType.ON_FINISH_GAME)
 	end
 end
 
-function var_0_9.ChapterSupportBarrage(arg_164_0, arg_164_1, arg_164_2)
-	local var_164_0
+function var_0_9.ChapterSupportBarrage(arg_165_0, arg_165_1, arg_165_2)
+	local var_165_0
 
-	local function var_164_1(...)
-		for iter_165_0, iter_165_1 in ipairs(arg_164_0._battleInitData.SupportUnitList) do
-			local var_165_0 = var_0_5.GetPlayerShipTmpDataFromID(iter_165_1.tmpID).type
+	local function var_165_1(...)
+		for iter_166_0, iter_166_1 in ipairs(arg_165_0._battleInitData.SupportUnitList) do
+			local var_166_0 = var_0_5.GetPlayerShipTmpDataFromID(iter_166_1.tmpID).type
 
-			if table.contains(ShipType.BundleList.qian, var_165_0) then
-				local var_165_1 = arg_164_0:SpawnSupportUnit(iter_165_1, arg_164_1)
+			if table.contains(ShipType.BundleList.qian, var_166_0) then
+				local var_166_1 = arg_165_0:SpawnSupportUnit(iter_166_1, arg_165_1)
 
-				var_0_6.SetCurrent(var_165_1, "loadSpeed", 0)
+				var_0_6.SetCurrent(var_166_1, "loadSpeed", 0)
 			end
 		end
 
-		pg.TimeMgr.GetInstance():RemoveBattleTimer(var_164_0)
+		pg.TimeMgr.GetInstance():RemoveBattleTimer(var_165_0)
 	end
 
-	if arg_164_2 then
-		var_164_0 = pg.TimeMgr.GetInstance():AddBattleTimer("supportBarrageTimer", -1, arg_164_2, var_164_1)
+	if arg_165_2 then
+		var_165_0 = pg.TimeMgr.GetInstance():AddBattleTimer("supportBarrageTimer", -1, arg_165_2, var_165_1)
 	else
-		var_164_1()
+		var_165_1()
 	end
 end
